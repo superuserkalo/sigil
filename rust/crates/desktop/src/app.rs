@@ -484,6 +484,15 @@ impl State {
             // the Mod and Write lines (the build 10973 crash). Adds only those lines, with a backup.
             if let Some(game_root) = game_root.as_deref() {
                 let _ = deadlock_core::deploy::ensure_launch_search_paths(game_root);
+                // A performance config a game update took out goes back on before the game reads
+                // gameinfo.gi, as Deadlock Mod Manager does at launch.
+                if !demo {
+                    let _ = deadlock_core::performance::reapply_after_reset(
+                        game_root,
+                        &data,
+                        &deadlock_core::util::now_iso(),
+                    );
+                }
             }
             let overflow = game_root.as_deref().and_then(|game_root| {
                 deadlock_core::addons::sync_overflow_mount(&deadlock_core::deploy::addons_dir(game_root))
@@ -1309,6 +1318,8 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         .on_window_focus(|st: &mut State, focused: bool, _tx: &mut Tx| {
             if focused {
                 crate::banner::recheck(st);
+                // A game update may have put Valve's gameinfo.gi back: the config goes back on.
+                screens::performance::start_reapply(st);
                 // Windows' transparency effects may have changed meanwhile.
                 crate::glass::recheck();
             }
@@ -3348,7 +3359,9 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("performance-apply", scene_performance_apply),
         ("performance-detail", scene_performance_detail),
         ("performance-detail-on", scene_performance_detail_on),
-        ("performance-proof", scene_performance_proof),
+        ("performance-changes", scene_performance_changes),
+        ("performance-compare", scene_performance_compare),
+        ("performance-compare-pick", scene_performance_compare_pick),
         ("performance-offline", scene_performance_offline),
         ("performance-fetching", scene_performance_fetching),
         ("performance-first-offline", scene_performance_first_offline),
@@ -3544,8 +3557,16 @@ pub fn scene_performance_detail_on(s: &mut State) {
     screens::performance::scene(s, "performance-detail-on");
 }
 
-fn scene_performance_proof(s: &mut State) {
-    screens::performance::scene(s, "performance-proof");
+fn scene_performance_changes(s: &mut State) {
+    screens::performance::scene(s, "performance-changes");
+}
+
+fn scene_performance_compare(s: &mut State) {
+    screens::performance::scene(s, "performance-compare");
+}
+
+fn scene_performance_compare_pick(s: &mut State) {
+    screens::performance::scene(s, "performance-compare-pick");
 }
 
 pub fn scene_performance_offline(s: &mut State) {

@@ -606,15 +606,10 @@ fn review(_s: &State, u: &Ui, hosted: &Hosted) -> El {
 
 fn variant_row(u: &Ui, variant: &Variant, on: bool, index: usize) -> El {
     let label = format!(
-        "{} settings{}{}",
+        "{} settings{}",
         variant.convars,
         if variant.engine > 0 {
             format!(" · {} engine edits", variant.engine)
-        } else {
-            String::new()
-        },
-        if variant.ignored > 0 {
-            format!(" · {} left out", variant.ignored)
         } else {
             String::new()
         }

@@ -14,9 +14,9 @@
 //! The author's performance convars and engine section edits, plus the author's
 //! visibility and camera convars, each of which the player can turn off per
 //! config (owner decision, 2026-11-17). Developer and hideout testing tools stay
-//! off unless the player turns them on. Convars the game refuses to read from
-//! `gameinfo.gi` (flagged `gameinfo_cannot_override` in Valve's convar list) are
-//! not written; they would do nothing.
+//! off unless the player turns them on. Convars Valve's list flags
+//! `gameinfo_cannot_override` are written as the author wrote them, as Deadlock Mod
+//! Manager does: the list can lag the game, and a line the game ignores costs nothing.
 //!
 //! # Patching
 //!
@@ -169,20 +169,14 @@ impl Config {
         }
     }
 
-    /// The convars written from the body (ignored ones dropped).
+    /// The convars written from the body, every one as the author wrote it.
     pub fn body_convars(&self) -> impl Iterator<Item = &(String, String)> {
-        self.body
-            .convars
-            .iter()
-            .filter(|(key, _)| self.convar_state(key) != ConvarState::Ignored)
+        self.body.convars.iter()
     }
 
-    /// Opt-ins the player can switch: the game reads them.
+    /// Opt-ins the player can switch.
     pub fn switchable(&self) -> impl Iterator<Item = &OptIn> {
-        self.body
-            .opt_ins
-            .iter()
-            .filter(|opt| self.convar_state(&opt.key) != ConvarState::Ignored)
+        self.body.opt_ins.iter()
     }
 
     /// The author's defaults: visibility and camera on, developer tools off,
@@ -213,9 +207,6 @@ impl Config {
             .count();
         let mut extra = 0;
         for key in options.edits.keys() {
-            if self.convar_state(key) == ConvarState::Ignored {
-                continue;
-            }
             let in_body = self.body.convars.iter().any(|(k, _)| k == key);
             let in_opt = self
                 .switchable()
@@ -340,8 +331,8 @@ fn dump_line(line: &str) -> Option<(&str, &str)> {
     Some((&line[..name_end], &body[open + 1..]))
 }
 
-/// Valve's convar list: which convars exist, their default, and the flags that matter here:
-/// which the game refuses from `gameinfo.gi`, and which a player can read in the console.
+/// Valve's convar list: which convars exist, their default, and which Valve says the game
+/// ignores in `gameinfo.gi`.
 #[derive(Debug, Clone, Default)]
 pub struct GameConvars {
     entries: HashMap<String, ConvarInfo>,
@@ -352,62 +343,93 @@ pub struct GameConvars {
 pub struct ConvarInfo {
     /// The default value, as the dump prints it (quotes removed).
     pub default: String,
-    /// `gameinfo_cannot_override`: a value in `gameinfo.gi` is ignored.
+    /// `gameinfo_cannot_override`: Valve says a value in `gameinfo.gi` is ignored.
     pub blocked: bool,
-    /// `developmentonly` or `hidden`: release builds do not let the console see it.
-    pub console_hidden: bool,
-    /// `archive`: the game saves the player's value and loads it after `gameinfo.gi`.
-    pub archive: bool,
-    /// The range the game keeps the value in (`min: 512`), when the list states one.
+    /// Valve's description, empty when it wrote none (`<no description>`).
+    pub help: String,
     pub min: Option<f64>,
     pub max: Option<f64>,
 }
 
 impl ConvarInfo {
-    /// The value the game ends up with when it keeps `value` inside its range, when that
-    /// differs from `value`.
-    pub fn clamped(&self, value: &str) -> Option<f64> {
-        let number: f64 = value.trim().trim_matches('"').parse().ok()?;
-        let low = self.min.filter(|min| number < *min);
-        let high = self.max.filter(|max| number > *max);
-        low.or(high)
+    /// What the setting is for, from Valve's own description: its first sentence in sentence
+    /// case, then the default and the range when the list states them. `None` when Valve wrote
+    /// no description: nothing is made up.
+    pub fn tooltip(&self) -> Option<String> {
+        let help = self.help.trim();
+        if help.is_empty() {
+            return None;
+        }
+        let end = help
+            .char_indices()
+            .find(|(at, c)| *c == '.' && help[at + 1..].starts_with(char::is_whitespace))
+            .map_or(help.len(), |(at, _)| at);
+        let first = help[..end].trim().trim_end_matches('.');
+        let mut chars = first.chars();
+        let mut line = match chars.next() {
+            Some(c) => c.to_uppercase().chain(chars).collect::<String>(),
+            None => return None,
+        };
+        line.push('.');
+        if !self.default.is_empty() {
+            line.push_str(&format!(" Default {}.", self.default));
+        }
+        match (self.min, self.max) {
+            (Some(min), Some(max)) => line.push_str(&format!(" Range {min} to {max}.")),
+            (Some(min), None) => line.push_str(&format!(" At least {min}.")),
+            (None, Some(max)) => line.push_str(&format!(" At most {max}.")),
+            (None, None) => {}
+        }
+        Some(line)
     }
 }
 
 /// `min: 512` or `max: 2048` inside a flags group.
 fn bound(flags: &str, name: &str) -> Option<f64> {
-    let at = flags.find(&format!("{name}: "))? + name.len() + 2;
-    flags[at..].split([',', ' ']).next()?.parse().ok()
+    let at = flags.find(&format!("{name}:"))? + name.len() + 1;
+    flags[at..].trim_start().split([',', ' ']).next()?.parse().ok()
 }
 
 impl GameConvars {
     /// Parse `DumpSource2/convars.txt`: `name default (flags)` lines, each
     /// followed by an indented description.
     pub fn parse(text: &str) -> GameConvars {
-        let mut entries = HashMap::new();
+        let mut entries: HashMap<String, ConvarInfo> = HashMap::new();
+        let mut last: Option<String> = None;
         for line in text.split('\n') {
             let line = line.trim_end_matches('\r');
             if line.starts_with(char::is_whitespace) {
+                // The description lines under the convar.
+                let words = line.trim();
+                if !words.is_empty()
+                    && words != "<no description>"
+                    && let Some(info) = last.as_ref().and_then(|name| entries.get_mut(name))
+                {
+                    if !info.help.is_empty() {
+                        info.help.push(' ');
+                    }
+                    info.help.push_str(words);
+                }
                 continue;
             }
+            last = None;
             if let Some((name, flags)) = dump_line(line) {
                 let rest = line[name.len()..].trim_start();
                 let default = match rest.strip_prefix('"') {
                     Some(quoted) => quoted.split('"').next().unwrap_or_default(),
                     None => rest.split_whitespace().next().filter(|t| !t.starts_with('(')).unwrap_or_default(),
                 };
-                let has = |flag: &str| flags.split([' ', ',']).any(|f| f == flag);
                 entries.insert(
                     name.to_string(),
                     ConvarInfo {
                         default: default.to_string(),
                         blocked: flags.contains("gameinfo_cannot_override"),
-                        console_hidden: has("developmentonly") || has("hidden"),
-                        archive: has("archive"),
+                        help: String::new(),
                         min: bound(flags, "min"),
                         max: bound(flags, "max"),
                     },
                 );
+                last = Some(name.to_string());
             }
         }
         GameConvars { entries }
@@ -451,6 +473,8 @@ pub struct Catalog {
     pub errors: BTreeMap<String, String>,
     /// Whether Valve's convar list is cached.
     pub game_convars: bool,
+    /// Valve's convar list, for defaults, ranges and flags on the page.
+    pub game: Option<std::sync::Arc<GameConvars>>,
 }
 
 impl Catalog {
@@ -524,6 +548,7 @@ pub fn load(data_dir: &Path) -> Catalog {
         (baseline, game, built)
     });
     catalog.game_convars = game.is_some();
+    catalog.game = game.clone().map(std::sync::Arc::new);
     catalog.configs.extend(built);
     // Custom presets from GitHub repositories the player added (#572), after the built-ins.
     catalog.configs.extend(repos::configs(data_dir, &baseline, game.as_ref()));
@@ -736,7 +761,7 @@ pub fn apply_text(original: &str, config: &Config, options: &Options) -> Result<
     let mut keys: std::collections::HashSet<String> =
         convars.iter().map(|(key, _)| key.clone()).collect();
     for (key, value) in edits.iter().map(|(k, v)| (*k, *v)) {
-        if config.convar_state(key) == ConvarState::Ignored || !keys.insert(key.clone()) {
+        if !keys.insert(key.clone()) {
             continue;
         }
         convars.push((key.clone(), value.clone()));
@@ -929,6 +954,19 @@ pub struct AppliedRecord {
     pub written: usize,
     /// When, RFC 3339.
     pub at: String,
+    /// The switches it was applied with, so a reset can be applied again the same way. Absent in
+    /// records from before 0.1.48: the author's defaults stand in.
+    #[serde(default)]
+    pub options: Option<RecordedOptions>,
+}
+
+/// `Options` without the player's edits (those live in the edits file and are read again).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecordedOptions {
+    pub opt_ins: Vec<String>,
+    pub engine: bool,
+    pub video: Option<String>,
 }
 
 const APPLIED_RECORD: &str = "applied.json";
@@ -1031,6 +1069,11 @@ pub fn apply_and_check(
         version: config.version.clone(),
         written: patched.written,
         at: now.to_string(),
+        options: Some(RecordedOptions {
+            opt_ins: options.opt_ins.iter().cloned().collect(),
+            engine: options.engine,
+            video: options.video.clone(),
+        }),
     };
     write_atomic(&record_path(data_dir), &serde_json::to_vec_pretty(&record)?)?;
     Ok(ApplyReport {
@@ -1039,6 +1082,73 @@ pub fn apply_and_check(
         in_file: settings_in_file(&back),
         skipped: patched.skipped,
     })
+}
+
+/// GAME WRITE. Apply as Deadlock Mod Manager does: `gameinfo.gi` (checked by reading it back),
+/// then the config's video settings into the `video.txt` the game reads, when the config ships
+/// them and the game has made that file. A video.txt failure leaves gameinfo.gi on and is
+/// returned beside the report. Called from Apply.
+pub fn apply_config(
+    game_root: &Path,
+    data_dir: &Path,
+    config: &Config,
+    options: &Options,
+    video_txt: Option<&Path>,
+    now: &str,
+) -> Result<(ApplyReport, Option<Result<usize>>)> {
+    let report = apply_and_check(game_root, data_dir, config, options, now)?;
+    let video = config
+        .video(options.video.as_deref())
+        .zip(video_txt)
+        .map(|(set, path)| video::apply_install(data_dir, path, config.id(), &set.file, &set.settings));
+    Ok((report, video))
+}
+
+/// GAME WRITE. Turn off: Valve's values back in `gameinfo.gi`, the record of the apply gone, and
+/// the video settings Sigil wrote put back. Returns whether video.txt was put back.
+pub fn turn_off(game_root: &Path, data_dir: &Path) -> Result<bool> {
+    remove_from_install(game_root)?;
+    forget_record(data_dir)?;
+    video::revert_install(data_dir)
+}
+
+/// GAME WRITE, without a press: the config the last Apply put in, applied again when a game
+/// update or Steam's file check put Valve's `gameinfo.gi` back (the file holds no Sigil config
+/// and the record says one was on), with the same switches and the player's edits. Deadlock Mod
+/// Manager does the same at launch and when its window comes back. Nothing happens while the
+/// game runs (it read the file at start), when Turn off cleared the record, or when the config
+/// is no longer in the cache. Returns the config's name when it applied. Run off the UI thread.
+pub fn reapply_after_reset(game_root: &Path, data_dir: &Path, now: &str) -> Result<Option<String>> {
+    let Some(record) = read_record(data_dir) else {
+        return Ok(None);
+    };
+    let Ok(text) = std::fs::read_to_string(gameinfo_path(game_root)) else {
+        return Ok(None);
+    };
+    if reset_since_apply(&text, Some(&record)).is_none() || crate::launch::game_running() {
+        return Ok(None);
+    }
+    let catalog = load(data_dir);
+    let Some(config) = catalog.get(&record.id) else {
+        return Ok(None);
+    };
+    let mut options = match &record.options {
+        Some(recorded) => Options {
+            opt_ins: recorded
+                .opt_ins
+                .iter()
+                .filter(|key| config.switchable().any(|opt| &opt.key == *key))
+                .cloned()
+                .collect(),
+            engine: recorded.engine,
+            video: recorded.video.clone(),
+            edits: BTreeMap::new(),
+        },
+        None => config.default_options(),
+    };
+    options.edits = edits::load(data_dir).for_config(config.id()).values.clone();
+    apply_and_check(game_root, data_dir, config, &options, now)?;
+    Ok(Some(config.name().to_string()))
 }
 
 fn normalize_value(value: &str) -> String {

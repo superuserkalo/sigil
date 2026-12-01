@@ -137,6 +137,7 @@ pub const SAMPLES: &[(&str, Option<&str>, Option<&str>, Option<&str>, Option<&st
     ("boot", Some("6000"), Some("0.001"), Some("128"), Some("1"), Tier::Potato),
     ("sqooky-max", Some("6000"), Some("0.00001"), Some("128"), Some("1"), Tier::Potato),
     ("kaizu", Some("4500"), Some("0.000001"), Some("1"), None, Tier::Potato),
+    ("kaizu-extreme", Some("4000"), Some("0.000001"), Some("1"), Some("0"), Tier::Potato),
     ("optilock-community", Some("7000"), Some("0.001"), Some("1"), Some("false"), Tier::Potato),
     ("optilock-potato", Some("8500"), Some("0.01"), Some("64"), Some("false"), Tier::Potato),
     ("optilock-ultra-potato", Some("7000"), Some("0.001"), Some("64"), Some("false"), Tier::Potato),

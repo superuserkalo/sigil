@@ -38,7 +38,8 @@ pub mod custom;
 pub mod detail;
 pub mod editor;
 pub mod hosted;
-pub mod proof;
+pub mod compare;
+pub mod diff;
 mod scale;
 
 /// This page's German table first, then Sigil's shared one.
@@ -102,8 +103,10 @@ pub struct View {
     pub benchmark: benchmark::Page,
     /// Custom presets from GitHub and Apply as written (`custom.rs`).
     pub custom: custom::Custom,
-    /// Areas open in the "What this config changed" list, by label.
-    pub open_areas: std::collections::BTreeSet<&'static str>,
+    /// The automatic re-apply after a game update reset gameinfo.gi, running.
+    pub reapply_job: Job<Option<String>>,
+    /// The comparison open, or being picked (`compare.rs`).
+    pub compare: Option<compare::Compare>,
     /// The list as it last showed, kept when the parsed configs go (`release`), so a later
     /// visit draws the list at once while they are read again.
     pub rows: Vec<RowSummary>,
@@ -123,9 +126,24 @@ pub struct RowSummary {
     pub tier: Tier,
     /// Settings an apply writes; `None` while the config is still being downloaded.
     pub settings: Option<usize>,
+    /// Where it comes from, as a small label: GitHub, GameBanana, a mod.
+    pub source: &'static str,
+    /// A GameBanana config Sigil does not hold yet: its row downloads it.
+    pub to_download: bool,
     /// The newest upstream version was refused; the row shows the saved one.
     pub error: bool,
     pub testing: bool,
+}
+
+/// The small label naming where a config comes from. The page is not organised by it.
+pub fn source_label(def: &performance::ConfigDef) -> &'static str {
+    if def.gamebanana.is_some() {
+        "GameBanana"
+    } else if def.source == "mod" {
+        "From a mod"
+    } else {
+        "GitHub"
+    }
 }
 
 /// The rows for the cached configs, in list order.
@@ -143,10 +161,30 @@ pub fn summaries(s: &State, catalog: &Catalog) -> Vec<RowSummary> {
             why: config.quality().line(),
             tier: config.tier(),
             settings: Some(config.setting_count(&options_for(s, config))),
+            source: source_label(config.def),
+            to_download: false,
             error: catalog.errors.contains_key(config.id()),
             testing: config.def.testing,
         })
         .collect()
+}
+
+fn placeholder(def: &performance::ConfigDef) -> RowSummary {
+    RowSummary {
+        id: def.id.to_string(),
+        name: def.name.to_string(),
+        author: def.author.to_string(),
+        version: String::new(),
+        date: String::new(),
+        note: def.note.to_string(),
+        why: String::new(),
+        tier: def.tier,
+        settings: None,
+        source: source_label(def),
+        to_download: def.gamebanana.is_some(),
+        error: false,
+        testing: def.testing,
+    }
 }
 
 /// The GitHub configs Sigil lists, named from its own catalog before the first download ends,
@@ -155,21 +193,21 @@ pub fn placeholder_rows() -> Vec<RowSummary> {
     let mut rows: Vec<RowSummary> = catalog::CONFIGS
         .iter()
         .filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID)
-        .map(|def| RowSummary {
-            id: def.id.to_string(),
-            name: def.name.to_string(),
-            author: def.author.to_string(),
-            version: String::new(),
-            date: String::new(),
-            note: def.note.to_string(),
-            why: String::new(),
-            tier: def.tier,
-            settings: None,
-            error: false,
-            testing: def.testing,
-        })
+        .map(placeholder)
         .collect();
     rows.sort_by_key(|row| row.tier);
+    rows
+}
+
+/// One list: the configs Sigil holds, then each GameBanana config it does not hold yet in its
+/// group, so a downloaded GameBanana config is listed once.
+pub fn with_hosted(mut rows: Vec<RowSummary>) -> Vec<RowSummary> {
+    for def in catalog::CONFIGS.iter().filter(|def| def.gamebanana.is_some()) {
+        if !rows.iter().any(|row| row.id == def.id) {
+            rows.push(placeholder(def));
+        }
+    }
+    rows.sort_by_key(|row| (row.tier, row.to_download));
     rows
 }
 
@@ -192,8 +230,6 @@ pub struct Status {
     pub reset: Option<performance::AppliedRecord>,
     /// Every setting Sigil's config holds in gameinfo.gi, read from the file.
     pub changes: Vec<performance::in_file::FileChange>,
-    /// A few of them to look up in the game's console (`proof::check_in_game`).
-    pub checks: Vec<performance::in_file::Check>,
 }
 
 #[derive(Default, Clone, PartialEq)]
@@ -266,6 +302,7 @@ pub fn release(st: &mut State) {
 /// Read the game files, load the cache, and check GitHub when the cache is old.
 pub fn start_read(st: &mut State) {
     ensure_catalog(st);
+    start_reapply(st);
     if !st.performance.edits_loaded && !st.performance.edits_job.is_running() {
         let wake = st.wake.clone();
         st.performance.edits_job.start(wake, || {
@@ -294,10 +331,6 @@ pub fn start_read(st: &mut State) {
         let video_path = video::locate(&root, &deadlock_core::discovery::default_steam_roots());
         let game = performance::game_convars(&data);
         let changes = performance::in_file::changes(&text, game.as_ref());
-        let checks = game
-            .as_ref()
-            .map(|game| performance::in_file::checks(&changes, game))
-            .unwrap_or_default();
         let video_kept = video
             .as_ref()
             .and_then(|record| {
@@ -315,7 +348,6 @@ pub fn start_read(st: &mut State) {
             in_file,
             reset,
             changes,
-            checks,
         })
     });
 }
@@ -506,6 +538,13 @@ fn start_apply(st: &mut State, id: String) {
     };
     let options = options_for(st, &config);
     st.performance.options.remove(&id);
+    // As Deadlock Mod Manager does, the config's video settings go into the video.txt the game
+    // reads with every Apply, when it ships them and the game has made that file.
+    let video_path = status(st).and_then(|status| status.video_path.clone());
+    let video = config
+        .video(options.video.as_deref())
+        .cloned()
+        .zip(video_path.clone());
     crate::screens::settings::product::perf_config(st, config.id(), &config.version);
     let Some(root) = st.game_root.clone() else {
         return;
@@ -523,45 +562,66 @@ fn start_apply(st: &mut State, id: String) {
         );
         if let Some(Ok(status)) = &mut st.performance.status {
             status.values = exchange::effective(&config, &options).into_iter().collect();
+            if let Some((set, path)) = &video {
+                status.video_kept = set.settings.len();
+                status.video = Some(video::VideoRecord {
+                    config: config.id().to_string(),
+                    file: set.file.clone(),
+                    path: path.clone(),
+                    original: Default::default(),
+                    written: set.settings.iter().cloned().collect(),
+                });
+            }
         }
         st.performance.message = Some((applied_line(config.name(), &[]), false));
         return;
     }
     let wake = st.wake.clone();
     st.performance.write_job.start(wake, move || {
-        let report = performance::apply_and_check(
+        let (report, video) = performance::apply_config(
             &root,
             &data_dir(),
             &config,
             &options,
+            video_path.as_deref(),
             &deadlock_core::util::now_iso(),
         )
         .map_err(|e| e.to_string())?;
         let running = deadlock_core::launch::game_running();
-        Ok(written_line(config.name(), &report, running))
+        let mut line = written_line(config.name(), &report, running);
+        if let Some(Err(error)) = video {
+            // gameinfo.gi is on and checked; a video.txt failure is said, not undone.
+            line.push(' ');
+            line.push_str(&fill(tr("video.txt was not changed: {}"), &[&error.to_string()]));
+        }
+        Ok(line)
     });
 }
 
-/// What an Apply wrote and where, as read back from the file.
-fn written_line(name: &str, report: &performance::ApplyReport, running: bool) -> String {
-    let mut line = fill(
-        tr("{} is on: wrote {} settings to {}, checked by reading the file back."),
-        &[name, &report.written.to_string(), &report.path.display().to_string()],
-    );
-    if !report.skipped.is_empty() {
-        line.push(' ');
-        line.push_str(&fill(
-            tr("{} engine edits were skipped because the game no longer has that section."),
-            &[&report.skipped.len().to_string()],
-        ));
-    }
-    line.push(' ');
-    line.push_str(if running {
-        tr("Deadlock is running: it reads gameinfo.gi only at start, so quit and start it again.")
+/// The one line after an Apply. The read-back check ran; only a failure says more.
+fn written_line(name: &str, _report: &performance::ApplyReport, running: bool) -> String {
+    if running {
+        fill(tr("{} is on. Restart Deadlock for it to take effect."), &[name])
     } else {
-        tr("Takes effect the next time Deadlock starts.")
+        fill(tr("{} is on. Takes effect the next time Deadlock starts."), &[name])
+    }
+}
+
+/// A game update or Steam's file check put Valve's gameinfo.gi back while a config was on: put
+/// it back on, as Deadlock Mod Manager does, from a worker. Runs when the page opens and when
+/// Sigil's window comes back; launching from Sigil does the same before Steam starts.
+pub fn start_reapply(st: &mut State) {
+    if simulated(st) || st.performance.reapply_job.is_running() || st.performance.write_job.is_running() {
+        return;
+    }
+    let Some(root) = st.game_root.clone() else {
+        return;
+    };
+    let wake = st.wake.clone();
+    st.performance.reapply_job.start(wake, move || {
+        performance::reapply_after_reset(&root, &data_dir(), &deadlock_core::util::now_iso())
+            .map_err(|error| error.to_string())
     });
-    line
 }
 
 fn applied_line(name: &str, skipped: &[String]) -> String {
@@ -599,7 +659,6 @@ fn set_applied(st: &mut State, applied: Applied) {
                 in_file: 0,
                 reset: None,
                 changes: Vec::new(),
-                checks: Vec::new(),
             }))
         }
     }
@@ -620,9 +679,7 @@ fn start_turn_off(st: &mut State) {
     }
     let wake = st.wake.clone();
     st.performance.write_job.start(wake, move || {
-        performance::remove_from_install(&root).map_err(|e| e.to_string())?;
-        performance::forget_record(&data_dir()).map_err(|e| e.to_string())?;
-        let video = video::revert_install(&data_dir()).map_err(|e| e.to_string())?;
+        let video = performance::turn_off(&root, &data_dir()).map_err(|e| e.to_string())?;
         Ok(if video {
             tr("Stock settings are back, in gameinfo.gi and video.txt.").to_string()
         } else {
@@ -751,6 +808,20 @@ pub fn poll(st: &mut State) -> bool {
         st.performance.loaded = true;
         changed = true;
     }
+    if let Some(result) = st.performance.reapply_job.try_take() {
+        match result {
+            Ok(Some(name)) => {
+                crate::notify::push(
+                    st,
+                    crate::notify::Notice::success(fill(tr("{} re-applied after a game update"), &[&name])),
+                );
+                start_read(st);
+            }
+            Ok(None) => {}
+            Err(error) => st.performance.message = Some((error, true)),
+        }
+        changed = true;
+    }
     if let Some(result) = st.performance.write_job.try_take() {
         st.performance.message = Some(match result {
             Ok(line) => (line, false),
@@ -769,6 +840,11 @@ pub fn poll(st: &mut State) -> bool {
 pub fn view(s: &State, u: &Ui) -> El {
     if s.performance.benchmark.open {
         return scroll("perf-bench", benchmark::view(s, u));
+    }
+    if let Some(compare) = &s.performance.compare
+        && let Some(b) = &compare.b
+    {
+        return scroll("perf-compare", compare::view(s, u, compare, b));
     }
     if s.performance.hosted.is_some() {
         return scroll("perf-hosted", hosted::view(s, u));
@@ -858,7 +934,7 @@ fn list_page(s: &State, u: &Ui) -> El {
     page = page.child(current(s, u));
     let loading = s.performance.catalog.is_none() && s.performance.load_job.is_running();
     let rows = match s.performance.catalog.as_ref().filter(|c| !c.is_empty()) {
-        Some(catalog) => summaries(s, catalog),
+        Some(catalog) => with_hosted(summaries(s, catalog)),
         // Back on the page after it let the configs go: the list as it last showed, while
         // the cache is read again in the background.
         None if !s.performance.rows.is_empty() => s.performance.rows.clone(),
@@ -870,7 +946,7 @@ fn list_page(s: &State, u: &Ui) -> El {
             {
                 return page.child(first_run(s, u));
             }
-            placeholder_rows()
+            with_hosted(placeholder_rows())
         }
         None => return page.child(first_run(s, u)),
     };
@@ -879,7 +955,6 @@ fn list_page(s: &State, u: &Ui) -> El {
     }
     page.child(toolbar(s, u, &rows))
         .child(groups(s, u, &rows))
-        .child(hosted_section(s, u))
         .child(
             text(tr("GitHub configs come from OptimizationLock and OptiLock, shared by their authors under GPL-3.0. GameBanana configs stay on their pages."))
                 .font(SMALL)
@@ -919,6 +994,8 @@ fn first_run(s: &State, u: &Ui) -> El {
 fn current(s: &State, u: &Ui) -> El {
     let busy = s.performance.write_job.is_running();
     let mut actions: Vec<El> = Vec::new();
+    // What the applied config does for the player, between the title and the facts.
+    let mut trade = String::new();
     let (title, detail, dot): (String, String, Color) = match &s.performance.status {
         None if !s.performance.loaded => (
             tr("Reading gameinfo.gi").into(),
@@ -949,11 +1026,7 @@ fn current(s: &State, u: &Ui) -> El {
                         u.action(tr("Apply again"), ActionKind::Primary)
                             .key("perf-reapply")
                             .cursor(rune::Cursor::Pointer)
-                            .on_press(move |st: &mut State| {
-                                if !st.performance.write_job.is_running() {
-                                    st.performance.dialog = Some(Dialog::Apply(id.clone()));
-                                }
-                            }),
+                            .on_press(move |st: &mut State| ask_apply(st, &id)),
                     );
                 }
                 actions.push(
@@ -981,22 +1054,22 @@ fn current(s: &State, u: &Ui) -> El {
                 },
                 Color::WHITE.alpha(0.22),
             ),
-            Applied::Config {
-                id, switches, ..
-            } => {
+            Applied::Config { id, .. } => {
                 let found = config(s, id);
                 let def = catalog::config(id);
                 let name = def
                     .map(|d| d.name.to_string())
                     .unwrap_or_else(|| id.clone());
-                let mut parts = Vec::new();
+                // Line two: what it does for the player, with its group.
                 if let Some(tier) = found.map(Config::tier).or(def.map(|def| def.tier)) {
-                    parts.push(tr(tier.label()).to_string());
+                    trade = match found {
+                        Some(config) => format!("{}. {}", tr(tier.label()), config.quality().line()),
+                        None => tr(tier.label()).to_string(),
+                    };
                 }
-                parts.retain(|part| !part.is_empty());
+                let mut parts = Vec::new();
                 if let Some(config) = found {
                     parts.push(display_version(config));
-                    parts.retain(|part| !part.is_empty());
                     let options =
                         applied_options(s, config).unwrap_or_else(|| config.default_options());
                     // Counted in the file itself, so it says what the game will read.
@@ -1006,44 +1079,33 @@ fn current(s: &State, u: &Ui) -> El {
                     } else {
                         fill(tr("{} settings"), &[&config.setting_count(&options).to_string()])
                     });
-                    let on = switches.as_ref().map(|(on, _)| on.len()).unwrap_or(0);
-                    if on > 0 {
-                        parts.push(fill(
-                            if on == 1 { tr("{} author switch on") } else { tr("{} author switches on") },
-                            &[&on.to_string()],
-                        ));
-                    }
                 }
                 if status
                     .video
                     .as_ref()
                     .is_some_and(|record| &record.config == id)
                 {
-                    parts.push("video settings written".into());
+                    parts.push(tr("video settings written").into());
+                }
+                if let Some(newer) = update_for(s) {
+                    parts.push(fill(tr("{} is out"), &[&display_version(newer)]));
+                    let update_id = newer.id().to_string();
+                    actions.push(
+                        u.action(tr("Update"), ActionKind::Primary)
+                            .key("perf-update")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(move |st: &mut State| ask_apply(st, &update_id)),
+                    );
                 }
                 let open_id = id.clone();
                 actions.push(
-                    u.action(tr("Details"), ActionKind::Ghost)
+                    u.action(tr("What changed"), ActionKind::Ghost)
                         .key("perf-current-details")
                         .cursor(rune::Cursor::Pointer)
                         .on_press(move |st: &mut State| {
                             st.performance.open = Some(open_id.clone())
                         }),
                 );
-                if let Some(newer) = update_for(s) {
-                    parts.push(format!("{} is out", display_version(newer)));
-                    let update_id = newer.id().to_string();
-                    actions.push(
-                        u.action(tr("Update"), ActionKind::Primary)
-                            .key("perf-update")
-                            .cursor(rune::Cursor::Pointer)
-                            .on_press(move |st: &mut State| {
-                                if !st.performance.write_job.is_running() {
-                                    st.performance.dialog = Some(Dialog::Apply(update_id.clone()));
-                                }
-                            }),
-                    );
-                }
                 actions.push(
                     u.icon_action(&icons::POWER, tr("Turn off"), ActionKind::Secondary)
                         .key("perf-turn-off")
@@ -1056,10 +1118,7 @@ fn current(s: &State, u: &Ui) -> El {
                 );
                 (
                     fill(tr("{} is on"), &[&name]),
-                    {
-                        parts.push(tr("starts with the next launch").to_string());
-                        parts.join(" · ")
-                    },
+                    dots(&parts),
                     crate::ui::switch_green(),
                 )
             }
@@ -1073,10 +1132,11 @@ fn current(s: &State, u: &Ui) -> El {
         .fill(if stock { Color::TRANSPARENT } else { dot })
         .border(1.0, if stock { u.muted } else { dot })
         .a11y_hidden();
-    let text_col = col()
+    let has_trade = !trade.is_empty();
+    let mut text_col = col()
         .grow(1.0)
         .min_w(0.0)
-        .gap(0.0)
+        .gap(2.0)
         .child(
             row()
                 .h(20.0)
@@ -1084,13 +1144,18 @@ fn current(s: &State, u: &Ui) -> El {
                 .center_y()
                 .child(mark)
                 .child(text(title).font(BODY_MED).color(u.ink).truncate()),
-        )
-        .child(
-            row()
-                .h(16.0)
-                .pl(18.0)
-                .child(text(detail).font(SMALL).color(u.muted).truncate()),
         );
+    if has_trade {
+        text_col = text_col.child(
+            row().h(18.0).pl(18.0).child(text(trade).font(BODY).color(u.prose).truncate()),
+        );
+    }
+    text_col = text_col.child(
+        row()
+            .h(16.0)
+            .pl(18.0)
+            .child(text(detail).font(SMALL).color(u.muted).truncate()),
+    );
     // The action slot keeps its width when empty or busy, so the text never reflows.
     let mut slot = row().min_w(216.0).h(32.0).gap(8.0).center_y().justify_end();
     if busy {
@@ -1103,7 +1168,7 @@ fn current(s: &State, u: &Ui) -> El {
     let bar = row()
         .key("perf-current")
         .w_full()
-        .h(56.0)
+        .h(if has_trade { 76.0 } else { 56.0 })
         .px(12.0)
         .gap(12.0)
         .center_y()
@@ -1233,7 +1298,8 @@ fn ago(minutes: i64) -> String {
     }
 }
 
-/// One group per tier, lighter first: the list is the scale.
+/// One group per tier, lighter first: the list is the scale. Where a config comes from is a
+/// small label on its row, never a section of its own.
 fn groups(s: &State, u: &Ui, rows: &[RowSummary]) -> El {
     let on = applied_id(s);
     let mut out = col().w_full().gap(16.0);
@@ -1252,7 +1318,7 @@ fn groups(s: &State, u: &Ui, rows: &[RowSummary]) -> El {
         let count = configs.len();
         let mut list = col().w_full();
         for config in configs {
-            list = list.child(config_row(u, config, on.as_deref() == Some(config.id.as_str())));
+            list = list.child(config_row(s, u, config, on.as_deref() == Some(config.id.as_str())));
         }
         out = out.child(
             col()
@@ -1279,9 +1345,22 @@ fn groups(s: &State, u: &Ui, rows: &[RowSummary]) -> El {
     out
 }
 
-fn config_row(u: &Ui, config: &RowSummary, is_on: bool) -> El {
+/// Open a row: the config's page, or a GameBanana config's download page.
+fn open_row(st: &mut State, id: &str, to_download: bool) {
+    if to_download {
+        hosted::open(st, id);
+    } else {
+        st.performance.open = Some(id.to_string());
+        st.performance.show_all_ignored = false;
+    }
+}
+
+/// A config row: what it is and where from, what it does for the player, its state, and one
+/// action. The whole row opens the config's page.
+fn config_row(s: &State, u: &Ui, config: &RowSummary, is_on: bool) -> El {
     let id = config.id.clone();
     let mut name = row()
+        .h(20.0)
         .gap(8.0)
         .center_y()
         .child(text(config.name.clone()).font(BODY_MED).color(u.ink).truncate());
@@ -1291,73 +1370,116 @@ fn config_row(u: &Ui, config: &RowSummary, is_on: bool) -> El {
     if config.testing {
         name = name.child(chip(u, tr("Testing")));
     }
-    let meta = dots(&[config.author.clone(), config.version.clone(), short_date(&config.date)]);
-    // The state slot is reserved on every row, so "On" never pushes the columns.
-    let mut state = row().w(40.0).gap(6.0).center_y();
-    if is_on {
-        state = state
-            .child(el().size(8.0, 8.0).radius(1.0).fill(crate::ui::switch_green()).a11y_hidden())
-            .child(text(tr("On")).font(LABEL).color(u.ink));
-    }
-    let chevron = row().w(24.0).center().child(
-        icon(&icons::CHEVRON_RIGHT, 14.0)
-            .color(u.muted)
-            .a11y_hidden(),
-    );
-    // Why the config is in this group leads; the author's note is on its page.
-    let note = if config.error {
+    let meta = dots(&[
+        config.author.clone(),
+        tr(config.source).to_string(),
+        short_date(&config.date),
+    ]);
+    // What it does for the player leads; the author's own note is on the config's page.
+    let trade = if config.error {
         tr("Could not update from GitHub. Showing the last saved version.").to_string()
     } else if !config.why.is_empty() {
         config.why.clone()
     } else {
         config.note.clone()
     };
-    let settings = match config.settings {
-        Some(count) => fill(tr("{} settings"), &[&count.to_string()]),
-        None => tr("Downloading").to_string(),
+    let update = is_on && update_for(s).is_some();
+    // The state slot is reserved on every row, so a state never pushes the columns.
+    let mut state = row().w(120.0).gap(6.0).center_y();
+    if is_on {
+        state = state
+            .child(
+                el().size(8.0, 8.0)
+                    .radius(1.0)
+                    .fill(if update { u.amber } else { crate::ui::switch_green() })
+                    .a11y_hidden(),
+            )
+            .child(
+                text(if update { tr("Update available") } else { tr("Applied") })
+                    .font(LABEL)
+                    .color(u.ink),
+            );
+    }
+    let busy = s.performance.write_job.is_running() || matches!(applied(s), Some(Applied::Foreign));
+    let apply_id = id.clone();
+    let action = if config.to_download {
+        let open_id = id.clone();
+        u.action_m(tr("Download"), ActionKind::Secondary)
+            .key(format!("perf-row-download-{id}"))
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| hosted::open(st, &open_id))
+    } else if update {
+        u.action_m(tr("Update"), ActionKind::Primary)
+            .key(format!("perf-row-update-{id}"))
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| ask_apply(st, &apply_id))
+    } else if is_on {
+        let open_id = id.clone();
+        u.action_m(tr("Details"), ActionKind::Ghost)
+            .key(format!("perf-row-details-{id}"))
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| open_row(st, &open_id, false))
+    } else {
+        u.action_m(tr("Apply"), ActionKind::Secondary)
+            .key(format!("perf-row-apply-{id}"))
+            .disabled(busy || config.settings.is_none())
+            .opacity(if busy || config.settings.is_none() { 0.45 } else { 1.0 })
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| ask_apply(st, &apply_id))
     };
-    row()
-        .key(format!("perf-row-{id}"))
-        .w_full()
-        .h(48.0)
-        .gap(16.0)
-        .center_y()
-        .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("button")
-        .label(format!("{}, {}", config.name, config.tier.label()))
-        .cursor(rune::Cursor::Pointer)
-        .on_press(move |st: &mut State| {
-            st.performance.open = Some(id.clone());
-            st.performance.show_all_ignored = false;
-        })
-        .child(
-            col()
-                .w(240.0)
-                .gap(0.0)
-                .child(name.h(20.0))
-                .child(text(meta).font(SMALL).color(u.muted).truncate()),
-        )
-        .child(
-            text(note)
-                .font(BODY)
-                // Quieter than the name, so the name leads the row.
-                .color(if config.error { u.amber } else { u.muted })
-                .grow(1.0)
-                .min_w(0.0)
-                .truncate(),
-        )
-        .child(
-            text(settings)
-                .font(SMALL_NUM)
-                .color(u.muted)
-                .w(96.0)
-                .align(rune::Align::End),
-        )
-        .child(state)
-        .child(chevron)
+    let compare_id = id.clone();
+    let compare = u
+        .icon_button(&icons::GIT_COMPARE, tr("Compare"))
+        .key(format!("perf-row-compare-{id}"))
+        .size(crate::ui::CONTROL_M, crate::ui::CONTROL_M)
+        .disabled(config.settings.is_none())
+        .opacity(if config.settings.is_none() { 0.0 } else { 1.0 })
+        .on_press(move |st: &mut State| compare::pick(st, &compare_id));
+    let to_download = config.to_download;
+    u.pressable(
+        row()
+            .key(format!("perf-row-{id}"))
+            .w_full()
+            .h(56.0)
+            .gap(16.0)
+            .center_y()
+            .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
+            .focusable(true)
+            .role("button")
+            .label(format!("{}, {}", config.name, tr(config.tier.label()))),
+    )
+    .on_press(move |st: &mut State| open_row(st, &id, to_download))
+    .child(
+        col()
+            .w(240.0)
+            .min_w(0.0)
+            .gap(2.0)
+            .child(name)
+            .child(text(meta).font(SMALL).color(u.muted).truncate()),
+    )
+    .child(
+        col()
+            .grow(1.0)
+            .min_w(0.0)
+            .gap(2.0)
+            .child(
+                text(trade)
+                    .font(BODY)
+                    .color(if config.error { u.amber } else { u.prose })
+                    .truncate(),
+            ),
+    )
+    .child(state)
+    .child(row().w(96.0).justify_end().child(action))
+    .child(compare)
+}
+
+/// Open the Apply confirm, unless a write runs or another tool's config is in the file.
+fn ask_apply(st: &mut State, id: &str) {
+    if st.performance.write_job.is_running() || matches!(applied(st), Some(Applied::Foreign)) {
+        return;
+    }
+    st.performance.dialog = Some(Dialog::Apply(id.to_string()));
 }
 
 /// A small squared tag beside a name: "Recommended", "Testing".
@@ -1389,97 +1511,6 @@ fn edit_button(u: &Ui, config: &Config) -> El {
     .on_press(move |st: &mut State| editor::open(st, &id))
 }
 
-/// GameBanana configs, downloaded or not, below the GitHub tiers.
-fn hosted_section(s: &State, u: &Ui) -> El {
-    let hosted: Vec<&deadlock_core::performance::ConfigDef> = catalog::CONFIGS
-        .iter()
-        .filter(|def| def.gamebanana.is_some())
-        .collect();
-    if hosted.is_empty() {
-        return el();
-    }
-    let on = applied_id(s);
-    let mut rows = col().w_full();
-    for def in hosted {
-        let cached = config(s, def.id).is_some();
-        let tier = config(s, def.id).map_or(def.tier, Config::tier);
-        let is_on = on.as_deref() == Some(def.id);
-        let id = def.id.to_string();
-        let state = if is_on {
-            row()
-                .w(88.0)
-                .gap(6.0)
-                .center_y()
-                .child(icon(&icons::CHECK, 14.0).color(u.accent).a11y_hidden())
-                .child(text(tr("On")).font(BODY_MED).color(u.ink))
-        } else {
-            row()
-                .w(88.0)
-                .center_y()
-                .child(
-                    text(if cached { tr("Downloaded") } else { tr("GameBanana") })
-                        .font(SMALL)
-                        .color(u.muted),
-                )
-        };
-        rows = rows.child(
-            row()
-                .key(format!("perf-hosted-row-{id}"))
-                .w_full()
-                // The same columns and height as the GitHub rows above, so both lists share
-                // one name column and one description edge.
-                .h(48.0)
-                .gap(16.0)
-                .center_y()
-                .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                .hover(u.hover)
-                .press(u.press_fill())
-                .focusable(true)
-                .role("button")
-                .label(format!("{}, {}", def.name, tier.label()))
-                .cursor(rune::Cursor::Pointer)
-                .on_press(move |st: &mut State| hosted::open(st, &id))
-                .child(
-                    col()
-                        .w(240.0)
-                        .gap(0.0)
-                        .child(text(def.name).font(BODY_MED).color(u.ink).truncate())
-                        .child(
-                            text(format!("{} · {}", def.author, tier.label()))
-                                .font(SMALL)
-                                .color(u.muted)
-                                .truncate(),
-                        ),
-                )
-                .child(
-                    text(def.note)
-                        .font(BODY)
-                        .color(u.muted)
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .truncate(),
-                )
-                .child(state),
-        );
-    }
-    col()
-        .w_full()
-        .child(
-            col()
-                .w_full()
-                .gap(2.0)
-                .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                .pb(8.0)
-                .child(text(tr("From GameBanana")).font(BODY_MED).color(u.ink))
-                .child(
-                    text(tr("Configs whose authors publish on GameBanana. Sigil downloads the file from its page and lets you pick the right one."))
-                        .font(SMALL)
-                        .color(u.muted),
-                ),
-        )
-        .child(rows)
-}
-
 // --- detail -----------------------------------------------------------------
 
 fn open_url(url: &str) {
@@ -1503,6 +1534,9 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         return Some(shell);
     }
     if let Some(shell) = custom::dialog(s, u) {
+        return Some(shell);
+    }
+    if let Some(shell) = compare::dialog(s, u) {
         return Some(shell);
     }
     let dialog = s.performance.dialog.clone()?;
@@ -1655,6 +1689,27 @@ pub use scenes::scene;
 mod release_tests {
     use super::*;
 
+    /// One list: a GameBanana config Sigil holds is listed once, in its group, and those it does
+    /// not hold yet each have one row that downloads.
+    #[test]
+    fn a_downloaded_gamebanana_config_is_listed_once() {
+        let mut st = State::default();
+        st.performance.catalog = Some(scenes::demo_catalog());
+        let mut rows = summaries(&st, st.performance.catalog.as_ref().unwrap());
+        let mut held = placeholder(catalog::config("gb-dyson").unwrap());
+        held.to_download = false;
+        held.settings = Some(12);
+        rows.push(held);
+        let rows = with_hosted(rows);
+        assert_eq!(rows.iter().filter(|row| row.id == "gb-dyson").count(), 1);
+        assert!(!rows.iter().find(|row| row.id == "gb-dyson").unwrap().to_download);
+        for def in catalog::CONFIGS.iter().filter(|def| def.gamebanana.is_some() && def.id != "gb-dyson") {
+            let row = rows.iter().find(|row| row.id == def.id).expect("listed");
+            assert!(row.to_download && row.source == "GameBanana");
+        }
+        assert!(rows.windows(2).all(|pair| pair[0].tier <= pair[1].tier));
+    }
+
     /// Leaving the page lets the parsed configs go, unless a load or a GitHub check would bring
     /// them back anyway; demo configs stay (nothing on disk to read them from).
     #[test]
@@ -1703,7 +1758,6 @@ mod release_tests {
             in_file: 0,
             reset: None,
             changes: Vec::new(),
-            checks: Vec::new(),
         };
         let on = |id: &str| Applied::Config {
             id: id.into(),

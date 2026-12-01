@@ -57,7 +57,15 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
                 }),
         );
     }
-    actions = actions.child(edit_button(u, config));
+    let compare_id = id.clone();
+    actions = actions
+        .child(
+            u.icon_action(&icons::GIT_COMPARE, tr("Compare"), ActionKind::Secondary)
+                .key("perf-detail-compare")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(move |st: &mut State| super::compare::pick(st, &compare_id)),
+        )
+        .child(edit_button(u, config));
     let changed = pending(s, config);
     let newer = is_on && update_for(s).is_some();
     let applied_now = is_on && !changed && !newer;
@@ -100,7 +108,7 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
             let blocked = st.performance.write_job.is_running()
                 || matches!(applied(st), Some(Applied::Foreign));
             if !blocked {
-                st.performance.dialog = Some(Dialog::Apply(apply_id.clone()));
+                super::ask_apply(st, &apply_id);
             }
         });
     }
@@ -145,14 +153,9 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
         .gap(24.0)
         .child(col().w_full().gap(4.0).child(back(u)).child(head));
     page = page.child(summary(u, config, &options));
-    // On: proof it is in the file and how to see it in the game, read from gameinfo.gi.
+    // On: what it changed, as a diff of the files on disk against stock.
     if is_on && let Some(status) = super::status(s) {
-        if let Some(check) = super::proof::check_in_game(u, &status.checks) {
-            page = page.child(check);
-        }
-        if let Some(list) = super::proof::changes(s, u, &status.changes) {
-            page = page.child(list);
-        }
+        page = page.child(super::compare::applied_diff(s, u, status));
     }
     if !config.body.section_ops.is_empty() {
         page = page.child(engine(u, config, &options));
@@ -168,7 +171,10 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
     if let Some(custom) = super::custom::detail_section(s, u, config) {
         page = page.child(custom);
     }
-    page.child(left_out(s, u, config)).child(source(u, config))
+    if let Some(out) = left_out(u, config) {
+        page = page.child(out);
+    }
+    page.child(source(u, config))
 }
 
 fn section_head(u: &Ui, title: &str, line: &str, trailing: Option<El>) -> El {
@@ -254,7 +260,6 @@ fn summary(u: &Ui, config: &Config, options: &Options) -> El {
         .switchable()
         .filter(|opt| options.opt_ins.contains(&opt.key))
         .count();
-    let left_out = config.body.held.len() + config.ignored.len();
     let first = std::cell::Cell::new(true);
     let stat = |value: String, label: &str| {
         let mut c = col()
@@ -272,14 +277,7 @@ fn summary(u: &Ui, config: &Config, options: &Options) -> El {
     col()
         .w_full()
         .gap(12.0)
-        .child(text(config.def.note).font(BODY).color(u.prose).wrap().max_w(640.0))
-        .child(
-            text(format!("{}: {}", tr(config.tier().label()), config.quality().line()))
-                .font(SMALL)
-                .color(u.muted)
-                .wrap()
-                .max_w(640.0),
-        )
+        .child(text(config.quality().line()).font(BODY).color(u.prose).wrap().max_w(640.0))
         .child(
             row()
                 .w_full()
@@ -301,15 +299,6 @@ fn summary(u: &Ui, config: &Config, options: &Options) -> El {
                     format!("{on_switches} of {}", config.switchable().count()),
                     tr("Author switches on"),
                 ))
-                .child(stat(left_out.to_string(), tr("Left out"))),
-        )
-        .child(
-            text(fill(
-                tr("Applying writes {} settings to gameinfo.gi. Turn off puts every stock value back."),
-                &[&config.setting_count(options).to_string()],
-            ))
-            .font(SMALL)
-            .color(u.muted),
         )
 }
 
@@ -628,124 +617,38 @@ fn capitalize(value: &str) -> String {
 }
 
 /// What the author sets that Sigil does not write, and why.
-fn left_out(s: &State, u: &Ui, config: &Config) -> El {
-    let mut rows = col().w_full().border_sides([1.0, 0.0, 0.0, 0.0], u.hair);
-    let line = |key: String, reason: String, code: bool| {
-        row()
-            .w_full()
-            .min_h(44.0)
-            .py(10.0)
-            .gap(16.0)
-            .items_start()
-            .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-            .child(
-                text(key)
-                    .font(if code { MONO } else { BODY })
-                    .color(u.ink)
-                    .w(300.0)
-                    .truncate(),
-            )
-            .child(
-                text(reason)
-                    .font(SMALL)
-                    .color(u.muted)
-                    .grow(1.0)
-                    .min_w(0.0)
-                    .wrap(),
-            )
-    };
-    let mut any = false;
-    if !config.ignored.is_empty() {
-        any = true;
-        let limit = if s.performance.show_all_ignored {
-            config.ignored.len()
-        } else {
-            6
-        };
-        let shown: Vec<&str> = config
-            .ignored
-            .iter()
-            .take(limit)
-            .map(String::as_str)
-            .collect();
-        let more = config.ignored.len().saturating_sub(shown.len());
-        let mut names = col().w(300.0).gap(4.0);
-        for name in shown {
-            names = names.child(text(name.to_string()).font(MONO).color(u.ink).truncate());
-        }
-        if more > 0 {
-            names = names.child(
-                text(fill(tr("Show {} more"), &[&more.to_string()]))
-                    .font(SMALL)
-                    .color(u.muted)
-                    .key("perf-ignored-more")
-                    .role("button")
-                    .focusable(true)
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(|st: &mut State| st.performance.show_all_ignored = true),
-            );
-        }
-        rows = rows.child(
-            row()
-                .w_full()
-                .py(10.0)
-                .gap(16.0)
-                .items_start()
-                .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                .child(names)
-                .child(
-                    text(format!(
-                        "{} setting{} the game no longer reads from gameinfo.gi. Writing {} would do nothing.",
-                        config.ignored.len(),
-                        if config.ignored.len() == 1 { "" } else { "s" },
-                        if config.ignored.len() == 1 { "it" } else { "them" }
-                    ))
-                    .font(SMALL)
-                    .color(u.muted)
-                    .grow(1.0)
-                    .min_w(0.0)
-                    .wrap(),
-                ),
-        );
+/// What Sigil does not write, with the reason: a short list, absent when there is none.
+fn left_out(u: &Ui, config: &Config) -> Option<El> {
+    if config.body.held.is_empty() {
+        return None;
     }
+    let mut rows = col().w_full().border_sides([1.0, 0.0, 0.0, 0.0], u.hair);
     for held in &config.body.held {
-        any = true;
         let key = if held.place.ends_with("setting") || held.place.ends_with("settings") {
             format!("{} section, {}", held.key, held.place)
         } else {
             held.key.clone()
         };
-        rows = rows.child(line(key, held.reason.clone(), true));
+        rows = rows.child(
+            row()
+                .w_full()
+                .min_h(36.0)
+                .py(8.0)
+                .gap(16.0)
+                .items_start()
+                .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
+                .child(text(key).font(MONO).color(u.ink).w(300.0).truncate())
+                .child(
+                    text(held.reason.clone())
+                        .font(SMALL)
+                        .color(u.muted)
+                        .grow(1.0)
+                        .min_w(0.0)
+                        .wrap(),
+                ),
+        );
     }
-    if !config.unknown.is_empty() {
-        any = true;
-        rows = rows.child(line(
-            format!("{} unlisted settings", config.unknown.len()),
-            tr("Not in the game's current list of settings. They are written as the author ships them, but may do nothing.").into(),
-            false,
-        ));
-    }
-    if !any {
-        rows = rows.child(line(
-            tr("Nothing").into(),
-            tr("Every setting in this config is applied.").into(),
-            false,
-        ));
-    }
-    let line = if s
-        .performance
-        .catalog
-        .as_ref()
-        .is_some_and(|c| c.game_convars)
-    {
-        tr("Checked against Valve's list of settings for the current game build.")
-    } else {
-        tr("Valve's list of settings is not downloaded yet, so settings the game ignores are not marked.")
-    };
-    col()
-        .w_full()
-        .child(section_head(u, tr("Left out"), line, None))
-        .child(rows)
+    Some(col().w_full().child(section_head(u, tr("Left out"), "", None)).child(rows))
 }
 
 fn source(u: &Ui, config: &Config) -> El {

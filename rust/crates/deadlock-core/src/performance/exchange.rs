@@ -87,9 +87,6 @@ pub fn effective(config: &Config, options: &Options) -> Vec<(String, String)> {
         }
     }
     for (key, value) in &options.edits {
-        if config.convar_state(key) == super::ConvarState::Ignored {
-            continue;
-        }
         push(key, value);
     }
     out

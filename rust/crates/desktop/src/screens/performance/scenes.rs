@@ -80,37 +80,58 @@ pub fn scene(s: &mut State, name: &str) {
             options.opt_ins.remove("citadel_camera_hero_fov");
             s.performance.options.insert("optilock-fps".into(), options);
         }
-        // The applied config's page with what the file holds and the console check.
-        "performance-proof" => {
-            use deadlock_core::performance::in_file::{Area, Check, FileChange};
+        // The applied config's page with its diff from stock.
+        "performance-changes" => {
+            use deadlock_core::performance::in_file::FileChange;
             on(s, "optilock-fps");
             s.performance.open = Some("optilock-fps".to_string());
-            let change = |key: &str, stock: &str, now: &str, clamped: Option<f64>, menu: bool| FileChange {
-                section: "ConVars".into(),
+            let change = |section: &str, key: &str, stock: Option<&str>, now: Option<&str>| FileChange {
+                section: section.into(),
                 key: key.into(),
-                stock: Some(stock.into()),
-                now: Some(now.into()),
-                area: Area::of(key),
-                clamped,
-                menu,
+                stock: stock.map(str::to_string),
+                now: now.map(str::to_string),
             };
             if let Some(Ok(status)) = &mut s.performance.status {
                 status.changes = vec![
-                    change("r_farz", "-1", "12000", None, false),
-                    change("sc_screen_size_lod_scale_override", "-1", "0.10", None, false),
-                    change("r_texture_stream_max_resolution", "2147483647", "64", Some(512.0), false),
-                    change("r_texture_stream_mip_bias", "0", "3", None, true),
-                    change("lb_dynamic_shadow_resolution_base", "1024", "256", None, false),
-                    change("fog_enable", "true", "false", None, false),
-                    change("r_particle_max_detail_level", "3", "0", None, true),
+                    change("ConVars", "r_farz", Some("-1"), Some("12000")),
+                    change("ConVars", "sc_screen_size_lod_scale_override", Some("-1"), Some("0.10")),
+                    change("ConVars", "r_texture_stream_max_resolution", Some("2147483647"), Some("64")),
+                    change("ConVars", "lb_dynamic_shadow_resolution_base", Some("1024"), Some("256")),
+                    change("ConVars", "fog_enable", Some("true"), Some("false")),
+                    change("ConVars", "citadel_trooper_glow_disabled", None, Some("1")),
+                    change("RenderSystem", "VulkanDefrag", Some("1"), None),
                 ];
-                status.checks = vec![
-                    Check { key: "r_farz".into(), expected: "12000".into() },
-                    Check { key: "fog_enable".into(), expected: "false".into() },
-                ];
+                status.video_path = Some(PathBuf::from("/Steam/userdata/1/1422450/local/cfg/video.txt"));
+                status.video_kept = 2;
+                status.video = Some(deadlock_core::performance::video::VideoRecord {
+                    config: "optilock-fps".into(),
+                    file: "video.txt".into(),
+                    path: PathBuf::from("/Steam/userdata/1/1422450/local/cfg/video.txt"),
+                    original: [
+                        ("r_citadel_shadow_quality".to_string(), Some("2".to_string())),
+                        ("r_particle_max_detail_level".to_string(), Some("3".to_string())),
+                    ]
+                    .into_iter()
+                    .collect(),
+                    written: [
+                        ("r_citadel_shadow_quality".to_string(), "0".to_string()),
+                        ("r_particle_max_detail_level".to_string(), "0".to_string()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                });
             }
-            s.performance.open_areas.insert(Area::DrawDistance.label());
-            s.performance.open_areas.insert(Area::Textures.label());
+        }
+        "performance-compare-pick" => {
+            on(s, "optilock-fps");
+            super::compare::pick(s, "sqooky");
+        }
+        "performance-compare" => {
+            on(s, "optilock-fps");
+            s.performance.compare = Some(super::compare::Compare {
+                a: "optilock-fps".into(),
+                b: Some(super::compare::Side::Config("optilock-potato".into())),
+            });
         }
         "performance-offline" => {
             s.performance.fetch = Fetch::Failed("GitHub could not be reached.".into());

@@ -162,12 +162,8 @@ fn convar_list_marks_ignored_and_unknown() {
     let config = config("sqooky", &upstream());
     assert_eq!(config.convar_state("r_shadows"), ConvarState::Ignored);
     assert_eq!(config.convar_state("r_ssao"), ConvarState::Read);
-    assert!(config.body_convars().all(|(key, _)| key != "r_shadows"));
-    let patched = apply_text(STOCK, &config, &config.default_options()).unwrap();
-    assert!(
-        !patched.text.contains("r_shadows"),
-        "ignored convars are not written"
-    );
+    // Still listed as one the game may ignore, and written as the author wrote it (DMM does).
+    assert!(config.body_convars().any(|(key, _)| key == "r_shadows"));
 }
 
 #[test]
@@ -1261,43 +1257,55 @@ fn video_txt_read_only_is_refused_and_an_earlier_configs_values_stay_recorded() 
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-// --- what the file holds: the change list and the in-game check --------------------------------
+// --- what the file holds, and the DMM behaviour -------------------------------------------------
 
-/// A convar list shaped like Valve's, with the flags the check reads.
-fn game_with_flags() -> GameConvars {
+/// A convar list shaped like Valve's: flags, ranges and descriptions.
+fn game_with_help() -> GameConvars {
     GameConvars::parse(concat!(
-        "r_ssao true (clientdll)\n\tAmbient occlusion.\n",
-        "r_shadows true (cheat gameinfo_cannot_override)\n\tShadows.\n",
-        "cl_phys_timescale 1 (min: 0.5, max: 1, developmentonly clientdll)\n\t<no description>\n",
-        "host_timescale 1 (replicated cheat)\n\t<no description>\n",
+        "r_ssao true (clientdll)\n\tEnable ambient occlusion. Costs a little.\n",
+        "r_shadows true (cheat gameinfo_cannot_override)\n\t<no description>\n",
+        "cl_phys_timescale 1 (min: 0.5, max: 1, developmentonly clientdll)\n\tscale of physics time. used by props\n",
         "citadel_trooper_glow_disabled false (clientdll archive)\n\t<no description>\n",
         "citadel_camera_hero_fov 90 (clientdll)\n\t<no description>\n",
         "citadel_hideout_enable_testing_tools false (clientdll)\n\t<no description>\n",
         "sv_lagcomp_filterbyviewangle false (gamedll)\n\t<no description>\n",
-        "r_farz -1 (clientdll cheat)\n\t<no description>\n",
-        "ai_autoselect_class \"\" (developmentonly gamedll defensive)\n\t<no description>\n",
+        "r_farz -1 (clientdll cheat)\n\tOverride the far clipping plane.\n",
     ))
 }
 
+/// The tooltip is Valve's own description (first sentence, sentence case) with the default and
+/// range; a convar Valve left undescribed gets none, not an invented one.
 #[test]
-fn the_convar_list_keeps_defaults_ranges_and_console_flags() {
-    let game = game_with_flags();
-    let fps = game.info("cl_phys_timescale").unwrap();
-    assert_eq!((fps.default.as_str(), fps.min, fps.max, fps.console_hidden), ("1", Some(0.5), Some(1.0), true));
-    assert_eq!(fps.clamped("0.1"), Some(0.5));
-    assert_eq!(fps.clamped("0.7"), None);
-    assert!(game.info("citadel_trooper_glow_disabled").unwrap().archive);
-    assert_eq!(game.info("ai_autoselect_class").unwrap().default, "");
-    assert_eq!(game.state("r_shadows"), ConvarState::Ignored);
-    assert_eq!(game.state("r_farz"), ConvarState::Read);
+fn tooltips_come_from_valves_descriptions_only() {
+    let game = game_with_help();
+    assert_eq!(
+        game.info("r_ssao").unwrap().tooltip().as_deref(),
+        Some("Enable ambient occlusion. Default true.")
+    );
+    assert_eq!(
+        game.info("cl_phys_timescale").unwrap().tooltip().as_deref(),
+        Some("Scale of physics time. Default 1. Range 0.5 to 1.")
+    );
+    assert_eq!(game.info("r_shadows").unwrap().tooltip(), None);
+    assert_eq!(game.info("citadel_camera_hero_fov").unwrap().tooltip(), None);
 }
 
-/// Every line the apply tagged is listed with the value before and after, read from the file:
-/// Valve's own line for an edit, the game's default for an added convar, the section for an
-/// engine edit; the count matches the lines in the file.
+/// As Deadlock Mod Manager does, a convar Valve flags `gameinfo_cannot_override` is written as
+/// the author wrote it.
 #[test]
-fn what_a_config_changed_is_read_from_the_file() {
-    let game = game_with_flags();
+fn convars_valve_flags_are_written_like_dmm() {
+    let config = config("sqooky", &upstream());
+    assert_eq!(config.convar_state("r_shadows"), ConvarState::Ignored);
+    let text = apply_text(STOCK, &config, &config.default_options()).unwrap().text;
+    assert_eq!(convar_values(&text).get("r_shadows").map(String::as_str), Some("0"));
+}
+
+/// The diff of an applied file: each setting as `-name stock` and `+name new`, read from the
+/// file; an added setting shows the game's default as its old line, an engine edit its section,
+/// a commented-out line only its `-`. Stock has no diff.
+#[test]
+fn the_applied_diff_is_read_from_the_file() {
+    let game = game_with_help();
     let config = Config::from_texts(
         catalog::config("sqooky").unwrap(),
         &meta("sqooky"),
@@ -1309,51 +1317,116 @@ fn what_a_config_changed_is_read_from_the_file() {
     let text = apply_text(STOCK, &config, &all_switches(&config)).unwrap().text;
     let changes = in_file::changes(&text, Some(&game));
     assert_eq!(changes.len(), settings_in_file(&text));
-    let find = |key: &str| changes.iter().find(|c| c.key == key).unwrap_or_else(|| panic!("{key}"));
-    let lag = find("sv_lagcomp_filterbyviewangle");
-    assert_eq!((lag.section.as_str(), lag.stock.as_deref(), lag.now.as_deref()), ("ConVars", Some("false"), Some("true")));
-    assert_eq!(lag.area, in_file::Area::Network);
-    let farz = find("r_farz");
-    assert_eq!((farz.stock.as_deref(), farz.now.as_deref()), (Some("-1"), Some("4000")));
-    assert_eq!(farz.area, in_file::Area::DrawDistance);
-    let ssao = find("r_ssao");
-    assert!(ssao.menu, "the settings menu sets ambient occlusion too");
-    let pool = find("IndexBufferPoolSizeMB");
-    assert_eq!((pool.section.as_str(), pool.stock.as_deref(), pool.now.as_deref()), ("RenderSystem", Some("32"), Some("16")));
-    assert_eq!(pool.area, in_file::Area::Engine);
-    let defrag = find("VulkanDefrag");
-    assert_eq!((defrag.stock.as_deref(), defrag.now.as_deref()), (Some("1"), None));
-    let added = find("NewPoolKey");
-    assert_eq!((added.stock.as_deref(), added.now.as_deref()), (None, Some("7")));
-    // The game refuses r_shadows from gameinfo.gi, so it was never written.
-    assert!(changes.iter().all(|c| c.key != "r_shadows"));
-    // Stock: nothing.
+    let lines = in_file::diff(&changes);
+    let has = |line: in_file::DiffLine| lines.contains(&line);
+    use in_file::DiffLine::{Added, Removed};
+    assert!(has(Removed("sv_lagcomp_filterbyviewangle false".into())));
+    assert!(has(Added("sv_lagcomp_filterbyviewangle true".into())));
+    assert!(has(Removed("r_farz -1".into())) && has(Added("r_farz 4000".into())));
+    assert!(has(Removed("RenderSystem/IndexBufferPoolSizeMB 32".into())));
+    assert!(has(Added("RenderSystem/IndexBufferPoolSizeMB 16".into())));
+    assert!(has(Removed("RenderSystem/VulkanDefrag 1".into())));
+    assert!(!lines.iter().any(|l| matches!(l, Added(t) if t.starts_with("RenderSystem/VulkanDefrag"))));
+    assert!(has(Added("RenderSystem/NewPoolKey 7".into())));
+    let (plus, minus) = in_file::stat(&lines);
+    assert_eq!(plus + minus, lines.len());
     assert!(in_file::changes(STOCK, Some(&game)).is_empty());
 }
 
-/// The console check picks only convars a release console shows, the game reads from
-/// gameinfo.gi, nothing loads over (no saved `archive` value, no settings menu value) and the
-/// config moved off the default; draw distance first.
+/// Compare: a setting only A sets is a `-`, only B a `+`, a different value both, an equal one
+/// nothing.
 #[test]
-fn the_console_check_picks_values_nothing_else_overrides() {
-    let game = game_with_flags();
-    let config = Config::from_texts(
-        catalog::config("sqooky").unwrap(),
-        &meta("sqooky"),
-        &generate::parse(STOCK),
-        &potato_upstream(),
-        &[],
-        Some(&game),
+fn compare_is_a_diff_from_a_to_b() {
+    let change = |key: &str, now: &str| in_file::FileChange {
+        section: "ConVars".into(),
+        key: key.into(),
+        stock: None,
+        now: Some(now.into()),
+    };
+    let a = vec![change("r_farz", "6000"), change("fog_enable", "0"), change("only_a", "1")];
+    let b = vec![change("r_farz", "12000"), change("fog_enable", "false"), change("only_b", "2")];
+    use in_file::DiffLine::{Added, Removed};
+    assert_eq!(
+        in_file::compare(&a, &b),
+        vec![
+            Removed("r_farz 6000".into()),
+            Added("r_farz 12000".into()),
+            Removed("only_a 1".into()),
+            Added("only_b 2".into()),
+        ]
     );
-    let text = apply_text(STOCK, &config, &all_switches(&config)).unwrap().text;
-    let checks = in_file::checks(&in_file::changes(&text, Some(&game)), &game);
-    let keys: Vec<&str> = checks.iter().map(|c| c.key.as_str()).collect();
-    assert_eq!(keys.first(), Some(&"r_farz"));
-    assert_eq!(checks[0].expected, "4000");
-    for left_out in ["r_ssao", "cl_phys_timescale", "citadel_trooper_glow_disabled", "r_shadows"] {
-        assert!(!keys.contains(&left_out), "{left_out}: {keys:?}");
-    }
-    assert!(keys.len() <= 3);
+}
+
+/// Seed a data folder the way a GameBanana download does, so `load` finds the config.
+fn cached_hosted(data: &std::path::Path, video: Option<&str>) {
+    let meta = CachedConfig {
+        id: "gb-hanturaya-competitive".into(),
+        version: "competitive.zip".into(),
+        commit: "gb1712001".into(),
+        date: "2026-11-03".into(),
+        path: "gameinfo.gi".into(),
+        blob: String::new(),
+        videos: video.map(|_| ("video.txt".to_string(), String::new())).into_iter().collect(),
+    };
+    let videos: Vec<(String, String)> =
+        video.map(|text| ("video.txt".to_string(), text.to_string())).into_iter().collect();
+    fetch::store_hosted(data, &meta, &potato_upstream(), &videos, Some(STOCK)).unwrap();
+}
+
+/// Apply writes video.txt by default, as Deadlock Mod Manager does, and Turn off puts both
+/// files back.
+#[test]
+fn apply_writes_video_txt_and_turn_off_restores_both() {
+    let (root, data) = fake_install("apply-video");
+    let player_video = root.join("video.txt");
+    std::fs::write(&player_video, VIDEO).unwrap();
+    cached_hosted(&data, Some("\"config\"\n{\n\t\"setting.r_citadel_antialiasing\"\t\t\"0\"\n}\n"));
+    let catalog = load(&data);
+    let config = catalog.get("gb-hanturaya-competitive").expect("cached");
+    assert_eq!(config.videos.len(), 1);
+    let options = config.default_options();
+    let (report, video) =
+        apply_config(&root, &data, config, &options, Some(&player_video), "t").unwrap();
+    assert!(report.in_file > 0);
+    assert_eq!(video.unwrap().unwrap(), 1);
+    assert!(std::fs::read_to_string(&player_video).unwrap().contains("antialiasing\"\t\t\"0\""));
+    assert!(turn_off(&root, &data).unwrap());
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK);
+    assert_eq!(std::fs::read_to_string(&player_video).unwrap(), VIDEO);
+    assert!(read_record(&data).is_none());
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// A game update puts Valve's gameinfo.gi back: the config goes back on by itself with the
+/// same switches and the player's edits, once; Turn off stops it.
+#[test]
+fn a_reset_is_applied_again_by_itself() {
+    let (root, data) = fake_install("reapply");
+    cached_hosted(&data, None);
+    let catalog = load(&data);
+    let config = catalog.get("gb-hanturaya-competitive").expect("cached").clone();
+    let mut options = config.default_options();
+    options.engine = false;
+    let mut saved = edits::load(&data);
+    saved.set(config.id(), "r_ssao", Some("0"), "1");
+    edits::save(&data, &saved).unwrap();
+    options.edits = saved.for_config(config.id()).values.clone();
+    apply_and_check(&root, &data, &config, &options, "t1").unwrap();
+    let applied_text = std::fs::read_to_string(gameinfo_path(&root)).unwrap();
+    assert_eq!(reapply_after_reset(&root, &data, "t2").unwrap(), None, "nothing to do");
+    std::fs::write(gameinfo_path(&root), STOCK).unwrap();
+    assert_eq!(
+        reapply_after_reset(&root, &data, "t3").unwrap().as_deref(),
+        Some("Hanturaya's competitive")
+    );
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), applied_text);
+    assert_eq!(reapply_after_reset(&root, &data, "t4").unwrap(), None);
+    turn_off(&root, &data).unwrap();
+    assert_eq!(reapply_after_reset(&root, &data, "t5").unwrap(), None, "off stays off");
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK);
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
 }
 
 /// Deadlock Mod Manager never writes `r_render_portals` (off, it breaks Doorman's door); boot's

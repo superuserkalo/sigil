@@ -1,77 +1,11 @@
 //! What a config changed, read from `gameinfo.gi` itself: every line Sigil's markers tag, with
-//! the value before and the value now, and a few settings a player can check in the game's
-//! console to see the config is in effect.
-//!
-//! Read from the file, not from what Sigil meant to write, so it shows what the game will read.
+//! the value before and the value now. The page shows it as a diff; Compare uses the same list
+//! for what a config would write.
 
 use super::{GameConvars, MARKER, entry_key, match_entry_line, strip_comment};
 
-/// The part of the game a setting changes, for grouping a long list.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Area {
-    DrawDistance,
-    Shadows,
-    Lighting,
-    Textures,
-    Effects,
-    Network,
-    Engine,
-    Other,
-}
-
-impl Area {
-    pub const ALL: [Area; 8] = [
-        Area::DrawDistance,
-        Area::Shadows,
-        Area::Lighting,
-        Area::Textures,
-        Area::Effects,
-        Area::Network,
-        Area::Engine,
-        Area::Other,
-    ];
-
-    pub fn label(self) -> &'static str {
-        match self {
-            Area::DrawDistance => "Draw distance and detail",
-            Area::Shadows => "Shadows",
-            Area::Lighting => "Lighting, fog and post-processing",
-            Area::Textures => "Textures",
-            Area::Effects => "Particles, decals and physics",
-            Area::Network => "Network",
-            Area::Engine => "Engine sections",
-            Area::Other => "Other",
-        }
-    }
-
-    /// The area a convar belongs to, from words in its name. Order matters: `csm_` shadows
-    /// before lighting, `texture` before `lod`.
-    pub fn of(key: &str) -> Area {
-        let k = key.to_ascii_lowercase();
-        let any = |words: &[&str]| words.iter().any(|w| k.contains(w));
-        if any(&["shadow", "csm_", "sparseshadow"]) {
-            Area::Shadows
-        } else if any(&["texture", "mip", "rtx_"]) {
-            Area::Textures
-        } else if any(&["farz", "lod", "fade", "cull", "draw_distance", "drawdistance"]) {
-            Area::DrawDistance
-        } else if any(&[
-            "light", "fog", "ssao", "bloom", "tonemap", "postprocess", "colorcorrection", "sun",
-            "exposure", "reflect", "gpu_preview",
-        ]) {
-            Area::Lighting
-        } else if any(&["particle", "decal", "ragdoll", "phys", "impact", "cable", "wind", "gib"]) {
-            Area::Effects
-        } else if any(&["rate", "interp", "net_", "cl_lagcomp", "sv_lagcomp", "cl_updaterate", "cl_cmdrate"]) {
-            Area::Network
-        } else {
-            Area::Other
-        }
-    }
-}
-
 /// One setting Sigil's config holds in the file.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FileChange {
     /// `ConVars`, or the engine section path such as `RenderSystem`.
     pub section: String,
@@ -81,12 +15,17 @@ pub struct FileChange {
     pub stock: Option<String>,
     /// The value the file holds now; `None` when Sigil commented Valve's line out.
     pub now: Option<String>,
-    pub area: Area,
-    /// The value the game keeps instead, when `now` is outside the range Valve's list gives.
-    pub clamped: Option<f64>,
-    /// The in-game settings menu also sets this (in `video.txt`, read after `gameinfo.gi`), so
-    /// the menu's value is the one the game uses.
-    pub menu: bool,
+}
+
+impl FileChange {
+    /// The name a diff line shows: the key, or `Section/key` outside ConVars.
+    pub fn name(&self) -> String {
+        if self.section == "ConVars" {
+            self.key.clone()
+        } else {
+            format!("{}/{}", self.section, self.key)
+        }
+    }
 }
 
 /// Every line Sigil's performance config tagged in `text`, in file order.
@@ -109,12 +48,12 @@ pub fn changes(text: &str, game: Option<&GameConvars>) -> Vec<FileChange> {
             };
             if let Some(at) = line.find(&removed) {
                 if let Some((key, value)) = entry(&line[at + removed.len()..]) {
-                    out.push(change(section, key, Some(value), None, game));
+                    out.push(FileChange { section, key, stock: Some(value), now: None });
                 }
             } else if let Some(at) = line.find(&was) {
                 let before = line[at + was.len()..].trim().trim_matches('"').to_string();
                 if let Some((key, value)) = entry(code) {
-                    out.push(change(section, key, Some(before), Some(value), game));
+                    out.push(FileChange { section, key, stock: Some(before), now: Some(value) });
                 }
             } else if line.contains(&added)
                 && let Some((key, value)) = entry(code)
@@ -122,7 +61,7 @@ pub fn changes(text: &str, game: Option<&GameConvars>) -> Vec<FileChange> {
                 let stock = (section == "ConVars")
                     .then(|| game.and_then(|g| g.info(&key)).map(|info| info.default.clone()))
                     .flatten();
-                out.push(change(section, key, stock, Some(value), game));
+                out.push(FileChange { section, key, stock, now: Some(value) });
             }
         }
         // Track the section path: `Name` then `{` on its own line, or `Name {`.
@@ -150,58 +89,95 @@ pub fn changes(text: &str, game: Option<&GameConvars>) -> Vec<FileChange> {
     out
 }
 
-fn change(section: String, key: String, stock: Option<String>, now: Option<String>, game: Option<&GameConvars>) -> FileChange {
-    let convar = section == "ConVars";
-    let clamped = convar
-        .then(|| game.and_then(|g| g.info(&key)).zip(now.as_deref()))
-        .flatten()
-        .and_then(|(info, value)| info.clamped(value));
-    FileChange {
-        area: area_in(&section, &key),
-        menu: convar && super::video::label(&key).is_some(),
-        clamped,
-        section,
-        key,
-        stock,
-        now,
+/// What `config` with `options` would write, as the same list the file gives once it is on:
+/// each ConVar with the value the game has before (Valve's file when `stock` holds the key, else
+/// the game's default from `game`), then the engine section edits.
+pub fn preview(
+    config: &super::Config,
+    options: &super::Options,
+    stock: Option<&std::collections::BTreeMap<String, String>>,
+    game: Option<&GameConvars>,
+) -> Vec<FileChange> {
+    let mut out = Vec::new();
+    for (key, value) in super::exchange::effective(config, options) {
+        let before = stock
+            .and_then(|values| values.get(&key).cloned())
+            .or_else(|| game.and_then(|g| g.info(&key)).map(|info| info.default.clone()));
+        out.push(FileChange { section: "ConVars".into(), key, stock: before, now: Some(value) });
     }
+    if options.engine {
+        for op in &config.body.section_ops {
+            let now = if op.remove { None } else { op.value.clone() };
+            out.push(FileChange { section: op.path.join("/"), key: op.key.clone(), stock: None, now });
+        }
+    }
+    out
 }
 
-fn area_in(section: &str, key: &str) -> Area {
-    if section == "ConVars" { Area::of(key) } else { Area::Engine }
-}
-
-/// A setting to look up in the game's console, with the value the file sets.
+/// One line of a diff: removed (`-`) or added (`+`), with its text.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Check {
-    pub key: String,
-    pub expected: String,
+pub enum DiffLine {
+    Removed(String),
+    Added(String),
 }
 
-/// Up to three ConVars the player can type in the console to see the config is in effect:
-/// written by the config with a value other than the game's default, known to the game, read
-/// from `gameinfo.gi`, visible to a release build's console (not `developmentonly` or
-/// `hidden`), not saved by the game itself (`archive` values load after `gameinfo.gi`), and not
-/// one the settings menu writes to `video.txt` (which also loads after it). Plain names a player
-/// can recognise go first.
-pub fn checks(changes: &[FileChange], game: &GameConvars) -> Vec<Check> {
-    const FIRST: &[&str] = &["r_farz", "fog_enable", "cl_ragdoll_limit", "r_particle_max_draw_distance"];
-    let mut picks: Vec<(usize, Check)> = changes
-        .iter()
-        .filter(|change| change.section == "ConVars")
-        .filter_map(|change| {
-            let now = change.now.clone()?;
-            let info = game.info(&change.key)?;
-            if info.blocked || info.console_hidden || info.archive || super::video::label(&change.key).is_some() {
-                return None;
-            }
-            if super::normalize_value(&now) == super::normalize_value(&info.default) {
-                return None;
-            }
-            let rank = FIRST.iter().position(|k| *k == change.key).unwrap_or(FIRST.len());
-            Some((rank, Check { key: change.key.clone(), expected: now }))
-        })
-        .collect();
-    picks.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.key.cmp(&b.1.key)));
-    picks.into_iter().take(3).map(|(_, check)| check).collect()
+/// A file's diff from stock: `-name old` and `+name new` per setting, in order. A setting that
+/// was not set before has only its `+` line; one commented out has only its `-` line.
+pub fn diff(changes: &[FileChange]) -> Vec<DiffLine> {
+    let mut out = Vec::new();
+    for change in changes {
+        let name = change.name();
+        if let Some(old) = &change.stock {
+            out.push(DiffLine::Removed(format!("{name} {old}")));
+        }
+        if let Some(new) = &change.now {
+            out.push(DiffLine::Added(format!("{name} {new}")));
+        }
+    }
+    out
+}
+
+/// The diff from side `a` to side `b`: a setting only `a` sets is removed, one only `b` sets is
+/// added, one both set differently is both, one both set the same is left out.
+pub fn compare(a: &[FileChange], b: &[FileChange]) -> Vec<DiffLine> {
+    use std::collections::BTreeMap;
+    let value = |c: &FileChange| c.now.clone().unwrap_or_else(|| "(commented out)".into());
+    let mut rows: BTreeMap<String, (Option<String>, Option<String>)> = BTreeMap::new();
+    let mut order = Vec::new();
+    for c in a {
+        let name = c.name();
+        if !rows.contains_key(&name) {
+            order.push(name.clone());
+        }
+        rows.entry(name).or_default().0 = Some(value(c));
+    }
+    for c in b {
+        let name = c.name();
+        if !rows.contains_key(&name) {
+            order.push(name.clone());
+        }
+        rows.entry(name).or_default().1 = Some(value(c));
+    }
+    let mut out = Vec::new();
+    for name in order {
+        let (left, right) = &rows[&name];
+        if let (Some(l), Some(r)) = (left, right)
+            && super::normalize_value(l) == super::normalize_value(r)
+        {
+            continue;
+        }
+        if let Some(l) = left {
+            out.push(DiffLine::Removed(format!("{name} {l}")));
+        }
+        if let Some(r) = right {
+            out.push(DiffLine::Added(format!("{name} {r}")));
+        }
+    }
+    out
+}
+
+/// `+N -M` for a diff.
+pub fn stat(lines: &[DiffLine]) -> (usize, usize) {
+    let added = lines.iter().filter(|line| matches!(line, DiffLine::Added(_))).count();
+    (added, lines.len() - added)
 }

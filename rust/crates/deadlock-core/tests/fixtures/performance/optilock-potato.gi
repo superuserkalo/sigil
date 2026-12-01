@@ -474,6 +474,7 @@ GameInfo
         r_ssao                          "0" // sigil-perf added
         r_farz                          "4000" // sigil-perf added
         cl_particle_fallback_multiplier "5" // sigil-perf added
+        r_shadows                       "0" // sigil-perf added
         cl_phys_timescale               "1" // sigil-perf added
         citadel_trooper_glow_disabled   "1" // sigil-perf added
         citadel_camera_hero_fov         "95" // sigil-perf added
