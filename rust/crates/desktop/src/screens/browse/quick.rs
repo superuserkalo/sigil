@@ -73,6 +73,8 @@ pub struct Entry {
     pub switched: Option<(String, std::time::Instant)>,
     /// A pack install's own choice: land on (true) or off (false) instead of the setting.
     land_on: Option<bool>,
+    /// The slots a finished install or update wrote, so Done lasts only while one is there.
+    landed: Vec<u16>,
 }
 
 impl Entry {
@@ -95,6 +97,7 @@ impl Entry {
             cancelled: false,
             switched: None,
             land_on: None,
+            landed: Vec::new(),
         }
     }
 
@@ -224,7 +227,10 @@ pub fn button(s: &State, id: u64) -> Button {
             Step::Paused(f) => return Button::Paused(*f),
             Step::Installing => return Button::Installing,
             Step::Failed(error) => return Button::Retry(error.clone()),
-            Step::Done => return Button::Installed,
+            // Done says Installed only while a file of the mod is in the addon folder: one
+            // deleted since (Installed, the details, by hand) reads as the folder says.
+            Step::Done if done_present(s, id, entry) => return Button::Installed,
+            Step::Done => {}
         }
     }
     if let Some(slot) = owned_slot(s, id) {
@@ -247,6 +253,35 @@ pub fn button(s: &State, id: u64) -> Button {
     Button::Install
 }
 
+/// A finished install still has a file in the addon folder: a slot it wrote, or any slot the
+/// library or the journal names for the mod. True before the folder is read, and for the demo
+/// library's staged scenes.
+fn done_present(s: &State, id: u64, entry: &Entry) -> bool {
+    s.demo
+        || !s.addons.scanned
+        || landed_present(&s.addons, &s.installed.library, id, entry)
+        || owned_slot(s, id).is_some()
+}
+
+/// A slot `entry` wrote is in the folder and was not taken over by another named mod since.
+fn landed_present(
+    addons: &crate::model::AddonLibrary,
+    library: &deadlock_core::import::Library,
+    id: u64,
+    entry: &Entry,
+) -> bool {
+    entry.landed.iter().any(|slot| {
+        addons.addons.iter().any(|a| a.slot == *slot)
+            && library
+                .mods
+                .iter()
+                .rev()
+                .find(|meta| meta.slot == *slot)
+                .and_then(|meta| meta.gamebanana_id)
+                .is_none_or(|named| named == id)
+    })
+}
+
 /// Every file of mod `id` in the addon folder is off. False before the folder is read.
 pub fn switched_off(s: &State, id: u64) -> bool {
     if !s.addons.scanned {
@@ -256,6 +291,11 @@ pub fn switched_off(s: &State, id: u64) -> bool {
     let present: Vec<&crate::model::AddonRow> =
         s.addons.addons.iter().filter(|a| slots.contains(&a.slot)).collect();
     !present.is_empty() && present.iter().all(|a| !a.enabled)
+}
+
+/// [`Installs::owned`] was built (from the addon folder once it is read).
+pub fn owned_read(s: &State) -> bool {
+    s.browse_view.installs.owned_sig.is_some()
 }
 
 /// The slot an installed mod sits in.
@@ -337,6 +377,15 @@ pub fn refresh_owned(st: &mut State) -> bool {
                 owned.entry(id).or_insert(meta.slot);
             }
         }
+    }
+    // A finished install whose files left the folder is not installed any more: its card
+    // goes back to Install on every surface at once.
+    if !st.demo && addons.scanned && addons.error.is_none() {
+        st.browse_view.installs.items.retain(|id, entry| {
+            entry.step != Step::Done
+                || owned.contains_key(id)
+                || landed_present(addons, library, *id, entry)
+        });
     }
     st.browse_view.installs.owned = owned;
     st.browse_view.installs.owned_sig = Some(sig);
@@ -688,6 +737,7 @@ fn follow_updates(st: &mut State) -> bool {
             Some(error) => Step::Failed(error.clone()),
             None => Step::Done,
         };
+        entry.landed = entry.update.clone();
         changed = true;
     }
     for id in gone {
@@ -893,6 +943,7 @@ fn take_result(st: &mut State) -> bool {
             }
             if let Some(entry) = st.browse_view.installs.items.get_mut(&id) {
                 entry.step = Step::Done;
+                entry.landed = vec![done.slot];
             }
             // Browse and Installed read the new slot this frame, not after a rescan.
             st.installed.library = deadlock_core::import::read_library(
@@ -1670,5 +1721,227 @@ mod tests {
         st.browse_view.installs.owned_sig = None;
         refresh_owned(&mut st);
         assert_eq!(button(&st, 77), Button::Installed, "on again, it is just installed");
+    }
+
+    // --- ghost "Installed" marks (0.1.48 report) -------------------------------------------
+
+    fn meta(slot: u16, id: u64) -> deadlock_core::import::ModMeta {
+        deadlock_core::import::ModMeta {
+            slot,
+            size_bytes: 10,
+            name: format!("Mod {id}"),
+            gamebanana_id: Some(id),
+            source: "browse".into(),
+            ..Default::default()
+        }
+    }
+
+    fn row(slot: u16, enabled: bool) -> crate::model::AddonRow {
+        crate::model::AddonRow {
+            slot,
+            file: if enabled { format!("pak{slot:02}_dir.vpk") } else { format!("pak{slot:02}_dir.vpk.disabled") },
+            size_bytes: 10,
+            chunk_files: Vec::new(),
+            entry_count: None,
+            enabled,
+        }
+    }
+
+    /// Mod `id` installed from Browse this session into `slot`, as `take_result` leaves it.
+    fn installed_from_browse(st: &mut State, id: u64, slot: u16) {
+        stage(st, id, "Mod", Step::Done);
+        st.browse_view.installs.items.get_mut(&id).unwrap().landed = vec![slot];
+        st.installed.library.mods.push(meta(slot, id));
+        st.addons.scanned = true;
+        st.addons.addons.push(row(slot, true));
+        refresh_owned(st);
+    }
+
+    /// Browse's "installed" answer on every surface that asks.
+    fn shows_installed(st: &State, id: u64) -> bool {
+        let button = button(st, id);
+        let card = !matches!(button, Button::Install);
+        let filter = super::super::installed_ids(st).contains(&id);
+        let details = super::super::detail_state::installed_slot(st, id).is_some();
+        let copies = !super::super::replace::candidates(st, id).is_empty();
+        assert_eq!(card, filter, "card {button:?} and the Installed filter disagree");
+        assert_eq!(card, details, "card {button:?} and the details disagree");
+        assert_eq!(card, copies, "card {button:?} and the details' installed copies disagree");
+        card
+    }
+
+    #[test]
+    fn a_browse_install_deleted_in_installed_reads_install_everywhere() {
+        let mut st = State::default();
+        installed_from_browse(&mut st, 41, 3);
+        assert!(shows_installed(&st, 41));
+        assert_eq!(button(&st, 41), Button::Installed);
+        // Installed's delete: the file goes to the trash, its entry leaves the store, rescan.
+        st.addons.addons.clear();
+        st.installed.library.mods.clear();
+        refresh_owned(&mut st);
+        assert_eq!(button(&st, 41), Button::Install);
+        assert!(!shows_installed(&st, 41));
+        assert!(!st.browse_view.installs.items.contains_key(&41), "the finished install is forgotten");
+        // A second rescan and a catalog refresh change nothing.
+        st.browse_view.installs.owned_sig = None;
+        refresh_owned(&mut st);
+        assert_eq!(button(&st, 41), Button::Install);
+    }
+
+    #[test]
+    fn a_file_deleted_by_hand_reads_install_on_the_next_scan() {
+        let mut st = State::default();
+        installed_from_browse(&mut st, 41, 3);
+        // Explorer: the file is gone, the store still names the slot.
+        st.addons.addons.clear();
+        refresh_owned(&mut st);
+        assert_eq!(st.installed.library.mods.len(), 1);
+        assert_eq!(button(&st, 41), Button::Install);
+        assert!(!shows_installed(&st, 41), "the Installed filter no longer counts the store alone");
+    }
+
+    #[test]
+    fn a_multi_file_mod_stays_installed_for_the_file_left() {
+        let mut st = State::default();
+        st.installed.library.mods.extend([meta(3, 41), meta(4, 41)]);
+        st.addons.scanned = true;
+        st.addons.addons.extend([row(3, true), row(4, true)]);
+        refresh_owned(&mut st);
+        assert_eq!(owned_slot(&st, 41), Some(3));
+        // One file deleted.
+        st.addons.addons.retain(|a| a.slot != 3);
+        st.installed.library.mods.retain(|m| m.slot != 3);
+        refresh_owned(&mut st);
+        assert_eq!(owned_slot(&st, 41), Some(4));
+        assert!(shows_installed(&st, 41));
+        assert_eq!(super::super::replace::candidates(&st, 41), vec![4]);
+        // The one left switched off (a profile switch): still installed, offers Enable.
+        st.addons.addons[0].enabled = false;
+        refresh_owned(&mut st);
+        assert_eq!(button(&st, 41), Button::Enable);
+        // The last one deleted.
+        st.addons.addons.clear();
+        refresh_owned(&mut st);
+        assert!(!shows_installed(&st, 41));
+    }
+
+    #[test]
+    fn undo_of_a_delete_reads_installed_again() {
+        let mut st = State::default();
+        installed_from_browse(&mut st, 41, 3);
+        st.addons.addons.clear();
+        st.installed.library.mods.clear();
+        refresh_owned(&mut st);
+        assert!(!shows_installed(&st, 41));
+        // Undo: the trash puts the file and its entry back, then rescans.
+        st.addons.addons.push(row(3, true));
+        st.installed.library.mods.push(meta(3, 41));
+        refresh_owned(&mut st);
+        assert!(shows_installed(&st, 41));
+        assert_eq!(button(&st, 41), Button::Installed);
+    }
+
+    #[test]
+    fn a_slot_taken_by_another_mod_does_not_keep_the_old_mark() {
+        let mut st = State::default();
+        installed_from_browse(&mut st, 41, 3);
+        // Deleted, then mod 99 installed into the same slot.
+        st.installed.library.mods.clear();
+        st.installed.library.mods.push(meta(3, 99));
+        st.addons.addons[0].size_bytes = 11;
+        refresh_owned(&mut st);
+        assert_eq!(button(&st, 41), Button::Install);
+        assert_eq!(button(&st, 99), Button::Installed);
+    }
+
+    #[test]
+    fn a_failed_folder_read_keeps_the_mark_until_a_good_read() {
+        let mut st = State::default();
+        installed_from_browse(&mut st, 41, 3);
+        st.addons.addons.clear();
+        st.addons.error = Some("The addon folder could not be read".into());
+        refresh_owned(&mut st);
+        assert!(st.browse_view.installs.items.contains_key(&41), "a bad read forgets nothing");
+    }
+
+    #[test]
+    fn the_first_scan_drops_store_entries_whose_files_are_gone() {
+        let root = std::env::temp_dir().join(format!("sigil-ghost-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let game = root.join("Deadlock");
+        let addons = deadlock_core::deploy::addons_dir(&game);
+        std::fs::create_dir_all(&addons).unwrap();
+        std::fs::write(addons.join("pak01_dir.vpk"), b"0123456789").unwrap();
+        let library = root.join("library.json");
+        for m in [meta(1, 11), meta(3, 41)] {
+            deadlock_core::import::record_meta(&library, m).unwrap();
+        }
+        // A player updating with a ghost: the store names slot 3, the folder has only slot 1.
+        let mut st = State::default();
+        st.game_root = Some(game.clone());
+        st.installed.library = deadlock_core::import::read_library(&library).unwrap();
+        st.addons.scanned = true;
+        st.addons.addons.push(row(1, true));
+        let sig: Vec<(u16, u64)> = st.addons.addons.iter().map(|a| (a.slot, a.size_bytes)).collect();
+        assert!(crate::screens::installed::prune_gone(&mut st, &library, sig));
+        let kept: Vec<u16> = deadlock_core::import::read_library(&library).unwrap().mods.iter().map(|m| m.slot).collect();
+        assert_eq!(kept, vec![1]);
+        assert_eq!(st.installed.library.mods.len(), 1);
+        // An unknown file put in slot 3 later is not named after the gone mod.
+        std::fs::write(addons.join("pak03_dir.vpk"), b"0123456789").unwrap();
+        st.addons.addons.push(row(3, true));
+        refresh_owned(&mut st);
+        assert_eq!(button(&st, 41), Button::Install);
+        assert_eq!(button(&st, 11), Button::Installed);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_deleted_install_reads_install_again_on_the_real_card() {
+        use rune::{Env, Runtime};
+        const SUBFEED: &str = include_str!("../../../fixtures/browse/subfeed.json");
+        let mut s = State::default();
+        s.prefs.reduce_motion = true;
+        crate::data::browse_from_body(&mut s, SUBFEED);
+        if let Some(page) = s.browse.page.as_mut() {
+            page.complete = true;
+        }
+        super::super::scenes::scene_with(&mut s, |_| {});
+        let (id, name) = s
+            .browse
+            .page
+            .as_ref()
+            .and_then(|page| page.mods.iter().find(|c| c.model.eq_ignore_ascii_case("mod")))
+            .map(|c| (c.id, c.name.clone()))
+            .expect("the fixture has a mod card");
+        installed_from_browse(&mut s, id, 3);
+        // The fixture library stands for the store; Installed's poll would read the real one.
+        s.installed.library_sig = Some(vec![(3, 10)]);
+        let mut rt = Runtime::new(s, crate::app::view, (1280.0, 800.0), Env::new(true, 1.0));
+        rt.check_live_only(false);
+        let label = |rt: &mut Runtime<State>| {
+            for n in 0..120 {
+                if !rt.frame(1.0 / 60.0) && n > 2 {
+                    break;
+                }
+            }
+            rt.elements()
+                .into_iter()
+                .find(|e| !e.exiting && e.key.as_deref() == Some(format!("install-{id}").as_str()))
+                .and_then(|e| e.label.clone())
+                .expect("the card's button is drawn")
+        };
+        assert_eq!(label(&mut rt), format!("Installed {name}"));
+        // Delete in Installed: file and entry gone, then the rescan.
+        rt.state.addons.addons.clear();
+        rt.state.installed.library.mods.clear();
+        rt.state.installed.library_sig = Some(Vec::new());
+        // The test runtime runs the view, not `app::poll`: Browse's poll step by hand (the
+        // whole poll would read the real install journal and ask GameBanana for updates).
+        assert!(refresh_owned(&mut rt.state), "the poll notices the folder changed");
+        rt.invalidate();
+        assert_eq!(label(&mut rt), format!("Install {name}"));
+        assert!(!rt.state.browse_view.installs.items.contains_key(&id));
     }
 }

@@ -74,6 +74,8 @@ pub struct View {
     pub library: Library,
     /// `(slot, size)` of the scan the library was last read for. `None` forces a reread.
     pub library_sig: Option<Vec<(u16, u64)>>,
+    /// The scan the store was last checked against for entries whose files are gone.
+    pub pruned_sig: Option<Vec<(u16, u64)>>,
     pub thumbs: ThumbCrew,
     /// URLs in the current thumbnail batch, and ones that failed (never asked again).
     pub batch: HashSet<String>,
@@ -3053,8 +3055,12 @@ pub fn poll(st: &mut State) -> bool {
             st.installed.library =
                 import::read_library(&import::library_path(&crate::data::data_dir()))
                     .unwrap_or_default();
-            st.installed.library_sig = Some(sig);
+            st.installed.library_sig = Some(sig.clone());
             changed = true;
+        }
+        // Headless scenes and tests never touch the real data folder's store.
+        if !cfg!(test) && !rune::is_headless() && st.installed.pruned_sig.as_ref() != Some(&sig) {
+            changed |= prune_gone(st, &library_file(), sig);
         }
     }
 
@@ -3106,6 +3112,36 @@ pub fn poll(st: &mut State) -> bool {
         changed = true;
     }
     changed
+}
+
+/// Drop the library entries whose files left the addon folder (deleted by hand, or by a path
+/// that kept its entry), on the scan that first misses them, so Browse never counts a gone mod
+/// as installed and a later unknown file in that slot is not named after it. Undo keeps its
+/// copy in the trash record. Waits while a worker may be between writing a file and its entry.
+/// True when entries were dropped.
+pub(crate) fn prune_gone(st: &mut State, library: &std::path::Path, sig: Vec<(u16, u64)>) -> bool {
+    let Some(game_root) = st.game_root.clone() else { return false };
+    if st.demo || st.addons.error.is_some() {
+        return false;
+    }
+    let busy = st.addon_job.is_running()
+        || st.install_job.is_running()
+        || st.browse_view.installs.job.is_running()
+        || st.installed.trash_job.is_running()
+        || st.installed.updates.job.is_running();
+    if busy {
+        return false;
+    }
+    st.installed.pruned_sig = Some(sig);
+    let gone = match import::prune_missing(library, &deadlock_core::deploy::addons_dir(&game_root)) {
+        Ok(gone) if !gone.is_empty() => gone,
+        _ => return false,
+    };
+    st.installed
+        .library
+        .mods
+        .retain(|meta| !gone.iter().any(|g| g.slot == meta.slot));
+    true
 }
 
 /// Previews come from GameBanana's image hosts only, the one image source on the network

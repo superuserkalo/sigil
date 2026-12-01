@@ -1158,11 +1158,13 @@ fn is_installed(s: &State, id: u64) -> bool {
     quick::owned_slot(s, id).is_some()
 }
 
-/// The installed GameBanana mod ids, from the library store and the install journal.
+/// The installed GameBanana mod ids: the mods with a file in the addon folder now, named by
+/// the library store and the install journal. Before the first read of the folder, the store.
 fn installed_ids(s: &State) -> HashSet<u64> {
-    let mut ids: HashSet<u64> = s.browse_view.installs.owned.keys().copied().collect();
-    ids.extend(s.installed.library.mods.iter().filter_map(|meta| meta.gamebanana_id));
-    ids
+    if quick::owned_read(s) {
+        return s.browse_view.installs.owned.keys().copied().collect();
+    }
+    s.installed.library.mods.iter().filter_map(|meta| meta.gamebanana_id).collect()
 }
 
 /// A pasted GameBanana id or link: `741478`, `gamebanana.com/mods/741478`,

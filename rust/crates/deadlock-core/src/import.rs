@@ -155,6 +155,32 @@ pub fn set_thumbnail(path: &Path, slot: u16, size_bytes: u64, gamebanana_id: u64
     Ok(true)
 }
 
+/// True when `slot` has a directory VPK on disk now, switched on or off.
+pub fn slot_on_disk(addons: &Path, slot: u16) -> bool {
+    crate::addons::slot_path(addons, slot, "_dir.vpk").is_file()
+        || crate::addons::slot_path(addons, slot, &format!("_dir.vpk{DISABLED_SUFFIX}")).is_file()
+}
+
+/// Drop the entries whose slot has no directory VPK on disk now: the file was deleted by hand,
+/// or by a path that did not drop its entry. A gone entry would keep the mod "installed" in
+/// Browse and would name the next unknown file put in that slot. What an Undo needs lives in
+/// the trash record, not here. Nothing is written when the addon folder itself is missing (an
+/// unplugged drive or a moved install), so a bad read never empties the store. Returns the
+/// dropped entries. App data only; the game folder is only read.
+pub fn prune_missing(path: &Path, addons: &Path) -> Result<Vec<ModMeta>> {
+    if !addons.is_dir() {
+        return Ok(Vec::new());
+    }
+    let mut library = read_library(path)?;
+    let (kept, gone): (Vec<ModMeta>, Vec<ModMeta>) =
+        library.mods.into_iter().partition(|meta| slot_on_disk(addons, meta.slot));
+    library.mods = kept;
+    if !gone.is_empty() {
+        write_library(path, &library)?;
+    }
+    Ok(gone)
+}
+
 // ---------------------------------------------------------------------------
 // Detection
 // ---------------------------------------------------------------------------
@@ -1496,6 +1522,105 @@ mod tests {
         assert_eq!(library.find(3, 120).unwrap().name, "Replaced");
         assert!(library.find(3, 121).is_none());
         assert!(library.find(4, 120).is_none());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn browse_meta(slot: u16, id: u64) -> ModMeta {
+        ModMeta {
+            slot,
+            size_bytes: 4,
+            name: format!("Mod {id}"),
+            gamebanana_id: Some(id),
+            source: "browse".to_string(),
+            ..ModMeta::default()
+        }
+    }
+
+    #[test]
+    fn prune_drops_entries_whose_files_are_gone_and_keeps_the_rest() {
+        let root = scratch("prune");
+        let game = fake_game(&root);
+        let addons = addons_dir(&game);
+        let path = library_path(&root);
+        // On, off, in the second folder, and two deleted by hand.
+        fs::write(addons.join("pak01_dir.vpk"), b"abcd").unwrap();
+        fs::write(addons.join(format!("pak02_dir.vpk{DISABLED_SUFFIX}")), b"abcd").unwrap();
+        let second = crate::addons::slot_path(&addons, 105, "_dir.vpk");
+        fs::create_dir_all(second.parent().unwrap()).unwrap();
+        fs::write(&second, b"abcd").unwrap();
+        for (slot, id) in [(1, 11), (2, 12), (105, 15), (3, 13), (4, 14)] {
+            record_meta(&path, browse_meta(slot, id)).unwrap();
+        }
+        let gone = prune_missing(&path, &addons).unwrap();
+        let mut gone_ids: Vec<u64> = gone.iter().filter_map(|m| m.gamebanana_id).collect();
+        gone_ids.sort_unstable();
+        assert_eq!(gone_ids, vec![13, 14]);
+        let kept: Vec<u16> = read_library(&path).unwrap().mods.iter().map(|m| m.slot).collect();
+        assert_eq!(kept, vec![1, 2, 105]);
+        // A second pass has nothing to do.
+        assert!(prune_missing(&path, &addons).unwrap().is_empty());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn prune_never_empties_the_store_when_the_addon_folder_is_missing() {
+        let root = scratch("prune-missing-folder");
+        let path = library_path(&root);
+        record_meta(&path, browse_meta(1, 11)).unwrap();
+        let gone = prune_missing(&path, &root.join("unplugged").join("addons")).unwrap();
+        assert!(gone.is_empty());
+        assert_eq!(read_library(&path).unwrap().mods.len(), 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_trashed_mod_leaves_the_store_and_undo_brings_it_back() {
+        let root = scratch("prune-trash");
+        let game = fake_game(&root);
+        let addons = addons_dir(&game);
+        let path = library_path(&root);
+        let trash = root.join("trash");
+        fs::write(addons.join("pak01_dir.vpk"), b"abcd").unwrap();
+        record_meta(&path, browse_meta(1, 11)).unwrap();
+        let entry = crate::trash::trash_slot(&game, &trash, 1, Some(browse_meta(1, 11)), true).unwrap();
+        // Whether or not the delete dropped the entry itself, the next scan does.
+        let gone = prune_missing(&path, &addons).unwrap();
+        assert_eq!(gone.len(), 1);
+        assert!(read_library(&path).unwrap().mods.is_empty());
+        // Undo: the trash record holds the entry.
+        let report = crate::trash::restore(&entry.dir, true).unwrap();
+        record_meta(&path, report.meta.unwrap()).unwrap();
+        assert!(prune_missing(&path, &addons).unwrap().is_empty());
+        assert_eq!(read_library(&path).unwrap().mods[0].gamebanana_id, Some(11));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn another_managers_record_of_a_gone_file_does_not_name_it_again() {
+        let root = scratch("prune-foreign");
+        let game = fake_game(&root);
+        let addons = addons_dir(&game);
+        let path = library_path(&root);
+        let file = addons.join("pak03_dir.vpk");
+        let source = DetectedSource {
+            kind: SourceKind::Dmm,
+            root: root.clone(),
+            mods: vec![ForeignMod {
+                name: "From DMM".to_string(),
+                gamebanana_id: Some(33),
+                file: file.clone(),
+                size_bytes: 4,
+                ..ForeignMod::default()
+            }],
+            warnings: Vec::new(),
+        };
+        fs::write(&file, b"abcd").unwrap();
+        assert_eq!(name_known_slots(std::slice::from_ref(&source), &addons, &path).unwrap().len(), 1);
+        fs::remove_file(&file).unwrap();
+        assert_eq!(prune_missing(&path, &addons).unwrap().len(), 1);
+        // DMM still lists the file; it is gone, so it names nothing.
+        assert!(name_known_slots(std::slice::from_ref(&source), &addons, &path).unwrap().is_empty());
+        assert!(read_library(&path).unwrap().mods.is_empty());
         let _ = fs::remove_dir_all(&root);
     }
 
