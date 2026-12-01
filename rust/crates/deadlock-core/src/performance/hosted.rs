@@ -47,6 +47,25 @@ impl Page {
             .iter()
             .max_by_key(|file| (file.added_ts, file.id))
     }
+
+    /// The file to offer as newer than `have`, the GameBanana file Sigil holds: the file Sigil
+    /// would choose (`chosen_file`), when it is not `have` and was uploaded after it (or `have`
+    /// is gone from the page). Edits to the mod's text, likes or screenshots change nothing here.
+    pub fn newer_than(&self, have: u64, pinned: Option<u64>) -> Option<&ModFile> {
+        let best = self.chosen_file(pinned)?;
+        if best.id == have {
+            return None;
+        }
+        match self.files.iter().find(|file| file.id == have) {
+            Some(held) if pinned.is_none() && (held.added_ts, held.id) >= (best.added_ts, best.id) => None,
+            _ => Some(best),
+        }
+    }
+}
+
+/// The GameBanana file a cached config came from (its commit is `gb<file id>`).
+pub fn file_id(config: &Config) -> Option<u64> {
+    config.commit.strip_prefix("gb")?.parse().ok()
 }
 
 /// Read a GameBanana config's page. Network; run off the UI thread.
@@ -466,5 +485,38 @@ mod cache_tests {
             .iter()
             .any(|(key, value)| key == "sv_lagcomp_filterbyviewangle" && value == "true"));
         let _ = std::fs::remove_dir_all(&data);
+    }
+}
+
+#[cfg(test)]
+mod newer_tests {
+    use super::*;
+
+    fn page(files: &[(u64, i64)]) -> Page {
+        Page {
+            name: "x".into(),
+            author: "y".into(),
+            license: None,
+            url: String::new(),
+            version: None,
+            text: String::new(),
+            files: files
+                .iter()
+                .map(|&(id, added_ts)| ModFile { id, added_ts, ..ModFile::default() })
+                .collect(),
+        }
+    }
+
+    /// "Newer file" means only that: the file Sigil would pick was uploaded after the one held.
+    #[test]
+    fn a_newer_file_is_only_a_later_upload() {
+        let files = page(&[(1, 10), (2, 20)]);
+        assert_eq!(files.newer_than(2, None).map(|f| f.id), None, "holds the newest");
+        assert_eq!(files.newer_than(1, None).map(|f| f.id), Some(2));
+        assert_eq!(files.newer_than(9, None).map(|f| f.id), Some(2), "held file left the page");
+        // A pinned file is the config: holding it is up to date even when a later file exists.
+        assert_eq!(files.newer_than(1, Some(1)).map(|f| f.id), None);
+        assert_eq!(files.newer_than(2, Some(1)).map(|f| f.id), Some(1));
+        assert_eq!(page(&[]).newer_than(1, None).map(|f| f.id), None);
     }
 }

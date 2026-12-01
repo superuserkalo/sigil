@@ -375,7 +375,8 @@ fn license_row(u: &Ui, license: &str, url: &str) -> El {
         )
 }
 
-fn files(_s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
+fn files(s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
+    let held = config(s, &hosted.id).and_then(core::file_id);
     let Some(page) = &hosted.page else {
         if hosted.fetch.is_running() {
             return row()
@@ -480,7 +481,12 @@ fn files(_s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
     .opacity(if preparing || chosen.is_none() { 0.45 } else { 1.0 })
     .cursor(rune::Cursor::Pointer)
     .on_press(start_prepare);
-    if cached {
+    // "Newer file" only when the page has a later upload than the file Sigil holds.
+    let newer = held.is_some_and(|have| {
+        page.newer_than(have, def.and_then(|def| def.gamebanana).and_then(|hosted| hosted.file_id))
+            .is_some()
+    });
+    if cached && !newer {
         primary = u.action(tr("Download again"), ActionKind::Secondary)
             .key("perf-hosted-download")
             .disabled(preparing)
@@ -495,8 +501,10 @@ fn files(_s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
                 .w_full()
                 .gap(2.0)
                 .child(
-                    text(if cached {
+                    text(if newer {
                         tr("Newer file")
+                    } else if cached {
+                        tr("Up to date")
                     } else {
                         tr("Choose a file")
                     })
@@ -504,8 +512,10 @@ fn files(_s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
                     .color(u.ink),
                 )
                 .child(
-                    text(if cached {
-                        tr("Sigil already has this config. Download again to replace it with the newest file.")
+                    text(if newer {
+                        tr("The author uploaded a newer file than the one Sigil has. Download and review it, then apply it again.")
+                    } else if cached {
+                        tr("Sigil has the newest file on this page. Download again only to pick another file.")
                     } else {
                         tr("Some mod pages list several archives. Sigil reads the one you pick and shows the gameinfo files inside before anything is saved.")
                     })

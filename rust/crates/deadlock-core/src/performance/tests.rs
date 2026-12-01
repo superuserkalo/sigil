@@ -1028,3 +1028,79 @@ fn an_applied_file_is_well_formed_keyvalues() {
     let patched = apply_text(STOCK, &config, &all_switches(&config)).unwrap();
     assert_eq!(crate::game_apply::keyvalues_syntax_error(&patched.text), None);
 }
+
+/// A config built like `hosted::install` caches it: the version is the GameBanana file name and
+/// the commit is `gb<file id>`.
+fn hosted_config(file_id: u64, file_name: &str) -> Config {
+    let def = catalog::config("gb-hanturaya-competitive").unwrap();
+    let meta = CachedConfig {
+        id: def.id.into(),
+        version: file_name.into(),
+        commit: format!("gb{file_id}"),
+        date: "2026-11-03".into(),
+        path: "gameinfo.gi".into(),
+        blob: String::new(),
+        videos: Vec::new(),
+    };
+    Config::from_texts(def, &meta, &generate::parse(STOCK), &upstream(), &[], Some(&game()))
+}
+
+/// Owner report on 0.1.46: a GameBanana config said Update right after it was applied. The BEGIN
+/// marker took only a hex commit, so `@gb1712001` folded into the version and the commit read
+/// back empty: version and commit both differed from the cached config on every read.
+#[test]
+fn a_just_applied_gamebanana_config_is_not_an_update() {
+    for name in ["hanturaya-competitive.zip", "Competitive v2.4 (final).zip", ""] {
+        let config = hosted_config(1712001, name);
+        let (root, data) = fake_install("gb-update");
+        apply_and_check(&root, &data, &config, &config.default_options(), "2026-12-01T00:00:00Z")
+            .unwrap();
+        let text = std::fs::read_to_string(gameinfo_path(&root)).unwrap();
+        let on = applied(&text);
+        assert!(
+            matches!(&on, Applied::Config { id, version, commit, .. }
+                if id == "gb-hanturaya-competitive" && version == name && commit == "gb1712001"),
+            "{name}: {on:?}"
+        );
+        assert!(!update_available(&on, &config), "{name}: just applied");
+        // The author uploads a new file and the player downloads it: now it is an update.
+        assert!(update_available(&on, &hosted_config(1712002, name)), "{name}: newer file");
+        // A file id that only shares a prefix is a different file.
+        assert!(update_available(&on, &hosted_config(17120010, name)), "{name}: prefix");
+        let _ = std::fs::remove_dir_all(&root);
+        let _ = std::fs::remove_dir_all(&data);
+    }
+}
+
+/// GitHub configs: a new stated version or tag at a new commit is an update; a new commit with
+/// the same version is not, and neither is the same commit.
+#[test]
+fn github_updates_need_a_new_version_at_a_new_commit() {
+    let config = config("sqooky", &upstream());
+    let text = apply_text(STOCK, &config, &config.default_options()).unwrap().text;
+    let on = applied(&text);
+    assert!(matches!(&on, Applied::Config { commit, version, .. } if commit == "0123456789ab" && version == "3.9"));
+    assert!(!update_available(&on, &config));
+    let mut newer = config.clone();
+    newer.commit = "fedcba9876543210fedcba9876543210fedcba98".into();
+    assert!(!update_available(&on, &newer), "same version, new commit");
+    newer.version = "4.0".into();
+    assert!(update_available(&on, &newer));
+    // Another config's file is never this config's update.
+    let other = self::config("eskay", &upstream());
+    assert!(!update_available(&on, &other));
+}
+
+/// A mod's own gameinfo is known by its mod id.
+#[test]
+fn a_mod_config_marker_reads_back_its_id() {
+    let def = catalog::config(catalog::FROM_MOD_ID).unwrap();
+    let mut meta = meta(def.id);
+    meta.commit = "mod616141".into();
+    meta.version = "Some Mod (v2)".into();
+    let config = Config::from_texts(def, &meta, &generate::parse(STOCK), &upstream(), &[], Some(&game()));
+    let text = apply_text(STOCK, &config, &config.default_options()).unwrap().text;
+    let on = applied(&text);
+    assert!(matches!(&on, Applied::Config { commit, version, .. } if commit == "mod616141" && version == "Some Mod (v2)"));
+    assert!(!update_available(&on, &config));
+}

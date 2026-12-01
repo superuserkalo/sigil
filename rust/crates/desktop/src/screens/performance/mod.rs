@@ -449,20 +449,15 @@ fn author_value(config: &Config, options: &Options, key: &str) -> Option<String>
         .map(|opt| opt.value.clone())
 }
 
-/// A newer cached version than the one in the file.
+/// The applied config, when Sigil holds a different file of it than the one in gameinfo.gi
+/// (`performance::update_available`).
 fn update_for(s: &State) -> Option<&Config> {
-    let Some(Applied::Config {
-        id,
-        version,
-        commit,
-        ..
-    }) = applied(s)
-    else {
+    let applied = applied(s)?;
+    let Applied::Config { id, .. } = applied else {
         return None;
     };
     let config = config(s, id)?;
-    let same_commit = !commit.is_empty() && config.commit.starts_with(commit.as_str());
-    (config.version != *version && !same_commit).then_some(config)
+    performance::update_available(applied, config).then_some(config)
 }
 
 fn start_apply(st: &mut State, id: String) {

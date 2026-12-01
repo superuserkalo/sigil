@@ -514,14 +514,45 @@ pub enum Applied {
     Foreign,
 }
 
+/// The BEGIN line: `(preset=<id> v<version> @<file>) ====`. `<file>` names the exact file: a git
+/// commit (hex) for GitHub configs, `gb<file id>` for a GameBanana file, `mod<id>` for a mod's own
+/// gameinfo. Before 0.1.47 only hex matched, so a GameBanana marker read back with its file id
+/// folded into the version and no commit, and every GameBanana config looked out of date.
+/// The closing `) ====` anchors the match, so a version (a GameBanana file name) may hold `)`.
 fn begin_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(
-            r"Sigil Performance Config BEGIN \(preset=([\w-]+) v(.+?)(?: @([0-9a-f]{6,40}))?\)",
+            r"Sigil Performance Config BEGIN \(preset=([\w-]+) v(.*?)(?: @([0-9A-Za-z]{3,40}))?\) ====",
         )
         .expect("begin marker regex")
     })
+}
+
+/// Whether `config` as Sigil holds it now is a different file from the one `applied` names: the
+/// only thing "Update" means. GameBanana files and a mod's own gameinfo are known by their id
+/// (their version is a file name, which says nothing about newer); GitHub configs by commit and
+/// version, so a commit that did not change the stated version or tag is not an update.
+pub fn update_available(applied: &Applied, config: &Config) -> bool {
+    let Applied::Config {
+        id,
+        version,
+        commit,
+        ..
+    } = applied
+    else {
+        return false;
+    };
+    if id != config.id() || commit.is_empty() {
+        return false;
+    }
+    // The marker keeps the first 12 characters.
+    let cached = &config.commit[..config.commit.len().min(12)];
+    let hex = cached.bytes().all(|b| b.is_ascii_hexdigit());
+    if !hex {
+        return commit != cached;
+    }
+    config.version != *version && !cached.starts_with(commit.as_str())
 }
 
 fn switches_re() -> &'static Regex {
