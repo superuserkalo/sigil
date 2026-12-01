@@ -1253,10 +1253,13 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         // Settings opens as a sheet; a stale Settings screen shows the library under it.
         Screen::Settings => screens::installed::view(s, &u),
     };
+    // In the glide's column `grow` fills its height; `min_h(0)` keeps that height the window's,
+    // not the page's content height, so the pages' scroll viewports stay bounded and scroll.
     let mut main = crate::motion::still(col().key("main"))
         .grow(1.0)
         .w_full()
         .min_w(0.0)
+        .min_h(0.0)
         // The band over the page exists only where it holds something for the whole run: the
         // Windows caption buttons, or the transient chips while the status bar is hidden. Pages
         // otherwise start at the top, and their toolbar line moves the window.

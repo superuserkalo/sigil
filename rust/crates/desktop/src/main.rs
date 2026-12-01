@@ -26,6 +26,8 @@ mod load_trace;
 #[cfg(test)]
 mod jank_tests;
 #[cfg(test)]
+mod page_scroll_tests;
+#[cfg(test)]
 mod scroll_bar_tests;
 #[cfg(test)]
 mod smooth_tests;
