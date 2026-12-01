@@ -365,7 +365,12 @@ fn applied_options(s: &State, config: &Config) -> Option<Options> {
                 .cloned()
                 .collect(),
             engine: *engine,
-            video: config.default_options().video,
+            // The variant Sigil wrote to video.txt for this config, else the author's default.
+            video: status(s)
+                .and_then(|status| status.video.as_ref())
+                .filter(|record| record.config == config.id())
+                .map(|record| record.file.clone())
+                .or_else(|| config.default_options().video),
             edits: BTreeMap::new(),
         }),
         _ => None,
@@ -376,6 +381,21 @@ fn applied(s: &State) -> Option<&Applied> {
     match &s.performance.status {
         Some(Ok(status)) => Some(&status.applied),
         _ => None,
+/// Video settings Sigil wrote for a config that is not the one on now (another config was applied
+/// since, or a game update put Valve's gameinfo.gi back): video.txt still holds them, and the
+/// summary must say so rather than read as stock or as the other config alone.
+fn stray_video(s: &State) -> Option<&video::VideoRecord> {
+    let status = status(s)?;
+    let record = status.video.as_ref()?;
+    if status.video_kept == 0 {
+        return None;
+    }
+    match &status.applied {
+        Applied::Config { id, .. } if *id == record.config => None,
+        _ => Some(record),
+    }
+}
+
     }
 }
 
@@ -1076,6 +1096,39 @@ fn current(s: &State, u: &Ui) -> El {
         out = out.child(
             text(line.clone())
                 .font(SMALL)
+    if let Some(record) = stray_video(s) {
+        let name = catalog::config(&record.config)
+            .map(|def| def.name.to_string())
+            .unwrap_or_else(|| record.config.clone());
+        out = out.child(
+            row()
+                .key("perf-stray-video")
+                .w_full()
+                .gap(12.0)
+                .center_y()
+                .child(
+                    text(fill(
+                        tr("video.txt still holds the video settings Sigil wrote for {}."),
+                        &[&name],
+                    ))
+                    .font(SMALL)
+                    .color(u.amber)
+                    .grow(1.0)
+                    .min_w(0.0)
+                    .wrap(),
+                )
+                .child(
+                    u.action(tr("Restore video settings"), ActionKind::Ghost)
+                        .key("perf-stray-video-restore")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(|st: &mut State| {
+                            if !st.performance.write_job.is_running() {
+                                st.performance.dialog = Some(Dialog::RestoreVideo);
+                            }
+                        }),
+                ),
+        );
+    }
                 .color(if *error { u.rose } else { u.muted })
                 .wrap(),
         );
@@ -1612,6 +1665,43 @@ mod release_tests {
         let potato = rows.iter().find(|row| row.id == "optilock-potato").expect("listed");
         assert_eq!(potato.tier, Tier::Potato);
         assert_eq!(potato.settings, None);
+    /// The summary never hides video settings a config wrote once another config (or Valve's
+    /// file, after a game update) is on: video.txt still holds them.
+    #[test]
+    fn video_settings_from_an_earlier_config_are_shown() {
+        let mut st = State::default();
+        let record = video::VideoRecord {
+            config: "optilock-fps".into(),
+            file: "video.txt".into(),
+            path: PathBuf::from("video.txt"),
+            original: Default::default(),
+            written: Default::default(),
+        };
+        let status = |applied: Applied, kept: usize| Status {
+            applied,
+            video: Some(record.clone()),
+            video_path: None,
+            video_kept: kept,
+            values: BTreeMap::new(),
+            in_file: 0,
+            reset: None,
+        };
+        let on = |id: &str| Applied::Config {
+            id: id.into(),
+            version: "1".into(),
+            commit: "abc".into(),
+            switches: None,
+        };
+        st.performance.status = Some(Ok(status(on("optilock-fps"), 3)));
+        assert!(stray_video(&st).is_none(), "its own config is on");
+        st.performance.status = Some(Ok(status(on("sqooky"), 3)));
+        assert_eq!(stray_video(&st).map(|r| r.config.as_str()), Some("optilock-fps"));
+        st.performance.status = Some(Ok(status(Applied::None, 3)));
+        assert!(stray_video(&st).is_some(), "stock gameinfo.gi, video.txt still changed");
+        st.performance.status = Some(Ok(status(Applied::None, 0)));
+        assert!(stray_video(&st).is_none(), "the player changed them all back in game");
+    }
+
         for def in catalog::CONFIGS.iter().filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID) {
             assert!(rows.iter().any(|row| row.id == def.id), "{}", def.id);
         }

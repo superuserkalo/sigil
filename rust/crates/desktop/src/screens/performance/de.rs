@@ -188,6 +188,8 @@ pub const DE: &[(&str, &str)] = &[
     ("Read it on GameBanana", "Auf GameBanana lesen"),
     ("Selected", "Ausgewählt"),
     ("Up to date", "Aktuell"),
+    ("video.txt still holds the video settings Sigil wrote for {}.", "video.txt enthält noch die Videoeinstellungen, die Sigil für {} geschrieben hat."),
+    ("Restore video settings", "Videoeinstellungen wiederherstellen"),
     ("The author uploaded a newer file than the one Sigil has. Download and review it, then apply it again.", "Der Autor hat eine neuere Datei hochgeladen als die, die Sigil hat. Lade sie herunter, prüfe sie und wende sie erneut an."),
     ("Sigil has the newest file on this page. Download again only to pick another file.", "Sigil hat die neueste Datei dieser Seite. Lade nur erneut herunter, um eine andere Datei zu wählen."),
     ("The game's gameinfo.gi could not be read: {}", "Die gameinfo.gi des Spiels konnte nicht gelesen werden: {}"),

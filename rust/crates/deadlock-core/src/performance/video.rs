@@ -284,7 +284,8 @@ pub fn apply_install(
     file: &str,
     settings: &[(String, String)],
 ) -> Result<usize> {
-    let text = std::fs::read_to_string(path)?;
+    // Players often set video.txt read-only to stop the game rewriting it: say so, never strip it.
+    let text = super::read_writable(path)?;
     let previous = read_record(data_dir).filter(|record| record.path == path);
     let (next, original, written) = apply_text(&text, settings, previous.as_ref())?;
     let backup = backup_path(path);
@@ -329,6 +330,7 @@ pub fn revert_install(data_dir: &Path) -> Result<bool> {
     if let Ok(text) = std::fs::read_to_string(&record.path) {
         let next = revert_text(&text, &record);
         if next != text {
+            super::read_writable(&record.path)?;
             write_atomic(&record.path, next.as_bytes())?;
         }
     }

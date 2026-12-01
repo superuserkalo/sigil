@@ -1104,3 +1104,159 @@ fn a_mod_config_marker_reads_back_its_id() {
     assert!(matches!(&on, Applied::Config { commit, version, .. } if commit == "mod616141" && version == "Some Mod (v2)"));
     assert!(!update_available(&on, &config));
 }
+
+// --- bug hunt, 2026-12-01: every action on fake install trees ---------------------------------
+
+fn set_readonly(path: &std::path::Path, on: bool) {
+    let mut perms = std::fs::metadata(path).unwrap().permissions();
+    perms.set_readonly(on);
+    std::fs::set_permissions(path, perms).unwrap();
+}
+
+/// Apply A, then B over it: one block, B's values, B named in the file and the record, the
+/// backup still Valve's file; Turn off gives Valve's file back byte for byte.
+#[test]
+fn a_second_config_replaces_the_first_and_turn_off_gives_stock() {
+    let (root, data) = fake_install("second");
+    let first = config("sqooky", &upstream());
+    let second = config("optilock-potato", &potato_upstream());
+    apply_and_check(&root, &data, &first, &first.default_options(), "t1").unwrap();
+    apply_and_check(&root, &data, &second, &second.default_options(), "t2").unwrap();
+    let text = std::fs::read_to_string(gameinfo_path(&root)).unwrap();
+    assert_eq!(text.matches("Sigil Performance Config BEGIN").count(), 1);
+    assert!(matches!(applied(&text), Applied::Config { ref id, .. } if id == "optilock-potato"));
+    assert_eq!(convar_values(&text).get("r_farz").map(String::as_str), Some("4000"));
+    assert_eq!(read_record(&data).unwrap().id, "optilock-potato");
+    assert_eq!(std::fs::read_to_string(backup_path(&root)).unwrap(), STOCK);
+    assert!(remove_from_install(&root).unwrap());
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK);
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// A read-only gameinfo.gi is refused with a plain line and left as it was, for Apply and for
+/// Turn off; on Windows the rename would fail as "Access is denied", elsewhere it would clear
+/// the attribute.
+#[test]
+fn a_read_only_gameinfo_is_refused_and_left_alone() {
+    let (root, data) = fake_install("readonly");
+    let config = config("sqooky", &upstream());
+    let path = gameinfo_path(&root);
+    set_readonly(&path, true);
+    let error = apply_and_check(&root, &data, &config, &config.default_options(), "t").unwrap_err();
+    assert!(error.to_string().contains("read-only"), "{error}");
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), STOCK);
+    assert!(read_record(&data).is_none(), "no record of an apply that did not happen");
+    set_readonly(&path, false);
+    apply_and_check(&root, &data, &config, &config.default_options(), "t").unwrap();
+    set_readonly(&path, true);
+    let error = remove_from_install(&root).unwrap_err();
+    assert!(error.to_string().contains("read-only"), "{error}");
+    assert!(std::fs::metadata(&path).unwrap().permissions().readonly());
+    set_readonly(&path, false);
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// No gameinfo.gi: Apply says where it looked and what fixes it; Turn off has nothing to do.
+#[test]
+fn a_missing_gameinfo_says_so() {
+    let (root, data) = fake_install("missing");
+    std::fs::remove_file(gameinfo_path(&root)).unwrap();
+    let config = config("sqooky", &upstream());
+    let error = apply_and_check(&root, &data, &config, &config.default_options(), "t").unwrap_err();
+    assert!(error.to_string().contains("is missing. Verify the game files"), "{error}");
+    assert!(!remove_from_install(&root).unwrap());
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// A game update puts a newer Valve file back: the next Apply takes a new backup, so restoring
+/// it from Settings > Backups never puts an older game's file back. Turn off gives the new file.
+#[test]
+fn the_backup_follows_a_game_update() {
+    let (root, data) = fake_install("update-backup");
+    let config = config("sqooky", &upstream());
+    apply_and_check(&root, &data, &config, &config.default_options(), "t1").unwrap();
+    let updated = STOCK.replacen("ConVars", "// build 6123\n    ConVars", 1);
+    std::fs::write(gameinfo_path(&root), &updated).unwrap();
+    apply_and_check(&root, &data, &config, &config.default_options(), "t2").unwrap();
+    assert_eq!(std::fs::read_to_string(backup_path(&root)).unwrap(), updated);
+    // Applying again over Sigil's own block keeps that copy.
+    apply_and_check(&root, &data, &config, &config.default_options(), "t3").unwrap();
+    assert_eq!(std::fs::read_to_string(backup_path(&root)).unwrap(), updated);
+    assert!(remove_from_install(&root).unwrap());
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), updated);
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// The player's convar edits survive a new version of the config: the edit wins over the
+/// author's new value, a setting the new version adds is written, and Turn off removes both.
+#[test]
+fn player_edits_survive_a_config_update() {
+    let (root, data) = fake_install("edits-update");
+    let old = config("sqooky", &upstream());
+    let mut options = old.default_options();
+    options.edits.insert("r_ssao".into(), "1".into());
+    options.edits.insert("cl_phys_timescale".into(), "0.5".into());
+    apply_and_check(&root, &data, &old, &options, "t1").unwrap();
+    let newer_text = upstream()
+        .replacen("cl_phys_timescale \"1\"", "cl_phys_timescale \"2\"", 1)
+        .replacen("r_ssao \"0\"", "r_ssao \"0\"\n        r_farz \"9000\"", 1);
+    let mut newer = config("sqooky", &newer_text);
+    newer.version = "4.1".into();
+    newer.commit = "fedcba9876543210fedcba9876543210fedcba98".into();
+    let on = applied(&std::fs::read_to_string(gameinfo_path(&root)).unwrap());
+    assert!(update_available(&on, &newer));
+    apply_and_check(&root, &data, &newer, &options, "t2").unwrap();
+    let values = convar_values(&std::fs::read_to_string(gameinfo_path(&root)).unwrap());
+    assert_eq!(values.get("r_ssao").map(String::as_str), Some("1"));
+    assert_eq!(values.get("cl_phys_timescale").map(String::as_str), Some("0.5"));
+    assert_eq!(values.get("r_farz").map(String::as_str), Some("9000"));
+    assert!(!update_available(&applied(&std::fs::read_to_string(gameinfo_path(&root)).unwrap()), &newer));
+    assert!(remove_from_install(&root).unwrap());
+    assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK);
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// A key Valve's file lists twice in ConVars: both lines take the config's value (the engine
+/// keeps the last one it reads), and Turn off puts both back.
+#[test]
+fn a_duplicated_stock_key_is_set_everywhere_and_restored() {
+    let stock = STOCK.replacen(
+        "sv_lagcomp_filterbyviewangle \"false\"",
+        "sv_lagcomp_filterbyviewangle \"false\"\n        sv_lagcomp_filterbyviewangle \"false\"",
+        1,
+    );
+    let config = config("sqooky", &upstream());
+    let patched = apply_text(&stock, &config, &config.default_options()).unwrap().text;
+    assert_eq!(patched.matches("sv_lagcomp_filterbyviewangle \"true\"").count(), 2);
+    assert_eq!(remove_text(&patched), stock);
+}
+
+/// A read-only video.txt (players lock it so the game does not rewrite it) is refused, not
+/// stripped; video settings from an earlier config stay recorded until restored.
+#[test]
+fn video_txt_read_only_is_refused_and_an_earlier_configs_values_stay_recorded() {
+    let dir = temp_dir("video-ro");
+    let data = dir.join("data");
+    let path = dir.join("video.txt");
+    std::fs::write(&path, VIDEO).unwrap();
+    let settings = vec![("r_citadel_antialiasing".to_string(), "0".to_string())];
+    set_readonly(&path, true);
+    let error = video::apply_install(&data, &path, "optilock-fps", "video.txt", &settings).unwrap_err();
+    assert!(error.to_string().contains("read-only"), "{error}");
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), VIDEO);
+    set_readonly(&path, false);
+    video::apply_install(&data, &path, "optilock-fps", "video.txt", &settings).unwrap();
+    // Another gameinfo config goes on: video.txt keeps optilock-fps's values, and the record
+    // says whose they are, which the page shows (`stray_video`).
+    let record = video::read_record(&data).unwrap();
+    assert_eq!(record.config, "optilock-fps");
+    assert_eq!(video::still_written(&std::fs::read_to_string(&path).unwrap(), &record), 1);
+    assert!(video::revert_install(&data).unwrap());
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), VIDEO);
+    let _ = std::fs::remove_dir_all(&dir);
+}

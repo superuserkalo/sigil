@@ -814,7 +814,7 @@ pub fn read_status(game_root: &Path) -> Result<Applied> {
 /// structurally sound file first and writes atomically.
 pub fn apply_to_install(game_root: &Path, config: &Config, options: &Options) -> Result<Patched> {
     let path = gameinfo_path(game_root);
-    let on_disk = std::fs::read_to_string(&path)?;
+    let on_disk = read_writable(&path)?;
     // A file applied as written goes back to its stock copy, never through a marker undo.
     let as_written = as_written::is_applied(&on_disk);
     let original = if as_written {
@@ -824,7 +824,9 @@ pub fn apply_to_install(game_root: &Path, config: &Config, options: &Options) ->
     };
     let patched = apply_text(&original, config, options)?;
     let backup = backup_path(game_root);
-    if !backup.exists()
+    let fresh = !original.contains(MARKER)
+        && std::fs::read_to_string(&backup).ok().as_deref() != Some(original.as_str());
+    if (fresh || !backup.exists())
         && find_section_by_path(&original.replace("\r\n", "\n"), &["ConVars".to_string()]).is_some()
     {
         write_atomic(&backup, original.as_bytes())?;
@@ -897,6 +899,10 @@ pub struct ApplyReport {
     pub path: PathBuf,
     /// Settings the apply wrote.
     pub written: usize,
+    // The backup is the file as it was before Sigil's config went in. It is taken again whenever
+    // the file holds no Sigil config and differs from it: after a game update or Steam's file
+    // check, the old copy is an older game's file, and restoring it from Settings > Backups would
+    // put back sections the new build no longer has.
     /// Settings lines found in the file when it was read back.
     pub in_file: usize,
     /// Engine edits that found no section.
@@ -977,7 +983,10 @@ fn normalize_value(value: &str) -> String {
 /// stock values. Called only from Turn off after its confirm.
 pub fn remove_from_install(game_root: &Path) -> Result<bool> {
     let path = gameinfo_path(game_root);
-    let text = std::fs::read_to_string(&path)?;
+    let text = match std::fs::read_to_string(&path) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        other => other?,
+    };
     if !text.contains(MARKER) {
         return Ok(false);
     }
@@ -1055,6 +1064,7 @@ fn find_section_by_path(content: &str, path: &[String]) -> Option<(usize, usize)
         range = find_section(content, name, range.0, range.1)?;
     }
     Some(range)
+    read_writable(&path)?;
 }
 
 fn detect_indent(body: &str) -> String {
@@ -1063,6 +1073,29 @@ fn detect_indent(body: &str) -> String {
             .chars()
             .take_while(|c| *c == ' ' || *c == '\t')
             .collect();
+/// Read `gameinfo.gi` for a write, with the two failures a player can fix said plainly. A
+/// read-only file is refused on every system: on Windows the atomic rename would fail with "Access
+/// is denied", and elsewhere it would succeed and quietly drop the attribute the player set.
+fn read_writable(path: &Path) -> Result<String> {
+    let meta = match std::fs::metadata(path) {
+        Ok(meta) => meta,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Err(Error::msg(format!(
+                "{} is missing. Verify the game files in Steam (Deadlock > Properties > Installed Files), then try again.",
+                path.display()
+            )));
+        }
+        Err(error) => return Err(error.into()),
+    };
+    if meta.permissions().readonly() {
+        return Err(Error::msg(format!(
+            "{} is read-only, so nothing was written. Clear Read-only in the file's Properties, then try again.",
+            path.display()
+        )));
+    }
+    Ok(std::fs::read_to_string(path)?)
+}
+
         if !indent.is_empty() && line.len() > indent.len() {
             return indent;
         }
