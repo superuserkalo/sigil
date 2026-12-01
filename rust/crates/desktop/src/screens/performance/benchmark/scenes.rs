@@ -123,6 +123,9 @@ fn settings(build: &str) -> Settings {
         video: video.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
         video_path: None,
         performance_config: Some("optilock-fps".into()),
+        performance_name: Some("OptiLock FPS".into()),
+        performance_file: Some("v6.1d @0123456789ab".into()),
+        settings_hash: Some("5f2c81a9d04e".into()),
         profile: Some("ranked".into()),
         mods: MODS.iter().map(|(s, n)| (*s, n.to_string())).collect(),
     }

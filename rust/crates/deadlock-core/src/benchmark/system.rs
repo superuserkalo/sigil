@@ -43,6 +43,16 @@ pub struct Settings {
     pub video_path: Option<PathBuf>,
     /// The Performance config that is on, by id; None is stock.
     pub performance_config: Option<String>,
+    /// Its name and the file the marker names (`v6.1d @3f2a...`, `@gb1712001`), as on disk.
+    #[serde(default)]
+    pub performance_name: Option<String>,
+    #[serde(default)]
+    pub performance_file: Option<String>,
+    /// A short hash of what the game read: every setting Sigil's config holds in gameinfo.gi and
+    /// every video.txt setting. Two runs with the same hash ran on the same settings, whatever
+    /// the configs were called. None in runs from before 0.1.48.
+    #[serde(default)]
+    pub settings_hash: Option<String>,
     pub profile: Option<String>,
     /// Enabled mods as (slot, name).
     pub mods: Vec<(u16, String)>,
@@ -68,6 +78,15 @@ impl Settings {
     /// A short hash of the video settings: same hash, same settings.
     pub fn video_fingerprint(&self) -> String {
         fingerprint(self.video.iter().map(|(k, v)| format!("{k}={v}")))
+    }
+
+    /// The config a run used, as a label: its name, or Stock.
+    pub fn config_label(&self) -> String {
+        match (&self.performance_name, &self.performance_config) {
+            (Some(name), _) => name.clone(),
+            (None, Some(id)) => id.clone(),
+            (None, None) => "Stock".to_string(),
+        }
     }
 
     /// A short hash of the enabled mod set.
@@ -114,21 +133,48 @@ pub fn read_settings(game_root: &Path, steam_roots: &[PathBuf]) -> Settings {
         .and_then(|p| std::fs::read_to_string(p).ok())
         .map(|t| video_settings(&t))
         .unwrap_or_default();
-    let performance_config = std::fs::read_to_string(crate::performance::gameinfo_path(game_root))
-        .ok()
-        .and_then(|text| match crate::performance::applied(&text) {
-            crate::performance::Applied::Config { id, .. } => Some(id),
-            crate::performance::Applied::Foreign => Some("grimoire".to_string()),
-            crate::performance::Applied::None => None,
-        });
+    let gameinfo = std::fs::read_to_string(crate::performance::gameinfo_path(game_root)).unwrap_or_default();
+    let (performance_config, performance_file) = match crate::performance::applied(&gameinfo) {
+        crate::performance::Applied::Config { id, version, commit, .. } => {
+            let file = match (version.is_empty(), commit.is_empty()) {
+                (false, false) => format!("v{version} @{commit}"),
+                (false, true) => format!("v{version}"),
+                _ => format!("@{commit}"),
+            };
+            (Some(id), Some(file))
+        }
+        crate::performance::Applied::Foreign => (Some("grimoire".to_string()), None),
+        crate::performance::Applied::None => (None, None),
+    };
+    let performance_name = performance_config
+        .as_deref()
+        .and_then(crate::performance::catalog::config)
+        .map(|def| def.name.to_string());
+    let settings_hash = Some(settings_hash(&gameinfo, &video));
     Settings {
         build: crate::host::read_build(game_root),
         video,
         video_path,
         performance_config,
+        performance_name,
+        performance_file,
+        settings_hash,
         profile: None,
         mods: Vec::new(),
     }
+}
+
+/// The hash in `Settings::settings_hash`: the settings Sigil's config holds in `gameinfo.gi`
+/// (`section/key=value`, sorted) and every video.txt setting.
+pub fn settings_hash(gameinfo: &str, video: &BTreeMap<String, String>) -> String {
+    let mut lines: Vec<String> = crate::performance::in_file::changes(gameinfo, None)
+        .into_iter()
+        .map(|c| format!("{}={}", c.name(), c.now.unwrap_or_else(|| "-".into())))
+        .collect();
+    lines.sort();
+    lines.push("video".to_string());
+    lines.extend(video.iter().map(|(k, v)| format!("{k}={v}")));
+    fingerprint(lines.into_iter())
 }
 
 /// This machine.
@@ -326,6 +372,40 @@ mod tests {
         let diff = video_diff(&a, &b);
         assert_eq!(diff, vec![("b".into(), Some("2".into()), Some("3".into())), ("c".into(), None, Some("x".into()))]);
         assert_ne!(a.video_fingerprint(), b.video_fingerprint());
+    }
+
+    /// A run records the config on disk: its id, name and file from the marker, and a hash of
+    /// the settings in gameinfo.gi and video.txt that changes with them and not with the name.
+    #[test]
+    fn a_run_records_the_config_and_the_settings_it_read() {
+        let root = std::env::temp_dir().join(format!("dah-bench-config-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let citadel = root.join("game").join("citadel");
+        std::fs::create_dir_all(&citadel).unwrap();
+        let stock = "\"GameInfo\"\n{\n    ConVars\n    {\n        r_farz \"-1\"\n    }\n}\n";
+        std::fs::write(citadel.join("gameinfo.gi"), stock).unwrap();
+        let plain = read_settings(&root, &[]);
+        assert_eq!((plain.performance_config.as_deref(), plain.config_label().as_str()), (None, "Stock"));
+        let applied = stock.replace(
+            "        r_farz \"-1\"\n",
+            concat!(
+                "        // ==== Sigil Performance Config BEGIN (preset=optilock-fps v6.1d @0123456789ab) ====\n",
+                "        // ==== Sigil Performance Config END ====\n",
+                "        r_farz \"12000\" // sigil-perf was \"-1\"\n",
+            ),
+        );
+        std::fs::write(citadel.join("gameinfo.gi"), &applied).unwrap();
+        let on = read_settings(&root, &[]);
+        assert_eq!(on.performance_config.as_deref(), Some("optilock-fps"));
+        assert_eq!(on.performance_name.as_deref(), Some("OptiLock FPS"));
+        assert_eq!(on.performance_file.as_deref(), Some("v6.1d @0123456789ab"));
+        assert_ne!(on.settings_hash, plain.settings_hash);
+        // Another value is another hash; the same values under another name are the same hash.
+        let other = applied.replace("\"12000\"", "\"8500\"");
+        assert_ne!(settings_hash(&other, &BTreeMap::new()), settings_hash(&applied, &BTreeMap::new()));
+        let renamed = applied.replace("preset=optilock-fps", "preset=optilock-potato");
+        assert_eq!(settings_hash(&renamed, &BTreeMap::new()), settings_hash(&applied, &BTreeMap::new()));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

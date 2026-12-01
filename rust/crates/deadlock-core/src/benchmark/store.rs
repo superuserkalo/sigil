@@ -143,12 +143,44 @@ impl RunRecord {
     }
 }
 
-/// Two runs as a comparison: A is the older one.
+/// Two runs as a comparison: A is the older one. Runs that differ only in their Performance
+/// config are labelled by config (Stock, OptiLock FPS); see `config_comparison`.
 pub fn compare_runs(a: &RunRecord, b: &RunRecord) -> Option<Comparison> {
     let (mut sa, mut sb) = (a.headline()?, b.headline()?);
-    sa.label = run_label(a);
-    sb.label = run_label(b);
+    if config_comparison(a, b) == ConfigComparison::Configs {
+        sa.label = a.settings.config_label();
+        sb.label = b.settings.config_label();
+    } else {
+        sa.label = run_label(a);
+        sb.label = run_label(b);
+    }
     Some(compare(sa, sb))
+}
+
+/// Whether two runs compare Performance configs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConfigComparison {
+    /// Different settings in gameinfo.gi or video.txt, same build and mods: a config comparison.
+    Configs,
+    /// The settings hash is the same: whatever the configs were called, the game read the same
+    /// settings, so the runs are never labelled as different configs.
+    SameSettings,
+    /// The build or the mods differ too, or a run predates the settings hash: not a clean config
+    /// comparison.
+    Other,
+}
+
+pub fn config_comparison(a: &RunRecord, b: &RunRecord) -> ConfigComparison {
+    let (Some(x), Some(y)) = (&a.settings.settings_hash, &b.settings.settings_hash) else {
+        return ConfigComparison::Other;
+    };
+    if x == y {
+        return ConfigComparison::SameSettings;
+    }
+    if a.settings.build != b.settings.build || a.settings.mods_fingerprint() != b.settings.mods_fingerprint() {
+        return ConfigComparison::Other;
+    }
+    ConfigComparison::Configs
 }
 
 /// A short name for a run: its note, else the test and the date.
@@ -381,6 +413,37 @@ mod tests {
         assert_eq!(r.headline().unwrap().label, "With mods");
         assert_eq!(r.source(), Some(FrameSource::TimedemoProfile));
         assert_eq!(r.series_key(), "play@6857");
+    }
+
+    /// Stock against a config, same build and mods: labelled by config. Two runs whose settings
+    /// hash is the same are never labelled as different configs, whatever their names; a run
+    /// from before the hash, or with other mods, is not a config comparison.
+    #[test]
+    fn runs_compare_by_config_only_when_the_settings_differ() {
+        let side = |id: &str, config: Option<&str>, name: Option<&str>, hash: Option<&str>| {
+            let mut r = run(id, Test::Measure);
+            r.passes = vec![pass(1, Variant::AsIs, Side::A, false, if config.is_some() { 5.0 } else { 6.0 })];
+            r.settings.performance_config = config.map(str::to_string);
+            r.settings.performance_name = name.map(str::to_string);
+            r.settings.settings_hash = hash.map(str::to_string);
+            r
+        };
+        let stock = side("a", None, None, Some("aaaa"));
+        let fps = side("b", Some("optilock-fps"), Some("OptiLock FPS"), Some("bbbb"));
+        assert_eq!(config_comparison(&stock, &fps), ConfigComparison::Configs);
+        let cmp = compare_runs(&stock, &fps).unwrap();
+        assert_eq!((cmp.a.label.as_str(), cmp.b.label.as_str()), ("Stock", "OptiLock FPS"));
+
+        let potato_same = side("c", Some("optilock-potato"), Some("OptiLock Potato"), Some("bbbb"));
+        assert_eq!(config_comparison(&fps, &potato_same), ConfigComparison::SameSettings);
+        let cmp = compare_runs(&fps, &potato_same).unwrap();
+        assert_ne!(cmp.b.label, "OptiLock Potato", "same settings are not a config comparison");
+
+        let old = side("d", Some("optilock-potato"), Some("OptiLock Potato"), None);
+        assert_eq!(config_comparison(&fps, &old), ConfigComparison::Other);
+        let mut modded = side("e", Some("optilock-potato"), Some("OptiLock Potato"), Some("cccc"));
+        modded.settings.mods = vec![(1, "a mod".into())];
+        assert_eq!(config_comparison(&fps, &modded), ConfigComparison::Other);
     }
 
     #[test]

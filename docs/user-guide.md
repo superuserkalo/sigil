@@ -295,7 +295,11 @@ game until you apply it. Import and export move a config as a file or text.
 Performance > Benchmark runs the same replay section in Deadlock and measures how it draws. It can
 compare all your mods against vanilla, measure one mod, find the costliest mod by halving the
 enabled set, or compare any two runs. A run records the profile, config, video settings, driver and
-game build. Results show average FPS, 1% and 0.1% lows, frame times, a frame time graph, stutters
+game build; for the Performance config, its name, the file the marker names and a hash of the
+settings `gameinfo.gi` and `video.txt` held at the run. Two runs on different configs with the same
+build and mods compare as Stock against OptiLock FPS, say; two runs whose settings hash is the same
+are never shown as different configs. Each pass launches the game, so it reads the config that is
+on. Results show average FPS, 1% and 0.1% lows, frame times, a frame time graph, stutters
 and the machine. History keeps runs, and a result can be shared as a PNG or exported as JSON or
 CSV. If Sigil or the game stops mid-run, the next start offers to restore your setup. This has been
 tested on recorded data, not yet with a real game.

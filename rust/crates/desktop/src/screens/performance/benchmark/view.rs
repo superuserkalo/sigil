@@ -1049,7 +1049,17 @@ fn compare_panel(u: &Ui, page: &Page) -> Option<El> {
     };
     add(tr("Game build"), a.settings.build.clone().unwrap_or_default(), b.settings.build.clone().unwrap_or_default());
     add(tr("Driver"), a.machine.gpu_line(), b.machine.gpu_line());
-    add(tr("Config"), a.settings.performance_config.clone().unwrap_or_default(), b.settings.performance_config.clone().unwrap_or_default());
+    let config = |st: &deadlock_core::benchmark::system::Settings| {
+        let mut label = st.config_label();
+        if let Some(file) = &st.performance_file {
+            label = format!("{label} {file}");
+        }
+        label
+    };
+    let same_settings = store::config_comparison(a, b) == store::ConfigComparison::SameSettings;
+    if !same_settings {
+        add(tr("Config"), config(&a.settings), config(&b.settings));
+    }
     add(tr("Profile"), a.settings.profile.clone().unwrap_or_default(), b.settings.profile.clone().unwrap_or_default());
     for (key, va, vb) in system::video_diff(&a.settings, &b.settings) {
         add(&format!("setting.{key}"), va.unwrap_or_else(|| "-".into()), vb.unwrap_or_else(|| "-".into()));
@@ -1063,6 +1073,9 @@ fn compare_panel(u: &Ui, page: &Page) -> Option<El> {
         add(&fill(tr("Mod {}"), &[name]), tr("off").to_string(), tr("on").to_string());
     }
     let mut changed = col().w_full().gap(4.0).child(text(tr("What changed")).font(BODY_MED).color(u.ink));
+    if same_settings && a.settings.performance_config != b.settings.performance_config {
+        changed = changed.child(line(tr("Both runs read the same settings in gameinfo.gi and video.txt, so they do not compare configs."), u.amber));
+    }
     if diffs.is_empty() {
         changed = changed.child(line(tr("Same build, driver, settings and mods. The gap is the game or the PC on the day."), u.muted));
     }

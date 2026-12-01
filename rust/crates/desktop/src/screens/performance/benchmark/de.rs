@@ -228,6 +228,7 @@ pub const DE: &[(&str, &str)] = &[
     ("{}: the same as {}, inside the noise", "{}: gleich wie {}, innerhalb des Rauschens"),
     ("{}: {}% faster than {} ({} FPS)", "{}: {}% schneller als {} ({} FPS)"),
     ("{}: {}% slower than {} ({} FPS)", "{}: {}% langsamer als {} ({} FPS)"),
+    ("Both runs read the same settings in gameinfo.gi and video.txt, so they do not compare configs.", "Beide Läufe lasen dieselben Einstellungen in gameinfo.gi und video.txt, sie vergleichen also keine Konfigurationen."),
 ];
 
 pub fn get(text: &str) -> Option<&'static str> {
