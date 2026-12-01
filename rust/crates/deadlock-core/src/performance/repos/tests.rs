@@ -192,3 +192,34 @@ fn an_addon_must_match_the_tree() {
     assert_eq!(read_store(&dir).unwrap().get(&id).unwrap().imported, ["addons/pak01_dir.vpk"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A custom preset the player deleted is never applied again by itself: deleting it forgets an
+/// applied record for it (the game file is left as it is), and a record that outlived its preset
+/// another way is refused too.
+#[test]
+fn a_deleted_preset_is_never_reapplied() {
+    let remote = fake();
+    let dir = data_dir("deleted");
+    let root = dir.join("game-root");
+    let citadel = root.join("game").join("citadel");
+    std::fs::create_dir_all(&citadel).unwrap();
+    std::fs::write(citadel.join("gameinfo.gi"), STOCK).unwrap();
+    let found = inspect(&remote, "https://github.com/someone/fps", None).unwrap();
+    let choice = ImportChoice { name: "Comp".into(), config_path: Some("Comp/gameinfo.gi".into()), video_path: None };
+    let id = import(&remote, &dir, &found, &choice, "2026-11-21T00:00:00Z").unwrap();
+    let catalog = super::super::load(&dir);
+    let config = catalog.get(&id).unwrap();
+    super::super::apply_and_check(&root, &dir, config, &config.default_options(), "t1").unwrap();
+    let applied = std::fs::read_to_string(citadel.join("gameinfo.gi")).unwrap();
+
+    // A record kept from before the delete (a copy), then the preset deleted: no re-apply.
+    let record = std::fs::read(fetch::cache_root(&dir).join("applied.json")).unwrap();
+    assert!(delete(&dir, &id).unwrap(), "the applied record was forgotten");
+    assert!(super::super::read_record(&dir).is_none());
+    assert_eq!(std::fs::read_to_string(citadel.join("gameinfo.gi")).unwrap(), applied, "game file left as it is");
+    std::fs::write(fetch::cache_root(&dir).join("applied.json"), record).unwrap();
+    std::fs::write(citadel.join("gameinfo.gi"), STOCK).unwrap();
+    assert_eq!(super::super::reapply_after_reset(&root, &dir, "t2").unwrap(), None);
+    assert_eq!(std::fs::read_to_string(citadel.join("gameinfo.gi")).unwrap(), STOCK);
+    let _ = std::fs::remove_dir_all(&dir);
+}

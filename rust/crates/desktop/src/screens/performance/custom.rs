@@ -21,7 +21,7 @@ pub struct Custom {
     pub add: Option<Add>,
     pub inspect_job: Job<Inspection>,
     pub import_job: Job<String>,
-    pub delete_job: Job<String>,
+    pub delete_job: Job<(String, bool)>,
     /// The store, read with the catalog.
     pub store: Option<repos::Store>,
     /// "Apply as written?" for this config id.
@@ -127,8 +127,8 @@ fn start_delete(st: &mut State, id: String) {
     }
     let wake = st.wake.clone();
     st.performance.custom.delete_job.start(wake, move || {
-        repos::delete(&data_dir(), &id).map_err(|e| e.to_string())?;
-        Ok(id)
+        let was_applied = repos::delete(&data_dir(), &id).map_err(|e| e.to_string())?;
+        Ok((id, was_applied))
     });
 }
 
@@ -210,7 +210,13 @@ pub fn poll(st: &mut State) -> bool {
     }
     if let Some(result) = st.performance.custom.delete_job.try_take() {
         match result {
-            Ok(_) => {
+            Ok((_, was_applied)) => {
+                if was_applied {
+                    st.performance.message = Some((
+                        tr("Preset deleted. Its settings stay in gameinfo.gi until you turn them off; Sigil will not apply it again.").to_string(),
+                        false,
+                    ));
+                }
                 st.performance.open = None;
                 st.performance.custom.store = None;
                 st.performance.catalog = None;

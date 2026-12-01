@@ -497,7 +497,11 @@ fn new_id(repo: &str, now: &str, store: &Store) -> String {
 
 /// Forget a custom preset and its snapshot. A gameinfo.gi it was applied to still turns off as
 /// usual, since the markers carry what removal needs. App data only.
-pub fn delete(data_dir: &Path, id: &str) -> Result<()> {
+/// Delete a custom preset. Its catalog entry goes for this process too, and an applied record
+/// for it is forgotten under the write lock, so it is never applied again by itself after a
+/// game update; the game file is left as it is. True when that record was forgotten.
+pub fn delete(data_dir: &Path, id: &str) -> Result<bool> {
+    let _lock = super::write_lock();
     let mut store = read_store(data_dir)?;
     let before = store.presets.len();
     store.presets.retain(|p| p.id != id);
@@ -510,7 +514,17 @@ pub fn delete(data_dir: &Path, id: &str) -> Result<()> {
         let _ = std::fs::remove_dir_all(dir);
         let _ = std::fs::remove_dir_all(addon_dir(data_dir, id));
     }
-    Ok(())
+    registry().lock().unwrap_or_else(|e| e.into_inner()).remove(id);
+    let applied = super::read_record(data_dir).is_some_and(|record| record.id == id);
+    if applied {
+        super::forget_record(data_dir)?;
+    }
+    Ok(applied)
+}
+
+/// Whether the player still has custom preset `id`.
+pub fn kept(data_dir: &Path, id: &str) -> bool {
+    read_store(data_dir).is_ok_and(|store| store.presets.iter().any(|preset| preset.id == id))
 }
 
 /// Show or hide the built-in presets. App data only.

@@ -187,6 +187,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Read it on GameBanana", "Auf GameBanana lesen"),
     ("Selected", "Ausgewählt"),
     ("Up to date", "Aktuell"),
+    ("Preset deleted. Its settings stay in gameinfo.gi until you turn them off; Sigil will not apply it again.", "Preset gelöscht. Seine Einstellungen bleiben in gameinfo.gi, bis du sie ausschaltest; Sigil wendet es nicht erneut an."),
     ("{} applied to {}. Restart Deadlock for it to take effect.", "{} auf {} angewendet. Starte Deadlock neu, damit es wirkt."),
     ("{} applied to {}. Takes effect the next time Deadlock starts.", "{} auf {} angewendet. Wirkt beim nächsten Start von Deadlock."),
     ("gameinfo.gi and video.txt", "gameinfo.gi und video.txt"),

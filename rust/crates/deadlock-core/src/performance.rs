@@ -1232,6 +1232,10 @@ pub fn reapply_after_reset(game_root: &Path, data_dir: &Path, now: &str) -> Resu
     if reset_since_apply(&text, Some(&record)).is_none() || crate::launch::game_running() {
         return Ok(None);
     }
+    // A custom preset the player deleted is never applied again from its snapshot.
+    if catalog::is_custom(&record.id) && !repos::kept(data_dir, &record.id) {
+        return Ok(None);
+    }
     let Some((config, options)) = record.snapshot.as_ref().and_then(|snap| snap.restore(&record.id)) else {
         return Ok(None);
     };
