@@ -38,6 +38,7 @@ pub mod custom;
 pub mod detail;
 pub mod editor;
 pub mod hosted;
+pub mod proof;
 mod scale;
 
 /// This page's German table first, then Sigil's shared one.
@@ -101,6 +102,8 @@ pub struct View {
     pub benchmark: benchmark::Page,
     /// Custom presets from GitHub and Apply as written (`custom.rs`).
     pub custom: custom::Custom,
+    /// Areas open in the "What this config changed" list, by label.
+    pub open_areas: std::collections::BTreeSet<&'static str>,
     /// The list as it last showed, kept when the parsed configs go (`release`), so a later
     /// visit draws the list at once while they are read again.
     pub rows: Vec<RowSummary>,
@@ -115,6 +118,8 @@ pub struct RowSummary {
     pub version: String,
     pub date: String,
     pub note: String,
+    /// Why the config is in its group, from its values (`quality`); empty before its file is in.
+    pub why: String,
     pub tier: Tier,
     /// Settings an apply writes; `None` while the config is still being downloaded.
     pub settings: Option<usize>,
@@ -135,7 +140,8 @@ pub fn summaries(s: &State, catalog: &Catalog) -> Vec<RowSummary> {
             version: display_version(config),
             date: config.date.clone(),
             note: config.def.note.to_string(),
-            tier: config.def.tier,
+            why: config.quality().line(),
+            tier: config.tier(),
             settings: Some(config.setting_count(&options_for(s, config))),
             error: catalog.errors.contains_key(config.id()),
             testing: config.def.testing,
@@ -156,6 +162,7 @@ pub fn placeholder_rows() -> Vec<RowSummary> {
             version: String::new(),
             date: String::new(),
             note: def.note.to_string(),
+            why: String::new(),
             tier: def.tier,
             settings: None,
             error: false,
@@ -183,6 +190,10 @@ pub struct Status {
     /// The config the last Apply put in, when the file no longer has it (a game update or
     /// Steam's file check put Valve's file back).
     pub reset: Option<performance::AppliedRecord>,
+    /// Every setting Sigil's config holds in gameinfo.gi, read from the file.
+    pub changes: Vec<performance::in_file::FileChange>,
+    /// A few of them to look up in the game's console (`proof::check_in_game`).
+    pub checks: Vec<performance::in_file::Check>,
 }
 
 #[derive(Default, Clone, PartialEq)]
@@ -281,6 +292,12 @@ pub fn start_read(st: &mut State) {
         let reset = performance::reset_since_apply(&text, performance::read_record(&data).as_ref());
         let video = video::read_record(&data);
         let video_path = video::locate(&root, &deadlock_core::discovery::default_steam_roots());
+        let game = performance::game_convars(&data);
+        let changes = performance::in_file::changes(&text, game.as_ref());
+        let checks = game
+            .as_ref()
+            .map(|game| performance::in_file::checks(&changes, game))
+            .unwrap_or_default();
         let video_kept = video
             .as_ref()
             .and_then(|record| {
@@ -297,6 +314,8 @@ pub fn start_read(st: &mut State) {
             values,
             in_file,
             reset,
+            changes,
+            checks,
         })
     });
 }
@@ -377,10 +396,6 @@ fn applied_options(s: &State, config: &Config) -> Option<Options> {
     }
 }
 
-fn applied(s: &State) -> Option<&Applied> {
-    match &s.performance.status {
-        Some(Ok(status)) => Some(&status.applied),
-        _ => None,
 /// Video settings Sigil wrote for a config that is not the one on now (another config was applied
 /// since, or a game update put Valve's gameinfo.gi back): video.txt still holds them, and the
 /// summary must say so rather than read as stock or as the other config alone.
@@ -396,6 +411,10 @@ fn stray_video(s: &State) -> Option<&video::VideoRecord> {
     }
 }
 
+fn applied(s: &State) -> Option<&Applied> {
+    match &s.performance.status {
+        Some(Ok(status)) => Some(&status.applied),
+        _ => None,
     }
 }
 
@@ -579,6 +598,8 @@ fn set_applied(st: &mut State, applied: Applied) {
                 values: BTreeMap::new(),
                 in_file: 0,
                 reset: None,
+                changes: Vec::new(),
+                checks: Vec::new(),
             }))
         }
     }
@@ -969,8 +990,8 @@ fn current(s: &State, u: &Ui) -> El {
                     .map(|d| d.name.to_string())
                     .unwrap_or_else(|| id.clone());
                 let mut parts = Vec::new();
-                if let Some(def) = def {
-                    parts.push(tr(def.tier.label()).to_string());
+                if let Some(tier) = found.map(Config::tier).or(def.map(|def| def.tier)) {
+                    parts.push(tr(tier.label()).to_string());
                 }
                 parts.retain(|part| !part.is_empty());
                 if let Some(config) = found {
@@ -1092,10 +1113,6 @@ fn current(s: &State, u: &Ui) -> El {
         .child(text_col)
         .child(slot);
     let mut out = col().w_full().gap(8.0).child(bar);
-    if let Some((line, error)) = &s.performance.message {
-        out = out.child(
-            text(line.clone())
-                .font(SMALL)
     if let Some(record) = stray_video(s) {
         let name = catalog::config(&record.config)
             .map(|def| def.name.to_string())
@@ -1129,6 +1146,10 @@ fn current(s: &State, u: &Ui) -> El {
                 ),
         );
     }
+    if let Some((line, error)) = &s.performance.message {
+        out = out.child(
+            text(line.clone())
+                .font(SMALL)
                 .color(if *error { u.rose } else { u.muted })
                 .wrap(),
         );
@@ -1283,8 +1304,11 @@ fn config_row(u: &Ui, config: &RowSummary, is_on: bool) -> El {
             .color(u.muted)
             .a11y_hidden(),
     );
+    // Why the config is in this group leads; the author's note is on its page.
     let note = if config.error {
         tr("Could not update from GitHub. Showing the last saved version.").to_string()
+    } else if !config.why.is_empty() {
+        config.why.clone()
     } else {
         config.note.clone()
     };
@@ -1378,6 +1402,7 @@ fn hosted_section(s: &State, u: &Ui) -> El {
     let mut rows = col().w_full();
     for def in hosted {
         let cached = config(s, def.id).is_some();
+        let tier = config(s, def.id).map_or(def.tier, Config::tier);
         let is_on = on.as_deref() == Some(def.id);
         let id = def.id.to_string();
         let state = if is_on {
@@ -1411,7 +1436,7 @@ fn hosted_section(s: &State, u: &Ui) -> El {
                 .press(u.press_fill())
                 .focusable(true)
                 .role("button")
-                .label(format!("{}, {}", def.name, def.tier.label()))
+                .label(format!("{}, {}", def.name, tier.label()))
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| hosted::open(st, &id))
                 .child(
@@ -1420,7 +1445,7 @@ fn hosted_section(s: &State, u: &Ui) -> El {
                         .gap(0.0)
                         .child(text(def.name).font(BODY_MED).color(u.ink).truncate())
                         .child(
-                            text(format!("{} · {}", def.author, def.tier.label()))
+                            text(format!("{} · {}", def.author, tier.label()))
                                 .font(SMALL)
                                 .color(u.muted)
                                 .truncate(),
@@ -1657,14 +1682,6 @@ mod release_tests {
         assert!(shown.iter().any(|row| row.id == "optilock-potato" && row.tier == Tier::Potato));
     }
 
-    /// Before the first download ends, every GitHub config Sigil lists has a row, OptiLock
-    /// Potato in Potato among them.
-    #[test]
-    fn the_first_download_shows_every_config_at_once() {
-        let rows = placeholder_rows();
-        let potato = rows.iter().find(|row| row.id == "optilock-potato").expect("listed");
-        assert_eq!(potato.tier, Tier::Potato);
-        assert_eq!(potato.settings, None);
     /// The summary never hides video settings a config wrote once another config (or Valve's
     /// file, after a game update) is on: video.txt still holds them.
     #[test]
@@ -1685,6 +1702,8 @@ mod release_tests {
             values: BTreeMap::new(),
             in_file: 0,
             reset: None,
+            changes: Vec::new(),
+            checks: Vec::new(),
         };
         let on = |id: &str| Applied::Config {
             id: id.into(),
@@ -1702,6 +1721,14 @@ mod release_tests {
         assert!(stray_video(&st).is_none(), "the player changed them all back in game");
     }
 
+    /// Before the first download ends, every GitHub config Sigil lists has a row, OptiLock
+    /// Potato in Potato among them.
+    #[test]
+    fn the_first_download_shows_every_config_at_once() {
+        let rows = placeholder_rows();
+        let potato = rows.iter().find(|row| row.id == "optilock-potato").expect("listed");
+        assert_eq!(potato.tier, Tier::Potato);
+        assert_eq!(potato.settings, None);
         for def in catalog::CONFIGS.iter().filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID) {
             assert!(rows.iter().any(|row| row.id == def.id), "{}", def.id);
         }

@@ -107,7 +107,7 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
     actions = actions.child(apply);
 
     let meta = dots(&[
-        tr(config.def.tier.label()).to_string(),
+        tr(config.tier().label()).to_string(),
         config.def.author.to_string(),
         display_version(config),
         short_date(&config.date),
@@ -145,6 +145,15 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
         .gap(24.0)
         .child(col().w_full().gap(4.0).child(back(u)).child(head));
     page = page.child(summary(u, config, &options));
+    // On: proof it is in the file and how to see it in the game, read from gameinfo.gi.
+    if is_on && let Some(status) = super::status(s) {
+        if let Some(check) = super::proof::check_in_game(u, &status.checks) {
+            page = page.child(check);
+        }
+        if let Some(list) = super::proof::changes(s, u, &status.changes) {
+            page = page.child(list);
+        }
+    }
     if !config.body.section_ops.is_empty() {
         page = page.child(engine(u, config, &options));
     }
@@ -264,6 +273,13 @@ fn summary(u: &Ui, config: &Config, options: &Options) -> El {
         .w_full()
         .gap(12.0)
         .child(text(config.def.note).font(BODY).color(u.prose).wrap().max_w(640.0))
+        .child(
+            text(format!("{}: {}", tr(config.tier().label()), config.quality().line()))
+                .font(SMALL)
+                .color(u.muted)
+                .wrap()
+                .max_w(640.0),
+        )
         .child(
             row()
                 .w_full()

@@ -14,7 +14,11 @@ Many players run community configs that change engine settings in `gameinfo.gi` 
 
 ## Choosing a config
 
-Configs are grouped by how much they change, from Light (a small gain, the game looks almost the same) through Balanced and Max FPS to Potato (for low-end PCs, expect the game to look rough). Each entry shows its author, version, date and how many settings it changes. Pick a config and a version, then apply it. After Apply, Sigil reads `gameinfo.gi` back and says how many settings it wrote and where; the active config shows at the top with Details and Turn off, counted from the file each time the page opens. The list shows every config at once, even before the first download from GitHub ends.
+Configs are grouped by what they do to the picture, from Light (a small gain, the game looks almost the same) through Balanced and Max FPS to Potato (for low-end PCs, expect the game to look rough). The group comes from the config's own values for draw distance, model detail, textures and colour, and each entry says which of them it cuts, lowers or keeps, with its author, version, date and how many settings it writes. Pick a config and a version, then apply it. After Apply, Sigil reads `gameinfo.gi` back and says how many settings it wrote and where; the active config shows at the top with Details and Turn off, counted from the file each time the page opens. The list shows every config at once, even before the first download from GitHub ends.
+
+## Check it in game
+
+The config that is on shows every setting it changed, read from `gameinfo.gi` with the value before and after, and two or three settings to type in the game's console with the value to expect. Update appears only when a newer file of that config is available.
 
 ## Your changes stay yours
 

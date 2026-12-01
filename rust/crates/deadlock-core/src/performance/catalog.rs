@@ -34,7 +34,9 @@ impl SourceDef {
     }
 }
 
-/// Lighter cuts first. The tier is the one thing a player needs to pick.
+/// Lighter cuts first. The tier is the one thing a player needs to pick. A downloaded config's
+/// group is worked out from its values (`quality`); the one set here is what a row shows before
+/// its file arrives, and `quality`'s tests hold it to the computed one for the built-ins.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Tier {
@@ -157,7 +159,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         id: "eskay",
         name: "Eskay's config",
         author: "Eskay",
-        tier: Tier::Light,
+        tier: Tier::Balanced,
         source: "optimizationlock",
         folders: &["Eskay's config"],
         file: "gameinfo.gi",
@@ -170,7 +172,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         id: "sqooky",
         name: "Sqooky's config",
         author: "Sqooky",
-        tier: Tier::Balanced,
+        tier: Tier::MaxFps,
         source: "optimizationlock",
         folders: &["Sqooky's .gi"],
         file: "gameinfo.gi",
@@ -200,7 +202,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         id: "piggy",
         name: "Piggy's config",
         author: "Piggy",
-        tier: Tier::Balanced,
+        tier: Tier::Light,
         source: "optimizationlock",
         folders: &["Piggy's config"],
         file: "gameinfo.gi",
@@ -213,7 +215,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         id: "boot",
         name: "boot's Max FPS",
         author: "boot",
-        tier: Tier::MaxFps,
+        tier: Tier::Potato,
         source: "optimizationlock",
         folders: &["boot's maxium fps config"],
         file: "gameinfo.gi",
@@ -226,7 +228,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         id: "sqooky-max",
         name: "Sqooky's Max FPS",
         author: "Sqooky",
-        tier: Tier::MaxFps,
+        tier: Tier::Potato,
         source: "optimizationlock",
         folders: &[
             "maximumfps or minimum spec config and resources here",
@@ -261,7 +263,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         file: "gameinfo-EXTREME-LOW.gi",
         videos: &[],
         testing: false,
-        note: "Minimum Spec with post-processing and color correction off. Darker and greyer.",
+        note: "Minimum Spec with color correction off. Darker and greyer.",
         gamebanana: None,
     },
     ConfigDef {

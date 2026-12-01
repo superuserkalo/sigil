@@ -3348,6 +3348,7 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("performance-apply", scene_performance_apply),
         ("performance-detail", scene_performance_detail),
         ("performance-detail-on", scene_performance_detail_on),
+        ("performance-proof", scene_performance_proof),
         ("performance-offline", scene_performance_offline),
         ("performance-fetching", scene_performance_fetching),
         ("performance-first-offline", scene_performance_first_offline),
@@ -3541,6 +3542,10 @@ pub fn scene_performance_detail(s: &mut State) {
 
 pub fn scene_performance_detail_on(s: &mut State) {
     screens::performance::scene(s, "performance-detail-on");
+}
+
+fn scene_performance_proof(s: &mut State) {
+    screens::performance::scene(s, "performance-proof");
 }
 
 pub fn scene_performance_offline(s: &mut State) {

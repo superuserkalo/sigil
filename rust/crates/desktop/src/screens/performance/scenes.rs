@@ -80,6 +80,38 @@ pub fn scene(s: &mut State, name: &str) {
             options.opt_ins.remove("citadel_camera_hero_fov");
             s.performance.options.insert("optilock-fps".into(), options);
         }
+        // The applied config's page with what the file holds and the console check.
+        "performance-proof" => {
+            use deadlock_core::performance::in_file::{Area, Check, FileChange};
+            on(s, "optilock-fps");
+            s.performance.open = Some("optilock-fps".to_string());
+            let change = |key: &str, stock: &str, now: &str, clamped: Option<f64>, menu: bool| FileChange {
+                section: "ConVars".into(),
+                key: key.into(),
+                stock: Some(stock.into()),
+                now: Some(now.into()),
+                area: Area::of(key),
+                clamped,
+                menu,
+            };
+            if let Some(Ok(status)) = &mut s.performance.status {
+                status.changes = vec![
+                    change("r_farz", "-1", "12000", None, false),
+                    change("sc_screen_size_lod_scale_override", "-1", "0.10", None, false),
+                    change("r_texture_stream_max_resolution", "2147483647", "64", Some(512.0), false),
+                    change("r_texture_stream_mip_bias", "0", "3", None, true),
+                    change("lb_dynamic_shadow_resolution_base", "1024", "256", None, false),
+                    change("fog_enable", "true", "false", None, false),
+                    change("r_particle_max_detail_level", "3", "0", None, true),
+                ];
+                status.checks = vec![
+                    Check { key: "r_farz".into(), expected: "12000".into() },
+                    Check { key: "fog_enable".into(), expected: "false".into() },
+                ];
+            }
+            s.performance.open_areas.insert(Area::DrawDistance.label());
+            s.performance.open_areas.insert(Area::Textures.label());
+        }
         "performance-offline" => {
             s.performance.fetch = Fetch::Failed("GitHub could not be reached.".into());
             s.performance.tier = Some(Tier::Potato);
@@ -423,6 +455,22 @@ mod demo {
                 .map(|i| (format!("demo_setting_{i}"), "0".into()))
                 .collect();
             convars.extend(ignored.iter().map(|k| (k.clone(), "0".into())));
+            // The four values that decide the group, as the author ships them.
+            if let Some(&(_, farz, lod, tex, colour, _)) =
+                deadlock_core::performance::quality::SAMPLES.iter().find(|sample| sample.0 == shape.id)
+            {
+                let keys = [
+                    "r_farz",
+                    "sc_screen_size_lod_scale_override",
+                    "r_texture_stream_max_resolution",
+                    "mat_colorcorrection",
+                ];
+                for (key, value) in keys.into_iter().zip([farz, lod, tex, colour]) {
+                    if let Some(value) = value {
+                        convars.push((key.to_string(), value.to_string()));
+                    }
+                }
+            }
             let mut opt = opt_ins(VISIBILITY, shape.visibility, Group::Visibility);
             opt.extend(opt_ins(CAMERA, shape.camera, Group::Camera));
             opt.extend(opt_ins(DEVTOOLS, shape.devtools, Group::Devtools));
@@ -499,7 +547,7 @@ mod demo {
                 unknown: (0..3).map(|i| format!("demo_unknown_{i}")).collect(),
             });
         }
-        out.configs.sort_by_key(|config| config.def.tier);
+        out.configs.sort_by_key(|config| config.tier());
         out
     }
 }

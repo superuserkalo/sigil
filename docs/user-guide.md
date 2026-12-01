@@ -256,6 +256,27 @@ Performance applies community configurations to `gameinfo.gi`. Pick a config and
 apply it. Your own edits and the author's optional switches are kept as separate overrides. Turn it
 off to put the stock values back, or restore from a backup.
 
+Configs are grouped Light, Balanced, Max FPS or Potato by what they do to four things a player
+sees, read from the config's own values: draw distance (`r_farz`), model detail
+(`sc_screen_size_lod_scale_override`), the texture size cap (`r_texture_stream_max_resolution`)
+and colour correction (`mat_colorcorrection`). Colour correction off or two of them cut hard is
+Potato, one cut hard is Max FPS, any lowered is Balanced, none touched is Light. Each row says
+which it cuts, lowers and keeps. The number of settings is how many lines a config writes, not how
+hard it cuts.
+
+Update shows only when Sigil holds a different file of the applied config than the one in
+`gameinfo.gi`: a GameBanana file uploaded later, or a GitHub config with a new version at a new
+commit. Settings the game refuses from `gameinfo.gi` (`gameinfo_cannot_override` in Valve's convar
+list, such as `r_shadows` and `r_postprocess_enable`) are not written. A read-only `gameinfo.gi`
+or `video.txt` is refused, never changed. After a game update the next Apply takes a fresh backup.
+
+The applied config's page shows what the file holds: every setting with its value before and now,
+grouped by area, with a note where the game keeps a value inside its range (for example the
+texture cap never goes under 512) or where the settings menu also sets it in `video.txt`. Check in
+game lists two or three settings to type in the game's console (F7, after Settings > Gameplay >
+Enable Console) with the value to expect; they are settings nothing else loads over. Sigil does not
+check the running game itself: the console log has the values only when someone types the names.
+
 You can add presets from a public GitHub repository. Sigil reads the repository at a commit, keeps
 a copy so the preset never changes under you, and lets you choose a gameinfo file, a video file or
 both. Hide built-in presets if you only want your own, and delete a custom preset when you are

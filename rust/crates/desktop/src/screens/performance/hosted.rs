@@ -229,7 +229,10 @@ pub fn view(s: &State, u: &Ui) -> El {
         .map(|page| page.author.clone())
         .or_else(|| def.map(|def| def.author.to_string()))
         .unwrap_or_default();
-    let tier = def.map(|def| def.tier.label()).unwrap_or("");
+    let tier = config(s, &hosted.id)
+        .map(|config| config.tier().label())
+        .or(def.map(|def| def.tier.label()))
+        .unwrap_or("");
 
     let back = row().w_full().h(32.0).center_y().child(
         row()

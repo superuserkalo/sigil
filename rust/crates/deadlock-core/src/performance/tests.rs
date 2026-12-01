@@ -709,7 +709,7 @@ fn refresh_caches_configs_and_loads_offline() {
         catalog
             .configs
             .windows(2)
-            .all(|pair| pair[0].def.tier <= pair[1].def.tier)
+            .all(|pair| pair[0].tier() <= pair[1].tier())
     );
     // Every cached config round trips on the stock file and on CRLF.
     for config in &catalog.configs {
@@ -1259,4 +1259,99 @@ fn video_txt_read_only_is_refused_and_an_earlier_configs_values_stay_recorded() 
     assert!(video::revert_install(&data).unwrap());
     assert_eq!(std::fs::read_to_string(&path).unwrap(), VIDEO);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+// --- what the file holds: the change list and the in-game check --------------------------------
+
+/// A convar list shaped like Valve's, with the flags the check reads.
+fn game_with_flags() -> GameConvars {
+    GameConvars::parse(concat!(
+        "r_ssao true (clientdll)\n\tAmbient occlusion.\n",
+        "r_shadows true (cheat gameinfo_cannot_override)\n\tShadows.\n",
+        "cl_phys_timescale 1 (min: 0.5, max: 1, developmentonly clientdll)\n\t<no description>\n",
+        "host_timescale 1 (replicated cheat)\n\t<no description>\n",
+        "citadel_trooper_glow_disabled false (clientdll archive)\n\t<no description>\n",
+        "citadel_camera_hero_fov 90 (clientdll)\n\t<no description>\n",
+        "citadel_hideout_enable_testing_tools false (clientdll)\n\t<no description>\n",
+        "sv_lagcomp_filterbyviewangle false (gamedll)\n\t<no description>\n",
+        "r_farz -1 (clientdll cheat)\n\t<no description>\n",
+        "ai_autoselect_class \"\" (developmentonly gamedll defensive)\n\t<no description>\n",
+    ))
+}
+
+#[test]
+fn the_convar_list_keeps_defaults_ranges_and_console_flags() {
+    let game = game_with_flags();
+    let fps = game.info("cl_phys_timescale").unwrap();
+    assert_eq!((fps.default.as_str(), fps.min, fps.max, fps.console_hidden), ("1", Some(0.5), Some(1.0), true));
+    assert_eq!(fps.clamped("0.1"), Some(0.5));
+    assert_eq!(fps.clamped("0.7"), None);
+    assert!(game.info("citadel_trooper_glow_disabled").unwrap().archive);
+    assert_eq!(game.info("ai_autoselect_class").unwrap().default, "");
+    assert_eq!(game.state("r_shadows"), ConvarState::Ignored);
+    assert_eq!(game.state("r_farz"), ConvarState::Read);
+}
+
+/// Every line the apply tagged is listed with the value before and after, read from the file:
+/// Valve's own line for an edit, the game's default for an added convar, the section for an
+/// engine edit; the count matches the lines in the file.
+#[test]
+fn what_a_config_changed_is_read_from_the_file() {
+    let game = game_with_flags();
+    let config = Config::from_texts(
+        catalog::config("sqooky").unwrap(),
+        &meta("sqooky"),
+        &generate::parse(STOCK),
+        &potato_upstream(),
+        &[],
+        Some(&game),
+    );
+    let text = apply_text(STOCK, &config, &all_switches(&config)).unwrap().text;
+    let changes = in_file::changes(&text, Some(&game));
+    assert_eq!(changes.len(), settings_in_file(&text));
+    let find = |key: &str| changes.iter().find(|c| c.key == key).unwrap_or_else(|| panic!("{key}"));
+    let lag = find("sv_lagcomp_filterbyviewangle");
+    assert_eq!((lag.section.as_str(), lag.stock.as_deref(), lag.now.as_deref()), ("ConVars", Some("false"), Some("true")));
+    assert_eq!(lag.area, in_file::Area::Network);
+    let farz = find("r_farz");
+    assert_eq!((farz.stock.as_deref(), farz.now.as_deref()), (Some("-1"), Some("4000")));
+    assert_eq!(farz.area, in_file::Area::DrawDistance);
+    let ssao = find("r_ssao");
+    assert!(ssao.menu, "the settings menu sets ambient occlusion too");
+    let pool = find("IndexBufferPoolSizeMB");
+    assert_eq!((pool.section.as_str(), pool.stock.as_deref(), pool.now.as_deref()), ("RenderSystem", Some("32"), Some("16")));
+    assert_eq!(pool.area, in_file::Area::Engine);
+    let defrag = find("VulkanDefrag");
+    assert_eq!((defrag.stock.as_deref(), defrag.now.as_deref()), (Some("1"), None));
+    let added = find("NewPoolKey");
+    assert_eq!((added.stock.as_deref(), added.now.as_deref()), (None, Some("7")));
+    // The game refuses r_shadows from gameinfo.gi, so it was never written.
+    assert!(changes.iter().all(|c| c.key != "r_shadows"));
+    // Stock: nothing.
+    assert!(in_file::changes(STOCK, Some(&game)).is_empty());
+}
+
+/// The console check picks only convars a release console shows, the game reads from
+/// gameinfo.gi, nothing loads over (no saved `archive` value, no settings menu value) and the
+/// config moved off the default; draw distance first.
+#[test]
+fn the_console_check_picks_values_nothing_else_overrides() {
+    let game = game_with_flags();
+    let config = Config::from_texts(
+        catalog::config("sqooky").unwrap(),
+        &meta("sqooky"),
+        &generate::parse(STOCK),
+        &potato_upstream(),
+        &[],
+        Some(&game),
+    );
+    let text = apply_text(STOCK, &config, &all_switches(&config)).unwrap().text;
+    let checks = in_file::checks(&in_file::changes(&text, Some(&game)), &game);
+    let keys: Vec<&str> = checks.iter().map(|c| c.key.as_str()).collect();
+    assert_eq!(keys.first(), Some(&"r_farz"));
+    assert_eq!(checks[0].expected, "4000");
+    for left_out in ["r_ssao", "cl_phys_timescale", "citadel_trooper_glow_disabled", "r_shadows"] {
+        assert!(!keys.contains(&left_out), "{left_out}: {keys:?}");
+    }
+    assert!(keys.len() <= 3);
 }

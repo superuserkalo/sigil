@@ -37,6 +37,8 @@ pub mod exchange;
 pub mod fetch;
 pub mod generate;
 pub mod hosted;
+pub mod in_file;
+pub mod quality;
 pub mod repos;
 pub mod video;
 
@@ -140,6 +142,17 @@ impl Config {
             self.commit,
             self.path.replace(' ', "%20")
         )
+    }
+
+    /// The group this config belongs in, from what it does to the picture (`quality`), not
+    /// from its name. `def.tier` only stands in for a row whose file is not downloaded yet.
+    pub fn tier(&self) -> Tier {
+        quality::Quality::of(self).tier()
+    }
+
+    /// What the config does to the picture, in one line.
+    pub fn quality(&self) -> quality::Quality {
+        quality::Quality::of(self)
     }
 
     pub fn credit(&self) -> String {
@@ -327,45 +340,106 @@ fn dump_line(line: &str) -> Option<(&str, &str)> {
     Some((&line[..name_end], &body[open + 1..]))
 }
 
-/// Valve's convar list: which convars exist and which the game refuses from
-/// `gameinfo.gi`.
+/// Valve's convar list: which convars exist, their default, and the flags that matter here:
+/// which the game refuses from `gameinfo.gi`, and which a player can read in the console.
 #[derive(Debug, Clone, Default)]
 pub struct GameConvars {
-    blocked: HashMap<String, bool>,
+    entries: HashMap<String, ConvarInfo>,
+}
+
+/// One convar as Valve's list states it.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct ConvarInfo {
+    /// The default value, as the dump prints it (quotes removed).
+    pub default: String,
+    /// `gameinfo_cannot_override`: a value in `gameinfo.gi` is ignored.
+    pub blocked: bool,
+    /// `developmentonly` or `hidden`: release builds do not let the console see it.
+    pub console_hidden: bool,
+    /// `archive`: the game saves the player's value and loads it after `gameinfo.gi`.
+    pub archive: bool,
+    /// The range the game keeps the value in (`min: 512`), when the list states one.
+    pub min: Option<f64>,
+    pub max: Option<f64>,
+}
+
+impl ConvarInfo {
+    /// The value the game ends up with when it keeps `value` inside its range, when that
+    /// differs from `value`.
+    pub fn clamped(&self, value: &str) -> Option<f64> {
+        let number: f64 = value.trim().trim_matches('"').parse().ok()?;
+        let low = self.min.filter(|min| number < *min);
+        let high = self.max.filter(|max| number > *max);
+        low.or(high)
+    }
+}
+
+/// `min: 512` or `max: 2048` inside a flags group.
+fn bound(flags: &str, name: &str) -> Option<f64> {
+    let at = flags.find(&format!("{name}: "))? + name.len() + 2;
+    flags[at..].split([',', ' ']).next()?.parse().ok()
 }
 
 impl GameConvars {
     /// Parse `DumpSource2/convars.txt`: `name default (flags)` lines, each
     /// followed by an indented description.
     pub fn parse(text: &str) -> GameConvars {
-        let mut blocked = HashMap::new();
+        let mut entries = HashMap::new();
         for line in text.split('\n') {
             let line = line.trim_end_matches('\r');
             if line.starts_with(char::is_whitespace) {
                 continue;
             }
             if let Some((name, flags)) = dump_line(line) {
-                blocked.insert(name.to_string(), flags.contains("gameinfo_cannot_override"));
+                let rest = line[name.len()..].trim_start();
+                let default = match rest.strip_prefix('"') {
+                    Some(quoted) => quoted.split('"').next().unwrap_or_default(),
+                    None => rest.split_whitespace().next().filter(|t| !t.starts_with('(')).unwrap_or_default(),
+                };
+                let has = |flag: &str| flags.split([' ', ',']).any(|f| f == flag);
+                entries.insert(
+                    name.to_string(),
+                    ConvarInfo {
+                        default: default.to_string(),
+                        blocked: flags.contains("gameinfo_cannot_override"),
+                        console_hidden: has("developmentonly") || has("hidden"),
+                        archive: has("archive"),
+                        min: bound(flags, "min"),
+                        max: bound(flags, "max"),
+                    },
+                );
             }
         }
-        GameConvars { blocked }
+        GameConvars { entries }
     }
 
     pub fn len(&self) -> usize {
-        self.blocked.len()
+        self.entries.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.blocked.is_empty()
+        self.entries.is_empty()
     }
 
     pub fn state(&self, key: &str) -> ConvarState {
-        match self.blocked.get(key) {
-            Some(true) => ConvarState::Ignored,
-            Some(false) => ConvarState::Read,
+        match self.entries.get(key) {
+            Some(info) if info.blocked => ConvarState::Ignored,
+            Some(_) => ConvarState::Read,
             None => ConvarState::Unknown,
         }
     }
+
+    pub fn info(&self, key: &str) -> Option<&ConvarInfo> {
+        self.entries.get(key)
+    }
+}
+
+/// Valve's convar list from the cache, when it is there and whole.
+pub fn game_convars(data_dir: &Path) -> Option<GameConvars> {
+    std::fs::read_to_string(fetch::file_path(data_dir, fetch::CONVARS_ID, fetch::CONVARS_FILE))
+        .ok()
+        .map(|text| GameConvars::parse(&text))
+        .filter(|game| game.len() > 1000)
 }
 
 /// Every cached config and what the cache knows about its own freshness.
@@ -453,7 +527,7 @@ pub fn load(data_dir: &Path) -> Catalog {
     catalog.configs.extend(built);
     // Custom presets from GitHub repositories the player added (#572), after the built-ins.
     catalog.configs.extend(repos::configs(data_dir, &baseline, game.as_ref()));
-    catalog.configs.sort_by_key(|config| config.def.tier);
+    catalog.configs.sort_by_key(|config| config.tier());
     catalog
 }
 
@@ -823,6 +897,10 @@ pub fn apply_to_install(game_root: &Path, config: &Config, options: &Options) ->
         on_disk
     };
     let patched = apply_text(&original, config, options)?;
+    // The backup is the file as it was before Sigil's config went in. It is taken again whenever
+    // the file holds no Sigil config and differs from it: after a game update or Steam's file
+    // check, the old copy is an older game's file, and restoring it from Settings > Backups would
+    // put back sections the new build no longer has.
     let backup = backup_path(game_root);
     let fresh = !original.contains(MARKER)
         && std::fs::read_to_string(&backup).ok().as_deref() != Some(original.as_str());
@@ -899,10 +977,6 @@ pub struct ApplyReport {
     pub path: PathBuf,
     /// Settings the apply wrote.
     pub written: usize,
-    // The backup is the file as it was before Sigil's config went in. It is taken again whenever
-    // the file holds no Sigil config and differs from it: after a game update or Steam's file
-    // check, the old copy is an older game's file, and restoring it from Settings > Backups would
-    // put back sections the new build no longer has.
     /// Settings lines found in the file when it was read back.
     pub in_file: usize,
     /// Engine edits that found no section.
@@ -990,12 +1064,36 @@ pub fn remove_from_install(game_root: &Path) -> Result<bool> {
     if !text.contains(MARKER) {
         return Ok(false);
     }
+    read_writable(&path)?;
     // Applied as written (#590): the stock copy goes back, not a line by line undo.
     if as_written::is_applied(&text) {
         return as_written::remove_from_install(game_root);
     }
     write_atomic(&path, remove_text(&text).as_bytes())?;
     Ok(true)
+}
+
+/// Read `gameinfo.gi` for a write, with the two failures a player can fix said plainly. A
+/// read-only file is refused on every system: on Windows the atomic rename would fail with "Access
+/// is denied", and elsewhere it would succeed and quietly drop the attribute the player set.
+fn read_writable(path: &Path) -> Result<String> {
+    let meta = match std::fs::metadata(path) {
+        Ok(meta) => meta,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Err(Error::msg(format!(
+                "{} is missing. Verify the game files in Steam (Deadlock > Properties > Installed Files), then try again.",
+                path.display()
+            )));
+        }
+        Err(error) => return Err(error.into()),
+    };
+    if meta.permissions().readonly() {
+        return Err(Error::msg(format!(
+            "{} is read-only, so nothing was written. Clear Read-only in the file's Properties, then try again.",
+            path.display()
+        )));
+    }
+    Ok(std::fs::read_to_string(path)?)
 }
 
 // --- KeyValues line helpers -------------------------------------------------
@@ -1064,7 +1162,6 @@ fn find_section_by_path(content: &str, path: &[String]) -> Option<(usize, usize)
         range = find_section(content, name, range.0, range.1)?;
     }
     Some(range)
-    read_writable(&path)?;
 }
 
 fn detect_indent(body: &str) -> String {
@@ -1073,29 +1170,6 @@ fn detect_indent(body: &str) -> String {
             .chars()
             .take_while(|c| *c == ' ' || *c == '\t')
             .collect();
-/// Read `gameinfo.gi` for a write, with the two failures a player can fix said plainly. A
-/// read-only file is refused on every system: on Windows the atomic rename would fail with "Access
-/// is denied", and elsewhere it would succeed and quietly drop the attribute the player set.
-fn read_writable(path: &Path) -> Result<String> {
-    let meta = match std::fs::metadata(path) {
-        Ok(meta) => meta,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            return Err(Error::msg(format!(
-                "{} is missing. Verify the game files in Steam (Deadlock > Properties > Installed Files), then try again.",
-                path.display()
-            )));
-        }
-        Err(error) => return Err(error.into()),
-    };
-    if meta.permissions().readonly() {
-        return Err(Error::msg(format!(
-            "{} is read-only, so nothing was written. Clear Read-only in the file's Properties, then try again.",
-            path.display()
-        )));
-    }
-    Ok(std::fs::read_to_string(path)?)
-}
-
         if !indent.is_empty() && line.len() > indent.len() {
             return indent;
         }
