@@ -2,7 +2,7 @@
 
 Status: active. Measured on macOS 26.0 (Apple silicon) only; the Windows exe size is measured from
 a cross build, its run time is not.
-Updated: 2026-11-27
+Updated: 2026-12-01
 
 How Sigil is measured, what changed in the 2026-11-17 pass and what is left. The method follows
 the Rust Performance Book as bundled in the `rust-performance` skill: one falsifiable experiment at
@@ -551,6 +551,41 @@ after upload (the first memory pass); it is soft for that moment, never empty.
    billboard should never flash empty while it loads; it shows the small picture, then the sharp
    one. Each billboard step should show the next picture sharp at once.
 5. Scroll the Browse grid quickly and stop: the cards in view should fill before the ones beyond.
+
+## Pointer answers (2026-12-01)
+
+The owner found Performance quick under the mouse and the other pages dull. A headless probe
+(`feel_tests.rs`) pointed at every visible pressable (role button, switch, tab, option, menu item,
+checkbox, radio, link) on 22 scenes, one at a time, and read what it drew: a hover overlay, the
+hand cursor, a press overlay while held, and whether the hover committed.
+
+What Performance did that others did not: its switches are whole rows (`switch_row`) with a hover
+fill, and its rows and buttons all light at once on Rune's paint-only `.hover`. Elsewhere the
+probe found, before the change, on 1280 by 800: hand cursor everywhere and zero hover commits on
+every scene (hover was already paint only; Browse cards write their hover for the details prefetch
+with `Tx::live_only`), but the bare switch track (`Ui::toggle`, Installed card switches, every
+Settings switch) had no hover and no pressed state, and about 150 rows, cards, chips, tiles and
+menu items had a hover with no pressed state (every Performance row too; Browse cards and stars,
+Stats match and hero rows and the account menu, Servers rows, chips and column heads, Settings
+sections and selects, Crosshair scene picks and preset tiles, Installed section heads, Profiles'
+Snapshots head). The Performance Apply button had no hover.
+
+What changed: `Ui::press_fill` is the one held-press overlay and `Ui::pressable` the one pointer
+answer (hover at once, 100 ms ease out on leave from `motion::hover_out`, press overlay, hand) for
+anything not built by a `ui` helper. `Ui::toggle` uses it, `menu_item` and `select_box` gained the
+press overlay, every hand-rolled pressable with a hover got `press_fill`, and a Settings switch row
+is now the switch as a whole row, as on Performance. Nothing moved and no animation was added. The
+current pick in a tab strip or segmented control still stays quiet under the pointer, on purpose.
+
+Guard: `every_pressable_answers_the_pointer_without_a_rebuild` probes eight pages; the ignored
+`feel_report` prints the full table. Run it with
+`cargo test -p dah-desktop feel_report -- --ignored --nocapture`.
+
+On Windows, with a real mouse: sweep the pointer over Installed cards, Browse cards, Settings rows
+and Stats matches. Each should light the frame the pointer arrives, and fade in about a tenth of a
+second when it leaves. Hold the button on a switch or row: it should darken before release, and a
+switch should flip on release with no wait. Whether 0.08 white is enough of a press on the light
+theme and on glass is a judgement only a real screen can make.
 
 ## Remaining opportunities
 
