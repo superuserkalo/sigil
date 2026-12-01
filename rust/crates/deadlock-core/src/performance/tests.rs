@@ -1355,3 +1355,13 @@ fn the_console_check_picks_values_nothing_else_overrides() {
     }
     assert!(keys.len() <= 3);
 }
+
+/// Deadlock Mod Manager never writes `r_render_portals` (off, it breaks Doorman's door); boot's
+/// config sets it. Sigil leaves it out too and says why.
+#[test]
+fn render_portals_is_never_written() {
+    let text = upstream().replacen("r_ssao \"0\"", "r_ssao \"0\"\n        r_render_portals \"0\"", 1);
+    let config = config("sqooky", &text);
+    assert!(config.body.convars.iter().all(|(key, _)| key != "r_render_portals"));
+    assert!(config.body.held.iter().any(|held| held.key == "r_render_portals" && held.reason.contains("Doorman")));
+}

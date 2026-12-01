@@ -68,6 +68,10 @@ pub const EXCLUDE_PATTERNS: &[(&str, &str)] = &[
         r"^sv_cheats$",
         "The cheat switch. No frame-rate config needs it.",
     ),
+    (
+        r"^r_render_portals$",
+        "Turned off, it breaks Doorman's door. No frame-rate config needs it.",
+    ),
 ];
 
 /// Which part of the game an opt-in convar changes.
