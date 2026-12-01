@@ -691,7 +691,7 @@ fn refresh_caches_configs_and_loads_offline() {
     let optilock = catalog.get("optilock-fps").unwrap();
     assert_eq!(optilock.version, "v6.1d");
     assert_eq!(optilock.commit, OL_COMMIT);
-    let video = optilock.video(None).expect("video settings");
+    let video = optilock.videos.first().expect("video settings");
     assert!(
         video
             .settings
@@ -901,7 +901,7 @@ fn optilock_with_a_headerless_video_txt_is_listed() {
     assert_eq!(potato.def.tier, Tier::Potato);
     assert_eq!(potato.version, "v6.1d");
     assert!(potato.body.convars.iter().any(|(k, v)| k == "r_farz" && v == "4000"));
-    let video = potato.video(None).expect("its video settings");
+    let video = potato.videos.first().expect("its video settings");
     assert!(!video.settings.is_empty(), "{video:?}");
     assert!(catalog.get("optilock-fps").is_some());
     // The cache copy is byte for byte what the author committed.
@@ -1398,23 +1398,33 @@ fn apply_writes_video_txt_and_turn_off_restores_both() {
     let _ = std::fs::remove_dir_all(&data);
 }
 
-/// A game update puts Valve's gameinfo.gi back: the config goes back on by itself with the
-/// same switches and the player's edits, once; Turn off stops it.
+/// A game update puts Valve's gameinfo.gi back: the lines the player applied go back on by
+/// themselves, the same bytes, even when the cache has a newer version of the config since
+/// (that stays an Update); once; Turn off stops it.
 #[test]
-fn a_reset_is_applied_again_by_itself() {
+fn a_reset_puts_back_exactly_what_was_applied() {
     let (root, data) = fake_install("reapply");
     cached_hosted(&data, None);
     let catalog = load(&data);
     let config = catalog.get("gb-hanturaya-competitive").expect("cached").clone();
     let mut options = config.default_options();
     options.engine = false;
-    let mut saved = edits::load(&data);
-    saved.set(config.id(), "r_ssao", Some("0"), "1");
-    edits::save(&data, &saved).unwrap();
-    options.edits = saved.for_config(config.id()).values.clone();
+    options.edits.insert("r_ssao".into(), "1".into());
     apply_and_check(&root, &data, &config, &options, "t1").unwrap();
     let applied_text = std::fs::read_to_string(gameinfo_path(&root)).unwrap();
     assert_eq!(reapply_after_reset(&root, &data, "t2").unwrap(), None, "nothing to do");
+    // The cache gets a newer file of the config, then a game update resets gameinfo.gi.
+    let meta = CachedConfig {
+        id: "gb-hanturaya-competitive".into(),
+        version: "competitive-2.zip".into(),
+        commit: "gb1712002".into(),
+        date: "2026-11-30".into(),
+        path: "gameinfo.gi".into(),
+        blob: String::new(),
+        videos: Vec::new(),
+    };
+    let newer = potato_upstream().replacen("r_farz \"4000\"", "r_farz \"3000\"", 1);
+    fetch::store_hosted(&data, &meta, &newer, &[], Some(STOCK)).unwrap();
     std::fs::write(gameinfo_path(&root), STOCK).unwrap();
     assert_eq!(
         reapply_after_reset(&root, &data, "t3").unwrap().as_deref(),
@@ -1427,6 +1437,46 @@ fn a_reset_is_applied_again_by_itself() {
     assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK);
     let _ = std::fs::remove_dir_all(&root);
     let _ = std::fs::remove_dir_all(&data);
+}
+
+/// A record without a whole snapshot (older records, Apply as written, a damaged file) is never
+/// applied by itself: the page offers Apply again instead.
+#[test]
+fn no_snapshot_means_no_reapply() {
+    let (root, data) = fake_install("reapply-old");
+    let config = config("sqooky", &upstream());
+    apply_and_check(&root, &data, &config, &config.default_options(), "t1").unwrap();
+    let mut record = read_record(&data).unwrap();
+    record.snapshot.as_mut().unwrap().body.convars.push(("r_farz".into(), "1".into()));
+    std::fs::write(record_path(&data), serde_json::to_vec(&record).unwrap()).unwrap();
+    std::fs::write(gameinfo_path(&root), STOCK).unwrap();
+    assert_eq!(reapply_after_reset(&root, &data, "t2").unwrap(), None, "tampered snapshot");
+    record.snapshot = None;
+    std::fs::write(record_path(&data), serde_json::to_vec(&record).unwrap()).unwrap();
+    assert_eq!(reapply_after_reset(&root, &data, "t3").unwrap(), None, "no snapshot");
+    assert!(reset_since_apply(&std::fs::read_to_string(gameinfo_path(&root)).unwrap(), read_record(&data).as_ref()).is_some());
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::remove_dir_all(&data);
+}
+
+/// Turn off while a re-apply runs: whichever takes the lock first, the file ends stock and the
+/// record gone, never with the config back on.
+#[test]
+fn turn_off_during_a_reapply_ends_off() {
+    for round in 0..8 {
+        let (root, data) = fake_install(&format!("race-{round}"));
+        let config = config("sqooky", &upstream());
+        apply_and_check(&root, &data, &config, &config.default_options(), "t1").unwrap();
+        std::fs::write(gameinfo_path(&root), STOCK).unwrap();
+        let (r, d) = (root.clone(), data.clone());
+        let reapply = std::thread::spawn(move || reapply_after_reset(&r, &d, "t2").unwrap());
+        turn_off(&root, &data).unwrap();
+        reapply.join().unwrap();
+        assert_eq!(std::fs::read_to_string(gameinfo_path(&root)).unwrap(), STOCK, "round {round}");
+        assert!(read_record(&data).is_none());
+        let _ = std::fs::remove_dir_all(&root);
+        let _ = std::fs::remove_dir_all(&data);
+    }
 }
 
 /// Deadlock Mod Manager never writes `r_render_portals` (off, it breaks Doorman's door); boot's

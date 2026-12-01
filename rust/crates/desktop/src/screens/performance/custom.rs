@@ -149,7 +149,7 @@ fn start_as_written(st: &mut State, id: String) {
     let Some(config) = config(st, &id).cloned() else { return };
     let Some(root) = st.game_root.clone() else { return };
     if simulated(st) {
-        st.performance.message = Some((applied_line(config.name(), &[]), false));
+        st.performance.message = Some((written_line(config.name(), false, false), false));
         return;
     }
     let wake = st.wake.clone();

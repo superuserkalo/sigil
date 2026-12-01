@@ -228,6 +228,7 @@ pub fn apply_text(base: &str, author: &str, config: &Config) -> Result<Patched> 
 /// The stock file (Sigil's own edits taken out) is kept beside it first, unless the file on
 /// disk is already an as-written apply, whose stock copy stays and is the base again.
 pub fn apply_to_install(game_root: &Path, data_dir: &Path, config: &Config) -> Result<Patched> {
+    let _lock = super::write_lock();
     if !offered(config) {
         return Err(Error::msg(CUSTOM));
     }
@@ -245,6 +246,8 @@ pub fn apply_to_install(game_root: &Path, data_dir: &Path, config: &Config) -> R
         write_atomic(&stock, base.as_bytes())?;
     }
     write_atomic(&path, patched.text.as_bytes())?;
+    // This write replaces the record: what it wrote is not a snapshot to re-apply by itself.
+    super::record_without_snapshot(data_dir, config.id(), config.name(), &config.version, &crate::util::now_iso())?;
     Ok(patched)
 }
 

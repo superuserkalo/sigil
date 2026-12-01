@@ -219,11 +219,9 @@ impl Config {
         engine + self.body_convars().count() + opt_ins + extra
     }
 
+    /// The video.txt variant `file`; `None` is no video settings.
     pub fn video(&self, file: Option<&str>) -> Option<&VideoSet> {
-        match file {
-            Some(file) => self.videos.iter().find(|set| set.file == file),
-            None => self.videos.first(),
-        }
+        self.videos.iter().find(|set| Some(set.file.as_str()) == file)
     }
 
     /// Build from cached texts. `game` is Valve's convar list when known.
@@ -954,19 +952,101 @@ pub struct AppliedRecord {
     pub written: usize,
     /// When, RFC 3339.
     pub at: String,
-    /// The switches it was applied with, so a reset can be applied again the same way. Absent in
-    /// records from before 0.1.48: the author's defaults stand in.
+    /// Exactly what was applied, so a reset puts back the same lines and never a config the
+    /// cache fetched since. Absent in records from before 0.1.48 and after Apply as written:
+    /// then nothing is applied by itself and the page offers Apply again.
     #[serde(default)]
-    pub options: Option<RecordedOptions>,
+    pub snapshot: Option<Snapshot>,
 }
 
-/// `Options` without the player's edits (those live in the edits file and are read again).
+/// What an Apply wrote, kept with its hash: the config's body as it was (the settings, the
+/// switches and the engine edits), the switches and edits the player had, and the version and
+/// file the marker names. Re-applying it gives the same lines as the first time.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RecordedOptions {
+pub struct Snapshot {
+    pub version: String,
+    pub commit: String,
+    pub body: Body,
     pub opt_ins: Vec<String>,
     pub engine: bool,
-    pub video: Option<String>,
+    pub edits: BTreeMap<String, String>,
+    /// SHA-256 of the fields above; a snapshot that does not match is not used.
+    pub hash: String,
+}
+
+impl Snapshot {
+    fn of(config: &Config, options: &Options) -> Snapshot {
+        let mut body = config.body.clone();
+        body.held.clear();
+        let mut snapshot = Snapshot {
+            version: config.version.clone(),
+            commit: config.commit.clone(),
+            body,
+            opt_ins: options.opt_ins.iter().cloned().collect(),
+            engine: options.engine,
+            edits: options.edits.clone(),
+            hash: String::new(),
+        };
+        snapshot.hash = snapshot.digest();
+        snapshot
+    }
+
+    fn digest(&self) -> String {
+        use sha2::{Digest, Sha256};
+        let mut unsigned = self.clone();
+        unsigned.hash.clear();
+        let bytes = serde_json::to_vec(&unsigned).unwrap_or_default();
+        Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// The config and switches to apply again, when the snapshot is whole.
+    fn restore(&self, id: &str) -> Option<(Config, Options)> {
+        if self.hash != self.digest() {
+            return None;
+        }
+        let def = catalog::config(id)?;
+        let config = Config {
+            def,
+            source: catalog::source(def.source),
+            version: self.version.clone(),
+            commit: self.commit.clone(),
+            date: String::new(),
+            path: String::new(),
+            body: self.body.clone(),
+            videos: Vec::new(),
+            ignored: Vec::new(),
+            unknown: Vec::new(),
+        };
+        let options = Options {
+            opt_ins: self.opt_ins.iter().cloned().collect(),
+            engine: self.engine,
+            video: None,
+            edits: self.edits.clone(),
+        };
+        Some((config, options))
+    }
+}
+
+/// One config write at a time in this process: Apply, Turn off, Apply as written and the
+/// re-apply after a reset each hold it and read the record and the file inside it, so a
+/// re-apply can never put back a config that Turn off is taking out.
+fn write_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+/// Record a write that leaves nothing to re-apply by itself (Apply as written).
+pub(crate) fn record_without_snapshot(data_dir: &Path, id: &str, name: &str, version: &str, now: &str) -> Result<()> {
+    let record = AppliedRecord {
+        id: id.to_string(),
+        name: name.to_string(),
+        version: version.to_string(),
+        written: 0,
+        at: now.to_string(),
+        snapshot: None,
+    };
+    write_atomic(&record_path(data_dir), &serde_json::to_vec_pretty(&record)?)
 }
 
 const APPLIED_RECORD: &str = "applied.json";
@@ -1031,6 +1111,17 @@ pub fn apply_and_check(
     options: &Options,
     now: &str,
 ) -> Result<ApplyReport> {
+    let _lock = write_lock();
+    apply_and_check_locked(game_root, data_dir, config, options, now)
+}
+
+fn apply_and_check_locked(
+    game_root: &Path,
+    data_dir: &Path,
+    config: &Config,
+    options: &Options,
+    now: &str,
+) -> Result<ApplyReport> {
     let patched = apply_to_install(game_root, config, options)?;
     let path = gameinfo_path(game_root);
     let back = std::fs::read_to_string(&path)?;
@@ -1069,11 +1160,7 @@ pub fn apply_and_check(
         version: config.version.clone(),
         written: patched.written,
         at: now.to_string(),
-        options: Some(RecordedOptions {
-            opt_ins: options.opt_ins.iter().cloned().collect(),
-            engine: options.engine,
-            video: options.video.clone(),
-        }),
+        snapshot: Some(Snapshot::of(config, options)),
     };
     write_atomic(&record_path(data_dir), &serde_json::to_vec_pretty(&record)?)?;
     Ok(ApplyReport {
@@ -1096,29 +1183,46 @@ pub fn apply_config(
     video_txt: Option<&Path>,
     now: &str,
 ) -> Result<(ApplyReport, Option<Result<usize>>)> {
-    let report = apply_and_check(game_root, data_dir, config, options, now)?;
+    let _lock = write_lock();
+    let report = apply_and_check_locked(game_root, data_dir, config, options, now)?;
     let video = config
         .video(options.video.as_deref())
         .zip(video_txt)
         .map(|(set, path)| video::apply_install(data_dir, path, config.id(), &set.file, &set.settings));
+    // As Deadlock Mod Manager does, a config without video settings puts back what another
+    // config wrote to video.txt.
+    if video.is_none() && video::read_record(data_dir).is_some_and(|record| record.config != config.id()) {
+        video::revert_install(data_dir)?;
+    }
     Ok((report, video))
 }
 
 /// GAME WRITE. Turn off: Valve's values back in `gameinfo.gi`, the record of the apply gone, and
 /// the video settings Sigil wrote put back. Returns whether video.txt was put back.
 pub fn turn_off(game_root: &Path, data_dir: &Path) -> Result<bool> {
-    remove_from_install(game_root)?;
+    let _lock = write_lock();
+    // The record goes first: whatever happens next, nothing re-applies a config being turned off.
     forget_record(data_dir)?;
+    remove_from_install(game_root)?;
     video::revert_install(data_dir)
 }
 
-/// GAME WRITE, without a press: the config the last Apply put in, applied again when a game
-/// update or Steam's file check put Valve's `gameinfo.gi` back (the file holds no Sigil config
-/// and the record says one was on), with the same switches and the player's edits. Deadlock Mod
-/// Manager does the same at launch and when its window comes back. Nothing happens while the
-/// game runs (it read the file at start), when Turn off cleared the record, or when the config
-/// is no longer in the cache. Returns the config's name when it applied. Run off the UI thread.
+/// Forget the last apply without touching the game (dismissing a reset notice), under the
+/// write lock.
+pub fn dismiss_record(data_dir: &Path) -> Result<()> {
+    let _lock = write_lock();
+    forget_record(data_dir)
+}
+
+/// GAME WRITE, without a press: the lines the last Apply wrote, put back when a game update or
+/// Steam's file check put Valve's `gameinfo.gi` back (the file holds no Sigil config and the
+/// record says one was on). Deadlock Mod Manager does the same at launch and when its window
+/// comes back. Only the record's snapshot is applied, never the config as the cache holds it now:
+/// a newer version stays an Update the player presses. Nothing happens without a whole snapshot,
+/// while the game runs (it read the file at start), or after Turn off cleared the record. Returns
+/// the config's name when it applied. Run off the UI thread.
 pub fn reapply_after_reset(game_root: &Path, data_dir: &Path, now: &str) -> Result<Option<String>> {
+    let _lock = write_lock();
     let Some(record) = read_record(data_dir) else {
         return Ok(None);
     };
@@ -1128,27 +1232,11 @@ pub fn reapply_after_reset(game_root: &Path, data_dir: &Path, now: &str) -> Resu
     if reset_since_apply(&text, Some(&record)).is_none() || crate::launch::game_running() {
         return Ok(None);
     }
-    let catalog = load(data_dir);
-    let Some(config) = catalog.get(&record.id) else {
+    let Some((config, options)) = record.snapshot.as_ref().and_then(|snap| snap.restore(&record.id)) else {
         return Ok(None);
     };
-    let mut options = match &record.options {
-        Some(recorded) => Options {
-            opt_ins: recorded
-                .opt_ins
-                .iter()
-                .filter(|key| config.switchable().any(|opt| &opt.key == *key))
-                .cloned()
-                .collect(),
-            engine: recorded.engine,
-            video: recorded.video.clone(),
-            edits: BTreeMap::new(),
-        },
-        None => config.default_options(),
-    };
-    options.edits = edits::load(data_dir).for_config(config.id()).values.clone();
-    apply_and_check(game_root, data_dir, config, &options, now)?;
-    Ok(Some(config.name().to_string()))
+    apply_and_check_locked(game_root, data_dir, &config, &options, now)?;
+    Ok(Some(record.name))
 }
 
 fn normalize_value(value: &str) -> String {

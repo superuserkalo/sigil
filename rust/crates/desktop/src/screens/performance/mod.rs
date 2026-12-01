@@ -533,6 +533,9 @@ fn update_for(s: &State) -> Option<&Config> {
 
 fn start_apply(st: &mut State, id: String) {
     st.performance.dialog = None;
+    if busy_writing(st) {
+        return;
+    }
     let Some(config) = config(st, &id).cloned() else {
         return;
     };
@@ -573,7 +576,7 @@ fn start_apply(st: &mut State, id: String) {
                 });
             }
         }
-        st.performance.message = Some((applied_line(config.name(), &[]), false));
+        st.performance.message = Some((written_line(config.name(), video.is_some(), false), false));
         return;
     }
     let wake = st.wake.clone();
@@ -588,7 +591,8 @@ fn start_apply(st: &mut State, id: String) {
         )
         .map_err(|e| e.to_string())?;
         let running = deadlock_core::launch::game_running();
-        let mut line = written_line(config.name(), &report, running);
+        let _ = &report;
+        let mut line = written_line(config.name(), matches!(video, Some(Ok(_))), running);
         if let Some(Err(error)) = video {
             // gameinfo.gi is on and checked; a video.txt failure is said, not undone.
             line.push(' ');
@@ -598,12 +602,18 @@ fn start_apply(st: &mut State, id: String) {
     });
 }
 
+/// A write or the re-apply after a reset is running: nothing else may start one.
+fn busy_writing(s: &State) -> bool {
+    s.performance.write_job.is_running() || s.performance.reapply_job.is_running()
+}
+
 /// The one line after an Apply. The read-back check ran; only a failure says more.
-fn written_line(name: &str, _report: &performance::ApplyReport, running: bool) -> String {
+fn written_line(name: &str, video: bool, running: bool) -> String {
+    let files = if video { tr("gameinfo.gi and video.txt") } else { "gameinfo.gi" };
     if running {
-        fill(tr("{} is on. Restart Deadlock for it to take effect."), &[name])
+        fill(tr("{} applied to {}. Restart Deadlock for it to take effect."), &[name, files])
     } else {
-        fill(tr("{} is on. Takes effect the next time Deadlock starts."), &[name])
+        fill(tr("{} applied to {}. Takes effect the next time Deadlock starts."), &[name, files])
     }
 }
 
@@ -624,25 +634,13 @@ pub fn start_reapply(st: &mut State) {
     });
 }
 
-fn applied_line(name: &str, skipped: &[String]) -> String {
-    if skipped.is_empty() {
-        format!("{name} is on. It takes effect the next time you start the game.")
-    } else {
-        format!(
-            "{name} is on. {} engine edit{} skipped because the game no longer has that section.",
-            skipped.len(),
-            if skipped.len() == 1 { " was" } else { "s were" }
-        )
-    }
-}
-
 /// Forget the reset notice without applying again. App data only.
 fn dismiss_reset(st: &mut State) {
     if let Some(Ok(status)) = &mut st.performance.status {
         status.reset = None;
     }
     if !simulated(st) {
-        let _ = performance::forget_record(&data_dir());
+        let _ = performance::dismiss_record(&data_dir());
     }
 }
 
@@ -666,6 +664,9 @@ fn set_applied(st: &mut State, applied: Applied) {
 
 fn start_turn_off(st: &mut State) {
     st.performance.dialog = None;
+    if st.performance.write_job.is_running() {
+        return;
+    }
     let Some(root) = st.game_root.clone() else {
         return;
     };
@@ -1476,7 +1477,7 @@ fn config_row(s: &State, u: &Ui, config: &RowSummary, is_on: bool) -> El {
 
 /// Open the Apply confirm, unless a write runs or another tool's config is in the file.
 fn ask_apply(st: &mut State, id: &str) {
-    if st.performance.write_job.is_running() || matches!(applied(st), Some(Applied::Foreign)) {
+    if busy_writing(st) || matches!(applied(st), Some(Applied::Foreign)) {
         return;
     }
     st.performance.dialog = Some(Dialog::Apply(id.to_string()));
@@ -1545,8 +1546,14 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             let config = config(s, id)?;
             let options = options_for(s, config);
             let current = applied_id(s);
+            let video = config.video(options.video.as_deref()).is_some()
+                && status(s).is_some_and(|status| status.video_path.is_some());
             let mut lines = vec![fill(
-                tr("Writes {} settings to gameinfo.gi. A backup is kept, and Turn off puts every stock value back."),
+                if video {
+                    tr("Writes {} settings to gameinfo.gi and video.txt. Turn off puts both back.")
+                } else {
+                    tr("Writes {} settings to gameinfo.gi. Turn off puts it back.")
+                },
                 &[&config.setting_count(&options).to_string()],
             )];
             let off = config.switchable().count()

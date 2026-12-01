@@ -270,9 +270,11 @@ Apply works as Deadlock Mod Manager does: it writes `gameinfo.gi` and, when the 
 settings and the game has made `video.txt`, those too. Every setting is written as the author wrote
 it, including convars Valve's list marks `gameinfo_cannot_override`; `r_render_portals` is never
 written. Sigil reads the file back after writing. Turn off puts both files back. When a game update
-or Steam's file check puts Valve's `gameinfo.gi` back, Sigil applies the config again by itself
-when the page opens, when its window comes back and before a launch from Sigil, and says so in a
-short notice. Update shows only when Sigil holds a different file of the applied config. A
+or Steam's file check puts Valve's `gameinfo.gi` back, Sigil puts back exactly the lines it applied
+(kept with a hash in its record, never a newer version from the cache) when the page opens, when
+its window comes back and before a launch from Sigil, and says so in a short notice. Apply, Turn
+off and this re-apply take one lock, and Turn off forgets the record first, so a re-apply never
+puts a config back while it is being turned off. Update shows only when Sigil holds a different file of the applied config. A
 read-only `gameinfo.gi` or `video.txt` is refused, never changed. The applied config's page shows
 what it changed as a diff of both files against stock; hovering a setting shows Valve's own
 description of it, when Valve wrote one.
