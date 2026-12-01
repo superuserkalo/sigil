@@ -591,6 +591,7 @@ fn tree(s: &State, u: &Ui, listing: &Listing) -> El {
                 .radius(crate::ui::r(6.0))
                 .fill(if on { u.selected } else { Color::TRANSPARENT })
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("row")
                 .label(node.name.clone())
@@ -857,6 +858,7 @@ fn search_pane(s: &State, u: &Ui) -> El {
                 .py(4.0)
                 .radius(crate::ui::r(6.0))
                 .hover(u.hover)
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| show_file(st, path.clone()))
                 .child(text(format!("{}:{}", hit.path, hit.line)).font(SMALL).color(u.accent).truncate())
@@ -934,6 +936,7 @@ fn compare_pane(s: &State, u: &Ui, listing: &Listing) -> El {
                 .radius(crate::ui::r(6.0))
                 .fill(if open { u.selected } else { Color::TRANSPARENT })
                 .hover(u.hover)
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     if changed {

@@ -540,6 +540,7 @@ fn files_list(s: &State, u: &Ui, id: u64) -> El {
             .radius(crate::ui::r(6.0))
             .fill(if on { u.selected } else { Color::TRANSPARENT })
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("radio")
             .checked(on)

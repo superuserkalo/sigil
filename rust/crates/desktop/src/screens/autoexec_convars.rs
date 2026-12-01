@@ -332,6 +332,7 @@ fn pill(u: &Ui, key: String, label: &str, on: bool) -> El {
         // A wrapping filter chip, not a segmented selector: the pick is its own fill.
         .fill(if on { u.selected } else { rune::Color::TRANSPARENT })
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("radio")
         .checked(on)
@@ -546,6 +547,7 @@ fn convar_row(s: &State, u: &Ui, convar: &Convar, values: &BTreeMap<String, Stri
     if !editing {
         frame = frame
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(fill(tr("Edit {}"), &[&convar.name]))

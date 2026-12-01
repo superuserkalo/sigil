@@ -404,6 +404,7 @@ fn task_list(u: &Ui, rows: &[Row], selected: usize) -> El {
                 .radius(crate::ui::r(8.0))
                 .fill(if on { u.selected } else { Color::TRANSPARENT })
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(item.prompt.clone())

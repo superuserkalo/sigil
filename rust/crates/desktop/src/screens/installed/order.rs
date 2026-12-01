@@ -401,6 +401,7 @@ fn order_row(s: &State, u: &Ui, dialog: &OrderDialog, index: usize, slot: u16, n
         })
         .border_sides(if index == 0 { [0.0; 4] } else { [1.0, 0.0, 0.0, 0.0] }, u.hair)
         .hover(if picked { u.selected } else { u.hover })
+        .press(u.press_fill())
         .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| {
             if let Some(dialog) = st.installed.order.as_mut() {
@@ -510,6 +511,7 @@ fn place_chip(dialog: &OrderDialog, u: &Ui, index: usize, slot: u16) -> El {
         .radius(crate::ui::r(5.0))
         .border(1.0, u.hair_strong)
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(fill(tr("Place {}. Press to type a new place."), &[&(index + 1).to_string()]))

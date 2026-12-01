@@ -199,6 +199,7 @@ fn patch_row(u: &Ui, i: usize, note: &PatchNote) -> El {
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
         .hover(u.hover)
+        .press(u.press_fill())
         .fill(Color::TRANSPARENT)
         .focusable(true)
         .role("button")

@@ -1022,6 +1022,7 @@ fn team_table(s: &State, u: &Ui, title: &str, players: &[LivePlayer], key: &str)
             name = name
                 .radius(crate::ui::r(2.0))
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("link")
                 .label(fill(tr("Open the stats for {}"), &[&player.name]))

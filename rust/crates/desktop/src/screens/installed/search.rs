@@ -184,6 +184,7 @@ pub fn solo_chip(s: &State, u: &Ui) -> Option<El> {
                     .center_y()
                     .radius(crate::ui::r(4.0))
                     .hover(u.hover)
+                    .press(u.press_fill())
                     .focusable(true)
                     .role("button")
                     .label(crate::screens::settings::i18n::tr("Restore"))

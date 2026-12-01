@@ -1170,7 +1170,7 @@ impl Ui {
             } else {
                 self.hover
             })
-            .press(self.over.alpha(0.08))
+            .press(self.press_fill())
             .focusable(true)
             .role("button")
             .label(label)
@@ -1210,7 +1210,7 @@ impl Ui {
             } else {
                 self.hover
             })
-            .press(self.over.alpha(0.08))
+            .press(self.press_fill())
             .focusable(true)
             .role("button")
             .label(label)
@@ -1230,7 +1230,7 @@ impl Ui {
             .center()
             .radius(r(8.0))
             .hover(self.hover)
-            .press(self.over.alpha(0.08))
+            .press(self.press_fill())
             .focusable(true)
             .role("button")
             .label(label)
@@ -1248,9 +1248,23 @@ impl Ui {
     }
 
     /// The switch: a square 24 by 16 track in a 32 by 24 press target. It takes its own press,
-    /// focus and name. Inside a row that is itself the switch, use `toggle_mark`.
+    /// focus and name, and answers the pointer as every pressable does (`pressable`). Inside a
+    /// row that is itself the switch, use `toggle_mark`.
     pub fn toggle(&self, on: bool) -> El {
-        self.toggle_mark(on).role("switch").checked(on).focusable(true)
+        self.pressable(self.toggle_mark(on).radius(r(4.0))).role("switch").checked(on).focusable(true)
+    }
+
+    /// The overlay a held press draws: one step over `hover`, the same on every page.
+    pub fn press_fill(&self) -> Color {
+        self.over.alpha(0.08)
+    }
+
+    /// The one pointer answer for anything pressable that is not built by a helper here (a row,
+    /// a card, a tile): `hover` lights at once and fades out on `motion::hover_out`, `press_fill`
+    /// shows while the press is held, and the hand cursor. Paint only: none of it commits, so it
+    /// never rebuilds the view. The caller adds role, label, focus and the press itself.
+    pub fn pressable(&self, e: El) -> El {
+        e.hover(self.hover).press(self.press_fill()).cursor(rune::Cursor::Pointer)
     }
 
     /// The switch's look with no input of its own, so a press on it reaches the row around it.
@@ -1621,7 +1635,7 @@ impl Ui {
             .gap(12.0)
             .center_y()
             .hover(self.hover)
-            .press(self.over.alpha(0.08))
+            .press(self.press_fill())
             .focusable(true)
             .role("button")
             .label(title)
@@ -1716,6 +1730,7 @@ impl Ui {
             .fill(self.well)
             .border(1.0, self.hair)
             .hover(self.over.alpha(0.07))
+            .press(self.press_fill())
             .focusable(true)
             .role("button")
             .label(value)
@@ -1760,6 +1775,7 @@ impl Ui {
             .center_y()
             .radius(r(4.0))
             .hover(self.hover)
+            .press(self.press_fill())
             .focusable(true)
             .role("menuitem")
             .label(label)

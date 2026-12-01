@@ -113,6 +113,7 @@ pub fn known_options(s: &State, u: &Ui) -> El {
                 .fill(if on { u.accent.alpha(0.14) } else { u.well })
                 .border(1.0, if on { u.accent.alpha(0.5) } else { u.hair })
                 .hover(if on { u.accent.alpha(0.2) } else { u.hover })
+                .press(u.press_fill())
                 .focusable(true)
                 .role("checkbox")
                 .checked(on)

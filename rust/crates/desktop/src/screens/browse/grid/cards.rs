@@ -237,6 +237,7 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
         .radius(crate::ui::r(4.0))
         .fill(Color::BLACK.alpha(0.32))
         .hover(Color::BLACK.alpha(0.6))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(if saved { "Remove from favorites" } else { "Save to favorites" })
@@ -274,6 +275,7 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
         };
         button = button
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(if playing || loading { "Stop the sample" } else { "Play the sample" })
@@ -368,6 +370,7 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
         .fill(u.well)
         .border(1.0, u.hair)
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(format!("{} by {}", card.name, card.author))

@@ -140,6 +140,7 @@ pub(super) fn hero_menu(s: &State, u: &Ui) -> El {
             .radius(crate::ui::r(2.0))
             .fill(if on { u.selected } else { rune::Color::TRANSPARENT })
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("menuitemradio")
             .checked(on)
@@ -329,6 +330,7 @@ pub(super) fn match_row(s: &State, u: &Ui, item: &MatchSummary) -> El {
     };
     data_row(format!("match-{id}"), u, 40.0)
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(format!("{result} on {name}, open match"))

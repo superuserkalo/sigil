@@ -718,6 +718,7 @@ pub fn season_mark(s: &State, u: &Ui) -> Option<El> {
         .fill(tint.alpha(0.10))
         .border(1.0, tint.alpha(0.35))
         .hover(tint.alpha(0.18))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(tr(season.name()))

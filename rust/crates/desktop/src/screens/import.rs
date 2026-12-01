@@ -517,6 +517,7 @@ fn item_list(s: &State, u: &Ui, d: &Dialog, plan: &ImportPlan) -> El {
                 .checked(on)
                 .label(item.source.name.clone())
                 .hover(u.hover)
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     if let Some(dialog) = st.installed.import.dialog.as_mut()

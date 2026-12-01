@@ -154,6 +154,7 @@ pub(super) fn heroes(s: &State, u: &Ui, snap: &StatsSnapshot) -> El {
         table = table.child(
             data_row(format!("hero-{hero_id}"), u, 40.0)
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(fill(tr("Open {}"), &[&name]))

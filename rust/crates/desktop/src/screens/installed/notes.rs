@@ -715,6 +715,7 @@ fn tag_menu_rows(s: &State, u: &Ui) -> Vec<El> {
                 .label(format!("{} ({}): {hint}", tag.1, tr(tag_kind_label(tag.0))))
                 .focusable(true)
                 .hover(u.hover)
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| tag_left_click(st, &left))
                 .on_secondary_press(move |st: &mut State, _press, _tx: &mut Tx| tag_right_click(st, &right))

@@ -118,6 +118,7 @@ pub(super) fn player_link(s: &State, u: &Ui, account_id: u64, name: &str, size: 
     }
     r = r
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("link")
         .label(crate::screens::settings::i18n::fill(tr("Open the stats for {}"), &[name]))

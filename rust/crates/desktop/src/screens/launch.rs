@@ -396,6 +396,7 @@ fn crash_card(s: &State, u: &Ui, crash: &Crash) -> El {
         .gap(12.0)
         .center_y()
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .expanded(open)

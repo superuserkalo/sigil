@@ -404,6 +404,7 @@ fn picks(u: &Ui, key: &str, paths: &[String], current: &Option<String>, none: &s
                 .radius(crate::ui::r(4.0))
                 .fill(if on { u.selected } else { Color::TRANSPARENT })
                 .hover(u.hover)
+                .press(u.press_fill())
                 .role("radio")
                 .checked(on)
                 .focusable(true)

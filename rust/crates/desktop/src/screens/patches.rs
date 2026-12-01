@@ -109,6 +109,7 @@ fn note_row(s: &State, u: &Ui, i: usize, p: &PatchNote) -> El {
         .radius(crate::ui::r(8.0))
         .fill(if on { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(p.title.clone())

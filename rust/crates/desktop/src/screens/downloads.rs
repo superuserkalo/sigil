@@ -624,7 +624,7 @@ pub fn indicator(s: &State, u: &Ui) -> Option<El> {
         .fill(if open { u.selected } else { tint.alpha(0.08) })
         .border(1.0, tint.alpha(0.35))
         .hover(u.hover)
-        .press(u.over.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(label)

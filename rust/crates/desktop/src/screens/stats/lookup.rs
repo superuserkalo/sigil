@@ -298,6 +298,7 @@ fn result_row(s: &State, u: &Ui, found: &Found, rank: &str, tracked: bool) -> El
         .center_y()
         .radius(crate::ui::r(2.0))
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(crate::screens::settings::i18n::fill(tr("Open the stats for {}"), &[&found.name]))

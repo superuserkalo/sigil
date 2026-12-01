@@ -223,6 +223,7 @@ fn name_cell(s: &State, u: &Ui, entry: &LeaderboardEntry, name: String, mine: bo
                 .center_y()
                 .radius(crate::ui::r(2.0))
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(crate::screens::settings::i18n::fill(tr("{} possible accounts"), &[&n.to_string()]))

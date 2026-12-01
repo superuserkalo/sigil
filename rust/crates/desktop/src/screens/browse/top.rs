@@ -805,6 +805,7 @@ fn billboard(s: &State, u: &Ui, picks: &[Slide], width: f32) -> El {
             .fill(base.alpha(0.72))
             .border(1.0, u.hair_strong)
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .cursor(rune::Cursor::Pointer)
     };
@@ -1125,6 +1126,7 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, white(0.18))
                 .hover(white(0.10))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label("Show NSFW preview")
@@ -1148,6 +1150,7 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, white(0.18))
                 .hover(white(0.10))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(label)

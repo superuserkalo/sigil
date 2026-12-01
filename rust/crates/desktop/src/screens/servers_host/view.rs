@@ -1861,6 +1861,7 @@ fn map_row(u: &Ui, name: &str, detail: &str, on: bool) -> El {
         .center_y()
         .radius(crate::ui::r(6.0))
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("menuitem")
         .checked(on)

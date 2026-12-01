@@ -110,6 +110,7 @@ fn players(s: &State, u: &Ui, board: &MatchScoreboard, picked: Option<u64>) -> E
                     .fill(if on { u.selected } else { Color::TRANSPARENT })
                     .border(1.0, if on { u.hair_strong } else { u.hair })
                     .hover(u.hover)
+                    .press(u.press_fill())
                     .focusable(true)
                     .role("button")
                     .checked(on)

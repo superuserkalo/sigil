@@ -547,6 +547,7 @@ pub fn panel(s: &State, u: &Ui) -> Option<El> {
                     .fill(if on { u.accent.alpha(0.18) } else { u.over.alpha(0.03) })
                     .border(1.0, if on { u.accent.alpha(0.5) } else { u.hair })
                     .hover(u.hover)
+                    .press(u.press_fill())
                     .focusable(true)
                     .role("radio")
                     .checked(on)

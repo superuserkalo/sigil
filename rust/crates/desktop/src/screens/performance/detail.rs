@@ -24,6 +24,7 @@ fn back(u: &Ui) -> El {
             .center_y()
             .radius(crate::ui::r(6.0))
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(tr("Back to Performance"))
@@ -94,7 +95,8 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
             .a11y_hidden(),
     );
     if !blocked {
-        apply = apply.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| {
+        // The primary button's own hover and press (`Ui::action`).
+        apply = apply.hover(Color::WHITE.alpha(0.10)).press(u.press_fill()).cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| {
             let blocked = st.performance.write_job.is_running()
                 || matches!(applied(st), Some(Applied::Foreign));
             if !blocked {
@@ -210,6 +212,7 @@ fn switch_row(u: &Ui, key: String, label: &str, convar: &str, value: String, on:
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("switch")
         .checked(on)

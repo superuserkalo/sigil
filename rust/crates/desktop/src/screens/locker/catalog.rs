@@ -200,6 +200,7 @@ pub fn kind_menu(s: &State, u: &Ui) -> Option<El> {
             .center_y()
             .radius(crate::ui::r(4.0))
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("option")
             .checked(on)

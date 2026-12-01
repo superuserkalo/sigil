@@ -327,6 +327,7 @@ fn chip(u: &Ui, key: String, label: &str, on: bool) -> El {
         .fill(if on { u.selected } else { Color::TRANSPARENT })
         .border(1.0, if on { u.accent } else { u.hair })
         .hover(if on { u.selected } else { u.hover })
+        .press(u.press_fill())
         .focusable(true)
         .role("tab")
         .checked(on)

@@ -269,6 +269,7 @@ pub(crate) fn hero_picker_dialog(s: &State, u: &Ui) -> Option<El> {
                 .center_y()
                 .radius(crate::ui::r(8.0))
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(hero.name.clone())

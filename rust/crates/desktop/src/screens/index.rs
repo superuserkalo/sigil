@@ -193,6 +193,7 @@ fn result_row(s: &State, u: &Ui, original: usize, r: &IndexRow, last: bool) -> E
         .center_y()
         .fill(if on { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("row")
         .label(path.clone())

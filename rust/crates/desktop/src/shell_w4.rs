@@ -95,7 +95,7 @@ pub fn collapse_button(s: &State, u: &Ui) -> El {
         .center()
         .radius(crate::ui::r(6.0))
         .hover(u.hover)
-        .press(u.over.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(label)

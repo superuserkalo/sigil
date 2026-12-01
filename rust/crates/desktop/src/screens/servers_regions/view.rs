@@ -439,6 +439,7 @@ fn presets(s: &State, u: &Ui) -> El {
                         .center()
                         .radius(11.0)
                         .hover(u.hover)
+                        .press(u.press_fill())
                         .focusable(true)
                         .role("button")
                         .label(fill(tr("Delete preset {}"), &[&preset.name]))
@@ -693,6 +694,7 @@ fn location_row(s: &State, u: &Ui, location: &Location) -> El {
             .checked(ticked)
             .label(fill(tr("Block {}"), &[&label]))
             .hover(u.hover)
+            .press(u.press_fill())
             .cursor(rune::Cursor::Pointer)
             .on_press_tx(move |st: &mut State, tx: &mut rune::Tx| super::pick(st, &id, tx.mods().shift));
     } else {

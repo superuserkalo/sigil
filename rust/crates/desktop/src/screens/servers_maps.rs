@@ -262,6 +262,7 @@ fn map_list(s: &State, u: &Ui, entries: &[MapEntry], open: Option<&MapEntry>) ->
                 .radius(crate::ui::r(8.0))
                 .fill(if chosen { u.selected } else { rune::Color::TRANSPARENT })
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(format!("{}, by {}", entry.name, entry.author))

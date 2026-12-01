@@ -238,6 +238,7 @@ fn pill(u: &Ui, key: &str, label: &str, on: bool) -> El {
         .radius(crate::ui::r(4.0))
         .fill(if on { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("checkbox")
         .checked(on)

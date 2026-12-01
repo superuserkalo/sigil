@@ -863,6 +863,7 @@ fn list_item(s: &State, u: &Ui, tab: Tab) -> El {
         .center_y()
         .radius(crate::ui::r(8.0))
         .hover(if on { Color::TRANSPARENT } else { u.hover })
+        .press(u.press_fill())
         .focusable(true)
         // A press picks without taking focus, so it costs one commit; Tab still reaches it.
         .keeps_text_selection()
@@ -1013,21 +1014,23 @@ fn trailing(items: Vec<El>) -> El {
     r
 }
 
+/// A switch row: the whole row is the switch, as on Performance. It lights under the pointer,
+/// darkens while pressed and flips in the press's own commit; the mark only draws the state.
 fn toggle_row(u: &Ui, key: &str, title: &str, line: &str, on: bool, press: fn(&mut State)) -> El {
-    setting_row(
+    u.pressable(setting_row(
         u,
         key,
         title,
         detail(u, line),
-        // The track is 24 wide in a 32 press target: pull it 4 points right so the track ends
+        // The track is 24 wide in a 32 point box: pull it 4 points right so the track ends
         // on the edge the other controls share.
-        u.toggle(on)
-            .mr(-4.0)
-            .key(format!("{key}-switch"))
-            .label(tr(title).to_string())
-            .cursor(rune::Cursor::Pointer)
-            .on_press(press),
-    )
+        u.toggle_mark(on).mr(-4.0).key(format!("{key}-switch")),
+    ))
+    .focusable(true)
+    .role("switch")
+    .checked(on)
+    .label(tr(title).to_string())
+    .on_press(press)
 }
 
 /// A segmented control: one segment per choice, the current one filled. 28 high, 24 point
@@ -1135,6 +1138,7 @@ fn select_choice<T: Copy + PartialEq + 'static>(
                     .center_y()
                     .radius(crate::ui::r(4.0))
                     .hover(u.hover)
+                    .press(u.press_fill())
                     .focusable(true)
                     .role("option")
                     .checked(on)
@@ -1812,7 +1816,7 @@ fn appearance(s: &State, u: &Ui) -> El {
         .center_y()
         .radius(crate::ui::r(4.0))
         .hover(u.hover)
-        .press(u.over.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .expanded(more_open)
@@ -2134,6 +2138,7 @@ pub(crate) fn theme_chip(u: &Ui, t: &Ui, key: String, name: &str, on: bool) -> E
         .fill(if on { u.selected } else { Color::TRANSPARENT })
         .border(1.0, if on { u.accent } else { u.hair })
         .hover(if on { u.selected } else { u.hover })
+        .press(u.press_fill())
         .focusable(true)
         .role("radio")
         .checked(on)

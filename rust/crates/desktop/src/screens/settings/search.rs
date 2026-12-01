@@ -275,6 +275,7 @@ pub fn results(s: &State, u: &Ui) -> El {
                         .center_y()
                         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
                         .hover(u.hover)
+                        .press(u.press_fill())
                         .focusable(true)
                         .role("button")
                         .label(tr(entry.title))

@@ -333,6 +333,7 @@ pub fn crumb(u: &Ui, pick: Pick) -> El {
         .radius(crate::ui::r(14.0))
         .border(1.0, u.hair_strong)
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(crate::screens::settings::i18n::fill(tr("Every {} mod"), &[&label]))

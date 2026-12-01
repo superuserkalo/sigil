@@ -24,6 +24,8 @@ mod icons;
 mod jobs;
 mod load_trace;
 #[cfg(test)]
+mod feel_tests;
+#[cfg(test)]
 mod jank_tests;
 #[cfg(test)]
 mod page_scroll_tests;

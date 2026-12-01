@@ -331,7 +331,7 @@ fn part_el(u: &Ui, part: &Part, h: f32, px: f32) -> El {
         .center()
         .radius(r(8.0))
         .hover(if on { Color::TRANSPARENT } else { u.hover })
-        .press(u.over.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         // A press picks without taking focus, so it costs one commit, not a focus commit
         // and then the pick; Tab and the arrow keys still reach every part.

@@ -1112,6 +1112,7 @@ pub fn button_el(u: &Ui, b: &Button, key: String, id: u64, name: &str, size: Siz
         return button
             .label(label)
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .cursor(rune::Cursor::Pointer)
             .child(icon(&icons::X, 12.0).color(u.faint).a11y_hidden())
@@ -1166,6 +1167,7 @@ pub fn button_on_art(u: &Ui, b: &Button, key: String, id: u64, name: &str, h: f3
         return button
             .label(label)
             .hover(Color::WHITE.alpha(0.10))
+            .press(u.press_fill())
             .focusable(true)
             .cursor(rune::Cursor::Pointer)
             .child(icon(&icons::X, 12.0).color(Color::WHITE.alpha(0.7)).a11y_hidden())
@@ -1485,7 +1487,7 @@ pub fn files_menu(s: &State, u: &Ui) -> Option<El> {
                 .center_y()
                 .radius(crate::ui::r(6.0))
                 .hover(u.hover)
-                .press(u.over.alpha(0.08))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("menuitem")
                 .label(fill(tr("Install {}"), &[&file.name]))

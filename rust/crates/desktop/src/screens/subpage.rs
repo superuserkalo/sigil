@@ -21,6 +21,7 @@ pub fn back(u: &Ui) -> El {
             .center_y()
             .radius(crate::ui::r(6.0))
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label("Back to Agent")

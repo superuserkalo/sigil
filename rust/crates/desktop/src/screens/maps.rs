@@ -611,6 +611,7 @@ fn list_row(u: &Ui, key: String, chosen: bool, label: String, lead: El, title: S
         .radius(crate::ui::r(4.0))
         .fill(if chosen { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(label)

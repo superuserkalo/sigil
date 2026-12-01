@@ -205,7 +205,7 @@ pub fn button_look(u: &Ui, key: &str) -> El {
         .center_y()
         .radius(crate::ui::r(6.0))
         .hover(u.hover)
-        .press(u.over.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(label)

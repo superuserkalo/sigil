@@ -790,6 +790,8 @@ fn scene_bar(s: &State, u: &Ui) -> El {
             .radius(crate::ui::r(4.0))
             .clip_rounded(crate::ui::r(4.0))
             .fill(Color::WHITE.alpha(0.06))
+            .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("radio")
             .checked(on)
@@ -853,6 +855,7 @@ fn view_bar(s: &State, u: &Ui) -> El {
             b = b
                 .focusable(true)
                 .hover(Color::WHITE.alpha(0.08))
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     let next = st.crosshair.zoom as i32 + delta;
@@ -882,6 +885,7 @@ fn view_bar(s: &State, u: &Ui) -> El {
                 .role("button")
                 .label("Reset zoom")
                 .hover(Color::WHITE.alpha(0.08))
+                .press(u.press_fill())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(|st: &mut State| st.crosshair.zoom = ZOOM_ONE)
                 .child(
@@ -1450,6 +1454,7 @@ fn commands(s: &State, u: &Ui) -> El {
         .border(1.0, u.hair)
         .fill(if open { u.selected } else { Color::TRANSPARENT })
         .hover(if open { u.selected } else { u.hover })
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .checked(open)
@@ -1857,7 +1862,6 @@ fn tile_art(u: &Ui, c: &Crosshair, on: bool) -> El {
             el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
                 .radius(crate::ui::r(4.0))
                 .border(1.0, if on { u.ink } else { u.hair })
-                .hover(Color::WHITE.alpha(0.05))
                 .a11y_hidden(),
         )
 }
@@ -1871,11 +1875,8 @@ fn tile(u: &Ui, key: String, name: &str, c: &Crosshair, on: bool) -> El {
 fn tile_with(u: &Ui, key: String, name: &str, c: &Crosshair, on: bool, mark: Option<El>) -> El {
     let art = tile_art(u, c, on).children(mark);
     // The tile is wider than its art so names like "Cross and dot" fit on one line.
-    col()
-        .key(key)
-        .w(TILE_W)
-        .gap(6.0)
-        .items_center()
+    // The whole tile, art and name, answers the pointer, as a card does.
+    u.pressable(col().key(key).w(TILE_W).gap(6.0).items_center().radius(crate::ui::r(4.0)))
         .focusable(true)
         .role("button")
         .label(format!("Load the {name} preset"))

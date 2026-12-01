@@ -189,7 +189,7 @@ pub(crate) fn artist_card(s: &State, u: &Ui, member: &ModMember, fallback: &str)
     if id > 0 {
         who = who
             .hover(u.hover)
-            .press(u.over.alpha(0.08))
+            .press(u.press_fill())
             .focusable(true)
             .role("link")
             .label(format!("View {name}'s mods in Sigil"))
@@ -259,6 +259,7 @@ pub(crate) fn donation_row(u: &Ui, member: &ModMember) -> El {
                 .fill(u.over.alpha(0.05))
                 .border(1.0, u.hair_strong)
                 .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("link")
                 .label(format!("Support the creator on {}", link.title))
@@ -413,6 +414,7 @@ pub(crate) fn update_card(u: &Ui, d: &Details, update: &ModUpdate) -> El {
     if has_body {
         head = head
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(update_title(update))

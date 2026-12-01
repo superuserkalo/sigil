@@ -198,6 +198,7 @@ pub fn single_launch(s: &State, u: &Ui) -> El {
                 .radius(crate::ui::r(8.0))
                 .fill(u.accent)
                 .hover(rune::Color::WHITE.alpha(0.10))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(tr(label))

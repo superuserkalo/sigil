@@ -60,6 +60,7 @@ pub(crate) fn carousel(s: &State, u: &Ui, d: &Details) -> El {
             .checked(on)
             .cursor(rune::Cursor::Pointer)
             .hover(Color::WHITE.alpha(0.06))
+            .press(u.press_fill())
             .on_press(move |st: &mut State| {
                 if let Some(details) = st.browse_view.details.as_mut() {
                     details.image = target;
@@ -143,6 +144,7 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, Color::WHITE.alpha(0.15))
                 .hover(Color::BLACK.alpha(0.8))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(if next { "Next image" } else { "Previous image" })
@@ -272,6 +274,7 @@ pub(crate) fn lightbox(s: &State, u: &Ui, d: &Details, index: usize) -> El {
             .fill(Color::BLACK.alpha(0.6))
             .border(1.0, Color::WHITE.alpha(0.15))
             .hover(Color::BLACK.alpha(0.85))
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(crate::screens::settings::i18n::tr(label).to_string())

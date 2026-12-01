@@ -563,6 +563,7 @@ pub fn view(s: &State, u: &Ui) -> El {
             u.state_chip(&icons::TRIANGLE_ALERT, &label, crate::ui::Tone::Warn)
                 .key("autoexec-flags-chip")
                 .hover(u.over.alpha(0.10))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .cursor(rune::Cursor::Pointer)
@@ -823,6 +824,7 @@ fn popover_layer(s: &State, u: &Ui) -> El {
                     .center_y()
                     .radius(crate::ui::r(4.0))
                     .hover(u.hover)
+                    .press(u.press_fill())
                     .focusable(true)
                     .role("option")
                     .checked(on)
@@ -913,6 +915,7 @@ fn preset_row(s: &State, u: &Ui, preset: &'static core::AutoexecPreset) -> El {
         let command = preset.command.clone();
         r = r
             .hover(u.hover)
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .cursor(rune::Cursor::Pointer)

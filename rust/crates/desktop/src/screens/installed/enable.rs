@@ -797,6 +797,7 @@ pub fn hidden_badge(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> 
     Some(
         super::mark_box(u, rune::el().key(format!("installed-hidden-{slot:02}")), on_image)
             .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(tr("Model hidden. Another mod's model is used instead of this one."))

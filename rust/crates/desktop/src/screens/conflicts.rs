@@ -485,6 +485,7 @@ fn conflict_row(
                 .radius(crate::ui::r(4.0))
                 .fill(u.over.alpha(0.06))
                 .hover(u.over.alpha(0.10))
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(fill(tr("Settle slot {}"), &[&label]))

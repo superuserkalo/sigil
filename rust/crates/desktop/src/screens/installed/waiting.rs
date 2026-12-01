@@ -393,6 +393,7 @@ pub fn status_chip(s: &State, u: &Ui) -> Option<El> {
         )
         .key("installed-waiting")
         .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .cursor(rune::Cursor::Pointer)
@@ -419,6 +420,7 @@ pub fn mark(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> {
     Some(
         super::mark_box(u, el().key(format!("installed-waiting-{slot:02}")), on_image)
             .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
+            .press(u.press_fill())
             .focusable(true)
             .role("button")
             .label(waits_line(change.kind))
