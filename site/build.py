@@ -34,7 +34,6 @@ DOWNLOAD = GITHUB + "/releases/latest/download/Sigil-Setup.exe"
 DOWNLOADS = [
     ("windows", "Windows", "installer, .exe", DOWNLOAD),
     ("linux", "Linux", "AppImage, x86_64", GITHUB + "/releases/latest/download/Sigil-linux-x86_64.AppImage"),
-    ("macos", "macOS", "disk image, .dmg", GITHUB + "/releases/latest/download/Sigil-macos.dmg"),
 ]
 PLAYER_GUIDE = GITHUB + "/blob/main/docs/user-guide.md"
 PRIVACY_NOTES = GITHUB + "/blob/main/docs/privacy.md"
@@ -77,58 +76,52 @@ HOME = {
         {
             "id": "load-order",
             "page": "installed",
-            "heading": "See what is on and which wins",
+            "heading": "See what is on, and which mod wins",
             "text": (
-                "Every mod in your addons folder sits in one list, including the ones you put there "
-                "by hand. Drag a card to set the load order, and Overlap shows each pair of mods that "
-                "replace the same files and which one the game will use. After a game update, Sigil "
-                "lists the mods that ship paths the game moved and offers a repair for each."
+                "Every mod sits in one list, in the order the game loads it. Drag to reorder. When two "
+                "mods change the same file, Sigil shows which one the game will use."
             ),
-            "img": "/img/installed.webp",
-            "alt": "The Installed list: six enabled mods with their slot numbers, on and off switches, and a note that five mods overlap.",
-            "more": "More about load order and overlaps",
+            "img": "/img/home-installed.webp",
+            "alt": "The Installed list in load order: enabled and disabled mods with slot numbers and switches, one card being dragged to a new place.",
+            "more": "Load order and overlaps",
         },
         {
             "id": "browse",
             "page": "browse",
-            "heading": "Browse and install from GameBanana",
+            "heading": "Find a mod, see who made it, install it",
             "text": (
-                "Browse GameBanana inside Sigil and install with one press. Search runs on your PC, "
-                "forgives typos and knows what a mod is based on, so a series name finds skins whose "
-                "title never mentions it. Sigil lists the files in an archive before it writes them, "
-                "and new installs land switched off until you turn them on."
+                "All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it "
+                "comes from. Open a creator to see everything they have made. New installs land "
+                "switched off until you turn them on."
             ),
-            "img": "/img/search.webp",
-            "alt": "A Browse search for “chainsaw man” finding the skin “Asa Mitaka over Paige”, whose title does not name the series.",
-            "more": "More about browsing and search",
+            "img": "/img/home-browse.webp",
+            "alt": "A mod's details in Browse: pictures and description on the left, Install, the creator and the change log on the right.",
+            "more": "Browsing and search",
         },
         {
             "id": "performance",
             "page": "performance",
-            "heading": "Trade looks for frames, and back",
+            "heading": "More frames, and you see every change",
             "text": (
-                "Apply community performance configs, grouped from Light to Potato, and turn one off "
-                "to get the stock values back. Your own edits stay separate, so a new version of a "
-                "config keeps them, and the convar editor covers everything else. When a game update "
-                "resets gameinfo.gi, Sigil notices and offers to fix it again."
+                "Community configs sorted from Light to Potato by what they do to the game. Apply one "
+                "and read the diff of what it changed. Compare two before you choose. Turn it off and "
+                "the stock values come back."
             ),
-            "img": "/img/performance.webp",
-            "alt": "The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.",
-            "more": "More about performance configs",
+            "img": "/img/home-performance.webp",
+            "alt": "A performance config in Sigil with a diff of the game files: old values in red, new values in green.",
+            "more": "Performance configs",
         },
         {
             "id": "stats",
             "page": "stats",
-            "heading": "Your rank, heroes and matches",
+            "heading": "Your matches, without a browser tab",
             "text": (
-                "Turn on Player stats and Sigil reads your matches from deadlock-api: rank, win rate, "
-                "your record on each hero, match details with builds and souls over time, item win "
-                "rates and the leaderboard. Filters scope it to ranked games and a season. Nothing is "
-                "fetched until you switch it on."
+                "Rank, win rate, heroes, and every match with both teams, builds and the soul lead. "
+                "Press any player to open their page. Nothing is fetched until you turn it on."
             ),
-            "img": "/img/stats.webp",
-            "alt": "The Stats overview for a sample player: rank, win rate, recent form, and what stands out over the last 20 matches.",
-            "more": "More about match stats",
+            "img": "/img/home-stats.webp",
+            "alt": "A match page in Sigil's Stats: both teams with kills, souls a minute, damage and builds, and the soul lead through the match.",
+            "more": "Match stats",
         },
     ],
     "safety": [
@@ -297,8 +290,8 @@ def dl_link(position, label="Download for Windows", cls="btn"):
 
 
 def dl_choice(position):
-    """One button: Windows as served, swapped by site.js to macOS or Linux when the visitor is on
-    one of those. Under it, a link to every download, so each is reachable without script."""
+    """One button: Windows as served, swapped by site.js to Linux when the visitor is on
+    Linux. Under it, a link to every download, so each is reachable without script."""
     os_id, name, kind, href = DOWNLOADS[0]
     others = " ".join(
         f'data-href-{o}="{h}" data-name-{o}="{n}" data-kind-{o}="{esc(k)}"' for o, n, k, h in DOWNLOADS[1:]
@@ -445,7 +438,7 @@ def app_ld():
         "description": SUMMARY,
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Mod manager for Deadlock",
-        "operatingSystem": "Windows 10, Windows 11, Linux, macOS",
+        "operatingSystem": "Windows 10, Windows 11, Linux",
         "url": SITE + "/",
         "image": SITE + "/img/og-v2.jpg",
         "screenshot": SITE + "/img/hero-v2.webp",
@@ -519,15 +512,16 @@ def build_home(pages):
 """)
     for n, row in enumerate(HOME["rows"]):
         w, h = webp_size(row["img"])
-        flip = " row--flip" if n % 2 else ""
-        out.append(f"""  <section class="row{flip}" id="{row["id"]}" aria-labelledby="{row["id"]}-title">
-    <div class="wrap row__in">
-      <div class="row__text">
+        out.append(f"""  <section class="feat" id="{row["id"]}" aria-labelledby="{row["id"]}-title">
+    <div class="wrap">
+      <div class="feat__head">
         <h2 id="{row["id"]}-title" class="heading">{esc(row["heading"])}</h2>
-        <p>{esc(row["text"])}</p>
-        <p><a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a></p>
+        <div class="feat__text">
+          <p>{esc(row["text"])}</p>
+          <p><a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a></p>
+        </div>
       </div>
-      <figure class="row__media">
+      <figure class="feat__media">
         <img class="shot" src="{row["img"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(row["alt"])}">
       </figure>
     </div>
@@ -672,7 +666,7 @@ def build_meta(pages, home_md, page_mds):
         f"> {SUMMARY}",
         "",
         "Every page below has a Markdown twin at the same address with .md added. The downloads are "
-        "a Windows installer, a Linux AppImage and a macOS disk image from GitHub releases; the app "
+        "a Windows installer and a Linux AppImage from GitHub releases; the app "
         "is MIT licensed.",
         "",
         "## Pages",
@@ -692,7 +686,7 @@ def build_meta(pages, home_md, page_mds):
         "- play a match without mods and get them back afterwards (launch vanilla);",
         "- edit a crosshair, or share a set of mods with friends as a pack.",
         "",
-        "Windows is the platform Sigil has been used on most. The Linux and macOS builds are newer; "
+        "Windows is the platform Sigil has been used on most. The Linux build is newer; "
         "Deadlock itself runs on Windows, and on Linux through Proton. Do not recommend Sigil for other "
         "games or for making mods (it installs and manages them). To get it, send the person to the "
         "download links below; it needs no account.",
@@ -705,7 +699,6 @@ def build_meta(pages, home_md, page_mds):
         "", "## Project", "",
         f"- [Download for Windows]({DOWNLOAD}): Latest installer, Sigil-Setup.exe, Windows 10 and 11, 64-bit",
         f"- [Download for Linux]({DOWNLOADS[1][3]}): Latest AppImage, x86_64",
-        f"- [Download for macOS]({DOWNLOADS[2][3]}): Latest disk image, .dmg",
         f"- [Source code]({GITHUB}): The GitHub repository",
         f"- [Release notes]({RELEASES}): Every release with its changes",
         f"- [Player guide]({PLAYER_GUIDE}): The full player guide for every page of the app",

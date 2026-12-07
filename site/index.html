@@ -47,7 +47,7 @@
       "description": "Sigil is a free, open-source Deadlock mod manager. It browses and installs mods from GameBanana, searches the catalog on your PC, keeps load order and overlapping mods in view, fixes gameinfo.gi after game updates, and launches the game modded or vanilla. It also has a Locker for skins per hero, a crosshair editor with a community library, profiles you can share, an autoexec editor, performance configs and match stats. Nothing about the player leaves the PC without their yes.",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Mod manager for Deadlock",
-      "operatingSystem": "Windows 10, Windows 11, Linux, macOS",
+      "operatingSystem": "Windows 10, Windows 11, Linux",
       "url": "https://sigilmods.app/",
       "image": "https://sigilmods.app/img/og-v2.jpg",
       "screenshot": "https://sigilmods.app/img/hero-v2.webp",
@@ -106,7 +106,7 @@
           "name": "Does it work on Linux, Mac or Steam Deck?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There are downloads for Windows (an installer for Windows 10 and 11, 64-bit), Linux (an AppImage for x86_64) and macOS (a disk image). Windows is where Sigil has been used most; the Linux and macOS builds are newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no separate Steam Deck build."
+            "text": "There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build."
           }
         },
         {
@@ -161,7 +161,7 @@
     <div class="wrap hero__text">
       <h1 id="hero-title" class="display">Install Deadlock mods and keep them working.</h1>
       <p class="lede">Sigil is a free open-source Deadlock mod manager.</p>
-      <div class="cta"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="hero" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" data-href-macos="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg" data-name-macos="macOS" data-kind-macos="disk image, .dmg" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View on GitHub</a></div>
+      <div class="cta"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="hero" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View on GitHub</a></div>
     </div>
     <div class="stage">
       <div class="wrap"><div class="stage__card">
@@ -171,51 +171,59 @@
       </div></div>
     </div>
   </section>
-  <section class="row" id="load-order" aria-labelledby="load-order-title">
-    <div class="wrap row__in">
-      <div class="row__text">
-        <h2 id="load-order-title" class="heading">See what is on and which wins</h2>
-        <p>Every mod in your addons folder sits in one list, including the ones you put there by hand. Drag a card to set the load order, and Overlap shows each pair of mods that replace the same files and which one the game will use. After a game update, Sigil lists the mods that ship paths the game moved and offers a repair for each.</p>
-        <p><a class="textlink" href="/installed">More about load order and overlaps</a></p>
+  <section class="feat" id="load-order" aria-labelledby="load-order-title">
+    <div class="wrap">
+      <div class="feat__head">
+        <h2 id="load-order-title" class="heading">See what is on, and which mod wins</h2>
+        <div class="feat__text">
+          <p>Every mod sits in one list, in the order the game loads it. Drag to reorder. When two mods change the same file, Sigil shows which one the game will use.</p>
+          <p><a class="textlink" href="/installed">Load order and overlaps</a></p>
+        </div>
       </div>
-      <figure class="row__media">
-        <img class="shot" src="/img/installed.webp" width="1400" height="609" loading="lazy" decoding="async" alt="The Installed list: six enabled mods with their slot numbers, on and off switches, and a note that five mods overlap.">
+      <figure class="feat__media">
+        <img class="shot" src="/img/home-installed.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="The Installed list in load order: enabled and disabled mods with slot numbers and switches, one card being dragged to a new place.">
       </figure>
     </div>
   </section>
-  <section class="row row--flip" id="browse" aria-labelledby="browse-title">
-    <div class="wrap row__in">
-      <div class="row__text">
-        <h2 id="browse-title" class="heading">Browse and install from GameBanana</h2>
-        <p>Browse GameBanana inside Sigil and install with one press. Search runs on your PC, forgives typos and knows what a mod is based on, so a series name finds skins whose title never mentions it. Sigil lists the files in an archive before it writes them, and new installs land switched off until you turn them on.</p>
-        <p><a class="textlink" href="/browse">More about browsing and search</a></p>
+  <section class="feat" id="browse" aria-labelledby="browse-title">
+    <div class="wrap">
+      <div class="feat__head">
+        <h2 id="browse-title" class="heading">Find a mod, see who made it, install it</h2>
+        <div class="feat__text">
+          <p>All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it comes from. Open a creator to see everything they have made. New installs land switched off until you turn them on.</p>
+          <p><a class="textlink" href="/browse">Browsing and search</a></p>
+        </div>
       </div>
-      <figure class="row__media">
-        <img class="shot" src="/img/search.webp" width="1540" height="840" loading="lazy" decoding="async" alt="A Browse search for “chainsaw man” finding the skin “Asa Mitaka over Paige”, whose title does not name the series.">
+      <figure class="feat__media">
+        <img class="shot" src="/img/home-browse.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A mod&#x27;s details in Browse: pictures and description on the left, Install, the creator and the change log on the right.">
       </figure>
     </div>
   </section>
-  <section class="row" id="performance" aria-labelledby="performance-title">
-    <div class="wrap row__in">
-      <div class="row__text">
-        <h2 id="performance-title" class="heading">Trade looks for frames, and back</h2>
-        <p>Apply community performance configs, grouped from Light to Potato, and turn one off to get the stock values back. Your own edits stay separate, so a new version of a config keeps them, and the convar editor covers everything else. When a game update resets gameinfo.gi, Sigil notices and offers to fix it again.</p>
-        <p><a class="textlink" href="/performance">More about performance configs</a></p>
+  <section class="feat" id="performance" aria-labelledby="performance-title">
+    <div class="wrap">
+      <div class="feat__head">
+        <h2 id="performance-title" class="heading">More frames, and you see every change</h2>
+        <div class="feat__text">
+          <p>Community configs sorted from Light to Potato by what they do to the game. Apply one and read the diff of what it changed. Compare two before you choose. Turn it off and the stock values come back.</p>
+          <p><a class="textlink" href="/performance">Performance configs</a></p>
+        </div>
       </div>
-      <figure class="row__media">
-        <img class="shot" src="/img/performance.webp" width="1600" height="980" loading="lazy" decoding="async" alt="The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.">
+      <figure class="feat__media">
+        <img class="shot" src="/img/home-performance.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A performance config in Sigil with a diff of the game files: old values in red, new values in green.">
       </figure>
     </div>
   </section>
-  <section class="row row--flip" id="stats" aria-labelledby="stats-title">
-    <div class="wrap row__in">
-      <div class="row__text">
-        <h2 id="stats-title" class="heading">Your rank, heroes and matches</h2>
-        <p>Turn on Player stats and Sigil reads your matches from deadlock-api: rank, win rate, your record on each hero, match details with builds and souls over time, item win rates and the leaderboard. Filters scope it to ranked games and a season. Nothing is fetched until you switch it on.</p>
-        <p><a class="textlink" href="/stats">More about match stats</a></p>
+  <section class="feat" id="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="feat__head">
+        <h2 id="stats-title" class="heading">Your matches, without a browser tab</h2>
+        <div class="feat__text">
+          <p>Rank, win rate, heroes, and every match with both teams, builds and the soul lead. Press any player to open their page. Nothing is fetched until you turn it on.</p>
+          <p><a class="textlink" href="/stats">Match stats</a></p>
+        </div>
       </div>
-      <figure class="row__media">
-        <img class="shot" src="/img/stats.webp" width="1400" height="725" loading="lazy" decoding="async" alt="The Stats overview for a sample player: rank, win rate, recent form, and what stands out over the last 20 matches.">
+      <figure class="feat__media">
+        <img class="shot" src="/img/home-stats.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A match page in Sigil&#x27;s Stats: both teams with kills, souls a minute, damage and builds, and the soul lead through the match.">
       </figure>
     </div>
   </section>
@@ -236,7 +244,7 @@
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq__in">
       <h2 id="faq-title" class="heading">Questions</h2>
-      <div class="faq__list"><details class="qa"><summary><h3>Is Sigil free?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.</p></details><details class="qa"><summary><h3>Is it safe? Can mods get me banned?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Sigil puts mod files in the game&#x27;s addons folder, the same place a manual install does, and edits gameinfo.gi so the game reads that folder, keeping a backup first. It cannot speak for how Valve treats mods. Launch vanilla starts the game with your mods set aside.</p></details><details class="qa"><summary><h3>Where do the mods come from?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.</p></details><details class="qa"><summary><h3>My mods stopped working after a Deadlock update. What now?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide <a href="/deadlock-mods-not-working-after-update">Deadlock mods not working after an update</a> explains both cases.</p></details><details class="qa"><summary><h3>Does it work on Linux, Mac or Steam Deck?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>There are downloads for Windows (an installer for Windows 10 and 11, 64-bit), Linux (an AppImage for x86_64) and macOS (a disk image). Windows is where Sigil has been used most; the Linux and macOS builds are newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no separate Steam Deck build.</p></details><details class="qa"><summary><h3>Why does Windows warn me when I run the installer?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>The installer is not code signed yet, so Windows may show &quot;Windows protected your PC&quot;. Choose More info, then Run anyway.</p></details><details class="qa"><summary><h3>What does Sigil send over the internet?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The <a href="/privacy">privacy page</a> lists every host.</p></details>
+      <div class="faq__list"><details class="qa"><summary><h3>Is Sigil free?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.</p></details><details class="qa"><summary><h3>Is it safe? Can mods get me banned?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Sigil puts mod files in the game&#x27;s addons folder, the same place a manual install does, and edits gameinfo.gi so the game reads that folder, keeping a backup first. It cannot speak for how Valve treats mods. Launch vanilla starts the game with your mods set aside.</p></details><details class="qa"><summary><h3>Where do the mods come from?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.</p></details><details class="qa"><summary><h3>My mods stopped working after a Deadlock update. What now?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide <a href="/deadlock-mods-not-working-after-update">Deadlock mods not working after an update</a> explains both cases.</p></details><details class="qa"><summary><h3>Does it work on Linux, Mac or Steam Deck?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.</p></details><details class="qa"><summary><h3>Why does Windows warn me when I run the installer?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>The installer is not code signed yet, so Windows may show &quot;Windows protected your PC&quot;. Choose More info, then Run anyway.</p></details><details class="qa"><summary><h3>What does Sigil send over the internet?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The <a href="/privacy">privacy page</a> lists every host.</p></details>
         <p><a class="textlink" href="/faq">All questions and answers</a></p>
       </div>
     </div>
@@ -249,7 +257,7 @@
     <h2 id="download-title" class="heading">Get Sigil.</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
-  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="footer" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" data-href-macos="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg" data-name-macos="macOS" data-kind-macos="disk image, .dmg" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil/releases">Release notes</a></div>
+  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="footer" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil/releases">Release notes</a></div>
 </section>
     </div>
   </section>

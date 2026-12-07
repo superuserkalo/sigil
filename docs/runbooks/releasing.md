@@ -1,9 +1,10 @@
 # Releasing Sigil
 
 Status: active. Describes how 0.1.42 was released (2026-11-25): built, signed and published from
-the maintainer's Mac, Windows only, with the installer and the stable-name assets. From the next
-release, CI adds unsigned Linux and macOS downloads after publishing (see the asset table).
-Updated: 2026-11-26
+the maintainer's Mac, Windows only, with the installer and the stable-name assets. CI adds an
+unsigned Linux download after publishing (see the asset table). No macOS download is published
+since 2026-12-07.
+Updated: 2026-12-07
 
 Sigil updates itself from GitHub releases of `superuserkalo/sigil`. A release is trusted only when
 its manifest carries a valid Ed25519 signature by the key compiled into Sigil. CI builds and
@@ -46,20 +47,19 @@ node scripts/release-sign.mjs pubkey            # prints the public key and key 
 | `sigil-update.json` | `scripts/release-sign.mjs manifest`, run by the packaging script | the updater |
 | `sigil-update.json.sig` | `scripts/sign-release.sh`, on the maintainer's machine only | the updater |
 | `Sigil-linux-x86_64.AppImage` | the `release-assets` workflow, after publishing | the README download link; not the updater |
-| `Sigil-macos.dmg` | the `release-assets` workflow, after publishing | the README download link; not the updater |
 
 The two stable names exist because the website and the README link to
 `releases/latest/download/Sigil-Setup.exe` and `releases/latest/download/Sigil-windows-x64.zip`.
 Every release must carry both, or those links break the moment it becomes the latest. The updater
 never reads them; it downloads the versioned zip the signed manifest names.
 
-The last two arrive on their own: publishing the release starts
-`.github/workflows/release-assets.yml`, which builds the AppImage on Ubuntu 22.04 and a universal
-dmg on macOS from the release tag and uploads both with `gh release upload --clobber`. It never
-replaces the five assets above. They are unsigned, not in `sigil-update.json`, and not verified
+The last one arrives on its own: publishing the release starts
+`.github/workflows/release-assets.yml`, which builds the AppImage on Ubuntu 22.04 from the release
+tag and uploads it with `gh release upload --clobber`. It never
+replaces the five assets above. It is unsigned, not in `sigil-update.json`, and not verified
 with a real game install (`docs/runbooks/packaging.md`). If a run fails, rerun it by hand:
-`gh workflow run release-assets.yml -f tag=v<version>`. Until a release carries them, the
-`releases/latest/download/` links for these two names return 404.
+`gh workflow run release-assets.yml -f tag=v<version>`. Until a release carries it, the
+`releases/latest/download/` link for this name returns 404.
 
 To let Linux or macOS copies update themselves instead, the signed manifest needs their entries
 (`Sigil-<version>-macos-<arch>.zip`, `Sigil-<version>-x86_64.AppImage`); see "Adding macOS or

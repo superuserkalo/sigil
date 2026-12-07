@@ -11,33 +11,32 @@ Install Deadlock mods and keep them working. Sigil is a free open-source Deadloc
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 Source code: https://github.com/superuserkalo/sigil
 
-## See what is on and which wins
+## See what is on, and which mod wins
 
-Every mod in your addons folder sits in one list, including the ones you put there by hand. Drag a card to set the load order, and Overlap shows each pair of mods that replace the same files and which one the game will use. After a game update, Sigil lists the mods that ship paths the game moved and offers a repair for each.
+Every mod sits in one list, in the order the game loads it. Drag to reorder. When two mods change the same file, Sigil shows which one the game will use.
 
-[More about load order and overlaps](https://sigilmods.app/installed)
+[Load order and overlaps](https://sigilmods.app/installed)
 
-## Browse and install from GameBanana
+## Find a mod, see who made it, install it
 
-Browse GameBanana inside Sigil and install with one press. Search runs on your PC, forgives typos and knows what a mod is based on, so a series name finds skins whose title never mentions it. Sigil lists the files in an archive before it writes them, and new installs land switched off until you turn them on.
+All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it comes from. Open a creator to see everything they have made. New installs land switched off until you turn them on.
 
-[More about browsing and search](https://sigilmods.app/browse)
+[Browsing and search](https://sigilmods.app/browse)
 
-## Trade looks for frames, and back
+## More frames, and you see every change
 
-Apply community performance configs, grouped from Light to Potato, and turn one off to get the stock values back. Your own edits stay separate, so a new version of a config keeps them, and the convar editor covers everything else. When a game update resets gameinfo.gi, Sigil notices and offers to fix it again.
+Community configs sorted from Light to Potato by what they do to the game. Apply one and read the diff of what it changed. Compare two before you choose. Turn it off and the stock values come back.
 
-[More about performance configs](https://sigilmods.app/performance)
+[Performance configs](https://sigilmods.app/performance)
 
-## Your rank, heroes and matches
+## Your matches, without a browser tab
 
-Turn on Player stats and Sigil reads your matches from deadlock-api: rank, win rate, your record on each hero, match details with builds and souls over time, item win rates and the leaderboard. Filters scope it to ranked games and a season. Nothing is fetched until you switch it on.
+Rank, win rate, heroes, and every match with both teams, builds and the soul lead. Press any player to open their page. Nothing is fetched until you turn it on.
 
-[More about match stats](https://sigilmods.app/stats)
+[Match stats](https://sigilmods.app/stats)
 
 ## Everything Sigil does
 
@@ -108,7 +107,7 @@ A game update or a Steam file check resets gameinfo.gi, so the game stops loadin
 
 ### Does it work on Linux, Mac or Steam Deck?
 
-There are downloads for Windows (an installer for Windows 10 and 11, 64-bit), Linux (an AppImage for x86_64) and macOS (a disk image). Windows is where Sigil has been used most; the Linux and macOS builds are newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no separate Steam Deck build.
+There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
 
 ### Why does Windows warn me when I run the installer?
 
@@ -124,7 +123,6 @@ It talks to GameBanana for mods and, if you allow it, to GitHub for app updates.
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -169,7 +167,6 @@ Mods on GameBanana belong to their creators. Opening a mod shows its pictures, d
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -220,7 +217,6 @@ Installed checks for newer files when you open it and shows an update chip on ea
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -263,7 +259,6 @@ A profile can keep its mods in its own addons folder instead of the normal one. 
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -312,7 +307,6 @@ Launching and restoring on a Windows install is the newest part of Sigil; if som
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -337,11 +331,11 @@ Many players run community configs that change engine settings in `gameinfo.gi` 
 
 ## Choosing a config
 
-Configs are grouped by how much they change, from Light (a small gain, the game looks almost the same) through Balanced and Max FPS to Potato (for low-end PCs, expect the game to look rough). Each entry shows its author, version, date and how many settings it changes. Pick a config and a version, then apply it. The active config shows at the top with Details and Turn off.
+Configs from GitHub and GameBanana sit in one list, grouped by what they do to the picture, from Light (a small gain, the game looks almost the same) through Balanced and Max FPS to Potato (for low-end PCs, expect the game to look rough). The group comes from the config's own values for draw distance, model detail, textures and colour, and each row says which of them it cuts, lowers or keeps. Apply writes `gameinfo.gi` and the config's video settings, as Deadlock Mod Manager does, and reads the file back. The applied config's page shows what changed as a diff of both files, and Compare shows two configs side by side the same way. Update appears only when a newer file of the applied config is available.
 
 ## Your changes stay yours
 
-Your own edits and the author's optional switches are kept as separate overrides, so a new version of a config does not wipe what you changed. Turning a config off puts the stock values back, and you can restore from a backup as well.
+Your own edits and the author's optional switches are kept as separate overrides, so a new version of a config does not wipe what you changed. Turning a config off puts the stock values back in both files, and you can restore from a backup as well.
 
 ## More sources
 
@@ -355,13 +349,12 @@ The editor searches the game's console variables, edits values and keeps a histo
 
 Performance, Benchmark is an early feature that runs the same replay section in the game and measures how it draws: average FPS, 1% and 0.1% lows and frame times, compared against vanilla or another run. It has been tested on recorded data so far, not yet with a real game, so treat its results as a preview.
 
-A game update resets `gameinfo.gi`, which also removes a config's changes. Sigil notices the reset and offers to fix the file again.
+A game update or Steam's file check resets `gameinfo.gi`, which also removes a config's changes. Sigil puts the config back by itself when the page opens, when its window comes back and before a launch from Sigil.
 
 ## Download Sigil
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -411,7 +404,6 @@ Profiles can keep the Locker's shuffle settings, so a saved setup brings back th
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -460,7 +452,6 @@ A profile can include a crosshair, so switching profiles can switch your reticle
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -509,7 +500,6 @@ The game reads `autoexec.cfg` when it starts, so changes apply from the next lau
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -563,7 +553,6 @@ Nothing is fetched until you turn Player stats on, and the reads carry only the 
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -614,7 +603,6 @@ Deadlock never runs a program shipped inside a mod, so a mod has no reason to in
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -682,7 +670,6 @@ When an update resets `gameinfo.gi`, a banner offers to fix it again.
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -745,7 +732,6 @@ Installed shows an update chip on each mod with a newer file. The compatibility 
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -782,7 +768,7 @@ A game update or a Steam file check resets gameinfo.gi, so the game stops loadin
 
 ## Does it work on Linux, Mac or Steam Deck?
 
-There are downloads for Windows (an installer for Windows 10 and 11, 64-bit), Linux (an AppImage for x86_64) and macOS (a disk image). Windows is where Sigil has been used most; the Linux and macOS builds are newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no separate Steam Deck build.
+There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
 
 ## Why does Windows warn me when I run the installer?
 
@@ -820,7 +806,6 @@ Every error message in Sigil has Send feedback, which shows the scrubbed details
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 
@@ -863,7 +848,6 @@ Sigil does not host mods. Every mod comes from GameBanana and belongs to its cre
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
 - [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
-- [Download Sigil for macOS (disk image, .dmg)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-macos.dmg)
 
 A free, open-source mod manager for Deadlock.
 

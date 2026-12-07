@@ -17,14 +17,13 @@
     } catch (_) { /* analytics must never block the download */ }
   });
 
-  // Offer the visitor's own system first. The HTML defaults to Windows and lists all three, so
-  // this only reorders. Phones and anything unknown keep the Windows default.
+  // Offer the visitor's own system first. The HTML defaults to Windows. Phones, Macs (Deadlock
+  // has no macOS version, so there is no Mac build) and anything unknown keep the Windows default.
   var os = (function () {
     var ua = navigator.userAgent || "";
     var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
     if (/android|iphone|ipad|ipod/i.test(ua)) return "windows";
     var s = p || ua;
-    if (/mac/i.test(s)) return "macos";
     if (/linux|x11|cros/i.test(s)) return "linux";
     return "windows";
   })();

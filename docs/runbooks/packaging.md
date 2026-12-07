@@ -1,11 +1,12 @@
 # Packaging the workbench
 
 Status: active. Windows is the main platform: `Sigil.exe` in a zip and a per-user NSIS
-installer, both built on macOS and signed into the update manifest. Linux (AppImage) and macOS
-(universal dmg) builds are attached to each published release by CI (`release-assets` workflow):
-unsigned, outside the update manifest, and not verified with a real game install. The checklist
+installer, both built on macOS and signed into the update manifest. A Linux AppImage is attached to each published release by CI (`release-assets` workflow):
+unsigned, outside the update manifest, and not verified with a real game install. No macOS
+download is published since 2026-12-07 (Deadlock has no macOS version); the dmg can still be
+built by hand. The checklist
 below says what has been run where.
-Updated: 2026-11-26
+Updated: 2026-12-07
 
 The desktop app is one Rust executable. The `dah` CLI and the TinyAgent host are folded into it as
 subcommands: `dah-desktop cli ...` (`Sigil.exe cli ...` on Windows) and `dah-desktop agent-host`.
@@ -26,7 +27,7 @@ carries one binary and its art.
 | `Sigil-<version>-x86_64.AppImage` | `scripts/package-linux.sh` | Linux workbench; updates itself from the signed manifest |
 | `sigil_<version>_amd64.deb` | `scripts/package-linux.sh` | Debian/Ubuntu install (`/usr/lib/sigil/sigil`); updated by hand |
 | `Sigil-linux-x86_64.AppImage` | the `release-assets` workflow (`scripts/package-linux.sh`, renamed) | Linux release download, stable name; not in the manifest, so it does not update itself |
-| `Sigil-macos.dmg` | the `release-assets` workflow (`scripts/package-desktop.sh universal-apple-darwin --dmg`) | macOS release download (Apple silicon and Intel), stable name; signed ad hoc only |
+| `Sigil-macos.dmg` | by hand only (`scripts/package-desktop.sh universal-apple-darwin --dmg`); not published since 2026-12-07 | macOS build for development (Apple silicon and Intel); signed ad hoc only |
 | `THIRD_PARTY_NOTICES.md` | repo root | MIT attribution for Rune, TinyAgent, Grimoire and tools |
 | `manifest.json` | the script | Byte counts, SHA-256, included and excluded material |
 
