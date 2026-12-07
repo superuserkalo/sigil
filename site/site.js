@@ -1,20 +1,22 @@
-// Sigil site: the Features menu, the download for the visitor's system and the download event. The page works without this file.
+// Sigil site: the Features menu, the download for the visitor's system and the download count. The page works without this file.
 (function () {
   document.documentElement.classList.add("js");
 
-  // Vercel Web Analytics custom event. window.va is a queue stub in the page head, so this is
-  // safe when the analytics script is absent (local preview).
+  // Count a press on a Download button with Sigil's own service: the system, which button, the
+  // page and the day. No cookie, no visitor id. sendBeacon does not hold up the download, and a
+  // failure is ignored.
+  var COUNTER = "https://sigil-telemetry.gantchevkaloyan.workers.dev/v1/site/download";
   document.addEventListener("click", function (e) {
     var link = e.target.closest && e.target.closest("a[data-download]");
     if (!link) return;
     try {
-      if (typeof window.va === "function") {
-        window.va("event", { name: "download", data: {
-          position: link.getAttribute("data-download"),
-          os: link.getAttribute("data-os") || "windows"
-        } });
-      }
-    } catch (_) { /* analytics must never block the download */ }
+      var body = JSON.stringify({
+        os: link.getAttribute("data-os") || "windows",
+        position: link.getAttribute("data-download"),
+        page: location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/"
+      });
+      if (navigator.sendBeacon) navigator.sendBeacon(COUNTER, body);
+    } catch (_) { /* counting must never block the download */ }
   });
 
   // Offer the visitor's own system first. The HTML defaults to Windows. Phones, Macs (Deadlock

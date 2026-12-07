@@ -36,6 +36,7 @@ are described under [Catalog search index](#catalog-search-index-adr-0018).
 | GET | `/v1/crosshairs?sort=used\|new&cursor=` | none | Nothing. 60 visible crosshairs per page, cacheable 5 minutes. |
 | POST | `/v1/crosshairs/<id>/delete`, `/use`, `/report` | 256 B | Delete by token; use dedupe and daily caps (2 days), per-crosshair report markers (90 days). |
 | GET, POST | `/v1/crosshairs/admin/...` | 2 KiB | Owner only: flagged list, remove, restore, upsert official. |
+| POST | `/v1/site/download` | 256 B | From sigilmods.app only (checked by Origin, no app headers): adds one to a per-day counter by system, button, page and country. No visitor id or address. |
 | GET | `/v1/catalog/tags[?since=<ms>]` | none | Nothing. The catalog search index, or a delta. |
 | GET | `/v1/catalog/mod/<id>` | none | Nothing. One mod's file hint, when that flag ran. |
 

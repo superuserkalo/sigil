@@ -66,6 +66,9 @@ import {
   type EventsBody,
   type HashesBody,
 } from "./validate";
+import { handleSiteDownload } from "./site";
+
+const SITE_DOWNLOAD_PATH = "/v1/site/download";
 
 const EVENTS_BODY_LIMIT = 32 * 1024;
 // Message 8 KiB, backtrace 48 KiB and the log tail 16 KiB, with room for the envelope.
@@ -99,6 +102,7 @@ const ROUTES: Readonly<Record<string, Route>> = {
   "/v1/product/fps": { method: "GET", run: handleFps },
   "/v1/product/rising": { method: "GET", run: handleRising },
   "/v1/product/admin/search-gaps": { method: "GET", run: handleSearchGaps },
+  [SITE_DOWNLOAD_PATH]: { method: "POST", run: (request, env) => handleSiteDownload(request, env.DB, Date.now()) },
   "/v1/catalog/tags": { method: "GET", run: (request, env, url) => handleTags(request, env, url, jsonResponse) },
 };
 
@@ -187,6 +191,14 @@ async function dispatch(request: Request, env: Env): Promise<Response> {
   if (route === undefined) return errorResponse(404, "not_found");
   if (request.method !== route.method) {
     return jsonResponse(405, { error: "method_not_allowed" }, { allow: route.method });
+  }
+
+  // The website's download counter: a browser cannot send the app's headers, so this one route
+  // is admitted by its Origin instead (src/site.ts) and still passes the rate limit below.
+  if (url.pathname === SITE_DOWNLOAD_PATH) {
+    const allowedSite = await allowRequest(request, env.LIMITER, Date.now());
+    if (!allowedSite) return errorResponse(429, "rate_limited");
+    return handleSiteDownload(request, env.DB, Date.now());
   }
 
   if (!clientAccepted(request)) return errorResponse(400, "bad_client");

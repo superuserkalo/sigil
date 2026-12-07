@@ -35,3 +35,7 @@ Before an install, Sigil lists the files in the archive and checks what it is ab
 ![A mod safety note: 3 of 214 files are worth a look, including a program and a script that reaches the network.](/img/safety.webp)
 
 Deadlock never runs a program shipped inside a mod, so a mod has no reason to include one. The warning is a prompt to look, not a block.
+
+## This website
+
+sigilmods.app sets no cookies. It counts page views with Vercel Web Analytics, which keeps no visitor id. When you press a Download button, Sigil's own service adds one to a counter for that day, your system (Windows or Linux), which button it was, the page and your country. It stores no address and nothing that identifies you.

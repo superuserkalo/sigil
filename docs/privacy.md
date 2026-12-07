@@ -294,6 +294,16 @@ ask the owner to remove it. The same file lists the crosshairs you reported, so 
 from your list. Crosshairs that five networks report are hidden until the owner reviews them.
 Offline mode and the proxy in Settings apply to every library request.
 
+## The website's download counter
+
+Not part of the app. When a visitor presses a Download button on sigilmods.app, the page tells the
+same Worker (`POST /v1/site/download`), which adds one to a counter keyed by UTC day, system
+(Windows or Linux), which button, the page and the two-letter country Cloudflare attaches to the
+request. No cookie, visitor id, address, user agent or time finer than the day is stored
+(`services/telemetry/migrations/0009_site_downloads.sql`). The site's page views are counted by
+Vercel Web Analytics, which sets no cookie. Added 2026-12-07 at the owner's request, in place of
+Vercel's paid custom events.
+
 ## Catalog search index
 
 Sigil's Worker builds a public search index of the GameBanana catalog so the app can search
