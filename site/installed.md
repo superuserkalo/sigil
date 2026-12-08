@@ -20,7 +20,7 @@ Overlap shows every pair of mods that touch the same files and which one wins. S
 
 Deadlock holds its mod files open while it runs. Turning a mod off or deleting it then asks whether to do it when Deadlock closes. Waiting changes show a clock mark, and they run in order once the game exits. Turning a mod on never waits: it loads on the next start.
 
-![A dialog asking to delete a mod when Deadlock closes, because the game has the files open, over a note that 2 changes are waiting.](https://sigilmods.app/img/pending-v2.webp)
+![A dialog asking to delete a mod when Deadlock closes, because the game has the files open.](https://sigilmods.app/img/pending-v2.webp)
 
 ## After a game update
 
