@@ -10,7 +10,7 @@ related: installed, crosshair, autoexec
 ---
 A profile is a saved set of switched-on mods. It can also carry autoexec lines, a crosshair, mod favourites and the Locker's shuffle settings. Save what you have now, then switch back to it in one step.
 
-![Importing a shared profile: a list of its mods marked installed, to download or unavailable, and two autoexec lines.](/img/profiles.webp)
+![The Profiles page: Ranked active and expanded with its mods, crosshair and autoexec lines, beside Casual skins and Vanilla.](/img/profiles-v2.webp)
 
 ## Saving and switching
 
@@ -21,6 +21,8 @@ Sigil takes snapshot recovery points before applies, updates and imports, so a c
 ## Sharing as a code or a file
 
 Share a profile as a code you can paste in chat, or as a file. When a friend imports it, Sigil looks up each mod and shows what will happen: already installed, to download, needs a different file, or no longer available on GameBanana. Missing mods download through the normal install path, and only the profile's mods are switched on. An import can replace one of your profiles or merge into it.
+
+![Importing a shared profile: each mod marked installed, to download or unavailable, two autoexec lines to include, and Download 3 and import.](/img/profiles-import-v2.webp)
 
 You can also paste many GameBanana links at once into Browse, skip NSFW or duplicate ones, and save the result as a profile. That is the quickest way to turn a list someone posted into a setup you can switch to.
 

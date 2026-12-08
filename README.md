@@ -4,7 +4,7 @@ Sigil is a free, open-source mod manager for [Deadlock](https://store.steampower
 on Windows. It finds and installs mods from GameBanana, keeps load order and overlapping mods in
 view, fixes `gameinfo.gi` after game updates, and starts the game modded or vanilla.
 
-![Sigil's Browse page: a trending banner, the week's top ten and a row of rising mods.](site/img/hero.webp)
+![Sigil's Browse page: a trending banner, the week's top ten and a row of rising mods.](site/img/hero-v2.webp)
 
 ## Download
 
@@ -50,7 +50,7 @@ product data. Both are off until you say yes.
   autoexec or the game's hero settings, and browse, apply and publish crosshairs in the community
   library.
 
-  ![The Crosshair editor drawing the reticle at true scale over a game scene.](site/img/crosshair.webp)
+  ![The Crosshair editor drawing the reticle at true scale over a game scene.](site/img/crosshair-v2.webp)
 
 - **Profiles and packs.** Save a whole setup, switch in one step, share it as a code or a file;
   imports download what is missing. A profile can keep its own addons folder.

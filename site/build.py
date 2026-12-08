@@ -623,7 +623,7 @@ def build_page(page, pages):
             "inLanguage": "en",
             "datePublished": TODAY,
             "dateModified": TODAY,
-            "image": SITE + "/img/gameinfo-fix.webp",
+            "image": SITE + "/img/gameinfo-fix-v2.webp",
             "author": {"@type": "Organization", "name": "Sigil contributors", "url": GITHUB},
             "mainEntityOfPage": SITE + "/" + slug,
         })

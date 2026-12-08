@@ -50,6 +50,6 @@ SearchPaths
 
 Sigil does each of these steps for you. The first time it starts, it finds the game and offers to add the `gameinfo.gi` line, keeping a backup of the file first. In Browse, Install downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot with the right name. It switches mods on and off by renaming, changes the load order when you drag a card, and adds extra folders when you go past 99 mods.
 
-![Sigil's Installed list: each mod in its numbered slot, 01 to 07, with an on and off switch.](/img/installed.webp)
+![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](/img/installed-v2.webp)
 
 When an update resets `gameinfo.gi`, a banner offers to fix it again.

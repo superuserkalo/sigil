@@ -10,7 +10,7 @@ related: launch, autoexec, stats
 ---
 Many players run community configs that change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies them for you and takes them off again cleanly.
 
-![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](/img/performance.webp)
+![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](/img/performance-v2.webp)
 
 ## Choosing a config
 

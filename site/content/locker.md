@@ -10,11 +10,15 @@ related: installed, profiles, browse
 ---
 The Locker is the view of your mods by hero. Each hero shows the skins and other mods you have for them, in load order, so you can see at a glance who is changed and how.
 
-![The Locker list: heroes with their mods, Haze expanded with three skins and one of them equipped.](/img/locker.webp)
+![The Locker grid: a card for General, then one card per hero with the hero's art.](/img/locker-v2.webp)
 
 ## Equip a skin
 
-Open a hero and press Equip on a skin. Equip switches that hero's other skins off, so only one model is in play. If you turn on several skins per hero in the Locker's options, Equip adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. The shuffle can be set per hero and per skin, with a Shuffle now button and a pool of skins to draw from.
+Open a hero and press Equip on a skin.
+
+![The Locker as a list: Haze expanded with three skins, Haze Neon equipped and Equip beside the others.](/img/locker-list-v2.webp)
+
+Equip switches that hero's other skins off, so only one model is in play. If you turn on several skins per hero in the Locker's options, Equip adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. The shuffle can be set per hero and per skin, with a Shuffle now button and a pool of skins to draw from.
 
 Star the heroes you play most to keep them at the top, switch between a grid and a list, and search by hero name. When you install a second skin for a hero who already has one on, Sigil asks whether to keep both or only the new one.
 

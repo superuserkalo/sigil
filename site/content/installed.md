@@ -10,7 +10,7 @@ related: launch, profiles, deadlock-mods-not-working-after-update
 ---
 Installed is the list of every mod in your game's addons folder, including mods you put there by hand or with another tool.
 
-![The Installed list: six enabled mods with slot numbers, on and off switches and a note that five mods overlap.](/img/installed.webp)
+![The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap.](/img/installed-v2.webp)
 
 ## On, off and load order
 
@@ -26,7 +26,7 @@ Overlap shows every pair of mods that touch the same files and which one wins. S
 
 Deadlock holds its mod files open while it runs. Turning a mod off or deleting it then asks whether to do it when Deadlock closes. Waiting changes show a clock mark, and they run in order once the game exits. Turning a mod on never waits: it loads on the next start.
 
-![A dialog asking to delete a mod when Deadlock closes, because the game has the files open.](/img/pending.webp)
+![A dialog asking to delete a mod when Deadlock closes, because the game has the files open, over a note that 2 changes are waiting.](/img/pending-v2.webp)
 
 ## After a game update
 

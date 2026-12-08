@@ -30,7 +30,7 @@ Only change the `SearchPaths` block. Editing other parts of the file can block m
 
 When Sigil sees the reset it shows a banner on every page with a Fix button. The fix adds the line back, copies the old file aside first so it can be undone, and keeps search paths another tool added. Launch modded also checks the file before it starts the game.
 
-![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](/img/gameinfo-fix.webp)
+![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](/img/gameinfo-fix-v2.webp)
 
 ## Problem 2: some mods broke because game files changed
 
