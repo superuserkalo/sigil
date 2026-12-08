@@ -303,25 +303,52 @@ pre code { background: none; padding: 0; overflow-wrap: normal; font-size: var(-
   background: oklch(0.225 0 0);
 }
 
-/* Feature sections: a short claim, then the app at a size you can read. */
+/* Features: one part of the app per panel, cropped so its text reads at screen size. The crop
+   starts inside the panel and runs off its right and bottom edges. */
 .feat { padding-top: var(--section); }
-.feat__head {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: 16px clamp(32px, 6vw, 96px);
-  align-items: end;
-}
-.feat__head .heading { max-width: 18ch; text-wrap: balance; }
-.feat__text p { max-width: 52ch; color: var(--muted); }
-.feat__text p + p { margin-top: 12px; }
-.feat__media {
-  margin-top: clamp(24px, 3vw, 40px);
-  padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 40px) 0;
+.feat--tiles { padding-top: 24px; }
+.lead, .tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--field);
   border: 1px solid var(--line);
   overflow: hidden;
 }
-.feat__media .shot { display: block; border-bottom: 0; }
+.lead__text, .tile__text { padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; }
+.lead__text {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.lead__text .feat__title { font-size: var(--size-heading); line-height: 1.25; letter-spacing: -0.012em; grid-row: span 2; align-self: start; }
+.feat__title { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.008em; }
+.lead__text p, .tile__text p { color: var(--muted); max-width: 52ch; }
+.tile__text p:first-of-type { margin-top: 6px; }
+.tile__text p + p { margin-top: 10px; }
+.lead__text p + p { margin-top: -4px; }
+.feat__media {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-left: clamp(20px, 3vw, 40px);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.lead .feat__media { margin-top: clamp(28px, 3.5vw, 48px); }
+.feat__media .shot {
+  min-width: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 2px 0 0 0;
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.5);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
 
 /* Everything list */
 .all { padding-top: var(--section); }
@@ -444,7 +471,10 @@ pre code { background: none; padding: 0; overflow-wrap: normal; font-size: var(-
   .cols { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .feat__head { grid-template-columns: 1fr; align-items: start; }
+  .lead__text { grid-template-columns: minmax(0, 1fr); }
+  .lead__text .feat__title { grid-row: auto; }
+  .lead__text p + p { margin-top: 0; }
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .faq__in { grid-template-columns: 1fr; }
   .getit, .final .getit { grid-template-columns: 1fr; padding: 28px 24px; }
   .getit__act { align-items: flex-start; text-align: left; }

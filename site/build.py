@@ -72,56 +72,55 @@ HOME = {
         "Sigil's Browse page: GameBanana mods with a featured banner, a top ten for the week, and "
         "Launch modded in the sidebar."
     ),
+    # The first row is the lead: one wide crop. The rest are tiles, two to a row.
     "rows": [
         {
             "id": "load-order",
             "page": "installed",
-            "heading": "See what is on, and which mod wins",
+            "heading": "Load order you can read",
             "text": (
-                "Every mod sits in one list, in the order the game loads it. Drag to reorder. When two "
-                "mods change the same file, Sigil shows which one the game will use."
+                "Every mod in the order the game loads it, with its slot number. A mark shows when two "
+                "mods change the same file, and Overlap tells you which one the game uses."
             ),
-            "img": "/img/home-installed.webp",
-            "alt": "The Installed list in load order: enabled and disabled mods with slot numbers and switches, one card being dragged to a new place.",
+            "img": "/img/home-v3-load-order.webp",
+            "alt": "The Installed list in load order: six enabled mods with slots 01 to 07, overlap marks, categories, sizes and switches, and a note that five mods overlap.",
             "more": "Load order and overlaps",
         },
         {
             "id": "browse",
             "page": "browse",
-            "heading": "Find a mod, see who made it, install it",
-            "text": (
-                "All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it "
-                "comes from. Open a creator to see everything they have made. New installs land "
-                "switched off until you turn them on."
-            ),
-            "img": "/img/home-browse.webp",
-            "alt": "A mod's details in Browse: pictures and description on the left, Install, the creator and the change log on the right.",
+            "heading": "GameBanana, by creator",
+            "text": "Search GameBanana in Sigil, open a creator to see everything they made, and install from the card.",
+            "img": "/img/home-v3-creator.webp",
+            "alt": "A creator in Browse: Wren's mods, likes and views, a link to their GameBanana page, and their mods with Install buttons.",
             "more": "Browsing and search",
         },
         {
             "id": "performance",
             "page": "performance",
-            "heading": "More frames, and you see every change",
-            "text": (
-                "Community configs sorted from Light to Potato by what they do to the game. Apply one "
-                "and read the diff of what it changed. Compare two before you choose. Turn it off and "
-                "the stock values come back."
-            ),
-            "img": "/img/home-performance.webp",
-            "alt": "A performance config in Sigil with a diff of the game files: old values in red, new values in green.",
+            "heading": "Every line a config changes",
+            "text": "Apply a community performance config and read the diff. Turn it off and the stock values come back.",
+            "img": "/img/home-v3-perf-diff.webp",
+            "alt": "The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green.",
             "more": "Performance configs",
         },
         {
             "id": "stats",
             "page": "stats",
-            "heading": "Your matches, without a browser tab",
-            "text": (
-                "Rank, win rate, heroes, and every match with both teams, builds and the soul lead. "
-                "Press any player to open their page. Nothing is fetched until you turn it on."
-            ),
-            "img": "/img/home-stats.webp",
-            "alt": "A match page in Sigil's Stats: both teams with kills, souls a minute, damage and builds, and the soul lead through the match.",
+            "heading": "Your last match",
+            "text": "Both teams, ranks, builds and the soul lead. Nothing is fetched until you turn Stats on.",
+            "img": "/img/home-v3-match.webp",
+            "alt": "A match in Stats: a win as Drifter with 480 rank points, the soul lead over the match, and the winning team with each player's hero and rank.",
             "more": "Match stats",
+        },
+        {
+            "id": "crosshair",
+            "page": "crosshair",
+            "heading": "Your crosshair at true scale",
+            "text": "Edit it over a game scene at 1080p, 1440p or 4K, or start from one another player published.",
+            "img": "/img/home-v3-crosshair.webp",
+            "alt": "The Crosshair editor: a cyan crosshair over a street scene at 1440p, with the Lines tab and sliders for gap, length and thickness.",
+            "more": "Crosshair editor",
         },
     ],
     "safety": [
@@ -510,20 +509,33 @@ def build_home(pages):
     </div>
   </section>
 """)
-    for n, row in enumerate(HOME["rows"]):
+    def media(row):
         w, h = webp_size(row["img"])
-        out.append(f"""  <section class="feat" id="{row["id"]}" aria-labelledby="{row["id"]}-title">
+        return (f'<figure class="feat__media"><img class="shot" src="{row["img"]}" width="{w}" height="{h}" '
+                f'loading="lazy" decoding="async" alt="{esc(row["alt"])}"></figure>')
+
+    def copy(row, tag):
+        return (f'<{tag} id="{row["id"]}-title" class="feat__title">{esc(row["heading"])}</{tag}>'
+                f'<p>{esc(row["text"])}</p>'
+                f'<p><a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a></p>')
+
+    lead, tiles = HOME["rows"][0], HOME["rows"][1:]
+    tile_html = "".join(
+        f"""
+      <article class="tile" id="{t["id"]}" aria-labelledby="{t["id"]}-title">
+        <div class="tile__text">{copy(t, "h2")}</div>
+        {media(t)}
+      </article>""" for t in tiles)
+    out.append(f"""  <section class="feat feat--lead" id="{lead["id"]}" aria-labelledby="{lead["id"]}-title">
     <div class="wrap">
-      <div class="feat__head">
-        <h2 id="{row["id"]}-title" class="heading">{esc(row["heading"])}</h2>
-        <div class="feat__text">
-          <p>{esc(row["text"])}</p>
-          <p><a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a></p>
-        </div>
+      <div class="lead">
+        <div class="lead__text">{copy(lead, "h2")}</div>
+        {media(lead)}
       </div>
-      <figure class="feat__media">
-        <img class="shot" src="{row["img"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(row["alt"])}">
-      </figure>
+    </div>
+  </section>
+  <section class="feat feat--tiles" aria-label="More of Sigil">
+    <div class="wrap tiles">{tile_html}
     </div>
   </section>
 """)

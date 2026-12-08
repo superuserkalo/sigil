@@ -171,60 +171,32 @@
       </div></div>
     </div>
   </section>
-  <section class="feat" id="load-order" aria-labelledby="load-order-title">
+  <section class="feat feat--lead" id="load-order" aria-labelledby="load-order-title">
     <div class="wrap">
-      <div class="feat__head">
-        <h2 id="load-order-title" class="heading">See what is on, and which mod wins</h2>
-        <div class="feat__text">
-          <p>Every mod sits in one list, in the order the game loads it. Drag to reorder. When two mods change the same file, Sigil shows which one the game will use.</p>
-          <p><a class="textlink" href="/installed">Load order and overlaps</a></p>
-        </div>
+      <div class="lead">
+        <div class="lead__text"><h2 id="load-order-title" class="feat__title">Load order you can read</h2><p>Every mod in the order the game loads it, with its slot number. A mark shows when two mods change the same file, and Overlap tells you which one the game uses.</p><p><a class="textlink" href="/installed">Load order and overlaps</a></p></div>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-load-order.webp" width="2400" height="840" loading="lazy" decoding="async" alt="The Installed list in load order: six enabled mods with slots 01 to 07, overlap marks, categories, sizes and switches, and a note that five mods overlap."></figure>
       </div>
-      <figure class="feat__media">
-        <img class="shot" src="/img/home-installed.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="The Installed list in load order: enabled and disabled mods with slot numbers and switches, one card being dragged to a new place.">
-      </figure>
     </div>
   </section>
-  <section class="feat" id="browse" aria-labelledby="browse-title">
-    <div class="wrap">
-      <div class="feat__head">
-        <h2 id="browse-title" class="heading">Find a mod, see who made it, install it</h2>
-        <div class="feat__text">
-          <p>All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it comes from. Open a creator to see everything they have made. New installs land switched off until you turn them on.</p>
-          <p><a class="textlink" href="/browse">Browsing and search</a></p>
-        </div>
-      </div>
-      <figure class="feat__media">
-        <img class="shot" src="/img/home-browse.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A mod&#x27;s details in Browse: pictures and description on the left, Install, the creator and the change log on the right.">
-      </figure>
-    </div>
-  </section>
-  <section class="feat" id="performance" aria-labelledby="performance-title">
-    <div class="wrap">
-      <div class="feat__head">
-        <h2 id="performance-title" class="heading">More frames, and you see every change</h2>
-        <div class="feat__text">
-          <p>Community configs sorted from Light to Potato by what they do to the game. Apply one and read the diff of what it changed. Compare two before you choose. Turn it off and the stock values come back.</p>
-          <p><a class="textlink" href="/performance">Performance configs</a></p>
-        </div>
-      </div>
-      <figure class="feat__media">
-        <img class="shot" src="/img/home-performance.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A performance config in Sigil with a diff of the game files: old values in red, new values in green.">
-      </figure>
-    </div>
-  </section>
-  <section class="feat" id="stats" aria-labelledby="stats-title">
-    <div class="wrap">
-      <div class="feat__head">
-        <h2 id="stats-title" class="heading">Your matches, without a browser tab</h2>
-        <div class="feat__text">
-          <p>Rank, win rate, heroes, and every match with both teams, builds and the soul lead. Press any player to open their page. Nothing is fetched until you turn it on.</p>
-          <p><a class="textlink" href="/stats">Match stats</a></p>
-        </div>
-      </div>
-      <figure class="feat__media">
-        <img class="shot" src="/img/home-stats.webp" width="2400" height="1518" loading="lazy" decoding="async" alt="A match page in Sigil&#x27;s Stats: both teams with kills, souls a minute, damage and builds, and the soul lead through the match.">
-      </figure>
+  <section class="feat feat--tiles" aria-label="More of Sigil">
+    <div class="wrap tiles">
+      <article class="tile" id="browse" aria-labelledby="browse-title">
+        <div class="tile__text"><h2 id="browse-title" class="feat__title">GameBanana, by creator</h2><p>Search GameBanana in Sigil, open a creator to see everything they made, and install from the card.</p><p><a class="textlink" href="/browse">Browsing and search</a></p></div>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-creator.webp" width="1120" height="880" loading="lazy" decoding="async" alt="A creator in Browse: Wren&#x27;s mods, likes and views, a link to their GameBanana page, and their mods with Install buttons."></figure>
+      </article>
+      <article class="tile" id="performance" aria-labelledby="performance-title">
+        <div class="tile__text"><h2 id="performance-title" class="feat__title">Every line a config changes</h2><p>Apply a community performance config and read the diff. Turn it off and the stock values come back.</p><p><a class="textlink" href="/performance">Performance configs</a></p></div>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-perf-diff.webp" width="1120" height="880" loading="lazy" decoding="async" alt="The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green."></figure>
+      </article>
+      <article class="tile" id="stats" aria-labelledby="stats-title">
+        <div class="tile__text"><h2 id="stats-title" class="feat__title">Your last match</h2><p>Both teams, ranks, builds and the soul lead. Nothing is fetched until you turn Stats on.</p><p><a class="textlink" href="/stats">Match stats</a></p></div>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-match.webp" width="1120" height="880" loading="lazy" decoding="async" alt="A match in Stats: a win as Drifter with 480 rank points, the soul lead over the match, and the winning team with each player&#x27;s hero and rank."></figure>
+      </article>
+      <article class="tile" id="crosshair" aria-labelledby="crosshair-title">
+        <div class="tile__text"><h2 id="crosshair-title" class="feat__title">Your crosshair at true scale</h2><p>Edit it over a game scene at 1080p, 1440p or 4K, or start from one another player published.</p><p><a class="textlink" href="/crosshair">Crosshair editor</a></p></div>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-crosshair.webp" width="1120" height="880" loading="lazy" decoding="async" alt="The Crosshair editor: a cyan crosshair over a street scene at 1440p, with the Lines tab and sliders for gap, length and thickness."></figure>
+      </article>
     </div>
   </section>
   <section class="all" id="everything" aria-labelledby="everything-title">

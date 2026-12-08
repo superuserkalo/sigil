@@ -14,29 +14,35 @@ Install Deadlock mods and keep them working. Sigil is a free open-source Deadloc
 
 Source code: https://github.com/superuserkalo/sigil
 
-## See what is on, and which mod wins
+## Load order you can read
 
-Every mod sits in one list, in the order the game loads it. Drag to reorder. When two mods change the same file, Sigil shows which one the game will use.
+Every mod in the order the game loads it, with its slot number. A mark shows when two mods change the same file, and Overlap tells you which one the game uses.
 
 [Load order and overlaps](https://sigilmods.app/installed)
 
-## Find a mod, see who made it, install it
+## GameBanana, by creator
 
-All of GameBanana inside Sigil. Search forgives typos and finds a skin by the series it comes from. Open a creator to see everything they have made. New installs land switched off until you turn them on.
+Search GameBanana in Sigil, open a creator to see everything they made, and install from the card.
 
 [Browsing and search](https://sigilmods.app/browse)
 
-## More frames, and you see every change
+## Every line a config changes
 
-Community configs sorted from Light to Potato by what they do to the game. Apply one and read the diff of what it changed. Compare two before you choose. Turn it off and the stock values come back.
+Apply a community performance config and read the diff. Turn it off and the stock values come back.
 
 [Performance configs](https://sigilmods.app/performance)
 
-## Your matches, without a browser tab
+## Your last match
 
-Rank, win rate, heroes, and every match with both teams, builds and the soul lead. Press any player to open their page. Nothing is fetched until you turn it on.
+Both teams, ranks, builds and the soul lead. Nothing is fetched until you turn Stats on.
 
 [Match stats](https://sigilmods.app/stats)
+
+## Your crosshair at true scale
+
+Edit it over a game scene at 1080p, 1440p or 4K, or start from one another player published.
+
+[Crosshair editor](https://sigilmods.app/crosshair)
 
 ## Everything Sigil does
 
