@@ -4,7 +4,7 @@
 
 Sigil has two buttons at the foot of the sidebar: Launch modded and Launch vanilla. Both start Deadlock through Steam.
 
-![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](https://sigilmods.app/img/launch.webp)
+![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](https://sigilmods.app/img/launch-v2.webp)
 
 ## Launch modded
 
@@ -14,13 +14,13 @@ Sigil also writes the Steam launch options you saved on the Autoexec page, and c
 
 ## Launch vanilla
 
-Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is no Restore button to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
+Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is nothing to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
 
 ## The gameinfo.gi fix
 
 Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods quietly stop loading. When that happens Sigil shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first and leaves alone the search paths another tool added.
 
-![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with a Fix button.](https://sigilmods.app/img/gameinfo-banner.webp)
+![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with Details and Fix.](https://sigilmods.app/img/gameinfo-banner-v2.webp)
 
 ## When the game will not start
 

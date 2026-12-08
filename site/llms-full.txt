@@ -137,11 +137,11 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Sigil reads GameBanana's Deadlock catalog live, so you can find a mod, read its page and install it without a browser or an unzip step.
 
-![Sigil's Browse page with a featured banner, a top ten for the week and a row of rising mods.](https://sigilmods.app/img/hero-v2-1200.webp)
+![Sigil's Browse page: a featured skin in the banner, the top ten this week below it and the start of the Rising row.](https://sigilmods.app/img/browse-v2.webp)
 
 ## Finding a mod
 
-The landing page shows the week's top mods, trending rails, a Browse by hero rail and featured picks. Tabs split mods, sounds and work in progress. On the left you can pick a category, a subcategory or a hero; a hero pick also finds that hero's sounds and HUD work.
+The landing page opens on a featured banner, then rows of mods: the top ten this week, new this week, what is trending in a category, rising mods and a Browse by hero rail. Tabs split mods, sounds and work in progress. On the left you can pick a category, a subcategory or a hero; a hero pick also finds that hero's sounds and HUD work.
 
 Filters cover NSFW content, outdated mods, whether a mod is already installed and featured mods. Sort by newest, recently updated, most liked, most viewed, most downloaded or name, and limit results to a date window. Active filters show as chips you can remove one at a time. Favorites are saved on your PC, and mods or creators you hide stay out of the way until you bring them back.
 
@@ -149,7 +149,7 @@ Filters cover NSFW content, outdated mods, whether a mod is already installed an
 
 Sigil downloads a public index of the catalog and matches your search on your own computer. It forgives typos, copes with words written together or apart and knows what many mods are based on, so typing a game or series name finds skins whose title never mentions it. A search in the Mods tab is matched on your PC and is not sent anywhere. Sounds and work-in-progress mods are not in the index yet, so a search there, or before the index has downloaded, goes to GameBanana as it always did.
 
-![A search for "chainsaw man" finding the skin "Asa Mitaka over Paige", whose title does not name the series.](https://sigilmods.app/img/search.webp)
+![A search for "chainsaw man" finding the skin "Asa Mitaka over Paige", whose title does not name the series.](https://sigilmods.app/img/search-v2.webp)
 
 You can also paste a GameBanana link or id into the search to open that mod, or paste several links at once to queue them.
 
@@ -187,7 +187,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Installed is the list of every mod in your game's addons folder, including mods you put there by hand or with another tool.
 
-![The Installed list: six enabled mods with slot numbers, on and off switches and a note that five mods overlap.](https://sigilmods.app/img/installed.webp)
+![The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap.](https://sigilmods.app/img/installed-v2.webp)
 
 ## On, off and load order
 
@@ -203,7 +203,7 @@ Overlap shows every pair of mods that touch the same files and which one wins. S
 
 Deadlock holds its mod files open while it runs. Turning a mod off or deleting it then asks whether to do it when Deadlock closes. Waiting changes show a clock mark, and they run in order once the game exits. Turning a mod on never waits: it loads on the next start.
 
-![A dialog asking to delete a mod when Deadlock closes, because the game has the files open.](https://sigilmods.app/img/pending.webp)
+![A dialog asking to delete a mod when Deadlock closes, because the game has the files open, over a note that 2 changes are waiting.](https://sigilmods.app/img/pending-v2.webp)
 
 ## After a game update
 
@@ -237,7 +237,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 A profile is a saved set of switched-on mods. It can also carry autoexec lines, a crosshair, mod favourites and the Locker's shuffle settings. Save what you have now, then switch back to it in one step.
 
-![Importing a shared profile: a list of its mods marked installed, to download or unavailable, and two autoexec lines.](https://sigilmods.app/img/profiles.webp)
+![The Profiles page: Ranked active and expanded with its mods, crosshair and autoexec lines, beside Casual skins and Vanilla.](https://sigilmods.app/img/profiles-v2.webp)
 
 ## Saving and switching
 
@@ -248,6 +248,8 @@ Sigil takes snapshot recovery points before applies, updates and imports, so a c
 ## Sharing as a code or a file
 
 Share a profile as a code you can paste in chat, or as a file. When a friend imports it, Sigil looks up each mod and shows what will happen: already installed, to download, needs a different file, or no longer available on GameBanana. Missing mods download through the normal install path, and only the profile's mods are switched on. An import can replace one of your profiles or merge into it.
+
+![Importing a shared profile: each mod marked installed, to download or unavailable, two autoexec lines to include, and Download 3 and import.](https://sigilmods.app/img/profiles-import-v2.webp)
 
 You can also paste many GameBanana links at once into Browse, skip NSFW or duplicate ones, and save the result as a profile. That is the quickest way to turn a list someone posted into a setup you can switch to.
 
@@ -279,7 +281,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Sigil has two buttons at the foot of the sidebar: Launch modded and Launch vanilla. Both start Deadlock through Steam.
 
-![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](https://sigilmods.app/img/launch.webp)
+![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](https://sigilmods.app/img/launch-v2.webp)
 
 ## Launch modded
 
@@ -289,13 +291,13 @@ Sigil also writes the Steam launch options you saved on the Autoexec page, and c
 
 ## Launch vanilla
 
-Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is no Restore button to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
+Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is nothing to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
 
 ## The gameinfo.gi fix
 
 Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods quietly stop loading. When that happens Sigil shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first and leaves alone the search paths another tool added.
 
-![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with a Fix button.](https://sigilmods.app/img/gameinfo-banner.webp)
+![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with Details and Fix.](https://sigilmods.app/img/gameinfo-banner-v2.webp)
 
 ## When the game will not start
 
@@ -327,7 +329,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Many players run community configs that change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies them for you and takes them off again cleanly.
 
-![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](https://sigilmods.app/img/performance.webp)
+![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](https://sigilmods.app/img/performance-v2.webp)
 
 ## Choosing a config
 
@@ -375,11 +377,15 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 The Locker is the view of your mods by hero. Each hero shows the skins and other mods you have for them, in load order, so you can see at a glance who is changed and how.
 
-![The Locker list: heroes with their mods, Haze expanded with three skins and one of them equipped.](https://sigilmods.app/img/locker.webp)
+![The Locker grid: a card for General, then one card per hero with the hero's art.](https://sigilmods.app/img/locker-v2.webp)
 
 ## Equip a skin
 
-Open a hero and press Equip on a skin. Equip switches that hero's other skins off, so only one model is in play. If you turn on several skins per hero in the Locker's options, Equip adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. The shuffle can be set per hero and per skin, with a Shuffle now button and a pool of skins to draw from.
+Open a hero and press Equip on a skin.
+
+![The Locker as a list: Haze expanded with three skins, Haze Neon equipped and Equip beside the others.](https://sigilmods.app/img/locker-list-v2.webp)
+
+Equip switches that hero's other skins off, so only one model is in play. If you turn on several skins per hero in the Locker's options, Equip adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. The shuffle can be set per hero and per skin, with a Shuffle now button and a pool of skins to draw from.
 
 Star the heroes you play most to keep them at the top, switch between a grid and a list, and search by hero name. When you install a second skin for a hero who already has one on, Sigil asks whether to keep both or only the new one.
 
@@ -424,7 +430,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 The Crosshair page draws your reticle at true scale over a game scene while you edit it, so what you see is what you get in a match.
 
-![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs below.](https://sigilmods.app/img/crosshair.webp)
+![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below.](https://sigilmods.app/img/crosshair-v2.webp)
 
 ## Editing
 
@@ -442,7 +448,7 @@ Copy code gives you a share code for the current crosshair. Import takes a share
 
 Community, beside Presets under the stage, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest, with how often each was applied. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it disappears from your list at once.
 
-![The Publish to the library dialog with a name field and a short note on what becomes public.](https://sigilmods.app/img/publish.webp)
+![The Publish to the library dialog with a name field and a short note on what becomes public.](https://sigilmods.app/img/publish-v2.webp)
 
 To share your own, load one of your saved presets and press the upload button beside Rename and Delete. Its name and settings become public for everyone using Sigil. Names are 2 to 32 characters and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; without one, your presets still work.
 
@@ -472,13 +478,13 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file directly, with a command library so you do not have to remember exact names.
 
-![The Autoexec page: your commands, a launch options field, and premade commands for matchmaking regions.](https://sigilmods.app/img/autoexec.webp)
+![The Autoexec page: an fps_max line under Your commands, Steam launch options with what Steam has now, and premade performance commands on the right.](https://sigilmods.app/img/autoexec-v2.webp)
 
 ## Your commands and Sigil's
 
 Your own lines are shown as a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept separate from yours, so editing one never overwrites the other. If the file does not exist yet, saving a command creates it.
 
-Save keeps a backup of the file first. You can open the file in your chosen editor from the page, or from Game, Edit, if you would rather type it yourself.
+Save keeps a backup of the file first. You can also open the file in your chosen editor from the page if you would rather type it yourself.
 
 ## The command library
 
@@ -520,7 +526,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Stats reads your Deadlock matches from deadlock-api, a community service, and shows them inside Sigil.
 
-![The Stats overview for a sample player: rank, win rate, recent form, and what stands out over the last 20 matches.](https://sigilmods.app/img/stats.webp)
+![The Stats overview for a sample player: rank, win rate, KDA and souls a minute against the last 20 matches, recent form, recent matches and heroes.](https://sigilmods.app/img/stats-v2.webp)
 
 ## Getting started
 
@@ -537,7 +543,7 @@ Open the player panel on Stats and paste your Steam profile link, SteamID or Dea
 - **Leaderboard**: by region and season, with your place marked.
 - **Fun run**: a random hero, lane, item build and ability order from one code, to share and race.
 
-![A match detail view: souls over time for both teams and a scoreboard with each player's build.](https://sigilmods.app/img/stats-board.webp)
+![A match's Build tab: one player's souls through the match with item purchases marked, where the souls came from, and when each item was bought.](https://sigilmods.app/img/stats-match-v2.webp)
 
 Filters scope every section to ranked or all matches and to a season or date range. Statlocker links open in your browser.
 
@@ -573,7 +579,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 Sigil has no account and no third-party analytics. It talks only to the services a feature needs, and everything that would send data about you is off until you agree.
 
-![Settings, Privacy: one switch per kind of data, with What Sigil sends, What Sigil shared and Delete my data.](https://sigilmods.app/img/privacy.webp)
+![Settings, Privacy: one switch per kind of data, with What Sigil sends, What Sigil shared and Delete my data.](https://sigilmods.app/img/privacy-v2.webp)
 
 ## What Sigil talks to
 
@@ -595,7 +601,7 @@ Help build Sigil is asked once during setup with Share and Not now. With Share, 
 
 Before an install, Sigil lists the files in the archive and checks what it is about to write. A mod that contains programs, loose scripts or script code that reaches the network is flagged. Such a mod waits switched off until you review it, and Installed, More, Mod safety lists every flagged mod with its reasons and files. Sigil never switches off a mod you approved without asking.
 
-![A mod safety note: 3 of 214 files are worth a look, including a program and a script that reaches the network.](https://sigilmods.app/img/safety.webp)
+![A mod safety note: 3 of 214 files are worth a look, including a program and a script that reaches the network.](https://sigilmods.app/img/safety-v2.webp)
 
 Deadlock never runs a program shipped inside a mod, so a mod has no reason to include one. The warning is a prompt to look, not a block.
 
@@ -666,7 +672,7 @@ SearchPaths
 
 Sigil does each of these steps for you. The first time it starts, it finds the game and offers to add the `gameinfo.gi` line, keeping a backup of the file first. In Browse, Install downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot with the right name. It switches mods on and off by renaming, changes the load order when you drag a card, and adds extra folders when you go past 99 mods.
 
-![Sigil's Installed list: each mod in its numbered slot, 01 to 07, with an on and off switch.](https://sigilmods.app/img/installed.webp)
+![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](https://sigilmods.app/img/installed-v2.webp)
 
 When an update resets `gameinfo.gi`, a banner offers to fix it again.
 
@@ -713,7 +719,7 @@ Only change the `SearchPaths` block. Editing other parts of the file can block m
 
 When Sigil sees the reset it shows a banner on every page with a Fix button. The fix adds the line back, copies the old file aside first so it can be undone, and keeps search paths another tool added. Launch modded also checks the file before it starts the game.
 
-![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](https://sigilmods.app/img/gameinfo-fix.webp)
+![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](https://sigilmods.app/img/gameinfo-fix-v2.webp)
 
 ## Problem 2: some mods broke because game files changed
 

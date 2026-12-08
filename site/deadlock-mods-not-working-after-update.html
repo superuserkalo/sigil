@@ -57,7 +57,7 @@
       "inLanguage": "en",
       "datePublished": "2026-11-25",
       "dateModified": "2026-11-25",
-      "image": "https://sigilmods.app/img/gameinfo-fix.webp",
+      "image": "https://sigilmods.app/img/gameinfo-fix-v2.webp",
       "author": {
         "@type": "Organization",
         "name": "Sigil contributors",
@@ -108,7 +108,7 @@
 <p>Only change the <code>SearchPaths</code> block. Editing other parts of the file can block matchmaking. You will need to do this again after the next update.</p>
 <h3 id="fix-it-with-sigil">Fix it with Sigil</h3>
 <p>When Sigil sees the reset it shows a banner on every page with a Fix button. The fix adds the line back, copies the old file aside first so it can be undone, and keeps search paths another tool added. Launch modded also checks the file before it starts the game.</p>
-<figure class="doc__fig"><img class="shot" src="/img/gameinfo-fix.webp" width="1600" height="733" loading="eager" fetchpriority="high" decoding="async" alt="The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first."></figure>
+<figure class="doc__fig"><img class="shot" src="/img/gameinfo-fix-v2.webp" width="2080" height="1143" loading="eager" fetchpriority="high" decoding="async" alt="The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first."></figure>
 <h2 id="problem-2-some-mods-broke-because-game-files-changed">Problem 2: some mods broke because game files changed</h2>
 <p>If only some mods stopped working, the update probably changed the files they replace. A mod replaces game files by exact path, so when the game moves a file, the mod&#x27;s copy no longer matches and the game quietly uses its own. For example, Abrams&#x27; model moved from <code>models/heroes_staging/atlas_detective_v2/</code> to <code>models/heroes_wip/abrams/</code>, and skins made for the old path stopped working.</p>
 <p>Updates can also change animations, skeletons and cameras, which can break older skins, and change interface layouts, which can make an outdated HUD mod crash the game at launch.</p>

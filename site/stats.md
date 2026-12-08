@@ -4,7 +4,7 @@
 
 Stats reads your Deadlock matches from deadlock-api, a community service, and shows them inside Sigil.
 
-![The Stats overview for a sample player: rank, win rate, recent form, and what stands out over the last 20 matches.](https://sigilmods.app/img/stats.webp)
+![The Stats overview for a sample player: rank, win rate, KDA and souls a minute against the last 20 matches, recent form, recent matches and heroes.](https://sigilmods.app/img/stats-v2.webp)
 
 ## Getting started
 
@@ -21,7 +21,7 @@ Open the player panel on Stats and paste your Steam profile link, SteamID or Dea
 - **Leaderboard**: by region and season, with your place marked.
 - **Fun run**: a random hero, lane, item build and ability order from one code, to share and race.
 
-![A match detail view: souls over time for both teams and a scoreboard with each player's build.](https://sigilmods.app/img/stats-board.webp)
+![A match's Build tab: one player's souls through the match with item purchases marked, where the souls came from, and when each item was bought.](https://sigilmods.app/img/stats-match-v2.webp)
 
 Filters scope every section to ranked or all matches and to a season or date range. Statlocker links open in your browser.
 

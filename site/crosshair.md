@@ -4,7 +4,7 @@
 
 The Crosshair page draws your reticle at true scale over a game scene while you edit it, so what you see is what you get in a match.
 
-![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs below.](https://sigilmods.app/img/crosshair.webp)
+![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below.](https://sigilmods.app/img/crosshair-v2.webp)
 
 ## Editing
 
@@ -22,7 +22,7 @@ Copy code gives you a share code for the current crosshair. Import takes a share
 
 Community, beside Presets under the stage, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest, with how often each was applied. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it disappears from your list at once.
 
-![The Publish to the library dialog with a name field and a short note on what becomes public.](https://sigilmods.app/img/publish.webp)
+![The Publish to the library dialog with a name field and a short note on what becomes public.](https://sigilmods.app/img/publish-v2.webp)
 
 To share your own, load one of your saved presets and press the upload button beside Rename and Delete. Its name and settings become public for everyone using Sigil. Names are 2 to 32 characters and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; without one, your presets still work.
 

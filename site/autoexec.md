@@ -4,13 +4,13 @@
 
 Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file directly, with a command library so you do not have to remember exact names.
 
-![The Autoexec page: your commands, a launch options field, and premade commands for matchmaking regions.](https://sigilmods.app/img/autoexec.webp)
+![The Autoexec page: an fps_max line under Your commands, Steam launch options with what Steam has now, and premade performance commands on the right.](https://sigilmods.app/img/autoexec-v2.webp)
 
 ## Your commands and Sigil's
 
 Your own lines are shown as a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept separate from yours, so editing one never overwrites the other. If the file does not exist yet, saving a command creates it.
 
-Save keeps a backup of the file first. You can open the file in your chosen editor from the page, or from Game, Edit, if you would rather type it yourself.
+Save keeps a backup of the file first. You can also open the file in your chosen editor from the page if you would rather type it yourself.
 
 ## The command library
 
