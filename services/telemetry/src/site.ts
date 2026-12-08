@@ -9,9 +9,33 @@ export const SITE_ORIGINS: readonly string[] = ["https://sigilmods.app", "https:
 
 const BODY_LIMIT = 256;
 const SYSTEMS: ReadonlySet<string> = new Set(["windows", "linux"]);
-/** Button positions the site uses: the header, the hero, the bottom panel, or a page's own panel. */
-const POSITION = /^[a-z0-9-]{1,64}$/;
-const PAGE = /^\/[a-z0-9-]{0,64}$/;
+
+/**
+ * The site's pages by slug. Both the page and the button position are checked against fixed
+ * sets, never a pattern: the Origin header is not authentication (any script can send it), so the
+ * only thing a forged request can do is add to a count for a row the site could produce itself.
+ * With two systems and about 250 country codes that bounds the table to a known size per day.
+ * Add a slug here when a page is added to site/content.
+ */
+const SLUGS: readonly string[] = [
+  "autoexec",
+  "browse",
+  "contact",
+  "crosshair",
+  "deadlock-mods-not-working-after-update",
+  "faq",
+  "how-to-install-deadlock-mods",
+  "installed",
+  "launch",
+  "locker",
+  "performance",
+  "privacy",
+  "profiles",
+  "stats",
+];
+/** Where a Download button can sit: the header, the hero, the bottom panel, or a page's own panel. */
+const POSITIONS: ReadonlySet<string> = new Set(["nav", "hero", "footer", ...SLUGS]);
+const PAGES: ReadonlySet<string> = new Set(["/", ...SLUGS.map((slug) => `/${slug}`)]);
 const COUNTRY = /^[A-Z]{2}$/;
 
 export type SiteClick = { readonly os: string; readonly position: string; readonly page: string };
@@ -21,8 +45,8 @@ export function parseClick(value: unknown): SiteClick | null {
   if (typeof value !== "object" || value === null) return null;
   const { os, position, page } = value as Record<string, unknown>;
   if (typeof os !== "string" || !SYSTEMS.has(os)) return null;
-  if (typeof position !== "string" || !POSITION.test(position)) return null;
-  if (typeof page !== "string" || !PAGE.test(page)) return null;
+  if (typeof position !== "string" || !POSITIONS.has(position)) return null;
+  if (typeof page !== "string" || !PAGES.has(page)) return null;
   return { os, position, page };
 }
 

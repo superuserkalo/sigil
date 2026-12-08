@@ -48,6 +48,8 @@ describe("site download counter", () => {
     for (const bad of [
       { ...click, os: "macos" },
       { ...click, position: "Hero!" },
+      { ...click, position: "made-up" },
+      { ...click, page: "/made-up" },
       { ...click, page: "https://evil.example/" },
       { ...click, page: "/a/b" },
       { os: "windows" },
