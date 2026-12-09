@@ -130,6 +130,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Reaches out", "Geht ins Netz"),
     ("Hidden code", "Versteckter Code"),
     ("Script mod", "Skript-Mod"),
+    ("Skeleton or gameplay data", "Skelett oder Spieldaten"),
     ("Turn on this once", "Diesmal einschalten"),
     ("Trust this version", "Dieser Version vertrauen"),
     ("and {} more", "und {} weitere"),

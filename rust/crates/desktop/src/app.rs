@@ -87,6 +87,9 @@ pub struct State {
     pub install: screens::browse::InstallView,
     pub browse_view: screens::browse::View,
     pub install_job: Job<screens::browse::InstallOutcome>,
+    /// A mod that replaces a skeleton or ships gameplay data, waiting for the player's answer
+    /// (`screens::install_ask`).
+    pub install_ask: Option<screens::install_ask::Pending>,
     pub conflicts_query: TextEdit,
     pub images: Option<ImageCache>,
     pub thumbnails: HashMap<String, Pixels>,
@@ -204,6 +207,7 @@ impl Default for State {
             install: screens::browse::InstallView::default(),
             browse_view: screens::browse::View::default(),
             install_job: Job::default(),
+            install_ask: None,
             conflicts_query: TextEdit::new(""),
             images: None,
             thumbnails: HashMap::new(),
@@ -1419,6 +1423,8 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         ("toy-modal", crate::shell_tips::toy(s, &u)),
         // Preview in 3D, over a mod's details when it opened from there.
         ("viewer-modal", crate::viewer::dialog::view(s, &u)),
+        // Over whichever install (Browse, the import review, an update) asked it.
+        ("install-ask-modal", screens::install_ask::dialog(s, &u)),
     ] {
         if let Some(layer) = layer {
             root = root.child(u.modal_layer(key, layer));

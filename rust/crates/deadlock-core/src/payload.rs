@@ -119,8 +119,8 @@ impl ScriptModKind {
     /// The install review's line for this file.
     pub fn message(self) -> &'static str {
         match self {
-            ScriptModKind::Skeleton => "Script mod: replaces a skeleton, which can break hero animations.",
-            ScriptModKind::GameplayData => "Script mod: changes gameplay data, which goes stale after game updates.",
+            ScriptModKind::Skeleton => "Replaces a hero's skeleton: other mods' animations for that hero may break while it is on.",
+            ScriptModKind::GameplayData => "Changes gameplay data, which can break after a game update until the author updates it.",
         }
     }
 }
@@ -251,7 +251,7 @@ pub fn validate_payload(entries: &[String], options: &PayloadOptions) -> Vec<Pay
                 issues.push(PayloadIssue::error(
                     "skeleton",
                     entry,
-                    "Skeletons break hero animations and are not allowed in a mod.",
+                    "Replaces a hero's skeleton, which can break other mods' animations for that hero.",
                 ));
             }
             rejected = true;
@@ -269,7 +269,7 @@ pub fn validate_payload(entries: &[String], options: &PayloadOptions) -> Vec<Pay
                 issues.push(PayloadIssue::error(
                     "gameplay_data",
                     entry,
-                    "Gameplay data is not cosmetic, goes stale after updates and is not allowed in a mod.",
+                    "Changes gameplay data, which is not cosmetic and can break after a game update.",
                 ));
             }
             rejected = true;

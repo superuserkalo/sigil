@@ -48,7 +48,8 @@ use crate::discovery::{
 };
 use crate::error::{Error, Result};
 use crate::payload::{
-    format_payload_issues, has_errors, validate_payload, PayloadIssue, PayloadOptions, Severity,
+    format_payload_issues, has_errors, validate_payload, PayloadIssue, PayloadOptions, ScriptModKind,
+    Severity,
 };
 use crate::util::{now_iso, write_atomic};
 use crate::vpk::{read_vpk_directory_with, ReadVpkOptions};
@@ -2503,6 +2504,10 @@ pub struct PlanOptions {
     /// The same flag reaches the download, the extract and the validate stage. A cancelled run
     /// returns [`Error::Cancelled`], leaves no plan file and writes no game file. Default None.
     pub cancel: Option<Arc<AtomicBool>>,
+    /// The player chose Install anyway for a mod that replaces a skeleton or ships gameplay
+    /// data ([`ASKS_BEFORE_INSTALL`]): those files install with a warning this once. Default
+    /// false. Settings > Allow script mods (`payload::allow_scripts`) does the same always.
+    pub allow_risky_once: bool,
 }
 
 impl PartialEq for PlanOptions {
@@ -2514,6 +2519,7 @@ impl PartialEq for PlanOptions {
             && self.policy == other.policy
             && self.limits == other.limits
             && self.tools == other.tools
+            && self.allow_risky_once == other.allow_risky_once
     }
 }
 
@@ -2527,6 +2533,7 @@ impl Default for PlanOptions {
             limits: ExtractLimits::default(),
             tools: ToolPaths::from_environment(),
             cancel: None,
+            allow_risky_once: false,
         }
     }
 }
@@ -2810,6 +2817,159 @@ pub fn install_vpks(
     MultiInstall { installed, error: None }
 }
 
+/// The start of the message for a mod that installs only after the player agrees: it replaces
+/// a hero's skeleton or ships gameplay data. The app recognises it ([`install_ask`]) and asks
+/// with Install anyway, Always install these and Cancel; anything else that shows the message
+/// reads a plain refusal that names the setting.
+pub const ASKS_BEFORE_INSTALL: &str = "Sigil asks before installing this mod.";
+
+/// What a mod that asks before installing ships, for the question the app puts.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct InstallAsk {
+    /// It replaces a skeleton (`*.vnmskel_c`).
+    pub skeleton: bool,
+    /// The heroes whose skeleton it replaces, as display names, when the path names them.
+    pub heroes: Vec<String>,
+    /// It ships gameplay data (`scripts/**/*.vdata_c`).
+    pub gameplay: bool,
+}
+
+impl InstallAsk {
+    pub fn of_entries(entries: &[String]) -> InstallAsk {
+        let skeletons: Vec<&str> = entries
+            .iter()
+            .map(String::as_str)
+            .filter(|entry| crate::payload::script_mod_kind(entry) == Some(ScriptModKind::Skeleton))
+            .collect();
+        InstallAsk {
+            skeleton: !skeletons.is_empty(),
+            heroes: skeletons
+                .iter()
+                .filter_map(|entry| crate::locker::hero_of_path(&entry.to_ascii_lowercase()).map(|hero| hero.name.to_string()))
+                .collect::<BTreeSet<_>>()
+                .into_iter()
+                .collect(),
+            gameplay: entries
+                .iter()
+                .any(|entry| crate::payload::script_mod_kind(entry) == Some(ScriptModKind::GameplayData)),
+        }
+    }
+
+    /// The plain sentences that say what the mod changes and what can go wrong, one per kind.
+    pub fn sentences(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        if self.skeleton {
+            out.push(match self.heroes.as_slice() {
+                [] => "This mod replaces a hero's skeleton. Other mods' animations for this hero may break while it is on.".to_string(),
+                [hero] => format!("This mod replaces {hero}'s skeleton. Other mods' animations for this hero may break while it is on."),
+                many => format!(
+                    "This mod replaces the skeletons of {}. Other mods' animations for these heroes may break while it is on.",
+                    many.join(", ")
+                ),
+            });
+        }
+        if self.gameplay {
+            out.push(
+                "This mod changes gameplay data (hero or item values). It can stop working or break matches after a game update until its author updates it."
+                    .to_string(),
+            );
+        }
+        out
+    }
+}
+
+/// The refusal for a mod that asks first: the sentences, a machine line the app reads back
+/// (`Asks:`), the setting for anything that cannot ask, and the paths.
+fn asks_message(ask: &InstallAsk, entries: &[String]) -> String {
+    let mut kinds = Vec::new();
+    if ask.skeleton {
+        kinds.push(format!("skeleton({})", ask.heroes.join(",")));
+    }
+    if ask.gameplay {
+        kinds.push("gameplay".to_string());
+    }
+    format!(
+        "{ASKS_BEFORE_INSTALL} {} Nothing was installed. To install mods like this, turn on Settings > Preferences > Allow script mods.\nAsks: {}\nPaths: {}",
+        ask.sentences().join(" "),
+        kinds.join(" "),
+        preview(entries)
+    )
+}
+
+/// The refusal that asks first ([`ASKS_BEFORE_INSTALL`]) for a VPK with these entries, when a
+/// skeleton or gameplay data is all that stands in the way of installing it and Settings >
+/// Allow script mods is off. None when it installs as it is, or is refused for something else.
+pub fn ask_before_install(entries: &[String]) -> Option<String> {
+    let issues = validate_payload(entries, &PayloadOptions::default());
+    let errors: Vec<&PayloadIssue> = issues.iter().filter(|issue| issue.severity == Severity::Error).collect();
+    if errors.is_empty() || !errors.iter().all(|issue| risky_kind(issue).is_some()) {
+        return None;
+    }
+    let entries: Vec<String> = errors.iter().filter_map(|issue| issue.entry.clone()).collect();
+    Some(asks_message(&InstallAsk::of_entries(&entries), &entries))
+}
+
+/// The question a refusal asks, when it is one ([`ASKS_BEFORE_INSTALL`]).
+pub fn install_ask(message: &str) -> Option<InstallAsk> {
+    if !message.contains(ASKS_BEFORE_INSTALL) {
+        return None;
+    }
+    let line = message.lines().find_map(|line| line.strip_prefix("Asks: "))?;
+    let mut ask = InstallAsk::default();
+    for word in line.split_whitespace() {
+        if word == "gameplay" {
+            ask.gameplay = true;
+        } else if let Some(heroes) = word.strip_prefix("skeleton(").and_then(|rest| rest.strip_suffix(')')) {
+            ask.skeleton = true;
+            ask.heroes = heroes.split(',').filter(|hero| !hero.is_empty()).map(str::to_string).collect();
+        }
+    }
+    (ask.skeleton || ask.gameplay).then_some(ask)
+}
+
+fn risky_kind(issue: &PayloadIssue) -> Option<ScriptModKind> {
+    if issue.severity != Severity::Error {
+        return None;
+    }
+    match issue.code {
+        "skeleton" => Some(ScriptModKind::Skeleton),
+        "gameplay_data" => Some(ScriptModKind::GameplayData),
+        _ => None,
+    }
+}
+
+fn risky_kinds(issues: &[PayloadIssue]) -> Vec<ScriptModKind> {
+    let mut kinds: Vec<ScriptModKind> = Vec::new();
+    for kind in issues.iter().filter_map(risky_kind) {
+        if !kinds.contains(&kind) {
+            kinds.push(kind);
+        }
+    }
+    kinds
+}
+
+/// True when `slot` holds an installed mod whose VPK already ships every one of `kinds`: an
+/// update of a mod the player agreed to once.
+fn slot_already_ships(game_root: &Path, slot: Option<u16>, kinds: &[ScriptModKind]) -> bool {
+    let Some(slot) = slot else { return false };
+    let addons = addons_dir(game_root);
+    let Some(addon) = crate::addons::list_installed(game_root)
+        .ok()
+        .and_then(|installed| installed.into_iter().find(|addon| addon.slot == slot))
+    else {
+        return false;
+    };
+    let Ok(directory) = read_vpk_directory_with(&addon.path(&addons), &ReadVpkOptions { keep_preload: false }) else {
+        return false;
+    };
+    kinds.iter().all(|kind| {
+        directory
+            .entries
+            .iter()
+            .any(|entry| crate::payload::script_mod_kind(&entry.path) == Some(*kind))
+    })
+}
+
 /// The start of the message for an archive with nothing to install, so the app can tell that
 /// refusal apart (and offer the settings review, `crate::mod_settings`).
 pub const NOTHING_INSTALLABLE: &str = "Nothing in this archive is a mod Sigil can install.";
@@ -2877,6 +3037,21 @@ pub fn plan_install(request: &InstallRequest, options: &PlanOptions) -> Result<I
         }
     }
 
+    // A skeleton or gameplay data asks the player first (`ASKS_BEFORE_INSTALL`). Install anyway
+    // passes `allow_risky_once`; an update of a slot whose installed file already ships the same
+    // kind of file was agreed to when it was first installed, so it does not ask again.
+    let risky = risky_kinds(&issues);
+    if !risky.is_empty()
+        && (options.allow_risky_once || slot_already_ships(&game_root, request.slot, &risky))
+    {
+        for issue in &mut issues {
+            if let Some(kind) = risky_kind(issue) {
+                issue.severity = Severity::Warning;
+                issue.message = kind.message().to_string();
+            }
+        }
+    }
+
     if has_errors(&issues) {
         let errors: Vec<PayloadIssue> = issues
             .iter()
@@ -2884,14 +3059,13 @@ pub fn plan_install(request: &InstallRequest, options: &PlanOptions) -> Result<I
             .cloned()
             .collect();
 
-        let script = errors.iter().any(|issue| matches!(issue.code, "skeleton" | "gameplay_data"));
-        let hint = if script {
-            "\nThis is a script mod. To install it anyway, turn on Settings > Preferences > Allow script mods."
-        } else {
-            ""
-        };
+        // Only a skeleton or gameplay data stands in the way: the player may choose.
+        if errors.iter().all(|issue| risky_kind(issue).is_some()) {
+            let entries: Vec<String> = errors.iter().filter_map(|issue| issue.entry.clone()).collect();
+            return Err(Error::msg(asks_message(&InstallAsk::of_entries(&entries), &entries)));
+        }
         return Err(Error::msg(format!(
-            "Payload rejected: the archive ships files a Deadlock mod may not contain. Nothing was installed.{hint}\n{}\nPaths: {}",
+            "Payload rejected: the archive ships files a Deadlock mod may not contain. Nothing was installed.\n{}\nPaths: {}",
             format_payload_issues(&errors),
             preview(
                 &errors
@@ -4558,6 +4732,7 @@ mod tests {
             limits: ExtractLimits::default(),
             tools: ToolPaths::default(),
             cancel: None,
+            allow_risky_once: false,
         }
     }
 
@@ -5472,7 +5647,7 @@ mod tests {
     }
 
     #[test]
-    fn denied_payload_is_rejected_with_the_offending_paths() {
+    fn skeleton_and_gameplay_payloads_ask_with_the_offending_paths() {
         let root = scratch("denied");
         let game_root = fake_game(&root);
         let workspace = root.join("workspace");
@@ -5510,8 +5685,9 @@ mod tests {
                 ..PlanOptions::default()
             };
 
+            // Nothing is written; the player is asked (`ASKS_BEFORE_INSTALL`), with the paths.
             let error = plan_install(&request, &options).unwrap_err().to_string();
-            assert!(error.contains("Payload rejected"), "{name}: {error}");
+            assert!(error.starts_with(ASKS_BEFORE_INSTALL), "{name}: {error}");
             assert!(error.contains(expected), "{name}: {error}");
         }
 
@@ -6059,6 +6235,7 @@ mod tests {
             limits: ExtractLimits::default(),
             tools: ToolPaths::default(),
             cancel: Some(Arc::clone(&flag)),
+            allow_risky_once: false,
         };
 
         let error = plan_install(&request, &options).unwrap_err();

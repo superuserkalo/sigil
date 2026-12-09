@@ -378,18 +378,128 @@ fn damaged_password_and_wrong_files_get_clear_messages() {
 }
 
 #[test]
-fn script_mods_name_the_setting_that_allows_them() {
+fn gameplay_data_asks_and_names_the_setting_for_anything_that_cannot_ask() {
     let root = scratch("shape-script");
     let game_root = fake_game(&root);
     let archive = root.join("stamina.zip");
     let vpk = self_contained_vpk(&[("vdata_c", "scripts", "heroes", b"data")]);
     fs::write(&archive, zip_of(&[("pak05_dir.vpk", &vpk)])).unwrap();
     let error = plan_of(&root, &game_root, &archive).unwrap_err().to_string();
+    assert!(error.starts_with(ASKS_BEFORE_INSTALL), "{error}");
     assert!(error.contains("Allow script mods"), "{error}");
+    let ask = install_ask(&error).unwrap();
+    assert_eq!(ask, InstallAsk { skeleton: false, heroes: Vec::new(), gameplay: true });
+    let text = ask.sentences().join(" ");
+    assert!(text.contains("gameplay data") && !text.contains("skeleton") && !text.to_lowercase().contains("script"), "{text}");
     crate::payload::set_allow_scripts(true);
     let allowed = plan_of(&root, &game_root, &archive);
     crate::payload::set_allow_scripts(false);
     assert!(allowed.is_ok(), "{allowed:?}");
+    let _ = fs::remove_dir_all(&root);
+}
+
+/// The three shapes players reported: a full remodel with the hero's skeleton.
+fn remodel(folder: &str, hero: &str) -> Vec<u8> {
+    self_contained_vpk(&[
+        ("vnmskel_c", folder, hero, b"skeleton"),
+        ("vmdl_c", folder, hero, b"model"),
+        ("vmat_c", &format!("materials/{folder}"), &format!("{hero}_body"), b"material"),
+    ])
+}
+
+#[test]
+fn reported_skeleton_remodels_ask_then_install_switched_off_after_install_anyway() {
+    for (tag, folder, hero, named) in [
+        ("yamato", "models/heroes_staging/yamato_v2", "yamato", Some("Yamato")),
+        ("bookworm", "models/heroes_wip/bookworm", "bookworm", Some("Paige")),
+        ("crusader", "models/heroes_wip/crusader", "crusader", None),
+    ] {
+        let root = scratch(&format!("shape-skeleton-{tag}"));
+        let game_root = fake_game(&root);
+        let archive = root.join(format!("{tag}.zip"));
+        fs::write(&archive, zip_of(&[("pak01_dir.vpk", &remodel(folder, hero))])).unwrap();
+        let error = plan_of(&root, &game_root, &archive).unwrap_err().to_string();
+        assert!(error.starts_with(ASKS_BEFORE_INSTALL), "{tag}: {error}");
+        assert!(!error.to_lowercase().contains("script mod."), "{tag}: a skeleton is not called a script mod: {error}");
+        let ask = install_ask(&error).unwrap();
+        assert!(ask.skeleton && !ask.gameplay, "{tag}: {ask:?}");
+        let sentence = ask.sentences().join(" ");
+        match named {
+            Some(name) => {
+                assert_eq!(ask.heroes, vec![name.to_string()]);
+                assert!(sentence.starts_with(&format!("This mod replaces {name}'s skeleton.")), "{sentence}");
+            }
+            None => assert!(sentence.starts_with("This mod replaces a hero's skeleton."), "{sentence}"),
+        }
+        assert!(sentence.contains("Other mods' animations for this hero may break while it is on."));
+
+        // Install anyway: this once.
+        let request = InstallRequest::new(archive.display().to_string(), root.join("workspace")).unwrap();
+        let once = PlanOptions { allow_risky_once: true, ..options(&game_root) };
+        let plan = plan_install(&request, &once).unwrap();
+        assert!(plan.warnings.iter().any(|w| w.contains("skeleton")), "{tag}: {:?}", plan.warnings);
+        store_plan(&plan).unwrap();
+        let record = apply_install_with(&plan, true, ApplyOptions { land_disabled: true }).unwrap();
+        let installed = crate::addons::list_installed(&game_root).unwrap();
+        let addon = installed.iter().find(|a| a.slot == plan.slot).unwrap();
+        assert!(!addon.enabled, "{tag}: installs land switched off");
+        assert!(record.target.parent().is_some());
+
+        // An update of the same slot does not ask again.
+        let update = request.clone().with_slot(Some(plan.slot)).with_force(true);
+        let again = plan_install(&update, &options(&game_root));
+        assert!(again.is_ok(), "{tag}: {again:?}");
+        // A new install of it elsewhere still asks.
+        assert!(plan_of(&root, &game_root, &archive).unwrap_err().to_string().starts_with(ASKS_BEFORE_INSTALL));
+        let _ = fs::remove_dir_all(&root);
+    }
+}
+
+#[test]
+fn an_update_that_newly_adds_a_skeleton_still_asks() {
+    let root = scratch("shape-skeleton-new-in-update");
+    let game_root = fake_game(&root);
+    let plain = root.join("plain.zip");
+    fs::write(&plain, zip_of(&[("pak01_dir.vpk", &skin_vpk())])).unwrap();
+    let plan = plan_of(&root, &game_root, &plain).unwrap();
+    store_plan(&plan).unwrap();
+    apply_install_with(&plan, true, ApplyOptions { land_disabled: true }).unwrap();
+    let archive = root.join("yamato.zip");
+    fs::write(&archive, zip_of(&[("pak01_dir.vpk", &remodel("models/heroes_staging/yamato_v2", "yamato"))])).unwrap();
+    let update = InstallRequest::new(archive.display().to_string(), root.join("workspace"))
+        .unwrap()
+        .with_slot(Some(plan.slot))
+        .with_force(true);
+    let error = plan_install(&update, &options(&game_root)).unwrap_err().to_string();
+    assert!(error.starts_with(ASKS_BEFORE_INSTALL), "{error}");
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn a_skeleton_with_the_setting_on_installs_without_asking_and_executables_stay_refused() {
+    let root = scratch("shape-skeleton-setting");
+    let game_root = fake_game(&root);
+    let archive = root.join("yamato.zip");
+    fs::write(&archive, zip_of(&[("pak01_dir.vpk", &remodel("models/heroes_staging/yamato_v2", "yamato"))])).unwrap();
+    crate::payload::set_allow_scripts(true);
+    let plan = plan_of(&root, &game_root, &archive);
+    crate::payload::set_allow_scripts(false);
+    let plan = plan.unwrap();
+    assert!(plan.warnings.iter().any(|w| w.contains("skeleton")), "{:?}", plan.warnings);
+
+    // A skeleton next to a program is a plain refusal, never a question, even when allowed once.
+    let bad = root.join("bad.zip");
+    let vpk = self_contained_vpk(&[
+        ("vnmskel_c", "models/heroes_staging/yamato_v2", "yamato", b"skeleton"),
+        ("exe", "bin", "payload", b"MZ"),
+    ]);
+    fs::write(&bad, zip_of(&[("pak01_dir.vpk", &vpk)])).unwrap();
+    let request = InstallRequest::new(bad.display().to_string(), root.join("workspace")).unwrap();
+    for allow_risky_once in [false, true] {
+        let error = plan_install(&request, &PlanOptions { allow_risky_once, ..options(&game_root) }).unwrap_err().to_string();
+        assert!(error.starts_with("Payload rejected"), "{error}");
+        assert!(install_ask(&error).is_none());
+    }
     let _ = fs::remove_dir_all(&root);
 }
 

@@ -321,6 +321,7 @@ mod tests {
             include_str!("../installed/selection.rs"),
             include_str!("../installed/list_sections.rs"),
             include_str!("../installed/sound.rs"),
+            include_str!("../install_ask.rs"),
         ];
         let table: std::collections::HashSet<&str> = locales::DE
             .iter()

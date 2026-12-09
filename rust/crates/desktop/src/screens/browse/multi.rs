@@ -175,6 +175,7 @@ pub fn start(st: &mut State) {
         library: deadlock_core::import::library_path(&crate::data::data_dir()),
         land_disabled: st.prefs.land_disabled,
         paths,
+        allow_risky_once: st.install.allow_risky_once,
     };
     st.install.log = None;
     st.install.multi.start(st.wake.clone(), move || Ok(install(work)));
@@ -192,6 +193,7 @@ struct Work {
     library: PathBuf,
     land_disabled: bool,
     paths: Vec<String>,
+    allow_risky_once: bool,
 }
 
 fn install(work: Work) -> Done {
@@ -200,7 +202,11 @@ fn install(work: Work) -> Done {
         Ok(request) => request.with_one_click(work.one_click),
         Err(error) => return Done { slots: Vec::new(), gated: Vec::new(), error: Some(error.to_string()) },
     };
-    let options = PlanOptions { game_root: Some(work.game_root.clone()), ..Default::default() };
+    let options = PlanOptions {
+        game_root: Some(work.game_root.clone()),
+        allow_risky_once: work.allow_risky_once,
+        ..Default::default()
+    };
     // Written switched off; those that should land on go on once the safety scan passes.
     let result = install_vpks(&request, &work.paths, &options, ApplyOptions { land_disabled: true }, true);
     let mut slots = Vec::new();
@@ -267,6 +273,13 @@ pub fn poll(st: &mut State) -> bool {
                     .action(tr("Open Installed"), |st: &mut State| st.go(Screen::Installed)),
             );
             after_install(st, false, true, false);
+        }
+        // A skeleton or gameplay data stopped it: the files already in stay in, and the
+        // answer installs the rest.
+        Some(error) if crate::screens::install_ask::install_ask_of(&error) && st.install_ask.is_none() => {
+            let installed: Vec<String> = chosen(&st.install.vpks, &st.install.unchecked).into_iter().take(done.slots.len()).collect();
+            st.install.unchecked.extend(installed);
+            crate::screens::install_ask::offer(st, &name, &error, crate::screens::install_ask::Retry::Multi);
         }
         Some(error) => {
             st.install.log = Some(if done.slots.is_empty() {

@@ -119,7 +119,7 @@ fn all_rows(u: &Ui) -> Vec<Option<El>> {
                 u,
                 "settings-pref-scripts",
                 "Allow script mods",
-                "Installs mods that change gameplay data or skeletons. They break after game updates and can break animations. The install review lists each such file.",
+                "Installs mods that replace a hero's skeleton or change gameplay data without asking first. A skeleton can break other mods' animations for that hero, and gameplay data can stop working after a game update.",
                 o.allow_scripts,
                 |st| {
                     if options::get().allow_scripts {
@@ -156,7 +156,7 @@ pub fn section_el(_s: &State, u: &Ui) -> El {
 pub fn scripts_dialog(u: &Ui) -> El {
     super::extra::shell(u, "settings-scripts-dialog", tr("Allow script mods"))
         .child(
-            text(tr("Script mods replace gameplay data or skeletons. They stop working or break heroes after a game update, and a mod you do not trust can change how the game plays. Sigil still refuses programs and archives inside a mod. Each install lists the script files before you confirm."))
+            text(tr("Mods that replace a hero's skeleton or change gameplay data then install without the question. A skeleton can break other mods' animations for that hero. Gameplay data can stop working after a game update, and a mod you do not trust can change how the game plays. Sigil still refuses programs and archives inside a mod."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap()

@@ -34,7 +34,7 @@ use crate::addons::DISABLED_SUFFIX;
 use crate::deploy::addons_dir;
 use crate::error::{Error, Result};
 use crate::install::occupied_slots;
-use crate::payload::{PayloadOptions, has_errors, validate_payload};
+use crate::payload::{PayloadOptions, validate_payload};
 use crate::util::now_iso;
 use crate::vpk::{ReadVpkOptions, VPK_DIRECTORY_ARCHIVE, read_vpk_directory_with};
 
@@ -902,6 +902,13 @@ pub fn plan_import(kind: SourceKind, addons: &Path, mods: Vec<ForeignMod>) -> Re
     })
 }
 
+/// The question a VPK asks before it installs (`install::ask_before_install`), if any.
+fn vpk_ask(source: &ForeignMod) -> Option<String> {
+    let directory = read_vpk_directory_with(&source.file, &ReadVpkOptions { keep_preload: false }).ok()?;
+    let entries: Vec<String> = directory.entries.iter().map(|entry| entry.path.clone()).collect();
+    crate::install::ask_before_install(&entries)
+}
+
 fn check_vpk(source: &ForeignMod) -> std::result::Result<(), String> {
     let directory = read_vpk_directory_with(&source.file, &ReadVpkOptions {
         keep_preload: false,
@@ -909,10 +916,15 @@ fn check_vpk(source: &ForeignMod) -> std::result::Result<(), String> {
     .map_err(|error| format!("Not a readable VPK: {error}"))?;
     let entries: Vec<String> = directory.entries.iter().map(|entry| entry.path.clone()).collect();
     let issues = validate_payload(&entries, &PayloadOptions::default());
-    if has_errors(&issues) {
+    // A skeleton or gameplay data alone is a question for the player when the import runs
+    // (`ApplyContext::allow_risky`), not a reason to leave the mod out of the review.
+    let blocking = |issue: &&crate::payload::PayloadIssue| {
+        issue.severity == crate::payload::Severity::Error && !matches!(issue.code, "skeleton" | "gameplay_data")
+    };
+    if issues.iter().any(|issue| blocking(&issue)) {
         let first = issues
             .iter()
-            .find(|issue| issue.severity == crate::payload::Severity::Error)
+            .find(blocking)
             .map(|issue| issue.message.clone())
             .unwrap_or_default();
         return Err(format!("Fails the payload rules: {first}"));
@@ -943,6 +955,9 @@ pub struct ApplyContext {
     pub workspace: PathBuf,
     /// The library store, see [`library_path`].
     pub library: PathBuf,
+    /// The player chose Install anyway for mods that replace a skeleton or ship gameplay data
+    /// (`install::ASKS_BEFORE_INSTALL`). Without it such an item fails with that question.
+    pub allow_risky: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -995,6 +1010,13 @@ pub fn apply_plan(plan: &ImportPlan, context: &ApplyContext) -> Result<ImportRep
                 let size = slot_dir_size(&addons, *slot);
                 record(context, &item.source, *slot, size, source_key)
                     .map(|_| report.adopted.push((*slot, name.clone())))
+            }
+            ImportAction::Move { .. } | ImportAction::Copy { .. }
+                if let Some(ask) = (!context.allow_risky && !crate::payload::allow_scripts())
+                    .then(|| vpk_ask(&item.source))
+                    .flatten() =>
+            {
+                Err(Error::msg(ask))
             }
             ImportAction::Move { slot } => move_item(&addons, &item.source, *slot).and_then(|size| {
                 record(context, &item.source, *slot, size, source_key)
@@ -1119,6 +1141,7 @@ fn install_archive(context: &ApplyContext, source: &ForeignMod, slot: u16) -> Re
         .with_slot(Some(slot));
     let options = PlanOptions {
         game_root: Some(context.game_root.clone()),
+        allow_risky_once: context.allow_risky,
         ..PlanOptions::default()
     };
     let plan = plan_install(&request, &options)?;
@@ -1826,6 +1849,7 @@ mod tests {
             game_root: game.clone(),
             workspace: root.join("workspace"),
             library: library_path(&root.join("app")),
+            allow_risky: false,
         };
         let report = apply_plan(&plan, &context).unwrap();
         assert!(report.failed.is_empty(), "{:?}", report.failed);
@@ -1926,7 +1950,7 @@ mod tests {
         let game = fake_game(&root);
         let addons = addons_dir(&game);
         let picked = root.join("picked");
-        let bad = make_vpk(&picked, "bad_dir.vpk", &[("scripts/abilities.vdata_c", b"x")]);
+        let bad = make_vpk(&picked, "bad_dir.vpk", &[("bin/tool.exe", b"MZ")]);
         let chunked = make_vpk(&picked, "chunked_dir.vpk", &[("materials/a.vmat_c", b"a")]);
         fs::remove_file(picked.join("chunked_000.vpk")).unwrap();
 
@@ -1934,6 +1958,40 @@ mod tests {
         assert!(matches!(&plan.items[0].action, ImportAction::Skip { reason } if reason.contains("payload")));
         assert!(matches!(&plan.items[1].action, ImportAction::Skip { reason } if reason.contains("Chunk 000")));
         assert_eq!(plan.copies(), 0);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_dropped_skeleton_mod_asks_then_imports_switched_off_when_allowed() {
+        let root = scratch("plan-skeleton");
+        let game = fake_game(&root);
+        let addons = addons_dir(&game);
+        let picked = root.join("picked");
+        let yamato = make_vpk(
+            &picked,
+            "yamato_dir.vpk",
+            &[
+                ("models/heroes_staging/yamato_v2/yamato.vnmskel_c", b"s"),
+                ("models/heroes_staging/yamato_v2/yamato.vmdl_c", b"m"),
+            ],
+        );
+        let plan = plan_import(SourceKind::Local, &addons, local_mods(&[yamato])).unwrap();
+        assert!(matches!(plan.items[0].action, ImportAction::Copy { .. }), "a skeleton is a question, not a skip");
+        let mut context = ApplyContext {
+            game_root: game.clone(),
+            workspace: root.join("workspace"),
+            library: library_path(&root.join("app")),
+            allow_risky: false,
+        };
+        let report = apply_plan(&plan, &context).unwrap();
+        assert!(report.imported.is_empty());
+        let ask = crate::install::install_ask(&report.failed[0].1).unwrap();
+        assert_eq!(ask.heroes, vec!["Yamato".to_string()]);
+        assert!(!addons.join("pak01_dir.vpk.disabled").exists(), "nothing was written before the answer");
+        context.allow_risky = true;
+        let report = apply_plan(&plan, &context).unwrap();
+        assert!(report.failed.is_empty(), "{:?}", report.failed);
+        assert!(addons.join("pak01_dir.vpk.disabled").is_file(), "it lands switched off");
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -1959,6 +2017,7 @@ mod tests {
             game_root: game.clone(),
             workspace: root.join("workspace"),
             library: library_path(&root.join("app")),
+            allow_risky: false,
         };
         let report = apply_plan(&plan, &context).unwrap();
         assert_eq!(report.imported, vec![(2, "Violet".to_string())]);
@@ -2003,6 +2062,7 @@ mod tests {
             game_root: game.clone(),
             workspace: root.join("workspace"),
             library: library_path(&root.join("app")),
+            allow_risky: false,
         };
         let report = apply_plan(&plan, &context).unwrap();
         assert!(report.imported.is_empty());

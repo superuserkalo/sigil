@@ -112,6 +112,14 @@ To install:
 5. If the install adds a second skin for a hero who already has one switched on, Sigil asks whether
    to keep both or only the new one.
 
+A mod that replaces a hero's skeleton (full remodels often do) or changes gameplay data pauses
+before it installs and says what it changes: a skeleton can break other mods' animations for that
+hero while it is on, and gameplay data can stop working after a game update. Install anyway
+installs it this once; Always install these turns on Settings > Preferences > Allow script mods so
+mods like this install without asking; Cancel writes nothing. The same question comes up for
+dropped files and updates, but an update of a mod that already had a skeleton or gameplay data
+does not ask again. Programs and archives inside a mod are still refused.
+
 A mod that is already installed shows Update or Replace instead. Updates keep the same slot and
 your on or off choice. The old files go to Sigil's trash or backups.
 

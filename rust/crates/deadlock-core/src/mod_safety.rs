@@ -65,7 +65,7 @@ impl Risk {
             Risk::Script => "Source script",
             Risk::Remote => "Reaches out",
             Risk::Dynamic => "Hidden code",
-            Risk::ScriptMod => "Script mod",
+            Risk::ScriptMod => "Skeleton or gameplay data",
             Risk::Unchecked => "Not checked",
         }
     }
@@ -77,7 +77,7 @@ impl Risk {
             Risk::Script => "Script source the game does not run: it only runs compiled Panorama scripts.",
             Risk::Remote => "Opens a web page or loads something from the internet while the game runs.",
             Risk::Dynamic => "Builds code while it runs, so what it does cannot be read ahead.",
-            Risk::ScriptMod => "Script mod: Settings > Allow script mods covers it.",
+            Risk::ScriptMod => "A skeleton or gameplay data: Settings > Allow script mods covers it.",
             Risk::Unchecked => "Sigil could not read this file, so it cannot say what it does.",
         }
     }

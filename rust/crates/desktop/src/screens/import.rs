@@ -29,6 +29,9 @@ pub struct Flow {
     pub dialog: Option<Dialog>,
     pub plan_job: Job<ImportPlan>,
     pub apply_job: Job<ImportReport>,
+    /// The first run's report while mods that asked first (`install_ask`) import after the
+    /// player's answer; the second run's report adds to it.
+    pub carried: Option<ImportReport>,
     /// What the chosen local files hold, and whether they import as one mod with parts.
     pub parts: parts::Parts,
 }
@@ -237,6 +240,7 @@ fn confirm(st: &mut State) {
         game_root,
         workspace: crate::data::workspace_dir(),
         library: import::library_path(&crate::data::data_dir()),
+        allow_risky: false,
     };
     let wake = st.wake.clone();
     st.installed.import.apply_job.start(wake, move || {
@@ -245,6 +249,32 @@ fn confirm(st: &mut State) {
 }
 
 fn finish(st: &mut State, result: Result<ImportReport, String>) {
+    let mut result = result;
+    if let Some(carried) = st.installed.import.carried.take()
+        && let Ok(report) = result.as_mut()
+    {
+        let mut all = carried;
+        all.imported.append(&mut report.imported);
+        all.adopted.append(&mut report.adopted);
+        all.failed.append(&mut report.failed);
+        *report = all;
+    }
+    // Mods with a skeleton or gameplay data ask first: the question opens, and they leave the
+    // failed list until the answer.
+    if let Ok(report) = result.as_mut()
+        && st.install_ask.is_none()
+        && let Some(plan) = st.installed.import.dialog.as_ref().and_then(|d| d.plan.clone())
+        && let Some((asked, error)) = crate::screens::install_ask::asked_items(&plan, &report.failed)
+    {
+        let name = match asked.items.as_slice() {
+            [one] => one.source.name.clone(),
+            many => crate::screens::settings::i18n::fill(crate::screens::settings::i18n::tr("{} mods"), &[&many.len().to_string()]),
+        };
+        let names: Vec<String> = asked.items.iter().map(|item| item.source.name.clone()).collect();
+        if crate::screens::install_ask::offer(st, &name, &error, crate::screens::install_ask::Retry::Import(asked)) {
+            report.failed.retain(|(name, _)| !names.contains(name));
+        }
+    }
     match &result {
         Ok(report) => parts::after_import(st, report),
         Err(_) => {
@@ -265,6 +295,26 @@ fn finish(st: &mut State, result: Result<ImportReport, String>) {
     if !st.demo && !rune::is_headless() {
         crate::data::start_addon_scan(st);
     }
+}
+
+/// Install anyway on dropped or imported mods that asked: import just those, allowed.
+pub fn apply_allowed(st: &mut State, plan: ImportPlan) {
+    let Some(game_root) = st.game_root.clone() else { return };
+    let carried = st.installed.import.dialog.as_mut().and_then(|dialog| {
+        dialog.stage = Stage::Applying;
+        dialog.report.take()
+    });
+    st.installed.import.carried = carried;
+    let context = ApplyContext {
+        game_root,
+        workspace: crate::data::workspace_dir(),
+        library: import::library_path(&crate::data::data_dir()),
+        allow_risky: true,
+    };
+    let wake = st.wake.clone();
+    st.installed.import.apply_job.start(wake, move || {
+        import::apply_plan(&plan, &context).map_err(|error| error.to_string())
+    });
 }
 
 fn close(st: &mut State) {

@@ -88,6 +88,14 @@ Never ship:
 - Tool cache files: `cache_*.soc`, `tools_thumbnail_cache.bin`.
 - Gameplay data: `scripts/*.vdata_c`. It goes stale after updates and changes gameplay.
 - Skeletons: `.vnmskel_c`. They break the hero's animations, including other mods.
+
+These two rules are for mods you make (the agent's staging check refuses them). Players still
+download such mods: full hero remodels legitimately ship the hero's skeleton. Deadlock Mod Manager
+and Grimoire install them without asking (DMM checks and repairs skeletons and gameplay data at
+launch, Grimoire offers a repair from its Issues window). Sigil asks once before installing one
+(`deadlock_core::install::ASKS_BEFORE_INSTALL`, `screens::install_ask`): Install anyway, Always
+install these (Settings > Preferences > Allow script mods) or Cancel. An update of a slot whose
+installed file already ships the same kind of file does not ask again.
 - Compiled files that were not changed. They clash with other mods and break after updates.
 - Programs: `.exe`, `.dll`, `.bat`, `.ps1`, `.scr`, or any other executable.
 

@@ -75,6 +75,8 @@ pub struct Entry {
     land_on: Option<bool>,
     /// The slots a finished install or update wrote, so Done lasts only while one is there.
     landed: Vec<u16>,
+    /// The player chose Install anyway for its skeleton or gameplay data (`install_ask`).
+    allow_once: bool,
 }
 
 impl Entry {
@@ -98,6 +100,7 @@ impl Entry {
             switched: None,
             land_on: None,
             landed: Vec::new(),
+            allow_once: false,
         }
     }
 
@@ -831,6 +834,7 @@ fn start_next(st: &mut State) -> bool {
         land_disabled: entry.land_on.map(|on| !on).unwrap_or(st.prefs.land_disabled),
         switch_variants: crate::screens::settings::options::switch_variants(),
         cancel,
+        allow_risky_once: entry.allow_once,
     };
     st.browse_view.installs.running = Some(id);
     st.browse_view.installs.job.start(st.wake.clone(), move || {
@@ -853,6 +857,7 @@ struct Work {
     land_disabled: bool,
     switch_variants: bool,
     cancel: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    allow_risky_once: bool,
 }
 
 /// Plan, validate and write one install, then record it for Installed. The same steps as the
@@ -870,6 +875,7 @@ fn install(work: Work) -> Result<Finished, String> {
         &PlanOptions {
             game_root: Some(work.game_root.clone()),
             cancel: Some(work.cancel.clone()),
+            allow_risky_once: work.allow_risky_once,
             ..Default::default()
         },
     )
@@ -995,6 +1001,13 @@ fn take_result(st: &mut State) -> bool {
             }
             crate::notify::push(st, crate::notify::Notice::info(fill(tr("{} was cancelled"), &[&name])));
         }
+        // A skeleton or gameplay data: ask. The entry stays busy (a pack holds its later mods)
+        // until the answer starts it again (`retry_allowed`) or drops it (`declined`).
+        Err(error)
+            if crate::screens::install_ask::offer(st, &name, &error, crate::screens::install_ask::Retry::Quick(id)) =>
+        {
+            st.status = fill(tr("{} asks before it installs"), &[&name]);
+        }
         Err(error) if error.contains("more than one VPK") => {
             // A real choice: the archive holds several mods. The picker installs the one
             // picked straight away.
@@ -1031,6 +1044,24 @@ fn take_result(st: &mut State) -> bool {
         }
     }
     true
+}
+
+/// Install anyway (or Always install these) for a one-press install that asked: it plans again
+/// with the archive the queue already downloaded.
+pub fn retry_allowed(st: &mut State, id: u64) {
+    if let Some(entry) = st.browse_view.installs.items.get_mut(&id) {
+        entry.allow_once = true;
+        entry.step = Step::Installing;
+        entry.started = false;
+    }
+}
+
+/// Cancel on the question: the card goes back to Install and the queue row goes.
+pub fn declined(st: &mut State, id: u64) {
+    let Some(entry) = st.browse_view.installs.items.remove(&id) else { return };
+    if let (Some(row), Some(handle)) = (entry.row, &st.launch.downloads.handle) {
+        handle.send(Command::Remove(row));
+    }
 }
 
 /// True while any install writes or waits to: the dialog's, Browse's, or an update.
@@ -1618,6 +1649,41 @@ mod tests {
         stage(&mut st, 1, "Mod A", Step::Done);
         assert_eq!(button(&st, 1), Button::Installed);
         assert_eq!(button(&st, 2), Button::Retry("no network".into()));
+    }
+
+    #[test]
+    fn a_skeleton_mod_asks_instead_of_failing_and_install_anyway_plans_it_again() {
+        let mut st = State::default();
+        let mut entry = Entry::new("Yamato remodel", "1234".into(), None, Vec::new(), Step::Installing);
+        entry.started = true;
+        st.browse_view.installs.items.insert(1234, entry);
+        st.browse_view.installs.running = Some(1234);
+        let error = format!(
+            "{} This mod replaces Yamato's skeleton.\nAsks: skeleton(Yamato)\nPaths: models/heroes_staging/yamato_v2/yamato.vnmskel_c",
+            deadlock_core::install::ASKS_BEFORE_INSTALL
+        );
+        st.browse_view.installs.job.start(None, move || Ok((1234, Err(error))));
+        for _ in 0..2_000 {
+            if take_result(&mut st) {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        let ask = st.install_ask.as_ref().expect("the question opens");
+        assert_eq!(ask.ask.heroes, vec!["Yamato".to_string()]);
+        assert!(!st.notices.visible().any(|t| t.notice.title.contains("was not installed")), "no failure toast");
+        let entry = &st.browse_view.installs.items[&1234];
+        assert!(entry.busy() && entry.started, "it waits for the answer, holding a pack's later mods");
+        assert!(!entry.allow_once);
+        // Install anyway: the next poll starts it again, allowed this once.
+        st.install_ask = None;
+        retry_allowed(&mut st, 1234);
+        let entry = &st.browse_view.installs.items[&1234];
+        assert!(entry.allow_once && !entry.started && entry.step == Step::Installing);
+        assert_eq!(next_ready(&st.browse_view.installs), Some(1234));
+        // Cancel instead: the card goes back to Install.
+        declined(&mut st, 1234);
+        assert_eq!(button(&st, 1234), Button::Install);
     }
 
     #[test]

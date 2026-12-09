@@ -215,6 +215,11 @@ pub struct Updates {
     /// GameBanana changelogs for the update confirm, by mod id.
     pub changelog: BTreeMap<u64, Result<Vec<deadlock_core::gamebanana::ModUpdate>, String>>,
     pub changelog_job: Job<Vec<(u64, Result<Vec<deadlock_core::gamebanana::ModUpdate>, String>)>>,
+    /// Slots whose next update may bring a skeleton or gameplay data the installed file did not
+    /// have: the player chose Install anyway (`screens::install_ask`).
+    pub allow_once: BTreeSet<u16>,
+    /// The running update's target, so a question can run the same update again.
+    pub running_target: Option<String>,
 }
 
 /// What the trash worker made: the entries and the slots that failed.
@@ -4812,6 +4817,16 @@ pub(super) fn queue_updates(st: &mut State, slots: Vec<u16>) {
     start_next_update(st);
 }
 
+/// Install anyway on an update that brings a skeleton or gameplay data the installed file did
+/// not have: the same update again, allowed this once.
+pub fn retry_update_allowed(st: &mut State, slot: u16, target: Option<String>) {
+    if let Some(target) = target {
+        st.installed.updates.targets.insert(slot, target);
+    }
+    st.installed.updates.allow_once.insert(slot);
+    queue_updates(st, vec![slot]);
+}
+
 /// Reinstall (A4, Deadlock Mod Manager's Reinstall): the same file again into the same slot,
 /// through the update queue's install path (`plan_install` with the slot and force, the old
 /// files backed up, landing on or off as the slot was). The file comes from the install journal
@@ -4933,6 +4948,8 @@ fn start_next_update(st: &mut State) {
     let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     st.installed.updates.cancel = cancel.clone();
     st.installed.updates.running = Some(slot);
+    st.installed.updates.running_target = Some(target.clone());
+    let allow_risky_once = st.installed.updates.allow_once.remove(&slot);
     let nuke = st.installed.updates.nuke.remove(&slot);
     let trash_root = trash_dir();
     st.status = format!("Updating {name}.");
@@ -4968,6 +4985,7 @@ fn start_next_update(st: &mut State) {
                 &PlanOptions {
                     game_root: Some(game_root.clone()),
                     cancel: Some(cancel.clone()),
+                    allow_risky_once,
                     ..Default::default()
                 },
             )
@@ -5068,10 +5086,24 @@ fn poll_changes(st: &mut State) -> bool {
                 );
             }
             Err(error) => {
-                if let Some(slot) = slot {
-                    st.installed.updates.failed.insert(slot, error.clone());
+                let target = st.installed.updates.running_target.take();
+                let asked = slot.is_some_and(|slot| {
+                    let name = st
+                        .addons
+                        .addons
+                        .iter()
+                        .find(|addon| addon.slot == slot)
+                        .and_then(|addon| meta_for(st, addon))
+                        .map(|meta| meta.name.clone())
+                        .unwrap_or_else(|| format!("slot {}", deadlock_core::addons::slot_label(slot)));
+                    crate::screens::install_ask::offer(st, &name, &error, crate::screens::install_ask::Retry::Update { slot, target })
+                });
+                if !asked {
+                    if let Some(slot) = slot {
+                        st.installed.updates.failed.insert(slot, error.clone());
+                    }
+                    st.status = format!("Update failed: {error}");
                 }
-                st.status = format!("Update failed: {error}");
             }
         }
         if let Some(slot) = slot {

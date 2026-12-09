@@ -10,6 +10,7 @@ pub mod impact;
 pub mod import;
 pub mod index;
 pub mod explorer;
+pub mod install_ask;
 pub mod installed;
 pub mod launch;
 pub mod launch_crash;

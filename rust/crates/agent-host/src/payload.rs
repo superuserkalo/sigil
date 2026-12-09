@@ -238,6 +238,22 @@ fn is_misplaced_panorama_image(entry: &str) -> bool {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn agent_tools_still_refuse_skeletons_and_gameplay_data() {
+        // The player's installs ask instead (`deadlock_core::install::ASKS_BEFORE_INSTALL`);
+        // the agent's check has no question to ask and stays a refusal.
+        let issues = super::validate(
+            &[
+                "models/heroes_staging/yamato_v2/yamato.vnmskel_c".to_string(),
+                "scripts/heroes.vdata_c".to_string(),
+            ],
+            None,
+        );
+        let codes: Vec<(&str, &str)> = issues.iter().map(|issue| (issue.severity, issue.code)).collect();
+        assert!(codes.contains(&("error", "skeleton")), "{codes:?}");
+        assert!(codes.contains(&("error", "gameplay_data")), "{codes:?}");
+    }
+
+    #[test]
     fn panorama_images_outside_the_images_folder_warn() {
         let issues = super::validate(
             &["panorama/layout/x_png.vtex_c".to_string(), "panorama/images/hud/y_png.vtex_c".to_string()],

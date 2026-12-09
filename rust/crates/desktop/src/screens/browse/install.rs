@@ -116,6 +116,9 @@ pub struct InstallView {
     pub multi: Job<super::multi::Done>,
     /// Set by Cancel while a plan or the VPK scan downloads and extracts (`install::PlanOptions`).
     pub cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
+    /// The player chose Install anyway for this mod's skeleton or gameplay data
+    /// (`screens::install_ask`): the next plan of it may include them.
+    pub allow_risky_once: bool,
 }
 
 /// The line a cancelled plan reports, so it reads as "Cancelled" and not as an error.
@@ -158,6 +161,7 @@ impl Default for InstallView {
             unchecked: std::collections::BTreeSet::new(),
             multi: Job::default(),
             cancel: None,
+            allow_risky_once: false,
         }
     }
 }

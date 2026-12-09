@@ -3960,6 +3960,7 @@ pub fn start_install_plan(state: &mut State) {
     let force = state.install.force;
     let one_click = state.install.one_click;
     let vpk = state.install.vpk.clone();
+    let allow_risky_once = state.install.allow_risky_once;
     let workspace = workspace_dir();
     let game_root = state.game_root.clone();
     let wake = state.wake.clone();
@@ -3981,6 +3982,7 @@ pub fn start_install_plan(state: &mut State) {
             let options = deadlock_core::install::PlanOptions {
                 game_root,
                 cancel: Some(cancel),
+                allow_risky_once,
                 ..Default::default()
             };
             let plan = deadlock_core::install::plan_install(&request, &options)
@@ -4199,6 +4201,16 @@ pub fn apply_install_outcome(state: &mut State, outcome: crate::screens::browse:
         let name = state.install.label.clone();
         let mod_id = state.install.target.trim().parse::<u64>().ok();
         crate::screens::browse::quick::settings_review::start(state, dir, &name, mod_id, only);
+    }
+    // A skeleton or gameplay data: ask, and plan again on the answer. Not a failure.
+    if let Some(error) = outcome.error.as_deref()
+        && deadlock_core::install::install_ask(error).is_some()
+    {
+        let name = state.install.label.clone();
+        if crate::screens::install_ask::offer(state, &name, error, crate::screens::install_ask::Retry::Dialog) {
+            state.install.log = None;
+            return;
+        }
     }
     if let Some(error) = outcome.error {
         crate::screens::settings::telemetry::event(state, "install:failed", Some("page:browse"));
