@@ -47,6 +47,8 @@ pub(crate) fn grid_page(s: &State, u: &Ui) -> El {
             "",
             if s.browse.error.as_deref().is_some_and(super::w4::is_rate_limit) {
                 crate::screens::settings::i18n::tr("GameBanana is rate-limiting Sigil")
+            } else if s.browse.error.as_deref().is_some_and(super::w4::is_rejected) {
+                super::tree::tr("GameBanana refused this list")
             } else if s.browse.error.is_some() {
                 super::tree::tr("GameBanana did not respond")
             } else {
@@ -54,6 +56,8 @@ pub(crate) fn grid_page(s: &State, u: &Ui) -> El {
             },
             if s.browse.error.as_deref().is_some_and(super::w4::is_rate_limit) {
                 crate::screens::settings::i18n::tr("Wait a minute, then try again.")
+            } else if s.browse.error.as_deref().is_some_and(super::w4::is_rejected) {
+                super::tree::tr("Try again, or pick another tab.")
             } else {
                 super::tree::tr("Check your connection, then try again.")
             },

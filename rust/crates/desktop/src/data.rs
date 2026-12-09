@@ -1722,8 +1722,12 @@ pub fn apply_browse_page(state: &mut State, result: Result<BrowsePageView, Strin
                 state.status = "GameBanana did not answer. Scroll down to try again.".to_string();
                 return;
             }
-            // A saved copy keeps Browse usable when GameBanana does not answer.
-            if let Some(view) = crate::screens::browse::mirror_page(state, 1) {
+            // A saved copy keeps Browse usable when GameBanana does not answer. An empty copy
+            // (a feed the copy does not hold) would be a blank grid with no way to ask again, so
+            // the error and its Try again show instead.
+            if let Some(view) =
+                crate::screens::browse::mirror_page(state, 1).filter(|view| !view.mods.is_empty())
+            {
                 state.browse.page = Some(view);
                 state.browse.error = None;
                 state.browse_view.from_mirror = true;

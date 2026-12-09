@@ -300,7 +300,7 @@ Enforced in code:
 6. **Network allowlist.** Provider endpoints, `api.steampowered.com` (patch feed and Valve's relay list), `api.deadlock-api.com` (and, for Stats pictures while Player stats is on, `assets-bucket.deadlock-api.com` and `avatars.steamstatic.com`), GameBanana, the GitHub update check and signed update download, Deadworks for Servers, the local Discord IPC socket, and Sigil's own telemetry Worker (opt-in, off by default, except the public catalog search index: Sigil downloads a public search index of GameBanana mods from its own server; the request carries nothing about the player). No other
    outbound calls from tools without a documented allowlist entry.
    - `gamebanana.com/apiv11`, `images.gamebanana.com` and `files.gamebanana.com`: Browse.
-     Anonymous GETs, no key, no user data: `Game/20948/Subfeed?_nPage=N&_csvModelInclusions=Mod|Sound|Wip`
+     Anonymous GETs, no key, no user data: `Game/20948/Subfeed?_nPage=N&_csvModelInclusions=Mod,Sound,Wip`
      for the mixed feed, `<Model>/Index` (`_aFilters[Generic_Game|Generic_Category|Generic_Name|Generic_WasFeatured|Generic_Submitter]`,
      `_sSort=Generic_*`) once a filter, a search or another order is picked (the next page as the
      grid scrolls near its end), `<Model>/Categories` and `<Model>Category/<id>/SubCategories`

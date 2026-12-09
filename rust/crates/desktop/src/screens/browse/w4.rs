@@ -507,6 +507,18 @@ pub fn is_rate_limit(error: &str) -> bool {
     lower.contains("http 429") || lower.contains("status: 429") || lower.contains("too many requests")
 }
 
+/// True when GameBanana answered but refused the request itself (an HTTP 4xx other than the
+/// rate limit, or its `INPUT_ERRORS` body): a connection hint would be wrong.
+pub fn is_rejected(error: &str) -> bool {
+    let lower = error.to_ascii_lowercase();
+    if is_rate_limit(&lower) {
+        return false;
+    }
+    lower.contains("rejected the request")
+        || lower.contains("input_errors")
+        || (400..500).any(|code| lower.contains(&format!("status: {code}")) || lower.contains(&format!("http {code}")))
+}
+
 /// Grimoire's toast, at most once per 10 seconds, when a Browse read hits the limit.
 pub fn poll_rate_limit(st: &mut State) -> bool {
     let error = st.browse.error.clone().filter(|e| is_rate_limit(e));
@@ -693,6 +705,16 @@ pub fn installed_copies(s: &State, u: &Ui, d: &Details) -> Option<El> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_refused_feed_reads_as_refused_not_as_offline() {
+        let bad = "GameBanana request to https://gamebanana.com/apiv11/Game/20948/Subfeed?_nPage=1 failed: http status: 400";
+        assert!(is_rejected(bad));
+        assert!(is_rejected("GameBanana rejected the request: INPUT_ERRORS"));
+        assert!(!is_rejected("GameBanana returned HTTP 429 for https://gamebanana.com/apiv11/Mod/Index."));
+        assert!(!is_rejected("connection refused"));
+        assert!(!is_rejected("http status: 503"));
+    }
 
     #[test]
     fn a_random_hero_is_never_the_last_one() {

@@ -106,6 +106,8 @@ const DE: &[(&str, &str)] = &[
     ("Nothing loaded yet", "Noch nichts geladen"),
     ("Check your connection, then try again.", "Prüfe deine Verbindung und versuche es dann erneut."),
     ("Try again", "Erneut versuchen"),
+    ("GameBanana refused this list", "GameBanana hat diese Liste abgelehnt"),
+    ("Try again, or pick another tab.", "Versuche es erneut oder wähle einen anderen Tab."),
     ("Show everything", "Alles zeigen"),
     ("Clear filters", "Filter löschen"),
     ("Load more", "Mehr laden"),

@@ -68,7 +68,7 @@ checked in headless scenes, never run on a Windows PC.
 
 Endpoints, verified with curl against the live API on 2026-11-17 (Deadlock game id 20948):
 
-- `Game/20948/Subfeed?_nPage=N&_sSort=default&_csvModelInclusions=Mod|Sound|Wip`: the plain
+- `Game/20948/Subfeed?_nPage=N&_sSort=default&_csvModelInclusions=Mod,Sound,Wip`: the plain
   "popular now" feed, 15 rows a page. It ignores category filters.
 - `Mod|Sound|Wip/Index?_nPage=N&_nPerpage=50&_sSort=<alias>` with
   `_aFilters[Generic_Game]=20948`, `[Generic_Category]=<id>` (a root includes its children),

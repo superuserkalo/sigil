@@ -495,7 +495,7 @@ impl BrowseQuery {
         };
         if self.uses_subfeed() {
             let models = if self.all_models {
-                "Mod|Sound|Wip"
+                "Mod,Sound,Wip"
             } else {
                 model
             };
@@ -2691,7 +2691,7 @@ mod tests {
             ..BrowseQuery::default()
         };
         assert!(combined.uses_subfeed());
-        assert!(combined.url(1, 50).contains("_csvModelInclusions=Mod|Sound|Wip"));
+        assert!(combined.url(1, 50).contains("_csvModelInclusions=Mod,Sound,Wip"));
         let updated = BrowseQuery {
             period: BrowsePeriod::Week,
             date_field: DateField::Updated,
