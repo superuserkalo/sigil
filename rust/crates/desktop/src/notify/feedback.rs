@@ -28,6 +28,8 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const ISSUES: &str = "https://github.com/superuserkalo/sigil/issues/new";
 /// Log lines sent with the report (shown first, like everything else).
 const LOG_LINES: usize = 200;
+/// ERROR and WARN lines from before the last `LOG_LINES` that a report keeps as well.
+const EARLIER_PROBLEMS: usize = 100;
 /// GitHub refuses very long issue links; the body is cut to stay under this.
 const URL_BODY_MAX: usize = 5000;
 
@@ -164,7 +166,7 @@ pub fn open_as(st: &mut State, warning: bool, title: &str, detail: &str) {
     f.log = if rune::is_headless() || cfg!(test) {
         String::new()
     } else {
-        telemetry::scrub(&crate::screens::settings::log::tail(LOG_LINES))
+        telemetry::scrub(&crate::screens::settings::log::tail_with_problems(LOG_LINES, EARLIER_PROBLEMS))
     };
 }
 

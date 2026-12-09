@@ -92,8 +92,9 @@ pub struct State {
     pub thumbnails: HashMap<String, Pixels>,
     /// Rune's decode count last seen by `poll` (`rune::image_memory`).
     pub image_decodes: u64,
-    /// The GPU allocator report last logged (`memory::log_gpu_allocator`), as a hash.
-    pub gpu_report_logged: u64,
+    /// When the GPU allocator report was last logged and what it reserved
+    /// (`memory::log_gpu_allocator`).
+    pub gpu_report_logged: crate::memory::GpuLogGate,
     pub pending_thumbs: Vec<(String, Vec<u8>)>,
     pub thumb_crew: ThumbCrew,
     /// Windows: drops a system title bar that shows above Sigil's (`win_frame`).
@@ -207,7 +208,7 @@ impl Default for State {
             images: None,
             thumbnails: HashMap::new(),
             image_decodes: 0,
-            gpu_report_logged: 0,
+            gpu_report_logged: Default::default(),
             pending_thumbs: Vec::new(),
             thumb_crew: ThumbCrew::shrinking(),
             frame_guard: Default::default(),

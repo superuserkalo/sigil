@@ -392,6 +392,7 @@ mod tests {
         "Game: {}", "Language: {}", "Log level: {}", "Mods: {} installed, {} on",
         "Offline mode: {}", "Recent log:", "System: {} {}", "Sigil {} started on {} {}",
         "Match sharing log forgotten", "Removed {} leftover archives", "Stopped Deadlock",
+        "Earlier errors:\n", "Last lines:\n",
         // Key names in the shortcuts sheet
         "Click", "Enter", "Esc",
     ];

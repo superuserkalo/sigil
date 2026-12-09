@@ -1217,7 +1217,7 @@ pub fn diagnostic_report(st: &State) -> String {
         String::new(),
         "Recent log:".into(),
     ];
-    out.push(mask(log::tail(200)));
+    out.push(mask(log::tail_with_problems(200, 100)));
     log::redact(&out.join("\n"))
 }
 

@@ -193,6 +193,42 @@ pub fn tail(n: usize) -> String {
     redact(&lines[start..].join("\n"))
 }
 
+/// The last `n` lines, as `tail`, and before them up to `earlier` ERROR and WARN lines from
+/// further back: a burst of debug lines must not push the one error that matters out of a
+/// report. The earlier lines keep their order and sit under their own heading.
+pub fn tail_with_problems(n: usize, earlier: usize) -> String {
+    let mut lines: Vec<String> = Vec::new();
+    for file in [dir().join(format!("{FILE}.1")), path()] {
+        if let Ok(text) = fs::read_to_string(file) {
+            lines.extend(text.lines().map(str::to_string));
+        }
+    }
+    redact(&with_problems(&lines, n, earlier))
+}
+
+fn is_problem(line: &str) -> bool {
+    // `<date> <time> <TAG> <message>`: the tag is the third word.
+    matches!(line.split_whitespace().nth(2), Some("ERROR" | "WARN"))
+}
+
+fn with_problems(lines: &[String], n: usize, earlier: usize) -> String {
+    let start = lines.len().saturating_sub(n);
+    let problems: Vec<&String> = lines[..start].iter().filter(|line| is_problem(line)).collect();
+    let problems = &problems[problems.len().saturating_sub(earlier)..];
+    let recent = lines[start..].join("\n");
+    if problems.is_empty() {
+        return recent;
+    }
+    let mut out = String::from("Earlier errors:\n");
+    for line in problems {
+        out.push_str(line);
+        out.push('\n');
+    }
+    out.push_str("Last lines:\n");
+    out.push_str(&recent);
+    out
+}
+
 /// Total size of the log files.
 pub fn size() -> u64 {
     fs::read_dir(dir())
@@ -315,6 +351,31 @@ fn looks_secret(word: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn earlier_errors_survive_a_flood_of_debug_lines() {
+        let mut lines = vec![
+            "2026-12-09 10:00:00 INFO  Sigil started".to_string(),
+            "2026-12-09 10:00:01 ERROR Browse read failed: http status: 400".to_string(),
+            "2026-12-09 10:00:02 WARN  something odd".to_string(),
+        ];
+        for i in 0..300 {
+            lines.push(format!("2026-12-09 10:01:00 DEBUG gpu allocator at idle: {i}"));
+        }
+        let out = with_problems(&lines, 200, 100);
+        assert!(out.starts_with("Earlier errors:\n"));
+        assert!(out.contains("Browse read failed"));
+        assert!(out.contains("something odd"));
+        assert!(!out.contains("Sigil started"), "only errors and warnings come from further back");
+        assert_eq!(out.lines().filter(|l| l.contains("DEBUG")).count(), 200);
+        // At most `earlier` of them, the newest kept (e52 to e149 and the two above).
+        let many: Vec<String> = (0..150).map(|i| format!("2026-12-09 10:00:00 ERROR e{i}")).chain(lines.clone()).collect();
+        let out = with_problems(&many, 200, 100);
+        assert!(!out.contains("ERROR e51\n") && out.contains("ERROR e52\n") && out.contains("ERROR e149\n"));
+        // Nothing earlier: exactly the plain tail.
+        let short: Vec<String> = lines[3..].to_vec();
+        assert_eq!(with_problems(&short, 200, 100), short[100..].join("\n"));
+    }
 
     #[test]
     fn redacts_keys_tokens_and_passwords() {

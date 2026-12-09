@@ -459,7 +459,9 @@ Every error toast and inline error box has Send feedback. It shows the scrubbed 
 note, and can send them with a reference code, copy them, or open a GitHub issue with them filled
 in. Settings > Logs and support has the same tools plus:
 
-- **Diagnostic report**: a summary of your setup, with an option to include the full log.
+- **Diagnostic report**: a summary of your setup, with an option to include the full log. The
+  log part of a report or of Send feedback is the newest lines plus up to 100 earlier errors, so
+  a burst of Debug lines cannot hide the error that matters.
 - **Crash dumps**: refresh, read details, show the newest file and attach a crash to a report.
 - **Open an issue**: opens Sigil's GitHub issue page.
 

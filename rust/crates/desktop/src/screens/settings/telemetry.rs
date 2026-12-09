@@ -308,7 +308,7 @@ fn diagnostics_parts(st: &State) -> (String, String) {
         crate::glass::report(),
     ]
     .join("\n");
-    (telemetry::scrub(&summary), telemetry::scrub(&super::log::tail(400)))
+    (telemetry::scrub(&summary), telemetry::scrub(&super::log::tail_with_problems(400, 100)))
 }
 
 /// Settings > Logs and support > Send diagnostics.

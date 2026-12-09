@@ -100,17 +100,61 @@ pub fn images_line(m: &rune::ImageMemory) -> String {
     )
 }
 
-/// Logs Rune's GPU allocator report when a window took a new one (`poll`, debug level): at its
-/// first picture upload, when it went idle after drawing (a scroll burst) and when it went out
-/// of sight (minimised). D3D12 and Vulkan only; Metal has none.
-pub fn log_gpu_allocator(last: &mut u64) {
+/// The reserved size that makes a new GPU allocator report worth a log line.
+const GPU_LOG_STEP: u64 = 16 << 20;
+/// A changed report with no such step is logged at most this often.
+const GPU_LOG_EVERY: std::time::Duration = std::time::Duration::from_secs(10 * 60);
+
+/// What `log_gpu_allocator` last wrote: the report (as a hash), its reserved bytes and when.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct GpuLogGate {
+    hash: u64,
+    reserved: Option<u64>,
+    at: Option<std::time::Instant>,
+}
+
+impl GpuLogGate {
+    /// True when a report with this hash and reserved size should be logged now: the first
+    /// one, one whose reserved memory moved by `GPU_LOG_STEP` or more, or a changed one when
+    /// the last line is `GPU_LOG_EVERY` old. Records the line when it says yes.
+    fn admit(&mut self, hash: u64, reserved: Option<u64>, now: std::time::Instant) -> bool {
+        if hash == self.hash && self.at.is_some() {
+            return false;
+        }
+        let first = self.at.is_none();
+        let stepped = match (self.reserved, reserved) {
+            (Some(was), Some(now)) => was.abs_diff(now) >= GPU_LOG_STEP,
+            (None, Some(_)) => true,
+            _ => false,
+        };
+        let stale = self.at.is_some_and(|at| now.saturating_duration_since(at) >= GPU_LOG_EVERY);
+        if !(first || stepped || stale) {
+            return false;
+        }
+        *self = GpuLogGate { hash, reserved, at: Some(now) };
+        true
+    }
+}
+
+/// The reserved bytes in a report's first line (`... reserved 52.0 MB, used ...`).
+fn reserved_bytes(report: &str) -> Option<u64> {
+    let rest = report.lines().next()?.split("reserved ").nth(1)?;
+    let mb: f64 = rest.split(" MB").next()?.trim().parse().ok()?;
+    Some((mb * 1_048_576.0) as u64)
+}
+
+/// Logs Rune's GPU allocator report (debug level) when a window took a new one: Rune takes one
+/// at its first picture upload, whenever it goes idle after drawing and when it goes out of
+/// sight, which is many times a minute while scrolling. Only the first, a step of 16 MB in
+/// reserved memory, or a change after 10 minutes reaches the log, so the lines a player sends
+/// keep room for everything else; the newest report always sits in Settings' memory report
+/// (`report`). D3D12 and Vulkan only; Metal has none.
+pub fn log_gpu_allocator(gate: &mut GpuLogGate) {
     let Some(report) = rune::gpu_allocator_report() else { return };
     use std::hash::{Hash, Hasher};
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     report.hash(&mut hasher);
-    let hash = hasher.finish();
-    if hash != *last {
-        *last = hash;
+    if gate.admit(hasher.finish(), reserved_bytes(&report), std::time::Instant::now()) {
         crate::screens::settings::log::debug(report);
     }
 }
@@ -249,4 +293,33 @@ fn regions() -> String {
 /// "12.3 MB".
 pub fn mb(bytes: u64) -> String {
     format!("{:.1} MB", bytes as f64 / 1_048_576.0)
+}
+
+#[cfg(test)]
+mod gpu_log_tests {
+    use super::*;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn the_gpu_report_is_logged_once_then_on_a_step_or_every_ten_minutes() {
+        let mut gate = GpuLogGate::default();
+        let t0 = Instant::now();
+        let mb = |n: u64| Some(n << 20);
+        assert!(gate.admit(1, mb(40), t0), "the first report is logged");
+        assert!(!gate.admit(1, mb(40), t0 + Duration::from_secs(3600)), "the same report never again");
+        // Idle, out of sight, idle again: small moves stay out of the log.
+        for (i, reserved) in [44, 38, 50, 41].into_iter().enumerate() {
+            assert!(!gate.admit(2 + i as u64, mb(reserved), t0 + Duration::from_secs(10 * i as u64 + 1)));
+        }
+        assert!(gate.admit(9, mb(56), t0 + Duration::from_secs(60)), "a 16 MB step is logged");
+        assert!(!gate.admit(10, mb(60), t0 + Duration::from_secs(120)));
+        assert!(gate.admit(11, mb(60), t0 + Duration::from_secs(60 + 600)), "a change after ten minutes");
+    }
+
+    #[test]
+    fn the_reserved_size_is_read_from_the_first_line() {
+        let report = "gpu allocator at idle: reserved 52.5 MB, used 30.0 MB, 4 blocks, 9 allocations\nblocks: [16.0 MB with 3.0 MB in 2]";
+        assert_eq!(reserved_bytes(report), Some((52.5 * 1_048_576.0) as u64));
+        assert_eq!(reserved_bytes("nothing"), None);
+    }
 }
