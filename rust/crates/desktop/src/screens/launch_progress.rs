@@ -413,8 +413,21 @@ fn take_stop(st: &mut State) -> bool {
         return false;
     };
     match stop_failure(&result) {
-        None => crate::screens::settings::log::info("Stopped Deadlock"),
-        Some(why) => crate::screens::settings::log::error(format!("Deadlock did not close: {why}")),
+        None => {
+            crate::screens::settings::log::info("Stopped Deadlock");
+            // A dump the forced close left is not a crash card to blame a mod with: the
+            // launch read's advisory starts after this moment.
+            if !st.demo && !rune::is_headless() {
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_secs() as i64);
+                let _ = deadlock_core::launch::acknowledge_crash(&crate::data::data_dir(), now);
+            }
+        }
+        Some(why) => {
+            crate::screens::settings::log::error(format!("Deadlock did not close: {why}"));
+            crate::screens::settings::watch::stop_failed(st);
+        }
     }
     apply_stop(st, &result);
     // The running row follows the process again.

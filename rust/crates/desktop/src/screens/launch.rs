@@ -693,6 +693,8 @@ fn stop_game_now(st: &mut State, tell: bool) -> bool {
         return false;
     }
     let wake = st.wake.clone();
+    // The game ends because the player asked: the crash check must not read it as a crash.
+    crate::screens::settings::watch::stop_asked(st);
     st.launch.stop.start(wake, || deadlock_core::launch::stop_game(true).map_err(|error| error.to_string()));
     // Discord presence and the running row switch at once; the checks correct any surprise.
     st.settings.game_running = false;

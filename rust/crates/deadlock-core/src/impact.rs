@@ -104,15 +104,16 @@ fn iso_seconds(text: &str) -> Option<i64> {
 
 /// Unix seconds of a dump's modified time.
 pub fn dump_seconds(dump: &Dump) -> Option<i64> {
-    dump.modified
+    dump.written()
         .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
         .map(|value| value.as_secs() as i64)
 }
 
 /// The newest dump that a launch marker has not seen yet.
 ///
-/// `started_secs` is when Sigil asked Steam to start the game; a dump written before that
-/// belongs to an earlier session and is not an advisory.
+/// `started_secs` is when Sigil asked Steam to start the game; a dump created before that
+/// belongs to an earlier session and is not an advisory. Only the game's own dumps count
+/// (`game_session::is_game_dump`): Steam's dumps for its own processes share the folders.
 pub fn unacknowledged_dump(
     dumps: &[Dump],
     started_secs: i64,
@@ -120,6 +121,7 @@ pub fn unacknowledged_dump(
 ) -> Option<&Dump> {
     dumps
         .iter()
+        .filter(|dump| crate::game_session::is_game_dump(&dump.path))
         .filter_map(|dump| dump_seconds(dump).map(|seconds| (seconds, dump)))
         .filter(|(seconds, _)| *seconds >= started_secs)
         .filter(|(seconds, _)| acknowledged_secs.is_none_or(|seen| *seconds > seen))
@@ -774,21 +776,38 @@ mod tests {
     fn only_a_dump_from_the_last_launch_is_unacknowledged() {
         let dumps = vec![
             Dump {
-                path: PathBuf::from("old.mdmp"),
+                path: PathBuf::from("deadlock_2026_0101_000000_0_old.mdmp"),
                 bytes: 1,
                 modified: Some(std::time::UNIX_EPOCH + Duration::from_secs(500)),
+                created: None,
                 source: "game",
             },
             Dump {
-                path: PathBuf::from("new.mdmp"),
+                path: PathBuf::from("deadlock_2026_0101_000100_0_new.mdmp"),
                 bytes: 1,
                 modified: Some(std::time::UNIX_EPOCH + Duration::from_secs(1_500)),
+                created: None,
+                source: "game",
+            },
+            // Steam's own dump, and an old game dump only touched during the session.
+            Dump {
+                path: PathBuf::from("assert_steamwebhelper.exe_20260101.dmp"),
+                bytes: 1,
+                modified: Some(std::time::UNIX_EPOCH + Duration::from_secs(1_800)),
+                created: Some(std::time::UNIX_EPOCH + Duration::from_secs(1_800)),
+                source: "steam",
+            },
+            Dump {
+                path: PathBuf::from("deadlock_2025_0101_000000_0_touched.mdmp"),
+                bytes: 1,
+                modified: Some(std::time::UNIX_EPOCH + Duration::from_secs(1_900)),
+                created: Some(std::time::UNIX_EPOCH + Duration::from_secs(400)),
                 source: "game",
             },
         ];
         assert_eq!(
             unacknowledged_dump(&dumps, 1_000, None).map(|d| d.path.clone()),
-            Some(PathBuf::from("new.mdmp"))
+            Some(PathBuf::from("deadlock_2026_0101_000100_0_new.mdmp"))
         );
         assert!(unacknowledged_dump(&dumps, 1_000, Some(1_500)).is_none());
         assert!(unacknowledged_dump(&dumps, 2_000, None).is_none());

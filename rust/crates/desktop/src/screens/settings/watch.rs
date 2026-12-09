@@ -5,8 +5,9 @@
 //!   ([`refuse_while_running`] is the guard other screens call).
 //! - Remove the mod path when the game closes: `gameinfo.gi` loses `Game citadel/addons`
 //!   (a backup first); the next modded launch from Sigil puts it back.
-//! - Check for crashes after a launch: a new crash dump, or a crash exit code in Steam's log,
-//!   raises a notification.
+//! - Check for crashes after a launch: a game crash dump created during the session, or a crash
+//!   exit code Steam logged for it, raises a notification. Dumps already on disk at launch,
+//!   Steam's own dumps, and a session the player ended with Stop in Sigil never count.
 //! - Fix before launch / reapply at startup: `gameinfo.gi` is repaired when a game update or
 //!   the close cleanup took the path out, and a pending vanilla stash goes back at startup.
 //! - Discord game presence reads `console.log` (the game writes it with `-condebug`).
@@ -46,6 +47,10 @@ pub struct Watch {
     pub last_tail: Option<Instant>,
     /// Crash dumps the last session left, newest first.
     pub last_crash: Vec<PathBuf>,
+    /// The dump files on disk when the session started: only files written after it count.
+    pub dumps_before: Option<std::collections::BTreeSet<PathBuf>>,
+    /// The player pressed Stop in Sigil for this session: its ending is never a crash.
+    pub stop_asked: bool,
     pub started: bool,
 }
 
@@ -156,10 +161,30 @@ pub fn on_launch(st: &mut State) {
             super::log::info("Added citadel/addons to gameinfo.gi before launch");
         }
     }
+    let before = dumps_now(st);
     let w = &mut st.settings.extra.watch;
     w.session_from = Some(SystemTime::now());
+    w.dumps_before = Some(before);
+    w.stop_asked = false;
     w.last_check = None;
     w.last_crash.clear();
+}
+
+/// The dump files on disk now, for the start of a session.
+fn dumps_now(st: &State) -> std::collections::BTreeSet<PathBuf> {
+    let folders = game_session::dump_folders(st.game_root.as_deref(), &steam_roots(st));
+    game_session::dump_snapshot(&game_session::list_dumps(&folders))
+}
+
+/// The player pressed Stop in Sigil: the session that ends next is not a crash. A stop that
+/// failed takes it back (`stop_failed`).
+pub fn stop_asked(st: &mut State) {
+    st.settings.extra.watch.stop_asked = true;
+}
+
+/// The game did not close after Sigil's Stop, so its eventual ending is its own again.
+pub fn stop_failed(st: &mut State) {
+    st.settings.extra.watch.stop_asked = false;
 }
 
 fn steam_roots(st: &State) -> Vec<PathBuf> {
@@ -194,19 +219,25 @@ fn on_game_closed(st: &mut State) {
         }
     }
     let since = st.settings.extra.watch.session_from.take();
+    let before = st.settings.extra.watch.dumps_before.take();
+    let stopped = std::mem::take(&mut st.settings.extra.watch.stop_asked);
+    if stopped {
+        super::log::info("Deadlock closed after Stop in Sigil");
+    }
     if o.crash_check
+        && !stopped
         && let Some(since) = since
     {
         let folders = game_session::dump_folders(root.as_deref(), &steam_roots(st));
-        let new = game_session::dumps_since(&game_session::list_dumps(&folders), since);
+        let new = game_session::session_dumps(&game_session::list_dumps(&folders), since, before.as_ref());
         let exit = steam_roots(st)
             .iter()
             .find_map(|r| std::fs::read_to_string(r.join("logs").join("gameprocess_log.txt")).ok())
-            .and_then(|log| game_session::steam_exit_code(&log));
+            .and_then(|log| game_session::steam_exit_code_since(&log, since));
         let clean = root
             .as_deref()
             .is_some_and(|r| game_session::console_ended_cleanly(&game_session::console_log_path(r)));
-        if game_session::classify(new.len(), exit, clean) == game_session::Ending::Crash {
+        if game_session::session_ending(new.len(), exit, clean, stopped) == game_session::Ending::Crash {
             st.settings.extra.watch.last_crash = new.iter().map(|d| d.path.clone()).collect();
             let newest = new.first().map(|d| d.path.clone());
             super::log::info(format!("Deadlock crashed (dumps: {}, exit: {exit:?})", new.len()));
@@ -250,6 +281,9 @@ pub fn poll(st: &mut State, tx: &mut Tx) -> bool {
         RUNNING.store(running, Ordering::Relaxed);
         if running && !was && st.settings.extra.watch.session_from.is_none() {
             st.settings.extra.watch.session_from = Some(SystemTime::now());
+            if !st.demo {
+                st.settings.extra.watch.dumps_before = Some(dumps_now(st));
+            }
         }
         if was && !running {
             on_game_closed(st);
@@ -495,5 +529,62 @@ pub fn console_line(s: &State) -> String {
     match s.game_root.as_ref().map(|r| game_session::console_log_path(r)) {
         Some(p) if p.is_file() => fill(tr("console.log: {}."), &[&p.display().to_string()]),
         _ => tr("No console.log yet. Start the game once with -condebug.").to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn game(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("sigil-watch-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("game").join("bin").join("win64")).unwrap();
+        dir
+    }
+
+    fn crashed(st: &State) -> bool {
+        st.notices.visible().any(|t| t.notice.title == "Deadlock crashed")
+    }
+
+    fn session(st: &mut State) {
+        st.settings.extra.watch.session_from = Some(SystemTime::now());
+        st.settings.extra.watch.dumps_before = Some(dumps_now(st));
+    }
+
+    #[test]
+    fn old_dumps_a_sigil_stop_and_a_clean_exit_raise_no_crash() {
+        let root = game("quiet");
+        let win64 = root.join("game").join("bin").join("win64");
+        for i in 0..3 {
+            std::fs::write(win64.join(format!("deadlock_2026_1101_10000{i}_0_crash.mdmp")), b"MDMP").unwrap();
+        }
+        let mut st = State { game_root: Some(root.clone()), ..State::default() };
+        // Three dumps from earlier sessions, then a session that ends on its own.
+        session(&mut st);
+        on_game_closed(&mut st);
+        assert!(!crashed(&st), "dumps on disk before the launch are not this session's crash");
+        // Stop in Sigil, and the forced close even leaves a dump: still no crash.
+        session(&mut st);
+        stop_asked(&mut st);
+        std::fs::write(win64.join("deadlock_2026_1101_120000_0_terminated.mdmp"), b"MDMP").unwrap();
+        on_game_closed(&mut st);
+        assert!(!crashed(&st), "a session ended with Stop in Sigil is not a crash");
+        assert!(!st.settings.extra.watch.stop_asked, "the stop belongs to that session only");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_new_game_dump_is_a_crash() {
+        let root = game("crash");
+        let win64 = root.join("game").join("bin").join("win64");
+        std::fs::write(win64.join("deadlock_2026_1101_100000_0_crash.mdmp"), b"MDMP").unwrap();
+        let mut st = State { game_root: Some(root.clone()), ..State::default() };
+        session(&mut st);
+        std::fs::write(win64.join("deadlock_2026_1101_130000_0_accessviolation.mdmp"), b"MDMP").unwrap();
+        on_game_closed(&mut st);
+        assert!(crashed(&st));
+        assert_eq!(st.settings.extra.watch.last_crash.len(), 1, "only the new dump is this crash");
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

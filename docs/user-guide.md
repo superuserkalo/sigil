@@ -400,8 +400,10 @@ If the game will not start:
 6. If the game still fails with every mod off, use Launch vanilla. If that fails too, verify
    Deadlock's files in Steam and start the game once, then let Sigil fix `gameinfo.gi` again.
 
-Settings > Game > Check for crashes after a launch raises a notification when a new crash dump
-appears. Game > While the game runs can take the addons folder out of `gameinfo.gi` when Deadlock
+Settings > Game > Check for crashes after a launch raises a notification when the game writes a
+new crash dump during that session, or Steam logs a crash exit code for it. Dumps that were
+already there before the launch, Steam's own dumps, and a session you ended with Stop Deadlock
+never count as a crash. Game > While the game runs can take the addons folder out of `gameinfo.gi` when Deadlock
 closes, and every switch or delete is refused while the game runs.
 
 ## Updates

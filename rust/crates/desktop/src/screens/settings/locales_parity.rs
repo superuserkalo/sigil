@@ -726,7 +726,7 @@ pub const NOT_TEXT: &[&str] = &[
     "Alt+Enter / F11",
     // Log and report lines
     "Added citadel/addons to gameinfo.gi before launch", "Cleared all mods: {} moved, {} failed",
-    "Deadlock crashed (dumps: {}, exit: {exit:?})", "Reapplied mods: {}",
+    "Deadlock crashed (dumps: {}, exit: {exit:?})", "Deadlock closed after Stop in Sigil", "Reapplied mods: {}",
     "Removed citadel/addons from gameinfo.gi after the game closed", "Type: {}", "Error: {}",
     "Could not move {} to {}: {e}", "Could not remove {}: {e}", "Could not save {}: {e}",
     "Sigil {} did not start; went back to {}", "Installed Sigil {} over {}",

@@ -317,8 +317,35 @@ pub struct Dump {
     pub path: PathBuf,
     pub bytes: u64,
     pub modified: Option<SystemTime>,
+    /// When the file was created, where the file system keeps it. A file that was only
+    /// touched or rewritten keeps its old creation time.
+    pub created: Option<SystemTime>,
     /// `game` or `steam`.
     pub source: &'static str,
+}
+
+impl Dump {
+    /// When the dump came into being: its creation time, or its modified time where the file
+    /// system keeps no creation time.
+    pub fn written(&self) -> Option<SystemTime> {
+        self.created.or(self.modified)
+    }
+}
+
+/// True for a dump the game itself wrote: Deadlock's breakpad names them
+/// `deadlock_<date>_<time>_<n>_<reason>.mdmp` (older builds `project8_...`). Steam's own dumps
+/// (its web helper, overlay and asserts) share the folders and are not the game crashing.
+pub fn is_game_dump(path: &Path) -> bool {
+    let Some(name) = path.file_name().map(|name| name.to_string_lossy().to_ascii_lowercase()) else {
+        return false;
+    };
+    (name.starts_with("deadlock_") || name.starts_with("project8_"))
+        && (name.ends_with(".mdmp") || name.ends_with(".dmp"))
+}
+
+/// The dump files on disk when a session starts, so only files written after it count.
+pub fn dump_snapshot(dumps: &[Dump]) -> std::collections::BTreeSet<PathBuf> {
+    dumps.iter().map(|dump| dump.path.clone()).collect()
 }
 
 /// Every `.dmp` / `.mdmp` in the folders, newest first.
@@ -338,7 +365,8 @@ pub fn list_dumps(folders: &[PathBuf]) -> Vec<Dump> {
             let meta = entry.metadata().ok();
             out.push(Dump {
                 bytes: meta.as_ref().map_or(0, |m| m.len()),
-                modified: meta.and_then(|m| m.modified().ok()),
+                modified: meta.as_ref().and_then(|m| m.modified().ok()),
+                created: meta.and_then(|m| m.created().ok()),
                 source,
                 path,
             });
@@ -348,12 +376,21 @@ pub fn list_dumps(folders: &[PathBuf]) -> Vec<Dump> {
     out
 }
 
-/// Dumps written at or after `since` (with a few seconds of slack), newest first.
-pub fn dumps_since(dumps: &[Dump], since: SystemTime) -> Vec<Dump> {
+/// The game's own crash dumps from this session, newest first: a game dump (`is_game_dump`)
+/// that was not on disk when the session started (`before`) and was created at or after
+/// `since` (with a few seconds of slack). An old dump that was only touched again, or a dump
+/// Steam wrote for one of its own processes, is not this session's crash.
+pub fn session_dumps(
+    dumps: &[Dump],
+    since: SystemTime,
+    before: Option<&std::collections::BTreeSet<PathBuf>>,
+) -> Vec<Dump> {
     let since = since.checked_sub(std::time::Duration::from_secs(5)).unwrap_or(since);
     dumps
         .iter()
-        .filter(|d| d.modified.is_some_and(|m| m >= since))
+        .filter(|d| is_game_dump(&d.path))
+        .filter(|d| before.is_none_or(|before| !before.contains(&d.path)))
+        .filter(|d| d.written().is_some_and(|m| m >= since))
         .cloned()
         .collect()
 }
@@ -437,6 +474,35 @@ pub fn steam_exit_code(log: &str) -> Option<i64> {
         Regex::new(r"AppID 1422450 no longer tracking PID \d+, exit code (-?\d+)").unwrap()
     });
     re.captures_iter(log).last().and_then(|c| c[1].parse().ok())
+}
+
+/// The exit code Steam logged for Deadlock at or after `since` (a few seconds of slack), or
+/// None when the newest exit line is older: an exit from an earlier session says nothing about
+/// this one. Steam writes its timestamps in local time.
+pub fn steam_exit_code_since(log: &str, since: SystemTime) -> Option<i64> {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    let re = RE.get_or_init(|| {
+        Regex::new(r"(?m)^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\] AppID 1422450 no longer tracking PID \d+, exit code (-?\d+)").unwrap()
+    });
+    let since = chrono::DateTime::<chrono::Utc>::from(since) - chrono::Duration::seconds(5);
+    re.captures_iter(log)
+        .filter_map(|c| {
+            use chrono::TimeZone;
+            let at = chrono::NaiveDateTime::parse_from_str(&c[1], "%Y-%m-%d %H:%M:%S").ok()?;
+            let at = chrono::Local.from_local_datetime(&at).earliest()?.with_timezone(&chrono::Utc);
+            (at >= since).then(|| c[2].parse().ok()).flatten()
+        })
+        .last()
+}
+
+/// How a session that Sigil watched ended. `stopped_by_sigil`: the player pressed Stop in
+/// Sigil, so the game did not end on its own and the ending is never a crash, whatever the
+/// forced exit left behind.
+pub fn session_ending(new_dumps: usize, exit_code: Option<i64>, console_clean: bool, stopped_by_sigil: bool) -> Ending {
+    if stopped_by_sigil {
+        return Ending::Clean;
+    }
+    classify(new_dumps, exit_code, console_clean)
 }
 
 /// How a session ended.
@@ -618,6 +684,93 @@ mod tests {
         assert_eq!(info.comment.as_deref(), Some("FATAL ERROR"));
         assert_eq!(exception_label(0xC000_0005), "Access violation");
         assert_eq!(parse_minidump(b"nope"), DumpInfo::default());
+    }
+
+    fn dump_folder(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("sigil-dumps-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("game").join("bin").join("win64")).unwrap();
+        fs::create_dir_all(dir.join("steam").join("dumps")).unwrap();
+        dir
+    }
+
+    fn session_dumps_in(dir: &Path, since: SystemTime, before: &std::collections::BTreeSet<PathBuf>) -> Vec<Dump> {
+        let folders = dump_folders(Some(dir), &[dir.join("steam")]);
+        session_dumps(&list_dumps(&folders), since, Some(before))
+    }
+
+    #[test]
+    fn dumps_already_on_disk_at_launch_are_not_this_sessions_crash() {
+        let dir = dump_folder("old");
+        let win64 = dir.join("game").join("bin").join("win64");
+        for i in 0..3 {
+            fs::write(win64.join(format!("deadlock_2026_1101_10000{i}_0_crash.mdmp")), b"MDMP").unwrap();
+        }
+        let folders = dump_folders(Some(&dir), &[dir.join("steam")]);
+        let before = dump_snapshot(&list_dumps(&folders));
+        // The launch starts after the old dumps; touching them again (as a scan or an
+        // antivirus can) must not make them new.
+        let since = SystemTime::now();
+        for i in 0..3 {
+            let path = win64.join(format!("deadlock_2026_1101_10000{i}_0_crash.mdmp"));
+            fs::write(&path, b"MDMP again").unwrap();
+        }
+        assert!(session_dumps_in(&dir, since, &before).is_empty());
+        // Steam's own dump during the session is not the game crashing.
+        fs::write(dir.join("steam").join("dumps").join("assert_steamwebhelper.exe_1.dmp"), b"MDMP").unwrap();
+        assert!(session_dumps_in(&dir, since, &before).is_empty());
+        // A new game dump is.
+        fs::write(win64.join("deadlock_2026_1101_120000_0_accessviolation.mdmp"), b"MDMP").unwrap();
+        let new = session_dumps_in(&dir, since, &before);
+        assert_eq!(new.len(), 1);
+        assert!(new[0].path.ends_with("deadlock_2026_1101_120000_0_accessviolation.mdmp"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_sigil_stop_and_a_clean_exit_are_never_a_crash() {
+        let dir = dump_folder("stop");
+        let folders = dump_folders(Some(&dir), &[dir.join("steam")]);
+        let before = dump_snapshot(&list_dumps(&folders));
+        let since = SystemTime::now();
+        // Clean exit: code 0, no new dump.
+        let new = session_dumps_in(&dir, since, &before);
+        assert_eq!(session_ending(new.len(), Some(0), false, false), Ending::Clean);
+        // Stopped from Sigil: exit 1 from the forced close, or even a dump the forced close
+        // left, is not a crash.
+        assert_eq!(session_ending(0, Some(1), false, true), Ending::Clean);
+        assert_eq!(session_ending(1, Some(0), false, true), Ending::Clean);
+        assert_eq!(session_ending(0, Some(0xC000_0005), false, true), Ending::Clean);
+        // A real crash on its own is still one.
+        assert_eq!(session_ending(1, Some(1), false, false), Ending::Crash);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn an_exit_code_from_an_earlier_session_is_not_read() {
+        use chrono::TimeZone;
+        let at = |secs: i64| {
+            chrono::Local.timestamp_opt(secs, 0).unwrap().format("%Y-%m-%d %H:%M:%S").to_string()
+        };
+        let start = 1_795_000_000i64;
+        let log = format!(
+            "[{}] AppID 1422450 no longer tracking PID 41, exit code 3221225477\n[{}] AppID 1422450 adding PID 42 as a tracked process\n",
+            at(start - 3_600),
+            at(start + 10),
+        );
+        let since = std::time::UNIX_EPOCH + std::time::Duration::from_secs(start as u64);
+        assert_eq!(steam_exit_code_since(&log, since), None);
+        let log = format!("{log}[{}] AppID 1422450 no longer tracking PID 42, exit code 1\n", at(start + 900));
+        assert_eq!(steam_exit_code_since(&log, since), Some(1));
+    }
+
+    #[test]
+    fn game_dumps_are_told_from_steams_own() {
+        assert!(is_game_dump(Path::new("deadlock_2026_0420_215608_2_accessviolation.mdmp")));
+        assert!(is_game_dump(Path::new("project8_2024_0919_222736_0_error.mdmp")));
+        assert!(!is_game_dump(Path::new("assert_steamwebhelper.exe_20260101.dmp")));
+        assert!(!is_game_dump(Path::new("crash_steam.exe_1.dmp")));
+        assert!(!is_game_dump(Path::new("deadlock_notes.txt")));
     }
 
     #[test]

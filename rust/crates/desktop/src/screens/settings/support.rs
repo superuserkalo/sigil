@@ -329,6 +329,7 @@ fn demo_dumps() -> Vec<Dump> {
             path: PathBuf::from(format!("~/Steam/steamapps/common/Deadlock/game/bin/win64/deadlock_2026_111{i}_204501_1_crash.mdmp")),
             bytes: 2_400_000 + i as u64 * 10_000,
             modified: now.checked_sub(std::time::Duration::from_secs(86_400 * (i as u64 + 1))),
+            created: None,
             source: "game",
         })
         .collect()
