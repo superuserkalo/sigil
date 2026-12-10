@@ -13,7 +13,8 @@ Start from a community FPS config, change any setting, draw your crosshair, add 
 5. Bind keys to console actions: quick buy, the comms wheel, hiding the HUD, or one setting such as a frame cap. Ability and movement keys stay in the game's own Keybinds menu.
 6. Set field of view, mouse, frame cap and audio, and build your Steam launch options. The game's own FOV slider stops at 90; unlocking the camera goes wider, which is not checked against matchmaking rules.
 7. Choose HUD, damage number and minimap settings. Moving HUD parts takes a mod; the HUD tab lists the most downloaded HUD mods with Install with Sigil.
-8. Copy the share link to send the whole build to a friend.
+8. Hosting a server for friends? The Server tab writes a server.cfg and the way to start a Deadworks server on Windows or with Docker, with remote console off or a strong random password.
+9. Copy the share link to send the whole build to a friend.
 
 ## Where the files go
 
@@ -21,6 +22,7 @@ Start from a community FPS config, change any setting, draw your crosshair, add 
 - `video.txt`: `Steam/userdata/<your id>/1422450/local/cfg/video.txt`, or `game/citadel/cfg/video.txt` when that one does not exist. The game rewrites it when you change a graphics setting in game.
 - `autoexec.cfg`: `game/citadel/cfg/autoexec.cfg`. The game reads it when it starts.
 - Launch options: Steam, Deadlock, Properties, Launch Options.
+- `server.cfg`: in the Deadworks server's `game/citadel/cfg/` folder, or `./configs/` beside Docker's compose.yaml.
 
 ## Apply it with Sigil instead
 

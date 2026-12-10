@@ -384,7 +384,8 @@ button.btn--small { font-size: var(--size-fine); }
   .cb-set--bool .cb-set__ctl { order: -1; }
   .cb-set--bool .cb-set__key { grid-column: 2; }
   .cb-mod { grid-template-columns: 1fr; }
-  .cb-launch, .cb-srv { grid-template-columns: 1fr 1fr; }
+  .cb-launch { grid-template-columns: 1fr 1fr; }
+  .cb-srv { grid-template-columns: 1fr; }
   .cb-bindform > .cb-field:first-child { flex: 1 1 140px; }
   .cb-bind { grid-template-columns: 80px minmax(0, 1fr) auto; }
   .cb-tools, .cb-add { grid-template-columns: 1fr; }
