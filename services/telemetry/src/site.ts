@@ -22,6 +22,7 @@ const SLUGS: readonly string[] = [
   "browse",
   "contact",
   "crosshair",
+  "deadlock-config",
   "deadlock-mods-not-working-after-update",
   "faq",
   "how-to-install-deadlock-mods",
