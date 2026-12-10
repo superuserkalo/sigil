@@ -1,0 +1,150 @@
+name: patch-diffs
+
+# Deadlock patch diffs for sigilmods.app/patches. Every 30 minutes, read new game builds from
+# SteamTracking/GameTracking-Deadlock (public data, nothing from it is run), compare the hero,
+# ability and item values with the build before, check them against Valve's notes on Steam, and
+# render the pages. When something changed, a separate job with write access commits only the
+# generated files under site/ to main; Vercel deploys main.
+#
+# The generate job is read-only and does all the parsing. The publish job runs no fetched code:
+# it applies a patch file, refuses any path the generator does not own, commits as
+# github-actions[bot] and pushes. Pushes made with the default token do not start workflows, so
+# this cannot loop. A malformed or incomplete data file fails the generate job, and nothing is
+# published.
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: patch-diffs
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Test the generator
+        working-directory: scripts/patches
+        run: python3 -m unittest
+
+      - name: Read new builds and write the patch data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/patches/generate.py --new-ids "$RUNNER_TEMP/new-ids.txt"
+
+      - name: Render the pages
+        run: python3 site/build.py
+
+      - name: Collect the generated files
+        id: diff
+        run: |
+          set -euo pipefail
+          git add -- site/data/patches site/patches site/patches.html site/patches.md \
+            site/sitemap.xml site/llms.txt site/llms-full.txt
+          mkdir -p out
+          git diff --cached --binary > out/changes.patch
+          cp "$RUNNER_TEMP/new-ids.txt" out/new-ids.txt
+          if [ -s out/changes.patch ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat | tail -n 1
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new patch data."
+          fi
+          # Anything else the build changed is not this job's to publish.
+          git diff --stat | tail -n 1 || true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: patch-diffs
+          path: out/
+          retention-days: 7
+
+  publish:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: patch-diffs
+          path: ${{ runner.temp }}/patch-diffs
+
+      - name: Apply only the generator's own files
+        env:
+          PATCH: ${{ runner.temp }}/patch-diffs/changes.patch
+        run: |
+          set -euo pipefail
+          size=$(stat -c %s "$PATCH")
+          if [ "$size" -gt 50000000 ]; then
+            echo "::error::The generated change is ${size} bytes, over the 50 MB cap. Not publishing."
+            exit 1
+          fi
+          owned='^site/(data/patches/[a-z0-9-]+\.json|patches/[a-z0-9-]+\.(html|md)|patches/feed\.xml|patches\.(html|md)|sitemap\.xml|llms\.txt|llms-full\.txt)$'
+          git apply --numstat -z "$PATCH" | tr '\0' '\n' | awk -F'\t' 'NF>=3 {print $3}' > "$RUNNER_TEMP/paths.txt"
+          if grep -Ev "$owned" "$RUNNER_TEMP/paths.txt"; then
+            echo "::error::The generated change touches files the patch generator does not own (listed above). Not publishing."
+            exit 1
+          fi
+          git apply --index "$PATCH"
+          git diff --cached --stat | tail -n 1
+
+      - name: Commit and push to main
+        run: |
+          set -euo pipefail
+          builds=$(sed -n 's/^[0-9-]*-\([0-9]\{3,7\}\)\(-[0-9]*\)\{0,1\}$/\1/p' "$RUNNER_TEMP/patch-diffs/new-ids.txt" | tr '\n' ' ' | sed 's/ $//')
+          if [ -n "$builds" ]; then
+            msg="chore(site): patch diffs for Deadlock build ${builds// /, }"
+          else
+            msg="chore(site): refresh Deadlock patch diffs"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "$msg"
+          if ! git push origin HEAD:main; then
+            echo "::error::Push to main was refused. The token needs contents: write on main (a branch rule or ruleset may block github-actions[bot]). Nothing was published; the next run will try again."
+            exit 1
+          fi
+
+  notify:
+    needs: [generate, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: patch-diffs
+          path: ${{ runner.temp }}/patch-diffs
+
+      - name: Post new patches to Discord (only when DISCORD_WEBHOOK_URL is set)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 scripts/patches/notify.py "$RUNNER_TEMP/patch-diffs/new-ids.txt"
