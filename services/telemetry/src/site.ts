@@ -29,6 +29,7 @@ const SLUGS: readonly string[] = [
   "installed",
   "launch",
   "locker",
+  "patches",
   "performance",
   "privacy",
   "profiles",
