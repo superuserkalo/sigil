@@ -33,3 +33,4 @@ rust/target/
 
 # Extra cargo target folders (cross-target checks)
 rust/target-*/
+__pycache__/
