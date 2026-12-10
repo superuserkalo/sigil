@@ -1,20 +1,22 @@
 # Deadlock config builder
 
-> Start from a community Deadlock FPS config, change any setting and patch your own gameinfo.gi and video.txt in the browser. Nothing is uploaded.
+> Build a Deadlock FPS config and crosshair in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
 
-Start from a community FPS config, change any setting, then patch your own game files. Everything runs in your browser; the files you pick never leave your PC.
+Start from a community FPS config, change any setting, draw your crosshair, then take the files. Everything runs in your browser; the files you pick never leave your PC.
 
 ## How it works
 
 1. Pick a starting config on Performance. Each one shows its author, licence, version and what it cuts: draw distance, model detail, textures and colour.
 2. Change any setting. The stock value sits beside the config's, and Valve's own description is on every setting.
 3. Choose your `gameinfo.gi` (and `video.txt` if the config has video settings). The page patches your own copy exactly as Sigil would and gives the original back as a backup.
-4. Copy the share link to send the whole build to a friend.
+4. Draw your crosshair with the same geometry the game uses. It goes into `autoexec.cfg`, in the block Sigil's Crosshair page reads.
+5. Copy the share link to send the whole build to a friend.
 
 ## Where the files go
 
 - `gameinfo.gi`: `steamapps/common/Deadlock/game/citadel/gameinfo.gi`. A game update or Steam's file check puts Valve's copy back, so apply it again after an update (Sigil does that by itself).
 - `video.txt`: `Steam/userdata/<your id>/1422450/local/cfg/video.txt`, or `game/citadel/cfg/video.txt` when that one does not exist. The game rewrites it when you change a graphics setting in game.
+- `autoexec.cfg`: `game/citadel/cfg/autoexec.cfg`. The game reads it when it starts.
 
 ## Apply it with Sigil instead
 

@@ -382,6 +382,7 @@
   // ---------------------------------------------------------------- performance: rendering
 
   var perfMount = null;
+  var openAreas = {};      // area -> open, once the visitor opened or closed it
   var gameinfoFile = null;   // { name, text }
   var videoFile = null;      // { name, text }
 
@@ -498,7 +499,10 @@
     order.forEach(function (area) {
       var list = byArea[area];
       if (!list) return;
-      out.push('<details class="cb-area" open><summary><span>' + h(AREA_LABEL[area]) + '</span><span class="cb-area__n">' + list.length + "</span></summary>");
+      // On a phone only the first area starts open: hundreds of stacked rows are a long scroll.
+      var open = has(openAreas, area) ? openAreas[area]
+        : first || filter || show !== "config" || !window.matchMedia || window.matchMedia("(min-width: 641px)").matches;
+      out.push('<details class="cb-area" data-area="' + area + '"' + (open ? " open" : "") + '><summary><span>' + h(AREA_LABEL[area]) + '</span><span class="cb-area__n">' + list.length + "</span></summary>");
       out.push('<div class="cb-rows' + (other ? " cb-rows--cmp" : "") + (first ? "" : " cb-rows--nohead") + '" role="table" aria-label="' + h(AREA_LABEL[area]) + '">' + head);
       first = false;
       list.forEach(function (r) {
@@ -612,6 +616,10 @@
   }
 
   function wirePerf() {
+    perfMount.addEventListener("toggle", function (e) {
+      var area = e.target.getAttribute && e.target.getAttribute("data-area");
+      if (area) openAreas[area] = e.target.open;
+    }, true);
     perfMount.addEventListener("click", function (e) {
       var t = e.target;
       var row = t.closest("[data-pick]");

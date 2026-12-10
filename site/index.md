@@ -65,7 +65,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 ### Tools
 
-- [Config builder](https://sigilmods.app/deadlock-config): Community FPS configs, patched in your browser
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs and crosshair, in your browser
 
 ### Guides
 
