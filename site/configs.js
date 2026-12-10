@@ -1043,9 +1043,12 @@
     if (hasAutoexec()) {
       var parts = [];
       if (xhChanged()) parts.push("crosshair");
-      var setCount = Object.keys(S.set).length;
+      // Counted from the lines the file will hold, after the checks.
+      var written = ourLines();
+      var bindCount = written.filter(function (l) { return l.indexOf("bind ") === 0; }).length;
+      var setCount = written.length - bindCount;
       if (setCount) parts.push(plural(setCount, "setting"));
-      if (S.binds.length) parts.push(plural(S.binds.length, "bind"));
+      if (bindCount) parts.push(plural(bindCount, "bind"));
       out.push('<section class="cb-file" aria-labelledby="f-auto"><h3 id="f-auto" class="cb-file__name">autoexec.cfg</h3>' +
         '<p class="cb-file__what">' + h((function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(parts.join(", "))) + "</p>" +
         '<p class="cb-file__where"><code>steamapps/common/Deadlock/game/citadel/cfg/autoexec.cfg</code></p>' +

@@ -65,7 +65,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 ### Tools
 
-- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair and binds in your browser
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
 
 ### Guides
 

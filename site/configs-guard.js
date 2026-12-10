@@ -53,7 +53,6 @@
       if (!isFinite(n)) return null;
       if (fact[1] != null && n < fact[1]) return null;
       if (fact[2] != null && n > fact[2]) return null;
-      if (/^[-+]?\d+$/.test(d) && !/^[-+]?\d+$/.test(v)) return null;
       return v;
     }
     return /^[A-Za-z0-9_.\-]{1,32}$/.test(v) ? v : null;

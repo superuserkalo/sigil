@@ -340,6 +340,7 @@ button.btn--small { font-size: var(--size-fine); }
 .cb-mod__name { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .cb-mod__meta { color: var(--muted); overflow-wrap: anywhere; }
 .cb-mod__acts { display: flex; gap: 16px; }
+.cb-fs--set > .cb-switch--block { margin: 0; }
 .cb-launch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 6px 0 10px; }
 
 .cb-bindform { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }

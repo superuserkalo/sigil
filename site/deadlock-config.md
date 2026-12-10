@@ -1,8 +1,8 @@
 # Deadlock config builder
 
-> Build a Deadlock FPS config, crosshair and binds in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
+> Build a Deadlock FPS config, crosshair, binds and FOV in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
 
-Start from a community FPS config, change any setting, draw your crosshair, add binds, then take the files. Everything runs in your browser; the files you pick never leave your PC.
+Start from a community FPS config, change any setting, draw your crosshair, add binds and set your field of view, then take the files. Everything runs in your browser; the files you pick never leave your PC.
 
 ## How it works
 
@@ -11,13 +11,15 @@ Start from a community FPS config, change any setting, draw your crosshair, add 
 3. Choose your `gameinfo.gi` (and `video.txt` if the config has video settings). The page patches your own copy exactly as Sigil would and gives the original back as a backup.
 4. Draw your crosshair with the same geometry the game uses. It goes into `autoexec.cfg`, in the block Sigil's Crosshair page reads.
 5. Bind keys to console actions: quick buy, the comms wheel, hiding the HUD, or one setting such as a frame cap. Ability and movement keys stay in the game's own Keybinds menu.
-6. Copy the share link to send the whole build to a friend.
+6. Set field of view, mouse, frame cap and audio, and build your Steam launch options. The game's own FOV slider stops at 90; unlocking the camera goes wider, which is not checked against matchmaking rules.
+7. Copy the share link to send the whole build to a friend.
 
 ## Where the files go
 
 - `gameinfo.gi`: `steamapps/common/Deadlock/game/citadel/gameinfo.gi`. A game update or Steam's file check puts Valve's copy back, so apply it again after an update (Sigil does that by itself).
 - `video.txt`: `Steam/userdata/<your id>/1422450/local/cfg/video.txt`, or `game/citadel/cfg/video.txt` when that one does not exist. The game rewrites it when you change a graphics setting in game.
 - `autoexec.cfg`: `game/citadel/cfg/autoexec.cfg`. The game reads it when it starts.
+- Launch options: Steam, Deadlock, Properties, Launch Options.
 
 ## Apply it with Sigil instead
 
