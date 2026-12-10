@@ -151,6 +151,9 @@
   // puts it in place once Valve's lists are loaded, through SigilGuard.cleanLink, and remembers what
   // it dropped so Your build can say so.
   var pendingLink = null;
+  // gameinfo.gi edits the visitor typed on this page. Every other edit came from a link and is
+  // checked by SigilGuard.checkEdit each time a file is made (gameinfoOptions).
+  var typed = Object.create(null);
   var linkReport = null;   // { dropped: [text] } once a link was applied
 
   function readHash() {
@@ -183,14 +186,10 @@
     pendingLink = null;
     var id = o.p && typeof o.p.i === "string" ? o.p.i : S.perf.id;
     var config = configById(id);
-    var configKeys = {};
-    if (config) {
-      config.convars.forEach(function (kv) { configKeys[kv[0]] = true; });
-      config.optIns.forEach(function (opt) { configKeys[opt.key] = true; });
-    }
-    var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: TABS, configKeys: configKeys });
+    var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: TABS, config: config });
     var st = res.state;
     S.perf = { id: S.perf.id, edits: {}, off: [], on: [], engine: true, video: 0 };
+    typed = Object.create(null);
     if (st.p) {
       S.perf.id = configById(st.p.i) || linkOnlyById(st.p.i) ? st.p.i : D.perf.defaultId;
       S.perf.edits = st.p.e || {};
@@ -321,6 +320,13 @@
   AREAS.forEach(function (a) { AREA_LABEL[a[0]] = a[1]; });
 
   function currentConfig() { return configById(S.perf.id); }
+
+  // The switches a gameinfo.gi is written with: every edit checked again here, as the file is made.
+  function gameinfoOptions(config) {
+    var o = optionsFor(config);
+    var clean = G.cleanEdits(D.convars, D.commands, G.configValues(config), o.edits, typed);
+    return { optIns: o.optIns, engine: o.engine, edits: clean.edits };
+  }
 
   function optionsFor(config) {
     var on = config.optIns.filter(function (o) {
@@ -455,7 +461,7 @@
   }
 
   function summaryText(c) {
-    var options = optionsFor(c);
+    var options = gameinfoOptions(c);
     var eff = effective(c, options);
     var values = {};
     eff.forEach(function (kv) { values[kv[0]] = kv[1]; });
@@ -688,6 +694,7 @@
       return;
     } else {
       S.perf.edits[key] = value;
+      typed[key] = true;
       var f = fact(key);
       var n = Number(value);
       if (f && !isNaN(n) && ((f.min != null && n < f.min) || (f.max != null && n > f.max))) {
@@ -704,6 +711,7 @@
     if (!value) { var f = fact(key); value = f ? f.d : ""; }
     if (!P.isValidEdit(key, value)) { say("Use a setting name and a value without quotes or braces."); return; }
     S.perf.edits[key] = value;
+    typed[key] = true;
     k.value = ""; v.value = "";
     S.show = "config";
     refreshTable();
@@ -955,7 +963,7 @@
   }
 
   function exportText(c) {
-    var options = optionsFor(c);
+    var options = gameinfoOptions(c);
     var eff = effective(c, options);
     var lines = ["// Sigil performance settings",
       "// " + c.name + " by " + c.author + (c.version ? ", version " + c.version : ""),
@@ -984,7 +992,7 @@
         out.push('<p class="cb-file__status' + (st.ok ? "" : " is-bad") + '">' + h(st.text) + "</p>");
         if (st.ok) {
           try {
-            var patched = P.applyText(gameinfoFile.text, c, optionsFor(c));
+            var patched = P.applyText(gameinfoFile.text, c, gameinfoOptions(c));
             out.push('<p class="cb-acts"><button type="button" class="btn btn--small" data-dl="gi">Download patched gameinfo.gi</button>' +
               '<button type="button" class="cb-link" data-dl="gi-orig">Download your original</button></p>');
             if (patched.skipped.length) out.push('<p class="cb-file__status">' + h(plural(patched.skipped.length, "engine edit") + " found no section in your file and were left out: " + patched.skipped.join(", ")) + "</p>");
@@ -1088,7 +1096,7 @@
     if (linkReport.dropped.length) {
       var d = document.createElement("p");
       d.className = "cb-file__status is-bad";
-      d.textContent = "Left out, because the game does not take them from a player or they could run other commands:";
+      d.textContent = "Left out: a shared link may only set the config's own values and settings a player sets in game. Type any of these in yourself if you want them:";
       sec.appendChild(d);
       var ul = document.createElement("ul");
       ul.className = "cb-list";
@@ -1153,7 +1161,7 @@
       var c = currentConfig();
       var dl = t.getAttribute("data-dl");
       try {
-        if (dl === "gi") download("gameinfo.gi", P.applyText(gameinfoFile.text, c, optionsFor(c)).text);
+        if (dl === "gi") download("gameinfo.gi", P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text);
         else if (dl === "gi-orig") download("gameinfo.gi.original", gameinfoFile.text);
         else if (dl === "gi-stock") download("gameinfo.gi", P.removeText(gameinfoFile.text));
         else if (dl === "txt") download(c.id + "-settings.txt", exportText(c));

@@ -81,7 +81,7 @@ const hostile = {
   l: { api: "vulkan -exec evil", w: "1920; quit", h: "1080", novid: true, high: "yes", extra: "+exec evil" }
 };
 
-const res = G.cleanLink(hostile, { convars, commands, tabs: ALL_TABS, configKeys: { r_farz: true, r_shadows: true } });
+const res = G.cleanLink(hostile, { convars, commands, tabs: ALL_TABS, config: { convars: [["r_farz", "8000"], ["r_shadows", "0"]], optIns: [] } });
 const st = plainCopy(res.state);
 
 check("gameinfo edits from a link", () => {
@@ -146,6 +146,67 @@ check("typed server values cannot break out of their cfg line", () => {
 
 check("link text shown on the page is escaped", () => {
   assert.strictEqual(G.escapeHtml('<img src=x onerror="alert(1)">'), "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+});
+
+// gameinfo.gi edits from a link go through the same rule as every other setting from someone else;
+// only exactly the chosen config's own value passes without it.
+const P = load("configs-patch.js");
+const perf = JSON.parse(fs.readFileSync(path.join(data, "perf.json"), "utf8"));
+const stock = fs.readFileSync(path.join(__dirname, "..", "..", "rust/crates/deadlock-core/tests/fixtures/stock-gameinfo.gi"), "utf8");
+const config = perf.configs.find((c) => c.id === "optilock-fps");
+const own = config.convars.find((kv) => !convars[kv[0]]); // a config key Valve's player list lacks
+const values = G.configValues(config);
+
+check("config values ignore prototype keys", () => {
+  assert.strictEqual(Object.getPrototypeOf(values), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "__proto__", "1"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "constructor", "1"), null);
+});
+
+// Parsed from JSON, as a link is, so __proto__ and constructor are own keys.
+const hostileEdits = JSON.parse(JSON.stringify({
+  ai_debug_decisionmaking: "true",        // a server-only variable
+  ai_debug_shoot_positions: "1",          // cheat-protected
+  disconnect: "1",                        // a console command
+  toggleconsole: "1",                     // a console command
+  constructor: "1",
+  [own[0]]: own[1] === "1" ? "2" : "1",   // the config's own key with another value
+  rcon_password: "x"
+}).replace("{", '{"__proto__":"1",'));
+
+check("hostile gameinfo.gi edits from a link are dropped", () => {
+  assert.ok(Object.prototype.hasOwnProperty.call(hostileEdits, "__proto__"));
+  const e = JSON.parse(JSON.stringify({ citadel_camera_hero_fov: "85" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
+  const res = G.cleanLink({ p: { i: config.id, e } }, { convars, commands, tabs: ALL_TABS, config });
+  assert.deepStrictEqual(plainCopy(res.state.p.e), { citadel_camera_hero_fov: "85" });
+});
+
+check("the config's own value passes; another value for the same key does not", () => {
+  assert.strictEqual(G.checkEdit(convars, commands, values, own[0], own[1]), own[1]);
+  assert.strictEqual(G.checkEdit(convars, commands, values, own[0], own[1] === "1" ? "2" : "1"), null);
+});
+
+check("the gameinfo.gi a hostile build makes holds none of it", () => {
+  // As the page writes the file: every edit checked again (none of these was typed on the page).
+  const edits = JSON.parse(JSON.stringify({ citadel_camera_hero_fov: "85" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
+  assert.ok(Object.prototype.hasOwnProperty.call(edits, "__proto__"));
+  const clean = G.cleanEdits(convars, commands, values, edits, Object.create(null));
+  const options = { optIns: config.optIns.filter((o) => o.on).map((o) => o.key), engine: true, edits: plainCopy(clean.edits) };
+  const text = P.applyText(stock, config, options).text;
+  const block = text.slice(text.indexOf("Sigil Performance Config BEGIN"));
+  for (const k of ["ai_debug_decisionmaking", "ai_debug_shoot_positions", "disconnect", "toggleconsole", "rcon_password", "__proto__", "constructor"]) {
+    assert.ok(!new RegExp("^\\s*" + k + "\\s", "m").test(block), k + " reached gameinfo.gi");
+  }
+  const ownLine = new RegExp("^\\s*" + own[0] + "\\s+\"([^\"]*)\"", "m").exec(text);
+  assert.ok(!ownLine || ownLine[1] === own[1], own[0] + " changed: " + (ownLine && ownLine[1]));
+  assert.ok(/citadel_camera_hero_fov\s+"85"/.test(text));
+});
+
+check("an edit typed on the page keeps only the line rule", () => {
+  const typed = Object.create(null);
+  typed.r_custom_thing = true;
+  const clean = G.cleanEdits(convars, commands, values, { r_custom_thing: "3", r_bad: "1\n}" }, typed);
+  assert.deepStrictEqual(plainCopy(clean.edits), { r_custom_thing: "3" });
 });
 
 console.log((process.exitCode ? "FAILED, " : "ok, ") + passed + " checks passed");

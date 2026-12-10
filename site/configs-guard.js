@@ -128,27 +128,49 @@
   // A value typed into a server field: one cfg line, no quotes or command separators.
   function cfgSafe(v) { return typeof v === "string" && !/["";\u0000-\u001f\u007f]/.test(v); }
 
-  // A gameinfo.gi edit from a link: a setting the chosen config writes, or one in Valve's list that
-  // a player may set, with a value that cannot leave its line (edits::is_valid_edit) and, where the
-  // list has a type, fits it.
-  function checkEdit(convars, commands, configKeys, key, value) {
+  // The chosen config's own values: `config` from perf.json -> a map with no prototype, so a key such
+  // as __proto__ or constructor is never "in the config".
+  function configValues(config) {
+    var out = Object.create(null);
+    if (!config) return out;
+    (config.convars || []).forEach(function (kv) { out[kv[0]] = String(kv[1]); });
+    (config.optIns || []).forEach(function (opt) { if (!(opt.key in out)) out[opt.key] = String(opt.value); });
+    return out;
+  }
+
+  // A gameinfo.gi edit from a link. Exactly the chosen config's own value passes (it changes
+  // nothing the author did not write). Any other edit follows the one rule for settings from
+  // someone else: playerSetting (Valve's list, no bad flags, not server-only, not a command, not on
+  // the NEVER list) and a value of its type inside its range. Either way the value cannot leave its
+  // line (edits::is_valid_edit and more).
+  function checkEdit(convars, commands, values, key, value) {
     if (typeof key !== "string" || typeof value !== "string") return null;
-    if (!/^[A-Za-z0-9_.]{1,128}$/.test(key)) return null;
+    if (!/^[A-Za-z_][A-Za-z0-9_.]{0,127}$/.test(key)) return null;
     if (!value || value.length > 64 || /["\r\n{};]|\/\/|[\u0000-\u001f\u007f]/.test(value)) return null;
-    var fact = convars && Object.prototype.hasOwnProperty.call(convars, key) ? convars[key] : null;
-    // A setting the config itself writes: a new value of the same type.
-    if (configKeys && configKeys[key]) {
-      if (fact) return checkValue(fact, value);
-      return /^[A-Za-z0-9_.\-]{1,32}$/.test(value) ? value : null;
-    }
-    if (NEVER.test(key) || !fact) return null;
-    var flags = flagsOf(fact);
-    if (flags.indexOf("cheat") !== -1 || flags.indexOf("hidden") !== -1) return null;
-    return checkValue(fact, value);
+    if (values && Object.prototype.hasOwnProperty.call(values, key) && values[key] === value) return value;
+    var fact = playerSetting(convars, commands, key);
+    return fact ? checkValue(fact, value) : null;
+  }
+
+  // The edits of a build, each checked: `trusted` names the keys the visitor typed on this page
+  // (their own input, held only to the line rule a gameinfo.gi value must keep); every other edit
+  // came from a link and passes checkEdit. Returns { edits, dropped: [key] }.
+  function cleanEdits(convars, commands, values, edits, trusted) {
+    var out = {};
+    var dropped = [];
+    Object.keys(edits || {}).forEach(function (k) {
+      var v = String(edits[k]);
+      var ok = trusted && Object.prototype.hasOwnProperty.call(trusted, k)
+        ? (/^[A-Za-z0-9_.]{1,128}$/.test(k) && v && v.length <= 256 && !/["\r\n{}]|[\u0000-\u001f\u007f]/.test(v) ? v : null)
+        : checkEdit(convars, commands, values, k, v);
+      if (ok == null) dropped.push(k);
+      else out[k] = ok;
+    });
+    return { edits: out, dropped: dropped };
   }
 
   // Everything a shared link may set, checked. `ctx`: { convars, commands, tabs (built tab ids),
-  // configKeys (keys the link's config writes) }. Returns { state, dropped: [text] }.
+  // config (the perf.json config the link names) }. Returns { state, dropped: [text] }.
   function cleanLink(o, ctx) {
     var dropped = [];
     var state = {};
@@ -156,7 +178,7 @@
     if (o && o.p && typeof o.p === "object" && typeof o.p.i === "string" && tabs.indexOf("performance") !== -1) {
       var p = { i: o.p.i, e: {} };
       if (o.p.e && typeof o.p.e === "object") Object.keys(o.p.e).forEach(function (k) {
-        var v = checkEdit(ctx.convars, ctx.commands, ctx.configKeys, k, String(o.p.e[k]));
+        var v = checkEdit(ctx.convars, ctx.commands, configValues(ctx.config), k, String(o.p.e[k]));
         if (v == null) dropped.push("gameinfo.gi: " + k + " " + String(o.p.e[k]));
         else p.e[k] = v;
       });
@@ -226,6 +248,8 @@
     checkSetting: checkSetting,
     checkBind: checkBind,
     checkEdit: checkEdit,
+    configValues: configValues,
+    cleanEdits: cleanEdits,
     checkLaunch: checkLaunch,
     launchLine: launchLine,
     cfgSafe: cfgSafe,
