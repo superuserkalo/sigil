@@ -39,6 +39,37 @@
       "continue": true
     },
     {
+      "src": "/patches/([a-z0-9-]+)",
+      "headers": {
+        "Link": "</patches/$1.md>; rel=\"alternate\"; type=\"text/markdown\""
+      },
+      "continue": true
+    },
+    {
+      "src": "/patches/feed\\.xml",
+      "headers": {
+        "Content-Type": "application/atom+xml; charset=utf-8",
+        "Cache-Control": "public, max-age=300, must-revalidate"
+      },
+      "continue": true
+    },
+    {
+      "src": "/data/patches/([a-z0-9-]+)\\.json",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=300, must-revalidate"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(patches\\.css|patches\\.js)",
+      "headers": {
+        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
       "src": "/(.*)\\.md",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
@@ -90,6 +121,13 @@
       }
     },
     {
+      "src": "/patches/([a-z0-9-]+)\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/patches/$1"
+      }
+    },
+    {
       "src": "/([a-z0-9-]+)/",
       "status": 308,
       "headers": {
@@ -120,11 +158,28 @@
       "check": true
     },
     {
+      "src": "/patches/([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "dest": "/patches/$1.md",
+      "check": true
+    },
+    {
       "handle": "filesystem"
     },
     {
       "src": "/([a-z0-9-]+)",
       "dest": "/$1.html",
+      "check": true
+    },
+    {
+      "src": "/patches/([a-z0-9-]+)",
+      "dest": "/patches/$1.html",
       "check": true
     },
     {

@@ -13,7 +13,7 @@
       var body = JSON.stringify({
         os: link.getAttribute("data-os") || "windows",
         position: link.getAttribute("data-download"),
-        page: location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/"
+        page: location.pathname.replace(/\.html$/, "").replace(/\/$/, "").replace(/^\/patches\/.+$/, "/patches") || "/"
       });
       if (navigator.sendBeacon) navigator.sendBeacon(COUNTER, body);
     } catch (_) { /* counting must never block the download */ }

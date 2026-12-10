@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ beside the served files
 import configs  # noqa: E402  the /deadlock-config builder page
+import patches  # noqa: E402  the /patches Deadlock patch diffs section
 
 # The one place the site's origin is written. Replace the placeholder at deploy and rebuild, or
 # replace the literal in the generated files.
@@ -366,7 +367,7 @@ def header(pages):
             f'<li><a href="/{p["slug"]}"><span class="menu__name">{esc(p["nav"])}</span>'
             f'<span class="menu__line">{esc(p["line"])}</span></a></li>'
             for p in items
-        )
+        ) + (patches.MENU_ITEM if g == "Tools" else "")
         groups.append(
             f'<div class="menu__group"><p class="menu__head" id="{gid}">{g}</p>'
             f'<ul aria-labelledby="{gid}">{links}</ul></div>'
@@ -385,6 +386,7 @@ def header(pages):
         </div>
       </div>
       <a class="nav__link" href="/deadlock-config">Config builder</a>
+      <a class="nav__link" href="/patches">Patches</a>
       <a class="nav__link" href="/#guides">Guides</a>
       <a class="nav__link" href="{RELEASES}">Release notes</a>
       <a class="nav__link" href="{GITHUB}">GitHub</a>
@@ -402,6 +404,7 @@ def footer(pages):
         return f'<div class="foot__row"><h2 class="foot__head" id="{cid}">{title}</h2><ul aria-labelledby="{cid}">{lis}</ul></div>'
 
     feats = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") in GROUPS]
+    feats.append(("/patches", "Patch diffs"))
     help_links = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") in ("Guides", "Help")]
     project = [(GITHUB, "Source on GitHub"), (RELEASES, "Release notes"), (PLAYER_GUIDE, "Player guide"),
                (PRIVACY_NOTES, "Privacy notes"), (LICENCE, "MIT licence"), (ISSUES, "Report a bug")]
@@ -758,6 +761,7 @@ def main():
         flag = "" if p["kind"] == "faq" or 250 <= words <= 450 else "  <- outside 250 to 450"
         print(f"/{p['slug']:<42} {words:>4} words  {p['title']}{flag}")
     build_meta(pages, home_md, mds)
+    patches.build_all(sys.modules[__name__], pages)
     print(f"built {len(pages) + 1} pages")
 
 
