@@ -211,7 +211,7 @@ _LOWER_BETTER = re.compile(
 _HIGHER_BETTER = re.compile(
     r"(damage|dps|health|heal|regen|radius|range|charges|ammo|bullets|speed|lifesteal|"
     r"resist|shield|barrier|duration|scaling|stamina|bonus|spirit power|multiplier|"
-    r"distance|stun|slow|silence|sleep|max stacks|bullet radius)", re.I)
+    r"distance|stun|slow|silence|sleep|max stacks|bullet radius|fire rate|spirit amp)", re.I)
 _AMBIGUOUS = re.compile(
     r"(reduction|penalty|self|taken|reduce|delay|loss|decay|interval|threshold|falloff|"
     r"min|requirement|lockout|limit|gravity|lifetime|cost per|drain|tier)", re.I)

@@ -282,12 +282,18 @@
   .pd-t:not(.pd-ix) .pd-new { width: auto; margin-left: 10px; }
   .pd-t:not(.pd-ix) .pd-n { width: auto; justify-self: end; }
   .pd-r:target th { padding-left: 8px !important; }
-  .pd-sec { display: block; }
-  .pd-sec th { display: block; }
+  .pd-t:not(.pd-ix) .pd-sec, .pd-t:not(.pd-ix) .pd-sec th { display: block; }
+  .pd-sum--ix { grid-template-columns: 1fr 1fr; }
+  .pd-sum--ix .pd-sum__c:nth-child(3n) { border-right: 1px solid var(--line); }
+  .pd-sum--ix .pd-sum__c:nth-child(2n) { border-right: 0; }
   .pd-ent__h { font-size: 1.0625rem; }
   .pd-pager { grid-template-columns: 1fr; }
   .pd-pager__a--next { grid-column: 1; }
-  .pd-ix .pd-hide-s, .pd-ix th:nth-child(4), .pd-ix td:nth-child(4), .pd-ix th:nth-child(5), .pd-ix td:nth-child(5) { display: none; }
+  .pd-ix th:nth-child(2), .pd-ix td:nth-child(2), .pd-ix th:nth-child(4), .pd-ix td:nth-child(4),
+  .pd-ix th:nth-child(5), .pd-ix td:nth-child(5) { display: none; }
   .pd-ix .pd-sec th { display: table-cell; }
+  .pd-ix td, .pd-ix tbody th, .pd-ix thead th { padding-left: 6px; padding-right: 6px; }
+  .pd-ix tbody th, .pd-ix thead th:first-child { padding-left: 0; }
+  .pd-ix td:last-child, .pd-ix thead th:last-child { padding-right: 0; }
   .pd-ix-notes { font-size: 0.8125rem; }
 }

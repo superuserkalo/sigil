@@ -485,7 +485,7 @@ def build_index(b, patches, pages_header, pages_footer):
       <p class="pd-lede">Every Deadlock update, read from the game files: each value that changed, old to new, checked against Valve's notes.</p>
       {latest_html}
       <p class="pd-jump"><a href="#method">How this works</a><a href="#data">Use this data (JSON)</a><a href="{FEED_PATH}">Atom feed</a></p>
-      <dl class="pd-sum">
+      <dl class="pd-sum pd-sum--ix">
         <div class="pd-sum__c"><dt>Updates</dt><dd>{len(patches)}</dd></div>
         <div class="pd-sum__c"><dt>Changes</dt><dd>{total}</dd></div>
         <div class="pd-sum__c"><dt>With Steam notes</dt><dd>{with_notes}</dd></div>
