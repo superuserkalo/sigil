@@ -35,6 +35,10 @@ LOC_FILES = {
     "attributes": f"{LOC_DIR}/citadel_attributes/citadel_attributes_english.txt",
     "mods": f"{LOC_DIR}/citadel_mods/citadel_mods_english.txt",
     "main": f"{LOC_DIR}/citadel_main/citadel_main_english.txt",
+    # Older builds keep hero and item names in these instead.
+    "gc": f"{LOC_DIR}/citadel_gc/citadel_gc_english.txt",
+    "override_hero_names": f"{LOC_DIR}/citadel_override_hero_names/citadel_override_hero_names_english.txt",
+    "override_mod_names": f"{LOC_DIR}/citadel_override_mod_names/citadel_override_mod_names_english.txt",
 }
 
 # Weapon fields worth showing; everything else under a weapon is aim feel, effects or decals.
@@ -139,6 +143,8 @@ def ability_values(entry):
                 if re.match(r"^[A-Z0-9_]{1,80}$", flag):
                     out[f"flag:{field}:{flag}"] = True
     weapons = entry.get("m_mapWeaponInfos")
+    if not isinstance(weapons, dict) and isinstance(entry.get("m_WeaponInfo"), dict):
+        weapons = {"primary": entry["m_WeaponInfo"]}  # builds before late September 2026
     if isinstance(weapons, dict):
         for wname in sorted(weapons):
             info = weapons[wname]
@@ -210,7 +216,8 @@ def localise(loc):
             elif k.endswith("_postfix"):
                 labels.setdefault(k[:-8], {})["postfix"] = v
     names = {}
-    for src in ("main", "mods", "heroes", "mod_names"):
+    for src in ("main", "mods", "heroes", "gc", "override_hero_names", "override_mod_names",
+                "mod_names"):
         names.update(table(src))
     return hero_names, names, labels
 

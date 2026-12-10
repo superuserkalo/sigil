@@ -77,9 +77,16 @@ def lines_from_bbcode(text):
 
 
 def is_patch_post(item):
+    """A Steam post that carries the notes themselves, not a summary that links elsewhere."""
     tags = item.get("tags") or []
     title = item.get("title") or ""
-    return "patchnotes" in tags or bool(re.search(r"\bupdate\b", title, re.I))
+    text = item.get("contents") or ""
+    if re.search(r"full patch notes", text, re.I):
+        return False
+    lines = lines_from_bbcode(text)
+    if "patchnotes" in tags:
+        return bool(lines)
+    return bool(re.search(r"\bupdate\b", title, re.I)) and sum(":" in ln for ln in lines) >= 3
 
 
 def pair_with_builds(news, builds, before=2 * 3600, after=36 * 3600):

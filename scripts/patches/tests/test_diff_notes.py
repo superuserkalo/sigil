@@ -230,8 +230,11 @@ class NotesTests(unittest.TestCase):
         self.assertEqual(chs[0]["notes"], notes.NO_NOTES)
 
     def test_pairing(self):
-        news = [{"gid": "1", "title": "Minor Update - 11-29-2026", "date": 1000, "tags": ["patchnotes"]},
-                {"gid": "2", "title": "Fan art contest", "date": 5000, "tags": []}]
+        news = [{"gid": "1", "title": "Minor Update - 11-29-2026", "date": 1000, "tags": ["patchnotes"],
+                 "contents": "[p]- Haze: health from 1 to 2[/p]"},
+                {"gid": "2", "title": "Fan art contest", "date": 5000, "tags": []},
+                {"gid": "3", "title": "10-24-2024 Update", "date": 5050, "tags": [],
+                 "contents": "Hero Labs. For the full patch notes, visit the forums: a: b: c:"}]
         builds = [{"id": "a", "time": 900}, {"id": "b", "time": 1100}, {"id": "c", "time": 5100}]
         self.assertEqual(notes.pair_with_builds(news, builds), {"1": "a"})
 

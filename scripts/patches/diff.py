@@ -87,6 +87,12 @@ FLAG_FIELDS = {
     "m_bitsPostCastEnabledStateMask": "State after cast",
 }
 
+UPGRADE_TYPES = {
+    "EAddToScale": "spirit scaling",
+    "EMultiplyScale": "scaling multiplier",
+    "EMultiplyBase": "multiplier",
+}
+
 SLOT_NAMES = {
     "EItemSlotType_WeaponMod": "Weapon",
     "EItemSlotType_Armor": "Vitality",
@@ -169,7 +175,7 @@ def stat_label(key, labels):
     if head == "upgrade":
         label, unit = prop_label(parts[2], labels)
         if len(parts) > 3:
-            label = f"{label} ({humanize(parts[3]).lower()})"
+            label = f"{label} {UPGRADE_TYPES.get(parts[3], humanize(parts[3][1:]).lower())}"
             unit = ""
         return label, unit, int(parts[1])
     if head == "weapon":
