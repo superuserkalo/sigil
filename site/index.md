@@ -63,6 +63,10 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 - [Stats](https://sigilmods.app/stats): Rank, heroes, matches and items
 - [Privacy and safety](https://sigilmods.app/privacy): What it sends, and how it checks mods
 
+### Tools
+
+- [Config builder](https://sigilmods.app/deadlock-config): Community FPS configs, patched in your browser
+
 ### Guides
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi

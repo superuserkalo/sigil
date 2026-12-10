@@ -16,6 +16,7 @@ Every page below has a Markdown twin at the same address with .md added. The dow
 - [Crosshair](https://sigilmods.app/crosshair.md): Edit at true scale, share and import
 - [Autoexec](https://sigilmods.app/autoexec.md): autoexec.cfg, commands and launch options
 - [Stats](https://sigilmods.app/stats.md): Rank, heroes, matches and items
+- [Config builder](https://sigilmods.app/deadlock-config.md): Community FPS configs, patched in your browser
 - [Privacy and safety](https://sigilmods.app/privacy.md): What it sends, and how it checks mods
 
 ## When to use Sigil

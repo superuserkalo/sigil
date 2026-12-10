@@ -16,7 +16,11 @@ import html
 import json
 import re
 import struct
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # no __pycache__ beside the served files
+import configs  # noqa: E402  the /deadlock-config builder page
 
 # The one place the site's origin is written. Replace the placeholder at deploy and rebuild, or
 # replace the literal in the generated files.
@@ -58,7 +62,7 @@ SUMMARY = (
     "Nothing about the player leaves the PC without their yes."
 )
 
-GROUPS = ["Mods", "Play", "Customise", "Insight"]
+GROUPS = ["Mods", "Play", "Customise", "Insight", "Tools"]
 
 HOME = {
     "title": "Sigil: free Deadlock mod manager",
@@ -255,7 +259,7 @@ def load_pages():
         meta.setdefault("kind", "feature")
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
-             "autoexec", "stats", "privacy", "how-to-install-deadlock-mods",
+             "autoexec", "stats", "deadlock-config", "privacy", "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "faq"]
     pages.sort(key=lambda p: order.index(p["slug"]) if p["slug"] in order else 99)
     return pages
@@ -380,6 +384,7 @@ def header(pages):
           {"".join(groups)}
         </div>
       </div>
+      <a class="nav__link" href="/deadlock-config">Config builder</a>
       <a class="nav__link" href="/#guides">Guides</a>
       <a class="nav__link" href="{RELEASES}">Release notes</a>
       <a class="nav__link" href="{GITHUB}">GitHub</a>
@@ -606,6 +611,8 @@ def build_home(pages):
 
 
 def build_page(page, pages):
+    if page["kind"] == "tool":
+        return configs.build_page(page, pages, globals())
     by_slug = {p["slug"]: p for p in pages}
     slug = page["slug"]
     jsonld = [breadcrumb_ld(page)]

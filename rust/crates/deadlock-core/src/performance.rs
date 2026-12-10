@@ -40,6 +40,7 @@ pub mod hosted;
 pub mod in_file;
 pub mod quality;
 pub mod repos;
+pub mod site_export;
 pub mod video;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};

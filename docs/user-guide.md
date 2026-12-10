@@ -278,6 +278,12 @@ its state and one action: Apply, Update, Details or, for a GameBanana config not
 Download. Compare shows a config against another, against what is on now or against stock, as a
 diff.
 
+The built-in configs are OptimizationLock's (Sqooky, Eskay, Piggy, boot, kaizuchanerus),
+OptiLock's (dacooder), Deadlock Max FPS (gun fix) from `superuserkalo/deadlock-max-fps` and a set
+from GameBanana. The same GitHub configs, with their settings, are on the website's config builder
+(sigilmods.app/deadlock-config), which patches a `gameinfo.gi` the visitor picks exactly as Sigil
+would; Sigil recognises such a file as its own and can update it or turn it off.
+
 Apply works as Deadlock Mod Manager does: it writes `gameinfo.gi` and, when the config ships video
 settings and the game has made `video.txt`, those too. Every setting is written as the author wrote
 it, including convars Valve's list marks `gameinfo_cannot_override`; `r_render_portals` is never

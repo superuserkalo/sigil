@@ -220,15 +220,39 @@ for redistribution.
 - License: not stated
 - Use: reference for per-build file history and path migrations. No files are bundled. The
   Performance page downloads `DumpSource2/convars.txt` at runtime to mark settings the game no
-  longer reads from `gameinfo.gi`; it is cached locally, not redistributed.
+  longer reads from `gameinfo.gi`; it is cached locally, not redistributed by the app.
+- Website: the config builder at sigilmods.app/deadlock-config publishes, in
+  `site/data/configs/convars.json`, each retail convar's name, default, range, flags and Valve's
+  one-line description, as facts read from that public dump of the game's data and credited to
+  Valve on the page. The dump file itself is not published.
 
 **OptimizationLock and OptiLock (performance configs)**
 - Source: https://github.com/Sqooky/OptimizationLock and https://github.com/dacooderr/OptiLock
 - License: GPL-3.0, by Sqooky, dacooder and their contributors (credited per config in the app and
   in the `gameinfo.gi` marker Sigil writes).
 - Use: fetched at runtime from GitHub on the user's machine and cached under the app data
-  directory. Sigil does not bundle or redistribute the config files or their values. Sigil writes a
-  diff of the author's file into the user's own `gameinfo.gi` on the user's Apply.
+  directory. The app does not bundle the config files or their values. Sigil writes a diff of the
+  author's file into the user's own `gameinfo.gi` on the user's Apply.
+- Website: the config builder at sigilmods.app/deadlock-config publishes each GPL-3.0 config's
+  settings (the values Sigil's generator derives from the author's file, in
+  `site/data/configs/perf.json`) under GPL-3.0, with the author, a link to the source at the exact
+  commit and the licence named on the page; the `gameinfo.gi` it patches in the visitor's browser
+  names the licence and source in its marker lines, as the app's does.
+
+**Deadlock Max FPS (gun fix)**
+- Source: https://github.com/superuserkalo/deadlock-max-fps, by Sigil's owner; builds on
+  OptiLock (dacooderr), OptimizationLock (Sqooky), boot and kaizuchanerus.
+- License: none stated yet.
+- Use: fetched at runtime like the configs above; its settings are shown on sigilmods.app by its
+  author.
+
+**GameBanana performance configs**
+- Use: Sigil downloads them from GameBanana on the user's machine. They state no licence that
+  allows copying, so the website lists them with a link to their GameBanana page and publishes
+  none of their values.
+
+**cfg.tf (mkrl/cfgtf, MIT)**
+- Use: the website's config builder is modelled on its feature set. No code is copied.
 
 **GameBanana**
 - Use: mod catalog and publishing, with the user's own account and explicit approval. Subject to
