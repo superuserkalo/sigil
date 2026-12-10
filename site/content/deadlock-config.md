@@ -1,15 +1,15 @@
 ---
 slug: deadlock-config
-title: Deadlock config builder: FPS config and crosshair | Sigil
-description: Build a Deadlock FPS config and crosshair in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
+title: Deadlock config builder: FPS config, crosshair and binds | Sigil
+description: Build a Deadlock FPS config, crosshair and binds in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
 h1: Deadlock config builder
 nav: Config builder
-line: FPS configs and crosshair, in your browser
+line: FPS configs, crosshair and binds in your browser
 group: Tools
 related: performance, crosshair, autoexec
 kind: tool
 ---
-Start from a community FPS config, change any setting, draw your crosshair, then take the files. Everything runs in your browser; the files you pick never leave your PC.
+Start from a community FPS config, change any setting, draw your crosshair, add binds, then take the files. Everything runs in your browser; the files you pick never leave your PC.
 
 ## How it works
 
@@ -17,7 +17,8 @@ Start from a community FPS config, change any setting, draw your crosshair, then
 2. Change any setting. The stock value sits beside the config's, and Valve's own description is on every setting.
 3. Choose your `gameinfo.gi` (and `video.txt` if the config has video settings). The page patches your own copy exactly as Sigil would and gives the original back as a backup.
 4. Draw your crosshair with the same geometry the game uses. It goes into `autoexec.cfg`, in the block Sigil's Crosshair page reads.
-5. Copy the share link to send the whole build to a friend.
+5. Bind keys to console actions: quick buy, the comms wheel, hiding the HUD, or one setting such as a frame cap. Ability and movement keys stay in the game's own Keybinds menu.
+6. Copy the share link to send the whole build to a friend.
 
 ## Where the files go
 

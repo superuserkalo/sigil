@@ -340,8 +340,9 @@ button.btn--small { font-size: var(--size-fine); }
 .cb-launch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 6px 0 10px; }
 
 .cb-bindform { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-.cb-bindform > .cb-field { flex: 1 1 220px; }
-.cb-bindform > .cb-field:first-child { flex: 0 0 140px; }
+.cb-bindform > .cb-field { flex: 1 1 180px; }
+.cb-bindform > .cb-field:first-child { flex: 0 0 120px; }
+.cb-bindform > .cb-field:has([data-bind-value]) { flex: 0 1 110px; }
 .cb-bindform [hidden] { display: none; }
 .cb-bindform .btn { min-height: 40px; }
 .cb-binds { margin-top: 18px; border-top: 1px solid var(--line); }
