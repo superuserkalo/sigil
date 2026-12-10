@@ -141,6 +141,8 @@ pub const SAMPLES: &[(&str, Option<&str>, Option<&str>, Option<&str>, Option<&st
     ("optilock-community", Some("7000"), Some("0.001"), Some("1"), Some("false"), Tier::Potato),
     ("optilock-potato", Some("8500"), Some("0.01"), Some("64"), Some("false"), Tier::Potato),
     ("optilock-ultra-potato", Some("7000"), Some("0.001"), Some("64"), Some("false"), Tier::Potato),
+    // superuserkalo/deadlock-max-fps at 2026-12-01.
+    ("deadlock-max-fps", Some("6000"), Some("0.001"), Some("64"), Some("false"), Tier::Potato),
 ];
 
 #[cfg(test)]

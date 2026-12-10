@@ -337,7 +337,8 @@ Enforced in code:
      name filter above.
    - `api.github.com` and `raw.githubusercontent.com`: Performance configs. Anonymous GETs of public
      files, no user data. `api.github.com` resolves the newest release of
-     `Sqooky/OptimizationLock` (newest commit) and `dacooderr/OptiLock` (latest release tag) and
+     `Sqooky/OptimizationLock` and `superuserkalo/deadlock-max-fps` (newest commit) and
+     `dacooderr/OptiLock` (latest release tag) and
      lists the files at that commit; `raw.githubusercontent.com` serves the config files at that
      commit, each checked against its git blob hash. Valve's convar list
      (`SteamTracking/GameTracking-Deadlock`, `DumpSource2/convars.txt`) comes from the same hosts.

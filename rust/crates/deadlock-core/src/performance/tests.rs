@@ -542,6 +542,7 @@ const SQ_COMMIT: &str = "1111111111111111111111111111111111111111";
 const OL_COMMIT: &str = "2222222222222222222222222222222222222222";
 const OL_TAG_OBJECT: &str = "3333333333333333333333333333333333333333";
 const GT_COMMIT: &str = "4444444444444444444444444444444444444444";
+const MF_COMMIT: &str = "5555555555555555555555555555555555555555";
 
 impl FakeGitHub {
     fn new() -> FakeGitHub {
@@ -567,6 +568,17 @@ impl FakeGitHub {
             "dacooderr/OptiLock/OptiLock FPS Config (Recommended)/video.txt".into(),
             video.as_bytes().to_vec(),
         );
+        files.insert(
+            "superuserkalo/deadlock-max-fps/gameinfo.gi".into(),
+            potato_upstream()
+                .replacen(
+                    "r_farz \"4000\"",
+                    "r_farz \"4000\"\n        sc_screen_size_lod_scale_override \"0.001\"\n        mat_colorcorrection \"false\"",
+                    1,
+                )
+                .into_bytes(),
+        );
+        files.insert("superuserkalo/deadlock-max-fps/video.txt".into(), HEADERLESS_VIDEO.as_bytes().to_vec());
         let mut convars = String::new();
         for index in 0..1200 {
             convars.push_str(&format!(
@@ -613,6 +625,10 @@ impl Remote for FakeGitHub {
             serde_json::json!({ "object": {"sha": OL_COMMIT} })
         } else if rest.starts_with("dacooderr/OptiLock/git/trees/") {
             self.tree("dacooderr/OptiLock")
+        } else if rest.starts_with("superuserkalo/deadlock-max-fps/commits") {
+            serde_json::json!([{ "sha": MF_COMMIT, "commit": {"committer": {"date": "2026-12-01T15:02:26Z"}} }])
+        } else if rest.starts_with("superuserkalo/deadlock-max-fps/git/trees/") {
+            self.tree("superuserkalo/deadlock-max-fps")
         } else if rest.starts_with(&format!("{}/commits", fetch::CONVARS_REPO)) {
             if self.convars_api_down {
                 return Err(crate::error::Error::Network(
@@ -1487,4 +1503,26 @@ fn render_portals_is_never_written() {
     let config = config("sqooky", &text);
     assert!(config.body.convars.iter().all(|(key, _)| key != "r_render_portals"));
     assert!(config.body.held.iter().any(|held| held.key == "r_render_portals" && held.reason.contains("Doorman")));
+}
+
+/// Deadlock Max FPS (superuserkalo/deadlock-max-fps): a whole gameinfo.gi and a video.txt
+/// at the repository root, known by commit. It downloads, lands in Potato from its values and
+/// applies like the others.
+#[test]
+fn deadlock_max_fps_downloads_from_the_repository_root() {
+    let data = temp_dir("max-fps");
+    let remote = FakeGitHub::new();
+    fetch::refresh(&remote, &data, "2026-12-10T00:00:00.000Z").unwrap();
+    let catalog = load(&data);
+    let config = catalog.get("deadlock-max-fps").expect("listed");
+    assert_eq!(config.commit, MF_COMMIT);
+    assert_eq!(config.tier(), Tier::Potato);
+    assert_eq!(config.link(), format!("https://github.com/superuserkalo/deadlock-max-fps/blob/{MF_COMMIT}/gameinfo.gi"));
+    assert!(config.body.convars.iter().any(|(k, v)| k == "r_farz" && v == "4000"));
+    assert!(!config.videos.is_empty());
+    let patched = apply_text(STOCK, config, &config.default_options()).unwrap();
+    assert!(patched.text.contains("preset=deadlock-max-fps"));
+    assert!(patched.text.contains("values from Deadlock Max FPS by superuserkalo (No licence stated)"));
+    assert_eq!(remove_text(&patched.text), STOCK);
+    let _ = std::fs::remove_dir_all(&data);
 }
