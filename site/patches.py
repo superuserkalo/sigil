@@ -135,8 +135,8 @@ def sections(changes):
                                              bool(c.get("technical")), c.get("tier") or 0,
                                              c["label"].lower())):
         name = ch["section_name"]
-        if ch["group"] == "items" or ch["section"] in ("base", "game"):
-            name = "Base stats" if ch["group"] == "heroes" else ""
+        if ch["group"] == "items" or ch["section"] in ("base", "game", "hero"):
+            name = "Base stats" if ch["group"] == "heroes" and ch["section"] == "base" else ""
         if ch.get("technical"):
             name = (name + ": behaviour flags") if name else "Behaviour flags"
         secs.setdefault(name, []).append(ch)
@@ -154,7 +154,7 @@ def row_html(ch, has_notes):
     tier = f' <span class="pd-tier" title="Upgrade {ch["tier"]}">T{ch["tier"]}</span>' if ch.get("tier") else ""
     kind = ch["kind"]
     if kind in ("added", "removed"):
-        old = '<span class="pd-none">none</span>' if kind == "added" else ""
+        old = ""
         new = f'<span class="pd-kind pd-kind--{kind}">{"Added" if kind == "added" else "Removed"}</span>'
     else:
         old = esc(fmt(ch.get("old"), ch.get("unit", ""))) or '<span class="pd-none">none</span>'
@@ -222,7 +222,7 @@ def summary_html(c, has_notes):
     if has_notes:
         cells.append(("Not in notes", c["not_in_notes"], "pd-flag"))
     return '<dl class="pd-sum">' + "".join(
-        f'<div class="pd-sum__c"><dt>{t}</dt><dd class="{cls}">{n}</dd></div>' for t, n, cls in cells
+        f'<div class="pd-sum__c"><dt>{t}</dt><dd class="{cls if n else ""}">{n}</dd></div>' for t, n, cls in cells
     ) + "</dl>"
 
 
