@@ -23,7 +23,7 @@ TABS = [
 ]
 
 # Tabs that are live. Each tab ships on its own; one not listed here is left off the page.
-BUILT = {"performance", "crosshair", "binds", "settings"}
+BUILT = {"performance", "crosshair", "binds", "settings", "hud"}
 
 # Tabs whose code lives in a script of its own (configs.js holds Performance and Crosshair).
 TAB_SCRIPTS = {"binds": "configs-binds.js", "settings": "configs-settings.js", "hud": "configs-settings.js",

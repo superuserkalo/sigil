@@ -1,6 +1,6 @@
 # Deadlock config builder
 
-> Build a Deadlock FPS config, crosshair, binds and FOV in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
+> Build a Deadlock FPS config, crosshair, binds, FOV and HUD settings in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
 
 Start from a community FPS config, change any setting, draw your crosshair, add binds and set your field of view, then take the files. Everything runs in your browser; the files you pick never leave your PC.
 
@@ -12,7 +12,8 @@ Start from a community FPS config, change any setting, draw your crosshair, add 
 4. Draw your crosshair with the same geometry the game uses. It goes into `autoexec.cfg`, in the block Sigil's Crosshair page reads.
 5. Bind keys to console actions: quick buy, the comms wheel, hiding the HUD, or one setting such as a frame cap. Ability and movement keys stay in the game's own Keybinds menu.
 6. Set field of view, mouse, frame cap and audio, and build your Steam launch options. The game's own FOV slider stops at 90; unlocking the camera goes wider, which is not checked against matchmaking rules.
-7. Copy the share link to send the whole build to a friend.
+7. Choose HUD, damage number and minimap settings. Moving HUD parts takes a mod; the HUD tab lists the most downloaded HUD mods with Install with Sigil.
+8. Copy the share link to send the whole build to a friend.
 
 ## Where the files go
 
