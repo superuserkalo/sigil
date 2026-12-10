@@ -170,7 +170,8 @@ const hostileEdits = JSON.parse(JSON.stringify({
   disconnect: "1",                        // a console command
   toggleconsole: "1",                     // a console command
   constructor: "1",
-  [own[0]]: own[1] === "1" ? "2" : "1",   // the config's own key with another value
+  [own[0]]: "1; exec evil",                // the config's own key with a value that is not plain
+  sv_pvs_max_distance: "9999",            // the config's own key, but a server variable
   rcon_password: "x"
 }).replace("{", '{"__proto__":"1",'));
 
@@ -181,9 +182,14 @@ check("hostile gameinfo.gi edits from a link are dropped", () => {
   assert.deepStrictEqual(plainCopy(res.state.p.e), { citadel_camera_hero_fov: "85" });
 });
 
-check("the config's own value passes; another value for the same key does not", () => {
+check("a config's own key takes another plain value of the same kind, nothing else", () => {
   assert.strictEqual(G.checkEdit(convars, commands, values, own[0], own[1]), own[1]);
-  assert.strictEqual(G.checkEdit(convars, commands, values, own[0], own[1] === "1" ? "2" : "1"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "9000"), "9000");
+  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "far"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "9000 exec"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "sv_pvs_max_distance", "9999"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "sv_pvs_max_distance", values.sv_pvs_max_distance), values.sv_pvs_max_distance);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz_not_in_config", "1"), null);
 });
 
 check("the gameinfo.gi a hostile build makes holds none of it", () => {
@@ -194,12 +200,13 @@ check("the gameinfo.gi a hostile build makes holds none of it", () => {
   const options = { optIns: config.optIns.filter((o) => o.on).map((o) => o.key), engine: true, edits: plainCopy(clean.edits) };
   const text = P.applyText(stock, config, options).text;
   const block = text.slice(text.indexOf("Sigil Performance Config BEGIN"));
-  for (const k of ["ai_debug_decisionmaking", "ai_debug_shoot_positions", "disconnect", "toggleconsole", "rcon_password", "__proto__", "constructor"]) {
+  for (const k of ["ai_debug_decisionmaking", "ai_debug_shoot_positions", "disconnect", "toggleconsole", "rcon_password", "__proto__", "constructor", "exec"]) {
     assert.ok(!new RegExp("^\\s*" + k + "\\s", "m").test(block), k + " reached gameinfo.gi");
   }
   const ownLine = new RegExp("^\\s*" + own[0] + "\\s+\"([^\"]*)\"", "m").exec(text);
   assert.ok(!ownLine || ownLine[1] === own[1], own[0] + " changed: " + (ownLine && ownLine[1]));
   assert.ok(/citadel_camera_hero_fov\s+"85"/.test(text));
+  assert.ok(!/sv_pvs_max_distance\s+"9999"/.test(text), "a server variable changed");
 });
 
 check("an edit typed on the page keeps only the line rule", () => {

@@ -147,9 +147,37 @@
     if (typeof key !== "string" || typeof value !== "string") return null;
     if (!/^[A-Za-z_][A-Za-z0-9_.]{0,127}$/.test(key)) return null;
     if (!value || value.length > 64 || /["\r\n{};]|\/\/|[\u0000-\u001f\u007f]/.test(value)) return null;
-    if (values && Object.prototype.hasOwnProperty.call(values, key) && values[key] === value) return value;
+    var own = values && Object.prototype.hasOwnProperty.call(values, key);
+    if (own && values[key] === value) return value;
+    if (own) return otherValue(convars, commands, key, values[key], value);
     var fact = playerSetting(convars, commands, key);
     return fact ? checkValue(fact, value) : null;
+  }
+
+  // Another value for a key the chosen config itself writes ("this config with r_farz 9000"): never
+  // a NEVER key or a command, no server-only, hidden or protected flag where Valve's list has the
+  // key, and a plain value of the same kind as the config's own (true/false, or a number). The cheat
+  // flag is allowed here and only here: it means the console needs sv_cheats, and gameinfo.gi's
+  // ConVars block is where configs set such values (r_farz itself is one).
+  function otherValue(convars, commands, key, configValue, value) {
+    if (NEVER.test(key)) return null;
+    if (commands && Object.prototype.hasOwnProperty.call(commands, key)) return null;
+    var fact = convars && Object.prototype.hasOwnProperty.call(convars, key) ? convars[key] : null;
+    if (fact) {
+      var flags = flagsOf(fact);
+      if (BAD_FLAGS.some(function (f) { return f !== "cheat" && flags.indexOf(f) !== -1; })) return null;
+      if (flags.indexOf("gamedll") !== -1 && flags.indexOf("clientdll") === -1 && flags.indexOf("replicated") === -1) return null;
+      return checkValue(fact, value);
+    }
+    var base = String(configValue).trim().toLowerCase();
+    var v = String(value).trim();
+    if (base === "true" || base === "false") {
+      var lower = v.toLowerCase();
+      return lower === "true" || lower === "1" ? "true" : lower === "false" || lower === "0" ? "false" : null;
+    }
+    var number = /^[-+]?\d*\.?\d+$/;
+    if (number.test(base)) return number.test(v) && v.length <= 24 ? v : null;
+    return null;
   }
 
   // The edits of a build, each checked: `trusted` names the keys the visitor typed on this page
