@@ -78,7 +78,8 @@ pub fn back(st: &mut State) {
         st.settings.open = false;
         return;
     }
-    if st.screen == Screen::Browse && st.browse_view.details.is_some() {
+    // A mod's details open over Browse, and over Installed from a mod's picture.
+    if matches!(st.screen, Screen::Browse | Screen::Installed) && st.browse_view.details.is_some() {
         crate::screens::browse::close_details(st);
         return;
     }

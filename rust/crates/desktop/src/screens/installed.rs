@@ -1439,6 +1439,39 @@ pub fn meta_for<'a>(s: &'a State, addon: &AddonRow) -> Option<&'a ModMeta> {
     s.installed.library.find(addon.slot, addon.size_bytes)
 }
 
+/// Open a mod's details over Installed, as a card press does in Browse: from its picture or
+/// "Open mod page" in its menu. A mod with no GameBanana id (put there by hand) has no page,
+/// so nothing opens.
+pub(crate) fn open_page(st: &mut State, slot: u16) {
+    st.installed.menu = None;
+    let Some(addon) = st.addons.addons.iter().find(|addon| addon.slot == slot) else {
+        return;
+    };
+    let Some((id, name, author, image)) = meta_for(st, addon).and_then(|meta| {
+        Some((meta.gamebanana_id?, meta.name.clone(), meta.author.clone(), meta.thumbnail_url.clone()))
+    }) else {
+        return;
+    };
+    crate::screens::browse::open_over_page(st, id, &name, author.as_deref(), image);
+}
+
+/// A mod's picture as a button that opens its details (`open_page`): hover, press, the hand
+/// cursor, a name for screen readers and Enter or Space when focused.
+pub(crate) fn page_button(u: &Ui, e: El, slot: u16, name: &str) -> El {
+    u.pressable(e)
+        .focusable(true)
+        .role("button")
+        .label(fill(tr("Open {}"), &[name]))
+        .on_press(move |st: &mut State| open_page(st, slot))
+        .on_key(move |st: &mut State, ev: &rune::KeyEvent, _| {
+            if ev.key == rune::Key::Enter {
+                open_page(st, slot);
+                return true;
+            }
+            false
+        })
+}
+
 /// The name of a slot Sigil has no record of: what its files change, as the hero guess read
 /// them from the VPK (`Unknown Haze mod`, `Unknown HUD mod`), else `Unknown mod`.
 pub fn unknown_name(s: &State, addon: &AddonRow) -> String {
@@ -1597,6 +1630,10 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
         media = media
             .cursor(rune::Cursor::Pointer)
             .on_press(move |st: &mut State| layout::open_group(st, key.clone(), slot));
+    } else if meta.is_some_and(|meta| meta.gamebanana_id.is_some()) {
+        // A press on the picture opens the mod's details over Installed, as in Browse. The grip,
+        // the box and the buttons on it keep their own presses and the grip its drag.
+        media = page_button(u, media, slot, &name);
     }
     if !addon.enabled && pixels.is_some() {
         // Off mods read quieter: the preview sits under a dark wash.
@@ -2141,6 +2178,11 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
             );
             if let Some(id) = meta_for(s, addon).and_then(|meta| meta.gamebanana_id) {
                 let url = format!("https://gamebanana.com/mods/{id}");
+                // The mod's details over Installed, as its picture opens them.
+                items.push(
+                    menu_item(u, "menu-details", Some(&icons::FILE), tr("Open mod page"), "", true)
+                        .on_press(move |st: &mut State| open_page(st, slot)),
+                );
                 items.push(
                     menu_item(u, "menu-page", Some(&icons::EXTERNAL_LINK), "Open on GameBanana", "", true)
                         .on_press_tx(move |st: &mut State, tx: &mut Tx| {
@@ -5637,5 +5679,165 @@ mod w4a_tests {
     #[test]
     fn hero_sort_is_listed() {
         assert!(Sort::ALL.contains(&Sort::Hero));
+    }
+}
+
+/// A mod's details opened over Installed from its picture.
+pub fn scene_open_page(s: &mut State) {
+    crate::app::scene_demo_installed(s);
+    open_page(s, 2);
+}
+
+/// The page driven headless: a press on a mod's picture opens its details over Installed.
+#[cfg(test)]
+mod open_page_tests {
+    use rune::{Env, Key, KeyEvent, Runtime};
+
+    use crate::app::State;
+    use crate::model::Screen;
+    use crate::screens::installed::layout;
+
+    /// Slot 2 has a GameBanana id in the demo library; slot 18 was put there by hand.
+    const KNOWN: u16 = 2;
+    const UNKNOWN: u16 = 18;
+
+    fn page(prepare: impl FnOnce(&mut State)) -> Runtime<State> {
+        let mut s = crate::data::init_state();
+        s.prefs.reduce_motion = true;
+        crate::app::scene_demo_installed(&mut s);
+        prepare(&mut s);
+        let mut rt = Runtime::new(s, crate::app::view, (1280.0, 900.0), Env::new(true, 1.0));
+        rt.check_live_only(false);
+        settle(&mut rt);
+        rt
+    }
+
+    fn settle(rt: &mut Runtime<State>) {
+        for _ in 0..60 {
+            if !rt.frame(1.0 / 60.0) {
+                break;
+            }
+        }
+    }
+
+    fn rect(rt: &Runtime<State>, key: &str) -> Option<[f32; 4]> {
+        rt.elements()
+            .into_iter()
+            .filter(|e| !e.exiting)
+            .find(|e| e.key.as_deref() == Some(key))
+            .map(|e| e.rect)
+    }
+
+    /// A press low on the picture, clear of the grip, the box and the marks on its top row.
+    fn press(rt: &mut Runtime<State>, key: &str) {
+        let r = rect(rt, key).unwrap_or_else(|| panic!("{key} is not on screen"));
+        let (x, y) = (r[0] + r[2] / 2.0, r[1] + r[3] * 0.6);
+        rt.pointer_move(x, y);
+        rt.frame(1.0 / 60.0);
+        rt.pointer_down(x, y);
+        rt.frame(1.0 / 60.0);
+        rt.pointer_up(x, y);
+        settle(rt);
+    }
+
+    fn open_id(rt: &Runtime<State>) -> Option<u64> {
+        rt.state.browse_view.details.as_ref().map(|d| d.id)
+    }
+
+    fn opens_and_closes(mut rt: Runtime<State>, picture: &str) {
+        let card = format!("addon-{KNOWN:02}");
+        let row = format!("addon-row-{KNOWN:02}");
+        let before = rect(&rt, &card).or_else(|| rect(&rt, &row));
+        press(&mut rt, picture);
+        assert_eq!(open_id(&rt), Some(600_000 + u64::from(KNOWN)), "the picture opens its details");
+        assert!(rt.state.screen == Screen::Installed, "over Installed, not Browse");
+        assert!(rect(&rt, "browse-details").is_some(), "as the dialog");
+        press(&mut rt, "details-close");
+        assert_eq!(open_id(&rt), None, "Close closes it");
+        assert!(rt.state.screen == Screen::Installed, "back on Installed");
+        let after = rect(&rt, &card).or_else(|| rect(&rt, &row));
+        assert_eq!(before, after, "where the page was");
+    }
+
+    #[test]
+    fn a_card_picture_opens_the_mod_over_installed() {
+        let rt = page(|_| {});
+        opens_and_closes(rt, &format!("installed-media-{KNOWN:02}"));
+    }
+
+    #[test]
+    fn a_small_card_picture_opens_the_mod_over_installed() {
+        let rt = page(|s| s.installed.layout = layout::Layout::Compact);
+        opens_and_closes(rt, &format!("installed-media-{KNOWN:02}"));
+    }
+
+    #[test]
+    fn a_list_picture_opens_the_mod_over_installed() {
+        let rt = page(|s| s.installed.layout = layout::Layout::List);
+        opens_and_closes(rt, &format!("installed-row-thumb-{KNOWN:02}"));
+    }
+
+    #[test]
+    fn docked_details_still_open_as_a_dialog_over_installed() {
+        let mut rt = page(|s| s.browse_view.docked = true);
+        press(&mut rt, &format!("installed-media-{KNOWN:02}"));
+        assert!(rect(&rt, "browse-details").is_some(), "no grid to dock beside");
+        assert!(rect(&rt, "details-dock").is_none(), "and no dock button");
+    }
+
+    #[test]
+    fn an_unknown_mod_picture_opens_nothing() {
+        let mut rt = page(|_| {});
+        press(&mut rt, &format!("installed-media-{UNKNOWN:02}"));
+        assert_eq!(open_id(&rt), None, "a mod with no page opens no dialog");
+        let mut rt = page(|s| s.installed.layout = layout::Layout::List);
+        assert!(rect(&rt, &format!("installed-row-thumb-{UNKNOWN:02}")).is_none(), "its list picture is no button");
+        assert!(rect(&rt, &format!("addon-row-{UNKNOWN:02}")).is_some());
+        let r = rect(&rt, &format!("addon-row-{UNKNOWN:02}")).expect("row");
+        rt.pointer_move(r[0] + 110.0, r[1] + r[3] / 2.0);
+        rt.pointer_down(r[0] + 110.0, r[1] + r[3] / 2.0);
+        rt.pointer_up(r[0] + 110.0, r[1] + r[3] / 2.0);
+        settle(&mut rt);
+        assert_eq!(open_id(&rt), None);
+    }
+
+    #[test]
+    fn the_card_menu_opens_the_mod_page() {
+        let mut rt = page(|s| s.installed.menu = Some(super::Menu::Card(KNOWN)));
+        press(&mut rt, "menu-details");
+        assert_eq!(open_id(&rt), Some(600_000 + u64::from(KNOWN)));
+        assert_eq!(rt.state.installed.menu, None, "the menu closes");
+        let rt = page(|s| s.installed.menu = Some(super::Menu::Card(UNKNOWN)));
+        assert!(rect(&rt, "menu-details").is_none(), "no page, no item");
+    }
+
+    #[test]
+    fn enter_on_a_focused_picture_opens_the_mod() {
+        let mut rt = page(|_| {});
+        let key = format!("installed-media-{KNOWN:02}");
+        // Tab through the page to the picture.
+        for _ in 0..300 {
+            if rt.elements().iter().any(|e| e.focused && e.key.as_deref() == Some(key.as_str())) {
+                break;
+            }
+            rt.key(KeyEvent { key: Key::Tab, mods: Default::default() });
+            rt.frame(1.0 / 60.0);
+        }
+        assert!(
+            rt.elements().iter().any(|e| e.focused && e.key.as_deref() == Some(key.as_str())),
+            "Tab reaches the picture"
+        );
+        rt.key(KeyEvent { key: Key::Enter, mods: Default::default() });
+        settle(&mut rt);
+        assert_eq!(open_id(&rt), Some(600_000 + u64::from(KNOWN)));
+    }
+
+    #[test]
+    fn leaving_installed_closes_the_mod() {
+        let mut rt = page(|_| {});
+        press(&mut rt, &format!("installed-media-{KNOWN:02}"));
+        assert!(open_id(&rt).is_some());
+        rt.state.go(Screen::Browse);
+        assert_eq!(open_id(&rt), None, "Browse does not inherit it");
     }
 }

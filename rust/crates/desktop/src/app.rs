@@ -361,7 +361,11 @@ impl State {
         if self.screen != screen {
             match self.screen {
                 Screen::Locker => crate::data::release_locker_art(self),
-                Screen::Installed => screens::installed::release_previews(self),
+                Screen::Installed => {
+                    screens::installed::release_previews(self);
+                    // A mod's details opened from its picture belong to Installed.
+                    screens::browse::close_details(self);
+                }
                 // About 3 MB of parsed configs, read again from the disk cache on return.
                 Screen::Performance => screens::performance::release(self),
                 // Leaving Browse by any route (a toast, the stats strip, the sidebar, a key)
@@ -3214,6 +3218,7 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("installed-trash", screens::installed::scene_trash),
         ("installed-filters", screens::installed::scene_filters),
         ("installed-list", screens::installed::scene_list),
+        ("installed-open-page", screens::installed::scene_open_page),
         ("installed-variants", screens::installed::scene_variants),
         ("installed-tags", screens::installed::scene_tags),
         ("installed-tag-menu", screens::installed::scene_tag_menu),

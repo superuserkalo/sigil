@@ -134,6 +134,10 @@ Search by name, author or slot. Filter by on or off, by source, hero, category o
 order, name, hero, install date or size. Cards, small cards and a list view are available, and the
 list can be grouped into sections per mod list.
 
+Click a mod's picture (or press Enter on it, or choose Open mod page in its menu) to open its
+details over Installed, the same view Browse shows. Closing them returns to the same place in the
+list. A mod with no GameBanana page, such as one you put in the folder by hand, has nothing to open.
+
 Select several mods to switch them on or off, delete them, group them as one mod, add them to a
 list or tag them. A mod's menu also has:
 

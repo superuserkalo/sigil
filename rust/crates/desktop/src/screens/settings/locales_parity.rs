@@ -255,6 +255,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Every hero in the Locker opens with its skins showing.", "Jeder Held im Spind öffnet sich mit sichtbaren Skins."),
     ("Expand Locker cards", "Spind-Karten aufklappen"),
     ("Ignore overlap by default", "Überschneidungen standardmäßig ignorieren"),
+    ("Open mod page", "Mod-Seite öffnen"),
     ("In Installed, a press on a mod with several files opens its page instead of the file list.", "In Installiert öffnet ein Klick auf eine Mod mit mehreren Dateien ihre Seite statt der Dateiliste."),
     ("Installing another file of a mod turns the old one off and the new one on.", "Installierst du eine andere Datei einer Mod, wird die alte aus- und die neue eingeschaltet."),
     ("Installs mods that replace a hero's skeleton or change gameplay data without asking first. A skeleton can break other mods' animations for that hero, and gameplay data can stop working after a game update.", "Installiert Mods, die das Skelett eines Helden ersetzen oder Spieldaten ändern, ohne vorher zu fragen. Ein Skelett kann Animationen anderer Mods für diesen Helden stören, und Spieldaten können nach einem Spielupdate nicht mehr funktionieren."),

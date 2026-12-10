@@ -175,15 +175,16 @@ fn set_group(st: &mut State, wanted: std::collections::BTreeMap<u16, bool>, line
 /// that and the mod has one.
 pub fn open_group(st: &mut State, key: Option<String>, slot: u16) {
     if options::installed_open_page()
-        && let Some(id) = st
+        && st
             .addons
             .addons
             .iter()
             .find(|addon| addon.slot == slot)
             .and_then(|addon| meta_for(st, addon))
-            .and_then(|meta| meta.gamebanana_id)
+            .is_some_and(|meta| meta.gamebanana_id.is_some())
     {
-        crate::screens::browse::open_submission(st, deadlock_core::gamebanana::BrowseSection::Mods, id);
+        // Its details over Installed, as a single mod's picture opens them.
+        super::open_page(st, slot);
         return;
     }
     open_picker(st, key);
@@ -429,6 +430,12 @@ pub fn list_row(s: &State, u: &Ui, idx: &super::index::Index, card: &Group) -> E
             .child(icon(&icons::PACKAGE, 16.0).color(u.faint).a11y_hidden()),
     };
     let selected = s.installed.selected.contains(&slot);
+    // The picture opens the mod's details over Installed, when it has a GameBanana page.
+    let thumb = if idx.meta(s, addon).is_some_and(|meta| meta.gamebanana_id.is_some()) {
+        super::page_button(u, thumb.key(format!("installed-row-thumb-{slot:02}")), slot, &name)
+    } else {
+        thumb
+    };
     let menu_open = s.installed.menu == Some(Menu::Card(slot));
     let enable = !addon.enabled;
     // Two fixed columns on the right, so every row's chips and marks share their edges: the

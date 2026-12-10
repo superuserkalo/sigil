@@ -231,6 +231,31 @@ pub fn open_submission(st: &mut State, section: BrowseSection, id: u64) {
     show_details(st, Details::from_id(section, id, "", None));
 }
 
+/// Opens an installed mod's details over the page it was pressed on (Installed), as a card
+/// press opens them in Browse. The page stays where it was; closing the details returns to it.
+pub(crate) fn open_over_page(st: &mut State, id: u64, name: &str, author: Option<&str>, image: Option<String>) {
+    let mut details = Details::from_id(BrowseSection::Mods, id, name, image);
+    if let Some(author) = author {
+        details.author = author.to_string();
+    }
+    if let Some(profile) = st
+        .browse_view
+        .prefetched
+        .iter()
+        .find(|(known, _)| *known == id)
+        .map(|(_, profile)| profile.clone())
+    {
+        details.profile = Some(profile);
+    }
+    show_details(st, details);
+}
+
+/// Whether the details sit beside the Browse grid. Over another page (Installed) there is no
+/// grid to dock beside, so they open as the dialog whatever the View option says.
+pub(crate) fn docked_here(s: &State) -> bool {
+    s.browse_view.docked && s.screen == Screen::Browse
+}
+
 pub(crate) fn show_details(st: &mut State, details: Details) {
     st.browse_view.menu = None;
     st.browse_view.context = None;
@@ -765,6 +790,10 @@ pub(crate) fn load_more_updates(st: &mut State) {
 /// Walk the shown grid with the arrow keys while a mod is open. Cards hidden or filtered out
 /// are skipped, and a pasted submission that is not in the grid stays put.
 pub(crate) fn step_details(st: &mut State, next: bool) {
+    // Over Installed there is no grid to walk.
+    if st.screen != Screen::Browse {
+        return;
+    }
     let Some(id) = st.browse_view.details.as_ref().map(|details| details.id) else {
         return;
     };

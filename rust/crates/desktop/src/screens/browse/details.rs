@@ -16,7 +16,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     let v = &s.browse_view;
     let mut layers: Vec<El> = Vec::new();
     if let Some(details) = &v.details {
-        if !v.docked {
+        if !docked_here(s) {
             layers.push(
                 el().w_full()
                     .h_full()
@@ -45,7 +45,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         }
     }
     // The details' file menu, over the modal it drops from.
-    if !v.docked
+    if !docked_here(s)
         && let Some(menu) = super::quick::files_menu(s, u)
     {
         layers.push(menu);
@@ -257,15 +257,16 @@ pub(crate) fn details_header(s: &State, u: &Ui, d: &Details, docked: bool) -> El
                 .on_press_tx(move |st: &mut State, tx: &mut Tx| open_url(st, tx, &url)),
         )
         .child(head_button(u, "details-hide", &EYE_OFF, super::tree::tr("Hide this mod")).on_press(move |st: &mut State| hide_mod(st, id)))
-        .child(
+        // Docking needs the Browse grid beside it; over Installed the dialog stays a dialog.
+        .children((s.screen == Screen::Browse).then(|| {
             head_button(
                 u,
                 "details-dock",
                 if docked { &MAXIMIZE_2 } else { &PANEL_RIGHT },
                 super::tree::tr(if docked { "Pop out" } else { "Dock to the side" }),
             )
-            .on_press(|st: &mut State| st.browse_view.docked = !st.browse_view.docked),
-        )
+            .on_press(|st: &mut State| st.browse_view.docked = !st.browse_view.docked)
+        }))
         .child(el().w(8.0))
         .child(head_button(u, "details-close", &icons::X, super::tree::tr("Close")).on_press(close_details))
 }
