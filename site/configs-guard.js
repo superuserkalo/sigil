@@ -139,8 +139,8 @@
   }
 
   // A gameinfo.gi edit from a link. Exactly the chosen config's own value passes (it changes
-  // nothing the author did not write). Any other edit follows the one rule for settings from
-  // someone else: playerSetting (Valve's list, no bad flags, not server-only, not a command, not on
+  // nothing the author did not write); another value for a key the config writes never does. An edit
+  // for a key the config does not write follows the one rule for settings from someone else: playerSetting (Valve's list, no bad flags, not server-only, not a command, not on
   // the NEVER list) and a value of its type inside its range. Either way the value cannot leave its
   // line (edits::is_valid_edit and more).
   function checkEdit(convars, commands, values, key, value) {
@@ -148,36 +148,61 @@
     if (!/^[A-Za-z_][A-Za-z0-9_.]{0,127}$/.test(key)) return null;
     if (!value || value.length > 64 || /["\r\n{};]|\/\/|[\u0000-\u001f\u007f]/.test(value)) return null;
     var own = values && Object.prototype.hasOwnProperty.call(values, key);
-    if (own && values[key] === value) return value;
-    if (own) return otherValue(convars, commands, key, values[key], value);
+    // A different value for the config's own key is never taken from a link: it can only be offered
+    // to the visitor as a suggestion (suggestion below) and becomes an edit when they apply it.
+    if (own) return values[key] === value ? value : null;
     var fact = playerSetting(convars, commands, key);
     return fact ? checkValue(fact, value) : null;
   }
 
-  // Another value for a key the chosen config itself writes ("this config with r_farz 9000"): never
-  // a NEVER key or a command, no server-only, hidden or protected flag where Valve's list has the
-  // key, and a plain value of the same kind as the config's own (true/false, or a number). The cheat
-  // flag is allowed here and only here: it means the console needs sv_cheats, and gameinfo.gi's
-  // ConVars block is where configs set such values (r_farz itself is one).
-  function otherValue(convars, commands, key, configValue, value) {
-    if (NEVER.test(key)) return null;
+  // The kind of a config's own value: "bool" (true/false), "int", "decimal", or null for anything
+  // else (which is never offered).
+  function kindOf(v) {
+    var t = String(v).trim().toLowerCase();
+    if (t === "true" || t === "false") return "bool";
+    if (/^-?\d+$/.test(t)) return "int";
+    if (/^-?\d*\.\d+$/.test(t)) return "decimal";
+    return null;
+  }
+
+  // A link's different value for a key the chosen config writes, offered to the visitor and never
+  // written until they apply it. Offered only when the key is the config's own (a switch only while
+  // it is on), not on the NEVER list, not a command, has no cheat, server-only, hidden or protected
+  // flag in Valve's list, and the value is the same kind as the config's (an integer for an
+  // integer, a plain decimal for a decimal, true or false for true or false), at most 12
+  // characters, inside Valve's range when it lists one. Returns { key, configValue, value, unknown }
+  // or null.
+  function suggestion(convars, commands, config, onKeys, key, value) {
+    if (!config || typeof key !== "string" || typeof value !== "string") return null;
+    var mine = null;
+    (config.convars || []).forEach(function (kv) { if (mine === null && kv[0] === key) mine = String(kv[1]); });
+    if (mine === null) {
+      (config.optIns || []).forEach(function (opt) {
+        if (mine === null && opt.key === key && onKeys && Object.prototype.hasOwnProperty.call(onKeys, key)) mine = String(opt.value);
+      });
+    }
+    if (mine === null || mine === value) return null;
+    if (!/^[A-Za-z_][A-Za-z0-9_.]{0,127}$/.test(key) || NEVER.test(key)) return null;
     if (commands && Object.prototype.hasOwnProperty.call(commands, key)) return null;
+    var v = value.trim();
+    if (v !== value || v.length === 0 || v.length > 12) return null;
+    var kind = kindOf(mine);
+    if (kind === "bool" && !/^(true|false)$/i.test(v)) return null;
+    if (kind === "int" && !/^-?\d+$/.test(v)) return null;
+    if (kind === "decimal" && !/^-?\d+(\.\d+)?$|^-?\.\d+$/.test(v)) return null;
+    if (!kind) return null;
     var fact = convars && Object.prototype.hasOwnProperty.call(convars, key) ? convars[key] : null;
     if (fact) {
       var flags = flagsOf(fact);
-      if (BAD_FLAGS.some(function (f) { return f !== "cheat" && flags.indexOf(f) !== -1; })) return null;
+      if (BAD_FLAGS.some(function (f) { return flags.indexOf(f) !== -1; })) return null;
       if (flags.indexOf("gamedll") !== -1 && flags.indexOf("clientdll") === -1 && flags.indexOf("replicated") === -1) return null;
-      return checkValue(fact, value);
+      if (kind !== "bool") {
+        var n = Number(v);
+        if (fact[1] != null && n < fact[1]) return null;
+        if (fact[2] != null && n > fact[2]) return null;
+      }
     }
-    var base = String(configValue).trim().toLowerCase();
-    var v = String(value).trim();
-    if (base === "true" || base === "false") {
-      var lower = v.toLowerCase();
-      return lower === "true" || lower === "1" ? "true" : lower === "false" || lower === "0" ? "false" : null;
-    }
-    var number = /^[-+]?\d*\.?\d+$/;
-    if (number.test(base)) return number.test(v) && v.length <= 24 ? v : null;
-    return null;
+    return { key: key, configValue: mine, value: kind === "bool" ? v.toLowerCase() : v, unknown: !fact };
   }
 
   // The edits of a build, each checked: `trusted` names the keys the visitor typed on this page
@@ -204,14 +229,26 @@
     var state = {};
     var tabs = ctx.tabs || [];
     if (o && o.p && typeof o.p === "object" && typeof o.p.i === "string" && tabs.indexOf("performance") !== -1) {
-      var p = { i: o.p.i, e: {} };
-      if (o.p.e && typeof o.p.e === "object") Object.keys(o.p.e).forEach(function (k) {
-        var v = checkEdit(ctx.convars, ctx.commands, configValues(ctx.config), k, String(o.p.e[k]));
-        if (v == null) dropped.push("gameinfo.gi: " + k + " " + String(o.p.e[k]));
-        else p.e[k] = v;
-      });
+      var p = { i: o.p.i, e: {}, suggest: [] };
       ["f", "n"].forEach(function (f) {
         if (Array.isArray(o.p[f])) p[f] = o.p[f].filter(function (k) { return typeof k === "string" && /^[A-Za-z0-9_.]{1,128}$/.test(k); });
+      });
+      // The switches that will be on: the config's defaults, as the link turns them.
+      var onKeys = Object.create(null);
+      if (ctx.config) (ctx.config.optIns || []).forEach(function (opt) {
+        var on = opt.on;
+        if (p.f && p.f.indexOf(opt.key) !== -1) on = false;
+        if (p.n && p.n.indexOf(opt.key) !== -1) on = true;
+        if (on) onKeys[opt.key] = true;
+      });
+      var values = configValues(ctx.config);
+      if (o.p.e && typeof o.p.e === "object") Object.keys(o.p.e).forEach(function (k) {
+        var raw = String(o.p.e[k]);
+        var v = checkEdit(ctx.convars, ctx.commands, values, k, raw);
+        if (v != null) { p.e[k] = v; return; }
+        var offer = Object.prototype.hasOwnProperty.call(values, k) ? suggestion(ctx.convars, ctx.commands, ctx.config, onKeys, k, raw) : null;
+        if (offer) p.suggest.push(offer);
+        else dropped.push("gameinfo.gi: " + k + " " + raw);
       });
       if (o.p.g === 0) p.g = 0;
       if (typeof o.p.v === "number" && o.p.v >= 0 && o.p.v < 8) p.v = Math.floor(o.p.v);
@@ -276,6 +313,7 @@
     checkSetting: checkSetting,
     checkBind: checkBind,
     checkEdit: checkEdit,
+    suggestion: suggestion,
     configValues: configValues,
     cleanEdits: cleanEdits,
     checkLaunch: checkLaunch,

@@ -154,6 +154,9 @@
   // gameinfo.gi edits the visitor typed on this page. Every other edit came from a link and is
   // checked by SigilGuard.checkEdit each time a file is made (gameinfoOptions).
   var typed = Object.create(null);
+  // Values a link suggests for the config's own settings. Never written, copied or downloaded
+  // until the visitor applies one; then it is one of their edits.
+  var suggestions = [];
   var linkReport = null;   // { dropped: [text] } once a link was applied
 
   function readHash() {
@@ -190,6 +193,7 @@
     var st = res.state;
     S.perf = { id: S.perf.id, edits: {}, off: [], on: [], engine: true, video: 0 };
     typed = Object.create(null);
+    suggestions = [];
     if (st.p) {
       S.perf.id = configById(st.p.i) || linkOnlyById(st.p.i) ? st.p.i : D.perf.defaultId;
       S.perf.edits = st.p.e || {};
@@ -197,6 +201,7 @@
       S.perf.on = st.p.n || [];
       S.perf.engine = st.p.g !== 0;
       S.perf.video = st.p.v || 0;
+      suggestions = st.p.suggest || [];
     }
     if (X) S.xh = st.x ? X.clamp(X.normalize(Object.assign({}, X.DEFAULTS, st.x))) : X.normalize(X.DEFAULTS);
     S.binds = st.b || [];
@@ -625,6 +630,7 @@
   function pick(id) {
     if (S.perf.id === id) return;
     S.perf = { id: id, edits: S.perf.edits, off: [], on: [], engine: true, video: 0 };
+    suggestions = [];
     if (S.cmp === id) S.cmp = "";
     renderPerf();
     writeHash();
@@ -1063,7 +1069,67 @@
       '<p class="cb-file__fine">Sigil applies the same config, keeps your edits, puts it back after game updates and turns it off with one press.</p>' +
       '<p class="cb-acts"><a class="textlink" href="#get-sigil">Get Sigil</a></p></section>');
     buildMount.innerHTML = out.join("");
+    if (suggestions.length) buildMount.insertBefore(suggestionSection(), buildMount.firstChild);
     if (linkReport) buildMount.insertBefore(linkSection(), buildMount.firstChild);
+  }
+
+  // "Changes suggested by this link": each a key, the config's value and the link's, with Apply.
+  // Built with textContent only.
+  function suggestionSection() {
+    var sec = document.createElement("section");
+    sec.className = "cb-file cb-link-report";
+    var title = document.createElement("h3");
+    title.className = "cb-file__name cb-link-report__title";
+    title.textContent = "Changes suggested by this link";
+    sec.appendChild(title);
+    var note = document.createElement("p");
+    note.className = "cb-file__fine";
+    note.textContent = "Not in any file until you apply them.";
+    sec.appendChild(note);
+    var list = document.createElement("ul");
+    list.className = "cb-suggest";
+    suggestions.forEach(function (sg, i) {
+      var li = document.createElement("li");
+      var key = document.createElement("code");
+      key.textContent = sg.key;
+      var change = document.createElement("span");
+      change.className = "cb-suggest__change";
+      change.textContent = sg.configValue + " to " + sg.value + (sg.unknown ? " (not in the game's list)" : "");
+      var apply = document.createElement("button");
+      apply.type = "button";
+      apply.className = "cb-link";
+      apply.setAttribute("data-suggest-apply", String(i));
+      apply.textContent = "Apply";
+      apply.setAttribute("aria-label", "Apply " + sg.value + " for " + sg.key);
+      li.appendChild(key);
+      li.appendChild(change);
+      li.appendChild(apply);
+      list.appendChild(li);
+    });
+    sec.appendChild(list);
+    var ignore = document.createElement("button");
+    ignore.type = "button";
+    ignore.className = "cb-link";
+    ignore.setAttribute("data-suggest-ignore", "");
+    ignore.textContent = "Ignore all";
+    sec.appendChild(ignore);
+    return sec;
+  }
+
+  function applySuggestion(i) {
+    var sg = suggestions[i];
+    var c = currentConfig();
+    if (!sg || !c) return;
+    var on = Object.create(null);
+    optionsFor(c).optIns.forEach(function (k) { on[k] = true; });
+    // Checked again against the config and switches as they are now.
+    var ok = G.suggestion(D.convars, D.commands, c, on, sg.key, sg.value);
+    suggestions.splice(i, 1);
+    if (!ok) { say(sg.key + " can no longer take that value."); refreshTable(); return; }
+    S.perf.edits[ok.key] = ok.value;
+    typed[ok.key] = true;
+    refreshTable();
+    say(ok.key + " set to " + ok.value + ".");
   }
 
   // A build that came from someone's link: every line it adds to a file, and what was dropped,
@@ -1158,6 +1224,8 @@
     buildMount.addEventListener("click", function (e) {
       var t = e.target.closest("button");
       if (!t) return;
+      if (t.hasAttribute("data-suggest-apply")) { applySuggestion(Number(t.getAttribute("data-suggest-apply"))); return; }
+      if (t.hasAttribute("data-suggest-ignore")) { suggestions = []; renderBuild(); say("Suggestions ignored."); return; }
       var c = currentConfig();
       var dl = t.getAttribute("data-dl");
       try {
@@ -1195,6 +1263,7 @@
     addFile: function (fn) { extras.push(fn); renderBuild(); },
     refreshBuild: function () { renderBuild(); },
     autoexecText: function () { return autoexecText(); },
+    suggestions: function () { return suggestions.slice(); },
     launchText: function () { return launchText(); },
     register: function (id, mod) {
       modules[id] = mod;

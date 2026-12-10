@@ -48,7 +48,7 @@ const hostile = {
       sv_cheats: "1",
       rcon_password: "x",
       r_shadows: '0" exec evil "',
-      citadel_camera_hero_fov: "85"
+      sensitivity: "1.5"
     }
   },
   x: { colorR: "255\nquit", pipGap: "1; exec evil", dotOpacity: 9 },
@@ -85,8 +85,8 @@ const res = G.cleanLink(hostile, { convars, commands, tabs: ALL_TABS, config: { 
 const st = plainCopy(res.state);
 
 check("gameinfo edits from a link", () => {
-  assert.deepStrictEqual(Object.keys(st.p.e).sort(), ["citadel_camera_hero_fov"]);
-  assert.strictEqual(st.p.e.citadel_camera_hero_fov, "85");
+  assert.deepStrictEqual(Object.keys(st.p.e).sort(), ["sensitivity"]);
+  assert.strictEqual(st.p.e.sensitivity, "1.5");
 });
 
 check("binds from a link", () => {
@@ -177,24 +177,62 @@ const hostileEdits = JSON.parse(JSON.stringify({
 
 check("hostile gameinfo.gi edits from a link are dropped", () => {
   assert.ok(Object.prototype.hasOwnProperty.call(hostileEdits, "__proto__"));
-  const e = JSON.parse(JSON.stringify({ citadel_camera_hero_fov: "85" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
+  const e = JSON.parse(JSON.stringify({ sensitivity: "1.5" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
   const res = G.cleanLink({ p: { i: config.id, e } }, { convars, commands, tabs: ALL_TABS, config });
-  assert.deepStrictEqual(plainCopy(res.state.p.e), { citadel_camera_hero_fov: "85" });
+  assert.deepStrictEqual(plainCopy(res.state.p.e), { sensitivity: "1.5" });
 });
 
-check("a config's own key takes another plain value of the same kind, nothing else", () => {
+check("a link never sets another value for the config's own key; it only suggests it", () => {
   assert.strictEqual(G.checkEdit(convars, commands, values, own[0], own[1]), own[1]);
-  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "9000"), "9000");
-  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "far"), null);
-  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "9000 exec"), null);
-  assert.strictEqual(G.checkEdit(convars, commands, values, "sv_pvs_max_distance", "9999"), null);
-  assert.strictEqual(G.checkEdit(convars, commands, values, "sv_pvs_max_distance", values.sv_pvs_max_distance), values.sv_pvs_max_distance);
-  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz_not_in_config", "1"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "r_farz", "9000"), null);
+  assert.strictEqual(G.checkEdit(convars, commands, values, "panorama_temp_comp_layer_min_dimension", "256"), null);
+});
+
+const onDefault = Object.create(null);
+config.optIns.filter((o) => o.on).forEach((o) => { onDefault[o.key] = true; });
+const suggest = (k, v) => plainCopy(G.suggestion(convars, commands, config, onDefault, k, v));
+
+check("suggestions: the same kind, short, inside Valve's range, behind an opt-in that is on", () => {
+  assert.deepStrictEqual(suggest("panorama_temp_comp_layer_min_dimension", "256"),
+    { key: "panorama_temp_comp_layer_min_dimension", configValue: "128", value: "256", unknown: true });
+  assert.strictEqual(suggest("panorama_temp_comp_layer_min_dimension", "256.5"), null, "an integer key took a decimal");
+  assert.strictEqual(suggest("panorama_temp_comp_layer_min_dimension", "1234567890123"), null, "longer than 12");
+  assert.strictEqual(suggest("r_fullscreen_gamma", "3.0").value, "3.0");
+  assert.strictEqual(suggest("r_fullscreen_gamma", "9"), null, "outside Valve's range");
+  assert.strictEqual(suggest("r_fullscreen_gamma", "high"), null);
+  assert.strictEqual(suggest("r_farz", "9000"), null, "a cheat-flagged key was offered");
+  assert.strictEqual(suggest("sv_pvs_max_distance", "9999"), null, "a server variable was offered");
+  assert.strictEqual(suggest("citadel_hideout_enable_testing_tools", "false"), null, "a switch that is off was offered");
+  assert.strictEqual(suggest("citadel_trooper_glow_disabled", "1"), null, "true/false took a number");
+  assert.strictEqual(suggest("citadel_trooper_glow_disabled", "false").value, "false");
+  assert.strictEqual(suggest("not_in_this_config", "1"), null);
+});
+
+check("a suggested value stays out of gameinfo.gi until the visitor applies it", () => {
+  const link = { p: { i: config.id, e: { panorama_temp_comp_layer_min_dimension: "256" } } };
+  const res = G.cleanLink(JSON.parse(JSON.stringify(link)), { convars, commands, tabs: ALL_TABS, config });
+  const st = plainCopy(res.state);
+  assert.deepStrictEqual(st.p.e, {});
+  assert.strictEqual(st.p.suggest.length, 1);
+  const options = (edits, typed) => ({
+    optIns: config.optIns.filter((o) => o.on).map((o) => o.key),
+    engine: true,
+    edits: plainCopy(G.cleanEdits(convars, commands, values, edits, typed).edits)
+  });
+  const line = (text) => /panorama_temp_comp_layer_min_dimension\s+"(\d+)"/.exec(text)[1];
+  // Before: even if the value were in the edits, it came from the link and is not written.
+  const before = P.applyText(stock, config, options({ panorama_temp_comp_layer_min_dimension: "256" }, Object.create(null))).text;
+  assert.strictEqual(line(before), "128");
+  // Applied by the visitor: now it is theirs.
+  const typed = Object.create(null);
+  typed.panorama_temp_comp_layer_min_dimension = true;
+  const after = P.applyText(stock, config, options({ panorama_temp_comp_layer_min_dimension: st.p.suggest[0].value }, typed)).text;
+  assert.strictEqual(line(after), "256");
 });
 
 check("the gameinfo.gi a hostile build makes holds none of it", () => {
   // As the page writes the file: every edit checked again (none of these was typed on the page).
-  const edits = JSON.parse(JSON.stringify({ citadel_camera_hero_fov: "85" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
+  const edits = JSON.parse(JSON.stringify({ sensitivity: "1.5" }).replace("}", "," + JSON.stringify(hostileEdits).slice(1)));
   assert.ok(Object.prototype.hasOwnProperty.call(edits, "__proto__"));
   const clean = G.cleanEdits(convars, commands, values, edits, Object.create(null));
   const options = { optIns: config.optIns.filter((o) => o.on).map((o) => o.key), engine: true, edits: plainCopy(clean.edits) };
@@ -205,7 +243,7 @@ check("the gameinfo.gi a hostile build makes holds none of it", () => {
   }
   const ownLine = new RegExp("^\\s*" + own[0] + "\\s+\"([^\"]*)\"", "m").exec(text);
   assert.ok(!ownLine || ownLine[1] === own[1], own[0] + " changed: " + (ownLine && ownLine[1]));
-  assert.ok(/citadel_camera_hero_fov\s+"85"/.test(text));
+  assert.ok(/sensitivity\s+"1.5"/.test(text));
   assert.ok(!/sv_pvs_max_distance\s+"9999"/.test(text), "a server variable changed");
 });
 
