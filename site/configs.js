@@ -5,8 +5,9 @@
   "use strict";
 
   var root = document.querySelector(".cb");
-  if (!root || !window.SigilPatch) return;
+  if (!root || !window.SigilPatch || !window.SigilGuard) return;
   var P = window.SigilPatch;
+  var G = window.SigilGuard;
   var X = window.SigilCrosshair;
 
   var SITE = "https://sigilmods.app/deadlock-config";
@@ -15,11 +16,7 @@
 
   // ---------------------------------------------------------------- helpers
 
-  function h(text) {
-    return String(text == null ? "" : text).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
+  function h(text) { return G.escapeHtml(text); }
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -75,7 +72,7 @@
 
   // ---------------------------------------------------------------- data
 
-  var D = { perf: null, convars: {}, crosshairs: [] };
+  var D = { perf: null, convars: {}, commands: {}, crosshairs: [] };
   var stockValues = {};
 
   function fact(key) {
@@ -150,52 +147,64 @@
     return SITE + "#" + (tab || S.tab) + code;
   }
 
+  // A shared link is someone else's text. readHash only takes the tab and the raw build; applyLink
+  // puts it in place once Valve's lists are loaded, through SigilGuard.cleanLink, and remembers what
+  // it dropped so Your build can say so.
+  var pendingLink = null;
+  var linkReport = null;   // { dropped: [text] } once a link was applied
+
   function readHash() {
     var hash = location.hash.replace(/^#/, "");
     var at = hash.indexOf("~");
     var tab = at === -1 ? hash : hash.slice(0, at);
     if (TABS.indexOf(tab) !== -1) S.tab = tab;
-    if (at === -1) return;
+    if (at === -1) return false;
+    var code = hash.slice(at + 1);
+    if (code === lastCode) return false;
+    lastCode = code;
     try {
-      var o = JSON.parse(b64decode(hash.slice(at + 1)));
-      if (o.p && typeof o.p.i === "string") {
-        S.perf.id = o.p.i;
-        S.perf.edits = {};
-        if (o.p.e && typeof o.p.e === "object") Object.keys(o.p.e).forEach(function (k) {
-          var v = String(o.p.e[k]);
-          if (P.isValidEdit(k, v)) S.perf.edits[k] = v;
-        });
-        S.perf.off = Array.isArray(o.p.f) ? o.p.f.map(String) : [];
-        S.perf.on = Array.isArray(o.p.n) ? o.p.n.map(String) : [];
-        S.perf.engine = o.p.g !== 0;
-        S.perf.video = Number(o.p.v) || 0;
-      }
-      if (X && o.x && typeof o.x === "object") S.xh = X.clamp(X.normalize(Object.assign({}, X.DEFAULTS, o.x)));
-      // A shared link is someone else's text: only plain names and values get into a file.
-      if (Array.isArray(o.b)) S.binds = o.b.filter(function (b) {
-        return Array.isArray(b) && safeBindKey(String(b[0])) && safeCommand(String(b[1]));
-      }).map(function (b) { return [String(b[0]), String(b[1])]; }).slice(0, 64);
-      if (o.s && typeof o.s === "object") Object.keys(o.s).forEach(function (k) {
-        var v = String(o.s[k]);
-        if (/^[A-Za-z_][A-Za-z0-9_.]{0,127}$/.test(k) && safeValue(v)) S.set[k] = v;
-      });
-      if (o.l && typeof o.l === "object") {
-        S.launch = {};
-        ["novid", "high", "console", "nojoy"].forEach(function (k) { if (o.l[k] === true) S.launch[k] = true; });
-        if (["dx11", "vulkan"].indexOf(o.l.api) !== -1) S.launch.api = o.l.api;
-        if (["fullscreen", "windowed", "borderless"].indexOf(o.l.mode) !== -1) S.launch.mode = o.l.mode;
-        ["w", "h", "refresh"].forEach(function (k) { if (/^\d{1,5}$/.test(String(o.l[k] || ""))) S.launch[k] = String(o.l[k]); });
-      }
+      var o = JSON.parse(b64decode(code));
+      if (!o || typeof o !== "object") throw new Error("not a build");
+      pendingLink = o;
+      // The config the link names can be shown before the lists arrive; it changes no file.
+      if (o.p && typeof o.p.i === "string") S.perf.id = o.p.i;
+      return true;
     } catch (_) {
       say("That build link could not be read. Starting from the defaults.");
+      return false;
     }
   }
+  var lastCode = null;
+  var dataReady = false;
 
-  // Values and commands that stay one line in a cfg file: no quotes, line breaks, comments or
-  // control characters. A value may not chain a second command either.
-  function safeValue(v) { return v.length <= 64 && !/["\r\n;]|\/\/|[\u0000-\u001f\u007f]/.test(v); }
-  function safeCommand(v) { return v.length > 0 && v.length <= 200 && !/["\r\n]|\/\/|[\u0000-\u001f\u007f]/.test(v); }
-  function safeBindKey(k) { return /^[A-Za-z0-9_]{1,16}$/.test(k); }
+  function applyLink() {
+    if (!pendingLink || !D.perf) return;
+    var o = pendingLink;
+    pendingLink = null;
+    var id = o.p && typeof o.p.i === "string" ? o.p.i : S.perf.id;
+    var config = configById(id);
+    var configKeys = {};
+    if (config) {
+      config.convars.forEach(function (kv) { configKeys[kv[0]] = true; });
+      config.optIns.forEach(function (opt) { configKeys[opt.key] = true; });
+    }
+    var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: TABS, configKeys: configKeys });
+    var st = res.state;
+    S.perf = { id: S.perf.id, edits: {}, off: [], on: [], engine: true, video: 0 };
+    if (st.p) {
+      S.perf.id = configById(st.p.i) || linkOnlyById(st.p.i) ? st.p.i : D.perf.defaultId;
+      S.perf.edits = st.p.e || {};
+      S.perf.off = st.p.f || [];
+      S.perf.on = st.p.n || [];
+      S.perf.engine = st.p.g !== 0;
+      S.perf.video = st.p.v || 0;
+    }
+    if (X) S.xh = st.x ? X.clamp(X.normalize(Object.assign({}, X.DEFAULTS, st.x))) : X.normalize(X.DEFAULTS);
+    S.binds = st.b || [];
+    S.set = st.s || {};
+    S.launch = st.l || {};
+    linkReport = { dropped: res.dropped };
+  }
 
   var writing = 0;
   function writeHash() {
@@ -203,6 +212,8 @@
     writing = setTimeout(function () {
       var link = shareLink();
       var hash = link.slice(link.indexOf("#"));
+      var at = hash.indexOf("~");
+      lastCode = at === -1 ? null : hash.slice(at + 1);
       if (location.hash !== hash) history.replaceState(null, "", hash);
     }, 150);
   }
@@ -898,17 +909,9 @@
     return X.FIELDS.some(function (f) { return S.xh[f[0]] !== X.DEFAULTS[f[0]]; });
   }
 
+  // Settings and binds, checked again as they are written (SigilGuard.autoexecLines).
   function ourLines() {
-    var lines = [];
-    Object.keys(S.set).forEach(function (k) {
-      var v = S.set[k];
-      if (!safeValue(v)) return;
-      lines.push(k + " " + (/[\s;]/.test(v) || v === "" ? '"' + v + '"' : v));
-    });
-    S.binds.forEach(function (b) {
-      if (safeBindKey(b[0]) && safeCommand(b[1])) lines.push('bind "' + b[0] + '" "' + b[1] + '"');
-    });
-    return lines;
+    return G.autoexecLines(D.convars, D.commands, S.set, S.binds);
   }
 
   function creditLines() {
@@ -963,21 +966,7 @@
     return lines.join("\n");
   }
 
-  function launchText() {
-    var l = S.launch, parts = [];
-    if (l.novid) parts.push("-novid");
-    if (l.high) parts.push("-high");
-    if (l.api === "dx11") parts.push("-dx11");
-    if (l.api === "vulkan") parts.push("-vulkan");
-    if (l.mode === "fullscreen") parts.push("-fullscreen");
-    if (l.mode === "windowed") parts.push("-windowed");
-    if (l.mode === "borderless") parts.push("-windowed", "-noborder");
-    if (l.w && l.h) parts.push("-w " + l.w, "-h " + l.h);
-    if (l.refresh) parts.push("-refresh " + l.refresh);
-    if (l.console) parts.push("-console");
-    if (l.nojoy) parts.push("-nojoy");
-    return parts.join(" ");
-  }
+  function launchText() { return G.launchLine(S.launch); }
 
   function renderBuild() {
     if (!buildMount || !D.perf) return;
@@ -1066,6 +1055,51 @@
       '<p class="cb-file__fine">Sigil applies the same config, keeps your edits, puts it back after game updates and turns it off with one press.</p>' +
       '<p class="cb-acts"><a class="textlink" href="#get-sigil">Get Sigil</a></p></section>');
     buildMount.innerHTML = out.join("");
+    if (linkReport) buildMount.insertBefore(linkSection(), buildMount.firstChild);
+  }
+
+  // A build that came from someone's link: every line it adds to a file, and what was dropped,
+  // before anything is downloaded. Built with textContent only.
+  function linkSection() {
+    var sec = document.createElement("section");
+    sec.className = "cb-file cb-link-report";
+    var title = document.createElement("h3");
+    title.className = "cb-file__name cb-link-report__title";
+    title.textContent = "Loaded from a shared link";
+    sec.appendChild(title);
+    var lines = [];
+    var c = currentConfig();
+    if (c) lines.push("gameinfo.gi: " + c.name + (S.perf.engine ? "" : ", engine edits off"));
+    Object.keys(S.perf.edits).sort().forEach(function (k) { lines.push("gameinfo.gi: " + k + ' "' + S.perf.edits[k] + '"'); });
+    ourLines().forEach(function (l) { lines.push("autoexec.cfg: " + l); });
+    if (xhChanged()) X.commands(S.xh).forEach(function (l) { lines.push("autoexec.cfg: " + l); });
+    var launch = launchText();
+    if (launch) lines.push("Launch options: " + launch);
+    var p = document.createElement("p");
+    p.className = "cb-file__fine";
+    p.textContent = "Check what it writes before you download:";
+    sec.appendChild(p);
+    var pre = document.createElement("pre");
+    pre.className = "cb-pre cb-link-report__lines";
+    var code = document.createElement("code");
+    code.textContent = lines.join("\n");
+    pre.appendChild(code);
+    sec.appendChild(pre);
+    if (linkReport.dropped.length) {
+      var d = document.createElement("p");
+      d.className = "cb-file__status is-bad";
+      d.textContent = "Left out, because the game does not take them from a player or they could run other commands:";
+      sec.appendChild(d);
+      var ul = document.createElement("ul");
+      ul.className = "cb-list";
+      linkReport.dropped.slice(0, 40).forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = t.length > 120 ? t.slice(0, 120) + "..." : t;
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+    }
+    return sec;
   }
 
   function dropHtml(kind, file, label, accept) {
@@ -1170,9 +1204,7 @@
     plural: plural,
     changed: changed,
     creditLines: function () { return creditLines(); },
-    safeValue: safeValue,
-    safeCommand: safeCommand,
-    safeBindKey: safeBindKey
+    guard: G
   };
 
   // ---------------------------------------------------------------- start
@@ -1207,23 +1239,30 @@
       if (xhMount && X) { wireXh(); renderXh(); }
       wireBuild();
       renderBuild();
-      return load("/data/configs/convars.json");
-    }).then(function (cv) {
-      D.convars = cv.convars || {};
-      var c = currentConfig();
-      if (c) refreshTable();
+      return Promise.all([load("/data/configs/convars.json"), load("/data/configs/commands.json")]);
+    }).then(function (lists) {
+      D.convars = lists[0].convars || {};
+      D.commands = lists[1].commands || {};
+      dataReady = true;
+      if (pendingLink) {
+        applyLink();
+        renderPerf();
+        if (xhMount && X) renderXh();
+        writeHash();
+      } else if (currentConfig()) refreshTable();
       modulesReady = true;
       Object.keys(modules).forEach(mountModule);
+      renderBuild();
     }).catch(function () {
       say("The config data did not load. Reload the page to try again.");
     });
     window.addEventListener("hashchange", function () {
-      var before = JSON.stringify(shareState());
-      readHash();
-      if (JSON.stringify(shareState()) !== before) {
+      if (readHash() && dataReady) {
+        applyLink();
         renderPerf();
-        if (xhMount) renderXh();
+        if (xhMount && X) renderXh();
         if (modulesReady) Object.keys(modules).forEach(mountModule);
+        renderBuild();
       }
       showTab(S.tab);
     });

@@ -242,6 +242,9 @@ button.btn--small { font-size: var(--size-fine); }
 .cb-file__status.is-bad { color: oklch(0.78 0.12 30); }
 .cb-file__fine { font-size: 0.8125rem; color: var(--muted); }
 .cb-acts { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.cb-link-report { border: 1px solid oklch(0.8 0.1 70 / 0.5); padding: 12px; margin-bottom: 8px; }
+.cb-link-report__title { font-family: inherit; color: oklch(0.85 0.1 70); }
+.cb-link-report__lines { max-height: 220px; overflow-y: auto; }
 .cb-sigil { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .cb-sigil .cb-file__name { font-family: inherit; }
 .cb-sigil .textlink { font-size: var(--size-fine); min-height: 36px; display: inline-flex; align-items: center; }

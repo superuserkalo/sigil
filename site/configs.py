@@ -121,7 +121,6 @@ def build_page(page, pages, b):
         )
 
     body_md = page["body"]
-    body_html = b["md_to_html"](body_md)
     by_slug = {p["slug"]: p for p in pages}
     related = [by_slug[s] for s in page["related"] if s in by_slug]
     rel_html = "".join(
@@ -129,7 +128,6 @@ def build_page(page, pages, b):
     )
     lede = body_md.strip().split("\n\n", 1)[0]
     rest_html = b["md_to_html"](body_md.strip().split("\n\n", 1)[1])
-    del body_html
 
     head = b["head"](page["title"], page["description"], "/" + slug, f"/{slug}.md", jsonld)
     head = head.replace(
@@ -137,7 +135,7 @@ def build_page(page, pages, b):
         '<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/configs.css">',
     ).replace(
         "</head>",
-        '<script defer src="/configs-patch.js"></script>\n'
+        '<script defer src="/configs-patch.js"></script>\n<script defer src="/configs-guard.js"></script>\n'
         + ('<script defer src="/configs-crosshair.js"></script>\n' if "crosshair" in BUILT else "")
         + '<script defer src="/configs.js"></script>\n'
         + "".join(f'<script defer src="/{name}"></script>\n' for name in _tab_scripts())
