@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-08-18-5757",
+ "build": 5757,
+ "previous_build": 5747,
+ "date": "2025-08-18",
+ "time": "2025-08-18T23:51:41Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5ecd30a074ca44cac50ee00951cbeb8f2c2d36c3",
+  "previous_commit": "04fc45ebd4ec67f38eacd0ec04d988fb4882c4b6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/04fc45ebd4ec...5ecd30a074ca"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.786,"new":0.77,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.786 to 0.77"},
+ {"id":"drifter-ecritdamagebonusscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":0.6,"new":0.55,"unit":"x","direction":"nerf","notes":"no_notes","text":"Drifter: Headshot damage bonus 0.6x to 0.55x"}
+ ]
+}

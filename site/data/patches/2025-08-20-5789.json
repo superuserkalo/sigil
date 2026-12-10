@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "id": "2025-08-20-5789",
+ "build": 5789,
+ "previous_build": 5777,
+ "date": "2025-08-20",
+ "time": "2025-08-20T21:02:29Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a1084d7a977f0fc9d157d43d11a2ccb301213d73",
+  "previous_commit": "d8d5f3ecd95d257e8fec3d6d9575d6339e4ddd6a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d8d5f3ecd95d...a1084d7a977f"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 15,
+  "buffs": 8,
+  "nerfs": 1,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-weapon-added-2","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_melee_punkgoat","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
+ {"id":"billy-blasted-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Blasted: New ability"},
+ {"id":"billy-rising-ram-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Rising Ram: New ability"},
+ {"id":"billy-chain-gang-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Chain Gang: New ability"},
+ {"id":"billy-bashdown-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Bashdown: New ability"},
+ {"id":"billy-eairdashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Air dash duration 0.45s to 0.47s"},
+ {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.17,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.17 to 0.16"},
+ {"id":"billy-egrounddashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Dash duration 0.65s to 0.68s"},
+ {"id":"billy-weapon-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
+ {"id":"drifter-eairdashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Air dash duration 0.45s to 0.47s"},
+ {"id":"drifter-egrounddashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Dash duration 0.65s to 0.68s"},
+ {"id":"paige-eairdashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Air dash duration 0.45s to 0.47s"},
+ {"id":"paige-egrounddashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Dash duration 0.65s to 0.68s"},
+ {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Air dash duration 0.45s to 0.47s"},
+ {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Dash duration 0.65s to 0.68s"}
+ ]
+}

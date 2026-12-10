@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "id": "2025-08-01-5715",
+ "build": 5715,
+ "previous_build": 5714,
+ "date": "2025-08-01",
+ "time": "2025-08-01T18:48:49Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7b17732268da3784925f699f4dca2c40bee59f43",
+  "previous_commit": "f3ec563e0a0ddda4d9c8ed1164be2d34c3181c65",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f3ec563e0a0d...7b17732268da"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 4,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"tankbuster-abilitychargeuptime","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityChargeUpTime","label":"Charge-Up Time","kind":"changed","old":12,"new":14,"unit":"s","notes":"no_notes","text":"Tankbuster: Charge-Up Time 12s to 14s"},
+ {"id":"tankbuster-abilitycooldown","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":12,"new":14,"unit":"s","direction":"nerf","notes":"no_notes","text":"Tankbuster: Cooldown 12s to 14s"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[0]","label":"Rejuv: rejuvinator rebirth duration 1","kind":"changed","old":420,"new":300,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 1 420 to 300"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[1]","label":"Rejuv: rejuvinator rebirth duration 2","kind":"changed","old":420,"new":300,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 2 420 to 300"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[2]","label":"Rejuv: rejuvinator rebirth duration 3","kind":"changed","old":420,"new":300,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 3 420 to 300"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-22-5824",
+ "build": 5824,
+ "previous_build": 5818,
+ "date": "2025-08-22",
+ "time": "2025-08-23T01:00:50Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "360a77ee3816c5257afaec68156b9feb33facc61",
+  "previous_commit": "76a4810547135f866c2e9ff7f8752210568b9834",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/76a481054713...360a77ee3816"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-esprintspeed","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2,"new":4,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Paige: Sprint speed 2m/s to 4m/s"}
+ ]
+}

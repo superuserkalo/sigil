@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-30-6827",
+ "build": 6827,
+ "previous_build": 6826,
+ "date": "2026-10-30",
+ "time": "2026-10-30T21:05:11Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "319b4b8a190e78c66bc80d75997ee909433a73d3",
+  "previous_commit": "fd21313e755aaac0a1625e0851b8d5c3f03ff46d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fd21313e755a...319b4b8a190e"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"healing-nova-totalhealthregen","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:TotalHealthRegen","label":"Total HP Regen spirit scaling","kind":"changed","old":1.2,"new":1.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Healing Nova: Total HP Regen spirit scaling 1.2 to 1.1"}
+ ]
+}

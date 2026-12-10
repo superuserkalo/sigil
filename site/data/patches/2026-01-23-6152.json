@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-01-23-6152",
+ "build": 6152,
+ "previous_build": 6146,
+ "date": "2026-01-23",
+ "time": "2026-01-24T03:58:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "651651d367edb4869f942e38208f8a71eb7135ef",
+  "previous_commit": "fc33d91e4d8964ac110bbe31664dffc09648fe50",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc33d91e4d89...651651d367ed"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mirage-fire-scarabs-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 0s to 40s"},
+ {"id":"mirage-fire-scarabs-1-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-15,"unit":"s","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown (upgrade 1) none to -15s"}
+ ]
+}

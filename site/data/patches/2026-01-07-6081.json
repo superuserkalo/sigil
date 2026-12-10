@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-01-07-6081",
+ "build": 6081,
+ "previous_build": 6072,
+ "date": "2026-01-07",
+ "time": "2026-01-08T03:37:25Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c26a5bdb9cd19df66623a58fe253abdc5be1b0cd",
+  "previous_commit": "f34d203300ef8d344169a65ca0b5ae52473cbd72",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f34d203300ef...c26a5bdb9cd1"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"sinclair-vexing-bolt-m-abilitybehaviorsbits-citadel-ability-behavior-target-through-walls","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TARGET_THROUGH_WALLS","label":"Behaviour flag: target through walls","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Sinclair, Vexing Bolt: Behaviour flag: target through walls on to off"}
+ ]
+}

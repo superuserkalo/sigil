@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2024-08-18-5086",
+ "build": 5086,
+ "previous_build": 5085,
+ "date": "2024-08-18",
+ "time": "2024-08-19T05:46:11Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "bb59e31a8bdcb6894a46a44bcd019240813e3fc9",
+  "previous_commit": "0d12eb889e130292cd3ee0a04c6b851813decfcd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0d12eb889e13...bb59e31a8bdc"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"restorative-locket-abilitycooldown","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":24,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Cooldown 24s to 28s"},
+ {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealPerStack","label":"Heal Per Stack","kind":"changed","old":40,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Heal Per Stack 40 to 35"},
+ {"id":"restorative-locket-techresist","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Spirit Resist 10% to 8%"}
+ ]
+}

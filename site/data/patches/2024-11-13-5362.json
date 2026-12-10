@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "2024-11-13-5362",
+ "build": 5362,
+ "previous_build": 5355,
+ "date": "2024-11-13",
+ "time": "2024-11-14T01:10:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "10fd3e2a5d058bc82054cc64b0e00358cf458b87",
+  "previous_commit": "4c439e2551ac50af8a665ad1aaed33135f717b22",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4c439e2551ac...10fd3e2a5d05"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 11,
+  "buffs": 1,
+  "nerfs": 10,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 0
+ },
+ "changes": [
+ {"id":"haze-bullet-dance-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:WeaponDamageBonus","label":"Weapon Damage","kind":"changed","old":2,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage 2 to 5"},
+ {"id":"paradox-time-wall-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":7,"new":6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Time Wall: Duration 7s to 6s"},
+ {"id":"paradox-time-wall-timescaleduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:TimeScaleDuration","label":"Time Stop Duration","kind":"changed","old":0.7,"new":0.6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Time Wall: Time Stop Duration 0.7s to 0.6s"},
+ {"id":"vindicta-assassinate-damage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:Damage","label":"Damage","kind":"changed","old":140,"new":130,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Damage 140 to 130"},
+ {"id":"vindicta-assassinate-damage-2","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.04832,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Damage spirit scaling 1.0483 to 1"},
+ {"id":"vindicta-assassinate-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","kind":"changed","old":145,"new":135,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage 145 to 135"},
+ {"id":"vindicta-assassinate-lowhealthenemydamagebonus-2","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"scale:LowHealthEnemyDamageBonus","label":"Max Bonus Damage spirit scaling","kind":"changed","old":1.57248,"new":1.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage spirit scaling 1.5725 to 1.5"},
+ {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":50,"new":45,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 50% to 45%"},
+ {"id":"yamato-shadow-transformation-abilityduration","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":5.5,"new":5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Duration 5.5s to 5s"},
+ {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","old":25,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 25% to 20%"},
+ {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":50,"new":45,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 50% to 45%"}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2024-09-17-5169",
+ "build": 5169,
+ "previous_build": 5165,
+ "date": "2024-09-17",
+ "time": "2024-09-17T23:09:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b8908ead123a2ccaa0a9c247cc71bde776e56a9a",
+  "previous_commit": "b20b5e74067ee171216be5a5b2a064c40b7e4c3c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b20b5e74067e...b8908ead123a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 4,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 3
+ },
+ "changes": [
+ {"id":"wraith-card-trick-abilitycooldown","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.75,"new":0.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Wraith, Card Trick: Cooldown 0.75s to 0.5s"},
+ {"id":"majestic-leap-disabled-interuptcooldown","group":"items","entity":"upgrade_rocket_boots","entity_name":"Majestic Leap - Disabled","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:InteruptCooldown","label":"Interupt cooldown","kind":"changed","old":4.25,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Majestic Leap - Disabled: Interupt cooldown 4.25 to 4"},
+ {"id":"tesla-bullets-abilitycooldown","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.65,"new":0.4,"unit":"s","direction":"buff","notes":"no_notes","text":"Tesla Bullets: Cooldown 0.65s to 0.4s"},
+ {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":1.75,"new":1.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Torment Pulse: Cooldown 1.75s to 1.5s"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-10-06-5940",
+ "build": 5940,
+ "previous_build": 5936,
+ "date": "2025-10-06",
+ "time": "2025-10-07T00:33:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b6cc3e9943927a8c8935a115c6e9e703ed35a376",
+  "previous_commit": "e799b944c7f675eea852bab821c50ab125b1012c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e799b944c7f6...b6cc3e994392"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-stalker-s-mark-m-flbulletspeed","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","old":3500,"new":3900,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter, Stalker's Mark: Bullet speed 3500 to 3900"}
+ ]
+}

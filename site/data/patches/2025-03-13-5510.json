@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "id": "2025-03-13-5510",
+ "build": 5510,
+ "previous_build": 5497,
+ "date": "2025-03-13",
+ "time": "2025-03-13T18:44:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e8851f08f4b24f33836ef2d9e975e89b3976f3cd",
+  "previous_commit": "07b63d18f279e4d2dd1eacc7b2d70cf03da40f9d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/07b63d18f279...e8851f08f4b2"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 22,
+  "buffs": 0,
+  "nerfs": 4,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 1
+ },
+ "changes": [
+ {"id":"haze-bullet-dance-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:SpiritDamage","label":"Spirit Damage","kind":"changed","old":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage 6 to none"},
+ {"id":"haze-bullet-dance-spiritdamage-2","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"scale:SpiritDamage","label":"Spirit Damage spirit scaling","kind":"changed","old":0.1,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage spirit scaling 0.1 to none"},
+ {"id":"haze-bullet-dance-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:WeaponDamageBonus","label":"Weapon Damage","kind":"changed","new":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage none to 6"},
+ {"id":"haze-bullet-dance-1-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:SpiritDamage","label":"Spirit Damage","tier":1,"kind":"changed","old":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage (upgrade 1) 6 to none"},
+ {"id":"haze-bullet-dance-1-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:WeaponDamageBonus","label":"Weapon Damage","tier":1,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage (upgrade 1) none to 4"},
+ {"id":"holliday-bounce-pad-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":41,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Cooldown 37s to 41s"},
+ {"id":"holliday-bounce-pad-1-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-10,"unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad: Cooldown (upgrade 1) none to -10s"},
+ {"id":"holliday-bounce-pad-1-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:SpeedOnLand","label":"Speed on land","tier":1,"kind":"changed","old":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land (upgrade 1) 4 to none"},
+ {"id":"holliday-bounce-pad-2-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLand","label":"Speed on land","tier":2,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land (upgrade 2) none to 4"},
+ {"id":"holliday-bounce-pad-2-speedonlandduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLandDuration","label":"Speed on land duration","tier":2,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land duration (upgrade 2) none to 4"},
+ {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"kind":"changed","old":80,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 2) 80 to none"},
+ {"id":"holliday-bounce-pad-2-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":2,"kind":"changed","old":1.04832,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling (upgrade 2) 1.0483 to none"},
+ {"id":"holliday-bounce-pad-3-stompstunduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompStunDuration","label":"Duration","tier":3,"kind":"changed","old":1,"unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad: Duration (upgrade 3) 1s to none"},
+ {"id":"holliday-bounce-pad-3-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage","label":"Stomp Damage","tier":3,"kind":"changed","new":80,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 3) none to 80"},
+ {"id":"holliday-bounce-pad-3-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":3,"kind":"changed","new":0.346,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling (upgrade 3) none to 0.346"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 120 to 100"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:Damage","label":"Damage","kind":"changed","old":30,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage 30 to 20"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndScale","label":"Damage at falloff end","kind":"changed","new":0.3,"unit":"x","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff end none to 0.3x"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartScale","label":"Damage at falloff start","kind":"changed","new":1,"unit":"x","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff start none to 1x"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","new":2400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff end range none to 2400"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","new":1000,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff start range none to 1000"},
+ {"id":"cold-front-npcdamagemult","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:NPCDamageMult","label":"NPC damage mult","kind":"changed","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Cold Front: NPC damage mult 2 to 1"}
+ ]
+}

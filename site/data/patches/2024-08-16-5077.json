@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-08-16-5077",
+ "build": 5077,
+ "previous_build": 5075,
+ "date": "2024-08-16",
+ "time": "2024-08-17T02:03:22Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "eedbafee24715f491ce5a138f6ba7ee7821e64dd",
+  "previous_commit": "3cc52a918374a4090495b336cc1393c275a39eca",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3cc52a918374...eedbafee2471"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"magic-carpet-abilitycastdelay","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","old":0,"new":0.2,"unit":"s","notes":"no_notes","text":"Magic Carpet: Cast Delay 0s to 0.2s"}
+ ]
+}

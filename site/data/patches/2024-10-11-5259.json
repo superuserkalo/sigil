@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "2024-10-11-5259",
+ "build": 5259,
+ "previous_build": 5258,
+ "date": "2024-10-11",
+ "time": "2024-10-11T23:55:58Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d45add6ae752e480547a43925738de8435003047",
+  "previous_commit": "dcb77dae709ca588408cfea3eb378c0fff80802c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dcb77dae709c...d45add6ae752"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 8,
+  "buffs": 2,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 1
+ },
+ "changes": [
+ {"id":"bebop-hyper-beam-abilitychanneltime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityChannelTime","label":"Channel Duration","kind":"changed","old":10,"new":11,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Hyper Beam: Channel Duration 10s to 11s"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","old":4,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 4 to 3"},
+ {"id":"bebop-sticky-bomb-bonusmaxstacks","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusMaxStacks","label":"Bonus max stacks","kind":"changed","old":15,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus max stacks 15 to none"},
+ {"id":"grey-talon-guided-owl-m-abilitybehaviorsbits-citadel-ability-behavior-require-ability-butt","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","label":"Behaviour flag: require ability button to cancel","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Guided Owl: Behaviour flag: require ability button to cancel on to off"},
+ {"id":"vindicta-emaxmovespeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":8.3,"new":9,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Vindicta: Move speed 8.3m/s to 9m/s"},
+ {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0,"new":1.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Cooldown 0s to 1.5s"},
+ {"id":"torment-pulse-damagepulseamount","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DamagePulseAmount","label":"Pulse Damage spirit scaling","kind":"changed","old":0.33,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage spirit scaling 0.33 to 0.3"},
+ {"id":"torment-pulse-pulserate","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:PulseRate","label":"Pulse rate","kind":"changed","old":1.5,"unit":"","notes":"no_notes","text":"Torment Pulse: Pulse rate 1.5 to none"}
+ ]
+}

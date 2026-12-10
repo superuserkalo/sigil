@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "id": "2026-02-02-6224",
+ "build": 6224,
+ "previous_build": 6217,
+ "date": "2026-02-02",
+ "time": "2026-02-02T22:00:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "22da51e0aafdad55fb6e41b7a9dba33ba3603715",
+  "previous_commit": "f1dc2b11a63155bdbdb8f54ff93e4706420595e8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f1dc2b11a631...22da51e0aafd"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 21,
+  "buffs": 2,
+  "nerfs": 1,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 11,
+  "items": 0
+ },
+ "changes": [
+ {"id":"dynamo-quantum-entanglement-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_void_sphere","section_name":"Quantum Entanglement","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Dynamo, Quantum Entanglement: Behaviour flag: deploy object on to off"},
+ {"id":"graves-borrowed-decree-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Graves, Borrowed Decree: Behaviour flag: deploy object on to off"},
+ {"id":"graves-grasping-hands-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Graves, Grasping Hands: Behaviour flag: deploy object on to off"},
+ {"id":"mcginnis-medicinal-specter-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"McGinnis, Medicinal Specter: Behaviour flag: deploy object on to off"},
+ {"id":"mcginnis-mini-turret-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"McGinnis, Mini Turret: Behaviour flag: deploy object on to off"},
+ {"id":"mina-sanguine-retreat-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mina, Sanguine Retreat: Behaviour flag: deploy object on to off"},
+ {"id":"paradox-time-wall-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Time Wall: Behaviour flag: deploy object on to off"},
+ {"id":"silver-melee-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_melee_werewolf","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Melee: New ability"},
+ {"id":"silver-boot-kick-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Boot Kick: New ability"},
+ {"id":"silver-entangling-bola-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Entangling Bola: New ability"},
+ {"id":"silver-lycan-curse-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Lycan Curse: New ability"},
+ {"id":"silver-slam-fire-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Slam Fire: New ability"},
+ {"id":"silver-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.134,"new":0.1206,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver: Bullet damage per boon 0.134 to 0.1206"},
+ {"id":"silver-weapon-added","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Silver, Weapon: New ability"},
+ {"id":"sinclair-rabbit-hex-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Sinclair, Rabbit Hex: Behaviour flag: deploy object on to off"},
+ {"id":"sinclair-spectral-assistant-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Sinclair, Spectral Assistant: Behaviour flag: deploy object on to off"},
+ {"id":"the-doorman-doorway-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"The Doorman, Doorway: Behaviour flag: deploy object on to off"},
+ {"id":"venator-eheavymeleedamage","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"stat:EHeavyMeleeDamage","label":"Heavy melee damage","kind":"changed","old":116,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Venator: Heavy melee damage 116 to 125"},
+ {"id":"venator-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":1.58,"new":1.7,"unit":"","direction":"buff","notes":"no_notes","text":"Venator: Melee damage per boon 1.58 to 1.7"},
+ {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: deploy object on to off"},
+ {"id":"wraith-project-mind-m-abilitybehaviorsbits-citadel-ability-behavior-deploy-object","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_projectmind","section_name":"Project Mind","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DEPLOY_OBJECT","label":"Behaviour flag: deploy object","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Wraith, Project Mind: Behaviour flag: deploy object on to off"}
+ ]
+}

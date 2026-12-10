@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-09-08-5909",
+ "build": 5909,
+ "previous_build": 5908,
+ "date": "2025-09-08",
+ "time": "2025-09-08T17:54:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "995499562bcf86a16daf322c04a8e437ba7eb84d",
+  "previous_commit": "813b14029c7c9c89ff1931ecdd9e904c86f9b877",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/813b14029c7c...995499562bcf"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-conjure-dragon-m-flbulletradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":5,"new":2.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige, Conjure Dragon: Bullet radius 5 to 2.5"}
+ ]
+}

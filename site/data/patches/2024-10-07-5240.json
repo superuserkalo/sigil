@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-10-07-5240",
+ "build": 5240,
+ "previous_build": 5234,
+ "date": "2024-10-07",
+ "time": "2024-10-07T19:44:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1f2a281d02dba19253a3cfdfdf0ec666d8b642ca",
+  "previous_commit": "6b32e004b3d544beba915b9f46b0945573fbf5e2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6b32e004b3d5...1f2a281d02db"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1
+ },
+ "changes": [
+ {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.5,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.5 to 1.2"},
+ {"id":"shadow-weave-ambushbonusfirerate","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AmbushBonusFireRate","label":"Ambush Fire Rate","kind":"changed","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Shadow Weave: Ambush Fire Rate 40% to 30%"}
+ ]
+}

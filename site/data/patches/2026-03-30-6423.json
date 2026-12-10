@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-03-30-6423",
+ "build": 6423,
+ "previous_build": 6415,
+ "date": "2026-03-30",
+ "time": "2026-03-30T22:26:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e37074ab6ece39f24033bb5a1498af7e8975285a",
+  "previous_commit": "8788b221e754eb6756b0ebb9ec7239a6ef5e690d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8788b221e754...e37074ab6ece"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-jar-of-dead-1-healperpickup-eaddtoscale","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:1:HealPerPickup:EAddToScale","label":"Heal On Pickup spirit scaling","tier":1,"kind":"changed","old":1,"new":0.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Heal On Pickup spirit scaling (upgrade 1) 1 to 0.1"}
+ ]
+}

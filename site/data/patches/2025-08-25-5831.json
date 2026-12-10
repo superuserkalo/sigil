@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "2025-08-25-5831",
+ "build": 5831,
+ "previous_build": 5825,
+ "date": "2025-08-25",
+ "time": "2025-08-25T21:01:21Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f7eb08443153f1e6a4a9838765db3af8fe90a9f4",
+  "previous_commit": "561db74893f83dff58faab35df0905d2bd024362",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/561db74893f8...f7eb08443153"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 10,
+  "buffs": 1,
+  "nerfs": 2,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-blasted-lightmeleescalepct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:LightMeleeScalePct","label":"Light melee scale pct","kind":"changed","new":50,"unit":"%","notes":"no_notes","text":"Billy, Blasted: Light melee scale pct none to 50%"},
+ {"id":"billy-chain-gang-ropesnapdistance","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"prop:RopeSnapDistance","label":"Rope snap distance","kind":"changed","old":40,"new":45,"unit":"m","direction":"buff","notes":"no_notes","text":"Billy, Chain Gang: Rope snap distance 40m to 45m"},
+ {"id":"paige-captivating-read-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Captivating Read: New ability"},
+ {"id":"paige-conjure-dragon-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: New ability"},
+ {"id":"paige-defend-and-fight-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Defend and Fight!","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Defend and Fight!: New ability"},
+ {"id":"paige-rallying-charge-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Rallying Charge: New ability"},
+ {"id":"paige-melee-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_melee_bookworm","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Melee: New ability"},
+ {"id":"paige-eheavymeleedamage-2","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EHeavyMeleeDamage","label":"Heavy melee damage","kind":"changed","old":125,"new":120,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Heavy melee damage 125 to 120"},
+ {"id":"paige-eheavymeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"scaling:EHeavyMeleeDamage","label":"Heavy melee damage spirit scaling","kind":"changed","old":0.7,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Heavy melee damage spirit scaling 0.7 to 0.3"},
+ {"id":"paige-weapon-added","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"citadel_weapon_bookworm_set2","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Paige, Weapon: New ability"}
+ ]
+}

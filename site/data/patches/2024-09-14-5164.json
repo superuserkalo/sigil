@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "2024-09-14-5164",
+ "build": 5164,
+ "previous_build": 5151,
+ "date": "2024-09-14",
+ "time": "2024-09-15T04:07:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f55fcf19c28be71d48c4295f665905c24fdb02e0",
+  "previous_commit": "907ad15084df5e59a07c12f3a08bc7a96f499809",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/907ad15084df...f55fcf19c28b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 8,
+  "buffs": 0,
+  "nerfs": 8,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 1
+ },
+ "changes": [
+ {"id":"bebop-hyper-beam-beamendradius","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:BeamEndRadius","label":"Beam end radius","kind":"changed","old":5,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: Beam end radius 5 to 4"},
+ {"id":"bebop-hyper-beam-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":117,"new":130,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: Cooldown 117s to 130s"},
+ {"id":"bebop-hyper-beam-dps","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:DPS","label":"DPS","kind":"changed","old":220,"new":205,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: DPS 220 to 205"},
+ {"id":"bebop-hyper-beam-dps-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","old":3,"new":2.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: DPS spirit scaling 3 to 2.7"},
+ {"id":"bebop-hyper-beam-slowpercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:SlowPercent","label":"Movement Slow","kind":"changed","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: Movement Slow 40% to 30%"},
+ {"id":"bebop-hyper-beam-1-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-38,"new":-30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop, Hyper Beam: Cooldown (upgrade 1) -38s to -30s"},
+ {"id":"mcginnis-medicinal-specter-healradius","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"scale:HealRadius","label":"Heal Radius spirit scaling","kind":"changed","old":0.07,"new":0.05,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Radius spirit scaling 0.07 to 0.05"},
+ {"id":"ammo-scavenger-abilityduration","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":40,"new":35,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Duration 40s to 35s"}
+ ]
+}

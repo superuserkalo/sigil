@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "id": "2025-08-27-5852",
+ "build": 5852,
+ "previous_build": 5839,
+ "date": "2025-08-27",
+ "time": "2025-08-27T21:02:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cb41f56c521488d14109d7b6faf3b7fc88547942",
+  "previous_commit": "8aa28642f286c9740bb3e4def876f399efdd9dc2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8aa28642f286...cb41f56c5214"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 7,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-bloodscent-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Bloodscent: New ability"},
+ {"id":"drifter-melee-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_melee_drifter","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Melee: New ability"},
+ {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":725,"new":750,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter: Max health 725 to 750"},
+ {"id":"drifter-weapon-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Weapon: New ability"},
+ {"id":"drifter-rend-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Rend: New ability"},
+ {"id":"drifter-eternal-night-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Eternal Night: New ability"},
+ {"id":"drifter-stalker-s-mark-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Stalker's Mark: New ability"}
+ ]
+}

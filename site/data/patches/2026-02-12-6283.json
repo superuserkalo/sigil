@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "2026-02-12-6283",
+ "build": 6283,
+ "previous_build": 6281,
+ "date": "2026-02-12",
+ "time": "2026-02-12T22:02:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7c190577fec57a5bf1f3d60b94dca96b68e05a10",
+  "previous_commit": "c66c276b6c7d6bb7640a0106f64355b19f5d787c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c66c276b6c7d...7c190577fec5"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 8,
+  "buffs": 2,
+  "nerfs": 0,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-flawless-advance-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: New ability"},
+ {"id":"apollo-riposte-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Riposte: New ability"},
+ {"id":"apollo-disengaging-sigil-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Disengaging Sigil: New ability"},
+ {"id":"apollo-itani-lo-sahn-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: New ability"},
+ {"id":"apollo-melee-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_melee_fencer","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Melee: New ability"},
+ {"id":"apollo-modifier-value-base-health-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":41,"new":44,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Health per boon 41 to 44"},
+ {"id":"apollo-emaxhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":700,"new":740,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Max health 700 to 740"},
+ {"id":"apollo-weapon-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"citadel_weapon_fencer_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Weapon: New ability"}
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-06-03-6542",
+ "build": 6542,
+ "previous_build": 6541,
+ "date": "2026-06-03",
+ "time": "2026-06-03T18:09:14Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "58cbbc2429e0c9852363d9e56fe2dec7401cb0cc",
+  "previous_commit": "4cac0536588724addc77d7a43cfa57596b58f01d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4cac05365887...58cbbc2429e0"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","old":22,"new":-22,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist 22% to -22%"},
+ {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":30,"new":-30,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist (upgrade 2) 30% to -30%"},
+ {"id":"calico-gloom-bombs-2-meleeresistreduction","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":5,"new":-5,"unit":"%","notes":"no_notes","text":"Calico, Gloom Bombs: Melee Resist (upgrade 2) 5% to -5%"}
+ ]
+}

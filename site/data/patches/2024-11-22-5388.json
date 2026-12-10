@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-11-22-5388",
+ "build": 5388,
+ "previous_build": 5379,
+ "date": "2024-11-22",
+ "time": "2024-11-22T19:07:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "79009d3bff831a1fac1c98a4313f871764c1cacf",
+  "previous_commit": "1790f3c92cac31eb98fc4d3bb76fd8d7ae6d1316",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1790f3c92cac...79009d3bff83"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"soul-shredder-bullets-abilitylifestealpercenthero","group":"items","entity":"upgrade_tech_defense_shredders","entity_name":"Soul Shredder Bullets","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:AbilityLifestealPercentHero","label":"Spirit Lifesteal","kind":"changed","old":20,"new":18,"unit":"%","direction":"nerf","notes":"no_notes","text":"Soul Shredder Bullets: Spirit Lifesteal 20% to 18%"}
+ ]
+}

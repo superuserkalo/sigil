@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-09-12-5138",
+ "build": 5138,
+ "previous_build": 5136,
+ "date": "2024-09-12",
+ "time": "2024-09-13T01:05:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "08f8dbe9b07588b319c40e54b7086c73b2adb3bd",
+  "previous_commit": "3d4e51faa9e5e7afb45eaf4aa2d01466c0f0f709",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3d4e51faa9e5...08f8dbe9b075"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"vindicta-crow-familiar-bulletresistreduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:BulletResistReduction","label":"Bullet Resist Reduction","kind":"changed","old":6,"new":-6,"unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar: Bullet Resist Reduction 6% to -6%"}
+ ]
+}

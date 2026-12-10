@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "2025-05-13-5599",
+ "build": 5599,
+ "previous_build": 5591,
+ "date": "2025-05-13",
+ "time": "2025-05-13T23:20:26Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a0a87b346f8d0961233e78ad2a0c1f11c2c950b6",
+  "previous_commit": "2349f67b22a1f29ea3045573d76c7bdf26e88022",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2349f67b22a1...a0a87b346f8d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 10,
+  "buffs": 7,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 0
+ },
+ "changes": [
+ {"id":"haze-smoke-bomb-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Haze, Smoke Bomb: Charges spirit scaling (upgrade 3) 0.93 to 1"},
+ {"id":"infernus-flame-dash-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash: Charges spirit scaling (upgrade 3) 0.93 to 1"},
+ {"id":"lady-geist-life-drain-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Lady Geist, Life Drain: Charges spirit scaling (upgrade 3) 0.93 to 1"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[0]","label":"Rejuv: player respawn mult 1","kind":"changed","old":0.6,"new":0.5,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 1 0.6 to 0.5"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[1]","label":"Rejuv: player respawn mult 2","kind":"changed","old":0.5,"new":0.4,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 2 0.5 to 0.4"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[2]","label":"Rejuv: player respawn mult 3","kind":"changed","old":0.4,"new":0.3,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 3 0.4 to 0.3"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorbuffduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorBuffDuration","label":"Rejuv: rejuvinator buff duration","kind":"changed","old":180,"new":240,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: rejuvinator buff duration 180 to 240"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[0]","label":"Rejuv: trooper health mult 1","kind":"changed","old":1.7,"new":2.2,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 1 1.7 to 2.2"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[1]","label":"Rejuv: trooper health mult 2","kind":"changed","old":2.2,"new":2.5,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 2 2.2 to 2.5"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[2]","label":"Rejuv: trooper health mult 3","kind":"changed","old":2.5,"new":2.8,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 3 2.5 to 2.8"}
+ ]
+}

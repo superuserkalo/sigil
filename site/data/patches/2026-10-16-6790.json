@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-16-6790",
+ "build": 6790,
+ "previous_build": 6785,
+ "date": "2026-10-16",
+ "time": "2026-10-16T21:01:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9b616d3093a7f3e25e852ec93c9b818c5d2c94ed",
+  "previous_commit": "c9e648071661aaaa794507bb304cf52679eb2a10",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c9e648071661...9b616d3093a7"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"violet-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Violet: New hero"}
+ ]
+}

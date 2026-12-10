@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "id": "2026-10-20-6801",
+ "build": 6801,
+ "previous_build": 6794,
+ "date": "2026-10-20",
+ "time": "2026-10-20T21:02:22Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "37f9aebdc62766aa13748f73309b9b8120549833",
+  "previous_commit": "df1192043fd269aee7edf4dffdfb4cfc03d05f64",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/df1192043fd2...37f9aebdc627"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1
+ },
+ "changes": [
+ {"id":"nurse-harrow-added","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Nurse Harrow: New hero"},
+ {"id":"majestic-leap-velocitypitchscalemax","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:VelocityPitchScaleMax","label":"Velocity pitch scale max","kind":"changed","old":1.8,"unit":"","notes":"no_notes","text":"Majestic Leap: Velocity pitch scale max 1.8 to none"},
+ {"id":"majestic-leap-velocitypitchscalemin","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:VelocityPitchScaleMin","label":"Velocity pitch scale min","kind":"changed","old":0.8,"unit":"","notes":"no_notes","text":"Majestic Leap: Velocity pitch scale min 0.8 to none"},
+ {"id":"majestic-leap-velocityvolscalemax","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:VelocityVolScaleMax","label":"Velocity vol scale max","kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Majestic Leap: Velocity vol scale max 1 to none"},
+ {"id":"majestic-leap-velocityvolscalemin","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:VelocityVolScaleMin","label":"Velocity vol scale min","kind":"changed","old":0.25,"unit":"","notes":"no_notes","text":"Majestic Leap: Velocity vol scale min 0.25 to none"}
+ ]
+}

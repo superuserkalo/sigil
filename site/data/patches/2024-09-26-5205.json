@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-09-26-5205",
+ "build": 5205,
+ "previous_build": 5203,
+ "date": "2024-09-26",
+ "time": "2024-09-27T00:15:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "92960ab13011064d80d81e2f004192536f1b6912",
+  "previous_commit": "b5e187b458bc709494958278be8f872f5c3326ce",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b5e187b458bc...92960ab13011"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","old":0.85176,"new":1.2,"unit":"","direction":"buff","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 0.8518 to 1.2"}
+ ]
+}

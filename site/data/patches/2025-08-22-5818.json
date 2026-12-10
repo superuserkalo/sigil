@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2025-08-22-5818",
+ "build": 5818,
+ "previous_build": 5810,
+ "date": "2025-08-22",
+ "time": "2025-08-22T21:02:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "76a4810547135f866c2e9ff7f8752210568b9834",
+  "previous_commit": "2a04631960faae821bdf2ca6570cd21dc9d49865",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a04631960fa...76a481054713"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 13,
+  "buffs": 1,
+  "nerfs": 6,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.716,"new":0.693,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.716 to 0.693"},
+ {"id":"paige-eheavymeleedamage-2","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EHeavyMeleeDamage","label":"Heavy melee damage","kind":"changed","old":116,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Paige: Heavy melee damage 116 to 125"},
+ {"id":"paige-eheavymeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"scaling:EHeavyMeleeDamage","label":"Heavy melee damage spirit scaling","kind":"changed","old":1,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Heavy melee damage spirit scaling 1 to 0.7"},
+ {"id":"paige-elightmeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","old":50,"new":42,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Light melee damage 50 to 42"},
+ {"id":"paige-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":1.58,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Melee damage per boon 1.58 to 1.2"},
+ {"id":"the-doorman-call-bell-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Call Bell: New ability"},
+ {"id":"the-doorman-doorway-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Doorway: New ability"},
+ {"id":"the-doorman-hotel-guest-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: New ability"},
+ {"id":"the-doorman-luggage-cart-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: New ability"},
+ {"id":"the-doorman-melee-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_melee_doorman","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Melee: New ability"},
+ {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.47,"new":0.43,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Air dash duration 0.47s to 0.43s"},
+ {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.68,"new":0.62,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Dash duration 0.68s to 0.62s"},
+ {"id":"the-doorman-weapon-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Weapon: New ability"}
+ ]
+}

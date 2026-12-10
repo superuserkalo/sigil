@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-06-6757",
+ "build": 6757,
+ "previous_build": 6753,
+ "date": "2026-10-06",
+ "time": "2026-10-06T21:03:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7148202fea070a8cceb1523ee3ca7fc35095f710",
+  "previous_commit": "8c7cf4e192c06837f7c5cb2ab52825ac8900d351",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8c7cf4e192c0...7148202fea07"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"baba-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Baba: New hero"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-06-15-6587",
+ "build": 6587,
+ "previous_build": 6582,
+ "date": "2026-06-15",
+ "time": "2026-06-15T21:41:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "55da8c8f843b5218a2c023b1089a7ea5b2233691",
+  "previous_commit": "d6ae4fc853c84e32bc4f5005920bd79a0de15f2a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d6ae4fc853c8...55da8c8f843b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"holliday-powder-keg-m-abilitybehaviorsbits-citadel-ability-behavior-cast-immediate-on-othe","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAST_IMMEDIATE_ON_OTHER_ABILITY","label":"Behaviour flag: cast immediate on other ability","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Powder Keg: Behaviour flag: cast immediate on other ability off to on"}
+ ]
+}

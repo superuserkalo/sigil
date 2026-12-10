@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "id": "2025-02-11-5491",
+ "build": 5491,
+ "previous_build": 5488,
+ "date": "2025-02-11",
+ "time": "2025-02-12T00:25:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e1cf1b5c6fc6db5c941e7b4f4f1d5f9ccb717b36",
+  "previous_commit": "fe4be09d047654524d8f886d259383957274f94a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fe4be09d0476...e1cf1b5c6fc6"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 18,
+  "buffs": 2,
+  "nerfs": 12,
+  "added": 1,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 3
+ },
+ "changes": [
+ {"id":"calico-leaping-slash-2-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":75,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Leaping Slash: Damage (upgrade 2) 75 to 60"},
+ {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 90s to 100s"},
+ {"id":"calico-return-to-shadows-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","old":50,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Move Speed bonus 50% to 30%"},
+ {"id":"calico-return-to-shadows-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"kind":"changed","new":20,"unit":"%","notes":"no_notes","text":"Calico, Return to Shadows: Move Speed bonus (upgrade 2) none to 20%"},
+ {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"kind":"changed","old":100,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 2) 100 to 80"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-removed","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"entity:removed","label":"Ability removed","kind":"removed","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Ability removed"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-added","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: New ability"},
+ {"id":"the-magnificent-sinclair-audience-participation-abilitycastrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":10,"new":20,"unit":"m","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Cast Range 10m to 20m"},
+ {"id":"the-magnificent-sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":20,"new":10,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy Duration 20s to 10s"},
+ {"id":"the-magnificent-sinclair-audience-participation-copyinternalcooldown","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyInternalCooldown","label":"Copy internal cooldown","kind":"changed","old":1,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy internal cooldown 1 to 0.5"},
+ {"id":"the-magnificent-sinclair-audience-participation-swapbackdelay","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:SwapBackDelay","label":"Swap back delay","kind":"changed","old":0.1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Swap back delay 0.1 to none"},
+ {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":27,"new":23,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 27 to 23"},
+ {"id":"wraith-card-trick-radius","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:Radius","label":"Radius","kind":"changed","old":5,"new":4,"unit":"m","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Radius 5m to 4m"},
+ {"id":"wraith-telekinesis-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:Damage","label":"Damage","kind":"changed","old":175,"new":140,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Telekinesis: Damage 175 to 140"},
+ {"id":"ammo-scavenger-bonushealth","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":40,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Bonus Health 40 to 0"},
+ {"id":"ammo-scavenger-maxstacks","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","old":20,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Max Stacks 20 to 18"},
+ {"id":"extra-stamina-bonusfirerate","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":4,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Extra Stamina: Fire Rate 4% to 0%"},
+ {"id":"restorative-shot-baseattackdamagepercent","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":3,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Weapon Damage 3% to 0%"}
+ ]
+}

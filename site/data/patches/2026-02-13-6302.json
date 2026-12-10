@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-02-13-6302",
+ "build": 6302,
+ "previous_build": 6301,
+ "date": "2026-02-13",
+ "time": "2026-02-14T07:26:06Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8e93b0e44c51bf3eb59a4d2217a3e8df9367dd81",
+  "previous_commit": "6bedbdaedcdde7c0507ba3a6e45d2d9ae42811e0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6bedbdaedcdd...8e93b0e44c51"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting on to off"}
+ ]
+}

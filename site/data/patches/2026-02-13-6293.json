@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-02-13-6293",
+ "build": 6293,
+ "previous_build": 6290,
+ "date": "2026-02-13",
+ "time": "2026-02-13T16:58:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d389bf3f1fe4c44a3fa4f86ac8fc42418a6a2ff0",
+  "previous_commit": "6fa4e1477fe8723da00045999f67d7e3cc48a301",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6fa4e1477fe8...d389bf3f1fe4"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"venator-ira-domini-m-flcritbonusend","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusEnd","label":"Headshot multiplier (far)","kind":"changed","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (far) none to 1.3x"},
+ {"id":"venator-ira-domini-m-flcritbonusstart","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusStart","label":"Headshot multiplier (near)","kind":"changed","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (near) none to 1.3x"}
+ ]
+}

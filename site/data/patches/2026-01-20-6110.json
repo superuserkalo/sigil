@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-01-20-6110",
+ "build": 6110,
+ "previous_build": 6106,
+ "date": "2026-01-20",
+ "time": "2026-01-21T02:12:10Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "074c8716f815e22307c84475e9bdb40fb7037250",
+  "previous_commit": "65fa05a67fd462c02792e572845cce512673f9f0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/65fa05a67fd4...074c8716f815"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"kinetic-dash-bonusclipsize","group":"items","entity":"upgrade_kinetic_sash","entity_name":"Kinetic Dash","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusClipSize","label":"Ammo","kind":"changed","old":8,"new":6,"unit":"","direction":"nerf","notes":"no_notes","text":"Kinetic Dash: Ammo 8 to 6"}
+ ]
+}

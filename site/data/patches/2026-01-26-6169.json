@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2026-01-26-6169",
+ "build": 6169,
+ "previous_build": 6163,
+ "date": "2026-01-26",
+ "time": "2026-01-26T22:00:44Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8daddd6a83c7a512f18a8b9ec768f8b6b279d23c",
+  "previous_commit": "12d9df5750efb1b21b7ff5c1d151bd28c8b110ff",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/12d9df5750ef...8daddd6a83c7"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 13,
+  "buffs": 1,
+  "nerfs": 4,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.1,"new":0.06,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves: Bullet damage per boon 0.1 to 0.06"},
+ {"id":"graves-ebulletdamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"scaling:EBulletDamage","label":"E bullet damage spirit scaling","kind":"changed","old":0.03,"unit":"","notes":"no_notes","text":"Graves: E bullet damage spirit scaling 0.03 to none"},
+ {"id":"rem-naptime-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Naptime: New ability"},
+ {"id":"rem-pillow-toss-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Pillow Toss: New ability"},
+ {"id":"rem-tag-along-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Tag Along: New ability"},
+ {"id":"rem-lil-helpers-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Lil Helpers: New ability"},
+ {"id":"rem-weapon-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_primary_weapon_bubblegun","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Weapon: New ability"},
+ {"id":"rem-melee-added","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_melee_familiar","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Rem, Melee: New ability"},
+ {"id":"rem-egrounddashduration","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.7,"new":0.68,"unit":"s","direction":"nerf","notes":"no_notes","text":"Rem: Dash duration 0.7s to 0.68s"},
+ {"id":"rem-emeleeresist","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"stat:EMeleeResist","label":"E melee resist","kind":"changed","new":-5,"unit":"","notes":"no_notes","text":"Rem: E melee resist none to -5"},
+ {"id":"rem-modifier-value-base-health-from-level","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":30,"new":29,"unit":"","direction":"nerf","notes":"no_notes","text":"Rem: Health per boon 30 to 29"},
+ {"id":"rem-esprintspeed","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1.6,"new":4,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Rem: Sprint speed 1.6m/s to 4m/s"},
+ {"id":"silver-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.1872,"new":0.168,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver: Bullet damage per boon 0.1872 to 0.168"}
+ ]
+}

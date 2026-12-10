@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-20-5797",
+ "build": 5797,
+ "previous_build": 5794,
+ "date": "2025-08-20",
+ "time": "2025-08-21T02:59:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2f48f28928e3b8c430fe3f0b509579cdda62c754",
+  "previous_commit": "94e2b5b6cdfb922989e77fdc2c68d55cf83eda2e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/94e2b5b6cdfb...2f48f28928e3"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.77,"new":0.716,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.77 to 0.716"}
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "id": "2026-11-30-6890",
+ "build": 6890,
+ "previous_build": 6889,
+ "date": "2026-11-30",
+ "time": "2026-11-30T15:25:25Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cc5743b6987030a2afec4f7f1bddefe5b4510732",
+  "previous_commit": "580cde9aec07ccddd1ae63366ba5e836b0e1d153",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/580cde9aec07...cc5743b69870"
+ },
+ "official_notes": {
+  "title": "Minor Update - 11-30-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1850460852999375",
+  "posted": "2026-11-30T15:23:43Z",
+  "gid": "1850460852999375"
+ },
+ "notes_checked": true,
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 3,
+  "not_in_notes": 0,
+  "unmatched": 6,
+  "heroes": 0,
+  "items": 0
+ },
+ "changes": [
+ {"id":"game-m-rejuvparams-m-flrejuvinatordropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDuration","label":"Rejuv: rejuvinator drop duration","kind":"changed","old":7.5,"new":6.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop duration 7.5 to 6.5"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationleading","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationLeading","label":"Rejuv: rejuvinator drop duration leading","kind":"changed","old":9,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop duration leading 9 to none"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationtrailing","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationTrailing","label":"Rejuv: rejuvinator drop duration trailing","kind":"changed","old":6,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop duration trailing 6 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-0-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[0].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 1","kind":"changed","old":6,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 1 6 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-1-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[1].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 2","kind":"changed","old":6.5,"unit":"","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop stingers drop duration 2 6.5 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-2-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[2].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 3","kind":"changed","old":7,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 3 7 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-3-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[3].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 4","kind":"changed","old":7.5,"unit":"","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop stingers drop duration 4 7.5 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-4-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[4].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 5","kind":"changed","old":8,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 5 8 to none"},
+ {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-5-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[5].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 6","kind":"changed","old":9,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 6 9 to none"}
+ ]
+}

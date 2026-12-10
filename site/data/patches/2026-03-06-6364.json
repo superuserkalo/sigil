@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-03-06-6364",
+ "build": 6364,
+ "previous_build": 6362,
+ "date": "2026-03-06",
+ "time": "2026-03-06T23:39:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8ba1a546522af614241b1d418dd83659aa0ca909",
+  "previous_commit": "30c58e4f445de47fec5c19ce1122de8df29461e7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/30c58e4f445d...8ba1a546522a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"kelvin-frozen-shelter-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-uni","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frozen Shelter: Behaviour flag: use instant cast unit target ui off to on"},
+ {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"kind":"changed","new":-1,"unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark: Max Frequency (upgrade 3) none to -1s"}
+ ]
+}

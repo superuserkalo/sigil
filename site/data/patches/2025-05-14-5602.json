@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-05-14-5602",
+ "build": 5602,
+ "previous_build": 5599,
+ "date": "2025-05-14",
+ "time": "2025-05-14T23:43:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "104cabd61e4df81204948488468d887761302d69",
+  "previous_commit": "a0a87b346f8d0961233e78ad2a0c1f11c2c950b6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a0a87b346f8d...104cabd61e4d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mcginnis-medicinal-specter-healinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:HealInterval","label":"Heal Interval","kind":"changed","new":0.1,"unit":"s","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Interval none to 0.1s"},
+ {"id":"mcginnis-medicinal-specter-maxhealthregenpctinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:MaxHealthRegenPctInterval","label":"Max health regen pct interval","kind":"changed","old":0.5,"unit":"","notes":"no_notes","text":"McGinnis, Medicinal Specter: Max health regen pct interval 0.5 to none"}
+ ]
+}

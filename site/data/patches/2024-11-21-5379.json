@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-11-21-5379",
+ "build": 5379,
+ "previous_build": 5378,
+ "date": "2024-11-21",
+ "time": "2024-11-22T04:09:02Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1790f3c92cac31eb98fc4d3bb76fd8d7ae6d1316",
+  "previous_commit": "2a0691e27de16cc65c7cdfc6b752e0aae06285ce",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a0691e27de1...1790f3c92cac"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mcginnis-mini-turret-turretbasehealth-elevelupboons","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretBaseHealth:ELevelUpBoons","label":"Turret Health scaling with e level up boons","kind":"changed","new":20,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret Health scaling with e level up boons none to 20"}
+ ]
+}

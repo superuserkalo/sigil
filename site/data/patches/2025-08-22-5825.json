@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2025-08-22-5825",
+ "build": 5825,
+ "previous_build": 5824,
+ "date": "2025-08-22",
+ "time": "2025-08-23T02:03:45Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "561db74893f83dff58faab35df0905d2bd024362",
+  "previous_commit": "360a77ee3816c5257afaec68156b9feb33facc61",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/360a77ee3816...561db74893f8"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 13,
+  "buffs": 5,
+  "nerfs": 6,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-blasted-bulletdamageamp","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:BulletDamageAmp","label":"Bullet damage amp","kind":"changed","old":8,"new":9,"unit":"%","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Bullet damage amp 8% to 9%"},
+ {"id":"billy-blasted-abilitycooldown","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":27,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Cooldown 30s to 27s"},
+ {"id":"billy-blasted-abilityduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":8.5,"new":8,"unit":"s","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Duration 8.5s to 8s"},
+ {"id":"billy-blasted-durationperheavymelee","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:DurationPerHeavyMelee","label":"Duration per heavy melee","kind":"changed","old":5,"new":4.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Duration per heavy melee 5s to 4.5s"},
+ {"id":"billy-blasted-durationperlightmelee","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:DurationPerLightMelee","label":"Duration per light melee","kind":"changed","old":3,"new":2.8,"unit":"s","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Duration per light melee 3s to 2.8s"},
+ {"id":"billy-blasted-maxhealthmelee","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:MaxHealthMelee","label":"Max health melee","kind":"changed","old":75,"new":80,"unit":"","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Max health melee 75 to 80"},
+ {"id":"billy-blasted-maxhealthmelee-2","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"scale:MaxHealthMelee","label":"Max health melee spirit scaling","kind":"changed","old":0.88,"new":0.78,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Max health melee spirit scaling 0.88 to 0.78"},
+ {"id":"billy-blasted-nonplayerresourcescale","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:NonPlayerResourceScale","label":"Non player resource scale","kind":"changed","old":0.35,"unit":"","notes":"no_notes","text":"Billy, Blasted: Non player resource scale 0.35 to none"},
+ {"id":"billy-blasted-nonplayerresourcescalepct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:NonPlayerResourceScalePct","label":"Non player resource scale pct","kind":"changed","new":35,"unit":"%","notes":"no_notes","text":"Billy, Blasted: Non player resource scale pct none to 35%"},
+ {"id":"billy-blasted-3-maxhealthmelee","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"upgrade:3:MaxHealthMelee","label":"Max health melee","tier":3,"kind":"changed","old":65,"new":50,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Max health melee (upgrade 3) 65 to 50"},
+ {"id":"billy-chain-gang-ropesnapnolosduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"prop:RopeSnapNoLOSDuration","label":"Rope snap no LOS duration","kind":"changed","old":0.75,"new":0.85,"unit":"","direction":"buff","notes":"no_notes","text":"Billy, Chain Gang: Rope snap no LOS duration 0.75 to 0.85"},
+ {"id":"billy-modifier-value-base-health-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":44,"new":43,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Health per boon 44 to 43"},
+ {"id":"billy-ebasehealthregen","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2.5,"new":3,"unit":"/s","direction":"buff","notes":"no_notes","text":"Billy: Health regen 2.5/s to 3/s"}
+ ]
+}

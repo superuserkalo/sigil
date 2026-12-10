@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-24-5298",
+ "build": 5298,
+ "previous_build": 5297,
+ "date": "2024-10-24",
+ "time": "2024-10-24T22:19:43Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "570d189d740c252485a119b13bb1bb0e63563513",
+  "previous_commit": "b6f068af1a6dd7522406a64054d3a5281d36ae60",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b6f068af1a6d...570d189d740c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paradox-kinetic-carbine-2-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-9.5,"new":-10,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Kinetic Carbine: Cooldown (upgrade 2) -9.5s to -10s"}
+ ]
+}

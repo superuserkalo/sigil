@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-11-27-6015",
+ "build": 6015,
+ "previous_build": 6008,
+ "date": "2025-11-27",
+ "time": "2025-11-27T19:33:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "37836a5a557b7a9997c25dc4bf0940c0790f5908",
+  "previous_commit": "455aa143c370c30302ff2b245dde730df1ff9b5d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/455aa143c370...37836a5a557b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"focus-lens-abilitycooldown","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":38,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Cooldown 32s to 38s"},
+ {"id":"focus-lens-abilityduration","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":4.25,"new":4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Duration 4.25s to 4s"}
+ ]
+}

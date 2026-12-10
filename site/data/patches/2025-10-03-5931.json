@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2025-10-03-5931",
+ "build": 5931,
+ "previous_build": 5922,
+ "date": "2025-10-03",
+ "time": "2025-10-03T20:57:41Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2b9f71b1a75a2d306d855362db2a6272055444b8",
+  "previous_commit": "efcb59bf5248119301642b384da65f9e201140bd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/efcb59bf5248...2b9f71b1a75a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"victor-aura-of-suffering-selfdamagepercentage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:SelfDamagePercentage","label":"Self Damage","kind":"changed","old":85,"new":80,"unit":"%","notes":"no_notes","text":"Victor, Aura of Suffering: Self Damage 85% to 80%"},
+ {"id":"victor-jumpstart-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":23,"unit":"s","direction":"nerf","notes":"no_notes","text":"Victor, Jumpstart: Cooldown 22s to 23s"},
+ {"id":"victor-pain-battery-3-missinghealthpercentheal","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_shocktarget2","section_name":"Pain Battery","stat":"upgrade:3:MissingHealthPercentHeal","label":"Missing Health as Healing","tier":3,"kind":"changed","old":20,"new":18,"unit":"%","direction":"nerf","notes":"no_notes","text":"Victor, Pain Battery: Missing Health as Healing (upgrade 3) 20% to 18%"}
+ ]
+}

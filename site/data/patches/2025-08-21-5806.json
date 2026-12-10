@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-21-5806",
+ "build": 5806,
+ "previous_build": 5797,
+ "date": "2025-08-21",
+ "time": "2025-08-21T19:14:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e56078150268a6ccbd80b831c85734d66ff590c4",
+  "previous_commit": "2f48f28928e3b8c430fe3f0b509579cdda62c754",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2f48f28928e3...e56078150268"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-eheavymeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"scaling:EHeavyMeleeDamage","label":"Heavy melee damage spirit scaling","kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Paige: Heavy melee damage spirit scaling none to 1"}
+ ]
+}

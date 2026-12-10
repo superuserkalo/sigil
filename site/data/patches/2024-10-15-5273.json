@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2024-10-15-5273",
+ "build": 5273,
+ "previous_build": 5265,
+ "date": "2024-10-15",
+ "time": "2024-10-16T00:08:11Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "36c2ec8c4d9b73533bd9edf21b54caad8fdad886",
+  "previous_commit": "a0d0be72c59f258eece450a886b6ee7fb580833f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a0d0be72c59f...36c2ec8c4d9b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"kind":"changed","old":2,"new":1,"unit":"m","direction":"nerf","notes":"no_notes","text":"Seven, Lightning Ball: Radius (upgrade 3) 2m to 1m"},
+ {"id":"shiv-killing-blow-ragedraindelayduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainDelayDuration","label":"Rage drain delay duration","kind":"changed","old":12,"new":10,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain delay duration 12 to 10"},
+ {"id":"shiv-killing-blow-ragedrainrate","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainRate","label":"Rage drain rate","kind":"changed","old":0.25,"new":0.3,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain rate 0.25 to 0.3"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-18-5763",
+ "build": 5763,
+ "previous_build": 5757,
+ "date": "2025-08-18",
+ "time": "2025-08-19T01:08:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1e5abbbd945bcfc4f75b073558cbd05af5464d1b",
+  "previous_commit": "5ecd30a074ca44cac50ee00951cbeb8f2c2d36c3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5ecd30a074ca...1e5abbbd945b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.18,"new":0.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.18 to 0.17"}
+ ]
+}

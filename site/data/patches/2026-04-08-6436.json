@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-04-08-6436",
+ "build": 6436,
+ "previous_build": 6430,
+ "date": "2026-04-08",
+ "time": "2026-04-09T00:37:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "640afc33fc38ec79ee3309e569237dd249fc2930",
+  "previous_commit": "62397d414e8239791e5b1551031d8d7924ca270c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/62397d414e82...640afc33fc38"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"rem-tag-along-m-abilitybehaviorsbits-citadel-ability-behavior-can-cancel-during-cast-delay","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_CANCEL_DURING_CAST_DELAY","label":"Behaviour flag: can cancel during cast delay","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Rem, Tag Along: Behaviour flag: can cancel during cast delay on to off"}
+ ]
+}

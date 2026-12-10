@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "id": "2026-08-22-6684",
+ "build": 6684,
+ "previous_build": 6683,
+ "date": "2026-08-22",
+ "time": "2026-08-22T21:44:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c34d25e806a6410f00037d34782d45fe2b9f550f",
+  "previous_commit": "81d89681e81e209f0432cb6b4c11666645fdd75a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/81d89681e81e...c34d25e806a6"
+ },
+ "official_notes": {
+  "title": "Minor Update - 08-22-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1841579228672283",
+  "posted": "2026-08-22T21:40:46Z",
+  "gid": "1841579228672283"
+ },
+ "notes_checked": true,
+ "counts": {
+  "changes": 13,
+  "buffs": 3,
+  "nerfs": 9,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 13,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 2
+ },
+ "changes": [
+ {"id":"celeste-shining-wonder-bounceradius","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:BounceRadius","label":"Bounce Range","kind":"changed","old":17.5,"new":16.5,"unit":"m","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder bounce range reduced from 17.5m to 16.5m","text":"Celeste, Shining Wonder: Bounce Range 17.5m to 16.5m"},
+ {"id":"celeste-shining-wonder-damage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:Damage","label":"Damage","kind":"changed","old":165,"new":140,"unit":"","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder damage reduced from 165 to 140","text":"Celeste, Shining Wonder: Damage 165 to 140"},
+ {"id":"celeste-shining-wonder-damage-2","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.88,"new":0.6,"unit":"","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder damage reduced from 165 to 140","text":"Celeste, Shining Wonder: Damage spirit scaling 0.88 to 0.6"},
+ {"id":"celeste-shining-wonder-2-damage-eaddtoscale","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"upgrade:2:Damage:EAddToScale","label":"Damage spirit scaling","tier":2,"kind":"changed","new":0.45,"unit":"","notes":"in_notes","note":"Celeste: Shining Wonder damage reduced from 165 to 140","text":"Celeste, Shining Wonder: Damage spirit scaling (upgrade 2) none to 0.45"},
+ {"id":"celeste-radiant-daggers-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:MagicIncreasePerStack","label":"Spirit Amp per Stack","kind":"changed","old":8,"new":7,"unit":"%","direction":"nerf","notes":"in_notes","note":"Celeste: Radiant Daggers Spirit Amp per stack reduced from +8% to +7%","text":"Celeste, Radiant Daggers: Spirit Amp per Stack 8% to 7%"},
+ {"id":"celeste-radiant-daggers-3-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:3:MagicIncreasePerStack","label":"Spirit Amp per Stack","tier":3,"kind":"changed","old":3,"new":4,"unit":"%","direction":"buff","notes":"in_notes","note":"Celeste: Radiant Daggers Spirit Amp per stack reduced from +8% to +7%","text":"Celeste, Radiant Daggers: Spirit Amp per Stack (upgrade 3) 3% to 4%"},
+ {"id":"celeste-dazzling-trick-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":34,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Dazzling Trick cooldown increased from 32s to 34s","text":"Celeste, Dazzling Trick: Cooldown 32s to 34s"},
+ {"id":"celeste-dazzling-trick-2-combatbarrier","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:2:CombatBarrier","label":"Barrier","tier":2,"kind":"changed","old":80,"new":70,"unit":"","direction":"nerf","notes":"in_notes","note":"Celeste: Dazzling Trick T2 barrier rescaled from \"+80 and +0.7 scaling\" to \"+70 and +0.76\"","text":"Celeste, Dazzling Trick: Barrier (upgrade 2) 80 to 70"},
+ {"id":"celeste-dazzling-trick-2-combatbarrier-eaddtoscale","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:2:CombatBarrier:EAddToScale","label":"Barrier spirit scaling","tier":2,"kind":"changed","old":0.7,"new":0.76,"unit":"","direction":"buff","notes":"in_notes","note":"Celeste: Dazzling Trick T2 barrier rescaled from \"+80 and +0.7 scaling\" to \"+70 and +0.76\"","text":"Celeste, Dazzling Trick: Barrier spirit scaling (upgrade 2) 0.7 to 0.76"},
+ {"id":"celeste-dazzling-trick-3-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-18,"new":-20,"unit":"s","direction":"buff","notes":"in_notes","note":"Celeste: Dazzling Trick cooldown increased from 32s to 34s","text":"Celeste, Dazzling Trick: Cooldown (upgrade 3) -18s to -20s"},
+ {"id":"celeste-dazzling-trick-3-debuffduration","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":1.5,"new":1.25,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Dazzling Trick T3 cooldown increased from -18s to -20s","text":"Celeste, Dazzling Trick: Debuff Duration (upgrade 3) 1.5s to 1.25s"},
+ {"id":"radiant-regeneration-healingpercast","group":"items","entity":"upgrade_resonant_healing","entity_name":"Radiant Regeneration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:HealingPerCast","label":"Healing per cast","kind":"changed","old":70,"new":65,"unit":"","direction":"nerf","notes":"in_notes","note":"Radiant Regeneration: Heal on cast reduced from 70 to 65","text":"Radiant Regeneration: Healing per cast 70 to 65"},
+ {"id":"restorative-locket-techresist","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"in_notes","note":"Restorative Locket: Spirit Resistance reduced from 10% to 8%","text":"Restorative Locket: Spirit Resist 10% to 8%"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-06-6759",
+ "build": 6759,
+ "previous_build": 6757,
+ "date": "2026-10-06",
+ "time": "2026-10-07T00:03:03Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "bde801584553327b750f07de774da93f442389de",
+  "previous_commit": "7148202fea070a8cceb1523ee3ca7fc35095f710",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7148202fea07...bde801584553"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"baba-granny-long-legs-heavymeleeendgracetime","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:HeavyMeleeEndGraceTime","label":"Heavy melee end grace time","kind":"changed","old":0.6,"unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: Heavy melee end grace time 0.6 to none"}
+ ]
+}

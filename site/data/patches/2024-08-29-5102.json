@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-08-29-5102",
+ "build": 5102,
+ "previous_build": 5100,
+ "date": "2024-08-29",
+ "time": "2024-08-30T01:01:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "789281816b72b97a165b94bc924eed0db4e6bdd9",
+  "previous_commit": "a1bb1093354ff27cc52445a1af555e0f6f5e6fce",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a1bb1093354f...789281816b72"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"shiv-slice-and-dice-2-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":100,"new":85,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Damage (upgrade 2) 100 to 85"}
+ ]
+}

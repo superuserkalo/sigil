@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2026-04-10-6446",
+ "build": 6446,
+ "previous_build": 6444,
+ "date": "2026-04-10",
+ "time": "2026-04-11T04:45:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "78e04be215f8430f5223891976acce725f92d8fc",
+  "previous_commit": "ed4007924a5fd405fc84c4903842dacbbf4403cb",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ed4007924a5f...78e04be215f8"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 3,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"holliday-weapon-m-flbulletgravityscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","old":0.8,"new":0,"unit":"x","notes":"no_notes","text":"Holliday, Weapon: Bullet gravity 0.8x to 0x"},
+ {"id":"holliday-weapon-m-flbulletradius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":3,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet radius 3 to 5"},
+ {"id":"holliday-weapon-m-flbulletspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","old":25000,"new":45500,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet speed 25000 to 45500"},
+ {"id":"holliday-weapon-m-spread","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","old":0.2,"new":0,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Spread 0.2 to 0"}
+ ]
+}

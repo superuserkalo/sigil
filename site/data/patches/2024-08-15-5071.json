@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-08-15-5071",
+ "build": 5071,
+ "previous_build": 5067,
+ "date": "2024-08-15",
+ "time": "2024-08-16T04:33:43Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f37396eb825a63421a9ac682deb82e19c8ad0b31",
+  "previous_commit": "43762266ac5969349968e9ced1979fcb38827634",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/43762266ac59...f37396eb825a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"healing-booster-healampregenpercent","group":"items","entity":"upgrade_healing_booster","entity_name":"Healing Booster","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealAmpRegenPercent","label":"Health Regen Boost","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"no_notes","text":"Healing Booster: Health Regen Boost 30% to 25%"}
+ ]
+}

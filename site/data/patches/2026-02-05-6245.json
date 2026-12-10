@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "2026-02-05-6245",
+ "build": 6245,
+ "previous_build": 6237,
+ "date": "2026-02-05",
+ "time": "2026-02-05T22:01:19Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c878d676ffa3750b57de583250e059a2081ed75d",
+  "previous_commit": "618c4a0dec41cef522efecdaa1425dc29c37ffbb",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/618c4a0dec41...c878d676ffa3"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 7,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 2
+ },
+ "changes": [
+ {"id":"celeste-ecritdamagebonusscale","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":1,"new":0.75,"unit":"x","direction":"nerf","notes":"no_notes","text":"Celeste: Headshot damage bonus 1x to 0.75x"},
+ {"id":"celeste-estamina","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","old":3,"new":4,"unit":"","notes":"no_notes","text":"Celeste: Stamina 3 to 4"},
+ {"id":"venator-melee-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_melee_priest","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Melee: New ability"},
+ {"id":"venator-hex-lined-snap-trap-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: New ability"},
+ {"id":"venator-consecrating-grenade-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Consecrating Grenade: New ability"},
+ {"id":"venator-gutshot-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Gutshot: New ability"},
+ {"id":"venator-ira-domini-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Ira Domini: New ability"},
+ {"id":"venator-weapon-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"citadel_weapon_priest_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Weapon: New ability"},
+ {"id":"mystic-reverb-added","group":"items","entity":"upgrade_mystic_reverb","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:added","label":"Added to the shop","kind":"added","unit":"","notes":"no_notes","text":"Mystic Reverb: Added to the shop"},
+ {"id":"mystic-reverb-removed","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:removed","label":"Removed from the shop","kind":"removed","unit":"","notes":"no_notes","text":"Mystic Reverb: Removed from the shop"}
+ ]
+}

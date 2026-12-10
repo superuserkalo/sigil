@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "id": "2026-02-13-6301",
+ "build": 6301,
+ "previous_build": 6295,
+ "date": "2026-02-13",
+ "time": "2026-02-14T05:02:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6bedbdaedcdde7c0507ba3a6e45d2d9ae42811e0",
+  "previous_commit": "324771ed22517d7e92e7c061399454237dfb63ae",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/324771ed2251...6bedbdaedcdd"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 14,
+  "buffs": 3,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-flawless-advance-2-bulletresist","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:BulletResist","label":"Bullet Resist","tier":2,"kind":"changed","new":60,"unit":"%","notes":"no_notes","text":"Apollo, Flawless Advance: Bullet Resist (upgrade 2) none to 60%"},
+ {"id":"apollo-flawless-advance-2-dashbuffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:DashBuffDuration","label":"Dash buff duration","tier":2,"kind":"changed","new":1.5,"unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: Dash buff duration (upgrade 2) none to 1.5"},
+ {"id":"apollo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.6,"new":0.75,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Bullet damage per boon 0.6 to 0.75"},
+ {"id":"celeste-radiant-daggers-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":33,"unit":"s","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Cooldown 30s to 33s"},
+ {"id":"celeste-radiant-daggers-impactdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":60,"new":55,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Impact Damage 60 to 55"},
+ {"id":"celeste-radiant-daggers-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-12,"new":-15,"unit":"s","direction":"buff","notes":"no_notes","text":"Celeste, Radiant Daggers: Cooldown (upgrade 2) -12s to -15s"},
+ {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting off to on"},
+ {"id":"celeste-light-eater-1-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-10,"unit":"s","notes":"no_notes","text":"Celeste, Light Eater: Cooldown (upgrade 1) -10s to none"},
+ {"id":"celeste-light-eater-1-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":1,"kind":"changed","new":15,"unit":"%","notes":"no_notes","text":"Celeste, Light Eater: Spirit Lifesteal (upgrade 1) none to 15%"},
+ {"id":"celeste-light-eater-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","new":-10,"unit":"s","notes":"no_notes","text":"Celeste, Light Eater: Cooldown (upgrade 2) none to -10s"},
+ {"id":"celeste-light-eater-2-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":2,"kind":"changed","old":15,"unit":"%","notes":"no_notes","text":"Celeste, Light Eater: Spirit Lifesteal (upgrade 2) 15% to none"},
+ {"id":"celeste-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.4,"new":0.6,"unit":"","direction":"buff","notes":"no_notes","text":"Celeste: Bullet damage per boon 0.4 to 0.6"},
+ {"id":"celeste-weapon-aircontrolaccelpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"prop:AirControlAccelPercent","label":"Air control accel percent","kind":"changed","old":25,"new":18,"unit":"","notes":"no_notes","text":"Celeste, Weapon: Air control accel percent 25 to 18"},
+ {"id":"celeste-weapon-m-flbulletdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":25,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Weapon: Bullet damage 25 to 18"}
+ ]
+}

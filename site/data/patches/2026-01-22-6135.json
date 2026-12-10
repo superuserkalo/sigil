@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-01-22-6135",
+ "build": 6135,
+ "previous_build": 6134,
+ "date": "2026-01-22",
+ "time": "2026-01-23T03:06:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4d0faf7f1fb3393aba1dc626148b8a55b477ad6c",
+  "previous_commit": "ba167b9ccc5db5b6face3a4b4115bab668060b9d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ba167b9ccc5d...4d0faf7f1fb3"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"eternal-gift-respawntime","group":"items","entity":"upgrade_eternal_gift","entity_name":"Eternal Gift","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"prop:RespawnTime","label":"Respawn Time","kind":"changed","old":-90,"new":-70,"unit":"%","notes":"no_notes","text":"Eternal Gift: Respawn Time -90% to -70%"}
+ ]
+}

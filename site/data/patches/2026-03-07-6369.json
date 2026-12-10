@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-03-07-6369",
+ "build": 6369,
+ "previous_build": 6367,
+ "date": "2026-03-07",
+ "time": "2026-03-07T16:56:44Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8fbc3f565f8d9a244d9df51a403bda28fa809548",
+  "previous_commit": "39ee4d0017132cacf51a6c4b0855470bf386814f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/39ee4d001713...8fbc3f565f8d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"lady-geist-soul-exchange-3-bonusspirit","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:BonusSpirit","label":"Spirit Power","tier":3,"kind":"changed","new":60,"unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Spirit Power (upgrade 3) none to 60"},
+ {"id":"lady-geist-soul-exchange-3-techpower","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:TechPower","label":"Spirit Power","tier":3,"kind":"changed","old":60,"unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Spirit Power (upgrade 3) 60 to none"}
+ ]
+}

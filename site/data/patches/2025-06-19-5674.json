@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-06-19-5674",
+ "build": 5674,
+ "previous_build": 5668,
+ "date": "2025-06-19",
+ "time": "2025-06-19T16:46:51Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d90cb37be1d1856de32a0d5abebc287b8b6d756e",
+  "previous_commit": "a1381639312753ced40707bdf3b5ef7feb4651b9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a13816393127...d90cb37be1d1"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mirage-tornado-distanceaboveground","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:DistanceAboveGround","label":"Distance above ground","kind":"changed","old":2,"new":0.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Distance above ground 2 to 0.5"}
+ ]
+}

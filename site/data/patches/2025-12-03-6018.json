@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "id": "2025-12-03-6018",
+ "build": 6018,
+ "previous_build": 6015,
+ "date": "2025-12-03",
+ "time": "2025-12-04T00:40:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5e83f95916d4a7fbdeeb02c697c644fdea09ad32",
+  "previous_commit": "37836a5a557b7a9997c25dc4bf0940c0790f5908",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/37836a5a557b...5e83f95916d4"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 23,
+  "buffs": 1,
+  "nerfs": 16,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 6,
+  "items": 4
+ },
+ "changes": [
+ {"id":"billy-blasted-maxhealthmelee","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"scale:MaxHealthMelee","label":"Max health melee spirit scaling","kind":"changed","old":0.78,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Blasted: Max health melee spirit scaling 0.78 to 0.7"},
+ {"id":"billy-chain-gang-ropesnapnolosduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"prop:RopeSnapNoLOSDuration","label":"Rope snap no LOS duration","kind":"changed","old":0.8,"new":0.65,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Chain Gang: Rope snap no LOS duration 0.8 to 0.65"},
+ {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":22.25,"new":19.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullet damage 22.25 to 19.5"},
+ {"id":"dynamo-kinetic-pulse-stomprange","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"scale:StompRange","label":"Pulse Range spirit scaling","kind":"changed","old":0.255921,"new":0.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Pulse Range spirit scaling 0.2559 to 0.2"},
+ {"id":"infernus-afterburn-refillduration","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"prop:RefillDuration","label":"Refill duration","kind":"changed","new":0.5,"unit":"","notes":"no_notes","text":"Infernus, Afterburn: Refill duration none to 0.5"},
+ {"id":"infernus-afterburn-refilldurationcrit","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"prop:RefillDurationCrit","label":"Refill duration crit","kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Infernus, Afterburn: Refill duration crit none to 1"},
+ {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.2,"new":5.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Weapon: Bullet damage 6.2 to 5.5"},
+ {"id":"infernus-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2264,"new":2165.35,"unit":"","notes":"no_notes","text":"Infernus, Weapon: Falloff end range 2264 to 2165.35"},
+ {"id":"infernus-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":787,"new":708.661,"unit":"","notes":"no_notes","text":"Infernus, Weapon: Falloff start range 787 to 708.661"},
+ {"id":"shiv-killing-blow-rageperheavymelee","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerHeavyMelee","label":"Rage per heavy melee","kind":"changed","old":3.3,"new":3.036,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage per heavy melee 3.3 to 3.036"},
+ {"id":"shiv-killing-blow-rageperlightmelee","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerLightMelee","label":"Rage per light melee","kind":"changed","old":1.8,"new":1.656,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage per light melee 1.8 to 1.656"},
+ {"id":"shiv-killing-blow-rageperspiritdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerSpiritDamage","label":"Rage per spirit damage","kind":"changed","old":0.0168,"new":0.015456,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Rage per spirit damage 0.0168 to 0.0155"},
+ {"id":"shiv-killing-blow-rageperweapondamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerWeaponDamage","label":"Rage per weapon damage","kind":"changed","old":0.01836,"new":0.01689,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Rage per weapon damage 0.0184 to 0.0169"},
+ {"id":"wraith-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.1705,"new":0.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith: Bullet damage per boon 0.1705 to 0.17"},
+ {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.2 to 1"},
+ {"id":"wraith-card-trick-2-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":40.5,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage (upgrade 2) 40.5 to 35"},
+ {"id":"express-shot-abilitycooldown","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":3,"new":8,"unit":"s","direction":"nerf","notes":"no_notes","text":"Express Shot: Cooldown 3s to 8s"},
+ {"id":"express-shot-procammoconsumed","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcAmmoConsumed","label":"Extra Ammo Consumed","kind":"changed","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Express Shot: Extra Ammo Consumed 40% to 30%"},
+ {"id":"express-shot-procbaseattackdamagepercent","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercent","label":"Proc base attack damage percent","kind":"changed","old":170,"new":125,"unit":"","direction":"nerf","notes":"no_notes","text":"Express Shot: Proc base attack damage percent 170 to 125"},
+ {"id":"express-shot-procbaseattackdamagepercentaltfire","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercentAltFire","label":"Proc base attack damage percent alt fire","kind":"changed","old":45,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Express Shot: Proc base attack damage percent alt fire 45 to 35"},
+ {"id":"fleetfoot-abilityduration","group":"items","entity":"upgrade_fleetfoot_boots","entity_name":"Fleetfoot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":6,"new":5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Fleetfoot: Duration 6s to 5s"},
+ {"id":"focus-lens-abilitycooldown","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":38,"new":45,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Cooldown 38s to 45s"},
+ {"id":"return-fire-bulletdamagereflectedpct","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletDamageReflectedPct","label":"Bullet Damage Returned","kind":"changed","old":50,"new":60,"unit":"%","direction":"buff","notes":"no_notes","text":"Return Fire: Bullet Damage Returned 50% to 60%"}
+ ]
+}

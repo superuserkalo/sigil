@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-08-20-6683",
+ "build": 6683,
+ "previous_build": 6677,
+ "date": "2026-08-20",
+ "time": "2026-08-20T20:05:30Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "81d89681e81e209f0432cb6b4c11666645fdd75a",
+  "previous_commit": "746408aad188b2c48986275c682e7717fa85eefe",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/746408aad188...81d89681e81e"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-bookwyrm-groundauraspacing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"prop:GroundAuraSpacing","label":"Ground aura spacing","kind":"changed","old":1,"new":2,"unit":"","notes":"no_notes","text":"Paige, Bookwyrm: Ground aura spacing 1 to 2"},
+ {"id":"pocket-barrage-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State before cast: busy with action off to on"},
+ {"id":"pocket-barrage-m-bitschannelenabledstatemask-modifier-state-in-ability-allow-zoom","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State while channeling: in ability allow zoom","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State while channeling: in ability allow zoom off to on"}
+ ]
+}

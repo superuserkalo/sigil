@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2025-03-16-5515",
+ "build": 5515,
+ "previous_build": 5510,
+ "date": "2025-03-16",
+ "time": "2025-03-17T00:33:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "db58ae1b005083de0dd3c2ba01f63a5663ab9c34",
+  "previous_commit": "e8851f08f4b24f33836ef2d9e975e89b3976f3cd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e8851f08f4b2...db58ae1b0050"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2
+ },
+ "changes": [
+ {"id":"divine-barrier-saviorbulletshieldhealth","group":"items","entity":"upgrade_savior","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:SaviorBulletShieldHealth","label":"Bullet Shield","kind":"changed","old":260,"new":230,"unit":"","direction":"nerf","notes":"no_notes","text":"Divine Barrier: Bullet Shield 260 to 230"},
+ {"id":"divine-barrier-saviormagicshieldhealth","group":"items","entity":"upgrade_savior","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:SaviorMagicShieldHealth","label":"Spirit Shield","kind":"changed","old":260,"new":230,"unit":"","direction":"nerf","notes":"no_notes","text":"Divine Barrier: Spirit Shield 260 to 230"},
+ {"id":"restorative-locket-techresist","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":10,"unit":"%","notes":"no_notes","text":"Restorative Locket: Spirit Resist 10% to none"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-04-11-6448",
+ "build": 6448,
+ "previous_build": 6447,
+ "date": "2026-04-11",
+ "time": "2026-04-11T21:14:51Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0fafbc31bf2f72ca0b900dd0499fbe468e6ee5f9",
+  "previous_commit": "533f6b7068247571f85907821a7692558767b408",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/533f6b706824...0fafbc31bf2f"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"yamato-power-slash-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-slide-on","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_SLIDE_ON_CAST","label":"Behaviour flag: dont interrupt slide on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Yamato, Power Slash: Behaviour flag: dont interrupt slide on cast on to off"}
+ ]
+}

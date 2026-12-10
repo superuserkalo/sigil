@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "id": "2025-08-29-5883",
+ "build": 5883,
+ "previous_build": 5878,
+ "date": "2025-08-29",
+ "time": "2025-08-30T00:39:34Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f4d8145ad4b930a662bfcfbadb8388130a119dda",
+  "previous_commit": "f274c4c6a9c224945a90917dae2c8f5df44f2435",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f274c4c6a9c2...f4d8145ad4b9"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 14,
+  "buffs": 0,
+  "nerfs": 10,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-weapon-m-fldamagefalloffendscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndScale","label":"Damage at falloff end","kind":"changed","old":0.8,"new":0.6,"unit":"x","notes":"no_notes","text":"Drifter, Weapon: Damage at falloff end 0.8x to 0.6x"},
+ {"id":"drifter-rend-bonusdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"scale:BonusDamage","label":"Bonus Damage spirit scaling","kind":"changed","old":1.5,"new":1.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Rend: Bonus Damage spirit scaling 1.5 to 1.4"},
+ {"id":"drifter-rend-1-bonusdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"upgrade:1:BonusDamage","label":"Bonus Damage","tier":1,"kind":"changed","old":40,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Rend: Bonus Damage (upgrade 1) 40 to 35"},
+ {"id":"drifter-eternal-night-spiritdamageperattack","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"prop:SpiritDamagePerAttack","label":"Spirit Damage Proc","kind":"changed","old":9,"new":7,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Eternal Night: Spirit Damage Proc 9 to 7"},
+ {"id":"drifter-eternal-night-spiritdamageperattack-2","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"scale:SpiritDamagePerAttack","label":"Spirit Damage Proc spirit scaling","kind":"changed","old":0.25,"new":0.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Eternal Night: Spirit Damage Proc spirit scaling 0.25 to 0.2"},
+ {"id":"drifter-eternal-night-1-spiritdamageperattack","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"upgrade:1:SpiritDamagePerAttack","label":"Spirit Damage Proc","tier":1,"kind":"changed","old":11,"new":7,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Eternal Night: Spirit Damage Proc (upgrade 1) 11 to 7"},
+ {"id":"victor-aura-of-suffering-selfdamagepercentage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:SelfDamagePercentage","label":"Self Damage","kind":"changed","old":80,"new":100,"unit":"%","notes":"no_notes","text":"Victor, Aura of Suffering: Self Damage 80% to 100%"},
+ {"id":"victor-shocking-reanimation-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":180,"new":190,"unit":"s","direction":"nerf","notes":"no_notes","text":"Victor, Shocking Reanimation: Cooldown 180s to 190s"},
+ {"id":"victor-shocking-reanimation-respawnhealthpercent","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:RespawnHealthPercent","label":"Rebirth Health","kind":"changed","old":100,"new":60,"unit":"%","direction":"nerf","notes":"no_notes","text":"Victor, Shocking Reanimation: Rebirth Health 100% to 60%"},
+ {"id":"victor-shocking-reanimation-2-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-20,"unit":"s","notes":"no_notes","text":"Victor, Shocking Reanimation: Cooldown (upgrade 2) -20s to none"},
+ {"id":"victor-shocking-reanimation-2-respawnhealthpercent","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:2:RespawnHealthPercent","label":"Rebirth Health","tier":2,"kind":"changed","new":40,"unit":"%","notes":"no_notes","text":"Victor, Shocking Reanimation: Rebirth Health (upgrade 2) none to 40%"},
+ {"id":"victor-jumpstart-totalhealthregen","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"scale:TotalHealthRegen","label":"Total HP Regen spirit scaling","kind":"changed","old":2,"new":1.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Victor, Jumpstart: Total HP Regen spirit scaling 2 to 1.8"},
+ {"id":"victor-jumpstart-3-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-8,"new":-4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Victor, Jumpstart: Cooldown (upgrade 3) -8s to -4s"},
+ {"id":"victor-ebasehealthregen","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":3,"new":1.5,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Victor: Health regen 3/s to 1.5/s"}
+ ]
+}

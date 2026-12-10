@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-20-5794",
+ "build": 5794,
+ "previous_build": 5789,
+ "date": "2025-08-20",
+ "time": "2025-08-20T23:32:08Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "94e2b5b6cdfb922989e77fdc2c68d55cf83eda2e",
+  "previous_commit": "a1084d7a977f0fc9d157d43d11a2ccb301213d73",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a1084d7a977f...94e2b5b6cdfb"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-blasted-maxduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:MaxDuration","label":"Max duration","kind":"changed","old":9,"new":35,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Max duration 9s to 35s"}
+ ]
+}

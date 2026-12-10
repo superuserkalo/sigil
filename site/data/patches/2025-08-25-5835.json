@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-25-5835",
+ "build": 5835,
+ "previous_build": 5831,
+ "date": "2025-08-25",
+ "time": "2025-08-25T22:54:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e58749f7b4d5d3070da1777d636281727aaf1803",
+  "previous_commit": "f7eb08443153f1e6a4a9838765db3af8fe90a9f4",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f7eb08443153...e58749f7b4d5"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-conjure-dragon-m-abilitybehaviorsbits-citadel-ability-behavior-projectile-pass-throu","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_PROJECTILE_PASS_THROUGH_WORLD","label":"Behaviour flag: projectile pass through world","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Paige, Conjure Dragon: Behaviour flag: projectile pass through world on to off"}
+ ]
+}

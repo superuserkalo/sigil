@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-05-31-6540",
+ "build": 6540,
+ "previous_build": 6539,
+ "date": "2026-05-31",
+ "time": "2026-05-31T20:07:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "58313b9e0eb19e25e2d9566e7c1f606357c7c88b",
+  "previous_commit": "229a74a272417ba9aa25e96bfdaf85f89667f201",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/229a74a27241...58313b9e0eb1"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 2,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-borrowed-decree-summonmeleedamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonMeleeDamage","label":"Melee Damage","kind":"changed","old":34,"new":40,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage 34 to 40"},
+ {"id":"graves-borrowed-decree-summonmeleedamage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonMeleeDamage","label":"Melee Damage spirit scaling","kind":"changed","old":0.42,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage spirit scaling 0.42 to 0.5"}
+ ]
+}

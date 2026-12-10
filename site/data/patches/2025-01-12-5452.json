@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "2025-01-12-5452",
+ "build": 5452,
+ "previous_build": 5451,
+ "date": "2025-01-12",
+ "time": "2025-01-13T02:53:07Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0c9aedd24e7a34456e42a1be9f4287529985b23c",
+  "previous_commit": "c2a6f4279fa6572500aaf993b9d232325d25f703",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c2a6f4279fa6...0c9aedd24e7a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 9,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 3
+ },
+ "changes": [
+ {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.33,"new":0.27,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.33 to 0.27"},
+ {"id":"yamato-shadow-transformation-1-bonusfirerate","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:1:BonusFireRate","label":"Fire Rate","tier":1,"kind":"changed","old":20,"new":15,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Fire Rate (upgrade 1) 20% to 15%"},
+ {"id":"berserker-bulletresist","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":9,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Bullet Resist 9% to 8%"},
+ {"id":"berserker-weaponpowerperstack","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","old":6,"new":5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Weapon Damage per Stack 6% to 5%"},
+ {"id":"frenzy-bulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 10% to 8%"},
+ {"id":"frenzy-fervorbulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorBulletResist","label":"Bullet Resist","kind":"changed","old":55,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 55% to 50%"},
+ {"id":"frenzy-fervorfirerate","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorFireRate","label":"Fire Rate","kind":"changed","old":40,"new":35,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Fire Rate 40% to 35%"},
+ {"id":"frenzy-weaponpowerperstack","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","old":8,"new":7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Weapon Damage per Stack 8% to 7%"},
+ {"id":"restorative-shot-abilitycooldown","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":7,"new":9,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Cooldown 7s to 9s"}
+ ]
+}

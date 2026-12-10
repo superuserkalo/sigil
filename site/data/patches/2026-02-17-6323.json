@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "id": "2026-02-17-6323",
+ "build": 6323,
+ "previous_build": 6316,
+ "date": "2026-02-17",
+ "time": "2026-02-17T23:41:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "784da97a3099c37727722d65190fad099a10eb03",
+  "previous_commit": "6570044007833a8b0ab1c7a01911e550c818119b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/657004400783...784da97a3099"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 21,
+  "buffs": 0,
+  "nerfs": 11,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-flawless-advance-basedamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:BaseDamage","label":"Base Damage","kind":"changed","old":30,"new":25,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Base Damage 30 to 25"},
+ {"id":"apollo-flawless-advance-basedamage-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"scale:BaseDamage","label":"Base Damage spirit scaling","kind":"changed","old":0.7,"new":0.55,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Base Damage spirit scaling 0.7 to 0.55"},
+ {"id":"apollo-flawless-advance-maxdamagebeforeperfect","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:MaxDamageBeforePerfect","label":"Max Hold Damage","kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Max Hold Damage 45 to 40"},
+ {"id":"apollo-flawless-advance-maxdamagebeforeperfect-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"scale:MaxDamageBeforePerfect","label":"Max Hold Damage spirit scaling","kind":"changed","old":1.1,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Max Hold Damage spirit scaling 1.1 to 0.9"},
+ {"id":"apollo-flawless-advance-perfectdamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:PerfectDamage","label":"Perfect Damage","kind":"changed","old":75,"new":65,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Perfect Damage 75 to 65"},
+ {"id":"apollo-flawless-advance-perfectdamage-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"scale:PerfectDamage","label":"Perfect Damage spirit scaling","kind":"changed","old":1.65,"new":1.55,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Perfect Damage spirit scaling 1.65 to 1.55"},
+ {"id":"apollo-flawless-advance-dashradius","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:DashRadius","label":"Radius","kind":"changed","old":2,"new":1.85,"unit":"m","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Radius 2m to 1.85m"},
+ {"id":"apollo-flawless-advance-slashcollisionradius","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:SlashCollisionRadius","label":"Slash collision radius","kind":"changed","old":5,"new":4.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Slash collision radius 5 to 4.5"},
+ {"id":"apollo-flawless-advance-slashradius","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"prop:SlashRadius","label":"Slash Radius","kind":"changed","old":1.75,"new":1.6,"unit":"m","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Slash Radius 1.75m to 1.6m"},
+ {"id":"apollo-flawless-advance-1-healfixedhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:1:HealFixedHealth","label":"Heal on hero hit","tier":1,"kind":"changed","old":35,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Heal on hero hit (upgrade 1) 35 to 30"},
+ {"id":"apollo-flawless-advance-3-perfectdamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:3:PerfectDamage","label":"Perfect Damage","tier":3,"kind":"changed","old":75,"new":65,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo, Flawless Advance: Perfect Damage (upgrade 3) 75 to 65"},
+ {"id":"apollo-riposte-bulletresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:BulletResistReduction","label":"Bullet Resist","kind":"changed","old":-15,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Bullet Resist -15% to none"},
+ {"id":"apollo-riposte-bulletresistreductionduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:BulletResistReductionDuration","label":"Bullet Resist Reduction Duration","kind":"changed","old":3,"unit":"s","notes":"no_notes","text":"Apollo, Riposte: Bullet Resist Reduction Duration 3s to none"},
+ {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","new":-22,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist none to -22%"},
+ {"id":"apollo-riposte-meleeresistreductionduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReductionDuration","label":"Melee Resist Reduction Duration","kind":"changed","new":3,"unit":"s","notes":"no_notes","text":"Apollo, Riposte: Melee Resist Reduction Duration none to 3s"},
+ {"id":"apollo-riposte-2-bulletresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:BulletResistReduction","label":"Bullet Resist","tier":2,"kind":"changed","old":-15,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Bullet Resist (upgrade 2) -15% to none"},
+ {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","new":-22,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist (upgrade 2) none to -22%"},
+ {"id":"apollo-disengaging-sigil-m-abilitybehaviorsbits-citadel-ability-behavior-movement","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_MOVEMENT","label":"Behaviour flag: movement","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Apollo, Disengaging Sigil: Behaviour flag: movement off to on"},
+ {"id":"apollo-itani-lo-sahn-delayeddamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:DelayedDamage","label":"Delayed Damage","kind":"changed","old":250,"new":225,"unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Delayed Damage 250 to 225"},
+ {"id":"apollo-itani-lo-sahn-delayeddamage-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"scale:DelayedDamage","label":"Delayed Damage spirit scaling","kind":"changed","old":1.75,"new":1.6,"unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Delayed Damage spirit scaling 1.75 to 1.6"},
+ {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting off to on"}
+ ]
+}

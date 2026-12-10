@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-03-08-6377",
+ "build": 6377,
+ "previous_build": 6373,
+ "date": "2026-03-08",
+ "time": "2026-03-09T02:59:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e92e5f3aa6aeeb92ace6934dcda9430d0b10d64a",
+  "previous_commit": "66e0d43e171797259cf0eb303da9c4da3f36fab5",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/66e0d43e1717...e92e5f3aa6ae"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"calico-gloom-bombs-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":15,"unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Damage (upgrade 2) 15 to none"},
+ {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","new":-30,"unit":"","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) none to -30"},
+ {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"kind":"changed","old":60,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) 60 to 30"}
+ ]
+}

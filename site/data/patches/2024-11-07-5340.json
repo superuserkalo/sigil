@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-11-07-5340",
+ "build": 5340,
+ "previous_build": 5339,
+ "date": "2024-11-07",
+ "time": "2024-11-07T23:58:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "eadbd6ebb4d8761d364c2d6c00870ec65786ea58",
+  "previous_commit": "aad54b4e7f3dbcd027f97ee5bc280aed8a675636",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/aad54b4e7f3d...eadbd6ebb4d8"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"pocket-elightmeleedamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","old":63,"new":75,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket: Light melee damage 63 to 75"}
+ ]
+}

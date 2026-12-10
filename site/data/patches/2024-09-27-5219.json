@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2024-09-27-5219",
+ "build": 5219,
+ "previous_build": 5218,
+ "date": "2024-09-27",
+ "time": "2024-09-28T00:33:40Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "883d9c4c6e4f9cabbe98ced53d18a11e9db90803",
+  "previous_commit": "da362f8927c7b97f4f6b6f9df980338f96a1104f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/da362f8927c7...883d9c4c6e4f"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"kind":"changed","new":-0.5,"unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark: Max Frequency (upgrade 3) none to -0.5s"},
+ {"id":"mirage-tornado-whirlwindevasionchance","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:WhirlwindEvasionChance","label":"Bullet Evasion Chance","kind":"changed","old":30,"new":25,"unit":"%","notes":"no_notes","text":"Mirage, Tornado: Bullet Evasion Chance 30% to 25%"},
+ {"id":"mirage-tornado-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:HoldInPlaceDuration","label":"Lift Duration","kind":"changed","old":1.5,"new":1.2,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration 1.5s to 1.2s"},
+ {"id":"mirage-tornado-1-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"upgrade:1:HoldInPlaceDuration","label":"Lift Duration","tier":1,"kind":"changed","old":0.5,"new":0.4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration (upgrade 1) 0.5s to 0.4s"}
+ ]
+}

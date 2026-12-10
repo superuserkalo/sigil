@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-11-27-6877",
+ "build": 6877,
+ "previous_build": 6875,
+ "date": "2026-11-27",
+ "time": "2026-11-27T15:02:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d2920730705cecb154a751dc6959787b98992580",
+  "previous_commit": "6d9ccf2531f8b097e7b97908765eda6f1b501de1",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6d9ccf2531f8...d2920730705c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"wraith-project-mind-m-bitsinterruptingstates-modifier-state-chrono-swapping","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_projectmind","section_name":"Project Mind","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_CHRONO_SWAPPING","label":"Interrupted by: chrono swapping","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Wraith, Project Mind: Interrupted by: chrono swapping off to on"}
+ ]
+}

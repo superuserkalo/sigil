@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-03-14-6395",
+ "build": 6395,
+ "previous_build": 6387,
+ "date": "2026-03-14",
+ "time": "2026-03-14T11:35:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d64b01aeba02c1efa5b6dc64dceb5769943884cd",
+  "previous_commit": "d3661483d94afe29a3dc8caccd144470ee791714",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d3661483d94a...d64b01aeba02"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"ivy-stone-form-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Stone Form: Duration 0s to 3s"},
+ {"id":"mcginnis-heavy-barrage-abilitycastdelay","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","old":0,"new":0.2,"unit":"s","notes":"no_notes","text":"McGinnis, Heavy Barrage: Cast Delay 0s to 0.2s"}
+ ]
+}

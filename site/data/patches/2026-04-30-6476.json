@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-04-30-6476",
+ "build": 6476,
+ "previous_build": 6471,
+ "date": "2026-04-30",
+ "time": "2026-05-01T02:56:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c0fc23d56c6de4e250c99f9f4b5912373f3ed282",
+  "previous_commit": "9876124b86eaf152e80aa8e35babdc2cb9732c52",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9876124b86ea...c0fc23d56c6d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.22,"new":0.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket: Bullet damage per boon 0.22 to 0.2"}
+ ]
+}

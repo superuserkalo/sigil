@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-02-04-6237",
+ "build": 6237,
+ "previous_build": 6236,
+ "date": "2026-02-04",
+ "time": "2026-02-05T06:12:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "618c4a0dec41cef522efecdaa1425dc29c37ffbb",
+  "previous_commit": "d100b0266835cedd187c4958dd078f93e74aadfd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d100b0266835...618c4a0dec41"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"silver-boot-kick-3-outgoingdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"upgrade:3:OutgoingDamagePercent","label":"Damage","tier":3,"kind":"changed","old":-25,"new":-35,"unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Boot Kick: Damage (upgrade 3) -25% to -35%"}
+ ]
+}

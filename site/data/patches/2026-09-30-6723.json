@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-09-30-6723",
+ "build": 6723,
+ "previous_build": 6722,
+ "date": "2026-09-30",
+ "time": "2026-09-30T12:36:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9b48b7dfd42eefdb4dbdb67cc1feb1c28d66565e",
+  "previous_commit": "245f2952f9940a403423ec90dd73800b28d8843b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/245f2952f994...9b48b7dfd42e"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0
+ },
+ "changes": [
+ {"id":"game-m-breakablespawntimedesc-1-m-flinitialspawntime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flInitialSpawnTime","label":"Breakable crates, wave 2: initial spawn time","kind":"changed","old":180,"new":300,"unit":"","notes":"no_notes","text":"Game: Breakable crates, wave 2: initial spawn time 180 to 300"},
+ {"id":"game-m-breakablespawntimedesc-1-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flRespawnInterval","label":"Breakable crates, wave 2: respawn interval","kind":"changed","old":180,"new":300,"unit":"","notes":"no_notes","text":"Game: Breakable crates, wave 2: respawn interval 180 to 300"}
+ ]
+}

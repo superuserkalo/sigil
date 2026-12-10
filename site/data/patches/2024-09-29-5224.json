@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-09-29-5224",
+ "build": 5224,
+ "previous_build": 5219,
+ "date": "2024-09-29",
+ "time": "2024-09-29T19:39:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2a326bdc5b9003a5a95a25160babf6ee2f852705",
+  "previous_commit": "883d9c4c6e4f9cabbe98ced53d18a11e9db90803",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/883d9c4c6e4f...2a326bdc5b90"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: castable while busy off to on"},
+ {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: channelled on to off"}
+ ]
+}

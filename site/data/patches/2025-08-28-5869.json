@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "id": "2025-08-28-5869",
+ "build": 5869,
+ "previous_build": 5864,
+ "date": "2025-08-28",
+ "time": "2025-08-29T00:49:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cd785d890ab67e9974f2c946923bda0103a2dd70",
+  "previous_commit": "0236fd73e98e34ea9b7d6ab0250a93e96093a852",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0236fd73e98e...cd785d890ab6"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 23,
+  "buffs": 7,
+  "nerfs": 11,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 5,
+  "items": 0
+ },
+ "changes": [
+ {"id":"billy-chain-gang-ropesnapnolosduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"prop:RopeSnapNoLOSDuration","label":"Rope snap no LOS duration","kind":"changed","old":0.85,"new":0.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Chain Gang: Rope snap no LOS duration 0.85 to 0.8"},
+ {"id":"billy-bashdown-damage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"prop:Damage","label":"Damage","kind":"changed","old":40,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Bashdown: Damage 40 to 35"},
+ {"id":"billy-bashdown-damage-2","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.2,"new":1.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Bashdown: Damage spirit scaling 1.2 to 1.1"},
+ {"id":"billy-bashdown-meleedamage-elightmeleedamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"scale:MeleeDamage:ELightMeleeDamage","label":"Melee Damage scaling with e light melee damage","kind":"changed","old":1,"new":1.1,"unit":"","direction":"buff","notes":"no_notes","text":"Billy, Bashdown: Melee Damage scaling with e light melee damage 1 to 1.1"},
+ {"id":"billy-bashdown-placedistanceinfrontofcaster","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"prop:PlaceDistanceInFrontOfCaster","label":"Place distance in front of caster","kind":"changed","old":7,"new":6.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Bashdown: Place distance in front of caster 7 to 6.2"},
+ {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"kind":"changed","old":13,"new":11,"unit":"%","direction":"nerf","notes":"no_notes","text":"Drifter, Bloodscent: Amplified Damage (upgrade 3) 13% to 11%"},
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.693,"new":0.55,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.693 to 0.55"},
+ {"id":"drifter-modifier-value-base-health-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":43,"new":41,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Health per boon 43 to 41"},
+ {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":20.3,"new":20.9,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter, Weapon: Bullet damage 20.3 to 20.9"},
+ {"id":"drifter-weapon-m-flintraburstcycletime","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flIntraBurstCycleTime","label":"Time between burst shots","kind":"changed","old":0.09,"unit":"s","notes":"no_notes","text":"Drifter, Weapon: Time between burst shots 0.09s to none"},
+ {"id":"drifter-weapon-m-flcycletime","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","old":0.42,"new":0.441,"unit":"s","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Time between shots 0.42s to 0.441s"},
+ {"id":"drifter-rend-3-bulletlifestealpercenthero","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"upgrade:3:BulletLifestealPercentHero","label":"Bullet Lifesteal","tier":3,"kind":"changed","old":55,"new":45,"unit":"%","direction":"nerf","notes":"no_notes","text":"Drifter, Rend: Bullet Lifesteal (upgrade 3) 55% to 45%"},
+ {"id":"mina-sanguine-retreat-3-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-7,"new":-12,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Sanguine Retreat: Cooldown (upgrade 3) -7s to -12s"},
+ {"id":"mina-nox-nostra-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":150,"new":130,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Nox Nostra: Cooldown 150s to 130s"},
+ {"id":"mina-nox-nostra-debuffduration","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":1,"new":1.25,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Nox Nostra: Debuff Duration 1s to 1.25s"},
+ {"id":"mina-love-bites-pertargetcooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:PerTargetCooldown","label":"Per target cooldown","kind":"changed","old":8,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Per target cooldown 8s to 7s"},
+ {"id":"mina-love-bites-3-slowpercent","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"upgrade:3:SlowPercent","label":"Move Speed","tier":3,"kind":"changed","new":30,"unit":"%","notes":"no_notes","text":"Mina, Love Bites: Move Speed (upgrade 3) none to 30%"},
+ {"id":"mina-love-bites-3-pertargetcooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"upgrade:3:PerTargetCooldown","label":"Per target cooldown","tier":3,"kind":"changed","old":-3,"unit":"s","notes":"no_notes","text":"Mina, Love Bites: Per target cooldown (upgrade 3) -3s to none"},
+ {"id":"mina-love-bites-3-slowduration","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"upgrade:3:SlowDuration","label":"Slow Duration","tier":3,"kind":"changed","new":3,"unit":"s","notes":"no_notes","text":"Mina, Love Bites: Slow Duration (upgrade 3) none to 3s"},
+ {"id":"mina-love-bites-3-staminareduction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"upgrade:3:StaminaReduction","label":"Stamina Reduction","tier":3,"kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Mina, Love Bites: Stamina Reduction (upgrade 3) none to 1"},
+ {"id":"paige-conjure-dragon-m-flbulletradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":2,"new":30,"unit":"","direction":"buff","notes":"no_notes","text":"Paige, Conjure Dragon: Bullet radius 2 to 30"},
+ {"id":"the-doorman-call-bell-abilitycooldown","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":16,"new":18,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman, Call Bell: Cooldown 16s to 18s"},
+ {"id":"the-doorman-luggage-cart-3-stunduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:3:StunDuration","label":"Stun Duration","tier":3,"kind":"changed","old":1.5,"new":1.2,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman, Luggage Cart: Stun Duration (upgrade 3) 1.5s to 1.2s"}
+ ]
+}

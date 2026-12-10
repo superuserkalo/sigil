@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-04-28-6460",
+ "build": 6460,
+ "previous_build": 6455,
+ "date": "2026-04-28",
+ "time": "2026-04-28T16:07:43Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "83777b25c519ea9c5e3404d8da9dd1a887d51bda",
+  "previous_commit": "e709a0c54cf7779f66af58687ac921eaa3f47c9e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e709a0c54cf7...83777b25c519"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2
+ },
+ "changes": [
+ {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"},
+ {"id":"spirit-snatch-lightmeleereduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeReduction","label":"Light melee reduction","kind":"changed","new":30,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee reduction none to 30"},
+ {"id":"spirit-snatch-lightmeleescale","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeScale","label":"Light melee scale","kind":"changed","old":70,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee scale 70 to none"}
+ ]
+}

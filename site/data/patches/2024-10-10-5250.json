@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-10-5250",
+ "build": 5250,
+ "previous_build": 5249,
+ "date": "2024-10-10",
+ "time": "2024-10-10T23:27:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "db55e4322747b8c376930827e24bc71c983d4ff9",
+  "previous_commit": "a97235e1ff2f85ae9a714f332dee9329175f3d8a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a97235e1ff2f...db55e4322747"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"viscous-goo-ball-stunduration","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","old":0.5,"new":0.7,"unit":"s","direction":"buff","notes":"no_notes","text":"Viscous, Goo Ball: Stun Duration 0.5s to 0.7s"}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-09-27-5216",
+ "build": 5216,
+ "previous_build": 5213,
+ "date": "2024-09-27",
+ "time": "2024-09-27T20:54:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "72a21b7bdc174d2515f0024b616dda31e514a796",
+  "previous_commit": "a6e2a6325b7283299a9b8913fbc45ee347febe8c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a6e2a6325b72...72a21b7bdc17"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mirage-fire-scarabs-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mirage, Fire Scarabs: Behaviour flag: castable while busy on to off"},
+ {"id":"mirage-djinn-s-mark-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mirage, Djinn's Mark: Behaviour flag: castable while busy on to off"}
+ ]
+}

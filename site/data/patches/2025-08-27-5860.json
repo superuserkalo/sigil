@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-08-27-5860",
+ "build": 5860,
+ "previous_build": 5856,
+ "date": "2025-08-27",
+ "time": "2025-08-28T02:33:43Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2681c54fe02a59904edbb9eff060ce6015eb0e21",
+  "previous_commit": "50042fa782ec2bc41a00520b961d1d4375e7cbe7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/50042fa782ec...2681c54fe02a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-stalker-s-mark-m-flbulletgravityscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","old":0.2,"new":0,"unit":"x","notes":"no_notes","text":"Drifter, Stalker's Mark: Bullet gravity 0.2x to 0x"}
+ ]
+}

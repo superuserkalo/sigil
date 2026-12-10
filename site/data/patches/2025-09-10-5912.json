@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-09-10-5912",
+ "build": 5912,
+ "previous_build": 5909,
+ "date": "2025-09-10",
+ "time": "2025-09-10T21:12:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "23e5ec0a66f78e987e099a3c215737a2e2514276",
+  "previous_commit": "995499562bcf86a16daf322c04a8e437ba7eb84d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/995499562bcf...23e5ec0a66f7"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 2,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-conjure-dragon-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Conjure Dragon: Duration 0s to 5s"},
+ {"id":"paige-rallying-charge-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Rallying Charge: Duration 0s to 13s"}
+ ]
+}

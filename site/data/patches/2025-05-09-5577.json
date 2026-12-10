@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-05-09-5577",
+ "build": 5577,
+ "previous_build": 5576,
+ "date": "2025-05-09",
+ "time": "2025-05-10T00:15:50Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "23e7956a9d1b3f811e1777ccc146864937891452",
+  "previous_commit": "759736c29e7dd56f2136e66f1c9c3f54a8b02045",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/759736c29e7d...23e7956a9d1b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"cold-front-slowpercent","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","old":60,"unit":"%","notes":"no_notes","text":"Cold Front: Move Speed 60% to none"},
+ {"id":"cold-front-movementspeedslow","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:MovementSpeedSlow","label":"Movement Slow","kind":"changed","new":60,"unit":"%","notes":"no_notes","text":"Cold Front: Movement Slow none to 60%"}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2026-02-16-6316",
+ "build": 6316,
+ "previous_build": 6307,
+ "date": "2026-02-16",
+ "time": "2026-02-16T19:47:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6570044007833a8b0ab1c7a01911e550c818119b",
+  "previous_commit": "8f0e21bca8349fcb05dcac453a7ecade274f3d4b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8f0e21bca834...657004400783"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-itani-lo-sahn-healampreceivepenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
+ {"id":"apollo-itani-lo-sahn-healampregenpenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
+ {"id":"venator-gutshot-m-ibullets","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","new":12,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Bullets per shot none to 12"},
+ {"id":"venator-gutshot-m-spread","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_Spread","label":"Spread","kind":"changed","new":30,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Spread none to 30"}
+ ]
+}

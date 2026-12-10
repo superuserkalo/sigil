@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-09-19-5176",
+ "build": 5176,
+ "previous_build": 5172,
+ "date": "2024-09-19",
+ "time": "2024-09-20T00:58:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ec4c06a0794c629a927eca4359a79f60dff72543",
+  "previous_commit": "f8b524676b845b3aa845aa1abf2340a3fc93514b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f8b524676b84...ec4c06a0794c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"veil-walker-bonusfirerate","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":30,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Veil Walker: Fire Rate 30% to 20%"}
+ ]
+}

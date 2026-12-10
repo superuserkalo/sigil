@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2024-08-16-5075",
+ "build": 5075,
+ "previous_build": 5071,
+ "date": "2024-08-16",
+ "time": "2024-08-16T22:29:22Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "3cc52a918374a4090495b336cc1393c275a39eca",
+  "previous_commit": "f37396eb825a63421a9ac682deb82e19c8ad0b31",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f37396eb825a...3cc52a918374"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 13,
+  "buffs": 1,
+  "nerfs": 8,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"ivy-air-drop-abilitycooldown","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":70,"new":80,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Cooldown 70s to 80s"},
+ {"id":"ivy-air-drop-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":3,"new":4.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Air Drop: Debuff Duration 3s to 4.5s"},
+ {"id":"ivy-air-drop-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":20,"new":17,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Duration 20s to 17s"},
+ {"id":"ivy-air-drop-2-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:2:OnLandDamageRadius","label":"Landing Radius","tier":2,"kind":"changed","new":5,"unit":"m","notes":"no_notes","text":"Ivy, Air Drop: Landing Radius (upgrade 2) none to 5m"},
+ {"id":"ivy-air-drop-3-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":2,"unit":"s","notes":"no_notes","text":"Ivy, Air Drop: Debuff Duration (upgrade 3) 2s to none"},
+ {"id":"ivy-air-drop-3-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:OnLandDamageRadius","label":"Landing Radius","tier":3,"kind":"changed","old":12,"unit":"m","notes":"no_notes","text":"Ivy, Air Drop: Landing Radius (upgrade 3) 12m to none"},
+ {"id":"ivy-air-drop-3-silenceduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:SilenceDuration","label":"Silence Duration","tier":3,"kind":"changed","new":4.5,"unit":"","notes":"no_notes","text":"Ivy, Air Drop: Silence Duration (upgrade 3) none to 4.5"},
+ {"id":"shiv-serrated-knives-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:BleedDPSPerStack","label":"Bleed DPS Per Knife spirit scaling","kind":"changed","old":0.2,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling 0.2 to 0.16"},
+ {"id":"shiv-serrated-knives-m-flbulletradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":32,"new":29,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bullet radius 32 to 29"},
+ {"id":"shiv-serrated-knives-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:ImpactDamage","label":"Damage","kind":"changed","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage 75 to 35"},
+ {"id":"shiv-serrated-knives-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:ImpactDamage","label":"Damage spirit scaling","kind":"changed","old":1,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage spirit scaling 1 to 0.6"},
+ {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Damage","tier":3,"kind":"changed","old":75,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage (upgrade 3) 75 to 40"},
+ {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.3,"new":5.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 6.3 to 5.7"}
+ ]
+}

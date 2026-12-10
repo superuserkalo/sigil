@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2026-10-13-6779",
+ "build": 6779,
+ "previous_build": 6774,
+ "date": "2026-10-13",
+ "time": "2026-10-13T21:02:10Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0c38f9d31c4905e0fe1a292afe91aa3d01044baf",
+  "previous_commit": "2d87734ca5663301b9cc293131f64d80cee73d38",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2d87734ca566...0c38f9d31c49"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 2
+ },
+ "changes": [
+ {"id":"deadman-danny-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Deadman Danny: New hero"},
+ {"id":"kelvin-frost-grenade-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frost Grenade: Behaviour flag: ability is cold off to on"},
+ {"id":"arctic-blast-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_arctic_blast","entity_name":"Arctic Blast","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Arctic Blast: Behaviour flag: ability is cold off to on"},
+ {"id":"cold-front-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Cold Front: Behaviour flag: ability is cold off to on"}
+ ]
+}

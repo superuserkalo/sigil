@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2025-01-17-5458",
+ "build": 5458,
+ "previous_build": 5452,
+ "date": "2025-01-17",
+ "time": "2025-01-17T18:43:34Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "750182f6066988cf2b304a9a33e7364470735780",
+  "previous_commit": "0c9aedd24e7a34456e42a1be9f4287529985b23c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0c9aedd24e7a...750182f60669"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 4,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 0
+ },
+ "changes": [
+ {"id":"calico-added","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Calico: New hero"},
+ {"id":"holliday-added","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Holliday: New hero"},
+ {"id":"magician-added","group":"heroes","entity":"hero_magician","entity_name":"Magician","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Magician: New hero"},
+ {"id":"viper-added","group":"heroes","entity":"hero_viper","entity_name":"Viper","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Viper: New hero"}
+ ]
+}

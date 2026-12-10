@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-12-16-6045",
+ "build": 6045,
+ "previous_build": 6044,
+ "date": "2025-12-16",
+ "time": "2025-12-16T19:37:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "790711b647a9cb93f34dacaa0fee62c4c88add40",
+  "previous_commit": "71ea174d2c845f24c8c687e7ff0f90ec5a51357b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/71ea174d2c84...790711b647a9"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"shiv-killing-blow-rageperspiritdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerSpiritDamage","label":"Rage per spirit damage","kind":"changed","old":0.145286,"new":0.014529,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Rage per spirit damage 0.1453 to 0.0145"}
+ ]
+}

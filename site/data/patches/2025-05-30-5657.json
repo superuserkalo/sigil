@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2025-05-30-5657",
+ "build": 5657,
+ "previous_build": 5655,
+ "date": "2025-05-30",
+ "time": "2025-05-30T20:19:02Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "43dd438d75abcfbda48b3d8eccb7f3721674dcda",
+  "previous_commit": "51289ba11c597e795defe5d3a5adcfc6351aff63",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/51289ba11c59...43dd438d75ab"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"holliday-crackshot-2-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":85,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Crackshot: Damage (upgrade 2) 85 to 60"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":100,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 100 to 80"},
+ {"id":"mirage-djinn-s-mark-2-victimstackduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:2:VictimStackDuration","label":"Multiplier Duration","tier":2,"kind":"changed","old":4,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Multiplier Duration (upgrade 2) 4s to 2.5s"}
+ ]
+}

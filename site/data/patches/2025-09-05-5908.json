@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-09-05-5908",
+ "build": 5908,
+ "previous_build": 5906,
+ "date": "2025-09-05",
+ "time": "2025-09-05T23:14:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "813b14029c7c9c89ff1931ecdd9e904c86f9b877",
+  "previous_commit": "772f187e92e1939f06e8789484822de92f07175a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/772f187e92e1...813b14029c7c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paige-rallying-charge-knightchargewidth","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightChargeWidth","label":"Knight charge width","kind":"changed","old":2.2,"new":1.7,"unit":"","notes":"no_notes","text":"Paige, Rallying Charge: Knight charge width 2.2 to 1.7"},
+ {"id":"paige-rallying-charge-knightpositionspread","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightPositionSpread","label":"Knight Spread","kind":"changed","old":1.5,"new":1.8,"unit":"m","direction":"nerf","notes":"no_notes","text":"Paige, Rallying Charge: Knight Spread 1.5m to 1.8m"}
+ ]
+}

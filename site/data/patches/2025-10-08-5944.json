@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-10-08-5944",
+ "build": 5944,
+ "previous_build": 5940,
+ "date": "2025-10-08",
+ "time": "2025-10-08T17:11:54Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ca172755bf2318e7aab4deae0287f8723e98badd",
+  "previous_commit": "b6cc3e9943927a8c8935a115c6e9e703ed35a376",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b6cc3e994392...ca172755bf23"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"calico-return-to-shadows-m-bitschannelenabledstatemask-modifier-state-do-not-draw-model","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_DO_NOT_DRAW_MODEL","label":"State while channeling: do not draw model","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Calico, Return to Shadows: State while channeling: do not draw model on to off"}
+ ]
+}

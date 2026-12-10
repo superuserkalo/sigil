@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "id": "2026-06-03-6541",
+ "build": 6541,
+ "previous_build": 6540,
+ "date": "2026-06-03",
+ "time": "2026-06-03T16:45:46Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4cac0536588724addc77d7a43cfa57596b58f01d",
+  "previous_commit": "58313b9e0eb19e25e2d9566e7c1f606357c7c88b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/58313b9e0eb1...4cac05365887"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 1
+ },
+ "changes": [
+ {"id":"graves-borrowed-decree-techresist","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":20,"unit":"%","notes":"no_notes","text":"Graves, Borrowed Decree: Spirit Resist 20% to none"},
+ {"id":"graves-grasping-hands-techresist","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":40,"unit":"%","notes":"no_notes","text":"Graves, Grasping Hands: Spirit Resist 40% to none"},
+ {"id":"kelvin-modifier-value-tech-resist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_RESIST","label":"Spirit resist per boon","kind":"changed","new":0.625,"unit":"%","notes":"no_notes","text":"Kelvin: Spirit resist per boon none to 0.625%"},
+ {"id":"kelvin-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","kind":"changed","old":0.625,"unit":"","notes":"no_notes","text":"Kelvin: Tech armor damage resist per boon 0.625 to none"},
+ {"id":"mcginnis-modifier-value-tech-resist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_RESIST","label":"Spirit resist per boon","kind":"changed","new":0.625,"unit":"%","notes":"no_notes","text":"McGinnis: Spirit resist per boon none to 0.625%"},
+ {"id":"mcginnis-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","kind":"changed","old":0.625,"unit":"","notes":"no_notes","text":"McGinnis: Tech armor damage resist per boon 0.625 to none"},
+ {"id":"bullet-resilience-outofcombathealthregen","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","old":3,"unit":"","notes":"no_notes","text":"Bullet Resilience: Out of Combat Regen 3 to none"}
+ ]
+}

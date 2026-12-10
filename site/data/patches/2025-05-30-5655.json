@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-05-30-5655",
+ "build": 5655,
+ "previous_build": 5652,
+ "date": "2025-05-30",
+ "time": "2025-05-30T17:42:50Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "51289ba11c597e795defe5d3a5adcfc6351aff63",
+  "previous_commit": "6fa850fe788166885a73c2b1d382d2a73776088d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6fa850fe7881...51289ba11c59"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"abrams-seismic-impact-tossspeed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","old":330,"new":450,"unit":"","direction":"buff","notes":"no_notes","text":"Abrams, Seismic Impact: Toss speed 330 to 450"}
+ ]
+}

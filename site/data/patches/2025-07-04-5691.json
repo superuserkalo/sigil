@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-07-04-5691",
+ "build": 5691,
+ "previous_build": 5690,
+ "date": "2025-07-04",
+ "time": "2025-07-04T23:55:07Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "3dec62ae5efdda53d1ce7dfde4583b9d676941a2",
+  "previous_commit": "0296ae0b93190aa5117d64a5d52e9d1d919b0733",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0296ae0b9319...3dec62ae5efd"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paradox-kinetic-carbine-maxbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MaxBonusBulletDamage","label":"Max Damage","kind":"changed","old":29,"new":5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Kinetic Carbine: Max Damage 29 to 5"},
+ {"id":"paradox-kinetic-carbine-minbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MinBonusBulletDamage","label":"Min Damage","kind":"changed","old":29,"new":5,"unit":"","notes":"no_notes","text":"Paradox, Kinetic Carbine: Min Damage 29 to 5"}
+ ]
+}

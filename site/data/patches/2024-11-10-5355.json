@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "id": "2024-11-10-5355",
+ "build": 5355,
+ "previous_build": 5354,
+ "date": "2024-11-10",
+ "time": "2024-11-10T16:20:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4c439e2551ac50af8a665ad1aaed33135f717b22",
+  "previous_commit": "fc8760a347b98663ee328f66ea8403e2c289f969",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc8760a347b9...4c439e2551ac"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 6,
+  "buffs": 0,
+  "nerfs": 4,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paradox-paradoxical-swap-minswaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:MinSwapTime","label":"Min swap time","kind":"changed","old":0.3,"new":0.4,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Min swap time 0.3 to 0.4"},
+ {"id":"paradox-paradoxical-swap-swaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:SwapTime","label":"Swap time","kind":"changed","old":0.6,"new":0.7,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap time 0.6 to 0.7"},
+ {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 60% to 50%"},
+ {"id":"yamato-shadow-transformation-abilityduration","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":6,"new":5.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Duration 6s to 5.5s"},
+ {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 30% to 25%"},
+ {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 60% to 50%"}
+ ]
+}

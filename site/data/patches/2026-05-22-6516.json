@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-05-22-6516",
+ "build": 6516,
+ "previous_build": 6514,
+ "date": "2026-05-22",
+ "time": "2026-05-23T00:19:44Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "31cfe798099d1cadf6a1095c0dae579c1cef2073",
+  "previous_commit": "030ad35bd3146e3ee5313b3bbdad721624ff3fb2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/030ad35bd314...31cfe798099d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","old":-45,"new":-40,"unit":"","direction":"buff","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) -45 to -40"},
+ {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) 45 to 40"}
+ ]
+}

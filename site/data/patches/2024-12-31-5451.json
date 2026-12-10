@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "id": "2024-12-31-5451",
+ "build": 5451,
+ "previous_build": 5448,
+ "date": "2024-12-31",
+ "time": "2024-12-31T08:53:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c2a6f4279fa6572500aaf993b9d232325d25f703",
+  "previous_commit": "45d1a02cbebc7ea9a8be965082cd060f2236196a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/45d1a02cbebc...c2a6f4279fa6"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 17,
+  "buffs": 5,
+  "nerfs": 9,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 7,
+  "items": 1
+ },
+ "changes": [
+ {"id":"infernus-flame-dash-abilitycooldown","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":35,"new":38,"unit":"s","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash: Cooldown 35s to 38s"},
+ {"id":"infernus-flame-dash-flameauradps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"scale:FlameAuraDPS","label":"DPS spirit scaling","kind":"changed","old":0.6552,"new":0.8,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash: DPS spirit scaling 0.6552 to 0.8"},
+ {"id":"infernus-flame-dash-2-flameauradps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:2:FlameAuraDPS","label":"DPS","tier":2,"kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash: DPS (upgrade 2) 45 to 40"},
+ {"id":"infernus-flame-dash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":18,"new":20,"unit":"s","notes":"no_notes","text":"Infernus, Flame Dash: Charge Delay (upgrade 3) 18s to 20s"},
+ {"id":"kelvin-ice-path-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":42,"new":46,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin, Ice Path: Cooldown 42s to 46s"},
+ {"id":"kelvin-etecharmordamagereduction","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ETechArmorDamageReduction","label":"Spirit resist","kind":"changed","old":10,"new":15,"unit":"%","direction":"buff","notes":"no_notes","text":"Kelvin: Spirit resist 10% to 15%"},
+ {"id":"mirage-fire-scarabs-healthsteal","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","old":90,"new":75,"unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet 90 to 75"},
+ {"id":"shiv-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.314286,"new":0.274286,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv: Bullet damage per boon 0.3143 to 0.2743"},
+ {"id":"shiv-serrated-knives-3-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack","label":"Bleed DPS Per Knife","tier":3,"kind":"changed","old":5,"new":7,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife (upgrade 3) 5 to 7"},
+ {"id":"vindicta-assassinate-2-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"upgrade:2:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","tier":2,"kind":"changed","old":130,"new":120,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage (upgrade 2) 130 to 120"},
+ {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:PulseDPS","label":"DPS","kind":"changed","old":100,"new":90,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Last Stand: DPS 100 to 90"},
+ {"id":"warden-last-stand-pulsedps-2","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","old":1.2,"new":1.4,"unit":"","direction":"buff","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 1.2 to 1.4"},
+ {"id":"warden-weapon-m-flbulletdamage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":19.8,"new":19.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Weapon: Bullet damage 19.8 to 19.5"},
+ {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.353,"new":0.33,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.353 to 0.33"},
+ {"id":"yamato-shadow-transformation-abilitycooldown","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":85,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Cooldown 85s to 100s"},
+ {"id":"rapid-recharge-cooldownbetweenchargereduction","group":"items","entity":"upgrade_rapid_recharge","entity_name":"Rapid Recharge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:CooldownBetweenChargeReduction","label":"Faster Time Between Charges","kind":"changed","old":60,"new":45,"unit":"%","notes":"no_notes","text":"Rapid Recharge: Faster Time Between Charges 60% to 45%"},
+ {"id":"rapid-recharge-baseattackdamagepercent","group":"items","entity":"upgrade_rapid_recharge","entity_name":"Rapid Recharge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":12,"new":18,"unit":"%","direction":"buff","notes":"no_notes","text":"Rapid Recharge: Weapon Damage 12% to 18%"}
+ ]
+}

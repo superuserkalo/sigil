@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-24-5299",
+ "build": 5299,
+ "previous_build": 5298,
+ "date": "2024-10-24",
+ "time": "2024-10-24T22:37:23Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c5998f665f1245535396066dc8a6b28c2efe997f",
+  "previous_commit": "570d189d740c252485a119b13bb1bb0e63563513",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/570d189d740c...c5998f665f12"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"burst-fire-slowresistancepercent","group":"items","entity":"upgrade_burst_fire","entity_name":"Burst Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:SlowResistancePercent","label":"Movement Slow Resist","kind":"changed","old":25,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Burst Fire: Movement Slow Resist 25% to 20%"}
+ ]
+}

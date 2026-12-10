@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-11-07-5342",
+ "build": 5342,
+ "previous_build": 5340,
+ "date": "2024-11-07",
+ "time": "2024-11-08T00:37:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ab95eff7942cdb3a94110570d41477218d062501",
+  "previous_commit": "eadbd6ebb4d8761d364c2d6c00870ec65786ea58",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eadbd6ebb4d8...ab95eff7942c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"paradox-time-wall-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":25,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Time Wall: Cooldown 37s to 25s"},
+ {"id":"pocket-barrage-damageperprojectile","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"prop:DamagePerProjectile","label":"Damage Per Projectile","kind":"changed","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Barrage: Damage Per Projectile 75 to 35"}
+ ]
+}

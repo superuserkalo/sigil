@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-11-21-5378",
+ "build": 5378,
+ "previous_build": 5375,
+ "date": "2024-11-21",
+ "time": "2024-11-22T03:09:23Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2a0691e27de16cc65c7cdfc6b752e0aae06285ce",
+  "previous_commit": "c04099743c3b0cd9fad8c33fdfb579ea449c0ed4",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c04099743c3b...2a0691e27de1"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1
+ },
+ "changes": [
+ {"id":"shiv-killing-blow-2-buffdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:2:BuffDamage","label":"Full Rage Damage Bonus","tier":2,"kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Full Rage Damage Bonus (upgrade 2) 10% to 8%"},
+ {"id":"lucky-shot-critdamagepercent","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:CritDamagePercent","label":"Bonus Weapon Damage","kind":"changed","old":10,"new":110,"unit":"%","direction":"buff","notes":"no_notes","text":"Lucky Shot: Bonus Weapon Damage 10% to 110%"}
+ ]
+}

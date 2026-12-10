@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "id": "2024-10-27-5313",
+ "build": 5313,
+ "previous_build": 5309,
+ "date": "2024-10-27",
+ "time": "2024-10-28T01:43:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b802d63a3f7bb99202c0c33e8cfa1c61ad12e62d",
+  "previous_commit": "a6e655dcb9207e03b65c79f981ac49ed0bd0d9dd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a6e655dcb920...b802d63a3f7b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 19,
+  "buffs": 10,
+  "nerfs": 6,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 8,
+  "items": 1
+ },
+ "changes": [
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","old":3,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 3 to 5"},
+ {"id":"bebop-sticky-bomb-bonuslossperdeath","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusLossPerDeath","label":"Bonus loss per death","kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus loss per death 20 to none"},
+ {"id":"bebop-sticky-bomb-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":19,"new":18,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Cooldown 19s to 18s"},
+ {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.91728,"new":1.2,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage spirit scaling 0.9173 to 1.2"},
+ {"id":"bebop-sticky-bomb-killcheckwindow","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:KillCheckWindow","label":"Kill check window","kind":"changed","new":12,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Kill check window none to 12"},
+ {"id":"bebop-sticky-bomb-1-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-7.5,"new":-8,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Cooldown (upgrade 1) -7.5s to -8s"},
+ {"id":"grey-talon-ebulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EBulletDamage","label":"E bullet damage spirit scaling","kind":"changed","old":0.13,"new":0.12,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: E bullet damage spirit scaling 0.13 to 0.12"},
+ {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","old":0.04,"new":0.032,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.04 to 0.032"},
+ {"id":"kelvin-ice-path-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":38,"new":42,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin, Ice Path: Cooldown 38s to 42s"},
+ {"id":"mcginnis-spectral-wall-abilitycooldown","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_fissure_wall","section_name":"Spectral Wall","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":46,"unit":"s","direction":"nerf","notes":"no_notes","text":"McGinnis, Spectral Wall: Cooldown 37s to 46s"},
+ {"id":"mcginnis-spectral-wall-2-abilitycooldown","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_fissure_wall","section_name":"Spectral Wall","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-14,"new":-22,"unit":"s","direction":"buff","notes":"no_notes","text":"McGinnis, Spectral Wall: Cooldown (upgrade 2) -14s to -22s"},
+ {"id":"mcginnis-mini-turret-techresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":80,"new":70,"unit":"%","direction":"nerf","notes":"no_notes","text":"McGinnis, Mini Turret: Spirit Resist 80% to 70%"},
+ {"id":"paradox-pulse-grenade-3-radiusincreaseperpulse","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"upgrade:3:RadiusIncreasePerPulse","label":"Radius increase per pulse","tier":3,"kind":"changed","old":1,"new":0.75,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Pulse Grenade: Radius increase per pulse (upgrade 3) 1 to 0.75"},
+ {"id":"seven-storm-cloud-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:DPS","label":"DPS","kind":"changed","old":110,"new":120,"unit":"","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: DPS 110 to 120"},
+ {"id":"shiv-killing-blow-abilitycastrange","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":13,"new":14,"unit":"m","direction":"buff","notes":"no_notes","text":"Shiv, Killing Blow: Cast Range 13m to 14m"},
+ {"id":"shiv-killing-blow-ragedrainrate","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainRate","label":"Rage drain rate","kind":"changed","old":0.3,"new":0.25,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain rate 0.3 to 0.25"},
+ {"id":"shiv-killing-blow-rageperweapondamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerWeaponDamage","label":"Rage per weapon damage","kind":"changed","old":0.015,"new":0.017,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Killing Blow: Rage per weapon damage 0.015 to 0.017"},
+ {"id":"yamato-shadow-transformation-abilitycooldown","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":85,"unit":"s","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation: Cooldown 90s to 85s"},
+ {"id":"majestic-leap-abilitycooldown","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":45,"new":40,"unit":"s","direction":"buff","notes":"no_notes","text":"Majestic Leap: Cooldown 45s to 40s"}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-05-20-5629",
+ "build": 5629,
+ "previous_build": 5627,
+ "date": "2025-05-20",
+ "time": "2025-05-20T17:08:23Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "69f84506659fd7d3f19978dd0a24ca2c3b2304a1",
+  "previous_commit": "cbff3041434f2f0bedbbe48316388285e937529d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cbff3041434f...69f84506659f"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"burst-fire-abilitycooldown","group":"items","entity":"upgrade_burst_fire","entity_name":"Burst Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":8,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Burst Fire: Cooldown 8s to 7s"}
+ ]
+}

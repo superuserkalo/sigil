@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-07-01-6611",
+ "build": 6611,
+ "previous_build": 6606,
+ "date": "2026-07-01",
+ "time": "2026-07-01T19:17:30Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6f125403f39c5aeca37b73d86fd55c3117a717fa",
+  "previous_commit": "606d869f7a3da365d1e5b256bb7e348c4e4e9dfd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/606d869f7a3d...6f125403f39c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 1,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"apollo-riposte-dashrange","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:DashRange","label":"Dash Range","kind":"changed","old":20,"new":35,"unit":"m","direction":"buff","notes":"no_notes","text":"Apollo, Riposte: Dash Range 20m to 35m"},
+ {"id":"vyper-petrifying-bola-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":105,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown 90s to 105s"},
+ {"id":"vyper-petrifying-bola-2-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-25,"new":-20,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown (upgrade 2) -25s to -20s"}
+ ]
+}

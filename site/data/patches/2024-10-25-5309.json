@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-25-5309",
+ "build": 5309,
+ "previous_build": 5308,
+ "date": "2024-10-25",
+ "time": "2024-10-26T00:07:29Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a6e655dcb9207e03b65c79f981ac49ed0bd0d9dd",
+  "previous_commit": "6b5558a6793df190502c8577908bb9c5f5831e55",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6b5558a6793d...a6e655dcb920"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"grey-talon-rain-of-arrows-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Rain of Arrows: Behaviour flag: allow alt cast off to on"}
+ ]
+}

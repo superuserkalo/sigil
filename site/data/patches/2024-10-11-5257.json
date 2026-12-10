@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-11-5257",
+ "build": 5257,
+ "previous_build": 5254,
+ "date": "2024-10-11",
+ "time": "2024-10-11T18:54:34Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "44ac05f420da7607352eb6862f0372fad000863b",
+  "previous_commit": "aaca5e83ac20e69df51f20636457b63393a8d510",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/aaca5e83ac20...44ac05f420da"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"toxic-bullets-builduppershot","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","old":0.68,"new":0.92,"unit":"","notes":"no_notes","text":"Toxic Bullets: Build up per shot 0.68 to 0.92"}
+ ]
+}

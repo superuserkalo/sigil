@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-30-6831",
+ "build": 6831,
+ "previous_build": 6827,
+ "date": "2026-10-30",
+ "time": "2026-10-30T22:00:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f6be4e77c8be192a904a22de58adf3e66a26104f",
+  "previous_commit": "319b4b8a190e78c66bc80d75997ee909433a73d3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/319b4b8a190e...f6be4e77c8be"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"spiritual-overflow-abilitylifestealpercenthero","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AbilityLifestealPercentHero","label":"Spirit Lifesteal","kind":"changed","old":13,"new":15,"unit":"%","direction":"buff","notes":"no_notes","text":"Spiritual Overflow: Spirit Lifesteal 13% to 15%"}
+ ]
+}

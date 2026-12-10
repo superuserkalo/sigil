@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2025-05-27-5650",
+ "build": 5650,
+ "previous_build": 5648,
+ "date": "2025-05-27",
+ "time": "2025-05-28T02:45:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "908110c0e09369d91510ed0f2bff104edacf319c",
+  "previous_commit": "13e626c252d5352ddee5071aaf9d37da6c6236b5",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/13e626c252d5...908110c0e093"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"yamato-shadow-transformation-abilitycooldown","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Cooldown 90s to 100s"},
+ {"id":"yamato-power-slash-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"scale:FullChargeDamage","label":"Full Charge Damage spirit scaling","kind":"changed","old":2.1,"new":1.86,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Full Charge Damage spirit scaling 2.1 to 1.86"},
+ {"id":"yamato-power-slash-slashcollisionradius","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"prop:SlashCollisionRadius","label":"Slash collision radius","kind":"changed","old":4.4,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Slash collision radius 4.4 to 4"}
+ ]
+}

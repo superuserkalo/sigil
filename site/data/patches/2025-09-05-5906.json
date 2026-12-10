@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2025-09-05-5906",
+ "build": 5906,
+ "previous_build": 5902,
+ "date": "2025-09-05",
+ "time": "2025-09-05T21:03:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "772f187e92e1939f06e8789484822de92f07175a",
+  "previous_commit": "f7b2468f5b7280c49f0756b9d598cbffccd1e19e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f7b2468f5b72...772f187e92e1"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"holliday-powder-keg-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","old":340,"new":140,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Toss speed 340 to 140"},
+ {"id":"holliday-powder-keg-3-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossSpeed","label":"Toss speed","tier":3,"kind":"changed","new":140,"unit":"","notes":"no_notes","text":"Holliday, Powder Keg: Toss speed (upgrade 3) none to 140"},
+ {"id":"paige-conjure-dragon-m-abilitybehaviorsbits-citadel-ability-behavior-projectile-pass-throu","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_PROJECTILE_PASS_THROUGH_WORLD","label":"Behaviour flag: projectile pass through world","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paige, Conjure Dragon: Behaviour flag: projectile pass through world off to on"},
+ {"id":"paige-conjure-dragon-m-flbulletradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":30,"new":5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige, Conjure Dragon: Bullet radius 30 to 5"}
+ ]
+}

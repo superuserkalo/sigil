@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-01-29-5488",
+ "build": 5488,
+ "previous_build": 5481,
+ "date": "2025-01-29",
+ "time": "2025-01-30T00:58:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fe4be09d047654524d8f886d259383957274f94a",
+  "previous_commit": "90ecf1a7a89aa889118f010df535fd592dc8901c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/90ecf1a7a89a...fe4be09d0476"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"haze-fixation-bossdamagepct","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"prop:BossDamagePct","label":"Boss damage pct","kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Haze, Fixation: Boss damage pct 20 to none"}
+ ]
+}

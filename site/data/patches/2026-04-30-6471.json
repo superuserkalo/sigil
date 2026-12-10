@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "id": "2026-04-30-6471",
+ "build": 6471,
+ "previous_build": 6468,
+ "date": "2026-04-30",
+ "time": "2026-05-01T01:02:17Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9876124b86eaf152e80aa8e35babdc2cb9732c52",
+  "previous_commit": "eafddd10852ff0daa8d68595a87f4c1d812922cb",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eafddd10852f...9876124b86ea"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"indomitable-1-bulletresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:BulletResist","label":"Bullet Resist","tier":1,"kind":"changed","new":14,"unit":"%","notes":"no_notes","text":"Indomitable: Bullet Resist (upgrade 1) none to 14%"},
+ {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-42,"unit":"s","notes":"no_notes","text":"Indomitable: Cooldown (upgrade 1) none to -42s"},
+ {"id":"indomitable-1-techresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:TechResist","label":"Spirit Resist","tier":1,"kind":"changed","new":14,"unit":"%","notes":"no_notes","text":"Indomitable: Spirit Resist (upgrade 1) none to 14%"},
+ {"id":"indomitable-1-vexbarriercombatbarrier","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:VexBarrierCombatBarrier","label":"Vex barrier combat barrier","tier":1,"kind":"changed","new":450,"unit":"","notes":"no_notes","text":"Indomitable: Vex barrier combat barrier (upgrade 1) none to 450"}
+ ]
+}

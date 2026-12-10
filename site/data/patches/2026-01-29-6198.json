@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "id": "2026-01-29-6198",
+ "build": 6198,
+ "previous_build": 6195,
+ "date": "2026-01-29",
+ "time": "2026-01-29T22:00:38Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b7aaba30c19d2de817fbcbe8c138296a125731e5",
+  "previous_commit": "3c33b271f6ab49115df3a3e577aa85c8a859e031",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3c33b271f6ab...b7aaba30c19d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-melee-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_melee_necro","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Melee: New ability"},
+ {"id":"graves-essence-theft-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Essence Theft: New ability"},
+ {"id":"graves-borrowed-decree-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: New ability"},
+ {"id":"graves-jar-of-dead-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: New ability"},
+ {"id":"graves-grasping-hands-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Grasping Hands: New ability"},
+ {"id":"graves-weapon-added","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Graves, Weapon: New ability"},
+ {"id":"silver-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.168,"new":0.134,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver: Bullet damage per boon 0.168 to 0.134"}
+ ]
+}

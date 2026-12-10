@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "2025-08-29-5878",
+ "build": 5878,
+ "previous_build": 5869,
+ "date": "2025-08-29",
+ "time": "2025-08-29T21:02:30Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f274c4c6a9c224945a90917dae2c8f5df44f2435",
+  "previous_commit": "cd785d890ab67e9974f2c946923bda0103a2dd70",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cd785d890ab6...f274c4c6a9c2"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 8,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 6,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-weapon-m-flbulletradius","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter, Weapon: Bullet radius 5 to 6"},
+ {"id":"drifter-weapon-m-ibullets","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","old":5,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullets per shot 5 to 3"},
+ {"id":"victor-aura-of-suffering-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: New ability"},
+ {"id":"victor-shocking-reanimation-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Shocking Reanimation: New ability"},
+ {"id":"victor-jumpstart-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Jumpstart: New ability"},
+ {"id":"victor-pain-battery-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_shocktarget2","section_name":"Pain Battery","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Pain Battery: New ability"},
+ {"id":"victor-melee-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_melee_frank","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Melee: New ability"},
+ {"id":"victor-weapon-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"citadel_weapon_frank_set2","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Weapon: New ability"}
+ ]
+}

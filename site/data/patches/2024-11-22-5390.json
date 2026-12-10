@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-11-22-5390",
+ "build": 5390,
+ "previous_build": 5389,
+ "date": "2024-11-22",
+ "time": "2024-11-22T22:30:38Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0a8268e3402434673852b3f824ae3a63f368ae27",
+  "previous_commit": "9fa08389c62928688c58d9bb8acb2e8b6fea3dd8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9fa08389c629...0a8268e34024"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"spirit-snatch-techpowerreduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechPowerReduction","label":"Tech power reduction","kind":"changed","old":-30,"new":-26,"unit":"","notes":"no_notes","text":"Spirit Snatch: Tech power reduction -30 to -26"}
+ ]
+}

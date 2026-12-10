@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-11-21-5994",
+ "build": 5994,
+ "previous_build": 5985,
+ "date": "2025-11-21",
+ "time": "2025-11-22T05:08:11Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b3269b03538c8024be266dab0bd7e094fbdbf4fc",
+  "previous_commit": "0a17a7d9ab367905410804cef7893e63656680d9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0a17a7d9ab36...b3269b03538c"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"kind":"changed","old":9,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Drifter, Bloodscent: Amplified Damage (upgrade 3) 9% to 10%"}
+ ]
+}

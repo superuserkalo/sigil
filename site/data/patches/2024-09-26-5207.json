@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-09-26-5207",
+ "build": 5207,
+ "previous_build": 5205,
+ "date": "2024-09-26",
+ "time": "2024-09-27T00:54:44Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "bd6e51f801d43ea561d4de476e526850b4063a64",
+  "previous_commit": "92960ab13011064d80d81e2f004192536f1b6912",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/92960ab13011...bd6e51f801d4"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-can-set-quick-cast","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_SET_QUICK_CAST","label":"Behaviour flag: can set quick cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: can set quick cast on to off"},
+ {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-unit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: use instant cast unit target ui on to off"}
+ ]
+}

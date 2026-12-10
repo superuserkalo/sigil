@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-10-10-5249",
+ "build": 5249,
+ "previous_build": 5247,
+ "date": "2024-10-10",
+ "time": "2024-10-10T22:56:02Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a97235e1ff2f85ae9a714f332dee9329175f3d8a",
+  "previous_commit": "5b54eece5c41b378d015bc4406790e43553bf63a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5b54eece5c41...a97235e1ff2f"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"haze-bullet-dance-evasionpercent","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:EvasionPercent","label":"Bullet Evasion","kind":"changed","old":25,"new":0,"unit":"%","notes":"no_notes","text":"Haze, Bullet Dance: Bullet Evasion 25% to 0%"}
+ ]
+}

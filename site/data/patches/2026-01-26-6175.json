@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-01-26-6175",
+ "build": 6175,
+ "previous_build": 6169,
+ "date": "2026-01-26",
+ "time": "2026-01-27T00:20:26Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7da9002fbedf86aa4af93b3f116afa0b03d61225",
+  "previous_commit": "8daddd6a83c7a512f18a8b9ec768f8b6b279d23c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8daddd6a83c7...7da9002fbedf"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"rem-lil-helpers-m-abilitybehaviorsbits-citadel-ability-behavior-can-set-quick-cast","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_SET_QUICK_CAST","label":"Behaviour flag: can set quick cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Rem, Lil Helpers: Behaviour flag: can set quick cast off to on"}
+ ]
+}

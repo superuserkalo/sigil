@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "id": "2024-11-15-5363",
+ "build": 5363,
+ "previous_build": 5362,
+ "date": "2024-11-15",
+ "time": "2024-11-15T19:08:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "19cd821f19d81084c572841e2d7ebaad6d3e67e7",
+  "previous_commit": "10fd3e2a5d058bc82054cc64b0e00358cf458b87",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/10fd3e2a5d05...19cd821f19d8"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 12,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 7,
+  "items": 4
+ },
+ "changes": [
+ {"id":"abrams-siphon-life-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Abrams, Siphon Life: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"dynamo-singularity-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-cast","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Dynamo, Singularity: Behaviour flag: interrupt melee on cast off to on"},
+ {"id":"infernus-concussive-combustion-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interr","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_fire_bomb","section_name":"Concussive Combustion","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Infernus, Concussive Combustion: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-cast","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: interrupt melee on cast off to on"},
+ {"id":"kelvin-frozen-shelter-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-c","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frozen Shelter: Behaviour flag: interrupt melee on cast off to on"},
+ {"id":"kelvin-ice-path-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-cast","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Ice Path: Behaviour flag: interrupt melee on cast off to on"},
+ {"id":"mo-krill-scorn-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on-cas","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_intimidate","section_name":"Scorn","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mo & Krill, Scorn: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"paradox-kinetic-carbine-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-mel","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Kinetic Carbine: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"colossus-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on-cast","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Colossus: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"fleetfoot-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on-cast","group":"items","entity":"upgrade_fleetfoot_boots","entity_name":"Fleetfoot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Fleetfoot: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"unstoppable-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on-cast","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Unstoppable: Behaviour flag: dont interrupt melee on cast on to off"},
+ {"id":"vampiric-burst-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-melee-on-cas","group":"items","entity":"upgrade_surging_power","entity_name":"Vampiric Burst","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: dont interrupt melee on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Vampiric Burst: Behaviour flag: dont interrupt melee on cast on to off"}
+ ]
+}

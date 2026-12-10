@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-08-19-5777",
+ "build": 5777,
+ "previous_build": 5763,
+ "date": "2025-08-19",
+ "time": "2025-08-19T21:27:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d8d5f3ecd95d257e8fec3d6d9575d6339e4ddd6a",
+  "previous_commit": "1e5abbbd945bcfc4f75b073558cbd05af5464d1b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1e5abbbd945b...d8d5f3ecd95d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mina-nox-nostra-radius","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:Radius","label":"Radius","kind":"changed","old":3.5,"unit":"m","notes":"no_notes","text":"Mina, Nox Nostra: Radius 3.5m to none"},
+ {"id":"mina-love-bites-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":0,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Cooldown 26s to 0s"}
+ ]
+}

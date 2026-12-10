@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-09-30-5231",
+ "build": 5231,
+ "previous_build": 5224,
+ "date": "2024-09-30",
+ "time": "2024-10-01T00:20:14Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5ab92a93f10597df816c428f4c8c4bca97a68053",
+  "previous_commit": "2a326bdc5b9003a5a95a25160babf6ee2f852705",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a326bdc5b90...5ab92a93f105"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1
+ },
+ "changes": [
+ {"id":"ivy-kudzu-bomb-height","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"prop:Height","label":"Height","kind":"changed","old":3,"new":2,"unit":"","notes":"no_notes","text":"Ivy, Kudzu Bomb: Height 3 to 2"},
+ {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"}
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "2026-05-01-6483",
+ "build": 6483,
+ "previous_build": 6478,
+ "date": "2026-05-01",
+ "time": "2026-05-02T00:00:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "acc52fc4f749ec5518d5dbcf19f86e8d656c043b",
+  "previous_commit": "5d0a7ce9230b56fcb1b95bc7cfc030708c8b3dc9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5d0a7ce9230b...acc52fc4f749"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 3,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 2
+ },
+ "changes": [
+ {"id":"rem-naptime-2-sleepduration","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:2:SleepDuration","label":"Sleep Duration","tier":2,"kind":"changed","old":0.5,"new":0.75,"unit":"s","direction":"buff","notes":"no_notes","text":"Rem, Naptime: Sleep Duration (upgrade 2) 0.5s to 0.75s"},
+ {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-42,"new":-35,"unit":"s","direction":"nerf","notes":"no_notes","text":"Indomitable: Cooldown (upgrade 1) -42s to -35s"},
+ {"id":"trophy-collector-nonplayerbonusweaponpower","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:NonPlayerBonusWeaponPower","label":"Weapon Damage vs. NPCs","kind":"changed","new":-15,"unit":"%","notes":"no_notes","text":"Trophy Collector: Weapon Damage vs. NPCs none to -15%"}
+ ]
+}

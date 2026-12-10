@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2025-05-09-5576",
+ "build": 5576,
+ "previous_build": 5573,
+ "date": "2025-05-09",
+ "time": "2025-05-09T21:29:10Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "759736c29e7dd56f2136e66f1c9c3f54a8b02045",
+  "previous_commit": "a9a0c570160dff9e678ff37c920d0b034ec8f5a0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a9a0c570160d...759736c29e7d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2
+ },
+ "changes": [
+ {"id":"mercurial-magnum-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_ethereal_bullets","entity_name":"Mercurial Magnum","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mercurial Magnum: Behaviour flag: do not allow spam proc on to off"},
+ {"id":"quicksilver-reload-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Quicksilver Reload: Behaviour flag: do not allow spam proc on to off"}
+ ]
+}

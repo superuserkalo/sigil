@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "2024-11-01-5318",
+ "build": 5318,
+ "previous_build": 5315,
+ "date": "2024-11-01",
+ "time": "2024-11-01T23:13:51Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "50993faef79d2e2db5e17aba884d8286fb7d5854",
+  "previous_commit": "0e8a8359c4711ee90fd4e916e260e67c9f7ee3ed",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0e8a8359c471...50993faef79d"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 10,
+  "buffs": 1,
+  "nerfs": 7,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 3
+ },
+ "changes": [
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","old":5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 5 to 1"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerKilled","label":"Bonus damage pct per player killed","kind":"changed","new":5,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player killed none to 5"},
+ {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","old":0.032,"new":0.025,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.032 to 0.025"},
+ {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":30.25,"new":27,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 30.25 to 27"},
+ {"id":"mirage-modifier-value-base-health-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":41,"new":37,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Health per boon 41 to 37"},
+ {"id":"mirage-fire-scarabs-launchwindowcooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:LaunchWindowCooldown","label":"Cooldown","kind":"changed","old":32,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 32s to 40s"},
+ {"id":"paradox-time-wall-3-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":3,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Time Wall: Debuff Duration (upgrade 3) 3s to 2.5s"},
+ {"id":"improved-burst-minimumdamage","group":"items","entity":"upgrade_magic_shock","entity_name":"Improved Burst","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:MinimumDamage","label":"Minimum damage","kind":"changed","old":200,"new":175,"unit":"","notes":"no_notes","text":"Improved Burst: Minimum damage 200 to 175"},
+ {"id":"metal-skin-abilitycooldown","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":21,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Metal Skin: Cooldown 21s to 28s"},
+ {"id":"siphon-bullets-maxstacks","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","old":99,"new":9999,"unit":"","direction":"buff","notes":"no_notes","text":"Siphon Bullets: Max Stacks 99 to 9999"}
+ ]
+}

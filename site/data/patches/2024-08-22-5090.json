@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "2024-08-22-5090",
+ "build": 5090,
+ "previous_build": 5089,
+ "date": "2024-08-22",
+ "time": "2024-08-23T01:56:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "bf3b2ce7ddb081bed04564503ac6a6004afdbe97",
+  "previous_commit": "9d37dac65e3e842ffdeaf2840adf8cdaa35b4c93",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9d37dac65e3e...bf3b2ce7ddb0"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 7,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 4
+ },
+ "changes": [
+ {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","old":40,"new":35,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 40% to 35%"},
+ {"id":"reactive-barrier-abilitycooldown","group":"items","entity":"upgrade_vex_barrier","entity_name":"Reactive Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Reactive Barrier: Cooldown 20s to 30s"},
+ {"id":"return-fire-bulletdamagereflectedpct","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletDamageReflectedPct","label":"Bullet Damage Returned","kind":"changed","old":80,"new":70,"unit":"%","direction":"nerf","notes":"no_notes","text":"Return Fire: Bullet Damage Returned 80% to 70%"},
+ {"id":"silence-glyph-abilitycastrange","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":40,"new":25,"unit":"m","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Cast Range 40m to 25m"},
+ {"id":"silence-glyph-damage","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:Damage","label":"Damage","kind":"changed","old":150,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage 150 to 100"},
+ {"id":"silence-glyph-damage-2","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage spirit scaling 1.5 to 1"},
+ {"id":"silence-glyph-techshieldmaxhealth","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","old":225,"new":200,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Spirit Shield Health 225 to 200"},
+ {"id":"silence-glyph-bonussprintspeed","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Sprint Speed 2 to 1"},
+ {"id":"siphon-bullets-stacklostperdeath","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:StackLostPerDeath","label":"Stack lost per death","kind":"changed","new":2,"unit":"","notes":"no_notes","text":"Siphon Bullets: Stack lost per death none to 2"}
+ ]
+}

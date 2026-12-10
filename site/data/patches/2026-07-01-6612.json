@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2026-07-01-6612",
+ "build": 6612,
+ "previous_build": 6611,
+ "date": "2026-07-01",
+ "time": "2026-07-01T23:18:26Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2dad3ece22d9fd25c78c789bfca8f1be7912033d",
+  "previous_commit": "6f125403f39c5aeca37b73d86fd55c3117a717fa",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6f125403f39c...2dad3ece22d9"
+ },
+ "official_notes": {
+  "title": "Minor Update - 07-01-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1836506165566600",
+  "posted": "2026-07-01T22:54:59Z",
+  "gid": "1836506165566600"
+ },
+ "notes_checked": true,
+ "counts": {
+  "changes": 8,
+  "buffs": 2,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 8,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"shiv-slice-and-dice-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:VulnerabilityPerStack","label":"Damage Amplification","kind":"changed","old":4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Damage Amplification 4% to none"},
+ {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":25,"new":75,"unit":"","direction":"buff","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage 25 to 75"},
+ {"id":"shiv-slice-and-dice-impactdamage-elightmeleedamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage:ELightMeleeDamage","label":"Impact Damage scaling with e light melee damage","kind":"changed","old":1,"unit":"","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage scaling with e light melee damage 1 to none"},
+ {"id":"shiv-slice-and-dice-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","new":1.4415,"unit":"","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage spirit scaling none to 1.4415"},
+ {"id":"shiv-slice-and-dice-2-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:VulnerabilityPerStack","label":"Damage Amplification","tier":2,"kind":"changed","old":4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Damage Amplification (upgrade 2) 4% to none"},
+ {"id":"shiv-slice-and-dice-2-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"kind":"changed","new":-6,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Tech armor damage reduction (upgrade 2) none to -6%"},
+ {"id":"shiv-killing-blow-3-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:EnemyHealthPercent","label":"Enemy health threshold","tier":3,"kind":"changed","old":10,"new":8,"unit":"%","notes":"in_notes","note":"Shiv: Killing Blow T3 reduced from +10% Enemy Health Threshold to +8%","text":"Shiv, Killing Blow: Enemy health threshold (upgrade 3) 10% to 8%"},
+ {"id":"shiv-weapon-m-spread","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","old":1.5,"new":0,"unit":"","direction":"buff","notes":"in_notes","note":"Shiv: Weapon now has fixed pellet spread","text":"Shiv, Weapon: Spread 1.5 to 0"}
+ ]
+}

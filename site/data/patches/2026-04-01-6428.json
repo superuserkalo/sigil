@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-04-01-6428",
+ "build": 6428,
+ "previous_build": 6424,
+ "date": "2026-04-01",
+ "time": "2026-04-01T16:38:44Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e113e0964237387ae4de2ac8a04698783da93900",
+  "previous_commit": "55ceaf4277a4476848da8730a53d02ed8df44467",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/55ceaf4277a4...e113e0964237"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-borrowed-decree-m-abilitybehaviorsbits-citadel-ability-behavior-refund-full-cooldow","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REFUND_FULL_COOLDOWN_ON_CHANNEL_INTERRUPT","label":"Behaviour flag: refund full cooldown on channel interrupt","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Graves, Borrowed Decree: Behaviour flag: refund full cooldown on channel interrupt off to on"}
+ ]
+}

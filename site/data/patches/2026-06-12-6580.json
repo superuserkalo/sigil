@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-06-12-6580",
+ "build": 6580,
+ "previous_build": 6573,
+ "date": "2026-06-12",
+ "time": "2026-06-12T22:55:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fcaafd57db4914f874c3250b7ee7ffca5d0d799a",
+  "previous_commit": "4b57de25b4a842fb4d5f69ed2f293cf55ce4b79b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4b57de25b4a8...fcaafd57db49"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"bullet-resilience-outofcombathealthregen","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","new":3,"unit":"","notes":"no_notes","text":"Bullet Resilience: Out of Combat Regen none to 3"}
+ ]
+}

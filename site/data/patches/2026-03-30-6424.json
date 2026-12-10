@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "2026-03-30-6424",
+ "build": 6424,
+ "previous_build": 6423,
+ "date": "2026-03-30",
+ "time": "2026-03-31T01:41:18Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "55ceaf4277a4476848da8730a53d02ed8df44467",
+  "previous_commit": "e37074ab6ece39f24033bb5a1498af7e8975285a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e37074ab6ece...55ceaf4277a4"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"graves-essence-theft-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"prop:SkullBuildUp","label":"Skull build up","kind":"changed","old":0.15,"new":0,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Skull build up 0.15 to 0"},
+ {"id":"graves-essence-theft-3-bonusweaponangle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponAngle","label":"Bonus weapon angle","tier":3,"kind":"changed","old":35,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Bonus weapon angle (upgrade 3) 35 to none"},
+ {"id":"graves-essence-theft-3-bonusweapontethers","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponTethers","label":"Bonus weapon tethers","tier":3,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Bonus weapon tethers (upgrade 3) 1 to none"},
+ {"id":"graves-essence-theft-3-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:SkullBuildUp","label":"Skull build up","tier":3,"kind":"changed","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Skull build up (upgrade 3) none to 0.15"},
+ {"id":"graves-essence-theft-3-zombieexplosionbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieExplosionBuildUp","label":"Zombie explosion build up","tier":3,"kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Zombie explosion build up (upgrade 3) none to 1"},
+ {"id":"graves-essence-theft-3-zombiemeleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieMeleeBuildUp","label":"Zombie melee build up","tier":3,"kind":"changed","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Zombie melee build up (upgrade 3) none to 0.15"},
+ {"id":"graves-jar-of-dead-2-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:2:SkullLifetime","label":"Deadhead Lifetime","tier":2,"kind":"changed","old":4,"unit":"s","notes":"no_notes","text":"Graves, Jar of Dead: Deadhead Lifetime (upgrade 2) 4s to none"},
+ {"id":"graves-jar-of-dead-3-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullLifetime","label":"Deadhead Lifetime","tier":3,"kind":"changed","new":4,"unit":"s","notes":"no_notes","text":"Graves, Jar of Dead: Deadhead Lifetime (upgrade 3) none to 4s"},
+ {"id":"graves-jar-of-dead-3-skullsapplypassive","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullsApplyPassive","label":"Skulls apply passive","tier":3,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Skulls apply passive (upgrade 3) 1 to none"}
+ ]
+}

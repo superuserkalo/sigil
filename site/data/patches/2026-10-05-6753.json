@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "id": "2026-10-05-6753",
+ "build": 6753,
+ "previous_build": 6746,
+ "date": "2026-10-05",
+ "time": "2026-10-05T23:03:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8c7cf4e192c06837f7c5cb2ab52825ac8900d351",
+  "previous_commit": "5c722c016fb21a4ef142e523785745093dd589a2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5c722c016fb2...8c7cf4e192c0"
+ },
+ "official_notes": {
+  "title": "Minor Update - 10-05-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656394833",
+  "posted": "2026-10-05T23:05:32Z",
+  "gid": "1845383656394833"
+ },
+ "notes_checked": true,
+ "counts": {
+  "changes": 23,
+  "buffs": 4,
+  "nerfs": 10,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 23,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"rat-king-rat-swarm-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratnibble","section_name":"Rat Swarm","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":28,"new":24,"unit":"s","direction":"buff","notes":"in_notes","note":"Rat King: Rat Swarm - Base Cooldown reduced from 28s to 24s","text":"Rat King, Rat Swarm: Cooldown 28s to 24s"},
+ {"id":"rat-king-scrap-grenade-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"prop:DamagePerShrapnel","label":"Detonation Damage","kind":"changed","old":65,"new":70,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Scrap Grenade - Damage increased from 65 to 70","text":"Rat King, Scrap Grenade: Detonation Damage 65 to 70"},
+ {"id":"rat-king-scrap-grenade-2-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"upgrade:2:DamagePerShrapnel","label":"Detonation Damage","tier":2,"kind":"changed","old":65,"new":70,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Scrap Grenade - Damage increased from 65 to 70","text":"Rat King, Scrap Grenade: Detonation Damage (upgrade 2) 65 to 70"},
+ {"id":"rat-king-rule-ratannia-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":130,"new":160,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160","text":"Rat King, Rule, Ratannia!: Cooldown 130s to 160s"},
+ {"id":"rat-king-rule-ratannia-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AllyDamageReduction","label":"Damage Reduction","kind":"changed","old":20,"new":15,"unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Damage Reduction 20% to 15%"},
+ {"id":"rat-king-rule-ratannia-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":12,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Duration 12s to 10s"},
+ {"id":"rat-king-rule-ratannia-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"scale:BonusMoveSpeed","label":"Move Speed spirit scaling","kind":"changed","old":0.05,"unit":"","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit","text":"Rat King, Rule, Ratannia!: Move Speed spirit scaling 0.05 to none"},
+ {"id":"rat-king-rule-ratannia-radius","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:Radius","label":"Radius","kind":"changed","old":24,"new":20,"unit":"m","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Radius 24m to 20m"},
+ {"id":"rat-king-rule-ratannia-1-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-20,"unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160","text":"Rat King, Rule, Ratannia!: Cooldown (upgrade 1) -20s to none"},
+ {"id":"rat-king-rule-ratannia-1-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:BonusMoveSpeed","label":"Move Speed","tier":1,"kind":"changed","old":1,"new":2,"unit":"m","direction":"buff","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit","text":"Rat King, Rule, Ratannia!: Move Speed (upgrade 1) 1m to 2m"},
+ {"id":"rat-king-rule-ratannia-2-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"kind":"changed","old":8,"unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Duration (upgrade 2) 8s to none"},
+ {"id":"rat-king-rule-ratannia-2-flagduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:FlagDuration","label":"Flag Duration","tier":2,"kind":"changed","old":8,"new":5,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Flag Duration (upgrade 2) 8s to 5s"},
+ {"id":"rat-king-rule-ratannia-3-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:3:AllyDamageReduction","label":"Damage Reduction","tier":3,"kind":"changed","old":15,"new":10,"unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Damage Reduction (upgrade 3) 15% to 10%"},
+ {"id":"sinclair-rabbit-hex-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Radius","label":"Radius","kind":"changed","old":6.5,"new":6,"unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m","text":"Sinclair, Rabbit Hex: Radius 6.5m to 6m"},
+ {"id":"sinclair-rabbit-hex-3-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:Radius","label":"Radius","tier":3,"kind":"changed","old":3,"new":2,"unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m","text":"Sinclair, Rabbit Hex: Radius (upgrade 3) 3m to 2m"},
+ {"id":"sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note":"Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60","text":"Sinclair, Spectral Assistant: Falloff end range 2400 to 2362.205"},
+ {"id":"sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":1000,"new":787.402,"unit":"","notes":"in_notes","note":"Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60","text":"Sinclair, Spectral Assistant: Falloff start range 1000 to 787.402"},
+ {"id":"sinclair-audience-participation-copycooldownpercentage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyCooldownPercentage","label":"Copied Cooldown","kind":"changed","old":40,"new":60,"unit":"%","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copied cooldown increased from 40% to 60%","text":"Sinclair, Audience Participation: Copied Cooldown 40% to 60%"},
+ {"id":"sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":12,"new":9,"unit":"s","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copy duration reduced from 12s to 9s","text":"Sinclair, Audience Participation: Copy Duration 12s to 9s"},
+ {"id":"sinclair-ebasehealthregen","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2,"new":1,"unit":"/s","direction":"nerf","notes":"in_notes","note":"Sinclair: Base HP Regen reduced from 2 to 1","text":"Sinclair: Health regen 2/s to 1/s"},
+ {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":17.76,"new":16.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Bullet damage 17.76 to 16.5"},
+ {"id":"sinclair-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Falloff end range 2400 to 2362.205"},
+ {"id":"sinclair-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":1000,"new":787.402,"unit":"","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Falloff start range 1000 to 787.402"}
+ ]
+}

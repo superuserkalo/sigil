@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-02-20-6332",
+ "build": 6332,
+ "previous_build": 6329,
+ "date": "2026-02-20",
+ "time": "2026-02-20T20:21:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0dbe03664a347462149124f98fd595c2f9785abd",
+  "previous_commit": "64e3a98529271b23ac6d11156aad1e929cec818e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/64e3a9852927...0dbe03664a34"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"mcginnis-mini-turret-turrethealthperboon","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretHealthPerBoon","label":"Turret health per boon","kind":"changed","old":10,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret health per boon 10 to none"}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-07-28-6643",
+ "build": 6643,
+ "previous_build": 6642,
+ "date": "2026-07-28",
+ "time": "2026-07-28T21:41:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2b202629a27a621511b31b351ab426b6137ab33e",
+  "previous_commit": "c4dcfc34a55eb643fbe2a8104c9aa91786a19dfe",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c4dcfc34a55e...2b202629a27a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"spiritual-overflow-bonusabilitydurationpercent","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusAbilityDurationPercent","label":"Ability Duration","kind":"changed","old":15,"new":13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Ability Duration 15% to 13%"},
+ {"id":"spiritual-overflow-bonusfirerate","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":32,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Fire Rate 32% to 30%"}
+ ]
+}

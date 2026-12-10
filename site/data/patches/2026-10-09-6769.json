@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-10-09-6769",
+ "build": 6769,
+ "previous_build": 6766,
+ "date": "2026-10-09",
+ "time": "2026-10-09T21:02:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8f572f6e834a7b7d5a8678147818099074a59cf8",
+  "previous_commit": "8d6e36ad340799bb17a8655dd5f180ab8084c6a8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8d6e36ad3407...8f572f6e834a"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"solomon-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Solomon: New hero"}
+ ]
+}

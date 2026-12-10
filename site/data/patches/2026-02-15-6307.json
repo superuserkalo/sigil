@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2026-02-15-6307",
+ "build": 6307,
+ "previous_build": 6304,
+ "date": "2026-02-15",
+ "time": "2026-02-15T17:02:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8f0e21bca8349fcb05dcac453a7ecade274f3d4b",
+  "previous_commit": "4649f30783755539f0dde8321201ca471fe5ea84",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4649f3078375...8f0e21bca834"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 1,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"venator-gutshot-wallstundistance","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"prop:WallStunDistance","label":"Wall Stun Range","kind":"changed","old":6.5,"new":7,"unit":"m","direction":"buff","notes":"no_notes","text":"Venator, Gutshot: Wall Stun Range 6.5m to 7m"}
+ ]
+}

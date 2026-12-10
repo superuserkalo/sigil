@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-11-07-5344",
+ "build": 5344,
+ "previous_build": 5342,
+ "date": "2024-11-07",
+ "time": "2024-11-08T01:24:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ce2477210de45067d7cc4f2f9760e793a17f6994",
+  "previous_commit": "ab95eff7942cdb3a94110570d41477218d062501",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ab95eff7942c...ce2477210de4"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"vindicta-assassinate-timetofullcharge","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:TimeToFullCharge","label":"Full Charge Time","kind":"changed","new":1,"unit":"s","notes":"no_notes","text":"Vindicta, Assassinate: Full Charge Time none to 1s"},
+ {"id":"vindicta-assassinate-minchargedamagepercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:MinChargeDamagePercent","label":"No Charge Damage","kind":"changed","new":25,"unit":"%","notes":"no_notes","text":"Vindicta, Assassinate: No Charge Damage none to 25%"}
+ ]
+}

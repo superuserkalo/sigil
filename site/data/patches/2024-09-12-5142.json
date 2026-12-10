@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-09-12-5142",
+ "build": 5142,
+ "previous_build": 5140,
+ "date": "2024-09-12",
+ "time": "2024-09-13T03:34:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cc12c995c0dd073e95a6054c49eedc2e7855b97f",
+  "previous_commit": "ad10e159aafe68817816721a4059fd7bd86aaecf",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ad10e159aafe...cc12c995c0dd"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"shiv-slice-and-dice-dashanglethreshold","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:DashAngleThreshold","label":"Dash angle threshold","kind":"changed","old":45,"new":89,"unit":"","notes":"no_notes","text":"Shiv, Slice and Dice: Dash angle threshold 45 to 89"}
+ ]
+}

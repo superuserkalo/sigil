@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2024-08-29-5103",
+ "build": 5103,
+ "previous_build": 5102,
+ "date": "2024-08-29",
+ "time": "2024-08-30T03:14:42Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b776aa99cb8bf1ccbfafd6073e8c537edc9070e1",
+  "previous_commit": "789281816b72b97a165b94bc924eed0db4e6bdd9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/789281816b72...b776aa99cb8b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 2,
+  "buffs": 1,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0
+ },
+ "changes": [
+ {"id":"bebop-hook-friendlyhookignorerange","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"prop:FriendlyHookIgnoreRange","label":"Friendly hook ignore range","kind":"changed","old":8,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hook: Friendly hook ignore range 8 to 3"},
+ {"id":"shiv-killing-blow-3-shortcooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:ShortCooldown","label":"Short cooldown","tier":3,"kind":"changed","old":50,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Killing Blow: Short cooldown (upgrade 3) 50 to 0.5"}
+ ]
+}

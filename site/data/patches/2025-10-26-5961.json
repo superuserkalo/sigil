@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2025-10-26-5961",
+ "build": 5961,
+ "previous_build": 5958,
+ "date": "2025-10-26",
+ "time": "2025-10-26T22:37:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cab7d45d0c5ba6ae3fb04dd5f40b65dfd07023d0",
+  "previous_commit": "22a971938fcad58ffbd391b737a5d6bc6e1b08c6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/22a971938fca...cab7d45d0c5b"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1
+ },
+ "changes": [
+ {"id":"capacitor-abilitycooldown","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":50,"new":60,"unit":"s","direction":"nerf","notes":"no_notes","text":"Capacitor: Cooldown 50s to 60s"}
+ ]
+}

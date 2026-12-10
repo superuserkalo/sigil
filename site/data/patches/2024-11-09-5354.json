@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "2024-11-09-5354",
+ "build": 5354,
+ "previous_build": 5352,
+ "date": "2024-11-09",
+ "time": "2024-11-10T04:11:18Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fc8760a347b98663ee328f66ea8403e2c289f969",
+  "previous_commit": "4e491a76f7e48b59c1581f010ae37d23ae137aa9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4e491a76f7e4...fc8760a347b9"
+ },
+ "official_notes": null,
+ "notes_checked": true,
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0
+ },
+ "changes": [
+ {"id":"vindicta-flight-m-bitsinterruptingstates-modifier-state-pulldown-to-ground","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_PULLDOWN_TO_GROUND","label":"Interrupted by: pulldown to ground","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vindicta, Flight: Interrupted by: pulldown to ground off to on"}
+ ]
+}
