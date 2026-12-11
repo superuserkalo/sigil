@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sigil-patch-watch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-18",
+  // Workers Logs for the operator only. Log lines carry the signal, the status and the build,
+  // never a token, a channel id or a response body.
+  "observability": {
+    "enabled": true
+  },
+  // One SQLite-backed Durable Object polls on its own alarm (docs/runbooks/patch-watch.md).
+  // SQLite is the only Durable Object storage on the Workers Free plan.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WATCHER",
+        "class_name": "PatchWatcher"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PatchWatcher"]
+    }
+  ],
+  // Once a minute: only checks that the alarm chain is alive and restarts it if not.
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  // Optional secrets, none set by default (each switches one feature on):
+  //   GITHUB_DISPATCH_TOKEN   starts patch-diffs.yml on a new mirror commit
+  //   DISCORD_BOT_TOKEN, DISCORD_CHANNEL_BUILDS, DISCORD_CHANNEL_PATCHES (optional)
+  // Set with `npx wrangler secret put <NAME>`; never in this file.
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false
+}
