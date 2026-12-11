@@ -1,40 +1,41 @@
-// The Settings and FOV tab and the HUD tab of sigilmods.app/deadlock-config. Every row is a convar
+// The Settings and FOV step and the HUD step of sigilmods.app/deadlock-config. Every row is a convar
 // the game reads from autoexec.cfg; a row shows only when Valve's current list has the convar for a
 // retail game (site/data/configs/convars.json), with its range from that list. Values the visitor
-// changes go into the autoexec.cfg in Your build; launch options become a line for Steam.
+// changes go into the autoexec.cfg of the build; launch options become a line for Steam. Groups
+// are disclosures: the ones most players touch start open.
 (function () {
   "use strict";
 
   var B = window.SigilBuilder;
   if (!B) return;
   var h = B.h;
+  var C = B.C;
 
-  // [key, label, kind, extra]. kind: range (step), bool, choice ([[value, label]]), number (step).
+  // [group, rows, open at first]. A row: [key, label, kind, extra]. kind: range (step), bool,
+  // choice ([[value, label]]), number (step), color.
   var SETTINGS = [
     ["Field of view", [
       ["citadel_camera_hero_fov", "Field of view", "range", { step: 1 }],
-      ["citadel_camera_overrides_enabled", "Unlock the camera (wider FOV and camera position)", "bool"],
+      ["citadel_camera_overrides_enabled", "Unlock the camera", "bool", { note: "Wider FOV and camera position. Not checked against matchmaking rules." }],
       ["citadel_camera_override_fov", "Field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_ads_fov", "Aim-down-sights field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_x_offset", "Camera distance behind the hero", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_y_offset", "Camera side offset", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_z_offset", "Camera height offset", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_pivot_z_offset", "Camera pivot height", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }]
-    ]],
+    ], true],
     ["Mouse", [
       ["sensitivity", "Sensitivity", "number", { step: 0.01 }],
       ["zoom_sensitivity_ratio", "Aim-down-sights sensitivity ratio", "number", { step: 0.01, preset: ["0.818933027098955175", "Match hip fire (1:1)"] }],
       ["sensitivity_y_scale", "Vertical sensitivity scale", "range", { step: 0.05 }],
       ["mouse_inverty", "Invert vertical mouse", "bool"]
-    ]],
-    ["Frame rate and latency", [
+    ], true],
+    ["Frame rate and network", [
       ["fps_max", "Frame rate cap (0 is no cap)", "number", { step: 1, min: 0, max: 1000 }],
       ["fps_max_ui", "Frame rate cap in menus (0 is no cap)", "number", { step: 1, min: 0, max: 1000 }],
-      ["engine_low_latency_sleep_after_client_tick", "Low latency sleep after the client tick", "bool"]
-    ]],
-    ["Network", [
-      ["rate", "Max download rate", "choice", { choices: [["", "Game default"], ["1000000", "1,000,000 (most players use this)"]] }]
-    ]],
+      ["engine_low_latency_sleep_after_client_tick", "Low latency sleep after the client tick", "bool"],
+      ["rate", "Max download rate", "choice", { choices: [["", "Game default"], ["1000000", "1,000,000"]] }]
+    ], true],
     ["Audio", [
       ["volume", "Master volume", "range", { step: 0.05 }],
       ["snd_musicvolume", "Music volume", "range", { step: 0.05 }],
@@ -55,7 +56,7 @@
       ["citadel_mouse_cursor_scale", "Mouse cursor size", "number", { step: 0.1 }],
       ["citadel_subtitles_outline_thickness", "Subtitle outline thickness", "range", { step: 1 }],
       ["deadlock_post_match_survey_disabled", "Skip the post-match survey", "bool"]
-    ]],
+    ], true],
     ["Damage numbers", [
       ["citadel_damage_text_cumulative_mode", "Damage numbers", "choice", { choices: [["0", "Each hit"], ["1", "Running total while dealing damage"], ["2", "Total once damage stops"]] }],
       ["citadel_combat_log_show_damage", "Combat log: damage", "bool"],
@@ -82,7 +83,8 @@
 
   function isTrue(v) { return /^(1|true)$/i.test(String(v).trim()); }
   function dflt(key) { var f = B.fact(key); return f ? f.d : ""; }
-  function current(key) { return Object.prototype.hasOwnProperty.call(B.S.set, key) ? B.S.set[key] : dflt(key); }
+  function has(key) { return Object.prototype.hasOwnProperty.call(B.S.set, key); }
+  function current(key) { return has(key) ? B.S.set[key] : dflt(key); }
 
   function setValue(key, value) {
     var def = dflt(key);
@@ -96,54 +98,76 @@
     return "#" + [r, g, b].map(function (v) { var s = Math.max(0, Math.min(255, Math.round(Number(v) || 0))).toString(16); return s.length === 1 ? "0" + s : s; }).join("");
   }
 
+  // A few short choices are a segmented control; longer ones a dropdown.
+  function fitsSeg(choices) {
+    return choices.length <= 4 && choices.reduce(function (n, c) { return n + c[1].length; }, 0) <= 30;
+  }
+
+  function rowShell(key, id, label, ctl, mine, hidden, note, tipKey, tipText, bool) {
+    return '<div class="cb-set' + (bool ? " cb-set--bool" : "") + (mine ? " is-mine" : "") + '"' + (hidden ? " hidden" : "") + ' data-row="' + h(key) + '">' +
+      '<div class="cb-set__name"><label class="cb-label" for="' + id + '" id="' + id + '-l">' + h(label) + "</label>" +
+      (note ? '<span class="cb-note">' + h(note) + "</span>" : "") +
+      '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(tipKey) + '" title="' + h(tipText) + '">' + h(tipText) + "</button></div>" +
+      '<div class="cb-set__ctl">' + ctl + "</div>" +
+      '<div class="cb-set__end">' + (mine ? '<button type="button" class="cb-link" id="' + id + '-reset" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Reset</button>' : "") + "</div></div>";
+  }
+
   function rowHtml(row) {
     var key = row[0], label = row[1], kind = row[2], x = row[3] || {};
+    var id = "set-" + B.domId(key);
     if (kind === "color") {
       var keys = ["_r", "_g", "_b"].map(function (s) { return key + s; });
       if (!keys.every(function (k) { return B.fact(k); })) return "";
-      var id = "set-" + key;
-      return '<div class="cb-set"><label class="cb-set__label" for="' + id + '">' + h(label) + '</label>' +
-        '<span class="cb-set__ctl"><input type="color" id="' + id + '" class="cb-set__color" data-set-color="' + h(key) + '" value="' +
-        hex(current(keys[0]), current(keys[1]), current(keys[2])) + '"></span>' +
-        '<span class="cb-set__key"><button type="button" class="cb-key" data-key="' + h(keys[0]) + '">' + h(key) + "_r/g/b</button></span></div>";
+      var value = hex(current(keys[0]), current(keys[1]), current(keys[2]));
+      var changed = keys.some(has);
+      return rowShell(key, id, label,
+        '<span class="ctl-color"><input type="color" id="' + id + '" data-set-color="' + h(key) + '" value="' + value + '">' +
+        '<input type="text" class="ctl-input ctl-color__hex cb-mono" id="' + id + '-hex" value="' + value + '" maxlength="7" autocomplete="off" spellcheck="false" aria-label="' + h(label) + ', hex"></span>',
+        changed, false, "", keys[0], key + "_r/g/b");
     }
     var f = B.fact(key);
     if (!f) return "";
     if (f.flags.indexOf("cheat") !== -1) return "";
     var hidden = x.needs && !isTrue(current(x.needs));
-    var value = current(key);
-    var id2 = "set-" + key;
-    var mine = Object.prototype.hasOwnProperty.call(B.S.set, key);
+    var v = current(key);
+    var mine = has(key);
     var ctl;
     var min = x.min != null ? x.min : f.min, max = x.max != null ? x.max : f.max;
     if (kind === "bool") {
-      ctl = '<input type="checkbox" id="' + id2 + '" data-set="' + h(key) + '"' + (isTrue(value) ? " checked" : "") + ">";
+      ctl = C.html.toggle("", { id: id, checked: isTrue(v), attrs: { "data-set": key, "aria-labelledby": id + "-l" } });
     } else if (kind === "choice") {
-      ctl = '<select class="cb-input" id="' + id2 + '" data-set="' + h(key) + '">' + x.choices.map(function (c) {
-        var v = c[0] === "" ? "" : c[0];
-        var on = (mine ? B.S.set[key] : "") === v || (!mine && v !== "" && Number(v) === Number(dflt(key)) && !x.choices.some(function (cc) { return cc[0] === ""; }));
-        return '<option value="' + h(v) + '"' + (on ? " selected" : "") + ">" + h(c[1]) + "</option>";
-      }).join("") + "</select>";
+      var blank = x.choices.some(function (c) { return c[0] === ""; });
+      var chosen = mine ? B.S.set[key] : blank ? "" : null;
+      if (chosen == null) x.choices.forEach(function (c) { if (Number(c[0]) === Number(dflt(key))) chosen = c[0]; });
+      if (fitsSeg(x.choices)) ctl = C.html.seg(x.choices, { name: id, value: chosen, labelledby: id + "-l", attrs: { "data-set": key } });
+      else ctl = C.html.select(x.choices, { id: id, value: chosen, attrs: { "data-set": key } });
     } else if (kind === "range" && min != null && max != null) {
-      ctl = '<input type="range" id="' + id2 + '" data-set="' + h(key) + '" min="' + min + '" max="' + max + '" step="' + (x.step || 1) + '" value="' + h(value) + '">' +
-        '<input type="number" class="cb-input cb-input--num" data-set="' + h(key) + '" min="' + min + '" max="' + max + '" step="' + (x.step || 1) + '" value="' + h(value) + '" aria-label="' + h(label) + ' value">';
+      ctl = '<input type="range" class="ctl-range" id="' + id + '" data-set="' + h(key) + '" min="' + min + '" max="' + max + '" step="' + (x.step || 1) + '" value="' + h(v) + '">' +
+        '<input type="number" class="ctl-num" id="' + id + '-n" data-set="' + h(key) + '" min="' + min + '" max="' + max + '" step="' + (x.step || 1) + '" value="' + h(v) + '" aria-label="' + h(label) + ' value">';
     } else {
-      ctl = '<input type="number" class="cb-input cb-input--num cb-input--wide" id="' + id2 + '" data-set="' + h(key) + '"' +
-        (min != null ? ' min="' + min + '"' : "") + (max != null ? ' max="' + max + '"' : "") + ' step="' + (x.step || "any") + '" value="' + h(value) + '">';
-      if (x.preset) ctl += '<button type="button" class="cb-link" data-set-preset="' + h(key) + '" data-value="' + h(x.preset[0]) + '">' + h(x.preset[1]) + "</button>";
+      ctl = '<input type="number" class="ctl-num ctl-num--wide" id="' + id + '" data-set="' + h(key) + '"' +
+        (min != null ? ' min="' + min + '"' : "") + (max != null ? ' max="' + max + '"' : "") + ' step="' + (x.step || "any") + '" value="' + h(v) + '">' +
+        (x.preset ? '<button type="button" class="cb-link" id="' + id + '-preset" data-set-preset="' + h(key) + '" data-value="' + h(x.preset[0]) + '">' + h(x.preset[1]) + "</button>" : "");
     }
-    return '<div class="cb-set' + (kind === "bool" ? " cb-set--bool" : "") + (mine ? " is-mine" : "") + '"' + (hidden ? " hidden" : "") + ' data-row="' + h(key) + '">' +
-      '<label class="cb-set__label" for="' + id2 + '">' + h(label) + "</label>" +
-      '<span class="cb-set__ctl">' + ctl + "</span>" +
-      '<span class="cb-set__key"><button type="button" class="cb-key" data-key="' + h(key) + '">' + h(key) + "</button>" +
-      (mine ? '<button type="button" class="cb-undo" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Default</button>' : "") + "</span></div>";
+    return rowShell(key, id, label, ctl, mine, hidden, x.note, key, key, kind === "bool");
+  }
+
+  var openGroups = {};
+
+  function groupHtml(id, title, body, open, count) {
+    var isOpen = Object.prototype.hasOwnProperty.call(openGroups, id) ? openGroups[id] : open;
+    return '<details class="ctl-disc cb-group" data-group="' + h(id) + '"' + (isOpen ? " open" : "") + '><summary id="grp-' + h(B.domId(id)) + '"><span class="ctl-disc__label">' + h(title) +
+      '</span><span class="ctl-disc__n">' + h(count || "") + '</span></summary><div class="ctl-disc__body">' + body + "</div></details>";
   }
 
   function groupsHtml(groups) {
     return groups.map(function (g) {
       var rows = g[1].map(rowHtml).join("");
       if (!rows) return "";
-      return '<fieldset class="cb-fs cb-fs--set"><legend>' + h(g[0]) + "</legend>" + rows + "</fieldset>";
+      var mine = g[1].filter(function (r) {
+        return r[2] === "color" ? ["_r", "_g", "_b"].some(function (s) { return has(r[0] + s); }) : has(r[0]);
+      }).length;
+      return groupHtml(g[0], g[0], rows, !!g[2], mine ? mine + " changed" : "");
     }).join("");
   }
 
@@ -157,53 +181,65 @@
   function launchHtml() {
     var l = B.S.launch;
     var checks = LAUNCH.map(function (o) {
-      return '<label class="cb-switch cb-switch--block"><input type="checkbox" data-launch="' + o[0] + '"' + (l[o[0]] ? " checked" : "") + "> " + h(o[1]) + " <code>" + h(o[2]) + "</code></label>";
+      return C.html.check(o[1], { id: "launch-" + o[0], checked: !!l[o[0]], attrs: { "data-launch": o[0] } }, ' <code>' + h(o[2]) + "</code>");
     }).join("");
-    var sel = function (name, label, opts) {
-      return '<label class="cb-field"><span>' + h(label) + '</span><select class="cb-input" data-launch="' + name + '">' + opts.map(function (o) {
-        return '<option value="' + o[0] + '"' + ((l[name] || "") === o[0] ? " selected" : "") + ">" + h(o[1]) + "</option>";
-      }).join("") + "</select></label>";
-    };
     var num = function (name, label, ph) {
-      return '<label class="cb-field"><span>' + h(label) + '</span><input type="number" class="cb-input" data-launch="' + name + '" min="1" max="10000" step="1" placeholder="' + ph + '" value="' + h(l[name] || "") + '"></label>';
+      return '<div class="cb-field cb-field--short"><label class="cb-label" for="launch-' + name + '">' + h(label) + '</label><input type="number" class="ctl-num ctl-num--wide" id="launch-' + name +
+        '" data-launch="' + name + '" min="1" max="10000" step="1" placeholder="' + ph + '" value="' + h(l[name] || "") + '"></div>';
     };
-    return '<fieldset class="cb-fs cb-fs--set"><legend>Launch options</legend>' + checks +
+    var line = B.launchText();
+    var count = Object.keys(l).length;
+    return groupHtml("launch", "Launch options",
+      '<div class="cb-checks">' + checks + "</div>" +
       '<div class="cb-launch">' +
-      sel("api", "Renderer", [["", "Game default"], ["dx11", "DirectX 11"], ["vulkan", "Vulkan"]]) +
-      sel("mode", "Window", [["", "Game default"], ["fullscreen", "Fullscreen"], ["windowed", "Windowed"], ["borderless", "Borderless"]]) +
+      '<div class="cb-field cb-field--seg"><span class="cb-label" id="launch-api-l">Renderer</span>' +
+      C.html.seg([["", "Game default"], ["dx11", "DirectX 11"], ["vulkan", "Vulkan"]], { name: "launch-api", value: l.api || "", labelledby: "launch-api-l", attrs: { "data-launch": "api" } }) + "</div>" +
+      '<div class="cb-field"><label class="cb-label" for="launch-mode">Window</label>' +
+      C.html.select([["", "Game default"], ["fullscreen", "Fullscreen"], ["windowed", "Windowed"], ["borderless", "Borderless"]], { id: "launch-mode", value: l.mode || "", attrs: { "data-launch": "mode" } }) + "</div>" +
       num("w", "Width", "1920") + num("h", "Height", "1080") + num("refresh", "Refresh rate", "144") +
-      "</div><p class=\"cb-file__fine\">The line to paste into Steam is in Your build.</p></fieldset>";
+      "</div>" +
+      (line ? '<pre class="cb-pre"><code>' + h(line) + "</code></pre>" : '<p class="cb-note">Nothing picked: no launch options line.</p>'),
+      false, count ? count + " set" : "");
   }
 
   var HUD_MODS = null;
+  var allMods = false;
 
   // HUD layout changes are mods (Panorama files in a VPK), not settings: the most downloaded ones on
   // GameBanana, as text and links. Install with Sigil opens the mod in Sigil's Install dialog.
   function hudModsHtml() {
     if (!HUD_MODS || !HUD_MODS.length) return "";
-    return '<fieldset class="cb-fs cb-fs--set"><legend>HUD mods</legend>' +
-      '<p class="cb-file__fine cb-set-note">Moving or restyling HUD parts takes a mod. The most downloaded on GameBanana:</p>' +
-      '<ul class="cb-mods">' + HUD_MODS.map(function (m) {
+    var list = allMods ? HUD_MODS : HUD_MODS.slice(0, 6);
+    return groupHtml("mods", "HUD mods on GameBanana",
+      '<p class="cb-note">Moving or restyling HUD parts takes a mod. Install with Sigil opens the mod in Sigil.</p>' +
+      '<ul class="cb-mods">' + list.map(function (m) {
         var id = String(Number(m.id));
         return '<li class="cb-mod"><span class="cb-mod__name">' + h(m.name) + '</span><span class="cb-mod__meta">' + h(m.author) +
-          (m.category && m.category !== "HUD" ? " · " + h(m.category) : "") + "</span>" +
+          (m.category && m.category !== "HUD" ? ", " + h(m.category) : "") + "</span>" +
           '<span class="cb-mod__acts"><a class="cb-link" href="sigil://install/mod/' + id + '">Install with Sigil</a>' +
           '<a class="cb-link" href="https://gamebanana.com/mods/' + id + '" rel="noopener">GameBanana</a></span></li>';
       }).join("") + "</ul>" +
-      '<p class="cb-file__fine">Install with Sigil opens the mod in Sigil when Sigil is installed.</p></fieldset>';
+      (HUD_MODS.length > list.length ? '<p><button type="button" class="cb-btn" id="mods-all" data-mods-all>Show all ' + HUD_MODS.length + "</button></p>" : ""),
+      false, String(HUD_MODS.length));
   }
 
-  function render(mount, groups, withLaunch, note, mods) {
-    mount.innerHTML = (note || "") + groupsHtml(groups) + (withLaunch ? launchHtml() : "") + (mods ? hudModsHtml() : "");
+  function render(mount, groups, withLaunch, mods) {
+    mount.innerHTML = groupsHtml(groups) + (withLaunch ? launchHtml() : "") + (mods ? hudModsHtml() : "");
   }
 
   function wire(mount, rerender) {
+    mount.addEventListener("click", function (e) {
+      var summary = e.target.closest("summary");
+      var details = summary && summary.parentNode;
+      if (details && details.hasAttribute("data-group")) setTimeout(function () { openGroups[details.getAttribute("data-group")] = details.open; }, 0);
+    });
     mount.addEventListener("input", function (e) {
       var t = e.target;
       if (t.hasAttribute("data-set") && (t.type === "range" || t.type === "number")) {
         if (t.value === "") return;
         var key = t.getAttribute("data-set");
         B.$$('[data-set="' + key + '"]', mount).forEach(function (el) { if (el !== t) el.value = t.value; });
+        C.sync(mount);
         setValue(key, t.value);
         B.changed();
       }
@@ -219,7 +255,7 @@
           if (max != null && n > max) v = String(max);
         }
         setValue(key, v);
-        rerender();
+        B.soon(rerender);
         B.changed();
       } else if (t.hasAttribute("data-set-color")) {
         var base = t.getAttribute("data-set-color");
@@ -227,7 +263,7 @@
         setValue(base + "_r", String(parseInt(c.slice(1, 3), 16)));
         setValue(base + "_g", String(parseInt(c.slice(3, 5), 16)));
         setValue(base + "_b", String(parseInt(c.slice(5, 7), 16)));
-        rerender();
+        B.soon(rerender);
         B.changed();
       } else if (t.hasAttribute("data-launch")) {
         var name = t.getAttribute("data-launch");
@@ -235,15 +271,20 @@
         if (t.type === "number" && val !== "" && !/^\d{1,5}$/.test(val)) val = "";
         if (val === false || val === "") delete B.S.launch[name];
         else B.S.launch[name] = val;
+        B.soon(rerender);
         B.changed();
       }
     });
     mount.addEventListener("click", function (e) {
       var undo = e.target.closest("[data-set-undo]");
       if (undo) {
-        delete B.S.set[undo.getAttribute("data-set-undo")];
+        var key = undo.getAttribute("data-set-undo");
+        if (B.fact(key)) delete B.S.set[key];
+        else ["_r", "_g", "_b"].forEach(function (s) { delete B.S.set[key + s]; });
         rerender();
         B.changed();
+        var back = document.getElementById("set-" + B.domId(key));
+        if (back && document.activeElement === document.body) back.focus({ preventScroll: true });
         return;
       }
       var p = e.target.closest("[data-set-preset]");
@@ -251,19 +292,17 @@
         setValue(p.getAttribute("data-set-preset"), p.getAttribute("data-value"));
         rerender();
         B.changed();
+        return;
       }
+      if (e.target.closest("[data-mods-all]")) { allMods = true; rerender(); }
     });
   }
 
-  function tab(groups, withLaunch, note, mods) {
+  function tab(groups, withLaunch, mods) {
     var wired = false;
     return {
       render: function (mount) {
-        var again = function () {
-          var focus = document.activeElement && mount.contains(document.activeElement) ? document.activeElement.id : null;
-          render(mount, groups, withLaunch, note, mods);
-          if (focus && document.getElementById(focus)) document.getElementById(focus).focus();
-        };
+        var again = function () { B.redraw(function () { render(mount, groups, withLaunch, mods); }); };
         again();
         if (!wired) { wire(mount, again); wired = true; }
         if (mods && HUD_MODS === null) {
@@ -275,7 +314,6 @@
     };
   }
 
-  var FOV_NOTE = '<p class="cb-file__fine cb-set-note">The game\'s own slider stops at 90. Unlocking the camera uses Valve\'s camera override settings; that is not checked against matchmaking rules.</p>';
-  B.register("settings", tab(SETTINGS, true, FOV_NOTE));
-  B.register("hud", tab(HUD, false, "", true));
+  B.register("settings", tab(SETTINGS, true, false));
+  B.register("hud", tab(HUD, false, true));
 })();
