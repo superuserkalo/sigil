@@ -1,0 +1,80 @@
+{
+ "schema": 2,
+ "id": "2026-02-12-6287",
+ "build": 6287,
+ "previous_build": 6284,
+ "date": "2026-02-12",
+ "time": "2026-02-13T01:00:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5700502e9cbe9acf8717ea2cfa8733410506be37",
+  "previous_commit": "5e1914a146b4c72fee6d58caee2e1ec4b3f7efc2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5e1914a146b4...5700502e9cbe"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  }
+ },
+ "abilities": {
+  "ability_priest_weaponswap": {
+   "name": "Ira Domini",
+   "hero": "hero_priest",
+   "slot": 4,
+   "icon": "/img/abilities/ability_priest_weaponswap.webp"
+  },
+  "citadel_ability_tier2boss_rocket_barrage": {
+   "name": "Rocket Barrage",
+   "icon": "/img/abilities/citadel_ability_tier2boss_rocket_barrage.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ad04492288fc9d0d7b5620a40ffd885b7c8660e8024a03d350c5b0d13785c5ec",
+  "generated": "2026-12-11T04:32:22Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"venator-ira-domini-m-selfmodifier-m-aimloopsound","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"struct:m_SelfModifier/m_AimLoopSound","label":"Self modifier: Aim loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Priest.Witching.Hour.Aim.Lp","unit":"","text":"Venator, Ira Domini: Self modifier: Aim loop sound none to soundevent:Priest.Witching.Hour.Aim.Lp"},
+ {"id":"other-abilities-rocket-barrage-m-auramodifier-m-eloscheck","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_rocket_barrage","section_name":"Rocket Barrage","stat":"struct:m_AuraModifier/m_eLosCheck","label":"Aura modifier: Los check","raw_label":true,"kind":"changed","layer":"mechanic","new":"ELOSCheck_Head_IgnoreObscureBlockers","unit":"","notes":"no_notes","text":"Other abilities: Aura modifier: Los check none to ELOSCheck_Head_IgnoreObscureBlockers","ai_label":"Rocket Barrage aura line of sight check"}
+ ]
+}

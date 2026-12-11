@@ -1,0 +1,84 @@
+{
+ "schema": 2,
+ "id": "2026-08-06-6670",
+ "build": 6670,
+ "previous_build": 6668,
+ "date": "2026-08-06",
+ "time": "2026-08-06T19:14:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "81b7e5e4b24e09eaab1a1cdecb7d73affdf71af3",
+  "previous_commit": "9ed5f6c22907e9d851eef7694b5b11ba031c10aa",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9ed5f6c22907...81b7e5e4b24e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bcf37e3d7423a5f8af25b6aa909b4143494f7ea12b730e609591eb24e555c1fb",
+  "generated": "2026-12-11T04:31:15Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"the-doorman-hotel-guest-m-damagemodifier-m-nattributes","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_DamageModifier/m_nAttributes","label":"Damage modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","new":"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: Damage modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"The Doorman damage modifier attributes"},
+ {"id":"the-doorman-hotel-guest-m-hotelmodifier-m-nattributes","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_HotelModifier/m_nAttributes","label":"Hotel modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","new":"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: Hotel modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"The Doorman hotel modifier attributes"},
+ {"id":"the-doorman-hotel-guest-m-impostermodifier-m-nattributes","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_ImposterModifier/m_nAttributes","label":"Imposter modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","new":"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: Imposter modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"The Doorman imposter modifier attributes"}
+ ]
+}

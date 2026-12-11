@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2024-08-30-5108",
+ "build": 5108,
+ "previous_build": 5106,
+ "date": "2024-08-30",
+ "time": "2024-08-30T15:38:29Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7625af483d7df6a1267a7122361b975cdc917f8b",
+  "previous_commit": "ce49f74e56113a38d1673690ab808442737f53fe",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ce49f74e5611...7625af483d7d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_ability_climb_rope": {
+   "name": "citadel_ability_climb_rope"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5c2ba03b7eb6e0923bd871daeb8154e795d27ea9d003a61c672045836cf5aa77",
+  "generated": "2026-12-11T04:35:18Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"all-heroes-citadel-ability-climb-rope-m-nabilitybehaviors","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_climb_rope","section_name":"citadel_ability_climb_rope","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_HIDDEN | CITADEL_ABILITY_BEHAVIOR_DONT_BREAK_INVISIBILITY | CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_...","new":"CITADEL_ABILITY_BEHAVIOR_HIDDEN | CITADEL_ABILITY_BEHAVIOR_DONT_BREAK_INVISIBILITY | CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_...","unit":"","notes":"no_notes","text":"All heroes, citadel_ability_climb_rope: Ability behaviors CITADEL_ABILITY_BEHAVIOR_HIDDEN | CITADEL_ABILITY_BEHAVIOR_DONT_BREAK_INVISIBILITY | CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_... to CITADEL_ABILITY_BEHAVIOR_HIDDEN | CITADEL_ABILITY_BEHAVIOR_DONT_BREAK_INVISIBILITY | CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_...","ai_label":"Climb rope ability behavior flags"}
+ ]
+}

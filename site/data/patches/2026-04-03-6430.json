@@ -1,0 +1,71 @@
+{
+ "schema": 2,
+ "id": "2026-04-03-6430",
+ "build": 6430,
+ "previous_build": 6429,
+ "date": "2026-04-03",
+ "time": "2026-04-03T17:25:04Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "62397d414e8239791e5b1551031d8d7924ca270c",
+  "previous_commit": "b45d9ec3bcef62fccba1fac126cb76d8758f9404",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b45d9ec3bcef...62397d414e82"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_tengu_urn": {
+   "name": "Entangling Thorns",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 4,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-sambientloopingsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_sAmbientLoopingSound","label":"Aura modifier: M modifier provided by aura: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Ambient looping sound none to soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup"},
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-strentanglecounter","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_strEntangleCounter","label":"Aura modifier: M modifier provided by aura: Entangle counter","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/tengu/tengu_immobilize_counter_model.vpcf","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Entangle counter none to resource_name:particles/abilities/tengu/tengu_immobilize_counter_model.vpcf"},
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-entanglemodifier-m-sstarts","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_EntangleModifier/m_sStartSound","label":"Aura modifier: M modifier provided by aura: Entangle modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Entangle modifier: Start sound none to soundevent:"},
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-strentanglesound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_strEntangleSound","label":"Aura modifier: M modifier provided by aura: Entangle sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Ivy.Kudzu.Bomb.Immobilize","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Entangle sound none to soundevent:Ivy.Kudzu.Bomb.Immobilize"}
+ ]
+}

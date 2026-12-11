@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-14-6395",
  "build": 6395,
  "previous_build": 6387,
@@ -11,22 +11,160 @@
   "previous_commit": "d3661483d94afe29a3dc8caccd144470ee791714",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d3661483d94a...d64b01aeba02"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_tengu",
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_forge"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "ability_warden_lock_down": {
+   "name": "Binding Word",
+   "hero": "hero_warden",
+   "slot": 3,
+   "icon": "/img/abilities/ability_warden_lock_down.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_tengu_stone_form": {
+   "name": "Stone Form",
+   "hero": "hero_tengu",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_tengu_stone_form.webp"
+  },
+  "mirage_teleport": {
+   "name": "Traveler",
+   "hero": "hero_mirage",
+   "slot": 4,
+   "icon": "/img/abilities/mirage_teleport.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 6,
   "buffs": 1,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 4,
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a07aa50de7908d66459a12a33511c4b3e00467d60d018b82afff48768561c481",
+  "generated": "2026-12-11T04:31:57Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a50a5d00cf108a4616ac429379c981b579285e640ec4e43ad7bb4930ec3b8895",
+  "generated": "2026-12-11T04:32:02Z",
+  "headline": "Ivy's Stone Form gains a 3s duration and Warden's Binding Word now silences; McGinnis's Heavy Barrage is slowed",
+  "summary": "This update is small and hero-specific, with three changes and no Valve notes or game-wide edits. Warden and Ivy get the clearest gains, while McGinnis takes a minor cast-timing penalty.",
+  "game_wide": "No game-wide changes this update; every adjustment is confined to the three listed heroes.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Heavy Barrage cast delay rises from 0s to 0.2s, so the ability lands slightly later and is easier to dodge or interrupt."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 754,
+   "output": 1014
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_tengu"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_forge",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-stone-form-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Stone Form: Duration 0s to 3s"},
- {"id":"mcginnis-heavy-barrage-abilitycastdelay","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","old":0,"new":0.2,"unit":"s","notes":"no_notes","text":"McGinnis, Heavy Barrage: Cast Delay 0s to 0.2s"}
+ {"id":"ivy-stone-form-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":0,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Stone Form: Duration 0s to 3s"},
+ {"id":"mcginnis-heavy-barrage-abilitycastdelay","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","layer":"value","old":0,"new":0.2,"unit":"s","notes":"no_notes","text":"McGinnis, Heavy Barrage: Cast Delay 0s to 0.2s"},
+ {"id":"mirage-traveler-m-strcastsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mirage.A4.Teleport.Cast","unit":"","text":"Mirage, Traveler: Cast sound none to soundevent:Mirage.A4.Teleport.Cast"},
+ {"id":"mirage-traveler-m-strchannelloopsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_strChannelLoopSound","label":"Channel loop sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A4.Teleport.Channel","new":"soundevent:","unit":"","text":"Mirage, Traveler: Channel loop sound soundevent:Mirage.A4.Teleport.Channel to soundevent:"},
+ {"id":"mirage-traveler-m-strchannelsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_strChannelSound","label":"Channel sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A4.Teleport.Cast","new":"soundevent:Mirage.A4.Teleport.Channel","unit":"","text":"Mirage, Traveler: Channel sound soundevent:Mirage.A4.Teleport.Cast to soundevent:Mirage.A4.Teleport.Channel"},
+ {"id":"warden-binding-word-m-debuffmodifier-m-silencedmodifier","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_lock_down","section_name":"Binding Word","stat":"struct:m_DebuffModifier/m_SilencedModifier","label":"New modifier: silenced (debuff modifier: silenced modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Warden, Binding Word: New modifier: silenced (debuff modifier: silenced modifier)","ai_label":"Warden, Binding Word: silence debuff applied to enemies"}
  ]
 }

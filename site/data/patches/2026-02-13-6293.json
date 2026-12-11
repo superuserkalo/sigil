@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-13-6293",
  "build": 6293,
  "previous_build": 6290,
@@ -11,10 +11,50 @@
   "previous_commit": "6fa4e1477fe8723da00045999f67d7e3cc48a301",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6fa4e1477fe8...d389bf3f1fe4"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_priest"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  }
+ },
+ "abilities": {
+  "ability_priest_weaponswap": {
+   "name": "Ira Domini",
+   "hero": "hero_priest",
+   "slot": 4,
+   "icon": "/img/abilities/ability_priest_weaponswap.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,10 +63,54 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0b9442f8a912164fa164cbed302795155e6701b631436c804796cafdf9d43461",
+  "generated": "2026-12-11T04:32:20Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e33eaa502e214144aa8c205978af6eed1d2c6a84c2fe9f90c9f68ea559cdd193",
+  "generated": "2026-12-11T04:32:21Z",
+  "headline": "Venator: Ira Domini gains three new values, with no before-and-after numbers given",
+  "summary": "This update has one hero-specific entry: Venator's Ira Domini ability has three values added. The data gives no old or new numbers, so the direction of the change can't be read from it. Until the exact values are published, the effect on Venator in play is unknown.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Ira Domini gained three values with no old or new numbers shown, so buff or nerf can't be judged yet."
+   }
+  ],
+  "tokens": {
+   "input": 675,
+   "output": 523
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_priest"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"venator-ira-domini-m-flcritbonusend","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusEnd","label":"Headshot multiplier (far)","kind":"changed","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (far) none to 1.3x"},
- {"id":"venator-ira-domini-m-flcritbonusstart","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusStart","label":"Headshot multiplier (near)","kind":"changed","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (near) none to 1.3x"}
+ {"id":"venator-ira-domini-m-flcritbonusend","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusEnd","label":"Headshot multiplier (far)","kind":"changed","layer":"value","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (far) none to 1.3x"},
+ {"id":"venator-ira-domini-m-flcritbonusstart","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"weapon:m_flCritBonusStart","label":"Headshot multiplier (near)","kind":"changed","layer":"value","new":1.3,"unit":"x","notes":"no_notes","text":"Venator, Ira Domini: Headshot multiplier (near) none to 1.3x"},
+ {"id":"venator-ira-domini-m-weaponinfo-m-flcritbonusagainstnpcs","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"struct:m_WeaponInfo/m_flCritBonusAgainstNPCs","label":"Weapon info: Crit bonus against np cs","raw_label":true,"kind":"changed","layer":"mechanic","new":0.2,"unit":"","notes":"no_notes","text":"Venator, Ira Domini: Weapon info: Crit bonus against np cs none to 0.2","ai_label":"Critical hit bonus damage against NPCs"}
  ]
 }

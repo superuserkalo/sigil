@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-24-5300",
  "build": 5300,
  "previous_build": 5299,
@@ -11,21 +11,184 @@
   "previous_commit": "c5998f665f1245535396066dc8a6b28c2efe997f",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c5998f665f12...e445de99b7c3"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_viscous"
+  ],
+  "nerfed": [
+   "hero_orion"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_animalcurse": {
+   "name": "Rabbit Hex",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalcurse.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "ability_viper_hookdagger": {
+   "name": "Hook Blade",
+   "slot": 1,
+   "icon": "/img/abilities/ability_viper_hookdagger.webp"
+  },
+  "ability_viper_snakedash": {
+   "name": "Slither",
+   "slot": 3,
+   "icon": "/img/abilities/ability_viper_snakedash.webp"
+  },
+  "ability_viper_ult": {
+   "name": "Petrify",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_ult.webp"
+  },
+  "ability_viper_venom": {
+   "name": "Lethal Venom",
+   "slot": 2,
+   "icon": "/img/abilities/ability_viper_venom.webp"
+  },
+  "viscous_restorative_goo": {
+   "name": "The Cube",
+   "hero": "hero_viscous",
+   "slot": 2,
+   "icon": "/img/abilities/viscous_restorative_goo.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 28,
   "buffs": 0,
-  "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "nerfs": 2,
+  "added": 2,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 8,
+  "mechanic": 9,
+  "internal": 11,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2b8448aedc963632bd4afcd9b367d5198e6155199218ab7788473ad44a867399",
+  "generated": "2026-12-11T04:34:49Z",
+  "count": 8
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "fed5387347208b60a391af2985229aa80f7d1edf6067f7a3cdefa4aa2b65af72",
+  "generated": "2026-12-11T04:43:21Z",
+  "headline": "Rabbit Hex move speed cut 84%, Spectral Assistant range cut to 20m, Slither gains 50 slide bullet evasion",
+  "summary": "This update touches mostly unreleased heroes in development, so the numbers are not yet tuned for live play. The clearest signals are Rabbit Hex, whose move speed falls from 25 to 4, and Spectral Assistant, whose cast range drops from 60m to 20m. Slither gains 50 bullet evasion on its slide, the most player-facing addition here.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Rain of Arrows can no longer be self cast (allow self cast on to off), removing a niche positioning option."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "The Cube gains a max health percent heal scale, a new sustain source, but no values are shown so magnitude is unclear."
+   }
+  ],
+  "tokens": {
+   "input": 1075,
+   "output": 1839
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion",
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"grey-talon-rain-of-arrows-m-abilitybehaviorsbits-citadel-ability-behavior-allow-self-cast","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_SELF_CAST","label":"Behaviour flag: allow self cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Rain of Arrows: Behaviour flag: allow self cast on to off"}
+ {"id":"grey-talon-rain-of-arrows-m-abilitybehaviorsbits-citadel-ability-behavior-allow-self-cast","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_SELF_CAST","label":"Behaviour flag: allow self cast","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Rain of Arrows: Behaviour flag: allow self cast on to off"},
+ {"id":"viscous-the-cube-m-mapabilityproperties-bonushealthregen-m-subclassscalefunction","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_restorative_goo","section_name":"The Cube","stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_subclassScaleFunction","label":"New block: heal max health percent scale function (ability properties: bonus health regen: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Viscous, The Cube: New block: heal max health percent scale function (ability properties: bonus health regen: m subclass scale function)","ai_label":"Viscous bonus health regen scale function (new)"},
+ {"id":"heroes-in-development-rabbit-hex-fallspeedmax","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"prop:FallSpeedMax","label":"Fall speed max","kind":"changed","layer":"value","old":10,"unit":"","notes":"no_notes","text":"Heroes in development: Fall speed max 10 to none"},
+ {"id":"heroes-in-development-rabbit-hex-bonusmovespeed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":25,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Heroes in development: Move Speed 25 to 4"},
+ {"id":"heroes-in-development-rabbit-hex-m-mapabilityproperties-bonusmovespeed-m-eprovidedproperty","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_mapAbilityProperties/BonusMoveSpeed/m_eProvidedPropertyType","label":"Ability properties: Bonus move speed: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_VALUE_MOVEMENT_SPEED_MAX","unit":"","notes":"no_notes","text":"Heroes in development: Ability properties: Bonus move speed: Provided property type none to MODIFIER_VALUE_MOVEMENT_SPEED_MAX","ai_label":"Rabbit Hex bonus move speed provided property type"},
+ {"id":"heroes-in-development-rabbit-hex-m-mapabilityproperties-bonusmovespeed-m-usageflags","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_mapAbilityProperties/BonusMoveSpeed/m_UsageFlags","label":"Ability properties: Bonus move speed: Usage flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"APUsageFlag_ModifierConditional","unit":"","notes":"no_notes","text":"Heroes in development: Ability properties: Bonus move speed: Usage flags none to APUsageFlag_ModifierConditional","ai_label":"Rabbit Hex bonus move speed usage flags"},
+ {"id":"heroes-in-development-rabbit-hex-m-cursemodifier-m-vecautoregistermodifiervaluefromability","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Curse modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"BonusMoveSpeed","unit":"","notes":"no_notes","text":"Heroes in development: Curse modifier: Auto register modifier value from ability property name none to BonusMoveSpeed","ai_label":"Rabbit Hex curse modifier linked to bonus move speed"},
+ {"id":"heroes-in-development-rabbit-hex-m-mapabilityproperties-bonusmovespeed-m-strcssclass","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_mapAbilityProperties/BonusMoveSpeed/m_strCSSClass","label":"Ability properties: Bonus move speed: Css class","raw_label":true,"kind":"changed","layer":"internal","new":"move_speed","unit":"","text":"Heroes in development: Ability properties: Bonus move speed: Css class none to move_speed"},
+ {"id":"heroes-in-development-spectral-assistant-abilitycastrange","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":60,"new":20,"unit":"m","direction":"nerf","notes":"no_notes","text":"Heroes in development: Cast Range 60m to 20m"},
+ {"id":"heroes-in-development-hook-blade-m-strcastsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_hookdagger","section_name":"Hook Blade","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Viper.HookBlade.Cast","unit":"","text":"Heroes in development: Cast sound soundevent: to soundevent:Viper.HookBlade.Cast"},
+ {"id":"heroes-in-development-hook-blade-m-projectileinfo-m-hitsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_hookdagger","section_name":"Hook Blade","stat":"struct:m_projectileInfo/m_HitSound","label":"M projectile info: Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Shiv.ShivDagger.Surface.Impact","new":"soundevent:Viper.HookBlade.Impact","unit":"","text":"Heroes in development: M projectile info: Hit sound soundevent:Shiv.ShivDagger.Surface.Impact to soundevent:Viper.HookBlade.Impact"},
+ {"id":"heroes-in-development-slither-dashairspeed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"prop:DashAirSpeed","label":"Dash air speed","kind":"changed","layer":"value","old":8,"unit":"","notes":"no_notes","text":"Heroes in development: Dash air speed 8 to none"},
+ {"id":"heroes-in-development-slither-dashspeed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"prop:DashSpeed","label":"Dash Speed","kind":"changed","layer":"value","old":12,"unit":"","notes":"no_notes","text":"Heroes in development: Dash Speed 12 to none"},
+ {"id":"heroes-in-development-slither-dashtime","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"prop:DashTime","label":"Dash Time","kind":"changed","layer":"value","old":0.8,"unit":"s","notes":"no_notes","text":"Heroes in development: Dash Time 0.8s to none"},
+ {"id":"heroes-in-development-slither-3-slidebulletevasion","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:3:SlideBulletEvasion","label":"Slide bullet evasion","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":50,"new_display":"+50","unit":"","notes":"no_notes","text":"Heroes in development T3 upgrade now changes Slide bullet evasion by +50"},
+ {"id":"heroes-in-development-slither-3-slideevasionchance","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:3:SlideEvasionChance","label":"Slide evasion chance","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"old_display":"+50","unit":"","notes":"no_notes","text":"Heroes in development T3 upgrade no longer changes Slide evasion chance (was +50)"},
+ {"id":"heroes-in-development-slither-m-vecabilityupgrades-2-m-vecpropertyupgrades-slidebulletevas","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SlideBulletEvasion]","label":"Ability upgrades 3: Property upgrades: slide bullet evasion","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 50, property name SlideBulletEvasion","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 3: Property upgrades: slide bullet evasion none to bonus 50, property name SlideBulletEvasion","ai_label":"Slither slide bullet evasion upgrade (added)"},
+ {"id":"heroes-in-development-slither-m-vecabilityupgrades-2-m-vecpropertyupgrades-slideevasioncha","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SlideEvasionChance]","label":"Ability upgrades 3: Property upgrades: slide evasion chance","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 50, property name SlideEvasionChance","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 3: Property upgrades: slide evasion chance bonus 50, property name SlideEvasionChance to none","ai_label":"Slither slide evasion chance upgrade (removed)"},
+ {"id":"heroes-in-development-slither-m-autointrinsicmodifiers-viper-slidebuff-modifier","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"struct:m_AutoIntrinsicModifiers/[=viper_slidebuff_modifier]","label":"New modifier: viper slidebuff modifier (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: New modifier: viper slidebuff modifier (auto intrinsic modifiers)","ai_label":"Slither slide buff modifier (added, auto-applied)"},
+ {"id":"heroes-in-development-slither-m-autointrinsicmodifiers-viper-slide-only-modifier","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_snakedash","section_name":"Slither","stat":"struct:m_AutoIntrinsicModifiers/[=viper_slide_only_modifier]","label":"Removed modifier: viper slide only modifier (auto intrinsic modifiers)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Removed modifier: viper slide only modifier (auto intrinsic modifiers)","ai_label":"Slither slide-only modifier (removed, auto-applied)"},
+ {"id":"heroes-in-development-petrify-m-projectileinfo-m-warningsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_ult","section_name":"Petrify","stat":"struct:m_projectileInfo/m_WarningSound","label":"M projectile info: Warning sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Petrify.Cast_Delay","unit":"","text":"Heroes in development: M projectile info: Warning sound none to soundevent:Viper.Petrify.Cast_Delay"},
+ {"id":"heroes-in-development-petrify-m-petrifymodifier-m-sambientloopingsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_ult","section_name":"Petrify","stat":"struct:m_PetrifyModifier/m_sAmbientLoopingSound","label":"Petrify modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Petrify.Debuff_Lp","unit":"","text":"Heroes in development: Petrify modifier: Ambient looping sound none to soundevent:Viper.Petrify.Debuff_Lp"},
+ {"id":"heroes-in-development-petrify-m-petrifymodifier-m-sexpiredsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_ult","section_name":"Petrify","stat":"struct:m_PetrifyModifier/m_sExpiredSound","label":"Petrify modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Petrify.Debuff_End","unit":"","text":"Heroes in development: Petrify modifier: Expired sound none to soundevent:Viper.Petrify.Debuff_End"},
+ {"id":"heroes-in-development-petrify-m-petrifymodifier-m-sstartsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_ult","section_name":"Petrify","stat":"struct:m_PetrifyModifier/m_sStartSound","label":"Petrify modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Petrify.Cast","unit":"","text":"Heroes in development: Petrify modifier: Start sound none to soundevent:Viper.Petrify.Cast"},
+ {"id":"heroes-in-development-lethal-venom-m-strcastsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Heroes in development: Cast sound soundevent: to none"},
+ {"id":"heroes-in-development-lethal-venom-m-venommodifier-m-sambientloopingsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"struct:m_VenomModifier/m_sAmbientLoopingSound","label":"Venom modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Venom.Lp","unit":"","text":"Heroes in development: Venom modifier: Ambient looping sound none to soundevent:Viper.Venom.Lp"},
+ {"id":"heroes-in-development-lethal-venom-m-venommodifier-m-sexpiredsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"struct:m_VenomModifier/m_sExpiredSound","label":"Venom modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Venom.Explode","unit":"","text":"Heroes in development: Venom modifier: Expired sound none to soundevent:Viper.Venom.Explode"},
+ {"id":"heroes-in-development-lethal-venom-m-venommodifier-m-sstartsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"struct:m_VenomModifier/m_sStartSound","label":"Venom modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viper.Venom.Cast","unit":"","text":"Heroes in development: Venom modifier: Start sound none to soundevent:Viper.Venom.Cast"}
  ]
 }

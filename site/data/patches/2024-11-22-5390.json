@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-22-5390",
  "build": 5390,
  "previous_build": 5389,
@@ -11,8 +11,36 @@
   "previous_commit": "9fa08389c62928688c58d9bb8acb2e8b6fea3dd8",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9fa08389c629...0a8268e34024"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_spirit_snatch": {
+   "name": "Spirit Snatch",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "spirit-snatch",
+   "icon": "/img/items/upgrade_spirit_snatch.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"spirit-snatch-techpowerreduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechPowerReduction","label":"Tech power reduction","kind":"changed","old":-30,"new":-26,"unit":"","notes":"no_notes","text":"Spirit Snatch: Tech power reduction -30 to -26"}
+ {"id":"spirit-snatch-techpowerreduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechPowerReduction","label":"Tech power reduction","kind":"changed","layer":"value","old":-30,"new":-26,"unit":"","notes":"no_notes","text":"Spirit Snatch: Tech power reduction -30 to -26"}
  ]
 }

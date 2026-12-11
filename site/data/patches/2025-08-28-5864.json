@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2025-08-28-5864",
+ "build": 5864,
+ "previous_build": 5860,
+ "date": "2025-08-28",
+ "time": "2025-08-28T18:08:58Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0236fd73e98e34ea9b7d6ab0250a93e96093a852",
+  "previous_commit": "2681c54fe02a59904edbb9eff060ce6015eb0e21",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2681c54fe02a...0236fd73e98e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_doorway": {
+   "name": "Doorway",
+   "hero": "hero_doorman",
+   "slot": 2,
+   "icon": "/img/abilities/ability_doorman_doorway.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"the-doorman-doorway-m-strsingledoorabilityimage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"struct:m_strSingleDoorAbilityImage","label":"Single door ability image","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/hud/abilities/doorman/doorman_doorway2.psd","unit":"","text":"The Doorman, Doorway: Single door ability image none to panorama:file://{images}/hud/abilities/doorman/doorman_doorway2.psd"}
+ ]
+}

@@ -1,119 +1,801 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-04-17-5530",
  "build": 5530,
- "previous_build": 5524,
+ "previous_build": 5529,
  "date": "2025-04-17",
  "time": "2025-04-18T01:41:08Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "91cf26b1492b3fb67c47c1bb8395cf88ad1ceec8",
-  "previous_commit": "f0037639d0bbea20e8f4bc434cc689551465107e",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f0037639d0bb...91cf26b1492b"
+  "previous_commit": "3776db082092742a249348720fc9ee11aa8b392c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3776db082092...91cf26b1492b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_forge",
+   "hero_haze",
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_gigawatt",
+   "hero_hornet",
+   "hero_kelvin",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_krill",
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "upgrade_ability_power_shard": {
+   "name": "Echo Shard",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "echo-shard",
+   "icon": "/img/items/upgrade_ability_power_shard.webp"
+  },
+  "upgrade_acolytes_glove": {
+   "name": "Spirit Strike",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "spirit-strike",
+   "icon": "/img/items/upgrade_acolytes_glove.webp"
+  },
+  "upgrade_chonky": {
+   "name": "Fortitude",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "fortitude",
+   "icon": "/img/items/upgrade_chonky.webp"
+  },
+  "upgrade_debuff_reducer": {
+   "name": "Debuff Reducer",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "debuff-reducer",
+   "icon": "/img/items/upgrade_debuff_reducer.webp"
+  },
+  "upgrade_healbane": {
+   "name": "Healbane",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "healbane",
+   "icon": "/img/items/upgrade_healbane.webp"
+  },
+  "upgrade_health_stimpak": {
+   "name": "Healing Rite",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "healing-rite",
+   "icon": "/img/items/upgrade_health_stimpak.webp"
+  },
+  "upgrade_hollow_point_rounds": {
+   "name": "Hollow Point Ward",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "hollow-point-ward",
+   "icon": "/img/items/upgrade_hollow_point_rounds.webp"
+  },
+  "upgrade_magic_shield": {
+   "name": "Enchanter's Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "enchanter-s-barrier",
+   "icon": "/img/items/upgrade_magic_shield.webp"
+  },
+  "upgrade_phantom_strike": {
+   "name": "Phantom Strike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "phantom-strike",
+   "icon": "/img/items/upgrade_phantom_strike.webp"
+  },
+  "upgrade_regenerating_bullet_shield": {
+   "name": "Combat Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "combat-barrier",
+   "icon": "/img/items/upgrade_regenerating_bullet_shield.webp"
+  },
+  "upgrade_restorative_locket": {
+   "name": "Restorative Locket",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "restorative-locket",
+   "icon": "/img/items/upgrade_restorative_locket.webp"
+  },
+  "upgrade_rupture": {
+   "name": "Decay",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "decay",
+   "icon": "/img/items/upgrade_rupture.webp"
+  },
+  "upgrade_savior": {
+   "name": "Divine Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "divine-barrier"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_warp_stone": {
+   "name": "Warp Stone",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "warp-stone",
+   "icon": "/img/items/upgrade_warp_stone.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "ability_burrow": {
+   "name": "Burrow",
+   "hero": "hero_krill",
+   "slot": 2,
+   "icon": "/img/abilities/ability_burrow.webp"
+  },
+  "ability_charged_shot": {
+   "name": "Charged Shot",
+   "hero": "hero_orion",
+   "slot": 1,
+   "icon": "/img/abilities/ability_charged_shot.webp"
+  },
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "ability_gravity_lasso": {
+   "name": "Spirit Lasso",
+   "hero": "hero_astro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_gravity_lasso.webp"
+  },
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  },
+  "ability_magician_animalhexarea": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalhexarea.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_medic_trooper_heal": {
+   "name": "ability_medic_trooper_heal"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "ability_sleep_dagger": {
+   "name": "Sleep Dagger",
+   "hero": "hero_haze",
+   "slot": 1,
+   "icon": "/img/abilities/ability_sleep_dagger.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "citadel_ability_chrono_kinetic_carbine": {
+   "name": "Kinetic Carbine",
+   "hero": "hero_chrono",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_chrono_kinetic_carbine.webp"
+  },
+  "citadel_ability_hornet_sting": {
+   "name": "Crow Familiar",
+   "hero": "hero_hornet",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hornet_sting.webp"
+  },
+  "citadel_ability_lash_down_strike": {
+   "name": "Ground Strike",
+   "hero": "hero_lash",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lash_down_strike.webp"
+  },
+  "citadel_ability_lash_ultimate": {
+   "name": "Death Slam",
+   "hero": "hero_lash",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_lash_ultimate.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "citadel_ability_storm_cloud": {
+   "name": "Storm Cloud",
+   "hero": "hero_gigawatt",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_storm_cloud.webp"
+  },
+  "citadel_weapon_astro_set": {
+   "name": "Weapon",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/citadel_weapon_astro_set.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  },
+  "citadel_weapon_nano_set": {
+   "name": "Weapon",
+   "hero": "hero_nano",
+   "icon": "/img/abilities/citadel_weapon_nano_set.webp"
+  },
+  "citadel_weapon_synth_set": {
+   "name": "Weapon",
+   "hero": "hero_synth",
+   "icon": "/img/abilities/citadel_weapon_synth_set.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "synth_pulse": {
+   "name": "Enchanter's Satchel",
+   "hero": "hero_synth",
+   "slot": 3,
+   "icon": "/img/abilities/synth_pulse.webp"
+  }
+ },
  "counts": {
-  "changes": 89,
-  "buffs": 18,
-  "nerfs": 44,
-  "added": 0,
-  "removed": 0,
+  "changes": 178,
+  "buffs": 19,
+  "nerfs": 45,
+  "added": 4,
+  "removed": 3,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 16,
-  "items": 15
+  "items": 15,
+  "values": 83,
+  "mechanic": 90,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d540a6f77c36678da519bad225e5ad264ce3be18ff9483d714848036976ded69",
+  "generated": "2026-12-11T04:34:12Z",
+  "count": 80
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "706064cbd6071373794482f6f197d625ef41d497570ace0ffd7c7df24bebe1a4",
+  "generated": "2026-12-11T04:38:57Z",
+  "headline": "Mostly nerfs: Bebop, Calico, Sinclair hit hard; Haze and McGinnis gain",
+  "summary": "Most heroes lose ground in this update, with Bebop, Calico and Sinclair taking the heaviest cuts to core stats and abilities. Haze, McGinnis and Warden are the clearest gains, and several items also lose sustain or durability. Lane economy and NPC changes arrive alongside these, so early-game pacing shifts as well.",
+  "game_wide": "Lane soul share drops sharply from phase 2 onward (phase 2 from 1 to 0.6, phase 3 from 0.66 to 0.35), and NPC bosses and troopers gain a 1000 max attack range, which changes how lanes and objectives play out.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Regen halved (3 to 1.5), stamina cut (3 to 2), tech armor per boon removed (1 to 0). Less sustain and durability all game."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Ammo cut from 12 to 9 and bullet damage per boon down (0.1124 to 0.084). Fewer shots per reload and less gun scaling."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Bullet damage per boon up (1.53 to 1.72) but base weapon damage down 28.98 to 26 and Spirit Lasso bounce pad extend cut to 1s."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Ground Strike stomp damage cut from 90 to 75, and Death Slam lockon stack time rises from 0.6 to 0.7."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Kinetic Carbine upgrade 2 cooldown reduction shrinks from -10s to -8s. Small change that makes the upgrade weaker."
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Base weapon damage 4.5 to 3.9 and Satchel damage 100 to 70, but Satchel upgrade 2 rises 80 to 110 and bullet damage per boon up."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Storm Cloud strike damage cut from 150 to 100, partly offset by strike radius rising from 6m to 7m."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "THE MAGNIFICENT SINCLAIR",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Health regen 2 to 3 and max health 550 to 575. Modest sustain and durability gain."
+   }
+  ],
+  "tokens": {
+   "input": 7489,
+   "output": 5991
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_forge",
+   "hero_haze",
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_hornet",
+   "hero_lash",
+   "hero_nano"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_magician",
+   "hero_mirage",
+   "hero_orion",
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-ebasehealthregen","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":3,"new":1.5,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Bebop: Health regen 3/s to 1.5/s"},
- {"id":"bebop-estamina","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","old":3,"new":2,"unit":"","notes":"no_notes","text":"Bebop: Stamina 3 to 2"},
- {"id":"bebop-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","kind":"changed","old":1,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop: Tech armor damage resist per boon 1 to 0"},
- {"id":"calico-gloom-bombs-1-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-3,"unit":"s","notes":"no_notes","text":"Calico, Gloom Bombs: Cooldown (upgrade 1) none to -3s"},
- {"id":"calico-gloom-bombs-1-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Damage (upgrade 1) 20 to none"},
- {"id":"calico-gloom-bombs-2-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-3,"unit":"s","notes":"no_notes","text":"Calico, Gloom Bombs: Cooldown (upgrade 2) -3s to none"},
- {"id":"calico-gloom-bombs-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","new":20,"unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Damage (upgrade 2) none to 20"},
- {"id":"calico-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.112436,"new":0.084,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico: Bullet damage per boon 0.1124 to 0.084"},
- {"id":"calico-weapon-m-iclipsize","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","old":12,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Ammo 12 to 9"},
- {"id":"grey-talon-charged-shot-damage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"prop:Damage","label":"Damage","kind":"changed","old":100,"new":90,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Charged Shot: Damage 100 to 90"},
- {"id":"grey-talon-charged-shot-damage-2","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.6,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Charged Shot: Damage spirit scaling 1.6 to 1.2"},
- {"id":"grey-talon-charged-shot-3-damage-eaddtoscale","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":0.91728,"new":1.3,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Charged Shot: Damage spirit scaling (upgrade 3) 0.9173 to 1.3"},
- {"id":"grey-talon-ebasehealthregen","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2.5,"new":1.5,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Grey Talon: Health regen 2.5/s to 1.5/s"},
- {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","old":0.025,"new":0.014,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.025 to 0.014"},
- {"id":"haze-bullet-dance-bonusfirerate","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":30,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance: Fire Rate 30% to 35%"},
- {"id":"haze-bullet-dance-2-abilitycooldown","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-40,"new":-50,"unit":"s","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance: Cooldown (upgrade 2) -40s to -50s"},
- {"id":"haze-sleep-dagger-2-staminarecoverydisabledduration","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:StaminaRecoveryDisabledDuration","label":"Stamina recovery disabled duration","tier":2,"kind":"changed","new":6,"unit":"","notes":"no_notes","text":"Haze, Sleep Dagger: Stamina recovery disabled duration (upgrade 2) none to 6"},
- {"id":"haze-sleep-dagger-2-staminarecoveryreduction","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:StaminaRecoveryReduction","label":"Stamina recovery reduction","tier":2,"kind":"changed","new":-60,"unit":"","notes":"no_notes","text":"Haze, Sleep Dagger: Stamina recovery reduction (upgrade 2) none to -60"},
- {"id":"holliday-spirit-lasso-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-c","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Spirit Lasso: Behaviour flag: interrupt melee on cast off to on"},
- {"id":"holliday-spirit-lasso-bouncepadextendduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:BouncePadExtendDuration","label":"Bounce pad extend duration","kind":"changed","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Spirit Lasso: Bounce pad extend duration 1.5 to 1"},
- {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.53,"new":1.72,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.53 to 1.72"},
- {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":28.98,"new":26,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 28.98 to 26"},
- {"id":"kelvin-frozen-shelter-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":130,"new":140,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin, Frozen Shelter: Cooldown 130s to 140s"},
- {"id":"kelvin-frozen-shelter-2-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-40,"new":-50,"unit":"s","direction":"buff","notes":"no_notes","text":"Kelvin, Frozen Shelter: Cooldown (upgrade 2) -40s to -50s"},
- {"id":"kelvin-etecharmordamagereduction","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ETechArmorDamageReduction","label":"Spirit resist","kind":"changed","old":15,"unit":"%","notes":"no_notes","text":"Kelvin: Spirit resist 15% to none"},
- {"id":"kelvin-esprintspeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2,"new":1.5,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Kelvin: Sprint speed 2m/s to 1.5m/s"},
- {"id":"kelvin-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","kind":"changed","old":0,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin: Tech armor damage resist per boon 0 to 1"},
- {"id":"lash-ground-strike-stompdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_down_strike","section_name":"Ground Strike","stat":"prop:StompDamage","label":"Stomp Damage","kind":"changed","old":90,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash, Ground Strike: Stomp Damage 90 to 75"},
- {"id":"lash-death-slam-timetogainlockonstack","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"prop:TimeToGainLockonStack","label":"Time to gain lockon stack","kind":"changed","old":0.6,"new":0.7,"unit":"","notes":"no_notes","text":"Lash, Death Slam: Time to gain lockon stack 0.6 to 0.7"},
- {"id":"mcginnis-mini-turret-trackingspeed","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TrackingSpeed","label":"Tracking speed","kind":"changed","old":125,"new":144,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Mini Turret: Tracking speed 125 to 144"},
- {"id":"mcginnis-mini-turret-3-turretlifetime","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"upgrade:3:TurretLifetime","label":"Lifetime","tier":3,"kind":"changed","new":18,"unit":"s","notes":"no_notes","text":"McGinnis, Mini Turret: Lifetime (upgrade 3) none to 18s"},
- {"id":"mirage-emaxhealth","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":550,"new":500,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Max health 550 to 500"},
- {"id":"mirage-fire-scarabs-bulletarmorreduction","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","old":-10,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs: Bullet Resist -10% to -8%"},
- {"id":"mirage-djinn-s-mark-1-movementspeedslow","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:1:MovementSpeedSlow","label":"Movement Slow","tier":1,"kind":"changed","old":80,"new":60,"unit":"%","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Movement Slow (upgrade 1) 80% to 60%"},
- {"id":"mo-krill-burrow-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","old":1.44144,"new":1.74,"unit":"","direction":"buff","notes":"no_notes","text":"Mo & Krill, Burrow: DPS spirit scaling 1.4414 to 1.74"},
- {"id":"mo-krill-burrow-2-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"upgrade:2:DPS","label":"DPS","tier":2,"kind":"changed","old":140,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Burrow: DPS (upgrade 2) 140 to 100"},
- {"id":"mo-krill-combo-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:DPS","label":"DPS","kind":"changed","old":60,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Combo: DPS 60 to 40"},
- {"id":"mo-krill-combo-dps-2","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","old":1.1,"new":1.3,"unit":"","direction":"buff","notes":"no_notes","text":"Mo & Krill, Combo: DPS spirit scaling 1.1 to 1.3"},
- {"id":"paradox-kinetic-carbine-2-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-10,"new":-8,"unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Kinetic Carbine: Cooldown (upgrade 2) -10s to -8s"},
- {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.282857,"new":0.32,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket: Bullet damage per boon 0.2829 to 0.32"},
- {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.5,"new":3.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Weapon: Bullet damage 4.5 to 3.9"},
- {"id":"pocket-enchanter-s-satchel-damage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"prop:Damage","label":"Damage","kind":"changed","old":100,"new":70,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Enchanter's Satchel: Damage 100 to 70"},
- {"id":"pocket-enchanter-s-satchel-2-damage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":80,"new":110,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket, Enchanter's Satchel: Damage (upgrade 2) 80 to 110"},
- {"id":"seven-storm-cloud-lightningstrikedamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeDamage","label":"Strike Damage","kind":"changed","old":150,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Strike Damage 150 to 100"},
- {"id":"seven-storm-cloud-lightningstrikeradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeRadius","label":"Strike Radius","kind":"changed","old":6,"new":7,"unit":"m","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: Strike Radius 6m to 7m"},
- {"id":"the-magnificent-sinclair-rabbit-hex-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Damage","label":"Damage","kind":"changed","old":80,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage 80 to 0"},
- {"id":"the-magnificent-sinclair-rabbit-hex-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:DamageAmpPercentage","label":"Damage Amp","kind":"changed","old":25,"new":15,"unit":"%","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage Amp 25% to 15%"},
- {"id":"the-magnificent-sinclair-rabbit-hex-damageamppercentage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"scale:DamageAmpPercentage","label":"Damage Amp spirit scaling","kind":"changed","old":0.1,"new":0.06,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage Amp spirit scaling 0.1 to 0.06"},
- {"id":"the-magnificent-sinclair-rabbit-hex-movespeedbonuspct","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","old":15,"new":22,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Move Speed bonus 15% to 22%"},
- {"id":"the-magnificent-sinclair-rabbit-hex-3-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:DamageAmpPercentage","label":"Damage Amp","tier":3,"kind":"changed","new":5,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage Amp (upgrade 3) none to 5%"},
- {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamage","label":"Max Damage","kind":"changed","old":150,"new":130,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage 150 to 130"},
- {"id":"the-magnificent-sinclair-vexing-bolt-mindamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MinDamage","label":"Minimum Damage","kind":"changed","old":75,"new":65,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage 75 to 65"},
- {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":23,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 23 to 20"},
- {"id":"vindicta-crow-familiar-abilitycooldown","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Cooldown 26s to 28s"},
- {"id":"vindicta-crow-familiar-3-bulletresistreduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:3:BulletResistReduction","label":"Bullet Resist Reduction","tier":3,"kind":"changed","old":-12,"new":-8,"unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar: Bullet Resist Reduction (upgrade 3) -12% to -8%"},
- {"id":"vindicta-crow-familiar-3-techarmordamagereduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:3:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":3,"kind":"changed","old":-12,"new":-8,"unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar: Tech armor damage reduction (upgrade 3) -12% to -8%"},
- {"id":"warden-ebasehealthregen","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2,"new":3,"unit":"/s","direction":"buff","notes":"no_notes","text":"Warden: Health regen 2/s to 3/s"},
- {"id":"warden-emaxhealth","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":550,"new":575,"unit":"","direction":"buff","notes":"no_notes","text":"Warden: Max health 550 to 575"},
- {"id":"combat-barrier-bulletshieldmaxhealth","group":"items","entity":"upgrade_regenerating_bullet_shield","entity_name":"Combat Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletShieldMaxHealth","label":"Bullet Shield Health","kind":"changed","old":325,"new":275,"unit":"","direction":"nerf","notes":"no_notes","text":"Combat Barrier: Bullet Shield Health 325 to 275"},
- {"id":"debuff-reducer-bonushealth","group":"items","entity":"upgrade_debuff_reducer","entity_name":"Debuff Reducer","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":125,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Debuff Reducer: Bonus Health 125 to 75"},
- {"id":"debuff-reducer-statusresistancepercent","group":"items","entity":"upgrade_debuff_reducer","entity_name":"Debuff Reducer","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:StatusResistancePercent","label":"Debuff Resist","kind":"changed","old":28,"new":24,"unit":"%","direction":"nerf","notes":"no_notes","text":"Debuff Reducer: Debuff Resist 28% to 24%"},
- {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":33,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Decay: Cooldown 33s to 36s"},
- {"id":"decay-bonushealthregen","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:BonusHealthRegen","label":"Health Regen","kind":"changed","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Health Regen 1.5 to 1"},
- {"id":"divine-barrier-abilitycooldown","group":"items","entity":"upgrade_savior","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Divine Barrier: Cooldown 30s to 40s"},
- {"id":"echo-shard-abilitycooldown","group":"items","entity":"upgrade_ability_power_shard","entity_name":"Echo Shard","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":21,"new":23,"unit":"s","direction":"nerf","notes":"no_notes","text":"Echo Shard: Cooldown 21s to 23s"},
- {"id":"enchanter-s-barrier-techshieldmaxhealth","group":"items","entity":"upgrade_magic_shield","entity_name":"Enchanter's Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","old":300,"new":250,"unit":"","direction":"nerf","notes":"no_notes","text":"Enchanter's Barrier: Spirit Shield Health 300 to 250"},
- {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled off to on"},
- {"id":"ethereal-shift-abilityduration","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":3.5,"new":4,"unit":"s","direction":"buff","notes":"no_notes","text":"Ethereal Shift: Duration 3.5s to 4s"},
- {"id":"ethereal-shift-movespeedmax","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:MoveSpeedMax","label":"Move Speed","kind":"changed","old":2,"new":3,"unit":"","direction":"buff","notes":"no_notes","text":"Ethereal Shift: Move Speed 2 to 3"},
- {"id":"ethereal-shift-bonusspirit","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:BonusSpirit","label":"Spirit Power","kind":"changed","new":20,"unit":"","notes":"no_notes","text":"Ethereal Shift: Spirit Power none to 20"},
- {"id":"ethereal-shift-bonustechpower","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:BonusTechPower","label":"Spirit Power","kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Ethereal Shift: Spirit Power 20 to none"},
- {"id":"ethereal-shift-m-iitemtier","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","old":3,"new":4,"unit":"","notes":"no_notes","text":"Ethereal Shift: Tier 3 to 4"},
- {"id":"fortitude-restoredelay","group":"items","entity":"upgrade_chonky","entity_name":"Fortitude","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:RestoreDelay","label":"Restore delay","kind":"changed","old":10,"new":13,"unit":"s","notes":"no_notes","text":"Fortitude: Restore delay 10s to 13s"},
- {"id":"fortitude-baseattackdamagepercent","group":"items","entity":"upgrade_chonky","entity_name":"Fortitude","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":27,"new":23,"unit":"%","direction":"nerf","notes":"no_notes","text":"Fortitude: Weapon Damage 27% to 23%"},
- {"id":"healbane-healonkill","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealOnKill","label":"Heal On Hero Kill","kind":"changed","old":350,"new":275,"unit":"","direction":"nerf","notes":"no_notes","text":"Healbane: Heal On Hero Kill 350 to 275"},
- {"id":"healing-rite-abilitycooldown","group":"items","entity":"upgrade_health_stimpak","entity_name":"Healing Rite","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":64,"new":70,"unit":"s","direction":"nerf","notes":"no_notes","text":"Healing Rite: Cooldown 64s to 70s"},
- {"id":"healing-rite-totalhealthregen","group":"items","entity":"upgrade_health_stimpak","entity_name":"Healing Rite","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:TotalHealthRegen","label":"Total HP Regen","kind":"changed","old":370,"new":350,"unit":"","direction":"nerf","notes":"no_notes","text":"Healing Rite: Total HP Regen 370 to 350"},
- {"id":"hollow-point-ward-techshieldmaxhealth","group":"items","entity":"upgrade_hollow_point_rounds","entity_name":"Hollow Point Ward","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","old":95,"new":70,"unit":"","direction":"nerf","notes":"no_notes","text":"Hollow Point Ward: Spirit Shield Health 95 to 70"},
- {"id":"hollow-point-ward-baseattackdamagepercent","group":"items","entity":"upgrade_hollow_point_rounds","entity_name":"Hollow Point Ward","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":20,"new":18,"unit":"%","direction":"nerf","notes":"no_notes","text":"Hollow Point Ward: Weapon Damage 20% to 18%"},
- {"id":"phantom-strike-abilitycooldown","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Phantom Strike: Cooldown 26s to 30s"},
- {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: immobilized off to on"},
- {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-is-asleep","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IS_ASLEEP","label":"Interrupted by: is asleep","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: is asleep off to on"},
- {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: stunned off to on"},
- {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealPerStack","label":"Heal Per Stack","kind":"changed","old":32,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Heal Per Stack 32 to 30"},
- {"id":"restorative-locket-radius","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:Radius","label":"Radius","kind":"changed","old":50,"new":35,"unit":"m","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Radius 50m to 35m"},
- {"id":"spirit-strike-techarmordamagereduction","group":"items","entity":"upgrade_acolytes_glove","entity_name":"Spirit Strike","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:TechArmorDamageReduction","label":"Tech armor damage reduction","kind":"changed","old":-12,"new":-8,"unit":"%","notes":"no_notes","text":"Spirit Strike: Tech armor damage reduction -12% to -8%"},
- {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: immobilized off to on"},
- {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-is-asleep","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IS_ASLEEP","label":"Interrupted by: is asleep","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: is asleep off to on"},
- {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: stunned off to on"}
+ {"id":"bebop-ebasehealthregen","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":3,"new":1.5,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Bebop: Health regen 3/s to 1.5/s"},
+ {"id":"bebop-estamina","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","layer":"value","old":3,"new":2,"unit":"","notes":"no_notes","text":"Bebop: Stamina 3 to 2"},
+ {"id":"bebop-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","raw_label":true,"kind":"changed","layer":"value","old":1,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop: Tech armor damage resist per boon 1 to 0","ai_label":"Bebop tech armor damage resist per boon"},
+ {"id":"calico-gloom-bombs-1-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-3,"new_display":"-3s","unit":"s","notes":"no_notes","text":"Calico, Gloom Bombs T1 upgrade now changes Cooldown by -3s"},
+ {"id":"calico-gloom-bombs-1-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"old_display":"+20","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs T1 upgrade no longer changes Damage (was +20)"},
+ {"id":"calico-gloom-bombs-2-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-3,"old_display":"-3s","unit":"s","notes":"no_notes","text":"Calico, Gloom Bombs T2 upgrade no longer changes Cooldown (was -3s)"},
+ {"id":"calico-gloom-bombs-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":20,"new_display":"+20","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs T2 upgrade now changes Damage by +20"},
+ {"id":"calico-gloom-bombs-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -3, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -3, property name AbilityCooldown","ai_label":"Gloom Bombs upgrade 1: ability cooldown"},
+ {"id":"calico-gloom-bombs-m-vecabilityupgrades-0-m-vecpropertyupgrades-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=Damage]","label":"Ability upgrades 1: Property upgrades: damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 20, property name Damage","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Ability upgrades 1: Property upgrades: damage bonus 20, property name Damage to none","ai_label":"Gloom Bombs upgrade 1: damage"},
+ {"id":"calico-gloom-bombs-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 2: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -3, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Ability upgrades 2: Property upgrades: ability cooldown bonus -3, property name AbilityCooldown to none","ai_label":"Gloom Bombs upgrade 2: ability cooldown"},
+ {"id":"calico-gloom-bombs-m-vecabilityupgrades-1-m-vecpropertyupgrades-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=Damage]","label":"Ability upgrades 2: Property upgrades: damage","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 20, property name Damage","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Ability upgrades 2: Property upgrades: damage none to bonus 20, property name Damage","ai_label":"Gloom Bombs upgrade 2: damage"},
+ {"id":"calico-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.112436,"new":0.084,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico: Bullet damage per boon 0.1124 to 0.084"},
+ {"id":"calico-weapon-m-iclipsize","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":12,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Ammo 12 to 9"},
+ {"id":"grey-talon-charged-shot-damage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":100,"new":90,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Charged Shot: Damage 100 to 90"},
+ {"id":"grey-talon-charged-shot-damage-2","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.6,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Charged Shot: Damage spirit scaling 1.6 to 1.2"},
+ {"id":"grey-talon-charged-shot-3-damage-eaddtoscale","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.91728,"new":1.3,"old_display":"+0.9173","new_display":"+1.3","unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Charged Shot T3 upgrade: +0.9173 Damage spirit scaling to +1.3 Damage spirit scaling"},
+ {"id":"grey-talon-ebasehealthregen","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2.5,"new":1.5,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Grey Talon: Health regen 2.5/s to 1.5/s"},
+ {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","layer":"value","old":0.025,"new":0.014,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.025 to 0.014"},
+ {"id":"haze-bullet-dance-bonusfirerate","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":30,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance: Fire Rate 30% to 35%"},
+ {"id":"haze-bullet-dance-2-abilitycooldown","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-40,"new":-50,"old_display":"-40s","new_display":"-50s","unit":"s","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance T2 upgrade: -40s Cooldown to -50s Cooldown"},
+ {"id":"haze-sleep-dagger-2-staminarecoverydisabledduration","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:StaminaRecoveryDisabledDuration","label":"Stamina recovery disabled duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":6,"new_display":"+6","unit":"","notes":"no_notes","text":"Haze, Sleep Dagger T2 upgrade now changes Stamina recovery disabled duration by +6"},
+ {"id":"haze-sleep-dagger-2-staminarecoveryreduction","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:StaminaRecoveryReduction","label":"Stamina recovery reduction","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-60,"new_display":"-60","unit":"","notes":"no_notes","text":"Haze, Sleep Dagger T2 upgrade now changes Stamina recovery reduction by -60"},
+ {"id":"haze-sleep-dagger-m-vecabilityupgrades-1-m-vecpropertyupgrades-staminarecoverydisableddura","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=StaminaRecoveryDisabledDuration]","label":"Ability upgrades 2: Property upgrades: stamina recovery disabled duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 6, property name StaminaRecoveryDisabledDuration","unit":"","notes":"no_notes","text":"Haze, Sleep Dagger: Ability upgrades 2: Property upgrades: stamina recovery disabled duration none to bonus 6, property name StaminaRecoveryDisabledDuration","ai_label":"Sleep Dagger upgrade 2: stamina recovery disabled duration"},
+ {"id":"haze-sleep-dagger-m-vecabilityupgrades-1-m-vecpropertyupgrades-staminarecoveryreduction","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=StaminaRecoveryReduction]","label":"Ability upgrades 2: Property upgrades: stamina recovery reduction","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -60, property name StaminaRecoveryReduction","unit":"","notes":"no_notes","text":"Haze, Sleep Dagger: Ability upgrades 2: Property upgrades: stamina recovery reduction none to bonus -60, property name StaminaRecoveryReduction","ai_label":"Sleep Dagger upgrade 2: stamina recovery reduction"},
+ {"id":"haze-sleep-dagger-m-sleepmodifier-m-postsleepstaminamodifier","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"struct:m_SleepModifier/m_PostSleepStaminaModifier","label":"New modifier: no stam recovery (sleep modifier: post sleep stamina modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Haze, Sleep Dagger: New modifier: no stam recovery (sleep modifier: post sleep stamina modifier)","ai_label":"Sleep Dagger post-sleep stamina recovery modifier"},
+ {"id":"holliday-spirit-lasso-bouncepadextendduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:BouncePadExtendDuration","label":"Bounce pad extend duration","kind":"changed","layer":"value","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Spirit Lasso: Bounce pad extend duration 1.5 to 1"},
+ {"id":"holliday-spirit-lasso-m-abilitybehaviorsbits-citadel-ability-behavior-interrupt-melee-on-c","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_INTERRUPT_MELEE_ON_CAST","label":"Behaviour flag: interrupt melee on cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Spirit Lasso: Behaviour flag: interrupt melee on cast off to on"},
+ {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.53,"new":1.72,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.53 to 1.72"},
+ {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":28.98,"new":26,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 28.98 to 26"},
+ {"id":"kelvin-frozen-shelter-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":130,"new":140,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin, Frozen Shelter: Cooldown 130s to 140s"},
+ {"id":"kelvin-frozen-shelter-2-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-40,"new":-50,"old_display":"-40s","new_display":"-50s","unit":"s","direction":"buff","notes":"no_notes","text":"Kelvin, Frozen Shelter T2 upgrade: -40s Cooldown to -50s Cooldown"},
+ {"id":"kelvin-etecharmordamagereduction","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ETechArmorDamageReduction","label":"Spirit resist","kind":"changed","layer":"value","old":15,"unit":"%","notes":"no_notes","text":"Kelvin: Spirit resist 15% to none"},
+ {"id":"kelvin-esprintspeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":2,"new":1.5,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Kelvin: Sprint speed 2m/s to 1.5m/s"},
+ {"id":"kelvin-modifier-value-tech-armor-damage-resist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST","label":"Tech armor damage resist per boon","raw_label":true,"kind":"changed","layer":"value","old":0,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin: Tech armor damage resist per boon 0 to 1","ai_label":"Kelvin tech armor damage resist per boon"},
+ {"id":"lash-ground-strike-stompdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_down_strike","section_name":"Ground Strike","stat":"prop:StompDamage","label":"Stomp Damage","kind":"changed","layer":"value","old":90,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash, Ground Strike: Stomp Damage 90 to 75"},
+ {"id":"lash-death-slam-timetogainlockonstack","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"prop:TimeToGainLockonStack","label":"Time to gain lockon stack","kind":"changed","layer":"value","old":0.6,"new":0.7,"unit":"","notes":"no_notes","text":"Lash, Death Slam: Time to gain lockon stack 0.6 to 0.7"},
+ {"id":"mcginnis-mini-turret-trackingspeed","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TrackingSpeed","label":"Tracking speed","kind":"changed","layer":"value","old":125,"new":144,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Mini Turret: Tracking speed 125 to 144"},
+ {"id":"mcginnis-mini-turret-3-turretlifetime","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"upgrade:3:TurretLifetime","label":"Lifetime","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":18,"new_display":"+18s","unit":"s","notes":"no_notes","text":"McGinnis, Mini Turret T3 upgrade now changes Lifetime by +18s"},
+ {"id":"mcginnis-mini-turret-m-vecabilityupgrades-2-m-vecpropertyupgrades-turretlifetime","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=TurretLifetime]","label":"Ability upgrades 3: Property upgrades: turret lifetime","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 18, property name TurretLifetime","unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Ability upgrades 3: Property upgrades: turret lifetime none to bonus 18, property name TurretLifetime","ai_label":"Mini Turret upgrade 3: turret lifetime"},
+ {"id":"mcginnis-mini-turret-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":19685,"new":21655,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Weapon info: Bullet speed curve: Domain maxs 2 19685 to 21655","ai_label":"Mini Turret bullet speed curve: domain max 2"},
+ {"id":"mcginnis-mini-turret-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":19685,"new":21655,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Weapon info: Bullet speed curve: M spline 1: Y 19685 to 21655","ai_label":"Mini Turret bullet speed curve: spline point 1 Y"},
+ {"id":"mcginnis-mini-turret-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":19685,"new":21655,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Weapon info: Bullet speed curve: M spline 2: Y 19685 to 21655","ai_label":"Mini Turret bullet speed curve: spline point 2 Y"},
+ {"id":"mirage-emaxhealth","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":550,"new":500,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Max health 550 to 500"},
+ {"id":"mirage-fire-scarabs-bulletarmorreduction","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","layer":"value","old":-10,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs: Bullet Resist -10% to -8%"},
+ {"id":"mirage-djinn-s-mark-1-movementspeedslow","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:1:MovementSpeedSlow","label":"Movement Slow","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":80,"new":60,"old_display":"+80%","new_display":"+60%","unit":"%","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark T1 upgrade: +80% Movement Slow to +60% Movement Slow"},
+ {"id":"mo-krill-burrow-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","layer":"value","old":1.44144,"new":1.74,"unit":"","direction":"buff","notes":"no_notes","text":"Mo & Krill, Burrow: DPS spirit scaling 1.4414 to 1.74"},
+ {"id":"mo-krill-burrow-2-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"upgrade:2:DPS","label":"DPS","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":140,"new":100,"old_display":"+140","new_display":"+100","unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Burrow T2 upgrade: +140 DPS to +100 DPS"},
+ {"id":"mo-krill-combo-dps","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:DPS","label":"DPS","kind":"changed","layer":"value","old":60,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Combo: DPS 60 to 40"},
+ {"id":"mo-krill-combo-dps-2","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","layer":"value","old":1.1,"new":1.3,"unit":"","direction":"buff","notes":"no_notes","text":"Mo & Krill, Combo: DPS spirit scaling 1.1 to 1.3"},
+ {"id":"paradox-kinetic-carbine-2-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"new":-8,"old_display":"-10s","new_display":"-8s","unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Kinetic Carbine T2 upgrade: -10s Cooldown to -8s Cooldown"},
+ {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.282857,"new":0.32,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket: Bullet damage per boon 0.2829 to 0.32"},
+ {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.5,"new":3.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Weapon: Bullet damage 4.5 to 3.9"},
+ {"id":"pocket-enchanter-s-satchel-damage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":100,"new":70,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Enchanter's Satchel: Damage 100 to 70"},
+ {"id":"pocket-enchanter-s-satchel-2-damage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":80,"new":110,"old_display":"+80","new_display":"+110","unit":"","direction":"buff","notes":"no_notes","text":"Pocket, Enchanter's Satchel T2 upgrade: +80 Damage to +110 Damage"},
+ {"id":"seven-storm-cloud-lightningstrikedamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeDamage","label":"Strike Damage","kind":"changed","layer":"value","old":150,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Strike Damage 150 to 100"},
+ {"id":"seven-storm-cloud-lightningstrikeradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeRadius","label":"Strike Radius","kind":"changed","layer":"value","old":6,"new":7,"unit":"m","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: Strike Radius 6m to 7m"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":80,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage 80 to 0"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:DamageAmpPercentage","label":"Damage Amp","kind":"changed","layer":"value","old":25,"new":15,"unit":"%","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage Amp 25% to 15%"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-damageamppercentage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"scale:DamageAmpPercentage","label":"Damage Amp spirit scaling","kind":"changed","layer":"value","old":0.1,"new":0.06,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Damage Amp spirit scaling 0.1 to 0.06"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-movespeedbonuspct","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","layer":"value","old":15,"new":22,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Move Speed bonus 15% to 22%"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-3-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:DamageAmpPercentage","label":"Damage Amp","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":5,"new_display":"+5%","unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex T3 upgrade now changes Damage Amp by +5%"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-vecabilityupgrades-2-m-vecpropertyupgrades-damageamp","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=DamageAmpPercentage]","label":"Ability upgrades 3: Property upgrades: damage amp percentage","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 5, property name DamageAmpPercentage","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Ability upgrades 3: Property upgrades: damage amp percentage none to bonus 5, property name DamageAmpPercentage","ai_label":"Rabbit Hex upgrade 3: damage amp percentage"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamage","label":"Max Damage","kind":"changed","layer":"value","old":150,"new":130,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage 150 to 130"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-mindamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MinDamage","label":"Minimum Damage","kind":"changed","layer":"value","old":75,"new":65,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage 75 to 65"},
+ {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":23,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 23 to 20"},
+ {"id":"vindicta-crow-familiar-abilitycooldown","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":26,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Cooldown 26s to 28s"},
+ {"id":"vindicta-crow-familiar-3-bulletresistreduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:3:BulletResistReduction","label":"Bullet Resist Reduction","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-12,"new":-8,"old_display":"-12%","new_display":"-8%","unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar T3 upgrade: -12% Bullet Resist Reduction to -8% Bullet Resist Reduction"},
+ {"id":"vindicta-crow-familiar-3-techarmordamagereduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:3:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-12,"new":-8,"old_display":"-12%","new_display":"-8%","unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar T3 upgrade: -12% Tech armor damage reduction to -8% Tech armor damage reduction"},
+ {"id":"warden-ebasehealthregen","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2,"new":3,"unit":"/s","direction":"buff","notes":"no_notes","text":"Warden: Health regen 2/s to 3/s"},
+ {"id":"warden-emaxhealth","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":550,"new":575,"unit":"","direction":"buff","notes":"no_notes","text":"Warden: Max health 550 to 575"},
+ {"id":"combat-barrier-bulletshieldmaxhealth","group":"items","entity":"upgrade_regenerating_bullet_shield","entity_name":"Combat Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletShieldMaxHealth","label":"Bullet Shield Health","kind":"changed","layer":"value","old":325,"new":275,"unit":"","direction":"nerf","notes":"no_notes","text":"Combat Barrier: Bullet Shield Health 325 to 275"},
+ {"id":"debuff-reducer-bonushealth","group":"items","entity":"upgrade_debuff_reducer","entity_name":"Debuff Reducer","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":125,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Debuff Reducer: Bonus Health 125 to 75"},
+ {"id":"debuff-reducer-statusresistancepercent","group":"items","entity":"upgrade_debuff_reducer","entity_name":"Debuff Reducer","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:StatusResistancePercent","label":"Debuff Resist","kind":"changed","layer":"value","old":28,"new":24,"unit":"%","direction":"nerf","notes":"no_notes","text":"Debuff Reducer: Debuff Resist 28% to 24%"},
+ {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":33,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Decay: Cooldown 33s to 36s"},
+ {"id":"decay-bonushealthregen","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:BonusHealthRegen","label":"Health Regen","kind":"changed","layer":"value","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Health Regen 1.5 to 1"},
+ {"id":"divine-barrier-abilitycooldown","group":"items","entity":"upgrade_savior","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Divine Barrier: Cooldown 30s to 40s"},
+ {"id":"echo-shard-abilitycooldown","group":"items","entity":"upgrade_ability_power_shard","entity_name":"Echo Shard","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":21,"new":23,"unit":"s","direction":"nerf","notes":"no_notes","text":"Echo Shard: Cooldown 21s to 23s"},
+ {"id":"enchanter-s-barrier-techshieldmaxhealth","group":"items","entity":"upgrade_magic_shield","entity_name":"Enchanter's Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","layer":"value","old":300,"new":250,"unit":"","direction":"nerf","notes":"no_notes","text":"Enchanter's Barrier: Spirit Shield Health 300 to 250"},
+ {"id":"ethereal-shift-abilityduration","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":3.5,"new":4,"unit":"s","direction":"buff","notes":"no_notes","text":"Ethereal Shift: Duration 3.5s to 4s"},
+ {"id":"ethereal-shift-movespeedmax","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:MoveSpeedMax","label":"Move Speed","kind":"changed","layer":"value","old":2,"new":3,"unit":"","direction":"buff","notes":"no_notes","text":"Ethereal Shift: Move Speed 2 to 3"},
+ {"id":"ethereal-shift-bonusspirit","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:BonusSpirit","label":"Spirit Power","kind":"changed","layer":"value","new":20,"unit":"","notes":"no_notes","text":"Ethereal Shift: Spirit Power none to 20"},
+ {"id":"ethereal-shift-bonustechpower","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:BonusTechPower","label":"Spirit Power","kind":"changed","layer":"value","old":20,"unit":"","notes":"no_notes","text":"Ethereal Shift: Spirit Power 20 to none"},
+ {"id":"ethereal-shift-m-iitemtier","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","layer":"value","old":3,"new":4,"unit":"","notes":"no_notes","text":"Ethereal Shift: Tier 3 to 4"},
+ {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled off to on"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypr","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusSpirit]","label":"Bubble modifier: Buff modifier: Auto register modifier value from ability property name: BonusSpirit","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ethereal Shift: Bubble modifier: Buff modifier: Auto register modifier value from ability property name: BonusSpirit","ai_label":"Spirit bubble buff: auto-registered BonusSpirit value"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypr-2","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusTechPower]","label":"Bubble modifier: Buff modifier: Auto register modifier value from ability property name: BonusTechPower","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Ethereal Shift: Bubble modifier: Buff modifier: Auto register modifier value from ability property name: BonusTechPower","ai_label":"Spirit bubble buff: auto-registered BonusTechPower value"},
+ {"id":"ethereal-shift-multibase-tech-upgrade-t3","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:_multibase/[=tech_upgrade_t3]","label":"Multibase: tech_upgrade_t3","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Ethereal Shift: Multibase: tech_upgrade_t3","ai_label":"Spirit tech upgrade tier 3 multibase"},
+ {"id":"ethereal-shift-multibase-tech-upgrade-t4","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:_multibase/[=tech_upgrade_t4]","label":"Multibase: tech_upgrade_t4","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ethereal Shift: Multibase: tech_upgrade_t4","ai_label":"Spirit tech upgrade tier 4 multibase"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-ehuddisplaylocation","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_eHudDisplayLocation","label":"Bubble modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","old":"DISPLAY_HUD_CENTER","new":"DISPLAY_HUD_NONE","unit":"","text":"Ethereal Shift: Bubble modifier: Hud display location DISPLAY_HUD_CENTER to DISPLAY_HUD_NONE"},
+ {"id":"ethereal-shift-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityproperties-b","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=BonusSpirit]","label":"Tooltip section info 2: Section attributes 1: Ability properties: BonusSpirit","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Ethereal Shift: Tooltip section info 2: Section attributes 1: Ability properties: BonusSpirit"},
+ {"id":"ethereal-shift-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityproperties-b-2","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=BonusTechPower]","label":"Tooltip section info 2: Section attributes 1: Ability properties: BonusTechPower","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Ethereal Shift: Tooltip section info 2: Section attributes 1: Ability properties: BonusTechPower"},
+ {"id":"fortitude-restoredelay","group":"items","entity":"upgrade_chonky","entity_name":"Fortitude","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:RestoreDelay","label":"Restore delay","kind":"changed","layer":"value","old":10,"new":13,"unit":"s","notes":"no_notes","text":"Fortitude: Restore delay 10s to 13s"},
+ {"id":"fortitude-baseattackdamagepercent","group":"items","entity":"upgrade_chonky","entity_name":"Fortitude","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","layer":"value","old":27,"new":23,"unit":"%","direction":"nerf","notes":"no_notes","text":"Fortitude: Weapon Damage 27% to 23%"},
+ {"id":"healbane-healonkill","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealOnKill","label":"Heal On Hero Kill","kind":"changed","layer":"value","old":350,"new":275,"unit":"","direction":"nerf","notes":"no_notes","text":"Healbane: Heal On Hero Kill 350 to 275"},
+ {"id":"healing-rite-abilitycooldown","group":"items","entity":"upgrade_health_stimpak","entity_name":"Healing Rite","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":64,"new":70,"unit":"s","direction":"nerf","notes":"no_notes","text":"Healing Rite: Cooldown 64s to 70s"},
+ {"id":"healing-rite-totalhealthregen","group":"items","entity":"upgrade_health_stimpak","entity_name":"Healing Rite","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:TotalHealthRegen","label":"Total HP Regen","kind":"changed","layer":"value","old":370,"new":350,"unit":"","direction":"nerf","notes":"no_notes","text":"Healing Rite: Total HP Regen 370 to 350"},
+ {"id":"hollow-point-ward-techshieldmaxhealth","group":"items","entity":"upgrade_hollow_point_rounds","entity_name":"Hollow Point Ward","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","layer":"value","old":95,"new":70,"unit":"","direction":"nerf","notes":"no_notes","text":"Hollow Point Ward: Spirit Shield Health 95 to 70"},
+ {"id":"hollow-point-ward-baseattackdamagepercent","group":"items","entity":"upgrade_hollow_point_rounds","entity_name":"Hollow Point Ward","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","layer":"value","old":20,"new":18,"unit":"%","direction":"nerf","notes":"no_notes","text":"Hollow Point Ward: Weapon Damage 20% to 18%"},
+ {"id":"phantom-strike-abilitycooldown","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":26,"new":30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Phantom Strike: Cooldown 26s to 30s"},
+ {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: immobilized off to on"},
+ {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-is-asleep","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IS_ASLEEP","label":"Interrupted by: is asleep","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: is asleep off to on"},
+ {"id":"phantom-strike-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Phantom Strike: Interrupted by: stunned off to on"},
+ {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealPerStack","label":"Heal Per Stack","kind":"changed","layer":"value","old":32,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Heal Per Stack 32 to 30"},
+ {"id":"restorative-locket-radius","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":50,"new":35,"unit":"m","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Radius 50m to 35m"},
+ {"id":"spirit-strike-techarmordamagereduction","group":"items","entity":"upgrade_acolytes_glove","entity_name":"Spirit Strike","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:TechArmorDamageReduction","label":"Tech armor damage reduction","kind":"changed","layer":"value","old":-12,"new":-8,"unit":"%","notes":"no_notes","text":"Spirit Strike: Tech armor damage reduction -12% to -8%"},
+ {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: immobilized off to on"},
+ {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-is-asleep","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IS_ASLEEP","label":"Interrupted by: is asleep","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: is asleep off to on"},
+ {"id":"warp-stone-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Warp Stone: Interrupted by: stunned off to on"},
+ {"id":"alt-npc-boss-tier1-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Attack t3 boss max range none to 1000","ai_label":"Tier 1 boss tier 3 attack max range (NPC)"},
+ {"id":"alt-npc-boss-tier1-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Tier 1 boss tier 3 attack phase 2 max range (NPC)"},
+ {"id":"alt-npc-boss-tier1-npc-m-flmeleeattemptrange","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeAttemptRange","label":"Melee attempt range","raw_label":true,"kind":"changed","layer":"mechanic","old":240,"new":196.85,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Melee attempt range 240 to 196.85","ai_label":"Tier 1 boss melee attempt range (NPC)"},
+ {"id":"alt-npc-boss-tier1-npc-m-flmeleehitrange","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeHitRange","label":"Melee hit range","raw_label":true,"kind":"changed","layer":"mechanic","old":314.96,"new":275.591,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Melee hit range 314.96 to 275.591","ai_label":"Tier 1 boss melee hit range (NPC)"},
+ {"id":"alt-npc-boss-tier1-npc-m-flsightrangenpcs","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangeNPCs","label":"Sight range np cs","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Sight range np cs 1500 to 1338.58","ai_label":"Tier 1 boss sight range vs NPCs (NPC)"},
+ {"id":"alt-npc-boss-tier1-npc-m-flsightrangeplayers","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangePlayers","label":"Sight range players","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Sight range players 1500 to 1338.58","ai_label":"Tier 1 boss sight range vs players (NPC)"},
+ {"id":"alt-super-trooper-medic-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_super_trooper_medic","entity_name":"Alt super trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt super trooper medic (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper medic tier 3 attack max range"},
+ {"id":"alt-super-trooper-medic-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_super_trooper_medic","entity_name":"Alt super trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt super trooper medic (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper medic tier 3 attack phase 2 max range"},
+ {"id":"alt-super-trooper-melee-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_super_trooper_melee","entity_name":"Alt super trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt super trooper melee (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper melee tier 3 attack max range"},
+ {"id":"alt-super-trooper-melee-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_super_trooper_melee","entity_name":"Alt super trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt super trooper melee (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper melee tier 3 attack phase 2 max range"},
+ {"id":"alt-super-trooper-normal-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_super_trooper_normal","entity_name":"Alt super trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt super trooper normal (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper normal tier 3 attack max range"},
+ {"id":"alt-super-trooper-normal-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_super_trooper_normal","entity_name":"Alt super trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt super trooper normal (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper normal tier 3 attack phase 2 max range"},
+ {"id":"alt-trooper-medic-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_trooper_medic","entity_name":"Alt trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt trooper medic (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper medic tier 3 attack max range (alt)"},
+ {"id":"alt-trooper-medic-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_trooper_medic","entity_name":"Alt trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt trooper medic (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper medic tier 3 attack phase 2 max range (alt)"},
+ {"id":"alt-trooper-melee-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_trooper_melee","entity_name":"Alt trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt trooper melee (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper melee tier 3 attack max range (alt)"},
+ {"id":"alt-trooper-melee-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_trooper_melee","entity_name":"Alt trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt trooper melee (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper melee tier 3 attack phase 2 max range (alt)"},
+ {"id":"alt-trooper-normal-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-alt_trooper_normal","entity_name":"Alt trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Alt trooper normal (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper normal tier 3 attack max range (alt)"},
+ {"id":"alt-trooper-normal-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-alt_trooper_normal","entity_name":"Alt trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Alt trooper normal (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper normal tier 3 attack phase 2 max range (alt)"},
+ {"id":"early-gold-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-bduration","group":"general","entity":"modifiers-modifier_early_gold_pickup_aura","entity_name":"Early gold pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_bDurationReducible","label":"M modifier provided by aura: Pickup timer modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Early gold pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Duration reducible none to no","ai_label":"Early gold pickup aura: pickup timer duration reducible"},
+ {"id":"game-m-fllanephasegoldsharefrac-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac/[1]","label":"Soul share in the lane phase 2","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.6,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share in the lane phase 2 1 to 0.6","ai_label":"Soul share in lane phase 2"},
+ {"id":"game-m-fllanephasegoldsharefrac-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac/[2]","label":"Soul share in the lane phase 3","raw_label":true,"kind":"changed","layer":"mechanic","old":0.66,"new":0.35,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share in the lane phase 3 0.66 to 0.35","ai_label":"Soul share in lane phase 3"},
+ {"id":"game-m-fllanephasegoldsharefrac-3","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac/[3]","label":"Soul share in the lane phase 4","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":0.25,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share in the lane phase 4 0.5 to 0.25","ai_label":"Soul share in lane phase 4"},
+ {"id":"game-m-fllanephasegoldsharefrac-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac/[4]","label":"Soul share in the lane phase 5","raw_label":true,"kind":"changed","layer":"mechanic","old":0.4,"new":0.2,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share in the lane phase 5 0.4 to 0.2","ai_label":"Soul share in lane phase 5"},
+ {"id":"game-m-fllanephasegoldsharefrac-5","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac/[5]","label":"Soul share in the lane phase 6","raw_label":true,"kind":"changed","layer":"mechanic","old":0.33,"new":0.16,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share in the lane phase 6 0.33 to 0.16","ai_label":"Soul share in lane phase 6"},
+ {"id":"idol-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-bdurationreduci","group":"general","entity":"modifiers-modifier_idol_pickup_aura","entity_name":"Idol pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_bDurationReducible","label":"M modifier provided by aura: Pickup timer modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Idol pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Duration reducible none to no","ai_label":"Idol pickup aura: pickup timer duration reducible"},
+ {"id":"idol-walkback-modifier-m-biaseffectnegative","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_BiasEffectNegative","label":"Bias effect negative","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/generic/idol_pickup_indicator_enemy.vpcf","unit":"","text":"Idol walkback (modifier): Bias effect negative none to resource_name:particles/generic/idol_pickup_indicator_enemy.vpcf"},
+ {"id":"idol-walkback-modifier-m-biaseffectpositive","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_BiasEffectPositive","label":"Bias effect positive","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/generic/idol_pickup_indicator.vpcf","unit":"","text":"Idol walkback (modifier): Bias effect positive none to resource_name:particles/generic/idol_pickup_indicator.vpcf"},
+ {"id":"neutral-gold-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-bdurati","group":"general","entity":"modifiers-modifier_neutral_gold_pickup_aura","entity_name":"Neutral gold pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_bDurationReducible","label":"M modifier provided by aura: Pickup timer modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Neutral gold pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Duration reducible none to no","ai_label":"Neutral gold pickup aura: pickup timer duration reducible"},
+ {"id":"npc-barrack-boss-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Npc barrack boss (NPC): Attack t3 boss max range none to 1000","ai_label":"Barrack boss tier 3 attack max range (NPC)"},
+ {"id":"npc-barrack-boss-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Npc barrack boss (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Barrack boss tier 3 attack phase 2 max range (NPC)"},
+ {"id":"npc-barrack-boss-npc-m-flmeleeattemptrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeAttemptRange","label":"Melee attempt range","raw_label":true,"kind":"changed","layer":"mechanic","old":240,"new":196.85,"unit":"","trend":"down","notes":"no_notes","text":"Npc barrack boss (NPC): Melee attempt range 240 to 196.85","ai_label":"Barrack boss melee attempt range (NPC)"},
+ {"id":"npc-barrack-boss-npc-m-flmeleehitrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeHitRange","label":"Melee hit range","raw_label":true,"kind":"changed","layer":"mechanic","old":314.96,"new":275.591,"unit":"","trend":"down","notes":"no_notes","text":"Npc barrack boss (NPC): Melee hit range 314.96 to 275.591","ai_label":"Barrack boss melee hit range (NPC)"},
+ {"id":"npc-barrack-boss-npc-m-flsightrangenpcs","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangeNPCs","label":"Sight range np cs","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Npc barrack boss (NPC): Sight range np cs 1500 to 1338.58","ai_label":"Barrack boss sight range vs NPCs (NPC)"},
+ {"id":"npc-barrack-boss-npc-m-flsightrangeplayers","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangePlayers","label":"Sight range players","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Npc barrack boss (NPC): Sight range players 1500 to 1338.58","ai_label":"Barrack boss sight range vs players (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Npc boss tier1 (NPC): Attack t3 boss max range none to 1000","ai_label":"Boss tier 1 tier 3 attack max range (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Npc boss tier1 (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Boss tier 1 tier 3 attack phase 2 max range (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flmeleeattemptrange","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeAttemptRange","label":"Melee attempt range","raw_label":true,"kind":"changed","layer":"mechanic","old":240,"new":196.85,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier1 (NPC): Melee attempt range 240 to 196.85","ai_label":"Boss tier 1 melee attempt range (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flmeleehitrange","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flMeleeHitRange","label":"Melee hit range","raw_label":true,"kind":"changed","layer":"mechanic","old":314.96,"new":275.591,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier1 (NPC): Melee hit range 314.96 to 275.591","ai_label":"Boss tier 1 melee hit range (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flsightrangenpcs","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangeNPCs","label":"Sight range np cs","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier1 (NPC): Sight range np cs 1500 to 1338.58","ai_label":"Boss tier 1 sight range vs NPCs (NPC)"},
+ {"id":"npc-boss-tier1-npc-m-flsightrangeplayers","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flSightRangePlayers","label":"Sight range players","raw_label":true,"kind":"changed","layer":"mechanic","old":1500,"new":1338.58,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier1 (NPC): Sight range players 1500 to 1338.58","ai_label":"Boss tier 1 sight range vs players (NPC)"},
+ {"id":"other-abilities-ability-golden-idol-m-flrevealtime","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_flRevealTime","label":"Reveal time","raw_label":true,"kind":"changed","layer":"mechanic","old":15,"new":1,"unit":"","notes":"no_notes","text":"Other abilities: Reveal time 15 to 1","ai_label":"Golden idol reveal time"},
+ {"id":"other-abilities-ability-medic-trooper-heal-abilitycharges","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_medic_trooper_heal","section_name":"ability_medic_trooper_heal","stat":"prop:AbilityCharges","label":"Charges","kind":"changed","layer":"value","old":3,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Other abilities: Charges 3 to 1"},
+ {"id":"other-abilities-ability-medic-trooper-heal-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_medic_trooper_heal","section_name":"ability_medic_trooper_heal","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":35,"new":6,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 35s to 6s"},
+ {"id":"rejuv-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-bdurationreduc","group":"general","entity":"modifiers-modifier_rejuv_pickup_aura","entity_name":"Rejuv pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_bDurationReducible","label":"M modifier provided by aura: Pickup timer modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Rejuv pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Duration reducible none to no","ai_label":"Rejuvenator pickup aura: pickup timer duration reducible"},
+ {"id":"super-trooper-medic-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-super_trooper_medic","entity_name":"Super trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Super trooper medic (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper medic tier 3 attack max range (NPC)"},
+ {"id":"super-trooper-medic-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-super_trooper_medic","entity_name":"Super trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Super trooper medic (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper medic tier 3 attack phase 2 max range (NPC)"},
+ {"id":"super-trooper-melee-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-super_trooper_melee","entity_name":"Super trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Super trooper melee (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper melee tier 3 attack max range (NPC)"},
+ {"id":"super-trooper-melee-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-super_trooper_melee","entity_name":"Super trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Super trooper melee (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper melee tier 3 attack phase 2 max range (NPC)"},
+ {"id":"super-trooper-normal-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-super_trooper_normal","entity_name":"Super trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Super trooper normal (NPC): Attack t3 boss max range none to 1000","ai_label":"Super trooper normal tier 3 attack max range (NPC)"},
+ {"id":"super-trooper-normal-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-super_trooper_normal","entity_name":"Super trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Super trooper normal (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Super trooper normal tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-base-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper base (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper base tier 3 attack max range (NPC)"},
+ {"id":"trooper-base-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper base (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper base tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-medic-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper medic (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper medic tier 3 attack max range (NPC)"},
+ {"id":"trooper-medic-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper medic (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper medic tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-medic-ag2-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_medic_ag2","entity_name":"Trooper medic ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper medic ag2 (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper medic ag2 tier 3 attack max range (NPC)"},
+ {"id":"trooper-medic-ag2-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_medic_ag2","entity_name":"Trooper medic ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper medic ag2 (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper medic ag2 tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-melee-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper melee (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper melee tier 3 attack max range (NPC)"},
+ {"id":"trooper-melee-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper melee (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper melee tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-melee-ag2-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_melee_ag2","entity_name":"Trooper melee ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper melee ag2 (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper melee ag2 tier 3 attack max range (NPC)"},
+ {"id":"trooper-melee-ag2-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_melee_ag2","entity_name":"Trooper melee ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper melee ag2 (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper melee ag2 tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-nano-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_nano","entity_name":"Trooper nano (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper nano (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper nano tier 3 attack max range (NPC)"},
+ {"id":"trooper-nano-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_nano","entity_name":"Trooper nano (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper nano (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper nano tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-normal-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper normal (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper normal tier 3 attack max range (NPC)"},
+ {"id":"trooper-normal-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper normal (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper normal tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-normal-ag2-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_normal_ag2","entity_name":"Trooper normal ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper normal ag2 (NPC): Attack t3 boss max range none to 1000","ai_label":"Trooper normal ag2 tier 3 attack max range (NPC)"},
+ {"id":"trooper-normal-ag2-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_normal_ag2","entity_name":"Trooper normal ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper normal ag2 (NPC): Attack t3 boss phase2 max range none to 472.441","ai_label":"Trooper normal ag2 tier 3 attack phase 2 max range (NPC)"},
+ {"id":"trooper-siege-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_siege","entity_name":"Trooper siege (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper siege (NPC): Attack t3 boss max range none to 1000"},
+ {"id":"trooper-siege-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_siege","entity_name":"Trooper siege (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper siege (NPC): Attack t3 boss phase2 max range none to 472.441"},
+ {"id":"trooper-zipline-container-npc-m-flattackt3bossmaxrange","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossMaxRange","label":"Attack t3 boss max range","raw_label":true,"kind":"changed","layer":"mechanic","new":1000,"unit":"","notes":"no_notes","text":"Trooper zipline container (NPC): Attack t3 boss max range none to 1000"},
+ {"id":"trooper-zipline-container-npc-m-flattackt3bossphase2maxrange","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flAttackT3BossPhase2MaxRange","label":"Attack t3 boss phase2 max range","raw_label":true,"kind":"changed","layer":"mechanic","new":472.441,"unit":"","notes":"no_notes","text":"Trooper zipline container (NPC): Attack t3 boss phase2 max range none to 472.441"}
  ]
 }

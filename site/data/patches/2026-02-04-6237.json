@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-04-6237",
  "build": 6237,
  "previous_build": 6236,
@@ -11,8 +11,43 @@
   "previous_commit": "d100b0266835cedd187c4958dd078f93e74aadfd",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d100b0266835...618c4a0dec41"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_werewolf"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  }
+ },
+ "abilities": {
+  "ability_werewolf_kickflip": {
+   "name": "Boot Kick",
+   "hero": "hero_werewolf",
+   "slot": 2,
+   "icon": "/img/abilities/ability_werewolf_kickflip.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "91575ecacda2e6b1fefbf1757daef092a24c31f6a31eb7ab99c1239d4c908e5b",
+  "generated": "2026-12-11T04:32:29Z",
+  "headline": "Silver: Boot Kick upgrade 3 damage penalty deepened from -25% to -35%",
+  "summary": "This update makes one upgrade of Silver's Boot Kick weaker, pushing its damage value from -25% to -35%. The only change is a single ability upgrade, so Silver's overall kit and pacing are largely unchanged. The bracketed -40% in the data is not explained, so its meaning in play is unclear.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Boot Kick upgrade 3 damage moves from -25% to -35%, a larger penalty on one upgrade. Only one ability tuned, so impact is limited."
+   }
+  ],
+  "tokens": {
+   "input": 696,
+   "output": 829
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_werewolf"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"silver-boot-kick-3-outgoingdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"upgrade:3:OutgoingDamagePercent","label":"Damage","tier":3,"kind":"changed","old":-25,"new":-35,"unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Boot Kick: Damage (upgrade 3) -25% to -35%"}
+ {"id":"silver-boot-kick-3-outgoingdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"upgrade:3:OutgoingDamagePercent","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-25,"new":-35,"old_display":"-25%","new_display":"-35%","unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Boot Kick T3 upgrade: -25% Damage to -35% Damage"}
  ]
 }

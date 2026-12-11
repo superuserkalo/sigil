@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2024-10-14-5265",
+ "build": 5265,
+ "previous_build": 5263,
+ "date": "2024-10-14",
+ "time": "2024-10-15T03:59:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a0d0be72c59f258eece450a886b6ee7fb580833f",
+  "previous_commit": "0a24792d900025683e5b79f5163a1c54176813d7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0a24792d9000...a0d0be72c59f"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  }
+ },
+ "abilities": {
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"lady-geist-life-drain-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpropert","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=LifeDrainHealthMult]","label":"Ability tooltip details: Ability info sections 1: Basic properties: LifeDrainHealthMult","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Lady Geist, Life Drain: Ability tooltip details: Ability info sections 1: Basic properties: LifeDrainHealthMult"}
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "id": "2025-10-02-5921",
+ "build": 5921,
+ "previous_build": 5920,
+ "date": "2025-10-02",
+ "time": "2025-10-02T21:33:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "01e945fd4de091dfd1ebd63af436133e5e349927",
+  "previous_commit": "5372faafc759e4957b3ebd5ebe15965232ee756d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5372faafc759...01e945fd4de0"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_vampirebat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  }
+ },
+ "abilities": {
+  "ability_vampirebat_steallife": {
+   "name": "Rake",
+   "hero": "hero_vampirebat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_vampirebat_steallife.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8fbc907b56e1208cf068b45d4fff0de4a53492e8118f143233188587b0fefce4",
+  "generated": "2026-12-11T04:33:07Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"mina-rake-m-strag2castingaction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"struct:m_strAG2CastingAction","label":"Ag2 casting action","raw_label":true,"kind":"changed","layer":"mechanic","new":"vampirebat_rake","unit":"","notes":"no_notes","text":"Mina, Rake: Ag2 casting action none to vampirebat_rake","ai_label":"Mina Rake cast action animation key"}
+ ]
+}

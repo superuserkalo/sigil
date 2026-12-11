@@ -1,0 +1,59 @@
+{
+ "schema": 2,
+ "id": "2026-11-26-6875",
+ "build": 6875,
+ "previous_build": 6873,
+ "date": "2026-11-26",
+ "time": "2026-11-27T06:41:32Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6d9ccf2531f8b097e7b97908765eda6f1b501de1",
+  "previous_commit": "5af9a052650ea6f47437041cbca686d88d8913d0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5af9a052650e...6d9ccf2531f8"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_ability_zipline_boost": {
+   "name": "citadel_ability_zipline_boost",
+   "icon": "/img/abilities/citadel_ability_zipline_boost.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"all-heroes-citadel-ability-zipline-boost-m-abilitybehaviorsbits-citadel-ability-behavior-n","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zipline_boost","section_name":"citadel_ability_zipline_boost","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_NON_COMBAT","label":"Behaviour flag: non combat","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"All heroes, citadel_ability_zipline_boost: Behaviour flag: non combat off to on"}
+ ]
+}

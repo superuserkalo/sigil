@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-09-5354",
  "build": 5354,
  "previous_build": 5352,
@@ -11,10 +11,50 @@
   "previous_commit": "4e491a76f7e48b59c1581f010ae37d23ae137aa9",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4e491a76f7e4...fc8760a347b9"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +63,22 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ef9ce873d26318b89f5d346a4fc7214c63f2914a00c5400235c3a09aff75d8c1",
+  "generated": "2026-12-11T04:34:38Z",
+  "count": 2
  },
  "changes": [
- {"id":"vindicta-flight-m-bitsinterruptingstates-modifier-state-pulldown-to-ground","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_PULLDOWN_TO_GROUND","label":"Interrupted by: pulldown to ground","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vindicta, Flight: Interrupted by: pulldown to ground off to on"}
+ {"id":"vindicta-flight-m-bitsinterruptingstates-modifier-state-pulldown-to-ground","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_PULLDOWN_TO_GROUND","label":"Interrupted by: pulldown to ground","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vindicta, Flight: Interrupted by: pulldown to ground off to on"},
+ {"id":"game-m-flpostlanephasegoldsharefrac","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac","label":"Soul share after the lane phase","raw_label":true,"kind":"changed","layer":"mechanic","new":"1.0, 1.0, 0.66, 0.5, 0.4, 0.33","unit":"","notes":"no_notes","text":"Game: Soul share after the lane phase none to 1.0, 1.0, 0.66, 0.5, 0.4, 0.33"},
+ {"id":"game-m-fllanephasegoldsharefrac","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flLanePhaseGoldShareFrac","label":"Soul share in the lane phase","raw_label":true,"kind":"changed","layer":"mechanic","new":"1.0, 1.0, 0.66, 0.5, 0.4, 0.33","unit":"","notes":"no_notes","text":"Game: Soul share in the lane phase none to 1.0, 1.0, 0.66, 0.5, 0.4, 0.33"}
  ]
 }

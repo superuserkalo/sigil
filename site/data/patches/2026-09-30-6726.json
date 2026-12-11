@@ -1,0 +1,119 @@
+{
+ "schema": 2,
+ "id": "2026-09-30-6726",
+ "build": 6726,
+ "previous_build": 6723,
+ "date": "2026-09-30",
+ "time": "2026-09-30T22:37:29Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cc57a5a4117382375d0c1189873474ce4b901260",
+  "previous_commit": "31ccc4c674b7b2f0fe536b53e213375d80198e6a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/31ccc4c674b7...cc57a5a41173"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  },
+  "upgrade_weighted_shots": {
+   "name": "Weighted Shots",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "weighted-shots",
+   "icon": "/img/items/upgrade_weighted_shots.webp"
+  }
+ },
+ "abilities": {
+  "ability_digger_entertunnel": {
+   "name": "Digging..."
+  }
+ },
+ "counts": {
+  "changes": 18,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2,
+  "values": 2,
+  "mechanic": 8,
+  "internal": 8,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "69f82ce75bc31ac3922c2e0c265d36e0ffe4de5fd2e0f61b32c32d0781747c65",
+  "generated": "2026-12-11T04:31:09Z",
+  "count": 7
+ },
+ "changes": [
+ {"id":"toxic-bullets-m-corruptediteminfo-m-upgrade-m-vecpropertyupgrades-builduppershot-m-strbonu","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_CorruptedItemInfo/m_Upgrade/m_vecPropertyUpgrades/[=BuildUpPerShot]/m_strBonus","label":"Corrupted item info: Upgrade: Property upgrades: build up per shot: Bonus","raw_label":true,"kind":"changed","layer":"mechanic","old":0.72,"new":-0.48,"unit":"","notes":"no_notes","text":"Toxic Bullets: Corrupted item info: Upgrade: Property upgrades: build up per shot: Bonus 0.72 to -0.48","ai_label":"Toxic Bullets corrupted upgrade: build-up bonus per shot"},
+ {"id":"weighted-shots-m-corruptediteminfo-m-upgrade-m-vecpropertyupgrades-builduppershot-m-strbon","group":"items","entity":"upgrade_weighted_shots","entity_name":"Weighted Shots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_CorruptedItemInfo/m_Upgrade/m_vecPropertyUpgrades/[=BuildUpPerShot]/m_strBonus","label":"Corrupted item info: Upgrade: Property upgrades: build up per shot: Bonus","raw_label":true,"kind":"changed","layer":"mechanic","old":0.3,"new":-0.2,"unit":"","notes":"no_notes","text":"Weighted Shots: Corrupted item info: Upgrade: Property upgrades: build up per shot: Bonus 0.3 to -0.2","ai_label":"Weighted Shots corrupted upgrade: build-up bonus per shot"},
+ {"id":"alt-npc-boss-tier2-npc-m-bspawnonground","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_bSpawnOnGround","label":"Spawn on ground","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"new":true,"unit":"","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Spawn on ground no to yes","ai_label":"Alt tier 2 boss NPC: spawn on ground"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-bspawnonground","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_bSpawnOnGround","label":"Spawn on ground","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"new":true,"unit":"","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Spawn on ground no to yes","ai_label":"Alt weak tier 2 boss NPC: spawn on ground"},
+ {"id":"baba-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_baba","entity_name":"Baba (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/baba_localized.svg","unit":"","text":"Baba (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/baba_localized.svg"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:3","label":"Fire rate, tier 3 items","kind":"changed","layer":"value","old":-20,"new":-25,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Fire rate, tier 3 items -20% to -25%"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:4","label":"Fire rate, tier 4 items","kind":"changed","layer":"value","old":-25,"new":-30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Fire rate, tier 4 items -25% to -30%"},
+ {"id":"deadman-danny-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_deadpack","entity_name":"Deadman Danny (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/deadpack_localized.svg","unit":"","text":"Deadman Danny (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/deadpack_localized.svg"},
+ {"id":"game-m-streetbrawl-m-vecbuytime-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_vecBuyTime/[4]","label":"Street Brawl: Buy time 5","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":65,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Buy time 5 50 to 65","ai_label":"Street Brawl buy time, fifth buy phase"},
+ {"id":"npc-boss-tier2-npc-m-bspawnonground","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_bSpawnOnGround","label":"Spawn on ground","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"new":true,"unit":"","notes":"no_notes","text":"Npc boss tier2 (NPC): Spawn on ground no to yes","ai_label":"Tier 2 boss NPC: spawn on ground"},
+ {"id":"npc-boss-tier2-weak-npc-m-bspawnonground","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_bSpawnOnGround","label":"Spawn on ground","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"new":true,"unit":"","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Spawn on ground no to yes","ai_label":"Weak tier 2 boss NPC: spawn on ground"},
+ {"id":"nurse-harrow-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_nurse","entity_name":"Nurse Harrow (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/nurse_localized.svg","unit":"","text":"Nurse Harrow (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/nurse_localized.svg"},
+ {"id":"other-abilities-digging-m-abilitybehaviorsbits-citadel-ability-behavior-cannot-cancel-duri","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_digger_entertunnel","section_name":"Digging...","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CANNOT_CANCEL_DURING_CHANNEL","label":"Behaviour flag: cannot cancel during channel","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Behaviour flag: cannot cancel during channel off to on"},
+ {"id":"other-abilities-digging-m-hudpanel","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_digger_entertunnel","section_name":"Digging...","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Other abilities: Hud panel none to block of 1 value"},
+ {"id":"other-abilities-digging-m-hudsharedstyle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_digger_entertunnel","section_name":"Digging...","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss","unit":"","text":"Other abilities: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss"},
+ {"id":"rat-king-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_ratking","entity_name":"Rat King (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/ratking_localized.svg","unit":"","text":"Rat King (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/ratking_localized.svg"},
+ {"id":"solomon-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_chessmaster","entity_name":"Solomon (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/solomon_localized.svg","unit":"","text":"Solomon (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/solomon_localized.svg"},
+ {"id":"violet-in-development-m-strlogoimagelocalized","group":"general","entity":"hero_artist","entity_name":"Violet (in development)","section":"base","section_name":"","stat":"struct:m_strLogoImageLocalized","label":"Logo image localized","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/hero_names/violet_localized.svg","unit":"","text":"Violet (in development): Logo image localized none to panorama:file://{images}/heroes/hero_names/violet_localized.svg"}
+ ]
+}

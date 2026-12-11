@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-13-6302",
  "build": 6302,
  "previous_build": 6301,
@@ -11,10 +11,45 @@
   "previous_commit": "6bedbdaedcdde7c0507ba3a6e45d2d9ae42811e0",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6bedbdaedcdd...8e93b0e44c51"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "ability_unicorn_radiantblast": {
+   "name": "Light Eater",
+   "hero": "hero_unicorn",
+   "slot": 1,
+   "icon": "/img/abilities/ability_unicorn_radiantblast.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +58,21 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3a10ee05063188054dcd4cfeb32d1898aa0725c205584d7227766b727c6d8746",
+  "generated": "2026-12-11T04:32:19Z",
+  "count": 1
  },
  "changes": [
- {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting on to off"}
+ {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting on to off"},
+ {"id":"celeste-light-eater-m-flhitconeangleextra","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_flHitConeAngleExtra","label":"Hit cone angle extra","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"unit":"","notes":"no_notes","text":"Celeste, Light Eater: Hit cone angle extra 30 to none","ai_label":"Extra hit cone angle (Celeste, Light Eater)"}
  ]
 }

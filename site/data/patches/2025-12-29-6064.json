@@ -1,101 +1,650 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-12-29-6064",
  "build": 6064,
- "previous_build": 6056,
+ "previous_build": 6062,
  "date": "2025-12-29",
  "time": "2025-12-30T06:34:31Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "f7b24113669db38c0c5e5b9f5904ae6c3c6a4b18",
-  "previous_commit": "dcac8387821c5454515438264db8b0a61e6b2086",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dcac8387821c...f7b24113669d"
+  "previous_commit": "b0eb2a6105b1d1d8723f759af4fb80457a16bbd6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b0eb2a6105b1...f7b24113669d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_astro",
+   "hero_chrono",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_magician",
+   "hero_orion",
+   "hero_tengu"
+  ],
+  "nerfed": [
+   "hero_bebop"
+  ],
+  "adjusted": [
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-base-estaminaregenpersecond",
+   "label": "Stamina cooldown",
+   "section_name": "Base stats",
+   "stat": "stat:EStaminaRegenPerSecond",
+   "unit": "s",
+   "count": 30,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bookworm",
+    "hero_chrono",
+    "hero_doorman",
+    "hero_drifter",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_frank",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_punkgoat",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_vampirebat",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [
+    "hero_bebop",
+    "hero_kelvin"
+   ],
+   "delta_pct": -1,
+   "direction": "buff"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_guided_arrow": {
+   "name": "Guided Owl",
+   "hero": "hero_orion",
+   "slot": 4,
+   "icon": "/img/abilities/ability_guided_arrow.webp"
+  },
+  "ability_ice_grenade": {
+   "name": "Frost Grenade",
+   "hero": "hero_kelvin",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ice_grenade.webp"
+  },
+  "ability_icepath": {
+   "name": "Ice Path",
+   "hero": "hero_kelvin",
+   "slot": 2,
+   "icon": "/img/abilities/ability_icepath.webp"
+  },
+  "ability_magician_animalhexarea": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalhexarea.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "ability_power_surge": {
+   "name": "Power Surge",
+   "hero": "hero_gigawatt",
+   "slot": 3,
+   "icon": "/img/abilities/ability_power_surge.webp"
+  },
+  "ability_throw_sand": {
+   "name": "Sand Blast",
+   "hero": "hero_krill",
+   "slot": 3,
+   "icon": "/img/abilities/ability_throw_sand.webp"
+  },
+  "citadel_ability_chrono_kinetic_carbine": {
+   "name": "Kinetic Carbine",
+   "hero": "hero_chrono",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_chrono_kinetic_carbine.webp"
+  },
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  },
+  "citadel_ability_power_slash": {
+   "name": "Power Slash",
+   "hero": "hero_yamato",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_power_slash.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_storm_cloud": {
+   "name": "Storm Cloud",
+   "hero": "hero_gigawatt",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_storm_cloud.webp"
+  },
+  "citadel_ability_tangotether": {
+   "name": "Watcher's Covenant",
+   "hero": "hero_tengu",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_tangotether.webp"
+  },
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  }
+ },
  "counts": {
-  "changes": 71,
-  "buffs": 21,
-  "nerfs": 6,
-  "added": 0,
+  "changes": 110,
+  "buffs": 51,
+  "nerfs": 8,
+  "added": 5,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 32,
-  "items": 0
+  "items": 0,
+  "values": 71,
+  "mechanic": 34,
+  "internal": 5,
+  "folded": 30
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "89e4bc98b385e84d2443c07bdf7f921e812cd899b145093ece03628edc8f94fe",
+  "generated": "2026-12-11T04:32:57Z",
+  "count": 34
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c657fe61abe820bcdca7aa9f1dbcfc276d0b02c358ca175b3f67ae1bc169604a",
+  "generated": "2026-12-11T04:40:34Z",
+  "headline": "Buffs for Grey Talon, Ivy, Kelvin, Sinclair and Seven; Bebop's Sticky Bomb takes a nerf",
+  "summary": "The update leans toward buffs. Grey Talon, Ivy, Kelvin, Sinclair and Seven get stronger in ways a player will feel quickly, mostly through shorter cooldowns, larger areas and more spirit scaling. Bebop is the clear loser: his Sticky Bomb base and percentage damage drop, and his stamina cooldown rises, though his spirit scaling and health per boon improve.",
+  "game_wide": "Most heroes get a 1% shorter stamina cooldown, a small gain in ability uptime that is almost invisible in a single fight but adds up across a match, while Bebop and Kelvin are excluded.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Powder Keg cooldown 32s to 28s, a clean reduction that lets her redeploy the keg more often in every fight."
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Ice Path bonus spirit linger 6 to 8 and bonus spirit max 55 to 75 at upgrade 3. Stamina cooldown 5.464s to 5.5s is a tiny offset."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Sand Blast upgrade 2 cooldown reduction rises from -19s to -23s. Other values were added but not shown in the data."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Kinetic Carbine cooldown 30s to 27s, and Time Wall widens from 7m to 7.5m. Both make his zone and damage tools more available."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 4024,
+   "output": 3174
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_astro",
+   "hero_chrono",
+   "hero_krill",
+   "hero_magician",
+   "hero_orion",
+   "hero_tengu"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Abrams: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"bebop-modifier-value-base-health-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":46,"new":52,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Health per boon 46 to 52"},
- {"id":"bebop-estamina","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","old":2,"new":3,"unit":"","notes":"no_notes","text":"Bebop: Stamina 2 to 3"},
- {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.166667,"unit":"/s","notes":"no_notes","text":"Bebop: Stamina regen 0.22/s to 0.1667/s"},
- {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","old":100,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 100 to 75"},
- {"id":"bebop-sticky-bomb-damage-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.116,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage spirit scaling 1.116 to 1.5"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage","kind":"changed","old":1.5,"new":1,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage 1.5% to 1%"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage","kind":"changed","old":4,"new":2.5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage 4% to 2.5%"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","new":0.0025,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling none to 0.0025"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","new":0.015,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling none to 0.015"},
- {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":63,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage (upgrade 2) 63 to 60"},
- {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Billy: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Calico: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Drifter: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Dynamo: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"grey-talon-guided-owl-abilitychanneltime","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"prop:AbilityChannelTime","label":"Channel Duration","kind":"changed","old":16,"new":18,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl: Channel Duration 16s to 18s"},
- {"id":"grey-talon-guided-owl-bonustechpowerperkill","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"prop:BonusTechPowerPerKill","label":"Spirit Power Per Kill","kind":"changed","old":5,"new":8,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl: Spirit Power Per Kill 5 to 8"},
- {"id":"grey-talon-guided-owl-1-damage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":81,"new":85,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl: Damage (upgrade 1) 81 to 85"},
- {"id":"grey-talon-rain-of-arrows-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":35,"new":30,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Cooldown 35s to 30s"},
- {"id":"grey-talon-rain-of-arrows-3-evasionpercent","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"upgrade:3:EvasionPercent","label":"Bullet Evasion","tier":3,"kind":"changed","new":30,"unit":"%","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Bullet Evasion (upgrade 3) none to 30%"},
- {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Grey Talon: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Haze: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"holliday-powder-keg-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":28,"unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Powder Keg: Cooldown 32s to 28s"},
- {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Holliday: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Infernus: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Ivy: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"ivy-watcher-s-covenant-tethersharedhealpct","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Watcher's Covenant","stat":"prop:TetherSharedHealPct","label":"Replicated Healing","kind":"changed","old":25,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"Ivy, Watcher's Covenant: Replicated Healing 25% to 35%"},
- {"id":"ivy-watcher-s-covenant-tethersharedhealpct-elevelupboons","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Watcher's Covenant","stat":"scale:TetherSharedHealPct:ELevelUpBoons","label":"Replicated Healing scaling with e level up boons","kind":"changed","new":0.5,"unit":"","notes":"no_notes","text":"Ivy, Watcher's Covenant: Replicated Healing scaling with e level up boons none to 0.5"},
- {"id":"ivy-air-drop-allyoutgoingdamagepercent","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AllyOutgoingDamagePercent","label":"Ally outgoing damage percent","kind":"changed","old":-30,"new":-20,"unit":"","direction":"buff","notes":"no_notes","text":"Ivy, Air Drop: Ally outgoing damage percent -30 to -20"},
- {"id":"kelvin-frost-grenade-3-staminacooldownincrease","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"upgrade:3:StaminaCooldownIncrease","label":"Stamina Regen","tier":3,"kind":"changed","new":-30,"unit":"%","notes":"no_notes","text":"Kelvin, Frost Grenade: Stamina Regen (upgrade 3) none to -30%"},
- {"id":"kelvin-ice-path-3-bonusspiritlingerduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"upgrade:3:BonusSpiritLingerDuration","label":"Bonus spirit linger duration","tier":3,"kind":"changed","old":6,"new":8,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin, Ice Path: Bonus spirit linger duration (upgrade 3) 6 to 8"},
- {"id":"kelvin-ice-path-3-bonusspiritmax","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"upgrade:3:BonusSpiritMax","label":"Bonus spirit max","tier":3,"kind":"changed","old":55,"new":75,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin, Ice Path: Bonus spirit max (upgrade 3) 55 to 75"},
- {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.183,"new":0.18181,"unit":"/s","notes":"no_notes","text":"Kelvin: Stamina regen 0.183/s to 0.1818/s"},
- {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Lady Geist: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Lash: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"McGinnis: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.275,"new":0.27777,"unit":"/s","notes":"no_notes","text":"Mina: Stamina regen 0.275/s to 0.2778/s"},
- {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Mirage: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"mo-krill-sand-blast-damage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"prop:Damage","label":"Damage","kind":"changed","new":40,"unit":"","notes":"no_notes","text":"Mo & Krill, Sand Blast: Damage none to 40"},
- {"id":"mo-krill-sand-blast-2-abilitycooldown","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-19,"new":-23,"unit":"s","direction":"buff","notes":"no_notes","text":"Mo & Krill, Sand Blast: Cooldown (upgrade 2) -19s to -23s"},
- {"id":"mo-krill-sand-blast-3-grounddashreductionpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:3:GroundDashReductionPercent","label":"Dash Distance","tier":3,"kind":"changed","new":-40,"unit":"%","notes":"no_notes","text":"Mo & Krill, Sand Blast: Dash Distance (upgrade 3) none to -40%"},
- {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Mo & Krill: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Paige: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Paradox: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"paradox-kinetic-carbine-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":27,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Kinetic Carbine: Cooldown 30s to 27s"},
- {"id":"paradox-time-wall-timewallwidth","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:TimeWallWidth","label":"Wall Width","kind":"changed","old":7,"new":7.5,"unit":"m","notes":"no_notes","text":"Paradox, Time Wall: Wall Width 7m to 7.5m"},
- {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Pocket: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"seven-power-surge-2-debuffduration","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"kind":"changed","old":8,"new":6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge: Debuff Duration (upgrade 2) 8s to 6s"},
- {"id":"seven-power-surge-2-techresistdebuff","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:2:TechResistDebuff","label":"Tech resist debuff","tier":2,"kind":"changed","old":-15,"new":-10,"unit":"","direction":"buff","notes":"no_notes","text":"Seven, Power Surge: Tech resist debuff (upgrade 2) -15 to -10"},
- {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Seven: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"kind":"changed","old":1,"new":1.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Seven, Lightning Ball: Radius (upgrade 3) 1m to 1.5m"},
- {"id":"seven-storm-cloud-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","old":90,"new":95,"unit":"","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: Damage Per Second 90 to 95"},
- {"id":"seven-storm-cloud-3-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"kind":"changed","old":54,"new":65,"unit":"","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: Damage Per Second (upgrade 3) 54 to 65"},
- {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Shiv: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"sinclair-rabbit-hex-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":26,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex: Cooldown 30s to 26s"},
- {"id":"sinclair-rabbit-hex-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Radius","label":"Radius","kind":"changed","old":6,"new":6.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex: Radius 6m to 6.5m"},
- {"id":"sinclair-vexing-bolt-initialprojectilevelocity","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:InitialProjectileVelocity","label":"Initial projectile velocity","kind":"changed","old":1000,"new":800,"unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Initial projectile velocity 1000 to 800"},
- {"id":"sinclair-vexing-bolt-projectilelifetime","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:ProjectileLifetime","label":"Projectile lifetime","kind":"changed","old":3,"new":4,"unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Projectile lifetime 3 to 4"},
- {"id":"sinclair-modifier-value-tech-power","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_POWER","label":"Spirit power per boon","kind":"changed","old":1.1,"new":1.3,"unit":"","direction":"buff","notes":"no_notes","text":"Sinclair: Spirit power per boon 1.1 to 1.3"},
- {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Sinclair: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"The Doorman: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Victor: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Vindicta: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Viscous: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Vyper: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Warden: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Wraith: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.22,"new":0.222222,"unit":"/s","notes":"no_notes","text":"Yamato: Stamina regen 0.22/s to 0.2222/s"},
- {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","old":12,"new":15,"unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 12% to 15%"},
- {"id":"yamato-power-slash-3-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"upgrade:3:FullChargeDamage","label":"Full Charge Damage","tier":3,"kind":"changed","old":166.5,"new":150,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Full Charge Damage (upgrade 3) 166.5 to 150"},
- {"id":"yamato-power-slash-3-fullchargedamage-eaddtoscale","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"upgrade:3:FullChargeDamage:EAddToScale","label":"Full Charge Damage spirit scaling","tier":3,"kind":"changed","new":0.5,"unit":"","notes":"no_notes","text":"Yamato, Power Slash: Full Charge Damage spirit scaling (upgrade 3) none to 0.5"}
+ {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Abrams: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"bebop-modifier-value-base-health-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":46,"new":52,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Health per boon 46 to 52"},
+ {"id":"bebop-estamina","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","layer":"value","old":2,"new":3,"unit":"","notes":"no_notes","text":"Bebop: Stamina 2 to 3"},
+ {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop: Stamina cooldown 4.545s to 6s"},
+ {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":100,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 100 to 75"},
+ {"id":"bebop-sticky-bomb-damage-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.116,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage spirit scaling 1.116 to 1.5"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage","kind":"changed","layer":"value","old":1.5,"new":1,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage 1.5% to 1%"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage","kind":"changed","layer":"value","old":4,"new":2.5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage 4% to 2.5%"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","new":0.0025,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling none to 0.0025"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","new":0.015,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling none to 0.015"},
+ {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":63,"new":60,"old_display":"+63","new_display":"+60","unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb T2 upgrade: +63 Damage to +60 Damage"},
+ {"id":"bebop-sticky-bomb-m-mapabilityproperties-bonusdamagepctperplayerhit-m-subclassscalefunctio","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_mapAbilityProperties/BonusDamagePctPerPlayerHit/m_subclassScaleFunction","label":"New block: damage scale per hit (ability properties: bonus damage pct per player hit: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: New block: damage scale per hit (ability properties: bonus damage pct per player hit: m subclass scale function)","ai_label":"Sticky Bomb bonus damage scaling per enemy player hit"},
+ {"id":"bebop-sticky-bomb-m-mapabilityproperties-bonusdamagepctperplayerkilled-m-subclassscalefunc","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_mapAbilityProperties/BonusDamagePctPerPlayerKilled/m_subclassScaleFunction","label":"New block: damage scale per kill (ability properties: bonus damage pct per player killed: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: New block: damage scale per kill (ability properties: bonus damage pct per player killed: m subclass scale function)","ai_label":"Sticky Bomb bonus damage scaling per enemy player killed"},
+ {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Billy: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Calico: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Drifter: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Dynamo: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"grey-talon-guided-owl-abilitychanneltime","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"prop:AbilityChannelTime","label":"Channel Duration","kind":"changed","layer":"value","old":16,"new":18,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl: Channel Duration 16s to 18s"},
+ {"id":"grey-talon-guided-owl-bonustechpowerperkill","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"prop:BonusTechPowerPerKill","label":"Spirit Power Per Kill","kind":"changed","layer":"value","old":5,"new":8,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl: Spirit Power Per Kill 5 to 8"},
+ {"id":"grey-talon-guided-owl-1-damage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":81,"new":85,"old_display":"+81","new_display":"+85","unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon, Guided Owl T1 upgrade: +81 Damage to +85 Damage"},
+ {"id":"grey-talon-rain-of-arrows-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":35,"new":30,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Cooldown 35s to 30s"},
+ {"id":"grey-talon-rain-of-arrows-3-evasionpercent","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"upgrade:3:EvasionPercent","label":"Bullet Evasion","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":30,"new_display":"+30%","unit":"%","notes":"no_notes","text":"Grey Talon, Rain of Arrows T3 upgrade now changes Bullet Evasion by +30%"},
+ {"id":"grey-talon-rain-of-arrows-m-vecabilityupgrades-2-m-vecpropertyupgrades-evasionpercent","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=EvasionPercent]","label":"Ability upgrades 3: Property upgrades: evasion percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 30, property name EvasionPercent","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Ability upgrades 3: Property upgrades: evasion percent none to bonus 30, property name EvasionPercent","ai_label":"Rain of Arrows tier 3 upgrade: evasion percent"},
+ {"id":"grey-talon-rain-of-arrows-m-inairmodifier-m-vecautoregistermodifiervaluefromabilitypropert","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_InAirModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=EvasionPercent]","label":"In air modifier: Auto register modifier value from ability property name: EvasionPercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: In air modifier: Auto register modifier value from ability property name: EvasionPercent","ai_label":"Grey Talon in-air modifier: evasion percent taken from ability"},
+ {"id":"grey-talon-rain-of-arrows-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpro","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=EvasionPercent]","label":"Ability tooltip details: Ability info sections 1: Basic properties: EvasionPercent","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Grey Talon, Rain of Arrows: Ability tooltip details: Ability info sections 1: Basic properties: EvasionPercent"},
+ {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Grey Talon: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Haze: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"holliday-powder-keg-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":32,"new":28,"unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Powder Keg: Cooldown 32s to 28s"},
+ {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Holliday: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Infernus: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Ivy: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"ivy-watcher-s-covenant-tethersharedhealpct","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Watcher's Covenant","stat":"prop:TetherSharedHealPct","label":"Replicated Healing","kind":"changed","layer":"value","old":25,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"Ivy, Watcher's Covenant: Replicated Healing 25% to 35%"},
+ {"id":"ivy-watcher-s-covenant-tethersharedhealpct-elevelupboons","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Watcher's Covenant","stat":"scale:TetherSharedHealPct:ELevelUpBoons","label":"Replicated Healing scaling with level up boons","kind":"changed","layer":"value","new":0.5,"unit":"","notes":"no_notes","text":"Ivy, Watcher's Covenant: Replicated Healing scaling with level up boons none to 0.5"},
+ {"id":"ivy-watcher-s-covenant-m-mapabilityproperties-tethersharedhealpct-m-subclassscalefunction","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Watcher's Covenant","stat":"struct:m_mapAbilityProperties/TetherSharedHealPct/m_subclassScaleFunction","label":"New block: tether heal scale function (ability properties: tether shared heal pct: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Watcher's Covenant: New block: tether heal scale function (ability properties: tether shared heal pct: m subclass scale function)","ai_label":"Watcher's Covenant tether shared heal scaling"},
+ {"id":"ivy-air-drop-allyoutgoingdamagepercent","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AllyOutgoingDamagePercent","label":"Ally outgoing damage percent","kind":"changed","layer":"value","old":-30,"new":-20,"unit":"","direction":"buff","notes":"no_notes","text":"Ivy, Air Drop: Ally outgoing damage percent -30 to -20"},
+ {"id":"kelvin-frost-grenade-3-staminacooldownincrease","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"upgrade:3:StaminaCooldownIncrease","label":"Stamina Regen","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-30,"new_display":"-30%","unit":"%","notes":"no_notes","text":"Kelvin, Frost Grenade T3 upgrade now changes Stamina Regen by -30%"},
+ {"id":"kelvin-frost-grenade-m-vecabilityupgrades-2-m-vecpropertyupgrades-staminacooldownincrease","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=StaminaCooldownIncrease]","label":"Ability upgrades 3: Property upgrades: stamina cooldown increase","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -30, property name StaminaCooldownIncrease","unit":"","notes":"no_notes","text":"Kelvin, Frost Grenade: Ability upgrades 3: Property upgrades: stamina cooldown increase none to bonus -30, property name StaminaCooldownIncrease","ai_label":"Frost Grenade tier 3 upgrade: stamina cooldown increase"},
+ {"id":"kelvin-ice-path-3-bonusspiritlingerduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"upgrade:3:BonusSpiritLingerDuration","label":"Bonus spirit linger duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"new":8,"old_display":"+6","new_display":"+8","unit":"","direction":"buff","notes":"no_notes","text":"Kelvin, Ice Path T3 upgrade: +6 Bonus spirit linger duration to +8 Bonus spirit linger duration"},
+ {"id":"kelvin-ice-path-3-bonusspiritmax","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"upgrade:3:BonusSpiritMax","label":"Bonus spirit max","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":55,"new":75,"old_display":"+55","new_display":"+75","unit":"","direction":"buff","notes":"no_notes","text":"Kelvin, Ice Path T3 upgrade: +55 Bonus spirit max to +75 Bonus spirit max"},
+ {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.464,"new":5.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin: Stamina cooldown 5.464s to 5.5s"},
+ {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lady Geist: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lash: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"McGinnis: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":3.636,"new":3.6,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mina: Stamina cooldown 3.636s to 3.6s"},
+ {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mirage: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"mo-krill-sand-blast-damage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","new":40,"unit":"","notes":"no_notes","text":"Mo & Krill, Sand Blast: Damage none to 40"},
+ {"id":"mo-krill-sand-blast-2-abilitycooldown","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-19,"new":-23,"old_display":"-19s","new_display":"-23s","unit":"s","direction":"buff","notes":"no_notes","text":"Mo & Krill, Sand Blast T2 upgrade: -19s Cooldown to -23s Cooldown"},
+ {"id":"mo-krill-sand-blast-3-grounddashreductionpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:3:GroundDashReductionPercent","label":"Dash Distance","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-40,"new_display":"-40%","unit":"%","notes":"no_notes","text":"Mo & Krill, Sand Blast T3 upgrade now changes Dash Distance by -40%"},
+ {"id":"mo-krill-sand-blast-m-vecabilityupgrades-2-m-vecpropertyupgrades-grounddashreductionpercen","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=GroundDashReductionPercent]","label":"Ability upgrades 3: Property upgrades: ground dash reduction percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -40, property name GroundDashReductionPercent","unit":"","notes":"no_notes","text":"Mo & Krill, Sand Blast: Ability upgrades 3: Property upgrades: ground dash reduction percent none to bonus -40, property name GroundDashReductionPercent","ai_label":"Sand Blast tier 3 upgrade: ground dash reduction percent"},
+ {"id":"mo-krill-sand-blast-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert-2","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"SlowPercent","new":"Damage","unit":"","text":"Mo & Krill, Sand Blast: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property SlowPercent to Damage"},
+ {"id":"mo-krill-sand-blast-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_bRequiresAbilityUpgrade","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Requires ability upgrade","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Mo & Krill, Sand Blast: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Requires ability upgrade yes to none"},
+ {"id":"mo-krill-sand-blast-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert-3","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3","raw_label":true,"kind":"changed","layer":"internal","new":"requires ability upgrade True, important property SlowPercent","unit":"","text":"Mo & Krill, Sand Blast: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3 none to requires ability upgrade True, important property SlowPercent"},
+ {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mo & Krill: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paige: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paradox: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"paradox-kinetic-carbine-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":27,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Kinetic Carbine: Cooldown 30s to 27s"},
+ {"id":"paradox-time-wall-timewallwidth","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:TimeWallWidth","label":"Wall Width","kind":"changed","layer":"value","old":7,"new":7.5,"unit":"m","notes":"no_notes","text":"Paradox, Time Wall: Wall Width 7m to 7.5m"},
+ {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Pocket: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"seven-power-surge-2-debuffduration","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"new":6,"old_display":"+8s","new_display":"+6s","unit":"s","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge T2 upgrade: +8s Debuff Duration to +6s Debuff Duration"},
+ {"id":"seven-power-surge-2-techresistdebuff","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:2:TechResistDebuff","label":"Tech resist debuff","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-15,"new":-10,"old_display":"-15","new_display":"-10","unit":"","direction":"buff","notes":"no_notes","text":"Seven, Power Surge T2 upgrade: -15 Tech resist debuff to -10 Tech resist debuff"},
+ {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Seven: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":1.5,"old_display":"+1m","new_display":"+1.5m","unit":"m","direction":"buff","notes":"no_notes","text":"Seven, Lightning Ball T3 upgrade: +1m Radius to +1.5m Radius"},
+ {"id":"seven-storm-cloud-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","old":90,"new":95,"unit":"","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud: Damage Per Second 90 to 95"},
+ {"id":"seven-storm-cloud-3-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":54,"new":65,"old_display":"+54","new_display":"+65","unit":"","direction":"buff","notes":"no_notes","text":"Seven, Storm Cloud T3 upgrade: +54 Damage Per Second to +65 Damage Per Second"},
+ {"id":"seven-storm-cloud-m-flflightlateralmovespeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"struct:m_flFlightLateralMoveSpeed","label":"Flight lateral move speed","raw_label":true,"kind":"changed","layer":"mechanic","old":100,"new":150,"unit":"","notes":"no_notes","text":"Seven, Storm Cloud: Flight lateral move speed 100 to 150","ai_label":"Storm Cloud flight lateral move speed"},
+ {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Shiv: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"sinclair-rabbit-hex-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":26,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex: Cooldown 30s to 26s"},
+ {"id":"sinclair-rabbit-hex-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":6,"new":6.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex: Radius 6m to 6.5m"},
+ {"id":"sinclair-vexing-bolt-initialprojectilevelocity","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:InitialProjectileVelocity","label":"Initial projectile velocity","kind":"changed","layer":"value","old":1000,"new":800,"unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Initial projectile velocity 1000 to 800"},
+ {"id":"sinclair-vexing-bolt-projectilelifetime","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:ProjectileLifetime","label":"Projectile lifetime","kind":"changed","layer":"value","old":3,"new":4,"unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Projectile lifetime 3 to 4"},
+ {"id":"sinclair-vexing-bolt-m-nabilitytargettypes","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_ENEMY","unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Ability target types CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY to CITADEL_UNIT_TARGET_HERO_ENEMY","ai_label":"Vexing Bolt ability target types"},
+ {"id":"sinclair-vexing-bolt-m-hudpanel-m-vechudelements","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_HUDPanel/m_vecHUDElements","label":"Hud panel: Hud elements","raw_label":true,"kind":"changed","layer":"internal","new":"list of 1","unit":"","text":"Sinclair, Vexing Bolt: Hud panel: Hud elements none to list of 1"},
+ {"id":"sinclair-modifier-value-tech-power","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_POWER","label":"Spirit power per boon","kind":"changed","layer":"value","old":1.1,"new":1.3,"unit":"","direction":"buff","notes":"no_notes","text":"Sinclair: Spirit power per boon 1.1 to 1.3"},
+ {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Sinclair: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"The Doorman: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Victor: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vindicta: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Viscous: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vyper: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Warden: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Wraith: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.545,"new":4.5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Yamato: Stamina cooldown 4.545s to 4.5s"},
+ {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","layer":"value","old":12,"new":15,"unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 12% to 15%"},
+ {"id":"yamato-power-slash-3-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"upgrade:3:FullChargeDamage","label":"Full Charge Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":166.5,"new":150,"old_display":"+166.5","new_display":"+150","unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash T3 upgrade: +166.5 Full Charge Damage to +150 Full Charge Damage"},
+ {"id":"yamato-power-slash-3-fullchargedamage-eaddtoscale","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"upgrade:3:FullChargeDamage:EAddToScale","label":"Full Charge Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.5,"new_display":"+0.5","unit":"","notes":"no_notes","text":"Yamato, Power Slash T3 upgrade now changes Full Charge Damage spirit scaling by +0.5"},
+ {"id":"yamato-power-slash-m-vecabilityupgrades-2-m-vecpropertyupgrades-1","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[1]","label":"Ability upgrades 3: Property upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","new":"scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.5, property name FullChargeDamage","unit":"","notes":"no_notes","text":"Yamato, Power Slash: Ability upgrades 3: Property upgrades 2 none to scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.5, property name FullChargeDamage","ai_label":"Power Slash tier 3 upgrade: added tech power scaling"},
+ {"id":"boho-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Boho (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"bomber-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"cadence-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"druid-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Druid (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"fathom-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"fortuna-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Fortuna (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"generic-person-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"graf-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Graf (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second (hero base template)"},
+ {"id":"kali-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"raven-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Raven (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"rutger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Skyrunner (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"swan-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Swan (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"the-boss-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"thumper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"tokamak-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"trapper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"vandal-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"venator-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Venator (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"},
+ {"id":"wrecker-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.22,"new":0.222222,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E stamina regen per second 0.22 to 0.2222","ai_label":"Starting stamina regen per second"}
  ]
 }

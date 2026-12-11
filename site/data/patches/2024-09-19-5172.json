@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2024-09-19-5172",
+ "build": 5172,
+ "previous_build": 5171,
+ "date": "2024-09-19",
+ "time": "2024-09-19T19:46:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f8b524676b845b3aa845aa1abf2340a3fc93514b",
+  "previous_commit": "6e5d1238d8d6a48c08816f0b1f28b57ff9eb4135",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6e5d1238d8d6...f8b524676b84"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  }
+ },
+ "abilities": {
+  "ability_burrow": {
+   "name": "Burrow",
+   "hero": "hero_krill",
+   "slot": 2,
+   "icon": "/img/abilities/ability_burrow.webp"
+  }
+ },
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 10,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"mo-krill-burrow-m-burrowmodifier-m-camerasequencecreated","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_BurrowModifier/m_cameraSequenceCreated","label":"Burrow modifier: M camera sequence created","raw_label":true,"kind":"changed","layer":"internal","old":"block of 1 value","unit":"","text":"Mo & Krill, Burrow: Burrow modifier: M camera sequence created block of 1 value to none"},
+ {"id":"mo-krill-burrow-m-bendchannelstartsequenceonchannelcomplete","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_bEndChannelStartSequenceOnChannelComplete","label":"End channel start sequence on channel complete","raw_label":true,"kind":"changed","layer":"internal","new":false,"unit":"","text":"Mo & Krill, Burrow: End channel start sequence on channel complete none to no"},
+ {"id":"mo-krill-burrow-m-camerasequencecaststart-m-vecdistanceoperations-0-m-flspringstrength","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_cameraSequenceCastStart/m_vecDistanceOperations/[0]/m_flSpringStrength","label":"M camera sequence cast start: Distance operations 1: Spring strength","raw_label":true,"kind":"changed","layer":"internal","old":5,"new":10,"unit":"","text":"Mo & Krill, Burrow: M camera sequence cast start: Distance operations 1: Spring strength 5 to 10"},
+ {"id":"mo-krill-burrow-m-camerasequencecaststart-m-vecdistanceoperations-0-m-flspringtarget","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_cameraSequenceCastStart/m_vecDistanceOperations/[0]/m_flSpringTarget","label":"M camera sequence cast start: Distance operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":500,"new":200,"unit":"","text":"Mo & Krill, Burrow: M camera sequence cast start: Distance operations 1: Spring target 500 to 200"},
+ {"id":"mo-krill-burrow-m-camerasequencecaststart-m-vecdistanceoperations-1-m-flmaintainfloat","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_cameraSequenceCastStart/m_vecDistanceOperations/[1]/m_flMaintainFloat","label":"M camera sequence cast start: Distance operations 2: Maintain float","raw_label":true,"kind":"changed","layer":"internal","old":500,"new":200,"unit":"","text":"Mo & Krill, Burrow: M camera sequence cast start: Distance operations 2: Maintain float 500 to 200"},
+ {"id":"mo-krill-burrow-m-camerasequencechannelstart","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_cameraSequenceChannelStart","label":"M camera sequence channel start","raw_label":true,"kind":"changed","layer":"internal","new":"block of 2 values","unit":"","text":"Mo & Krill, Burrow: M camera sequence channel start none to block of 2 values"},
+ {"id":"mo-krill-burrow-m-cameraspinstart","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_cameraSpinStart","label":"M camera spin start","raw_label":true,"kind":"changed","layer":"internal","new":"block of 2 values","unit":"","text":"Mo & Krill, Burrow: M camera spin start none to block of 2 values"},
+ {"id":"mo-krill-burrow-m-spinmodifier-m-camerasequencecreated-m-vecdistanceoperations-0-m-flsprin","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_SpinModifier/m_cameraSequenceCreated/m_vecDistanceOperations/[0]/m_flSpringTarget","label":"Spin modifier: M camera sequence created: Distance operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":500,"new":300,"unit":"","text":"Mo & Krill, Burrow: Spin modifier: M camera sequence created: Distance operations 1: Spring target 500 to 300"},
+ {"id":"mo-krill-burrow-m-spinmodifier-m-camerasequencecreated-m-vecdistanceoperations-1-m-flmaint","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_SpinModifier/m_cameraSequenceCreated/m_vecDistanceOperations/[1]/m_flMaintainFloat","label":"Spin modifier: M camera sequence created: Distance operations 2: Maintain float","raw_label":true,"kind":"changed","layer":"internal","old":500,"new":300,"unit":"","text":"Mo & Krill, Burrow: Spin modifier: M camera sequence created: Distance operations 2: Maintain float 500 to 300"},
+ {"id":"mo-krill-burrow-m-spinmodifier-m-camerasequencecreated-m-vecvertoffsetoperations","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_SpinModifier/m_cameraSequenceCreated/m_vecVertOffsetOperations","label":"Spin modifier: M camera sequence created: Vert offset operations","raw_label":true,"kind":"changed","layer":"internal","new":"list of 2","unit":"","text":"Mo & Krill, Burrow: Spin modifier: M camera sequence created: Vert offset operations none to list of 2"}
+ ]
+}

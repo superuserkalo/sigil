@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-16-5075",
  "build": 5075,
  "previous_build": 5071,
@@ -11,33 +11,205 @@
   "previous_commit": "f37396eb825a63421a9ac682deb82e19c8ad0b31",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f37396eb825a...3cc52a918374"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_target_stun": {
+   "name": "Knockdown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "knockdown",
+   "icon": "/img/items/upgrade_target_stun.webp"
+  }
+ },
+ "abilities": {
+  "ability_icebeam": {
+   "name": "Arctic Beam",
+   "hero": "hero_kelvin",
+   "slot": 3,
+   "icon": "/img/abilities/ability_icebeam.webp"
+  },
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  },
+  "citadel_weapon_shiv_alt": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_alt.webp"
+  },
+  "citadel_weapon_shiv_set": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_set.webp"
+  }
+ },
  "counts": {
-  "changes": 13,
+  "changes": 32,
   "buffs": 1,
-  "nerfs": 8,
-  "added": 0,
-  "removed": 0,
+  "nerfs": 9,
+  "added": 3,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 4,
+  "items": 1,
+  "values": 14,
+  "mechanic": 12,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "47b780b9dd1c3336906600f87e864bd33f3eba274410eec44cdfebfd8b5a7e5b",
+  "generated": "2026-12-11T04:35:29Z",
+  "count": 12
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6568ecd48f3b16dee493e288dcd4813b44089207c0a5e92237b188376723c383",
+  "generated": "2026-12-11T04:41:17Z",
+  "headline": "Shiv's Serrated Knives takes a large cut to base damage and spirit scaling; Ivy's Air Drop is reworked",
+  "summary": "Shiv takes the clearest hit: Serrated Knives loses about half its base damage and much of its spirit scaling, and the gun's bullet damage and projectile speed also drop. Ivy's Air Drop has values removed and added and gains an airlift slow, but the data gives no clear numbers to judge the net effect. The Knockdown item change is a technical attribute edit with no visible effect in the data.",
+  "game_wide": "No game-wide changes are listed in this update's data, so every change affects only the heroes named below.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 1421,
+   "output": 1291
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-air-drop-abilitycooldown","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":70,"new":80,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Cooldown 70s to 80s"},
- {"id":"ivy-air-drop-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":3,"new":4.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Air Drop: Debuff Duration 3s to 4.5s"},
- {"id":"ivy-air-drop-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":20,"new":17,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Duration 20s to 17s"},
- {"id":"ivy-air-drop-2-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:2:OnLandDamageRadius","label":"Landing Radius","tier":2,"kind":"changed","new":5,"unit":"m","notes":"no_notes","text":"Ivy, Air Drop: Landing Radius (upgrade 2) none to 5m"},
- {"id":"ivy-air-drop-3-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":2,"unit":"s","notes":"no_notes","text":"Ivy, Air Drop: Debuff Duration (upgrade 3) 2s to none"},
- {"id":"ivy-air-drop-3-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:OnLandDamageRadius","label":"Landing Radius","tier":3,"kind":"changed","old":12,"unit":"m","notes":"no_notes","text":"Ivy, Air Drop: Landing Radius (upgrade 3) 12m to none"},
- {"id":"ivy-air-drop-3-silenceduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:SilenceDuration","label":"Silence Duration","tier":3,"kind":"changed","new":4.5,"unit":"","notes":"no_notes","text":"Ivy, Air Drop: Silence Duration (upgrade 3) none to 4.5"},
- {"id":"shiv-serrated-knives-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:BleedDPSPerStack","label":"Bleed DPS Per Knife spirit scaling","kind":"changed","old":0.2,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling 0.2 to 0.16"},
- {"id":"shiv-serrated-knives-m-flbulletradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":32,"new":29,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bullet radius 32 to 29"},
- {"id":"shiv-serrated-knives-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:ImpactDamage","label":"Damage","kind":"changed","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage 75 to 35"},
- {"id":"shiv-serrated-knives-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:ImpactDamage","label":"Damage spirit scaling","kind":"changed","old":1,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage spirit scaling 1 to 0.6"},
- {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Damage","tier":3,"kind":"changed","old":75,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage (upgrade 3) 75 to 40"},
- {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.3,"new":5.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 6.3 to 5.7"}
+ {"id":"ivy-air-drop-abilitycooldown","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":70,"new":80,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Cooldown 70s to 80s"},
+ {"id":"ivy-air-drop-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":3,"new":4.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Ivy, Air Drop: Debuff Duration 3s to 4.5s"},
+ {"id":"ivy-air-drop-abilityduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":20,"new":17,"unit":"s","direction":"nerf","notes":"no_notes","text":"Ivy, Air Drop: Duration 20s to 17s"},
+ {"id":"ivy-air-drop-2-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:2:OnLandDamageRadius","label":"Landing Radius","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":5,"new_display":"+5m","unit":"m","notes":"no_notes","text":"Ivy, Air Drop T2 upgrade now changes Landing Radius by +5m"},
+ {"id":"ivy-air-drop-3-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"old_display":"+2s","unit":"s","notes":"no_notes","text":"Ivy, Air Drop T3 upgrade no longer changes Debuff Duration (was +2s)"},
+ {"id":"ivy-air-drop-3-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:OnLandDamageRadius","label":"Landing Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":12,"old_display":"+12m","unit":"m","notes":"no_notes","text":"Ivy, Air Drop T3 upgrade no longer changes Landing Radius (was +12m)"},
+ {"id":"ivy-air-drop-3-silenceduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"upgrade:3:SilenceDuration","label":"Silence Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4.5,"new_display":"+4.5","unit":"","notes":"no_notes","text":"Ivy, Air Drop T3 upgrade now changes Silence Duration by +4.5"},
+ {"id":"ivy-air-drop-m-vecabilityupgrades-1-m-vecpropertyupgrades-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=OnLandDamageRadius]","label":"Ability upgrades 2: Property upgrades: on land damage radius","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 5m, property name OnLandDamageRadius","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Ability upgrades 2: Property upgrades: on land damage radius none to bonus 5m, property name OnLandDamageRadius","ai_label":"Ivy Air Drop on-land damage radius upgrade (tier 1, added)"},
+ {"id":"ivy-air-drop-m-vecabilityupgrades-2-m-vecpropertyupgrades-debuffduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=DebuffDuration]","label":"Ability upgrades 3: Property upgrades: debuff duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 2, property name DebuffDuration","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Ability upgrades 3: Property upgrades: debuff duration bonus 2, property name DebuffDuration to none","ai_label":"Ivy Air Drop debuff duration upgrade (tier 2, removed)"},
+ {"id":"ivy-air-drop-m-vecabilityupgrades-2-m-vecpropertyupgrades-onlanddamageradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=OnLandDamageRadius]","label":"Ability upgrades 3: Property upgrades: on land damage radius","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 12m, property name OnLandDamageRadius","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Ability upgrades 3: Property upgrades: on land damage radius bonus 12m, property name OnLandDamageRadius to none","ai_label":"Ivy Air Drop on-land damage radius upgrade (tier 2, removed)"},
+ {"id":"ivy-air-drop-m-vecabilityupgrades-2-m-vecpropertyupgrades-silenceduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SilenceDuration]","label":"Ability upgrades 3: Property upgrades: silence duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 4.5, property name SilenceDuration","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Ability upgrades 3: Property upgrades: silence duration none to bonus 4.5, property name SilenceDuration","ai_label":"Ivy Air Drop silence duration upgrade (tier 2, added)"},
+ {"id":"ivy-air-drop-m-aoemodifier-m-modifierprovidedbyaura-m-silencemodifier-m-vecautoregistermod","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_AoEModifier/m_modifierProvidedByAura/m_SilenceModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Ao e modifier: M modifier provided by aura: Silence modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"SlowPercent","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Ao e modifier: M modifier provided by aura: Silence modifier: Auto register modifier value from ability property name SlowPercent to none","ai_label":"Ivy Air Drop aura silence modifier auto-register value (removed)"},
+ {"id":"ivy-air-drop-m-aoemodifier-m-modifierprovidedbyaura-m-slowmodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_AoEModifier/m_modifierProvidedByAura/m_SlowModifier","label":"New modifier: airlift slow (ao e modifier: m modifier provided by aura: slow modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Air Drop: New modifier: airlift slow (ao e modifier: m modifier provided by aura: slow modifier)","ai_label":"Ivy Air Drop airlift slow aura modifier"},
+ {"id":"ivy-air-drop-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties-silen","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=SilenceDuration]","label":"Ability tooltip details: Ability info sections 1: Basic properties: SilenceDuration","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Ivy, Air Drop: Ability tooltip details: Ability info sections 1: Basic properties: SilenceDuration"},
+ {"id":"ivy-air-drop-m-aoemodifier-m-modifierprovidedbyaura-m-silencemodifier-m-bishidden","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_AoEModifier/m_modifierProvidedByAura/m_SilenceModifier/m_bIsHidden","label":"Ao e modifier: M modifier provided by aura: Silence modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Ivy, Air Drop: Ao e modifier: M modifier provided by aura: Silence modifier: Is hidden none to yes"},
+ {"id":"kelvin-arctic-beam-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproperti","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"IceBeamBuildupProcDuration","new":"MaxSlowTime","unit":"","text":"Kelvin, Arctic Beam: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property IceBeamBuildupProcDuration to MaxSlowTime"},
+ {"id":"kelvin-arctic-beam-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=IceBeamBuildupProcDuration]","label":"Ability tooltip details: Ability info sections 1: Basic properties: IceBeamBuildupProcDuration","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Kelvin, Arctic Beam: Ability tooltip details: Ability info sections 1: Basic properties: IceBeamBuildupProcDuration"},
+ {"id":"kelvin-arctic-beam-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties-2","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=MaxSlowTime]","label":"Ability tooltip details: Ability info sections 1: Basic properties: MaxSlowTime","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Kelvin, Arctic Beam: Ability tooltip details: Ability info sections 1: Basic properties: MaxSlowTime"},
+ {"id":"lady-geist-life-drain-m-hudpanel","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_HUDPanel/*","label":"Hud panel: 13 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":13,"text":"Lady Geist, Life Drain: Hud panel: 13 values changed none to none"},
+ {"id":"shiv-serrated-knives-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:BleedDPSPerStack","label":"Bleed DPS Per Knife spirit scaling","kind":"changed","layer":"value","old":0.2,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling 0.2 to 0.16"},
+ {"id":"shiv-serrated-knives-m-flbulletradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":32,"new":29,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bullet radius 32 to 29"},
+ {"id":"shiv-serrated-knives-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:ImpactDamage","label":"Damage","kind":"changed","layer":"value","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage 75 to 35"},
+ {"id":"shiv-serrated-knives-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:ImpactDamage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Damage spirit scaling 1 to 0.6"},
+ {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":75,"new":40,"old_display":"+75","new_display":"+40","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives T3 upgrade: +75 Damage to +40 Damage"},
+ {"id":"shiv-serrated-knives-m-strsecondarystatname","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_strSecondaryStatName","label":"Secondary stat name","raw_label":true,"kind":"changed","layer":"mechanic","new":"citadel_ability_shiv_dagger_dot","unit":"","notes":"no_notes","text":"Shiv, Serrated Knives: Secondary stat name none to citadel_ability_shiv_dagger_dot","ai_label":"Shiv Serrated Knives secondary stat name (added)"},
+ {"id":"shiv-serrated-knives-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":5000,"new":4500,"unit":"","notes":"no_notes","text":"Shiv, Serrated Knives: Weapon info: Bullet speed curve: Domain maxs 2 5000 to 4500","ai_label":"Shiv Serrated Knives bullet speed curve domain max (second point)"},
+ {"id":"shiv-serrated-knives-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":5000,"new":4500,"unit":"","notes":"no_notes","text":"Shiv, Serrated Knives: Weapon info: Bullet speed curve: M spline 1: Y 5000 to 4500","ai_label":"Shiv Serrated Knives bullet speed curve spline point 1 speed"},
+ {"id":"shiv-serrated-knives-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":5000,"new":4500,"unit":"","notes":"no_notes","text":"Shiv, Serrated Knives: Weapon info: Bullet speed curve: M spline 2: Y 5000 to 4500","ai_label":"Shiv Serrated Knives bullet speed curve spline point 2 speed"},
+ {"id":"shiv-bloodletting-m-nabilitybehaviors","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_DONT_CONSUME_ABILITY_RESOURCE_ON_CAST","new":"CITADEL_ABILITY_BEHAVIOR_DAMAGE_DOESNT_WAKE_FROM_SLEEP | CITADEL_ABILITY_BEHAVIOR_DONT_CONSUME_ABILITY_RESOURCE_ON_CAST","unit":"","notes":"no_notes","text":"Shiv, Bloodletting: Ability behaviors CITADEL_ABILITY_BEHAVIOR_DONT_CONSUME_ABILITY_RESOURCE_ON_CAST to CITADEL_ABILITY_BEHAVIOR_DAMAGE_DOESNT_WAKE_FROM_SLEEP | CITADEL_ABILITY_BEHAVIOR_DONT_CONSUME_ABILITY_RESOURCE_ON_CAST","ai_label":"Shiv Bloodletting ability behavior flags"},
+ {"id":"shiv-weapon-m-flbulletdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_alt","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.3,"new":5.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 6.3 to 5.7"},
+ {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.3,"new":5.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 6.3 to 5.7"},
+ {"id":"knockdown-m-stundelaymodifier-m-nattributes","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_StunDelayModifier/m_nAttributes","label":"Stun delay modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Knockdown: Stun delay modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Spirit Knockdown stun delay modifier attributes (added)"}
  ]
 }

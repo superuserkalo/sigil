@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2024-10-10-5254",
+ "build": 5254,
+ "previous_build": 5251,
+ "date": "2024-10-10",
+ "time": "2024-10-11T01:41:51Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "aaca5e83ac20e69df51f20636457b63393a8d510",
+  "previous_commit": "f8f8a79a4966f6a45a04e7afc1f8e94036aab89b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f8f8a79a4966...aaca5e83ac20"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"mirage-djinn-s-mark-m-autointrinsicmodifiers-modifier-mirage-sand-phantom-proc-m-passivevi","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_mirage_sand_phantom_proc]/m_PassiveVictimModifier/m_eDrawOverheadStatus","label":"Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","new":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Mirage, Djinn's Mark: Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Draw overhead status none to OVERHEAD_DRAW_FOR_CASTER_ONLY"},
+ {"id":"mirage-djinn-s-mark-m-autointrinsicmodifiers-modifier-mirage-sand-phantom-proc-m-passivevi-2","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_mirage_sand_phantom_proc]/m_PassiveVictimModifier/m_strSmallIconCssClass","label":"Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"sand_phantom_passive_victim","unit":"","text":"Mirage, Djinn's Mark: Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Small icon css class none to sand_phantom_passive_victim"}
+ ]
+}

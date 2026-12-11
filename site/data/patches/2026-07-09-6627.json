@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-07-09-6627",
  "build": 6627,
  "previous_build": 6624,
@@ -11,71 +11,585 @@
   "previous_commit": "3b1b18d38684b00b4bf06c432569f96911aa89cd",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3b1b18d38684...a9410a458db9"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 07-09-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1836506165584438",
   "posted": "2026-07-09T19:26:55Z",
   "gid": "1836506165584438"
  },
+ "notes": {
+  "title": "Minor Update - 07-09-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1836506165584438",
+  "posted": "2026-07-09T19:26:55Z",
+  "gid": "1836506165584438",
+  "lines": [
+   "Urn Runner sprint bonus reduced from +2m to 0 (trailing bonus reduced from +7m to +5m)",
+   "Urn Runner move speed bonus reduced from +3.5m to +2m",
+   "Urn Runner Stamina Recovery increased from +15% to +25%",
+   "Urn talking frequency increased from every 8s to every 6s",
+   "Urn talking sound distance increased (easier to hear a nearby Urn Runner)",
+   "Unstable Rift warning time reduced from 25s to 20s",
+   "Rift Troopers now have Spirit Resist (30/35/40/45%)",
+   "Rift Troopers now have Melee Resistance (25%)",
+   "Rift Troopers spawn interval increased from every 0.3s to 0.5s (spawns slightly more staggered)",
+   "Unstable Rift comeback resist aura radius increased from 20m to 35m",
+   "Rift Troopers max comeback count increased from 12 to 14",
+   "Objectives bounty split for nearby heroes reduced from 40% to 30% (this means slightly more portion of the bounty is split team wide rather than towards an individual player)",
+   "Scourge: Max Health Per Second reduced from 2.6% to 2.5%",
+   "Billy: Rising Ram T3 spirit scaling reduced from 0.035 to 0.03",
+   "Doorman: Bullet damage rescaled from 29.26 + 1.1/boon to 26 + 1.19",
+   "Doorman: Crit scaling reduced from -25% to -30%",
+   "Doorman: Hotel Guest T3 increased from 13s Cooldown on Failure to Check Out to 15s",
+   "Drifter: Bullet damage per boon reduced from +0.616 to +0.49",
+   "Drifter: Bloodscent T3 reduced from +12% to +11%",
+   "Drifter: Stalker's Mark cooldown increased from 20s to 24s",
+   "Drifter: Stalker's Mark T2 increased from -8s Cooldown to -12s",
+   "Drifter: Stalker's Mark T3 reduced from +2% Bleed to +1.5%",
+   "Graves: Jar of Dead T1 heal spirit scaling increased from 0.1 to 0.16",
+   "Graves: Jar of Dead now build up faster from neutral creeps",
+   "Graves: Grasping Hands immobilize duration reduced from 1.25s to 1s",
+   "Graves: Grasping Hands T3 cooldown increased from -10s to -14s",
+   "Graves: Essence Theft now procs from melee hits",
+   "Graves: Essence Theft T3 now also increases Max Steal Targets from 3 to 4",
+   "Graves: Borrowed Decree T1 changed from \"-15s Cooldown\" to \"-15s Cooldown and +25% Ghoul Speed\"",
+   "Graves: Borrowed Decree T2 changed from \"+25% Ghoul Speed and +10s Duration\" to \"-0.3s Time to Spawn and +10s Duration\"",
+   "Haze: Sleep Dagger T2 now also applies 15 Fixation Stacks",
+   "Haze: Sleep Dagger T2 reduced from -18s Cooldown to -17s",
+   "Holliday: Powder Keg spirit scaling reduced from 1.2 to 1.05",
+   "Mirage: Fire Scarabs T3 spirit scaling reduced from +0.17 to +0.13",
+   "Mirage: Dust Devil T3 spirit scaling reduced from +1 to +0.6",
+   "Mirage: Djinn's Mark cooldown reduced from 3s to 2.75",
+   "Mirage: Djinn's Mark T3 cooldown reduced from -1s Cooldown to -0.75s",
+   "Mirage: Traveler T3 increased from -70s Cooldown to -90s",
+   "Pocket: Affliction duration reduced from 11s to 10s",
+   "Shiv: Serrated Knives T3 spirit scaling reduced from +0.09 to +0.07",
+   "Shiv: Slice and Dice spirit scaling reduced from 1.44 to 1.2",
+   "Shiv: Slice and Dice T2 reduced from -6% Spirit Resist to -4%",
+   "Shiv: Bloodletting cooldown increased from 20s to 25s",
+   "Shiv: Bloodletting T1 increased from -10s Cooldown to -15s",
+   "Shiv: Bloodletting Damage Cleared reduced from 35% to 30%",
+   "Shiv: Bloodletting T2 Damage Cleared increased from 35% to 40%",
+   "Shiv: Killing Blow Health Threshold reduced from 20% to 18%",
+   "Shiv: Killing Blow T3 Health Threshold increased from +8% to +10%",
+   "Silver: Lycan Curse cooldown reduced from 80s to 60s",
+   "Victor: Shocking Reanimation cooldown reduced from 275s to 240s",
+   "Viscous: Splatter T3 spirit scaling reduced from +1.0 to +0.9",
+   "Yamato: Flying Slash range reduced from 28m to 26m",
+   "Yamato: Flying Slash T3 Charge Delay increased from 3s to 4s",
+   "Yamato: Flying Slash T3 Ally Targeting now requires alt cast input"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_frank",
+   "hero_haze",
+   "hero_necro",
+   "hero_werewolf"
+  ],
+  "nerfed": [
+   "hero_astro",
+   "hero_drifter",
+   "hero_mirage",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_viscous",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_discord": {
+   "name": "Scourge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "scourge",
+   "icon": "/img/items/upgrade_discord.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  },
+  "ability_drifter_hunger": {
+   "name": "Bloodscent",
+   "hero": "hero_drifter",
+   "slot": 3,
+   "icon": "/img/abilities/ability_drifter_hunger.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "ability_necro_fear": {
+   "name": "Essence Theft",
+   "hero": "hero_necro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_necro_fear.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_necro_zombiewall": {
+   "name": "Grasping Hands",
+   "hero": "hero_necro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_necro_zombiewall.webp"
+  },
+  "ability_punkgoat_goatflip": {
+   "name": "Rising Ram",
+   "hero": "hero_punkgoat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_punkgoat_goatflip.webp"
+  },
+  "ability_sleep_dagger": {
+   "name": "Sleep Dagger",
+   "hero": "hero_haze",
+   "slot": 1,
+   "icon": "/img/abilities/ability_sleep_dagger.webp"
+  },
+  "ability_werewolf_transformation": {
+   "name": "Lycan Curse",
+   "hero": "hero_werewolf",
+   "slot": 4,
+   "icon": "/img/abilities/ability_werewolf_transformation.webp"
+  },
+  "citadel_ability_flying_strike": {
+   "name": "Flying Slash",
+   "hero": "hero_yamato",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_flying_strike.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  },
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  },
+  "citadel_weapon_doorman_set": {
+   "name": "Weapon",
+   "hero": "hero_doorman",
+   "icon": "/img/abilities/citadel_weapon_doorman_set.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "mirage_teleport": {
+   "name": "Traveler",
+   "hero": "hero_mirage",
+   "slot": 4,
+   "icon": "/img/abilities/mirage_teleport.webp"
+  },
+  "mirage_tornado": {
+   "name": "Dust Devil",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  },
+  "synth_affliction": {
+   "name": "Affliction",
+   "hero": "hero_synth",
+   "slot": 4,
+   "icon": "/img/abilities/synth_affliction.webp"
+  },
+  "viscous_goo_grenade": {
+   "name": "Splatter",
+   "hero": "hero_viscous",
+   "slot": 1,
+   "icon": "/img/abilities/viscous_goo_grenade.webp"
+  }
+ },
  "counts": {
-  "changes": 46,
+  "changes": 60,
   "buffs": 10,
-  "nerfs": 22,
+  "nerfs": 25,
   "added": 0,
   "removed": 0,
-  "in_notes": 46,
+  "in_notes": 51,
   "not_in_notes": 0,
-  "unmatched": 0,
+  "unmatched": 9,
   "heroes": 13,
-  "items": 1
+  "items": 1,
+  "values": 49,
+  "mechanic": 11,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2f8db916d2854d2f10d009d867c10dfcc9c620dfd9085d422979b121828a7c19",
+  "generated": "2026-12-11T04:31:24Z",
+  "count": 10
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5cc68bf0136ba642f44a90f9acf70077546b621cb6655fe42133397545c0868c",
+  "generated": "2026-12-11T04:37:46Z",
+  "headline": "Soul Urn sprint cut and Shiv, Drifter and Mirage nerfs; Graves and Silver gain, Rift Troopers tougher",
+  "summary": "The Soul Urn loses its sprint speed and move speed bonuses but gains Stamina Recovery, so carriers trade burst for endurance. Rift Troopers and the Unstable Rift get tougher, with resists, a wider comeback aura and more comeback troopers. Hero changes lean toward nerfs for Shiv, Drifter, Mirage and Yamato, while Graves and Silver gain strength.",
+  "game_wide": "Objective souls shared with nearby players drop from 40% to 30%, so more of each objective bounty goes team-wide and less rewards the individual who takes it.",
+  "heroes": [
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Rising Ram's spirit scaling on max health damage drops from 0.035 to 0.03, a small cut to its late-game burst."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Sleep Dagger T2 now applies 15 Fixation Stacks, a real gain, offset slightly by its cooldown going from -18s to -17s."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Powder Keg explosion spirit scaling falls from 1.2 to 1.05, weakening her late-game area damage."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Affliction debuff duration drops from 11s to 10s, a small loss of control value."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Lycan Curse cooldown drops from 80s to 60s, a clear increase in how often it can be used."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Shocking Reanimation cooldown drops from 275s to 240s, allowing more frequent revives."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Splatter T3 spirit scaling falls from 1.0 to 0.9, a minor late-game damage cut."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Flying Slash range drops from 28m to 26m, T3 charge delay rises from 3s to 4s, and ally targeting now needs alt cast input."
+   }
+  ],
+  "tokens": {
+   "input": 4705,
+   "output": 3035
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_frank",
+   "hero_werewolf"
+  ],
+  "nerfed": [
+   "hero_astro",
+   "hero_haze",
+   "hero_punkgoat",
+   "hero_synth",
+   "hero_viscous",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_doorman",
+   "hero_drifter",
+   "hero_mirage",
+   "hero_necro",
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"billy-rising-ram-3-dealmaxhealthdamagepct-eaddtoscale","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct:EAddToScale","label":"Deal max health damage pct spirit scaling","tier":3,"kind":"changed","old":0.035,"new":0.03,"unit":"","direction":"nerf","notes":"in_notes","note":"Billy: Rising Ram T3 spirit scaling reduced from 0.035 to 0.03","text":"Billy, Rising Ram: Deal max health damage pct spirit scaling (upgrade 3) 0.035 to 0.03"},
- {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"kind":"changed","old":12,"new":11,"unit":"%","direction":"nerf","notes":"in_notes","note":"Drifter: Bloodscent T3 reduced from +12% to +11%","text":"Drifter, Bloodscent: Amplified Damage (upgrade 3) 12% to 11%"},
- {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.616,"new":0.49,"unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Bullet damage per boon reduced from +0.616 to +0.49","text":"Drifter: Bullet damage per boon 0.616 to 0.49"},
- {"id":"drifter-stalker-s-mark-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":24,"unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 20s to 24s","text":"Drifter, Stalker's Mark: Cooldown 20s to 24s"},
- {"id":"drifter-stalker-s-mark-2-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-8,"new":-12,"unit":"s","direction":"buff","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 20s to 24s","text":"Drifter, Stalker's Mark: Cooldown (upgrade 2) -8s to -12s"},
- {"id":"drifter-stalker-s-mark-3-dothealthpercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:3:DotHealthPercent","label":"Bleed Damage","tier":3,"kind":"changed","old":2,"new":1.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark T3 reduced from +2% Bleed to +1.5%","text":"Drifter, Stalker's Mark: Bleed Damage (upgrade 3) 2 to 1.5"},
- {"id":"graves-essence-theft-meleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"prop:MeleeBuildUp","label":"Melee build up","kind":"changed","new":0.2,"unit":"","notes":"in_notes","note":"Graves: Essence Theft now procs from melee hits","text":"Graves, Essence Theft: Melee build up none to 0.2"},
- {"id":"graves-essence-theft-3-maxstolentargets","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:MaxStolenTargets","label":"Max Steal Targets","tier":3,"kind":"changed","new":1,"unit":"","notes":"in_notes","note":"Graves: Essence Theft T3 now also increases Max Steal Targets from 3 to 4","text":"Graves, Essence Theft: Max Steal Targets (upgrade 3) none to 1"},
- {"id":"graves-borrowed-decree-1-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:1:MoveSpeedPercent","label":"Move speed percent","tier":1,"kind":"changed","new":25,"unit":"","notes":"in_notes","note":"Graves: Borrowed Decree T1 changed from \"-15s Cooldown\" to \"-15s Cooldown and +25% Ghoul Speed\"","text":"Graves, Borrowed Decree: Move speed percent (upgrade 1) none to 25"},
- {"id":"graves-borrowed-decree-2-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:2:MoveSpeedPercent","label":"Move speed percent","tier":2,"kind":"changed","old":25,"unit":"","notes":"in_notes","note":"Graves: Borrowed Decree T1 changed from \"-15s Cooldown\" to \"-15s Cooldown and +25% Ghoul Speed\"","text":"Graves, Borrowed Decree: Move speed percent (upgrade 2) 25 to none"},
- {"id":"graves-borrowed-decree-2-summonfrequency","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:2:SummonFrequency","label":"Time to Summon","tier":2,"kind":"changed","new":-0.3,"unit":"s","notes":"in_notes","note":"Graves: Borrowed Decree T2 changed from \"+25% Ghoul Speed and +10s Duration\" to \"-0.3s Time to Spawn and +10s Duration\"","text":"Graves, Borrowed Decree: Time to Summon (upgrade 2) none to -0.3s"},
- {"id":"graves-jar-of-dead-pickupsperneutraltrooperdeath","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:PickupsPerNeutralTrooperDeath","label":"Pickups per neutral trooper death","kind":"changed","old":2,"new":3,"unit":"","notes":"in_notes","note":"Graves: Jar of Dead now build up faster from neutral creeps","text":"Graves, Jar of Dead: Pickups per neutral trooper death 2 to 3"},
- {"id":"graves-jar-of-dead-1-healperpickup-eaddtoscale","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:1:HealPerPickup:EAddToScale","label":"Heal On Pickup spirit scaling","tier":1,"kind":"changed","old":0.1,"new":0.16,"unit":"","direction":"buff","notes":"in_notes","note":"Graves: Jar of Dead T1 heal spirit scaling increased from 0.1 to 0.16","text":"Graves, Jar of Dead: Heal On Pickup spirit scaling (upgrade 1) 0.1 to 0.16"},
- {"id":"graves-grasping-hands-immobilizeduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"prop:ImmobilizeDuration","label":"Immobilize Duration","kind":"changed","old":1.25,"new":1,"unit":"s","direction":"nerf","notes":"in_notes","note":"Graves: Grasping Hands immobilize duration reduced from 1.25s to 1s","text":"Graves, Grasping Hands: Immobilize Duration 1.25s to 1s"},
- {"id":"graves-grasping-hands-3-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-10,"new":-14,"unit":"s","direction":"buff","notes":"in_notes","note":"Graves: Grasping Hands T3 cooldown increased from -10s to -14s","text":"Graves, Grasping Hands: Cooldown (upgrade 3) -10s to -14s"},
- {"id":"haze-sleep-dagger-2-abilitycooldown","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-18,"new":-17,"unit":"s","direction":"nerf","notes":"in_notes","note":"Haze: Sleep Dagger T2 now also applies 15 Fixation Stacks","text":"Haze, Sleep Dagger: Cooldown (upgrade 2) -18s to -17s"},
- {"id":"haze-sleep-dagger-2-fixationstacks","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:FixationStacks","label":"Fixation stacks","tier":2,"kind":"changed","new":15,"unit":"","notes":"in_notes","note":"Haze: Sleep Dagger T2 now also applies 15 Fixation Stacks","text":"Haze, Sleep Dagger: Fixation stacks (upgrade 2) none to 15"},
- {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.2,"new":1.05,"unit":"","direction":"nerf","notes":"in_notes","note":"Holliday: Powder Keg spirit scaling reduced from 1.2 to 1.05","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.2 to 1.05"},
- {"id":"mirage-fire-scarabs-3-dps-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"kind":"changed","old":0.17,"new":0.13,"unit":"","direction":"nerf","notes":"in_notes","note":"Mirage: Fire Scarabs T3 spirit scaling reduced from +0.17 to +0.13","text":"Mirage, Fire Scarabs: Damage Per Second spirit scaling (upgrade 3) 0.17 to 0.13"},
- {"id":"mirage-djinn-s-mark-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":3,"new":2.75,"unit":"s","direction":"buff","notes":"in_notes","note":"Mirage: Djinn's Mark cooldown reduced from 3s to 2.75","text":"Mirage, Djinn's Mark: Cooldown 3s to 2.75s"},
- {"id":"mirage-djinn-s-mark-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:ProcCooldown","label":"Max Frequency","kind":"changed","old":3,"new":2.75,"unit":"s","notes":"in_notes","note":"Mirage: Djinn's Mark cooldown reduced from 3s to 2.75","text":"Mirage, Djinn's Mark: Max Frequency 3s to 2.75s"},
- {"id":"mirage-djinn-s-mark-3-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-1,"new":-0.75,"unit":"s","direction":"nerf","notes":"in_notes","note":"Mirage: Djinn's Mark cooldown reduced from 3s to 2.75","text":"Mirage, Djinn's Mark: Cooldown (upgrade 3) -1s to -0.75s"},
- {"id":"mirage-traveler-3-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-70,"new":-90,"unit":"s","direction":"buff","notes":"in_notes","note":"Mirage: Traveler T3 increased from -70s Cooldown to -90s","text":"Mirage, Traveler: Cooldown (upgrade 3) -70s to -90s"},
- {"id":"mirage-dust-devil-3-damage-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":1,"new":0.6,"unit":"","direction":"nerf","notes":"in_notes","note":"Mirage: Dust Devil T3 spirit scaling reduced from +1 to +0.6","text":"Mirage, Dust Devil: Damage spirit scaling (upgrade 3) 1 to 0.6"},
- {"id":"pocket-affliction-debuffduration","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":11,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Affliction duration reduced from 11s to 10s","text":"Pocket, Affliction: Debuff Duration 11s to 10s"},
- {"id":"shiv-serrated-knives-3-bleeddpsperstack-eaddtoscale","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack:EAddToScale","label":"Bleed DPS Per Knife spirit scaling","tier":3,"kind":"changed","old":0.09,"new":0.07,"unit":"","direction":"nerf","notes":"in_notes","note":"Shiv: Serrated Knives T3 spirit scaling reduced from +0.09 to +0.07","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling (upgrade 3) 0.09 to 0.07"},
- {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","old":1.4415,"new":1.2,"unit":"","direction":"nerf","notes":"in_notes","note":"Shiv: Slice and Dice spirit scaling reduced from 1.44 to 1.2","text":"Shiv, Slice and Dice: Impact Damage spirit scaling 1.4415 to 1.2"},
- {"id":"shiv-slice-and-dice-2-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"kind":"changed","old":-6,"new":-4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice T2 reduced from -6% Spirit Resist to -4%","text":"Shiv, Slice and Dice: Tech armor damage reduction (upgrade 2) -6% to -4%"},
- {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":25,"unit":"s","direction":"nerf","notes":"in_notes","note":"Shiv: Bloodletting cooldown increased from 20s to 25s","text":"Shiv, Bloodletting: Cooldown 20s to 25s"},
- {"id":"shiv-bloodletting-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DeferClearPct","label":"Deferred Damage Cleared","kind":"changed","old":35,"new":30,"unit":"%","direction":"nerf","notes":"in_notes","note":"Shiv: Bloodletting Damage Cleared reduced from 35% to 30%","text":"Shiv, Bloodletting: Deferred Damage Cleared 35% to 30%"},
- {"id":"shiv-bloodletting-1-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-10,"new":-15,"unit":"s","direction":"buff","notes":"in_notes","note":"Shiv: Bloodletting cooldown increased from 20s to 25s","text":"Shiv, Bloodletting: Cooldown (upgrade 1) -10s to -15s"},
- {"id":"shiv-bloodletting-2-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:2:DeferClearPct","label":"Deferred Damage Cleared","tier":2,"kind":"changed","old":35,"new":40,"unit":"%","direction":"buff","notes":"in_notes","note":"Shiv: Bloodletting Damage Cleared reduced from 35% to 30%","text":"Shiv, Bloodletting: Deferred Damage Cleared (upgrade 2) 35% to 40%"},
- {"id":"shiv-killing-blow-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:EnemyHealthPercent","label":"Enemy health threshold","kind":"changed","old":20,"new":18,"unit":"%","notes":"in_notes","note":"Shiv: Killing Blow Health Threshold reduced from 20% to 18%","text":"Shiv, Killing Blow: Enemy health threshold 20% to 18%"},
- {"id":"shiv-killing-blow-3-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:EnemyHealthPercent","label":"Enemy health threshold","tier":3,"kind":"changed","old":8,"new":10,"unit":"%","notes":"in_notes","note":"Shiv: Killing Blow Health Threshold reduced from 20% to 18%","text":"Shiv, Killing Blow: Enemy health threshold (upgrade 3) 8% to 10%"},
- {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":80,"new":60,"unit":"s","direction":"buff","notes":"in_notes","note":"Silver: Lycan Curse cooldown reduced from 80s to 60s","text":"Silver, Lycan Curse: Cooldown 80s to 60s"},
- {"id":"the-doorman-hotel-guest-3-latecheckoutcooldown","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"upgrade:3:LateCheckoutCooldown","label":"Late checkout cooldown","tier":3,"kind":"changed","old":13,"new":15,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Hotel Guest T3 increased from 13s Cooldown on Failure to Check Out to 15s","text":"The Doorman, Hotel Guest: Late checkout cooldown (upgrade 3) 13 to 15"},
- {"id":"the-doorman-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.1,"new":1.19,"unit":"","direction":"buff","notes":"in_notes","note":"Doorman: Bullet damage rescaled from 29.26 + 1.1/boon to 26 + 1.19","text":"The Doorman: Bullet damage per boon 1.1 to 1.19"},
- {"id":"the-doorman-ecritdamagebonusscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":0.75,"new":0.7,"unit":"x","direction":"nerf","notes":"in_notes","note":"Doorman: Bullet damage rescaled from 29.26 + 1.1/boon to 26 + 1.19","text":"The Doorman: Headshot damage bonus 0.75x to 0.7x"},
- {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":29.26,"new":26,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Bullet damage rescaled from 29.26 + 1.1/boon to 26 + 1.19","text":"The Doorman, Weapon: Bullet damage 29.26 to 26"},
- {"id":"victor-shocking-reanimation-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":275,"new":240,"unit":"s","direction":"buff","notes":"in_notes","note":"Victor: Shocking Reanimation cooldown reduced from 275s to 240s","text":"Victor, Shocking Reanimation: Cooldown 275s to 240s"},
- {"id":"viscous-splatter-3-damage-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":1,"new":0.9,"unit":"","direction":"nerf","notes":"in_notes","note":"Viscous: Splatter T3 spirit scaling reduced from +1.0 to +0.9","text":"Viscous, Splatter: Damage spirit scaling (upgrade 3) 1 to 0.9"},
- {"id":"yamato-flying-slash-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note":"Yamato: Flying Slash T3 Ally Targeting now requires alt cast input","text":"Yamato, Flying Slash: Behaviour flag: allow alt cast off to on"},
- {"id":"yamato-flying-slash-abilitycastrange","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":28,"new":26,"unit":"m","direction":"nerf","notes":"in_notes","note":"Yamato: Flying Slash range reduced from 28m to 26m","text":"Yamato, Flying Slash: Cast Range 28m to 26m"},
- {"id":"yamato-flying-slash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":3,"new":4,"unit":"s","notes":"in_notes","note":"Yamato: Flying Slash T3 Charge Delay increased from 3s to 4s","text":"Yamato, Flying Slash: Charge Delay (upgrade 3) 3s to 4s"},
- {"id":"scourge-maxhealthpercentasdps","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:MaxHealthPercentAsDPS","label":"Max Health per second","kind":"changed","old":2.6,"new":2.5,"unit":"%","direction":"nerf","notes":"in_notes","note":"Scourge: Max Health Per Second reduced from 2.6% to 2.5%","text":"Scourge: Max Health per second 2.6% to 2.5%"},
- {"id":"game-m-objectiveparams-m-nearplayersplitpct","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_NearPlayerSplitPct","label":"Objective: near player split pct","kind":"changed","old":40,"new":30,"unit":"","notes":"in_notes","note":"Objectives bounty split for nearby heroes reduced from 40% to 30% (this means slightly more portion of the bounty is split team wide rather than towards an individual player)","text":"Game: Objective: near player split pct 40 to 30"}
+ {"id":"billy-rising-ram-3-dealmaxhealthdamagepct-eaddtoscale","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct:EAddToScale","label":"Deal max health damage pct spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.035,"new":0.03,"old_display":"+0.035","new_display":"+0.03","unit":"","direction":"nerf","notes":"in_notes","note":"Billy: Rising Ram T3 spirit scaling reduced from 0.035 to 0.03","note_index":13,"text":"Billy, Rising Ram T3 upgrade: +0.035 Deal max health damage pct spirit scaling to +0.03 Deal max health damage pct spirit scaling"},
+ {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":12,"new":11,"old_display":"+12%","new_display":"+11%","unit":"%","direction":"nerf","notes":"in_notes","note":"Drifter: Bloodscent T3 reduced from +12% to +11%","note_index":18,"text":"Drifter, Bloodscent T3 upgrade: +12% Amplified Damage to +11% Amplified Damage"},
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.616,"new":0.49,"unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Bullet damage per boon reduced from +0.616 to +0.49","note_index":17,"text":"Drifter: Bullet damage per boon 0.616 to 0.49"},
+ {"id":"drifter-stalker-s-mark-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":20,"new":24,"unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 20s to 24s","note_index":19,"text":"Drifter, Stalker's Mark: Cooldown 20s to 24s"},
+ {"id":"drifter-stalker-s-mark-2-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-8,"new":-12,"old_display":"-8s","new_display":"-12s","unit":"s","direction":"buff","notes":"in_notes","note":"Drifter: Stalker's Mark T2 increased from -8s Cooldown to -12s","note_index":20,"text":"Drifter, Stalker's Mark T2 upgrade: -8s Cooldown to -12s Cooldown"},
+ {"id":"drifter-stalker-s-mark-3-dothealthpercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:3:DotHealthPercent","label":"Bleed Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":1.5,"old_display":"+2","new_display":"+1.5","unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark T3 reduced from +2% Bleed to +1.5%","note_index":21,"text":"Drifter, Stalker's Mark T3 upgrade: +2 Bleed Damage to +1.5 Bleed Damage"},
+ {"id":"graves-essence-theft-meleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"prop:MeleeBuildUp","label":"Melee build up","kind":"changed","layer":"value","new":0.2,"unit":"","notes":"in_notes","note":"Graves: Essence Theft now procs from melee hits","note_index":26,"text":"Graves, Essence Theft: Melee build up none to 0.2"},
+ {"id":"graves-essence-theft-3-maxstolentargets","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:MaxStolenTargets","label":"Max Steal Targets","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"unmatched","text":"Graves, Essence Theft T3 upgrade now changes Max Steal Targets by +1"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-maxstolentargets","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=MaxStolenTargets]","label":"Ability upgrades 3: Property upgrades: max stolen targets","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name MaxStolenTargets","unit":"","notes":"unmatched","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: max stolen targets none to bonus 1, property name MaxStolenTargets","ai_label":"Graves Essence Theft max steal targets bonus"},
+ {"id":"graves-borrowed-decree-1-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:1:MoveSpeedPercent","label":"Move speed percent","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":25,"new_display":"+25","unit":"","notes":"in_notes","note":"Graves: Borrowed Decree T1 changed from \"-15s Cooldown\" to \"-15s Cooldown and +25% Ghoul Speed\"","note_index":28,"text":"Graves, Borrowed Decree T1 upgrade now changes Move speed percent by +25"},
+ {"id":"graves-borrowed-decree-2-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:2:MoveSpeedPercent","label":"Move speed percent","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":25,"old_display":"+25","unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-1-movespeedpercent","text":"Graves, Borrowed Decree T2 upgrade no longer changes Move speed percent (was +25)"},
+ {"id":"graves-borrowed-decree-2-summonfrequency","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:2:SummonFrequency","label":"Time to Summon","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-0.3,"new_display":"-0.3s","unit":"s","notes":"in_notes","note":"Graves: Borrowed Decree T2 changed from \"+25% Ghoul Speed and +10s Duration\" to \"-0.3s Time to Spawn and +10s Duration\"","note_index":29,"text":"Graves, Borrowed Decree T2 upgrade now changes Time to Summon by -0.3s"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-0-m-vecpropertyupgrades-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=MoveSpeedPercent]","label":"Ability upgrades 1: Property upgrades: move speed percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 25, property name MoveSpeedPercent","unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-1-movespeedpercent","text":"Graves, Borrowed Decree: Ability upgrades 1: Property upgrades: move speed percent none to bonus 25, property name MoveSpeedPercent","ai_label":"Graves Borrowed Decree ghoul move speed bonus (T1)"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-1-m-vecpropertyupgrades-movespeedpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=MoveSpeedPercent]","label":"Ability upgrades 2: Property upgrades: move speed percent","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 25, property name MoveSpeedPercent","unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-1-movespeedpercent","text":"Graves, Borrowed Decree: Ability upgrades 2: Property upgrades: move speed percent bonus 25, property name MoveSpeedPercent to none","ai_label":"Graves Borrowed Decree ghoul move speed bonus (T2, removed)"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-1-m-vecpropertyupgrades-summonfrequency","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=SummonFrequency]","label":"Ability upgrades 2: Property upgrades: summon frequency","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -0.3, property name SummonFrequency","unit":"","notes":"unmatched","text":"Graves, Borrowed Decree: Ability upgrades 2: Property upgrades: summon frequency none to bonus -0.3, property name SummonFrequency","ai_label":"Graves Borrowed Decree ghoul spawn time (T2, added)"},
+ {"id":"graves-jar-of-dead-pickupsperneutraltrooperdeath","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:PickupsPerNeutralTrooperDeath","label":"Pickups per neutral trooper death","kind":"changed","layer":"value","old":2,"new":3,"unit":"","notes":"in_notes","note":"Graves: Jar of Dead now build up faster from neutral creeps","note_index":23,"text":"Graves, Jar of Dead: Pickups per neutral trooper death 2 to 3"},
+ {"id":"graves-jar-of-dead-1-healperpickup-eaddtoscale","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:1:HealPerPickup:EAddToScale","label":"Heal On Pickup spirit scaling","tier":1,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.1,"new":0.16,"old_display":"+0.1","new_display":"+0.16","unit":"","direction":"buff","notes":"in_notes","note":"Graves: Jar of Dead T1 heal spirit scaling increased from 0.1 to 0.16","note_index":22,"text":"Graves, Jar of Dead T1 upgrade: +0.1 Heal On Pickup spirit scaling to +0.16 Heal On Pickup spirit scaling"},
+ {"id":"graves-grasping-hands-immobilizeduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"prop:ImmobilizeDuration","label":"Immobilize Duration","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"s","direction":"nerf","notes":"in_notes","note":"Graves: Grasping Hands immobilize duration reduced from 1.25s to 1s","note_index":24,"text":"Graves, Grasping Hands: Immobilize Duration 1.25s to 1s"},
+ {"id":"graves-grasping-hands-3-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"new":-14,"old_display":"-10s","new_display":"-14s","unit":"s","direction":"buff","notes":"in_notes","note":"Graves: Grasping Hands T3 cooldown increased from -10s to -14s","note_index":25,"text":"Graves, Grasping Hands T3 upgrade: -10s Cooldown to -14s Cooldown"},
+ {"id":"haze-sleep-dagger-2-abilitycooldown","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-18,"new":-17,"old_display":"-18s","new_display":"-17s","unit":"s","direction":"nerf","notes":"in_notes","note":"Haze: Sleep Dagger T2 now also applies 15 Fixation Stacks","note_index":30,"text":"Haze, Sleep Dagger T2 upgrade: -18s Cooldown to -17s Cooldown"},
+ {"id":"haze-sleep-dagger-2-fixationstacks","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"upgrade:2:FixationStacks","label":"Fixation stacks","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":15,"new_display":"+15","unit":"","notes":"in_notes","note_ref":"haze-sleep-dagger-2-abilitycooldown","text":"Haze, Sleep Dagger T2 upgrade now changes Fixation stacks by +15"},
+ {"id":"haze-sleep-dagger-m-vecabilityupgrades-1-m-vecpropertyupgrades-fixationstacks","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=FixationStacks]","label":"Ability upgrades 2: Property upgrades: fixation stacks","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 15, property name FixationStacks","unit":"","notes":"in_notes","note_ref":"haze-sleep-dagger-2-abilitycooldown","text":"Haze, Sleep Dagger: Ability upgrades 2: Property upgrades: fixation stacks none to bonus 15, property name FixationStacks","ai_label":"Haze Sleep Dagger Fixation Stacks (T2, added)"},
+ {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.2,"new":1.05,"unit":"","direction":"nerf","notes":"in_notes","note":"Holliday: Powder Keg spirit scaling reduced from 1.2 to 1.05","note_index":32,"text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.2 to 1.05"},
+ {"id":"mirage-fire-scarabs-3-dps-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.17,"new":0.13,"old_display":"+0.17","new_display":"+0.13","unit":"","direction":"nerf","notes":"in_notes","note":"Mirage: Fire Scarabs T3 spirit scaling reduced from +0.17 to +0.13","note_index":33,"text":"Mirage, Fire Scarabs T3 upgrade: +0.17 Damage Per Second spirit scaling to +0.13 Damage Per Second spirit scaling"},
+ {"id":"mirage-djinn-s-mark-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":3,"new":2.75,"unit":"s","direction":"buff","notes":"in_notes","note":"Mirage: Djinn's Mark cooldown reduced from 3s to 2.75","note_index":35,"text":"Mirage, Djinn's Mark: Cooldown 3s to 2.75s"},
+ {"id":"mirage-djinn-s-mark-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:ProcCooldown","label":"Max Frequency","kind":"changed","layer":"value","old":3,"new":2.75,"unit":"s","notes":"in_notes","note_ref":"mirage-djinn-s-mark-abilitycooldown","text":"Mirage, Djinn's Mark: Max Frequency 3s to 2.75s"},
+ {"id":"mirage-djinn-s-mark-3-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-1,"new":-0.75,"old_display":"-1s","new_display":"-0.75s","unit":"s","direction":"nerf","notes":"in_notes","note":"Mirage: Djinn's Mark T3 cooldown reduced from -1s Cooldown to -0.75s","note_index":36,"text":"Mirage, Djinn's Mark T3 upgrade: -1s Cooldown to -0.75s Cooldown"},
+ {"id":"mirage-traveler-3-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-70,"new":-90,"old_display":"-70s","new_display":"-90s","unit":"s","direction":"buff","notes":"in_notes","note":"Mirage: Traveler T3 increased from -70s Cooldown to -90s","note_index":37,"text":"Mirage, Traveler T3 upgrade: -70s Cooldown to -90s Cooldown"},
+ {"id":"mirage-dust-devil-3-damage-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1,"new":0.6,"old_display":"+1","new_display":"+0.6","unit":"","direction":"nerf","notes":"in_notes","note":"Mirage: Dust Devil T3 spirit scaling reduced from +1 to +0.6","note_index":34,"text":"Mirage, Dust Devil T3 upgrade: +1 Damage spirit scaling to +0.6 Damage spirit scaling"},
+ {"id":"pocket-affliction-debuffduration","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":11,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Affliction duration reduced from 11s to 10s","note_index":38,"text":"Pocket, Affliction: Debuff Duration 11s to 10s"},
+ {"id":"shiv-serrated-knives-3-bleeddpsperstack-eaddtoscale","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack:EAddToScale","label":"Bleed DPS Per Knife spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.09,"new":0.07,"old_display":"+0.09","new_display":"+0.07","unit":"","direction":"nerf","notes":"in_notes","note":"Shiv: Serrated Knives T3 spirit scaling reduced from +0.09 to +0.07","note_index":39,"text":"Shiv, Serrated Knives T3 upgrade: +0.09 Bleed DPS Per Knife spirit scaling to +0.07 Bleed DPS Per Knife spirit scaling"},
+ {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","layer":"value","old":1.4415,"new":1.2,"unit":"","direction":"nerf","notes":"in_notes","note":"Shiv: Slice and Dice spirit scaling reduced from 1.44 to 1.2","note_index":40,"text":"Shiv, Slice and Dice: Impact Damage spirit scaling 1.4415 to 1.2"},
+ {"id":"shiv-slice-and-dice-2-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-6,"new":-4,"old_display":"-6%","new_display":"-4%","unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice T2 reduced from -6% Spirit Resist to -4%","note_index":41,"text":"Shiv, Slice and Dice T2 upgrade: -6% Tech armor damage reduction to -4% Tech armor damage reduction"},
+ {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":20,"new":25,"unit":"s","direction":"nerf","notes":"in_notes","note":"Shiv: Bloodletting cooldown increased from 20s to 25s","note_index":42,"text":"Shiv, Bloodletting: Cooldown 20s to 25s"},
+ {"id":"shiv-bloodletting-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DeferClearPct","label":"Deferred Damage Cleared","kind":"changed","layer":"value","old":35,"new":30,"unit":"%","direction":"nerf","notes":"in_notes","note":"Shiv: Bloodletting Damage Cleared reduced from 35% to 30%","note_index":44,"text":"Shiv, Bloodletting: Deferred Damage Cleared 35% to 30%"},
+ {"id":"shiv-bloodletting-1-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"new":-15,"old_display":"-10s","new_display":"-15s","unit":"s","direction":"buff","notes":"in_notes","note":"Shiv: Bloodletting T1 increased from -10s Cooldown to -15s","note_index":43,"text":"Shiv, Bloodletting T1 upgrade: -10s Cooldown to -15s Cooldown"},
+ {"id":"shiv-bloodletting-2-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:2:DeferClearPct","label":"Deferred Damage Cleared","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":35,"new":40,"old_display":"+35%","new_display":"+40%","unit":"%","direction":"buff","notes":"in_notes","note":"Shiv: Bloodletting T2 Damage Cleared increased from 35% to 40%","note_index":45,"text":"Shiv, Bloodletting T2 upgrade: +35% Deferred Damage Cleared to +40% Deferred Damage Cleared"},
+ {"id":"shiv-killing-blow-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:EnemyHealthPercent","label":"Enemy health threshold","kind":"changed","layer":"value","old":20,"new":18,"unit":"%","notes":"in_notes","note":"Shiv: Killing Blow Health Threshold reduced from 20% to 18%","note_index":46,"text":"Shiv, Killing Blow: Enemy health threshold 20% to 18%"},
+ {"id":"shiv-killing-blow-3-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:EnemyHealthPercent","label":"Enemy health threshold","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"new":10,"old_display":"+8%","new_display":"+10%","unit":"%","notes":"in_notes","note":"Shiv: Killing Blow T3 Health Threshold increased from +8% to +10%","note_index":47,"text":"Shiv, Killing Blow T3 upgrade: +8% Enemy health threshold to +10% Enemy health threshold"},
+ {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":80,"new":60,"unit":"s","direction":"buff","notes":"in_notes","note":"Silver: Lycan Curse cooldown reduced from 80s to 60s","note_index":48,"text":"Silver, Lycan Curse: Cooldown 80s to 60s"},
+ {"id":"the-doorman-hotel-guest-3-latecheckoutcooldown","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"upgrade:3:LateCheckoutCooldown","label":"Late checkout cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":13,"new":15,"old_display":"+13","new_display":"+15","unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Hotel Guest T3 increased from 13s Cooldown on Failure to Check Out to 15s","note_index":16,"text":"The Doorman, Hotel Guest T3 upgrade: +13 Late checkout cooldown to +15 Late checkout cooldown"},
+ {"id":"the-doorman-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.1,"new":1.19,"unit":"","direction":"buff","notes":"in_notes","note":"Doorman: Bullet damage rescaled from 29.26 + 1.1/boon to 26 + 1.19","note_index":14,"text":"The Doorman: Bullet damage per boon 1.1 to 1.19"},
+ {"id":"the-doorman-ecritdamagebonusscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","layer":"value","old":0.75,"new":0.7,"unit":"x","direction":"nerf","notes":"in_notes","note_ref":"the-doorman-modifier-value-base-bullet-damage-from-level","text":"The Doorman: Headshot damage bonus 0.75x to 0.7x"},
+ {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":29.26,"new":26,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"the-doorman-modifier-value-base-bullet-damage-from-level","text":"The Doorman, Weapon: Bullet damage 29.26 to 26"},
+ {"id":"victor-shocking-reanimation-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":275,"new":240,"unit":"s","direction":"buff","notes":"in_notes","note":"Victor: Shocking Reanimation cooldown reduced from 275s to 240s","note_index":49,"text":"Victor, Shocking Reanimation: Cooldown 275s to 240s"},
+ {"id":"viscous-splatter-3-damage-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1,"new":0.9,"old_display":"+1","new_display":"+0.9","unit":"","direction":"nerf","notes":"in_notes","note":"Viscous: Splatter T3 spirit scaling reduced from +1.0 to +0.9","note_index":50,"text":"Viscous, Splatter T3 upgrade: +1 Damage spirit scaling to +0.9 Damage spirit scaling"},
+ {"id":"yamato-flying-slash-abilitycastrange","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":28,"new":26,"unit":"m","direction":"nerf","notes":"in_notes","note":"Yamato: Flying Slash range reduced from 28m to 26m","note_index":51,"text":"Yamato, Flying Slash: Cast Range 28m to 26m"},
+ {"id":"yamato-flying-slash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":4,"old_display":"+3s","new_display":"+4s","unit":"s","notes":"in_notes","note":"Yamato: Flying Slash T3 Charge Delay increased from 3s to 4s","note_index":52,"text":"Yamato, Flying Slash T3 upgrade: +3s Charge Delay to +4s Charge Delay"},
+ {"id":"yamato-flying-slash-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note":"Yamato: Flying Slash T3 Ally Targeting now requires alt cast input","note_index":53,"text":"Yamato, Flying Slash: Behaviour flag: allow alt cast off to on"},
+ {"id":"scourge-maxhealthpercentasdps","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:MaxHealthPercentAsDPS","label":"Max Health per second","kind":"changed","layer":"value","old":2.6,"new":2.5,"unit":"%","direction":"nerf","notes":"in_notes","note":"Scourge: Max Health Per Second reduced from 2.6% to 2.5%","note_index":12,"text":"Scourge: Max Health per second 2.6% to 2.5%"},
+ {"id":"game-m-objectiveparams-m-nearplayersplitpct","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_NearPlayerSplitPct","label":"Objective souls shared with nearby players","kind":"changed","layer":"value","old":40,"new":30,"unit":"%","trend":"down","notes":"in_notes","note":"Objectives bounty split for nearby heroes reduced from 40% to 30% (this means slightly more portion of the bounty is split team wide rather than towards an individual player)","note_index":11,"text":"Game: Objective souls shared with nearby players 40% to 30%"},
+ {"id":"koth-cashin-map-object-m-comebackauramodifier-m-flauraradius","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_flAuraRadius","label":"Comeback aura modifier: Aura radius","raw_label":true,"kind":"changed","layer":"mechanic","old":787.402,"new":1377.95,"unit":"","trend":"up","notes":"unmatched","text":"Koth cashin (map object): Comeback aura modifier: Aura radius 787.402 to 1377.95","ai_label":"Unstable Rift comeback aura radius"},
+ {"id":"koth-cashin-map-object-m-comebackauramodifier-m-flauratargetingcylinderhalfheight","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_flAuraTargetingCylinderHalfHeight","label":"Comeback aura modifier: Aura targeting cylinder half height","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":1300,"unit":"","trend":"up","notes":"unmatched","text":"Koth cashin (map object): Comeback aura modifier: Aura targeting cylinder half height 1000 to 1300","ai_label":"Unstable Rift comeback aura targeting cylinder half height"},
+ {"id":"koth-cashin-map-object-m-comebackauramodifier-m-flauratargetingcylinderupoffset","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_flAuraTargetingCylinderUpOffset","label":"Comeback aura modifier: Aura targeting cylinder up offset","raw_label":true,"kind":"changed","layer":"mechanic","old":400,"new":600,"unit":"","trend":"up","notes":"unmatched","text":"Koth cashin (map object): Comeback aura modifier: Aura targeting cylinder up offset 400 to 600","ai_label":"Unstable Rift comeback aura targeting cylinder up offset"},
+ {"id":"koth-cashin-map-object-m-troopermodifier-m-vecmeleeresistpercents","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_TrooperModifier/m_vecMeleeResistPercents","label":"Trooper modifier: Melee resist percents","raw_label":true,"kind":"changed","layer":"mechanic","new":"25, 25, 25, 25","unit":"","notes":"unmatched","text":"Koth cashin (map object): Trooper modifier: Melee resist percents none to 25, 25, 25, 25","ai_label":"Rift Trooper melee resistance (added)"},
+ {"id":"koth-cashin-map-object-m-troopermodifier-m-vecspiritresistpercents","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_TrooperModifier/m_vecSpiritResistPercents","label":"Trooper modifier: Spirit resist percents","raw_label":true,"kind":"changed","layer":"mechanic","new":"30, 35, 40, 45","unit":"","notes":"unmatched","text":"Koth cashin (map object): Trooper modifier: Spirit resist percents none to 30, 35, 40, 45","ai_label":"Rift Trooper spirit resistance (added)"},
+ {"id":"other-abilities-soul-urn-bonusmovespeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":3.5,"new":2,"unit":"m","direction":"nerf","notes":"in_notes","note":"Urn Runner move speed bonus reduced from +3.5m to +2m","note_index":1,"text":"Other abilities: Move Speed 3.5m to 2m"},
+ {"id":"other-abilities-soul-urn-bonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","layer":"value","old":2,"new":0,"unit":"m","direction":"nerf","notes":"unmatched","text":"Other abilities: Sprint Speed 2m to 0m"},
+ {"id":"other-abilities-soul-urn-staminacooldownreduction","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:StaminaCooldownReduction","label":"Stamina Recovery","kind":"changed","layer":"value","old":15,"new":25,"unit":"%","notes":"in_notes","note":"Urn Runner Stamina Recovery increased from +15% to +25%","note_index":2,"text":"Other abilities: Stamina Recovery 15% to 25%"},
+ {"id":"other-abilities-soul-urn-trailingteambonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:TrailingTeamBonusSprintSpeed","label":"Trailing team bonus sprint speed","kind":"changed","layer":"value","old":7,"new":5,"unit":"","direction":"nerf","notes":"in_notes","note":"Urn Runner sprint bonus reduced from +2m to 0 (trailing bonus reduced from +7m to +5m)","note_index":0,"text":"Other abilities: Trailing team bonus sprint speed 7 to 5"}
  ]
 }

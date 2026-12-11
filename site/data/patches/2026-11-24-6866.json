@@ -1,0 +1,480 @@
+{
+ "schema": 2,
+ "id": "2026-11-24-6866",
+ "build": 6866,
+ "previous_build": 6865,
+ "date": "2026-11-24",
+ "time": "2026-11-24T20:01:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "dca492d664e77bdef97eeb80bbcbf0b749df651a",
+  "previous_commit": "c68b966d918d30dd5c8efa302ffde233de70ad0e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c68b966d918d...dca492d664e7"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 140,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 2,
+  "removed": 3,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 44,
+  "items": 0,
+  "values": 1,
+  "mechanic": 4,
+  "internal": 135,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "810c26ad915afef9e336bc2c94641b28c3864b2f7e1cf7216c94d76e71892679",
+  "generated": "2026-12-11T04:30:45Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"abrams-m-mapitemdraftbucketing","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Abrams: Item draft bucketing: 181 values changed none to none"},
+ {"id":"abrams-m-popularitems","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 140 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":140,"text":"Abrams: Popular items: 140 values changed none to none"},
+ {"id":"apollo-m-mapitemdraftbucketing","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Apollo: Item draft bucketing: 179 values changed none to none"},
+ {"id":"apollo-m-popularitems","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 144 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":144,"text":"Apollo: Popular items: 144 values changed none to none"},
+ {"id":"baba-m-mapitemdraftbucketing","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Baba: Item draft bucketing: 178 values changed none to none"},
+ {"id":"baba-m-popularitems","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 161 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":161,"text":"Baba: Popular items: 161 values changed none to none"},
+ {"id":"bebop-m-mapitemdraftbucketing","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Bebop: Item draft bucketing: 179 values changed none to none"},
+ {"id":"bebop-m-popularitems","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 157 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":157,"text":"Bebop: Popular items: 157 values changed none to none"},
+ {"id":"billy-m-mapitemdraftbucketing","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Billy: Item draft bucketing: 181 values changed none to none"},
+ {"id":"billy-m-popularitems","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 146 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":146,"text":"Billy: Popular items: 146 values changed none to none"},
+ {"id":"calico-m-mapitemdraftbucketing","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Calico: Item draft bucketing: 180 values changed none to none"},
+ {"id":"calico-m-popularitems","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 119 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":119,"text":"Calico: Popular items: 119 values changed none to none"},
+ {"id":"celeste-m-mapitemdraftbucketing","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Celeste: Item draft bucketing: 179 values changed none to none"},
+ {"id":"celeste-m-popularitems","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 147 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":147,"text":"Celeste: Popular items: 147 values changed none to none"},
+ {"id":"deadman-danny-m-mapitemdraftbucketing","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Deadman Danny: Item draft bucketing: 178 values changed none to none"},
+ {"id":"deadman-danny-m-popularitems","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 126 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":126,"text":"Deadman Danny: Popular items: 126 values changed none to none"},
+ {"id":"drifter-m-mapitemdraftbucketing","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Drifter: Item draft bucketing: 179 values changed none to none"},
+ {"id":"drifter-m-popularitems","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 167 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":167,"text":"Drifter: Popular items: 167 values changed none to none"},
+ {"id":"dynamo-m-mapitemdraftbucketing","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Dynamo: Item draft bucketing: 179 values changed none to none"},
+ {"id":"dynamo-m-popularitems","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 141 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":141,"text":"Dynamo: Popular items: 141 values changed none to none"},
+ {"id":"graves-m-mapitemdraftbucketing","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Graves: Item draft bucketing: 179 values changed none to none"},
+ {"id":"graves-m-popularitems","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 143 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":143,"text":"Graves: Popular items: 143 values changed none to none"},
+ {"id":"grey-talon-m-mapitemdraftbucketing","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Grey Talon: Item draft bucketing: 178 values changed none to none"},
+ {"id":"grey-talon-m-popularitems","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 124 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":124,"text":"Grey Talon: Popular items: 124 values changed none to none"},
+ {"id":"haze-m-mapitemdraftbucketing","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Haze: Item draft bucketing: 178 values changed none to none"},
+ {"id":"haze-m-popularitems","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 140 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":140,"text":"Haze: Popular items: 140 values changed none to none"},
+ {"id":"holliday-m-mapitemdraftbucketing","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Holliday: Item draft bucketing: 179 values changed none to none"},
+ {"id":"holliday-m-popularitems","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 165 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":165,"text":"Holliday: Popular items: 165 values changed none to none"},
+ {"id":"infernus-m-mapitemdraftbucketing","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Infernus: Item draft bucketing: 179 values changed none to none"},
+ {"id":"infernus-m-popularitems","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 126 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":126,"text":"Infernus: Popular items: 126 values changed none to none"},
+ {"id":"ivy-m-mapitemdraftbucketing","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Ivy: Item draft bucketing: 179 values changed none to none"},
+ {"id":"ivy-m-popularitems","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 165 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":165,"text":"Ivy: Popular items: 165 values changed none to none"},
+ {"id":"kelvin-m-mapitemdraftbucketing","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Kelvin: Item draft bucketing: 179 values changed none to none"},
+ {"id":"kelvin-m-popularitems","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 141 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":141,"text":"Kelvin: Popular items: 141 values changed none to none"},
+ {"id":"lady-geist-m-mapitemdraftbucketing","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Lady Geist: Item draft bucketing: 180 values changed none to none"},
+ {"id":"lady-geist-m-popularitems","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 136 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":136,"text":"Lady Geist: Popular items: 136 values changed none to none"},
+ {"id":"lash-m-mapitemdraftbucketing","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Lash: Item draft bucketing: 178 values changed none to none"},
+ {"id":"lash-m-popularitems","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 123 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":123,"text":"Lash: Popular items: 123 values changed none to none"},
+ {"id":"mcginnis-m-mapitemdraftbucketing","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"McGinnis: Item draft bucketing: 179 values changed none to none"},
+ {"id":"mcginnis-m-popularitems","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 152 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":152,"text":"McGinnis: Popular items: 152 values changed none to none"},
+ {"id":"mina-m-mapitemdraftbucketing","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Mina: Item draft bucketing: 178 values changed none to none"},
+ {"id":"mina-m-popularitems","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 111 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":111,"text":"Mina: Popular items: 111 values changed none to none"},
+ {"id":"mirage-m-mapitemdraftbucketing","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Mirage: Item draft bucketing: 179 values changed none to none"},
+ {"id":"mirage-m-popularitems","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 119 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":119,"text":"Mirage: Popular items: 119 values changed none to none"},
+ {"id":"mo-krill-m-mapitemdraftbucketing","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Mo & Krill: Item draft bucketing: 180 values changed none to none"},
+ {"id":"mo-krill-m-popularitems","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 131 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":131,"text":"Mo & Krill: Popular items: 131 values changed none to none"},
+ {"id":"nurse-harrow-m-mapitemdraftbucketing","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Nurse Harrow: Item draft bucketing: 180 values changed none to none"},
+ {"id":"nurse-harrow-m-popularitems","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 170 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":170,"text":"Nurse Harrow: Popular items: 170 values changed none to none"},
+ {"id":"paige-m-mapitemdraftbucketing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Paige: Item draft bucketing: 179 values changed none to none"},
+ {"id":"paige-m-popularitems","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 150 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":150,"text":"Paige: Popular items: 150 values changed none to none"},
+ {"id":"paradox-m-mapitemdraftbucketing","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Paradox: Item draft bucketing: 180 values changed none to none"},
+ {"id":"paradox-m-popularitems","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 133 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":133,"text":"Paradox: Popular items: 133 values changed none to none"},
+ {"id":"pocket-m-mapitemdraftbucketing","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Pocket: Item draft bucketing: 179 values changed none to none"},
+ {"id":"pocket-m-popularitems","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 132 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":132,"text":"Pocket: Popular items: 132 values changed none to none"},
+ {"id":"rat-king-m-mapitemdraftbucketing","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Rat King: Item draft bucketing: 180 values changed none to none"},
+ {"id":"rat-king-m-popularitems","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 139 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":139,"text":"Rat King: Popular items: 139 values changed none to none"},
+ {"id":"rem-m-mapitemdraftbucketing","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Rem: Item draft bucketing: 179 values changed none to none"},
+ {"id":"rem-m-popularitems","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 161 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":161,"text":"Rem: Popular items: 161 values changed none to none"},
+ {"id":"seven-m-mapitemdraftbucketing","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Seven: Item draft bucketing: 179 values changed none to none"},
+ {"id":"seven-m-popularitems","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 161 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":161,"text":"Seven: Popular items: 161 values changed none to none"},
+ {"id":"shiv-m-mapitemdraftbucketing","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Shiv: Item draft bucketing: 181 values changed none to none"},
+ {"id":"shiv-m-popularitems","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 141 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":141,"text":"Shiv: Popular items: 141 values changed none to none"},
+ {"id":"silver-m-mapitemdraftbucketing","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Silver: Item draft bucketing: 181 values changed none to none"},
+ {"id":"silver-m-popularitems","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 151 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":151,"text":"Silver: Popular items: 151 values changed none to none"},
+ {"id":"sinclair-m-mapitemdraftbucketing","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Sinclair: Item draft bucketing: 178 values changed none to none"},
+ {"id":"sinclair-m-popularitems","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 143 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":143,"text":"Sinclair: Popular items: 143 values changed none to none"},
+ {"id":"solomon-m-mapitemdraftbucketing","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Solomon: Item draft bucketing: 180 values changed none to none"},
+ {"id":"solomon-m-popularitems","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 140 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":140,"text":"Solomon: Popular items: 140 values changed none to none"},
+ {"id":"the-doorman-m-mapitemdraftbucketing","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"The Doorman: Item draft bucketing: 179 values changed none to none"},
+ {"id":"the-doorman-m-popularitems","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 134 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":134,"text":"The Doorman: Popular items: 134 values changed none to none"},
+ {"id":"venator-m-mapitemdraftbucketing","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Venator: Item draft bucketing: 181 values changed none to none"},
+ {"id":"venator-m-popularitems","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 148 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":148,"text":"Venator: Popular items: 148 values changed none to none"},
+ {"id":"victor-m-mapitemdraftbucketing","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Victor: Item draft bucketing: 180 values changed none to none"},
+ {"id":"victor-m-popularitems","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 137 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":137,"text":"Victor: Popular items: 137 values changed none to none"},
+ {"id":"vindicta-m-mapitemdraftbucketing","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Vindicta: Item draft bucketing: 178 values changed none to none"},
+ {"id":"vindicta-m-popularitems","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 137 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":137,"text":"Vindicta: Popular items: 137 values changed none to none"},
+ {"id":"violet-m-mapitemdraftbucketing","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Violet: Item draft bucketing: 180 values changed none to none"},
+ {"id":"violet-m-popularitems","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 142 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":142,"text":"Violet: Popular items: 142 values changed none to none"},
+ {"id":"viscous-m-mapitemdraftbucketing","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Viscous: Item draft bucketing: 180 values changed none to none"},
+ {"id":"viscous-m-popularitems","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 176 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":176,"text":"Viscous: Popular items: 176 values changed none to none"},
+ {"id":"vyper-m-mapitemdraftbucketing","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Vyper: Item draft bucketing: 179 values changed none to none"},
+ {"id":"vyper-m-popularitems","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 151 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":151,"text":"Vyper: Popular items: 151 values changed none to none"},
+ {"id":"warden-m-mapitemdraftbucketing","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"Warden: Item draft bucketing: 180 values changed none to none"},
+ {"id":"warden-m-popularitems","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 149 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":149,"text":"Warden: Popular items: 149 values changed none to none"},
+ {"id":"wraith-m-mapitemdraftbucketing","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 179 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":179,"text":"Wraith: Item draft bucketing: 179 values changed none to none"},
+ {"id":"wraith-m-popularitems","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 132 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":132,"text":"Wraith: Popular items: 132 values changed none to none"},
+ {"id":"yamato-m-mapitemdraftbucketing","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 181 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":181,"text":"Yamato: Item draft bucketing: 181 values changed none to none"},
+ {"id":"yamato-m-popularitems","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 142 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":142,"text":"Yamato: Popular items: 142 values changed none to none"},
+ {"id":"boho-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Boho (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"boho-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Boho (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"bomber-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Bomber (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"bomber-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Bomber (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"cadence-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Cadence (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"cadence-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Cadence (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"druid-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Druid (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"druid-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Druid (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"early-gold-pickup-aura-modifier-entry","group":"general","entity":"modifiers-modifier_early_gold_pickup_aura","entity_name":"Early gold pickup aura (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"Entry removed","ai_label":"Early gold pickup aura modifier (removed)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Early gold pickup aura (modifier): Entry removed"},
+ {"id":"fathom-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Fathom (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"fathom-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Fathom (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"fortuna-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Fortuna (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"fortuna-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Fortuna (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"game-m-streetbrawl-added","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"cluster:m_StreetBrawl:added","label":"Street Brawl: 4 values added","ai_label":"Street Brawl item draft good-pick rate threshold by tier (added)","raw_label":true,"kind":"added","layer":"value","unit":"","count":4,"children":[{"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-1-m-flgooditempickratethreshol","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_1/m_flGoodItemPickRateThreshold","label":"Street Brawl: Item tier to item draft buckets: E mod tier 1: Good item pick rate threshold","old":null,"new":15,"unit":""},{"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-2-m-flgooditempickratethreshol","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_2/m_flGoodItemPickRateThreshold","label":"Street Brawl: Item tier to item draft buckets: E mod tier 2: Good item pick rate threshold","old":null,"new":10,"unit":""},{"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-3-m-flgooditempickratethreshol","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_3/m_flGoodItemPickRateThreshold","label":"Street Brawl: Item tier to item draft buckets: E mod tier 3: Good item pick rate threshold","old":null,"new":5,"unit":""},{"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-4-m-flgooditempickratethreshol","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_4/m_flGoodItemPickRateThreshold","label":"Street Brawl: Item tier to item draft buckets: E mod tier 4: Good item pick rate threshold","old":null,"new":5,"unit":""}],"notes":"no_notes","text":"Game: Street Brawl: 4 values added"},
+ {"id":"generic-person-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Generic Person (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"generic-person-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Generic Person (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"graf-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Graf (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"graf-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Graf (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"gunslinger-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Gunslinger (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"gunslinger-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Gunslinger (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftbucketing","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Hero template (all heroes inherit it): Item draft bucketing: 178 values changed none to none"},
+ {"id":"hero-testhero-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 180 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":180,"text":"hero_testhero (in development): Item draft bucketing: 180 values changed none to none"},
+ {"id":"hero-testhero-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"hero_testhero (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"item-punchable-gold-map-object-entry","group":"general","entity":"misc-citadel_item_punchable_gold","entity_name":"Item punchable gold (map object)","section":"base","section_name":"","stat":"struct:entry","label":"Entry removed","ai_label":"Item punchable gold map object (removed)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Item punchable gold (map object): Entry removed"},
+ {"id":"kali-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Kali (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"kali-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Kali (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"neutral-gold-pickup-aura-modifier-entry","group":"general","entity":"modifiers-modifier_neutral_gold_pickup_aura","entity_name":"Neutral gold pickup aura (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"Entry removed","ai_label":"Neutral gold pickup aura modifier (removed)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Neutral gold pickup aura (modifier): Entry removed"},
+ {"id":"opera-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Opera (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"opera-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Opera (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"pickup-soulbag-map-object-entry","group":"general","entity":"misc-citadel_pickup_soulbag","entity_name":"Pickup soulbag (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"Pickup soulbag map object (added)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup soulbag (map object): New entry"},
+ {"id":"raven-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Raven (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"raven-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Raven (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"rutger-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Rutger (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"rutger-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Rutger (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"shield-guy-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Shield Guy (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"shield-guy-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Shield Guy (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"skyrunner-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Skyrunner (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"skyrunner-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Skyrunner (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"swan-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Swan (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"swan-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Swan (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"targetdummy-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"TargetDummy (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"targetdummy-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"TargetDummy (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"the-boss-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"The Boss (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"the-boss-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"The Boss (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"thumper-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Thumper (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"thumper-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Thumper (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"trapper-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Trapper (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"trapper-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Trapper (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"vandal-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Vandal (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"vandal-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Vandal (in development): Popular items: Timestamp 1790702781 to 1795462503"},
+ {"id":"wrecker-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/*","label":"Item draft bucketing: 178 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":178,"text":"Wrecker (in development): Item draft bucketing: 178 values changed none to none"},
+ {"id":"wrecker-in-development-m-popularitems-m-untimestamp","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_PopularItems/m_unTimestamp","label":"Popular items: Timestamp","raw_label":true,"kind":"changed","layer":"internal","old":1790702781,"new":1795462503,"unit":"","trend":"up","text":"Wrecker (in development): Popular items: Timestamp 1790702781 to 1795462503"}
+ ]
+}

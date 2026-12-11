@@ -1,0 +1,149 @@
+{
+ "schema": 2,
+ "id": "2024-09-13-5145",
+ "build": 5145,
+ "previous_build": 5143,
+ "date": "2024-09-13",
+ "time": "2024-09-13T20:05:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0252eeaf5afd1a40f313d3421d8b69fa335265f9",
+  "previous_commit": "2f4d5a893894f6c6a9124556580da50e572e69ac",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2f4d5a893894...0252eeaf5afd"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost",
+   "hero_hornet",
+   "hero_kelvin",
+   "hero_orion",
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "ability_guided_arrow": {
+   "name": "Guided Owl",
+   "hero": "hero_orion",
+   "slot": 4,
+   "icon": "/img/abilities/ability_guided_arrow.webp"
+  },
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  },
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  },
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  },
+  "viscous_goo_puddle": {
+   "name": "viscous_goo_puddle"
+  }
+ },
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 5,
+  "items": 0,
+  "values": 0,
+  "mechanic": 7,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "46bbf92ff542c546ad97f09b6ff00fd8658a7b2f5a78c1d2f683f483718a8075",
+  "generated": "2026-12-11T04:35:15Z",
+  "count": 7
+ },
+ "changes": [
+ {"id":"grey-talon-guided-owl-m-guidingmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"struct:m_GuidingModifier/m_nEnabledStateMask","label":"Guiding modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_DASH_DISABLED","unit":"","notes":"no_notes","text":"Grey Talon, Guided Owl: Guiding modifier: Enabled state mask none to MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_DASH_DISABLED","ai_label":"Grey Talon Guided Owl: guiding modifier disabled states"},
+ {"id":"grey-talon-rain-of-arrows-m-inairmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_InAirModifier/m_nEnabledStateMask","label":"In air modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","new":"MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: In air modifier: Enabled state mask MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES to MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","ai_label":"Grey Talon Rain of Arrows: in-air modifier disabled states"},
+ {"id":"kelvin-frozen-shelter-m-nabilitybehaviors","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","new":"CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ability behaviors CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY to CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","ai_label":"Kelvin Frozen Shelter: ability behavior flags"},
+ {"id":"lady-geist-life-drain-m-nabilitybehaviors","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS","new":"CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","unit":"","notes":"no_notes","text":"Lady Geist, Life Drain: Ability behaviors CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS to CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","ai_label":"Lady Geist Life Drain: ability behavior flags"},
+ {"id":"vindicta-flight-m-nabilitybehaviors","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_MOVEMENT","new":"CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_MOVEMENT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTO...","unit":"","notes":"no_notes","text":"Vindicta, Flight: Ability behaviors CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_MOVEMENT to CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_MOVEMENT | CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTO...","ai_label":"Vindicta Flight: ability behavior flags"},
+ {"id":"viscous-goo-ball-m-nabilitybehaviors","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CANNOT_CANCEL_DURING_CHANNEL","new":"CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CANNOT_CANCEL_DURING_CHANNEL | CITADEL_ABILI...","unit":"","notes":"no_notes","text":"Viscous, Goo Ball: Ability behaviors CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CANNOT_CANCEL_DURING_CHANNEL to CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_CANNOT_CANCEL_DURING_CHANNEL | CITADEL_ABILI...","ai_label":"Viscous Goo Ball: ability behavior flags"},
+ {"id":"other-abilities-viscous-goo-puddle-m-nabilitybehaviors","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"viscous_goo_puddle","section_name":"viscous_goo_puddle","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_MUST_BE_CAST_ON_GROUND","new":"CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET","unit":"","notes":"no_notes","text":"Other abilities: Ability behaviors CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_MUST_BE_CAST_ON_GROUND to CITADEL_ABILITY_BEHAVIOR_CHANNELLED | CITADEL_ABILITY_BEHAVIOR_NO_TARGET","ai_label":"Viscous goo puddle (other abilities): ability behavior flags"}
+ ]
+}

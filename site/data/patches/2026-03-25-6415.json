@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2026-03-25-6415",
+ "build": 6415,
+ "previous_build": 6414,
+ "date": "2026-03-25",
+ "time": "2026-03-26T01:46:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8788b221e754eb6756b0ebb9ec7239a6ef5e690d",
+  "previous_commit": "f47fd8f2052098255df157b5a2ef75a24927065a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f47fd8f20520...8788b221e754"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  }
+ },
+ "abilities": {
+  "ability_bounce_pad": {
+   "name": "Bounce Pad",
+   "hero": "hero_astro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bounce_pad.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1942f8afb40f6712b0d72d62cd802adf9c397628a350250908cd014f3c48942c",
+  "generated": "2026-12-11T04:31:54Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"holliday-bounce-pad-m-bouncemodifier-m-ag2herostate","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_BounceModifier/m_AG2HeroState","label":"Bounce modifier: Ag2 hero state","raw_label":true,"kind":"changed","layer":"mechanic","old":"param name astro_bouncepad_stomp","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Bounce modifier: Ag2 hero state param name astro_bouncepad_stomp to none"}
+ ]
+}

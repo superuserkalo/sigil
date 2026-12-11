@@ -1,18 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-06-19-5674",
  "build": 5674,
- "previous_build": 5668,
+ "previous_build": 5672,
  "date": "2025-06-19",
  "time": "2025-06-19T16:46:51Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "d90cb37be1d1856de32a0d5abebc287b8b6d756e",
-  "previous_commit": "a1381639312753ced40707bdf3b5ef7feb4651b9",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a13816393127...d90cb37be1d1"
+  "previous_commit": "220b3e6f3e33fa12f0b0ac945a10443953e38f2c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/220b3e6f3e33...d90cb37be1d1"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "afc0277c5c21abfac879f487a7e4a5159a2c13fdba286e34c6926b8edd69d7f7",
+  "generated": "2026-12-11T04:40:44Z",
+  "headline": "Mirage Tornado lift height cut from 2 to 0.5, a major nerf to its air effect",
+  "summary": "This update has one change: Mirage's Tornado now lifts targets far less, dropping its distance above ground from 2 to 0.5 (-75%). Valve's notes are empty, so the change is only visible in the value itself. The lift is the part of Tornado that matters most in play, so this is a real weakening of the ability.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Tornado lift falls from 2 to 0.5 (-75%), so enemies are barely raised and its airborne setup and disruption are much weaker."
+   }
+  ],
+  "tokens": {
+   "input": 693,
+   "output": 728
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mirage-tornado-distanceaboveground","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:DistanceAboveGround","label":"Distance above ground","kind":"changed","old":2,"new":0.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Distance above ground 2 to 0.5"}
+ {"id":"mirage-tornado-distanceaboveground","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:DistanceAboveGround","label":"Distance above ground","kind":"changed","layer":"value","old":2,"new":0.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Distance above ground 2 to 0.5"}
  ]
 }

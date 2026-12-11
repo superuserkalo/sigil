@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-12-6283",
  "build": 6283,
  "previous_build": 6281,
@@ -11,28 +11,425 @@
   "previous_commit": "c66c276b6c7d6bb7640a0106f64355b19f5d787c",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c66c276b6c7d...7c190577fec5"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Apollo - A Cut Above",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1824459501608168",
+  "posted": "2026-02-12T22:00:11Z",
+  "gid": "1824459501608168"
+ },
+ "notes": {
+  "title": "Apollo - A Cut Above",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1824459501608168",
+  "posted": "2026-02-12T22:00:11Z",
+  "gid": "1824459501608168",
+  "lines": [
+   "Apollo",
+   "After weeks of waiting, Apollo finally graces us with his presence. With Flawless Advance the fencer begins his approach, timing his strikes perfectly to inflict more damage. Counter-attacks aren't a concern for Apollo, as a flourish of his blade deflects the damage and triggers a quick Riposte, and Disengaging Sigil allows him to jump out of the fray with ease. For his final blow, Apollo dons his fencer's mask and channels Ixia's might with Itani Lo Sahn, leaving enemies defeated in his wake. - \"Sa la rex vogali!\"",
+   "With Apollo's release, that concludes the rollout of our Old Gods, New Blood update. Thank you to everyone for the warm welcome of our new Patrons, getting your hands dirty in Street Brawl, and voting for your favorite heroes!",
+   "Voting Stats:",
+   "60,776,963 total votes were cast across the event",
+   "Exactly 600 people had the foresight to only vote for the eventual winner each round",
+   "The largest winning margin was Venator over Celeste at 11%",
+   "The highest number of votes cast by an individual player was 813... and every single one was for Celeste"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman",
+   "hero_drifter",
+   "hero_forge",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_priest",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  },
+  "ability_fencer_lunge": {
+   "name": "Flawless Advance",
+   "hero": "hero_fencer",
+   "slot": 3,
+   "icon": "/img/abilities/ability_fencer_lunge.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_fencer_riposte_attack": {
+   "name": "Riposte"
+  },
+  "ability_fencer_throwblade": {
+   "name": "Disengaging Sigil",
+   "hero": "hero_fencer",
+   "slot": 1,
+   "icon": "/img/abilities/ability_fencer_throwblade.webp"
+  },
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  },
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_melee_fencer": {
+   "name": "Melee",
+   "hero": "hero_fencer",
+   "icon": "/img/abilities/ability_melee_fencer.webp"
+  },
+  "ability_priest_weaponswap": {
+   "name": "Ira Domini",
+   "hero": "hero_priest",
+   "slot": 4,
+   "icon": "/img/abilities/ability_priest_weaponswap.webp"
+  },
+  "ability_throw_sand": {
+   "name": "Sand Blast",
+   "hero": "hero_krill",
+   "slot": 3,
+   "icon": "/img/abilities/ability_throw_sand.webp"
+  },
+  "ability_vampirebat_batblink": {
+   "name": "Sanguine Retreat",
+   "hero": "hero_vampirebat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_vampirebat_batblink.webp"
+  },
+  "ability_vampirebat_batswarm": {
+   "name": "Nox Nostra",
+   "hero": "hero_vampirebat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_vampirebat_batswarm.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_weapon_fencer_alt": {
+   "name": "citadel_weapon_fencer_alt",
+   "icon": "/img/abilities/citadel_weapon_fencer_alt.webp"
+  },
+  "citadel_weapon_fencer_set": {
+   "name": "Weapon",
+   "hero": "hero_fencer",
+   "icon": "/img/abilities/citadel_weapon_fencer_set.webp"
+  },
+  "citadel_weapon_necro_set": {
+   "name": "Weapon",
+   "hero": "hero_necro",
+   "icon": "/img/abilities/citadel_weapon_necro_set.webp"
+  },
+  "drifter_darkness": {
+   "name": "Eternal Night",
+   "hero": "hero_drifter",
+   "slot": 4,
+   "icon": "/img/abilities/drifter_darkness.webp"
+  },
+  "synth_affliction": {
+   "name": "Affliction",
+   "hero": "hero_synth",
+   "slot": 4,
+   "icon": "/img/abilities/synth_affliction.webp"
+  },
+  "synth_barrage": {
+   "name": "Barrage",
+   "hero": "hero_synth",
+   "slot": 1,
+   "icon": "/img/abilities/synth_barrage.webp"
+  },
+  "synth_plasma_flux": {
+   "name": "Flying Cloak",
+   "hero": "hero_synth",
+   "slot": 2,
+   "icon": "/img/abilities/synth_plasma_flux.webp"
+  },
+  "synth_pulse": {
+   "name": "Enchanter's Satchel",
+   "hero": "hero_synth",
+   "slot": 3,
+   "icon": "/img/abilities/synth_pulse.webp"
+  }
+ },
  "counts": {
-  "changes": 8,
+  "changes": 37,
   "buffs": 2,
   "nerfs": 0,
-  "added": 6,
+  "added": 9,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 12,
+  "items": 0,
+  "values": 8,
+  "mechanic": 11,
+  "internal": 18,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9b2e703d021027c475d1bee09c244ed81b582ac163dfbb1bb80fd2ad7d317492",
+  "generated": "2026-12-11T04:32:26Z",
+  "count": 9
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "fa457ec624bc8ebf093b2dd3b9cea63c8f10df313a9a4e220e365cdae74b498e",
+  "generated": "2026-12-11T04:43:12Z",
+  "headline": "Apollo joins the roster with 740 max health; ult-state tags change on seven heroes",
+  "summary": "The main change is Apollo's launch: his base health rises from 700 to 740 and his per-boon health from 41 to 44, which makes the new fencer sturdier than his first pass. Most other entries are internal state-mask swaps tied to the Sinclair ult system, with no numeric values changed. Sinclair's Audience Participation gets the largest real gameplay change.",
+  "game_wide": "No game-wide numeric changes are listed; the update's gameplay impact is limited to Apollo's new kit and the Sinclair ult-state modifiers.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Max health 700 to 740 and health per boon 41 to 44 make the new fencer harder to burst down than his baseline stats would suggest."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Frozen Shelter's ice dome state tag changes to the Sinclair tax ult state; no numeric values change."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Heavy Barrage's dash-while-channeling state tag changes from U to S; the swap is untagged and no values change."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Hotel Guest's Track enemy state tag changes to the Sinclair tax ult state; no numbers change."
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Ira Domini's self modifier swaps the ULTING state for a Sinclair tax state while keeping ammo-change disable; no numbers change."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1893,
+   "output": 2085
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman",
+   "hero_drifter",
+   "hero_forge",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_priest",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-flawless-advance-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: New ability"},
- {"id":"apollo-riposte-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Riposte: New ability"},
- {"id":"apollo-disengaging-sigil-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Disengaging Sigil: New ability"},
- {"id":"apollo-itani-lo-sahn-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: New ability"},
- {"id":"apollo-melee-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_melee_fencer","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Melee: New ability"},
- {"id":"apollo-modifier-value-base-health-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":41,"new":44,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Health per boon 41 to 44"},
- {"id":"apollo-emaxhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":700,"new":740,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Max health 700 to 740"},
- {"id":"apollo-weapon-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"citadel_weapon_fencer_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Apollo, Weapon: New ability"}
+ {"id":"apollo-flawless-advance-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: New ability"},
+ {"id":"apollo-riposte-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Riposte: New ability"},
+ {"id":"apollo-disengaging-sigil-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Disengaging Sigil: New ability"},
+ {"id":"apollo-itani-lo-sahn-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: New ability"},
+ {"id":"apollo-melee-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_melee_fencer","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Melee: New ability"},
+ {"id":"apollo-modifier-value-base-health-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":41,"new":44,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Health per boon 41 to 44"},
+ {"id":"apollo-emaxhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":700,"new":740,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Max health 700 to 740"},
+ {"id":"apollo-m-bprereleaseonly","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Apollo: Prerelease only yes to no","ai_label":"Apollo prerelease-only flag"},
+ {"id":"apollo-m-shopstatdisplay-m-eweaponstatsdisplay-m-eweaponattributes","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_eWeaponAttributes","label":"Shop stat display: Weapon stats display: Weapon attributes","raw_label":true,"kind":"changed","layer":"internal","old":"EWeaponAttribute_Spreadshot | EWeaponAttribute_CloseRange","new":"EWeaponAttribute_MediumRange | EWeaponAttribute_Projectile","unit":"","text":"Apollo: Shop stat display: Weapon stats display: Weapon attributes EWeaponAttribute_Spreadshot | EWeaponAttribute_CloseRange to EWeaponAttribute_MediumRange | EWeaponAttribute_Projectile"},
+ {"id":"apollo-weapon-added","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"citadel_weapon_fencer_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Apollo, Weapon: New ability"},
+ {"id":"drifter-eternal-night-m-castermodifier-m-nenabledstatemask","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"struct:m_CasterModifier/m_nEnabledStateMask","label":"Caster modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_ULTING","new":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","unit":"","notes":"no_notes","text":"Drifter, Eternal Night: Caster modifier: Enabled state mask MODIFIER_STATE_ULTING to MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","ai_label":"Drifter Eternal Night caster modifier: enabled state"},
+ {"id":"graves-weapon-m-dummytethermodifier-m-tetherparticle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"struct:m_DummyTetherModifier/m_TetherParticle","label":"Dummy tether modifier: Tether particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/necro/necro_weapon.vpcf","new":"resource_name:particles/weapon_fx/necro/necro_weapon_ricochet.vpcf","unit":"","text":"Graves, Weapon: Dummy tether modifier: Tether particle resource_name:particles/weapon_fx/necro/necro_weapon.vpcf to resource_name:particles/weapon_fx/necro/necro_weapon_ricochet.vpcf"},
+ {"id":"kelvin-frozen-shelter-m-icedomemodifier-m-nenabledstatemask","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_IceDomeModifier/m_nEnabledStateMask","label":"Ice dome modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_ULTING","new":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ice dome modifier: Enabled state mask MODIFIER_STATE_ULTING to MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","ai_label":"Kelvin Ice Dome modifier: enabled state"},
+ {"id":"mcginnis-heavy-barrage-m-barragemodifier-m-nenabledstatemask","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_BarrageModifier/m_nEnabledStateMask","label":"Barrage modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_ALLOW_DASH_WHEN_CHANNELING | MODIFIER_STATE_ULTING | MODIFIER_STATE_DISARMED","new":"MODIFIER_STATE_ALLOW_DASH_WHEN_CHANNELING | MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_DISARMED","unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Barrage modifier: Enabled state mask MODIFIER_STATE_ALLOW_DASH_WHEN_CHANNELING | MODIFIER_STATE_ULTING | MODIFIER_STATE_DISARMED to MODIFIER_STATE_ALLOW_DASH_WHEN_CHANNELING | MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_DISARMED","ai_label":"McGinnis Heavy Barrage modifier: enabled state"},
+ {"id":"mina-sanguine-retreat-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Mina, Sanguine Retreat: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"mina-sanguine-retreat-m-hudpanel-m-vechudelements-0-m-breverseprogress","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_bReverseProgress","label":"Hud panel: Hud elements 1: Reverse progress","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Mina, Sanguine Retreat: Hud panel: Hud elements 1: Reverse progress yes to no"},
+ {"id":"mina-sanguine-retreat-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_vampirebat.vcss","unit":"","text":"Mina, Sanguine Retreat: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_vampirebat.vcss"},
+ {"id":"mina-nox-nostra-m-hudpanel-m-vechudelements-0-m-strcontext","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_strContext","label":"Hud panel: Hud elements 1: Context","raw_label":true,"kind":"changed","layer":"internal","old":"lockon","new":"channel","unit":"","text":"Mina, Nox Nostra: Hud panel: Hud elements 1: Context lockon to channel"},
+ {"id":"mina-nox-nostra-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Mina, Nox Nostra: Hud panel: Hud elements 1: Layout none to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"mina-nox-nostra-m-hudpanel-m-vechudelements-0-m-breverseprogress","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_bReverseProgress","label":"Hud panel: Hud elements 1: Reverse progress","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Mina, Nox Nostra: Hud panel: Hud elements 1: Reverse progress none to yes"},
+ {"id":"mina-nox-nostra-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_vampirebat.vcss","unit":"","text":"Mina, Nox Nostra: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_vampirebat.vcss"},
+ {"id":"mina-nox-nostra-m-hudpanel-m-vechudelements-0-m-etype","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_eType","label":"Hud panel: Hud elements 1: Type","raw_label":true,"kind":"changed","layer":"internal","old":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET","new":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_PROGRESS","unit":"","text":"Mina, Nox Nostra: Hud panel: Hud elements 1: Type CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET to CITADEL_ABILITY_HUD_ELEMENT_TYPE_PROGRESS"},
+ {"id":"mina-nox-nostra-m-hudsharedstyle","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_vampirebat_batswarm.vcss","unit":"","text":"Mina, Nox Nostra: Hud shared style resource_name:panorama/styles/ability_hud_elements/ability_vampirebat_batswarm.vcss to none"},
+ {"id":"mo-krill-sand-blast-m-debuffmodifier-m-strhudmessagetext","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_DebuffModifier/m_strHudMessageText","label":"Debuff modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#modifier_citadel_disarmed","unit":"","text":"Mo & Krill, Sand Blast: Debuff modifier: Hud message text #modifier_citadel_disarmed to none"},
+ {"id":"pocket-affliction-m-hudpanel","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Pocket, Affliction: Hud panel none to block of 1 value"},
+ {"id":"pocket-barrage-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Pocket, Barrage: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"pocket-barrage-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_synth.vcss","unit":"","text":"Pocket, Barrage: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_synth.vcss"},
+ {"id":"pocket-flying-cloak-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Pocket, Flying Cloak: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"pocket-flying-cloak-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_synth.vcss","unit":"","text":"Pocket, Flying Cloak: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_synth.vcss"},
+ {"id":"pocket-enchanter-s-satchel-m-hudpanel","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Pocket, Enchanter's Satchel: Hud panel none to block of 1 value"},
+ {"id":"sinclair-audience-participation-m-informtargetultcopiedmodifier","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_InformTargetUltCopiedModifier","label":"New modifier: copyult informtargetultcopied (inform target ult copied modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Sinclair, Audience Participation: New modifier: copyult informtargetultcopied (inform target ult copied modifier)","ai_label":"Sinclair copied-ult inform target modifier (new)"},
+ {"id":"sinclair-audience-participation-m-ultactivemodifier-m-nenabledstatemask","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltActiveModifier/m_nEnabledStateMask","label":"Ult active modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_NON_ULT_SIGNATURE_ABILITIES_DISABLED","unit":"","notes":"no_notes","text":"Sinclair, Audience Participation: Ult active modifier: Enabled state mask none to MODIFIER_STATE_NON_ULT_SIGNATURE_ABILITIES_DISABLED","ai_label":"Sinclair ult active modifier: enabled state"},
+ {"id":"the-doorman-hotel-guest-m-trackenemy-m-nenabledstatemask","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_TrackEnemy/m_nEnabledStateMask","label":"Track enemy: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_ULTING","new":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: Track enemy: Enabled state mask MODIFIER_STATE_ULTING to MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","ai_label":"The Doorman Track Enemy modifier: enabled state"},
+ {"id":"venator-ira-domini-m-selfmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"struct:m_SelfModifier/m_nEnabledStateMask","label":"Self modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_AMMO_CHANGES_DISABLED | MODIFIER_STATE_ULTING","new":"MODIFIER_STATE_AMMO_CHANGES_DISABLED | MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","unit":"","notes":"no_notes","text":"Venator, Ira Domini: Self modifier: Enabled state mask MODIFIER_STATE_AMMO_CHANGES_DISABLED | MODIFIER_STATE_ULTING to MODIFIER_STATE_AMMO_CHANGES_DISABLED | MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE","ai_label":"Venator Ira Domini self modifier: enabled state"},
+ {"id":"warden-last-stand-m-wardenbuffmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_WardenBuffModifier/m_nEnabledStateMask","label":"Warden buff modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP","unit":"","notes":"no_notes","text":"Warden, Last Stand: Warden buff modifier: Enabled state mask none to MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP","ai_label":"Warden Last Stand buff modifier: enabled state"},
+ {"id":"other-abilities-riposte-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_fencer_riposte_attack","section_name":"Riposte","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-citadel-weapon-fencer-alt-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_fencer_alt","section_name":"citadel_weapon_fencer_alt","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
  ]
 }

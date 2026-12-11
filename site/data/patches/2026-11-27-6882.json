@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-27-6882",
  "build": 6882,
  "previous_build": 6880,
@@ -11,34 +11,171 @@
   "previous_commit": "38f122b60950338aacba5d62fabfd83a7d5bc3fb",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/38f122b60950...09f9017193cc"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 11-27-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852992007",
   "posted": "2026-11-28T02:33:46Z",
   "gid": "1850460852992007"
  },
+ "notes": {
+  "title": "Minor Update - 11-27-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1850460852992007",
+  "posted": "2026-11-28T02:33:46Z",
+  "gid": "1850460852992007",
+  "lines": [
+   "Apollo: Riposte - Now procs on melee hits",
+   "Apollo: Riposte - Cooldown reduced from 22s to 20s",
+   "Apollo: Riposte - T2 debuff duration increased from +1s to +1.25s",
+   "Baba: Base bullet resistance increased from -7% to -4%",
+   "Baba: Threadsap - Cooldown reduced from 28s to 26s",
+   "Baba: Threadsap - Spirit Damage Per Bullet increased from 12 + 0.26 to 18 + 0.3",
+   "Baba: Granny Long Legs - Cooldown reduced from 32s to 30s",
+   "Baba: Granny Long Legs - Heavy Melee now takes 0.1s less time to play out",
+   "Baba: Granny Long Legs - Heavy Melee spirit damage scaling increased from 0.6 to 0.9",
+   "Baba: Feed The Birds - T1 increased from +4m Cast Range to +5m"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_baba",
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_melee": {
+   "name": "Melee"
+  },
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_bubbling_brew": {
+   "name": "Threadsap",
+   "hero": "hero_baba",
+   "slot": 1,
+   "icon": "/img/abilities/ability_baba_bubbling_brew.webp"
+  },
+  "ability_baba_ultimate_2": {
+   "name": "Feed The Birds",
+   "hero": "hero_baba",
+   "slot": 4,
+   "icon": "/img/abilities/ability_baba_ultimate_2.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  }
+ },
  "counts": {
-  "changes": 9,
+  "changes": 10,
   "buffs": 9,
   "nerfs": 0,
   "added": 0,
   "removed": 0,
   "in_notes": 9,
   "not_in_notes": 0,
-  "unmatched": 0,
+  "unmatched": 1,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 9,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "848326c662955c01eb233765180bcde5ddb5d77f2d292822f95b3ed733cf5618",
+  "generated": "2026-12-11T04:30:43Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b4f168188d0ff8c26830c2dbc735834231a7a51f1e4a0eec08ea332a2c9c8bd1",
+  "generated": "2026-12-11T04:30:46Z",
+  "headline": "Apollo gets a faster, wider Riposte; Baba gets a broad damage and durability buff",
+  "summary": "This update is a buff pass for two heroes, with no changes to anyone else. Apollo's Riposte now procs on melee hits, comes back faster, and applies a longer slow. Baba's Threadsap, Granny Long Legs and base durability all improve, and her Feed The Birds reaches further.",
+  "game_wide": "No game-wide changes apply in this update.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 1372,
+   "output": 930
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_baba",
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-riposte-abilitycooldown","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":20,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - Cooldown reduced from 22s to 20s","text":"Apollo, Riposte: Cooldown 22s to 20s"},
- {"id":"apollo-riposte-2-slowduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:SlowDuration","label":"Slow Duration","tier":2,"kind":"changed","old":1,"new":1.25,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - T2 debuff duration increased from +1s to +1.25s","text":"Apollo, Riposte: Slow Duration (upgrade 2) 1s to 1.25s"},
- {"id":"baba-granny-long-legs-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":30,"unit":"s","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Cooldown reduced from 32s to 30s","text":"Baba, Granny Long Legs: Cooldown 32s to 30s"},
- {"id":"baba-granny-long-legs-heavymeleespiritdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"scale:HeavyMeleeSpiritDamage","label":"Heavy Melee Damage spirit scaling","kind":"changed","old":0.6,"new":0.9,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Heavy Melee now takes 0.1s less time to play out","text":"Baba, Granny Long Legs: Heavy Melee Damage spirit scaling 0.6 to 0.9"},
- {"id":"baba-threadsap-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":28,"new":26,"unit":"s","direction":"buff","notes":"in_notes","note":"Baba: Threadsap - Cooldown reduced from 28s to 26s","text":"Baba, Threadsap: Cooldown 28s to 26s"},
- {"id":"baba-threadsap-magicdamageperbullet","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","kind":"changed","old":12,"new":18,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Threadsap - Spirit Damage Per Bullet increased from 12 + 0.26 to 18 + 0.3","text":"Baba, Threadsap: Spirit Damage Per Bullet 12 to 18"},
- {"id":"baba-threadsap-magicdamageperbullet-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"scale:MagicDamagePerBullet","label":"Spirit Damage Per Bullet spirit scaling","kind":"changed","old":0.26,"new":0.3,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Threadsap - Spirit Damage Per Bullet increased from 12 + 0.26 to 18 + 0.3","text":"Baba, Threadsap: Spirit Damage Per Bullet spirit scaling 0.26 to 0.3"},
- {"id":"baba-feed-the-birds-1-abilitycastrange","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"upgrade:1:AbilityCastRange","label":"Cast Range","tier":1,"kind":"changed","old":4,"new":5,"unit":"m","direction":"buff","notes":"in_notes","note":"Baba: Feed The Birds - T1 increased from +4m Cast Range to +5m","text":"Baba, Feed The Birds: Cast Range (upgrade 1) 4m to 5m"},
- {"id":"baba-ebulletarmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EBulletArmorDamageReduction","label":"Bullet resist","kind":"changed","old":-7,"new":-4,"unit":"%","direction":"buff","notes":"in_notes","note":"Baba: Base bullet resistance increased from -7% to -4%","text":"Baba: Bullet resist -7% to -4%"}
+ {"id":"apollo-riposte-abilitycooldown","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":22,"new":20,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - Cooldown reduced from 22s to 20s","note_index":1,"text":"Apollo, Riposte: Cooldown 22s to 20s"},
+ {"id":"apollo-riposte-2-slowduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:SlowDuration","label":"Slow Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":1.25,"old_display":"+1s","new_display":"+1.25s","unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - T2 debuff duration increased from +1s to +1.25s","note_index":2,"text":"Apollo, Riposte T2 upgrade: +1s Slow Duration to +1.25s Slow Duration"},
+ {"id":"baba-granny-long-legs-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":32,"new":30,"unit":"s","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Cooldown reduced from 32s to 30s","note_index":6,"text":"Baba, Granny Long Legs: Cooldown 32s to 30s"},
+ {"id":"baba-granny-long-legs-heavymeleespiritdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"scale:HeavyMeleeSpiritDamage","label":"Heavy Melee Damage spirit scaling","kind":"changed","layer":"value","old":0.6,"new":0.9,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Heavy Melee now takes 0.1s less time to play out","note_index":7,"text":"Baba, Granny Long Legs: Heavy Melee Damage spirit scaling 0.6 to 0.9"},
+ {"id":"baba-threadsap-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":28,"new":26,"unit":"s","direction":"buff","notes":"in_notes","note":"Baba: Threadsap - Cooldown reduced from 28s to 26s","note_index":4,"text":"Baba, Threadsap: Cooldown 28s to 26s"},
+ {"id":"baba-threadsap-magicdamageperbullet","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","kind":"changed","layer":"value","old":12,"new":18,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Threadsap - Spirit Damage Per Bullet increased from 12 + 0.26 to 18 + 0.3","note_index":5,"text":"Baba, Threadsap: Spirit Damage Per Bullet 12 to 18"},
+ {"id":"baba-threadsap-magicdamageperbullet-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"scale:MagicDamagePerBullet","label":"Spirit Damage Per Bullet spirit scaling","kind":"changed","layer":"value","old":0.26,"new":0.3,"unit":"","direction":"buff","notes":"in_notes","note_ref":"baba-threadsap-magicdamageperbullet","text":"Baba, Threadsap: Spirit Damage Per Bullet spirit scaling 0.26 to 0.3"},
+ {"id":"baba-feed-the-birds-1-abilitycastrange","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"upgrade:1:AbilityCastRange","label":"Cast Range","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"new":5,"old_display":"+4m","new_display":"+5m","unit":"m","direction":"buff","notes":"in_notes","note":"Baba: Feed The Birds - T1 increased from +4m Cast Range to +5m","note_index":9,"text":"Baba, Feed The Birds T1 upgrade: +4m Cast Range to +5m Cast Range"},
+ {"id":"baba-ebulletarmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EBulletArmorDamageReduction","label":"Bullet resist","kind":"changed","layer":"value","old":-7,"new":-4,"unit":"%","direction":"buff","notes":"in_notes","note":"Baba: Base bullet resistance increased from -7% to -4%","note_index":3,"text":"Baba: Bullet resist -7% to -4%"},
+ {"id":"other-abilities-melee-m-mapattacks-ebababenchmeleeattack-heavy-m-flchargetime","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_baba_bench_melee","section_name":"Melee","stat":"struct:m_mapAttacks/EBabaBenchMeleeAttack_Heavy/m_flChargeTime","label":"Attacks: E baba bench melee attack heavy: Charge time","ai_label":"Granny Long Legs heavy melee charge time","raw_label":true,"kind":"changed","layer":"mechanic","old":0.55,"new":0.45,"unit":"","notes":"unmatched","text":"Other abilities: Attacks: E baba bench melee attack heavy: Charge time 0.55 to 0.45"}
  ]
 }

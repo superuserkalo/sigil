@@ -1,0 +1,63 @@
+{
+ "schema": 2,
+ "id": "2026-05-01-6478",
+ "build": 6478,
+ "previous_build": 6476,
+ "date": "2026-05-01",
+ "time": "2026-05-01T17:23:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5d0a7ce9230b56fcb1b95bc7cfc030708c8b3dc9",
+  "previous_commit": "c0fc23d56c6de4e250c99f9f4b5912373f3ed282",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c0fc23d56c6d...5d0a7ce9230b"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_auto_cleanse": {
+   "name": "Indomitable",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "indomitable",
+   "icon": "/img/items/upgrade_auto_cleanse.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"indomitable-m-barriermodifier-m-strhudmessagetext","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BarrierModifier/m_strHudMessageText","label":"Barrier modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"#upgrade_auto_cleanse","unit":"","text":"Indomitable: Barrier modifier: Hud message text none to #upgrade_auto_cleanse"}
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "schema": 2,
+ "id": "2026-01-23-6146",
+ "build": 6146,
+ "previous_build": 6142,
+ "date": "2026-01-23",
+ "time": "2026-01-23T22:30:57Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fc33d91e4d8964ac110bbe31664dffc09648fe50",
+  "previous_commit": "b0df7213df97e377f3d7039dd702ffeab8212661",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b0df7213df97...fc33d91e4d89"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_haze",
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "upgrade_electric_slippers": {
+   "name": "Electric Slippers",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "electric-slippers",
+   "icon": "/img/items/upgrade_electric_slippers.webp"
+  }
+ },
+ "abilities": {
+  "ability_druid_base_plant": {
+   "name": "ability_druid_base_plant"
+  },
+  "ability_druid_helicopter_seeds": {
+   "name": "ability_druid_helicopter_seeds",
+   "slot": 2,
+   "icon": "/img/abilities/ability_druid_helicopter_seeds.webp"
+  },
+  "ability_druid_leech_seed": {
+   "name": "ability_druid_leech_seed",
+   "slot": 1,
+   "icon": "/img/abilities/ability_druid_leech_seed.webp"
+  },
+  "ability_druid_plant_branch_wall": {
+   "name": "ability_druid_plant_branch_wall"
+  },
+  "ability_druid_plant_healing_tree": {
+   "name": "ability_druid_plant_healing_tree"
+  },
+  "ability_druid_plant_invis_bush": {
+   "name": "ability_druid_plant_invis_bush"
+  },
+  "ability_druid_plant_something": {
+   "name": "ability_druid_plant_something"
+  },
+  "ability_druid_sprout": {
+   "name": "ability_druid_sprout",
+   "slot": 3
+  },
+  "ability_druid_ult": {
+   "name": "ability_druid_ult",
+   "slot": 4,
+   "icon": "/img/abilities/ability_druid_ult.webp"
+  },
+  "ability_melee_druid": {
+   "name": "ability_melee_druid",
+   "icon": "/img/abilities/ability_melee_druid.webp"
+  },
+  "ability_viper_slide": {
+   "name": "ability_viper_slide"
+  },
+  "citadel_weapon_druid_set": {
+   "name": "citadel_weapon_druid_set",
+   "icon": "/img/abilities/citadel_weapon_druid_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 40,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 12,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 7,
+  "items": 1,
+  "values": 0,
+  "mechanic": 33,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f18d85e3b71c64aee6a993a47b08662496e3c3ccb8eb6208c3a8d3ce82b04342",
+  "generated": "2026-12-11T04:32:47Z",
+  "count": 22
+ },
+ "changes": [
+ {"id":"apollo-m-strvoterevealsound","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Fencer","unit":"","text":"Apollo: Vote reveal sound none to soundevent:Vo.VoteReveal.Fencer"},
+ {"id":"celeste-m-strvoterevealsound","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Unicorn","unit":"","text":"Celeste: Vote reveal sound none to soundevent:Vo.VoteReveal.Unicorn"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-ability-refresher","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_ability_refresher","label":"Item draft weights: Upgrade ability refresher","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade ability refresher 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Ability Refresher"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-aprounds","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_aprounds","label":"Item draft weights: Upgrade aprounds","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade aprounds 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Aprounds"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-arcane-surge","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_arcane_surge","label":"Item draft weights: Upgrade arcane surge","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade arcane surge 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Arcane Surge"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-critshot","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_critshot","label":"Item draft weights: Upgrade critshot","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade critshot 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Critshot"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-escalating-exposure","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_escalating_exposure","label":"Item draft weights: Upgrade escalating exposure","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade escalating exposure 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Escalating Exposure"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-headhunter","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_headhunter","label":"Item draft weights: Upgrade headhunter","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade headhunter 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Headhunter"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-headshot-booster","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_headshot_booster","label":"Item draft weights: Upgrade headshot booster","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade headshot booster 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Headshot Booster"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-hollow-point-rounds","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_hollow_point_rounds","label":"Item draft weights: Upgrade hollow point rounds","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade hollow point rounds 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Hollow Point Rounds"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-magic-vulnerability","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_magic_vulnerability","label":"Item draft weights: Upgrade magic vulnerability","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade magic vulnerability 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Magic Vulnerability"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-rechargingbullets","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_rechargingbullets","label":"Item draft weights: Upgrade rechargingbullets","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade rechargingbullets 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Recharging Bullets"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-slowing-bullets","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_slowing_bullets","label":"Item draft weights: Upgrade slowing bullets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade slowing bullets 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Slowing Bullets"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-tech-range","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_range","label":"Item draft weights: Upgrade tech range","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade tech range 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Tech Range"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-thermal-detonator","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_thermal_detonator","label":"Item draft weights: Upgrade thermal detonator","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade thermal detonator 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Thermal Detonator"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-ultimate-burst","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_ultimate_burst","label":"Item draft weights: Upgrade ultimate burst","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade ultimate burst 1 to 2.4","ai_label":"Grey Talon upgrade draft weight: Ultimate Burst"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-vampire","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_vampire","label":"Item draft weights: Upgrade vampire","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade vampire 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Vampire"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-warp-stone","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_warp_stone","label":"Item draft weights: Upgrade warp stone","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade warp stone 2.4 to 1","ai_label":"Grey Talon upgrade draft weight: Warp Stone"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-blood-tribute","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_blood_tribute","label":"Item draft weights: Upgrade blood tribute","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade blood tribute 1 to 2.4","ai_label":"Haze upgrade draft weight: Blood Tribute"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-improved-spirit","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_improved_spirit","label":"Item draft weights: Upgrade improved spirit","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade improved spirit 2.4 to 1","ai_label":"Haze upgrade draft weight: Improved Spirit"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-intensifying-clip","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_intensifying_clip","label":"Item draft weights: Upgrade intensifying clip","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade intensifying clip 1 to 2.4","ai_label":"Haze upgrade draft weight: Intensifying Clip"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-magic-storm","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_magic_storm","label":"Item draft weights: Upgrade magic storm","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade magic storm 2.4 to 1","ai_label":"Haze upgrade draft weight: Magic Storm"},
+ {"id":"rem-m-strvoterevealsound","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Familiar","unit":"","text":"Rem: Vote reveal sound none to soundevent:Vo.VoteReveal.Familiar"},
+ {"id":"silver-m-strvoterevealsound","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Werewolf","unit":"","text":"Silver: Vote reveal sound none to soundevent:Vo.VoteReveal.Werewolf"},
+ {"id":"venator-m-strvoterevealsound","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Priest","unit":"","text":"Venator: Vote reveal sound none to soundevent:Vo.VoteReveal.Priest"},
+ {"id":"electric-slippers-m-autointrinsicmodifiers-modifier-electric-slippers","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_electric_slippers]","label":"New modifier: electric slippers (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Electric Slippers: New modifier: electric slippers (auto intrinsic modifiers)","ai_label":"Electric Slippers auto intrinsic modifier (added)"},
+ {"id":"electric-slippers-m-autointrinsicmodifiers-modifier-intrinsic-base","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]","label":"Removed modifier: intrinsic base (auto intrinsic modifiers)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Electric Slippers: Removed modifier: intrinsic base (auto intrinsic modifiers)","ai_label":"Intrinsic base auto intrinsic modifier (removed)"},
+ {"id":"heroes-in-development-ability-druid-helicopter-seeds-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_druid_helicopter_seeds","section_name":"ability_druid_helicopter_seeds","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"heroes-in-development-ability-druid-leech-seed-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_druid_leech_seed","section_name":"ability_druid_leech_seed","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"heroes-in-development-ability-druid-sprout-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_druid_sprout","section_name":"ability_druid_sprout","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"heroes-in-development-ability-druid-ult-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_druid_ult","section_name":"ability_druid_ult","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"heroes-in-development-ability-melee-druid-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_druid","section_name":"ability_melee_druid","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"heroes-in-development-citadel-weapon-druid-set-removed","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_druid_set","section_name":"citadel_weapon_druid_set","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Ability removed"},
+ {"id":"other-abilities-ability-druid-base-plant-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_druid_base_plant","section_name":"ability_druid_base_plant","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-druid-plant-branch-wall-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_druid_plant_branch_wall","section_name":"ability_druid_plant_branch_wall","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-druid-plant-healing-tree-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_druid_plant_healing_tree","section_name":"ability_druid_plant_healing_tree","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-druid-plant-invis-bush-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_druid_plant_invis_bush","section_name":"ability_druid_plant_invis_bush","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-druid-plant-something-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_druid_plant_something","section_name":"ability_druid_plant_something","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-viper-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-fl","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_viper_slide","section_name":"ability_viper_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_flApproachTarget","label":"M camera sequence start sliding: Fov operations 1: Approach target","raw_label":true,"kind":"changed","layer":"internal","old":85,"new":5,"unit":"","text":"Other abilities: M camera sequence start sliding: Fov operations 1: Approach target 85 to 5"},
+ {"id":"other-abilities-ability-viper-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-bv","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_viper_slide","section_name":"ability_viper_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_bValuesAreRelative","label":"M camera sequence start sliding: Fov operations 1: Values are relative","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Other abilities: M camera sequence start sliding: Fov operations 1: Values are relative none to yes"}
+ ]
+}

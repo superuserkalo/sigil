@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-09-30-6723",
  "build": 6723,
  "previous_build": 6722,
@@ -11,22 +11,127 @@
   "previous_commit": "245f2952f9940a403423ec90dd73800b28d8843b",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/245f2952f994...9b48b7dfd42e"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_priest"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "upgrade_non_player_bonus_sacrifice": {
+   "name": "Cultist Sacrifice",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "cultist-sacrifice",
+   "icon": "/img/items/upgrade_non_player_bonus_sacrifice.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "ability_priest_beartrap": {
+   "name": "Hex-Lined Snap Trap",
+   "hero": "hero_priest",
+   "slot": 3,
+   "icon": "/img/abilities/ability_priest_beartrap.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 9,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 0
+  "heroes": 1,
+  "items": 2,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8d128183436af901111607748b35bf40e51baf313ba40355b53763f63e44869a",
+  "generated": "2026-12-11T04:31:08Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0fa68ca0ecd8127c963974accd27e0d6dc5c3994205f45f3fcc9a9f48b93e2e3",
+  "generated": "2026-12-11T04:31:10Z",
+  "headline": "Venator's Snap Trap gains an untargetable modifier; group 2 crates now spawn and respawn later",
+  "summary": "Venator's Hex-Lined Snap Trap gets a new untargetable modifier, but the data gives no value for it, so its real effect is hard to judge. The game-wide change delays the second group of breakable crates, from 180s to 300s for both first spawn and respawn, which slows the mid-game resource flow.",
+  "game_wide": "Group 2 breakable crates now first appear at 300s instead of 180s and respawn at 300s instead of 180s, so the mid-game gold and resource injection arrives about two minutes later and comebacks take longer to materialize.",
+  "heroes": [
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 786,
+   "output": 919
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_priest"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"game-m-breakablespawntimedesc-1-m-flinitialspawntime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flInitialSpawnTime","label":"Breakable crates, wave 2: initial spawn time","kind":"changed","old":180,"new":300,"unit":"","notes":"no_notes","text":"Game: Breakable crates, wave 2: initial spawn time 180 to 300"},
- {"id":"game-m-breakablespawntimedesc-1-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flRespawnInterval","label":"Breakable crates, wave 2: respawn interval","kind":"changed","old":180,"new":300,"unit":"","notes":"no_notes","text":"Game: Breakable crates, wave 2: respawn interval 180 to 300"}
+ {"id":"venator-hex-lined-snap-trap-m-untargetablemodifier","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"struct:m_UntargetableModifier","label":"New modifier: untargetable (untargetable modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: New modifier: untargetable (untargetable modifier)","ai_label":"Hex-Lined Snap Trap untargetable status modifier"},
+ {"id":"cultist-sacrifice-m-buffmodifier-m-slocalizationname","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_BuffModifier/m_sLocalizationName","label":"Buff modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"upgrade_non_player_bonus_sacrifice","unit":"","text":"Cultist Sacrifice: Buff modifier: Localization name none to upgrade_non_player_bonus_sacrifice"},
+ {"id":"toxic-bullets-m-autointrinsicmodifiers-modifier-item-bleeding-bullets-active-m-bleedmodifi","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_item_bleeding_bullets_active]/m_BleedModifier/m_sLocalizationName","label":"Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_item_burning_bullets_damageovertime","unit":"","text":"Toxic Bullets: Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Localization name none to modifier_item_burning_bullets_damageovertime"},
+ {"id":"game-m-breakablespawntimedesc-1-m-flinitialspawntime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flInitialSpawnTime","label":"Breakable crates, group 2: first spawn (match time)","kind":"changed","layer":"value","old":180,"new":300,"unit":"s","trend":"up","notes":"no_notes","text":"Game: Breakable crates, group 2: first spawn (match time) 180s to 300s"},
+ {"id":"game-m-breakablespawntimedesc-1-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[1].m_flRespawnInterval","label":"Breakable crates, group 2: respawn time","kind":"changed","layer":"value","old":180,"new":300,"unit":"s","trend":"up","notes":"no_notes","text":"Game: Breakable crates, group 2: respawn time 180s to 300s"},
+ {"id":"game-m-mapdistrictlocalization-18-m-strbuilding","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_MapDistrictLocalization/[18]/m_strBuilding","label":"Map district localization 19: Building","raw_label":true,"kind":"changed","layer":"internal","old":"map_district_building_belltower","new":"","unit":"","text":"Game: Map district localization 19: Building map_district_building_belltower to "},
+ {"id":"game-m-mapdistrictlocalization-18-m-strdistrict","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_MapDistrictLocalization/[18]/m_strDistrict","label":"Map district localization 19: District","raw_label":true,"kind":"changed","layer":"internal","old":"map_district_chinatown_d","new":"map_district_sunkenplaza","unit":"","text":"Game: Map district localization 19: District map_district_chinatown_d to map_district_sunkenplaza"},
+ {"id":"game-m-mapdistrictlocalization-19-m-strbuilding","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_MapDistrictLocalization/[19]/m_strBuilding","label":"Map district localization 20: Building","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"map_district_building_belltower","unit":"","text":"Game: Map district localization 20: Building  to map_district_building_belltower"},
+ {"id":"game-m-mapdistrictlocalization-19-m-strdistrict","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_MapDistrictLocalization/[19]/m_strDistrict","label":"Map district localization 20: District","raw_label":true,"kind":"changed","layer":"internal","old":"map_district_sunkenplaza","new":"map_district_chinatown_d","unit":"","text":"Game: Map district localization 20: District map_district_sunkenplaza to map_district_chinatown_d"}
  ]
 }

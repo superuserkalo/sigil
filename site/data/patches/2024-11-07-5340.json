@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-07-5340",
  "build": 5340,
  "previous_build": 5339,
@@ -11,10 +11,56 @@
   "previous_commit": "aad54b4e7f3dbcd027f97ee5bc280aed8a675636",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/aad54b4e7f3d...eadbd6ebb4d8"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_synth"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +68,46 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "106267aec0b5764dec63ccaefd0047928c8e701736a7117b3910fc4f75ffcfca",
+  "generated": "2026-12-11T04:41:02Z",
+  "headline": "Pocket gets a 19% base light melee damage increase, from 63 to 75.",
+  "summary": "Pocket's light melee hits now deal 75 damage instead of 63, a base stat change that applies from the start of every match. The update is a single number on one hero, with no other changes to his abilities or the game-wide values in the data.",
+  "game_wide": "The data contains no game-wide changes, so this update only affects Pocket.",
+  "heroes": [
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 691,
+   "output": 469
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_synth"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"pocket-elightmeleedamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","old":63,"new":75,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket: Light melee damage 63 to 75"}
+ {"id":"haze-bullet-dance-m-hudpanel-m-vechudelements","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_HUDPanel/m_vecHUDElements","label":"Hud panel: Hud elements","raw_label":true,"kind":"changed","layer":"internal","new":"list of 1","unit":"","text":"Haze, Bullet Dance: Hud panel: Hud elements none to list of 1"},
+ {"id":"pocket-elightmeleedamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","layer":"value","old":63,"new":75,"unit":"","direction":"buff","notes":"no_notes","text":"Pocket: Light melee damage 63 to 75"}
  ]
 }

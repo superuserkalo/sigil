@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-12-16-6045",
  "build": 6045,
  "previous_build": 6044,
@@ -11,8 +11,43 @@
   "previous_commit": "71ea174d2c845f24c8c687e7ff0f90ec5a51357b",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/71ea174d2c84...790711b647a9"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "68e7764bd09cd8fe7ada6c7b0818959ab0477be52d0e58460263a6d31a475220",
+  "generated": "2026-12-11T04:32:55Z",
+  "headline": "Shiv: Killing Blow rage gain from spirit damage cut 90%, a major nerf",
+  "summary": "This update makes one change, to Shiv. Killing Blow now grants 90% less rage per point of spirit damage, from 0.1453 to 0.0145. Shiv loses most of the rage that Killing Blow feeds, so that ability's payoff is much weaker.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Killing Blow's rage per spirit damage drops from 0.1453 to 0.0145 (-90%). Shiv's rage build-up slows sharply."
+   }
+  ],
+  "tokens": {
+   "input": 702,
+   "output": 754
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-killing-blow-rageperspiritdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerSpiritDamage","label":"Rage per spirit damage","kind":"changed","old":0.145286,"new":0.014529,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Rage per spirit damage 0.1453 to 0.0145"}
+ {"id":"shiv-killing-blow-rageperspiritdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RagePerSpiritDamage","label":"Rage per spirit damage","kind":"changed","layer":"value","old":0.145286,"new":0.014529,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Rage per spirit damage 0.1453 to 0.0145"}
  ]
 }

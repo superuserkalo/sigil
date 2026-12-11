@@ -1,20 +1,55 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-01-29-5488",
  "build": 5488,
- "previous_build": 5481,
+ "previous_build": 5487,
  "date": "2025-01-29",
  "time": "2025-01-30T00:58:35Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "fe4be09d047654524d8f886d259383957274f94a",
-  "previous_commit": "90ecf1a7a89aa889118f010df535fd592dc8901c",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/90ecf1a7a89a...fe4be09d0476"
+  "previous_commit": "afe0fde552362241d117d2c894128ccfc0e80d77",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/afe0fde55236...fe4be09d0476"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_haze"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  }
+ },
+ "abilities": {
+  "ability_stacking_damage": {
+   "name": "Fixation",
+   "hero": "hero_haze",
+   "slot": 3,
+   "icon": "/img/abilities/ability_stacking_damage.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +58,52 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8e9ca9b327457a483807241a2ad7073c503c231447581a4d172b8264e494e7f7",
+  "generated": "2026-12-11T04:34:12Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "26d4f928896adab605ee6fcdcb5db9ada171ce4da28fc21320e25e53d3c82e0c",
+  "generated": "2026-12-11T04:34:13Z",
+  "headline": "Haze: Fixation loses its flat boss damage and scales much lower against bosses",
+  "summary": "Haze is the only hero changed here, and the change is a nerf to Fixation against bosses. The flat 20 boss damage bonus is removed, and the boss damage scale drops from 0.5 to 0.2. Fixation's damage against hero targets is untouched.",
+  "game_wide": "No game-wide changes apply to this update.",
+  "heroes": [
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 723,
+   "output": 630
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_haze"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"haze-fixation-bossdamagepct","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"prop:BossDamagePct","label":"Boss damage pct","kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Haze, Fixation: Boss damage pct 20 to none"}
+ {"id":"haze-fixation-bossdamagepct","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"prop:BossDamagePct","label":"Boss damage pct","kind":"changed","layer":"value","old":20,"unit":"","notes":"no_notes","text":"Haze, Fixation: Boss damage pct 20 to none"},
+ {"id":"haze-fixation-m-flbossdamagescale","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"struct:m_flBossDamageScale","label":"Boss damage scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":0.2,"unit":"","notes":"no_notes","text":"Haze, Fixation: Boss damage scale 0.5 to 0.2","ai_label":"Haze Fixation damage multiplier against bosses"}
  ]
 }

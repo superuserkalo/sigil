@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2026-07-13-6633",
+ "build": 6633,
+ "previous_build": 6629,
+ "date": "2026-07-13",
+ "time": "2026-07-13T22:38:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b973109b5b86ea3b56fa31f2ad6ea580c9847579",
+  "previous_commit": "d1605b9fac3e409b15d90d4f161b7c2250395681",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d1605b9fac3e...b973109b5b86"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  }
+ },
+ "abilities": {
+  "drifter_darkness": {
+   "name": "Eternal Night",
+   "hero": "hero_drifter",
+   "slot": 4,
+   "icon": "/img/abilities/drifter_darkness.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"drifter-eternal-night-m-hitconfirmsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"struct:m_HitConfirmSound","label":"Hit confirm sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Drifter.Terror.Hit","unit":"","text":"Drifter, Eternal Night: Hit confirm sound soundevent: to soundevent:Drifter.Terror.Hit"}
+ ]
+}

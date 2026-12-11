@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2026-10-07-6762",
+ "build": 6762,
+ "previous_build": 6759,
+ "date": "2026-10-07",
+ "time": "2026-10-07T22:26:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4e8c1bd8065d0f53272f687c01e554da737b1113",
+  "previous_commit": "bde801584553327b750f07de774da93f442389de",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/bde801584553...4e8c1bd8065d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_ultimate_2": {
+   "name": "Feed The Birds",
+   "hero": "hero_baba",
+   "slot": 4,
+   "icon": "/img/abilities/ability_baba_ultimate_2.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"baba-feed-the-birds-m-targetmodifier-m-impactmodifier-m-hexmodifier-m-cursedmodel-m-nprior","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"struct:m_TargetModifier/m_ImpactModifier/m_HexModifier/m_CursedModel/m_nPriority","label":"Target modifier: Impact modifier: Hex modifier: Cursed model: Priority","raw_label":true,"kind":"changed","layer":"internal","new":10,"unit":"","text":"Baba, Feed The Birds: Target modifier: Impact modifier: Hex modifier: Cursed model: Priority none to 10"}
+ ]
+}

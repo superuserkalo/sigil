@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-29-5102",
  "build": 5102,
  "previous_build": 5100,
@@ -11,8 +11,43 @@
   "previous_commit": "a1bb1093354ff27cc52445a1af555e0f6f5e6fce",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a1bb1093354f...789281816b72"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a6f4a6b6528bb9ac956f1e1ad4640c52f0b16c5055f4c33210a0c8b398e69681",
+  "generated": "2026-12-11T04:35:21Z",
+  "headline": "Shiv nerfed: Slice and Dice upgrade damage cut from 100 to 85",
+  "summary": "This update makes a single change, reducing the damage of Shiv's Slice and Dice upgrade from 100 to 85. Shiv's damage output drops, and the change is limited to one ability upgrade. No other hero changes are included.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 698,
+   "output": 551
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-slice-and-dice-2-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":100,"new":85,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Damage (upgrade 2) 100 to 85"}
+ {"id":"shiv-slice-and-dice-2-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":100,"new":85,"old_display":"+100","new_display":"+85","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice T2 upgrade: +100 Damage to +85 Damage"}
  ]
 }

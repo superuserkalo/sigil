@@ -1,0 +1,83 @@
+{
+ "schema": 2,
+ "id": "2026-10-21-6813",
+ "build": 6813,
+ "previous_build": 6812,
+ "date": "2026-10-21",
+ "time": "2026-10-22T04:14:17Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a94d8b455203f12b176de75a5598dd8e6e8a94d4",
+  "previous_commit": "0abfe676c64c7d24bd5340a46778e65a84be70ed",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0abfe676c64c...a94d8b455203"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "de27eab387d4418522b79f46ba038cbd01d3ed6bacea63fd8e4427173f12319b",
+  "generated": "2026-12-11T04:30:51Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"warden-last-stand-m-autocastdelaymodifier-m-nenabledstatemask","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_AutoCastDelayModifier/m_nEnabledStateMask","label":"Auto cast delay modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_FEAR_IMMUNE","unit":"","notes":"no_notes","text":"Warden, Last Stand: Auto cast delay modifier: Enabled state mask none to MODIFIER_STATE_FEAR_IMMUNE","ai_label":"Warden Last Stand auto cast delay: enabled state flags"},
+ {"id":"warden-last-stand-m-wardenbuffmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_WardenBuffModifier/m_nEnabledStateMask","label":"Warden buff modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP","new":"MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP | MODIFIER_STATE_FEAR_IMMUNE","unit":"","notes":"no_notes","text":"Warden, Last Stand: Warden buff modifier: Enabled state mask MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP to MODIFIER_STATE_SINCLAIR_TAX_ULT_ACTIVE | MODIFIER_STATE_SINCLAIR_TAX_KEEP_MODEL_SWAP | MODIFIER_STATE_FEAR_IMMUNE","ai_label":"Warden Last Stand buff: enabled state flags"}
+ ]
+}

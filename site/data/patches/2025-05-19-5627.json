@@ -1,0 +1,149 @@
+{
+ "schema": 2,
+ "id": "2025-05-19-5627",
+ "build": 5627,
+ "previous_build": 5624,
+ "date": "2025-05-19",
+ "time": "2025-05-20T03:54:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cbff3041434f2f0bedbbe48316388285e937529d",
+  "previous_commit": "fbb89888559fa9c5e11c7554fa7779c61710bd4e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fbb89888559f...cbff3041434f"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_inferno"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "upgrade_discord": {
+   "name": "Scourge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "scourge",
+   "icon": "/img/items/upgrade_discord.webp"
+  },
+  "upgrade_glass_cannon": {
+   "name": "Glass Cannon",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "glass-cannon",
+   "icon": "/img/items/upgrade_glass_cannon.webp"
+  },
+  "upgrade_proc_silence": {
+   "name": "Silencer",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "silencer",
+   "icon": "/img/items/upgrade_proc_silence.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  },
+  "upgrade_slowing_bullets": {
+   "name": "Slowing Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "slowing-bullets",
+   "icon": "/img/items/upgrade_slowing_bullets.webp"
+  },
+  "upgrade_tech_overflow": {
+   "name": "Spiritual Overflow",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spiritual-overflow",
+   "icon": "/img/items/upgrade_tech_overflow.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "ability_afterburn": {
+   "name": "Afterburn",
+   "hero": "hero_inferno",
+   "slot": 3,
+   "icon": "/img/abilities/ability_afterburn.webp"
+  }
+ },
+ "counts": {
+  "changes": 12,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 9,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 7,
+  "values": 0,
+  "mechanic": 11,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "af46c95dd599d9a8105ebb2da4df5b8d34879d529cae75c458a83feed59e8788",
+  "generated": "2026-12-11T04:33:47Z",
+  "count": 11
+ },
+ "changes": [
+ {"id":"infernus-afterburn-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Infernus, Afterburn: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Afterburn build-up duration scaling function (removed)"},
+ {"id":"glass-cannon-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Glass Cannon: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Glass Cannon build-up duration scaling function (removed)"},
+ {"id":"scourge-m-mapabilityproperties-maxhealthpercentasdps-m-edisplaytype","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_mapAbilityProperties/MaxHealthPercentAsDPS/m_eDisplayType","label":"Ability properties: Max health percent as dps: Display type","raw_label":true,"kind":"changed","layer":"internal","old":"ETechDamage","new":"ETechPower","unit":"","text":"Scourge: Ability properties: Max health percent as dps: Display type ETechDamage to ETechPower"},
+ {"id":"silencer-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"items","entity":"upgrade_proc_silence","entity_name":"Silencer","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Silencer: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Silencer build-up duration scaling function (removed)"},
+ {"id":"siphon-bullets-m-permanenthealthloss-m-vecscriptvalues-modifier-value-health-max-m-value","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_PermanentHealthLoss/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":-55,"new":-65,"unit":"","notes":"no_notes","text":"Siphon Bullets: Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value -55 to -65","ai_label":"Siphon Bullets permanent max health loss value"},
+ {"id":"slowing-bullets-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"items","entity":"upgrade_slowing_bullets","entity_name":"Slowing Bullets","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Slowing Bullets: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Slowing Bullets build-up duration scaling function (removed)"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-bonusabilitydurationpercent-m-estatsusageflags","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusAbilityDurationPercent/m_eStatsUsageFlags","label":"Ability properties: Bonus ability duration percent: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","unit":"","notes":"no_notes","text":"Spiritual Overflow: Ability properties: Bonus ability duration percent: Stats usage flags ConditionallyApplied to none","ai_label":"Spiritual Overflow bonus ability duration stats usage flag"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Spiritual Overflow: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Spiritual Overflow build-up duration scaling function (removed)"},
+ {"id":"toxic-bullets-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Toxic Bullets: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Toxic Bullets build-up duration scaling function (removed)"},
+ {"id":"items-not-in-the-shop-upgrade-proc-disarm-m-mapabilityproperties-buildupduration-m-subclas","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_proc_disarm","section_name":"upgrade_proc_disarm","stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Disarm proc upgrade build-up duration scaling function (removed)"},
+ {"id":"items-not-in-the-shop-upgrade-stasis-bomb-m-mapabilityproperties-buildupduration-m-subclas","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_stasis_bomb","section_name":"upgrade_stasis_bomb","stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Stasis bomb upgrade build-up duration scaling function (removed)"},
+ {"id":"items-not-in-the-shop-upgrade-weapon-detention-ammo-m-mapabilityproperties-buildupduration","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_weapon_detention_ammo","section_name":"upgrade_weapon_detention_ammo","stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Removed block: build up duration scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Detention ammo upgrade build-up duration scaling function (removed)"}
+ ]
+}

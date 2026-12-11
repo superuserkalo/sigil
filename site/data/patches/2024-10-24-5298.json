@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-24-5298",
  "build": 5298,
  "previous_build": 5297,
@@ -11,8 +11,59 @@
   "previous_commit": "b6f068af1a6dd7522406a64054d3a5281d36ae60",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b6f068af1a6d...570d189d740c"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "10-24-2024 Update",
+  "url": "https://store.steampowered.com/news/app/1422450/view/6212245217911837451",
+  "posted": "2024-10-24T23:56:21Z",
+  "gid": "6212245217911837451"
+ },
+ "notes": {
+  "title": "10-24-2024 Update",
+  "url": "https://store.steampowered.com/news/app/1422450/view/6212245217911837451",
+  "posted": "2024-10-24T23:56:21Z",
+  "gid": "6212245217911837451",
+  "lines": [
+   "Today's update adds Hero Labs (a new experimental hero matchmaking mode that adds six new in-progress heroes), player commends, as well as updates to character shaders and environment lighting, among the usual assortment of improvements, fixes, and balance adjustments.",
+   "For the full patch notes, visit the Deadlock forums here: https://forums.playdeadlock.com/threads/10-24-2024-update.40951/",
+   "Example of the new character shader changes:"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_chrono"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_kinetic_carbine": {
+   "name": "Kinetic Carbine",
+   "hero": "hero_chrono",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_chrono_kinetic_carbine.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 1,
@@ -23,9 +74,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b2a0a6d8870564d31ec97bd3b43d802077c174a735dbe76a2c77ae5a698e10f9",
+  "generated": "2026-12-11T04:34:52Z",
+  "headline": "Paradox gets one small Kinetic Carbine cooldown change; no other hero balance changes listed",
+  "summary": "This update's data contains a single hero-specific balance change, to Paradox's Kinetic Carbine upgrade 2 cooldown value. The Valve notes focus on Hero Labs, player commends, and shader and lighting updates rather than balance.",
+  "game_wide": "The data lists no game-wide changes, so there are no shared stat shifts to account for in this update.",
+  "heroes": [
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 848,
+   "output": 981
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_chrono"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paradox-kinetic-carbine-2-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-9.5,"new":-10,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Kinetic Carbine: Cooldown (upgrade 2) -9.5s to -10s"}
+ {"id":"paradox-kinetic-carbine-2-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-9.5,"new":-10,"old_display":"-9.5s","new_display":"-10s","unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Kinetic Carbine T2 upgrade: -9.5s Cooldown to -10s Cooldown"}
  ]
 }

@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2025-08-27-5856",
+ "build": 5856,
+ "previous_build": 5853,
+ "date": "2025-08-27",
+ "time": "2025-08-27T22:39:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "50042fa782ec2bc41a00520b961d1d4375e7cbe7",
+  "previous_commit": "dc6dfe4ac4d1a178c3e3a6b180a5ddf52a07b7be",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dc6dfe4ac4d1...50042fa782ec"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"drifter-m-shopstatdisplay-m-eweaponstatsdisplay-m-strweaponnamelocstring","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_strWeaponNameLocString","label":"Shop stat display: Weapon stats display: Weapon name loc string","raw_label":true,"kind":"changed","layer":"internal","old":"Drifter Claws","unit":"","text":"Drifter: Shop stat display: Weapon stats display: Weapon name loc string Drifter Claws to none"}
+ ]
+}

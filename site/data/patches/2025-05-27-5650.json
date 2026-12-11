@@ -1,20 +1,69 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-27-5650",
  "build": 5650,
- "previous_build": 5648,
+ "previous_build": 5649,
  "date": "2025-05-27",
  "time": "2025-05-28T02:45:28Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "908110c0e09369d91510ed0f2bff104edacf319c",
-  "previous_commit": "13e626c252d5352ddee5071aaf9d37da6c6236b5",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/13e626c252d5...908110c0e093"
+  "previous_commit": "6fc475effac86e623a3f4f2479755305d13e0d4b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6fc475effac8...908110c0e093"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_banshee_slugs": {
+   "name": "Crippling Headshot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crippling-headshot",
+   "icon": "/img/items/upgrade_banshee_slugs.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  },
+  "citadel_ability_power_slash": {
+   "name": "Power Slash",
+   "hero": "hero_yamato",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_power_slash.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 5,
   "buffs": 0,
   "nerfs": 3,
   "added": 0,
@@ -23,11 +72,48 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 1,
+  "values": 3,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c1eb941e6431cac243c5777e285a40eda3b64795409f672b7b07fca696013e35",
+  "generated": "2026-12-11T04:33:43Z",
+  "headline": "Yamato nerfed: weaker Full Charge Power Slash, smaller slash hitbox, longer Shadow Transformation cooldown",
+  "summary": "This update weakens all three of Yamato's changed abilities. Power Slash deals less damage at full charge, its slash hitbox is smaller, and Shadow Transformation comes back more slowly. Together these lower her damage output and make her ultimate less frequent.",
+  "game_wide": "No game-wide changes are included in this update, so the impact is limited to Yamato.",
+  "heroes": [
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 777,
+   "output": 622
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"yamato-shadow-transformation-abilitycooldown","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Cooldown 90s to 100s"},
- {"id":"yamato-power-slash-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"scale:FullChargeDamage","label":"Full Charge Damage spirit scaling","kind":"changed","old":2.1,"new":1.86,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Full Charge Damage spirit scaling 2.1 to 1.86"},
- {"id":"yamato-power-slash-slashcollisionradius","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"prop:SlashCollisionRadius","label":"Slash collision radius","kind":"changed","old":4.4,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Slash collision radius 4.4 to 4"}
+ {"id":"yamato-shadow-transformation-abilitycooldown","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Cooldown 90s to 100s"},
+ {"id":"yamato-power-slash-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"scale:FullChargeDamage","label":"Full Charge Damage spirit scaling","kind":"changed","layer":"value","old":2.1,"new":1.86,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Full Charge Damage spirit scaling 2.1 to 1.86"},
+ {"id":"yamato-power-slash-slashcollisionradius","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"prop:SlashCollisionRadius","label":"Slash collision radius","kind":"changed","layer":"value","old":4.4,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Power Slash: Slash collision radius 4.4 to 4"},
+ {"id":"crippling-headshot-m-debuffmodifier-m-headshotparticle","group":"items","entity":"upgrade_banshee_slugs","entity_name":"Crippling Headshot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_DebuffModifier/m_HeadShotParticle","label":"Debuff modifier: Head shot particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/upgrades/crippling_headshot_impact.vpcf","unit":"","text":"Crippling Headshot: Debuff modifier: Head shot particle none to resource_name:particles/upgrades/crippling_headshot_impact.vpcf"},
+ {"id":"crippling-headshot-m-headshotparticle","group":"items","entity":"upgrade_banshee_slugs","entity_name":"Crippling Headshot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_HeadShotParticle","label":"Head shot particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/upgrades/crippling_headshot_impact.vpcf","unit":"","text":"Crippling Headshot: Head shot particle resource_name:particles/upgrades/crippling_headshot_impact.vpcf to none"}
  ]
 }

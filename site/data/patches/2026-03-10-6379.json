@@ -1,0 +1,158 @@
+{
+ "schema": 2,
+ "id": "2026-03-10-6379",
+ "build": 6379,
+ "previous_build": 6377,
+ "date": "2026-03-10",
+ "time": "2026-03-10T16:24:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7e5ae2e1fd3dab27a5db7da3aa396d9387a6486c",
+  "previous_commit": "e92e5f3aa6aeeb92ace6934dcda9430d0b10d64a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e92e5f3aa6ae...7e5ae2e1fd3d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_crackshot": {
+   "name": "Mystic Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "mystic-shot",
+   "icon": "/img/items/upgrade_crackshot.webp"
+  },
+  "upgrade_eldritch_shot": {
+   "name": "Haunting Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 5,
+   "slug": "haunting-shot",
+   "icon": "/img/items/upgrade_eldritch_shot.webp"
+  },
+  "upgrade_escalating_exposure": {
+   "name": "Escalating Exposure",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "escalating-exposure",
+   "icon": "/img/items/upgrade_escalating_exposure.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  },
+  "upgrade_spellslinger_headshots": {
+   "name": "Spirit Rend",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "spirit-rend",
+   "icon": "/img/items/upgrade_spellslinger_headshots.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "citadel_ability_tangotether": {
+   "name": "Kudzu Connection",
+   "hero": "hero_tengu",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_tangotether.webp"
+  },
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  }
+ },
+ "counts": {
+  "changes": 19,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 13,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 5,
+  "values": 0,
+  "mechanic": 14,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "75c09b4900401f754c5e7832b6a6235094c8ebc7bc985837a6c5252c354b9b97",
+  "generated": "2026-12-11T04:32:04Z",
+  "count": 10
+ },
+ "changes": [
+ {"id":"ivy-kudzu-connection-m-tethermodifier-m-hastargetmodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Kudzu Connection","stat":"struct:m_TetherModifier/m_HasTargetModifier","label":"New modifier: has target modifier (tether modifier: has target modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Kudzu Connection: New modifier: has target modifier (tether modifier: has target modifier)","ai_label":"Kudzu Connection tether has-target modifier (added)"},
+ {"id":"ivy-kudzu-connection-m-tethermodifier-m-buffmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Kudzu Connection","stat":"struct:m_TetherModifier/m_BuffModifier/m_sAmbientLoopingSound","label":"Tether modifier: Buff modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ivy.Tether.Buff.Lp","new":"soundevent:","unit":"","text":"Ivy, Kudzu Connection: Tether modifier: Buff modifier: Ambient looping sound soundevent:Ivy.Tether.Buff.Lp to soundevent:"},
+ {"id":"ivy-kudzu-connection-m-tethermodifier-m-buffmodifier-m-sbuffloopingsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tangotether","section_name":"Kudzu Connection","stat":"struct:m_TetherModifier/m_BuffModifier/m_sBuffLoopingSound","label":"Tether modifier: Buff modifier: Buff looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Ivy.Tether.Buff.Lp","unit":"","text":"Ivy, Kudzu Connection: Tether modifier: Buff modifier: Buff looping sound none to soundevent:Ivy.Tether.Buff.Lp"},
+ {"id":"ivy-air-drop-m-bulletresistmodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_BulletResistModifier","label":"New modifier: airdrop bulletresist (bullet resist modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Air Drop: New modifier: airdrop bulletresist (bullet resist modifier)","ai_label":"Air Drop bullet resist modifier (added)"},
+ {"id":"ivy-air-drop-m-slowmodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_SlowModifier","label":"New modifier: airlift slow (slow modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Air Drop: New modifier: airlift slow (slow modifier)","ai_label":"Air Drop airlift slow modifier (added)"},
+ {"id":"ivy-air-drop-m-silencemodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_SilenceModifier","label":"New modifier: silenced (silence modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Air Drop: New modifier: silenced (silence modifier)","ai_label":"Air Drop silence modifier (added)"},
+ {"id":"ivy-air-drop-m-aoemodifier","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_AoEModifier","label":"Removed modifier: airlift explode aura (ao e modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Removed modifier: airlift explode aura (ao e modifier)","ai_label":"Air Drop airlift explode aura modifier (removed)"},
+ {"id":"ivy-air-drop-m-explodeparticle","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_ExplodeParticle","label":"Explode particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/tengu/tengu_airlift_drop_aoe.vpcf","unit":"","text":"Ivy, Air Drop: Explode particle none to resource_name:particles/abilities/tengu/tengu_airlift_drop_aoe.vpcf"},
+ {"id":"the-doorman-call-bell-m-impactparticle","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"struct:m_ImpactParticle","label":"Impact particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/doorman/doorman_bell_impact.vpcf","new":"resource_name:","unit":"","text":"The Doorman, Call Bell: Impact particle resource_name:particles/abilities/doorman/doorman_bell_impact.vpcf to resource_name:"},
+ {"id":"the-doorman-call-bell-m-impactsound","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"struct:m_ImpactSound","label":"Impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Doorman.CallBell.Impact","new":"soundevent:","unit":"","text":"The Doorman, Call Bell: Impact sound soundevent:Doorman.CallBell.Impact to soundevent:"},
+ {"id":"escalating-exposure-m-mapabilityproperties-proccooldown-m-subclassscalefunction","group":"items","entity":"upgrade_escalating_exposure","entity_name":"Escalating Exposure","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Escalating Exposure: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","ai_label":"Escalating Exposure proc cooldown subclass scaling (added)"},
+ {"id":"haunting-shot-m-mapabilityproperties-proccooldown-m-subclassscalefunction","group":"items","entity":"upgrade_eldritch_shot","entity_name":"Haunting Shot","section":"weapon","section_name":"Weapon","item_tier":5,"stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Haunting Shot: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","ai_label":"Haunting Shot proc cooldown subclass scaling (added)"},
+ {"id":"mystic-shot-m-mapabilityproperties-proccooldown-m-subclassscalefunction","group":"items","entity":"upgrade_crackshot","entity_name":"Mystic Shot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Mystic Shot: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","ai_label":"Mystic Shot proc cooldown subclass scaling (added)"},
+ {"id":"siphon-bullets-m-mapabilityproperties-proccooldown-m-subclassscalefunction","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Siphon Bullets: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","ai_label":"Siphon Bullets proc cooldown subclass scaling (added)"},
+ {"id":"spirit-rend-m-mapabilityproperties-proccooldown-m-subclassscalefunction","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Spirit Rend: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","ai_label":"Spirit Rend proc cooldown subclass scaling (added)"},
+ {"id":"items-not-in-the-shop-upgrade-arcane-eater-m-mapabilityproperties-proccooldown-m-subclasss","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_arcane_eater","section_name":"upgrade_arcane_eater","stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)"},
+ {"id":"items-not-in-the-shop-upgrade-galvanic-storm-m-mapabilityproperties-proccooldown-m-subclas","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_galvanic_storm","section_name":"upgrade_galvanic_storm","stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)"},
+ {"id":"items-not-in-the-shop-upgrade-proc-tech-damage-m-mapabilityproperties-proccooldown-m-subcl","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_proc_tech_damage","section_name":"upgrade_proc_tech_damage","stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)"},
+ {"id":"items-not-in-the-shop-upgrade-tech-cleave-m-mapabilityproperties-proccooldown-m-subclasssc","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_tech_cleave","section_name":"upgrade_tech_cleave","stat":"struct:m_mapAbilityProperties/ProcCooldown/m_subclassScaleFunction","label":"New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: New block: proc cooldown scale function (ability properties: proc cooldown: m subclass scale function)"}
+ ]
+}

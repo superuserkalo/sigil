@@ -1,0 +1,54 @@
+{
+ "schema": 2,
+ "id": "2026-04-08-6437",
+ "build": 6437,
+ "previous_build": 6436,
+ "date": "2026-04-08",
+ "time": "2026-04-09T02:43:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7916e8294e6cadc3eb55733e27737be9f3b87bf2",
+  "previous_commit": "640afc33fc38ec79ee3309e569237dd249fc2930",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/640afc33fc38...7916e8294e6c"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"stunned-no-cc-diminish-modifier-m-slocalizationname","group":"general","entity":"modifiers-modifier_citadel_stunned_no_cc_diminish","entity_name":"Stunned no cc diminish (modifier)","section":"base","section_name":"","stat":"struct:m_sLocalizationName","label":"Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_citadel_stunned","unit":"","text":"Stunned no cc diminish (modifier): Localization name none to modifier_citadel_stunned"}
+ ]
+}

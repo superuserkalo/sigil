@@ -1,0 +1,71 @@
+{
+ "schema": 2,
+ "id": "2026-02-24-6340",
+ "build": 6340,
+ "previous_build": 6338,
+ "date": "2026-02-24",
+ "time": "2026-02-24T23:41:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4d051fe033dbad1ec23344b10aa4b17701f2d1ce",
+  "previous_commit": "2a763af826ad935ee2bc49850548d7bd7b928ca9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a763af826ad...4d051fe033db"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_ability_trooper_zip_line": {
+   "name": "citadel_ability_trooper_zip_line"
+  },
+  "citadel_ability_zip_line": {
+   "name": "Hyperline"
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c3530472c9c9c96bdd624b77d47a073384a1695578f1fcd7fc2e397002796cb9",
+  "generated": "2026-12-11T04:32:12Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"all-heroes-hyperline-m-fldismountspeedmax","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"struct:m_flDismountSpeedMax","label":"Dismount speed max","raw_label":true,"kind":"changed","layer":"mechanic","old":1574.8,"new":1300,"unit":"","notes":"no_notes","text":"All heroes, Hyperline: Dismount speed max 1574.8 to 1300","ai_label":"Hyperline dismount speed max"},
+ {"id":"all-heroes-hyperline-m-flziplineairdragboosted","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"struct:m_flZiplineAirDragBoosted","label":"Zipline air drag boosted","raw_label":true,"kind":"changed","layer":"mechanic","new":2.5,"unit":"","notes":"no_notes","text":"All heroes, Hyperline: Zipline air drag boosted none to 2.5","ai_label":"Hyperline air drag while boosted"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-m-fldismountspeedmax","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"struct:m_flDismountSpeedMax","label":"Dismount speed max","raw_label":true,"kind":"changed","layer":"mechanic","old":1574.8,"new":1300,"unit":"","notes":"no_notes","text":"Other abilities: Dismount speed max 1574.8 to 1300","ai_label":"Trooper zip line dismount speed max"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-m-flziplineairdragboosted","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"struct:m_flZiplineAirDragBoosted","label":"Zipline air drag boosted","raw_label":true,"kind":"changed","layer":"mechanic","new":2.5,"unit":"","notes":"no_notes","text":"Other abilities: Zipline air drag boosted none to 2.5","ai_label":"Trooper zip line air drag while boosted"}
+ ]
+}

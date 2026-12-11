@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-05-22-6518",
  "build": 6518,
  "previous_build": 6516,
@@ -11,10 +11,227 @@
   "previous_commit": "31cfe798099d1cadf6a1095c0dae579c1cef2073",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/31cfe798099d...275d22a3cb00"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_chrono",
+   "hero_familiar",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_inferno",
+   "hero_lash",
+   "hero_nano",
+   "hero_priest",
+   "hero_punkgoat",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  }
+ },
+ "abilities": {
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_familiar_ability02": {
+   "name": "Pillow Toss",
+   "hero": "hero_familiar",
+   "slot": 1,
+   "icon": "/img/abilities/ability_familiar_ability02.webp"
+  },
+  "ability_incendiary_projectile": {
+   "name": "Napalm",
+   "hero": "hero_inferno",
+   "slot": 1,
+   "icon": "/img/abilities/ability_incendiary_projectile.webp"
+  },
+  "ability_lash_flog": {
+   "name": "Flog",
+   "hero": "hero_lash",
+   "slot": 3,
+   "icon": "/img/abilities/ability_lash_flog.webp"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "ability_power_surge": {
+   "name": "Power Surge",
+   "hero": "hero_gigawatt",
+   "slot": 3,
+   "icon": "/img/abilities/ability_power_surge.webp"
+  },
+  "ability_priest_beartrap": {
+   "name": "Hex-Lined Snap Trap",
+   "hero": "hero_priest",
+   "slot": 3,
+   "icon": "/img/abilities/ability_priest_beartrap.webp"
+  },
+  "ability_priest_flashbang": {
+   "name": "Consecrating Grenade",
+   "hero": "hero_priest",
+   "slot": 1,
+   "icon": "/img/abilities/ability_priest_flashbang.webp"
+  },
+  "ability_priest_smokegrenade": {
+   "name": "Teargas Grenade",
+   "icon": "/img/abilities/ability_priest_smokegrenade.webp"
+  },
+  "ability_punkgoat_blasted": {
+   "name": "Blasted",
+   "hero": "hero_punkgoat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_punkgoat_blasted.webp"
+  },
+  "ability_sleep_dagger": {
+   "name": "Sleep Dagger",
+   "hero": "hero_haze",
+   "slot": 1,
+   "icon": "/img/abilities/ability_sleep_dagger.webp"
+  },
+  "ability_vampirebat_steallife": {
+   "name": "Rake",
+   "hero": "hero_vampirebat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_vampirebat_steallife.webp"
+  },
+  "ability_viper_debuffdagger": {
+   "name": "Screwjab Dagger",
+   "hero": "hero_viper",
+   "slot": 1,
+   "icon": "/img/abilities/ability_viper_debuffdagger.webp"
+  },
+  "ability_viper_ult": {
+   "name": "Petrify",
+   "icon": "/img/abilities/ability_viper_ult.webp"
+  },
+  "ability_werewolf_netshot": {
+   "name": "Entangling Bola",
+   "hero": "hero_werewolf",
+   "slot": 3,
+   "icon": "/img/abilities/ability_werewolf_netshot.webp"
+  },
+  "citadel_ability_chrono_swap": {
+   "name": "Paradoxical Swap",
+   "hero": "hero_chrono",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_chrono_swap.webp"
+  },
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  }
+ },
  "counts": {
-  "changes": 31,
+  "changes": 35,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,39 +240,47 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 13,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 35,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"billy-blasted-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: State after cast: busy with action off to on"},
- {"id":"billy-blasted-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: State before cast: busy with action off to on"},
- {"id":"calico-gloom-bombs-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Calico, Gloom Bombs: State after cast: busy with action off to on"},
- {"id":"calico-gloom-bombs-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Calico, Gloom Bombs: State before cast: busy with action off to on"},
- {"id":"haze-sleep-dagger-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Haze, Sleep Dagger: State after cast: busy with action off to on"},
- {"id":"haze-sleep-dagger-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Haze, Sleep Dagger: State before cast: busy with action off to on"},
- {"id":"holliday-powder-keg-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Powder Keg: State after cast: busy with action off to on"},
- {"id":"holliday-powder-keg-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Powder Keg: State before cast: busy with action off to on"},
- {"id":"infernus-napalm-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_incendiary_projectile","section_name":"Napalm","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Infernus, Napalm: State after cast: busy with action off to on"},
- {"id":"infernus-napalm-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_incendiary_projectile","section_name":"Napalm","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Infernus, Napalm: State before cast: busy with action off to on"},
- {"id":"lash-flog-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_lash_flog","section_name":"Flog","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Lash, Flog: State after cast: busy with action off to on"},
- {"id":"lash-flog-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_lash_flog","section_name":"Flog","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Lash, Flog: State before cast: busy with action off to on"},
- {"id":"mina-rake-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Mina, Rake: State before cast: busy with action off to on"},
- {"id":"paradox-paradoxical-swap-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: State after cast: busy with action off to on"},
- {"id":"paradox-paradoxical-swap-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: State before cast: busy with action off to on"},
- {"id":"paradox-time-wall-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Time Wall: State after cast: busy with action off to on"},
- {"id":"paradox-time-wall-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Time Wall: State before cast: busy with action off to on"},
- {"id":"rem-pillow-toss-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Rem, Pillow Toss: State after cast: busy with action off to on"},
- {"id":"rem-pillow-toss-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Rem, Pillow Toss: State before cast: busy with action off to on"},
- {"id":"seven-power-surge-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Power Surge: State after cast: busy with action off to on"},
- {"id":"seven-power-surge-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Power Surge: State before cast: busy with action off to on"},
- {"id":"seven-lightning-ball-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Lightning Ball: State after cast: busy with action off to on"},
- {"id":"seven-lightning-ball-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Lightning Ball: State before cast: busy with action off to on"},
- {"id":"silver-entangling-bola-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Silver, Entangling Bola: State after cast: busy with action off to on"},
- {"id":"silver-entangling-bola-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Silver, Entangling Bola: State before cast: busy with action off to on"},
- {"id":"venator-hex-lined-snap-trap-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: State after cast: busy with action off to on"},
- {"id":"venator-hex-lined-snap-trap-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: State before cast: busy with action off to on"},
- {"id":"venator-consecrating-grenade-m-bitspostcastenabledstatemask-modifier-state-in-ability-allo","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State after cast: in ability allow zoom","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Consecrating Grenade: State after cast: in ability allow zoom off to on"},
- {"id":"venator-consecrating-grenade-m-bitsprecastenabledstatemask-modifier-state-in-ability-allow","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State before cast: in ability allow zoom","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Consecrating Grenade: State before cast: in ability allow zoom off to on"},
- {"id":"vyper-screwjab-dagger-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vyper, Screwjab Dagger: State after cast: busy with action off to on"},
- {"id":"vyper-screwjab-dagger-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vyper, Screwjab Dagger: State before cast: busy with action off to on"}
+ {"id":"billy-blasted-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: State after cast: busy with action off to on"},
+ {"id":"billy-blasted-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: State before cast: busy with action off to on"},
+ {"id":"calico-gloom-bombs-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Calico, Gloom Bombs: State after cast: busy with action off to on"},
+ {"id":"calico-gloom-bombs-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Calico, Gloom Bombs: State before cast: busy with action off to on"},
+ {"id":"haze-sleep-dagger-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Haze, Sleep Dagger: State after cast: busy with action off to on"},
+ {"id":"haze-sleep-dagger-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_sleep_dagger","section_name":"Sleep Dagger","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Haze, Sleep Dagger: State before cast: busy with action off to on"},
+ {"id":"holliday-powder-keg-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Powder Keg: State after cast: busy with action off to on"},
+ {"id":"holliday-powder-keg-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Holliday, Powder Keg: State before cast: busy with action off to on"},
+ {"id":"infernus-napalm-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_incendiary_projectile","section_name":"Napalm","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Infernus, Napalm: State after cast: busy with action off to on"},
+ {"id":"infernus-napalm-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_incendiary_projectile","section_name":"Napalm","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Infernus, Napalm: State before cast: busy with action off to on"},
+ {"id":"lash-flog-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_lash_flog","section_name":"Flog","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Lash, Flog: State after cast: busy with action off to on"},
+ {"id":"lash-flog-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_lash_flog","section_name":"Flog","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Lash, Flog: State before cast: busy with action off to on"},
+ {"id":"mina-rake-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Mina, Rake: State before cast: busy with action off to on"},
+ {"id":"paradox-paradoxical-swap-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: State after cast: busy with action off to on"},
+ {"id":"paradox-paradoxical-swap-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: State before cast: busy with action off to on"},
+ {"id":"paradox-time-wall-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Time Wall: State after cast: busy with action off to on"},
+ {"id":"paradox-time-wall-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Time Wall: State before cast: busy with action off to on"},
+ {"id":"rem-pillow-toss-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Rem, Pillow Toss: State after cast: busy with action off to on"},
+ {"id":"rem-pillow-toss-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Rem, Pillow Toss: State before cast: busy with action off to on"},
+ {"id":"seven-power-surge-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Power Surge: State after cast: busy with action off to on"},
+ {"id":"seven-power-surge-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Power Surge: State before cast: busy with action off to on"},
+ {"id":"seven-lightning-ball-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Lightning Ball: State after cast: busy with action off to on"},
+ {"id":"seven-lightning-ball-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Seven, Lightning Ball: State before cast: busy with action off to on"},
+ {"id":"silver-entangling-bola-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Silver, Entangling Bola: State after cast: busy with action off to on"},
+ {"id":"silver-entangling-bola-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Silver, Entangling Bola: State before cast: busy with action off to on"},
+ {"id":"venator-hex-lined-snap-trap-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: State after cast: busy with action off to on"},
+ {"id":"venator-hex-lined-snap-trap-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: State before cast: busy with action off to on"},
+ {"id":"venator-consecrating-grenade-m-bitspostcastenabledstatemask-modifier-state-in-ability-allo","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State after cast: in ability allow zoom","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Consecrating Grenade: State after cast: in ability allow zoom off to on"},
+ {"id":"venator-consecrating-grenade-m-bitsprecastenabledstatemask-modifier-state-in-ability-allow","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State before cast: in ability allow zoom","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Venator, Consecrating Grenade: State before cast: in ability allow zoom off to on"},
+ {"id":"vyper-screwjab-dagger-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vyper, Screwjab Dagger: State after cast: busy with action off to on"},
+ {"id":"vyper-screwjab-dagger-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Vyper, Screwjab Dagger: State before cast: busy with action off to on"},
+ {"id":"other-abilities-teargas-grenade-m-bitspostcastenabledstatemask-modifier-state-busy-with-ac","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_smokegrenade","section_name":"Teargas Grenade","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: State after cast: busy with action off to on"},
+ {"id":"other-abilities-teargas-grenade-m-bitsprecastenabledstatemask-modifier-state-busy-with-act","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_smokegrenade","section_name":"Teargas Grenade","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: State before cast: busy with action off to on"},
+ {"id":"other-abilities-petrify-m-bitspostcastenabledstatemask-modifier-state-busy-with-action","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_viper_ult","section_name":"Petrify","stat":"flag:m_bitsPostCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State after cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: State after cast: busy with action off to on"},
+ {"id":"other-abilities-petrify-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_viper_ult","section_name":"Petrify","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: State before cast: busy with action off to on"}
  ]
 }

@@ -1,0 +1,59 @@
+{
+ "schema": 2,
+ "id": "2026-06-30-6606",
+ "build": 6606,
+ "previous_build": 6603,
+ "date": "2026-06-30",
+ "time": "2026-06-30T21:32:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "606d869f7a3da365d1e5b256bb7e348c4e4e9dfd",
+  "previous_commit": "80ca32a8e1194d11eff5536c3be78305e15616c1",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/80ca32a8e119...606d869f7a3d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"other-abilities-soul-urn-m-onexpireparticle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_OnExpireParticle","label":"On expire particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/generic/idol_expire.vpcf","unit":"","text":"Other abilities: On expire particle none to resource_name:particles/generic/idol_expire.vpcf"}
+ ]
+}

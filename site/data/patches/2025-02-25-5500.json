@@ -1,0 +1,64 @@
+{
+ "schema": 2,
+ "id": "2025-02-25-5500",
+ "build": 5500,
+ "previous_build": 5498,
+ "date": "2025-02-25",
+ "time": "2025-02-26T03:38:07Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d6fd870b82bd2f9e3511eb75374e2ad1b6e4d9c9",
+  "previous_commit": "fc2a9a108a3bdff0c688aa8932914bda3c6d20ed",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc2a9a108a3b...d6fd870b82bd"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "350a890b5fe8264942f58a4cf51de963c38acf4df0fbc142a25555cfb3b333c3",
+  "generated": "2026-12-11T04:34:08Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":330,"new":300,"unit":"","trend":"down","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward 330 to 300","ai_label":"Sinners sacrifice gold reward"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.2,"new":1.08,"unit":"","trend":"down","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward bonus percent per minute 1.2 to 1.08","ai_label":"Sinners sacrifice gold reward bonus percent per minute"},
+ {"id":"neutral-vault-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_vault","entity_name":"Neutral vault (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":330,"new":300,"unit":"","trend":"down","notes":"no_notes","text":"Neutral vault (NPC): Gold reward 330 to 300","ai_label":"Neutral vault gold reward"},
+ {"id":"neutral-vault-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_vault","entity_name":"Neutral vault (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.2,"new":1.08,"unit":"","trend":"down","notes":"no_notes","text":"Neutral vault (NPC): Gold reward bonus percent per minute 1.2 to 1.08","ai_label":"Neutral vault gold reward bonus percent per minute"}
+ ]
+}

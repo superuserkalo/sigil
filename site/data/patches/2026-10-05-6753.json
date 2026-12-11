@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-05-6753",
  "build": 6753,
  "previous_build": 6746,
@@ -11,48 +11,286 @@
   "previous_commit": "5c722c016fb21a4ef142e523785745093dd589a2",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5c722c016fb2...8c7cf4e192c0"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 10-05-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1845383656394833",
   "posted": "2026-10-05T23:05:32Z",
   "gid": "1845383656394833"
  },
+ "notes": {
+  "title": "Minor Update - 10-05-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656394833",
+  "posted": "2026-10-05T23:05:32Z",
+  "gid": "1845383656394833",
+  "lines": [
+   "Fixed bugs that were causing troopers to walk too slowly in lane",
+   "Rat King: Scrap Grenade - Fixed some bugs with bouncing targeting",
+   "Rat King: Scrap Grenade - Damage increased from 65 to 70",
+   "Rat King: Scrap Grenade - T2 Damage increased from 65 to 70",
+   "Rat King: Rat Swarm - Base Cooldown reduced from 28s to 24s",
+   "Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160",
+   "Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%",
+   "Rat King: Rule, Ratannia! - Radius reduced from 24m to 20m",
+   "Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s",
+   "Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit",
+   "Rat King: Rule, Ratannia! - Now falls faster while charging",
+   "Rat King: Rule, Ratannia! - T1 +1m/s Move Speed to +2m/s Move Speed",
+   "Rat King: Rule, Ratannia! - T1 No longer gives -20s cooldown (Total cooldown from 110s to 160s)",
+   "Rat King: Rule, Ratannia! - T2 No longer grants +8s Charge Duration (Total charge duration from 20s to 10s)",
+   "Rat King: Rule, Ratannia! - T2 Flag Duration reduced from +8s to +5s",
+   "Rat King: Rule, Ratannia! - T3 Damage Reduction reduced from 15% to 10% (Total Damage Reduction from 35% to 25%)",
+   "Sinclair: Base HP Regen reduced from 2 to 1",
+   "Sinclair: Gun - Falloff range reduced from 25-61 to 20-60",
+   "Sinclair: Gun - Reduced bullet base damage from 17.76 to 16.5",
+   "Sinclair: Vexing Bolt - Now does half damage to objectives",
+   "Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60",
+   "Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m",
+   "Sinclair: Rabbit Hex - T3 reduced from +3m Radius to +2m",
+   "Sinclair: Audience Participation - Copy duration reduced from 12s to 9s",
+   "Sinclair: Audience Participation - Copied cooldown increased from 40% to 60%"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_magician",
+   "hero_ratking"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  },
+  "ability_familiar_alt_weapon": {
+   "name": "ability_familiar_alt_weapon",
+   "icon": "/img/abilities/ability_familiar_alt_weapon.webp"
+  },
+  "ability_magician_animalhexarea": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalhexarea.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_ratking_ratnibble": {
+   "name": "Rat Swarm",
+   "hero": "hero_ratking",
+   "slot": 2,
+   "icon": "/img/abilities/ability_ratking_ratnibble.webp"
+  },
+  "ability_ratking_scrap_grenade": {
+   "name": "Scrap Grenade",
+   "hero": "hero_ratking",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ratking_scrap_grenade.webp"
+  },
+  "ability_ratking_standard_bearer": {
+   "name": "Rule, Ratannia!",
+   "hero": "hero_ratking",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ratking_standard_bearer.webp"
+  },
+  "citadel_base_lockon_ability": {
+   "name": "citadel_base_lockon_ability"
+  },
+  "citadel_base_tiered_lockon_ability": {
+   "name": "citadel_base_tiered_lockon_ability"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  }
+ },
  "counts": {
-  "changes": 23,
+  "changes": 47,
   "buffs": 4,
   "nerfs": 10,
   "added": 0,
   "removed": 0,
-  "in_notes": 23,
+  "in_notes": 25,
   "not_in_notes": 0,
-  "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "unmatched": 17,
+  "heroes": 3,
+  "items": 0,
+  "values": 23,
+  "mechanic": 19,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "10ea7a6e63232673278cc023454ad0e2bccefaa3d4cb6dcca2573ce154aa1acb",
+  "generated": "2026-12-11T04:31:07Z",
+  "count": 19
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f790cbbdcd966c0d89d26516623147992ede0b0bd0bda49126b323610bb9a824",
+  "generated": "2026-12-11T04:31:08Z",
+  "headline": "Rat King's ultimate takes a large nerf; Sinclair takes a broad nerf to gun, regen and utility",
+  "summary": "Rat King gets stronger early and weaker at the top end: Scrap Grenade and Rat Swarm improve, but Rule, Ratannia! has its cooldown raised, radius and damage reduction cut, and its charge shortened. Sinclair loses across the board, with lower base regen, a weaker gun, shorter Audience Participation copies with a longer copied cooldown, and a smaller Rabbit Hex.",
+  "game_wide": "Trooper acceleration drops from 1000 to 200 for every lane trooper type, so waves take longer to reach full speed and lane pushing and wave timing shift, on top of the fix for troopers walking too slowly.",
+  "heroes": [
+   {
+    "id": "hero_ratking",
+    "hero": "Rat King",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 2669,
+   "output": 1295
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_magician"
+  ],
+  "adjusted": [
+   "hero_ratking"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"rat-king-rat-swarm-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratnibble","section_name":"Rat Swarm","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":28,"new":24,"unit":"s","direction":"buff","notes":"in_notes","note":"Rat King: Rat Swarm - Base Cooldown reduced from 28s to 24s","text":"Rat King, Rat Swarm: Cooldown 28s to 24s"},
- {"id":"rat-king-scrap-grenade-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"prop:DamagePerShrapnel","label":"Detonation Damage","kind":"changed","old":65,"new":70,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Scrap Grenade - Damage increased from 65 to 70","text":"Rat King, Scrap Grenade: Detonation Damage 65 to 70"},
- {"id":"rat-king-scrap-grenade-2-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"upgrade:2:DamagePerShrapnel","label":"Detonation Damage","tier":2,"kind":"changed","old":65,"new":70,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Scrap Grenade - Damage increased from 65 to 70","text":"Rat King, Scrap Grenade: Detonation Damage (upgrade 2) 65 to 70"},
- {"id":"rat-king-rule-ratannia-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":130,"new":160,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160","text":"Rat King, Rule, Ratannia!: Cooldown 130s to 160s"},
- {"id":"rat-king-rule-ratannia-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AllyDamageReduction","label":"Damage Reduction","kind":"changed","old":20,"new":15,"unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Damage Reduction 20% to 15%"},
- {"id":"rat-king-rule-ratannia-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":12,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Duration 12s to 10s"},
- {"id":"rat-king-rule-ratannia-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"scale:BonusMoveSpeed","label":"Move Speed spirit scaling","kind":"changed","old":0.05,"unit":"","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit","text":"Rat King, Rule, Ratannia!: Move Speed spirit scaling 0.05 to none"},
- {"id":"rat-king-rule-ratannia-radius","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:Radius","label":"Radius","kind":"changed","old":24,"new":20,"unit":"m","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Radius 24m to 20m"},
- {"id":"rat-king-rule-ratannia-1-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-20,"unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160","text":"Rat King, Rule, Ratannia!: Cooldown (upgrade 1) -20s to none"},
- {"id":"rat-king-rule-ratannia-1-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:BonusMoveSpeed","label":"Move Speed","tier":1,"kind":"changed","old":1,"new":2,"unit":"m","direction":"buff","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit","text":"Rat King, Rule, Ratannia!: Move Speed (upgrade 1) 1m to 2m"},
- {"id":"rat-king-rule-ratannia-2-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"kind":"changed","old":8,"unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Duration (upgrade 2) 8s to none"},
- {"id":"rat-king-rule-ratannia-2-flagduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:FlagDuration","label":"Flag Duration","tier":2,"kind":"changed","old":8,"new":5,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","text":"Rat King, Rule, Ratannia!: Flag Duration (upgrade 2) 8s to 5s"},
- {"id":"rat-king-rule-ratannia-3-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:3:AllyDamageReduction","label":"Damage Reduction","tier":3,"kind":"changed","old":15,"new":10,"unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","text":"Rat King, Rule, Ratannia!: Damage Reduction (upgrade 3) 15% to 10%"},
- {"id":"sinclair-rabbit-hex-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Radius","label":"Radius","kind":"changed","old":6.5,"new":6,"unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m","text":"Sinclair, Rabbit Hex: Radius 6.5m to 6m"},
- {"id":"sinclair-rabbit-hex-3-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:Radius","label":"Radius","tier":3,"kind":"changed","old":3,"new":2,"unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m","text":"Sinclair, Rabbit Hex: Radius (upgrade 3) 3m to 2m"},
- {"id":"sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note":"Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60","text":"Sinclair, Spectral Assistant: Falloff end range 2400 to 2362.205"},
- {"id":"sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":1000,"new":787.402,"unit":"","notes":"in_notes","note":"Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60","text":"Sinclair, Spectral Assistant: Falloff start range 1000 to 787.402"},
- {"id":"sinclair-audience-participation-copycooldownpercentage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyCooldownPercentage","label":"Copied Cooldown","kind":"changed","old":40,"new":60,"unit":"%","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copied cooldown increased from 40% to 60%","text":"Sinclair, Audience Participation: Copied Cooldown 40% to 60%"},
- {"id":"sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":12,"new":9,"unit":"s","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copy duration reduced from 12s to 9s","text":"Sinclair, Audience Participation: Copy Duration 12s to 9s"},
- {"id":"sinclair-ebasehealthregen","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2,"new":1,"unit":"/s","direction":"nerf","notes":"in_notes","note":"Sinclair: Base HP Regen reduced from 2 to 1","text":"Sinclair: Health regen 2/s to 1/s"},
- {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":17.76,"new":16.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Bullet damage 17.76 to 16.5"},
- {"id":"sinclair-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Falloff end range 2400 to 2362.205"},
- {"id":"sinclair-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":1000,"new":787.402,"unit":"","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","text":"Sinclair, Weapon: Falloff start range 1000 to 787.402"}
+ {"id":"rat-king-rat-swarm-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratnibble","section_name":"Rat Swarm","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":28,"new":24,"unit":"s","direction":"buff","notes":"in_notes","note":"Rat King: Rat Swarm - Base Cooldown reduced from 28s to 24s","note_index":4,"text":"Rat King, Rat Swarm: Cooldown 28s to 24s"},
+ {"id":"rat-king-scrap-grenade-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"prop:DamagePerShrapnel","label":"Detonation Damage","kind":"changed","layer":"value","old":65,"new":70,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Scrap Grenade - Damage increased from 65 to 70","note_index":2,"text":"Rat King, Scrap Grenade: Detonation Damage 65 to 70"},
+ {"id":"rat-king-scrap-grenade-2-damagepershrapnel","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"upgrade:2:DamagePerShrapnel","label":"Detonation Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":65,"new":70,"old_display":"+65","new_display":"+70","unit":"","direction":"buff","notes":"in_notes","note_ref":"rat-king-scrap-grenade-damagepershrapnel","text":"Rat King, Scrap Grenade T2 upgrade: +65 Detonation Damage to +70 Detonation Damage"},
+ {"id":"rat-king-scrap-grenade-m-flbouncemaxhorizontalspeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"struct:m_flBounceMaxHorizontalSpeed","label":"Bounce max horizontal speed","raw_label":true,"kind":"changed","layer":"mechanic","new":600,"unit":"","notes":"unmatched","text":"Rat King, Scrap Grenade: Bounce max horizontal speed none to 600","ai_label":"Rat King Scrap Grenade max horizontal bounce speed"},
+ {"id":"rat-king-scrap-grenade-m-flbouncetargetdistancecheck","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"struct:m_flBounceTargetDistanceCheck","label":"Bounce target distance check","raw_label":true,"kind":"changed","layer":"mechanic","new":1200,"unit":"","notes":"unmatched","text":"Rat King, Scrap Grenade: Bounce target distance check none to 1200","ai_label":"Rat King Scrap Grenade bounce target distance check"},
+ {"id":"rat-king-scrap-grenade-m-flbouncetargetdistancepower","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"struct:m_flBounceTargetDistancePower","label":"Bounce target distance power","raw_label":true,"kind":"changed","layer":"mechanic","new":1.5,"unit":"","notes":"unmatched","text":"Rat King, Scrap Grenade: Bounce target distance power none to 1.5","ai_label":"Rat King Scrap Grenade bounce target distance power"},
+ {"id":"rat-king-scrap-grenade-m-flbouncetargetingplayerweight","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"struct:m_flBounceTargetingPlayerWeight","label":"Bounce targeting player weight","raw_label":true,"kind":"changed","layer":"mechanic","new":1.5,"unit":"","notes":"unmatched","text":"Rat King, Scrap Grenade: Bounce targeting player weight none to 1.5","ai_label":"Rat King Scrap Grenade bounce targeting player weight"},
+ {"id":"rat-king-rule-ratannia-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":130,"new":160,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Cooldown increased from 130 to 160","note_index":5,"text":"Rat King, Rule, Ratannia!: Cooldown 130s to 160s"},
+ {"id":"rat-king-rule-ratannia-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AllyDamageReduction","label":"Damage Reduction","kind":"changed","layer":"value","old":20,"new":15,"unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Damage Reduction reduced from 20% to 15%","note_index":6,"text":"Rat King, Rule, Ratannia!: Damage Reduction 20% to 15%"},
+ {"id":"rat-king-rule-ratannia-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":12,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Charge Duration reduced from 12s to 10s","note_index":8,"text":"Rat King, Rule, Ratannia!: Duration 12s to 10s"},
+ {"id":"rat-king-rule-ratannia-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"scale:BonusMoveSpeed","label":"Move Speed spirit scaling","kind":"changed","layer":"value","old":0.05,"unit":"","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Bonus Move speed no longer scales with Spirit","note_index":9,"text":"Rat King, Rule, Ratannia!: Move Speed spirit scaling 0.05 to none"},
+ {"id":"rat-king-rule-ratannia-radius","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":24,"new":20,"unit":"m","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Radius reduced from 24m to 20m","note_index":7,"text":"Rat King, Rule, Ratannia!: Radius 24m to 20m"},
+ {"id":"rat-king-rule-ratannia-1-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-20,"old_display":"-20s","unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - T1 +1m/s Move Speed to +2m/s Move Speed","note_index":11,"text":"Rat King, Rule, Ratannia! T1 upgrade no longer changes Cooldown (was -20s)"},
+ {"id":"rat-king-rule-ratannia-1-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:BonusMoveSpeed","label":"Move Speed","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":2,"old_display":"+1m","new_display":"+2m","unit":"m","direction":"buff","notes":"in_notes","note_ref":"rat-king-rule-ratannia-bonusmovespeed","text":"Rat King, Rule, Ratannia! T1 upgrade: +1m Move Speed to +2m Move Speed"},
+ {"id":"rat-king-rule-ratannia-2-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"old_display":"+8s","unit":"s","notes":"unmatched","text":"Rat King, Rule, Ratannia! T2 upgrade no longer changes Duration (was +8s)"},
+ {"id":"rat-king-rule-ratannia-2-flagduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:2:FlagDuration","label":"Flag Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"new":5,"old_display":"+8s","new_display":"+5s","unit":"s","direction":"nerf","notes":"in_notes","note":"Rat King: Rule, Ratannia! - T2 Flag Duration reduced from +8s to +5s","note_index":14,"text":"Rat King, Rule, Ratannia! T2 upgrade: +8s Flag Duration to +5s Flag Duration"},
+ {"id":"rat-king-rule-ratannia-3-allydamagereduction","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:3:AllyDamageReduction","label":"Damage Reduction","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"new":10,"old_display":"+15%","new_display":"+10%","unit":"%","notes":"in_notes","note":"Rat King: Rule, Ratannia! - T3 Damage Reduction reduced from 15% to 10% (Total Damage Reduction from 35% to 25%)","note_index":15,"text":"Rat King, Rule, Ratannia! T3 upgrade: +15% Damage Reduction to +10% Damage Reduction"},
+ {"id":"rat-king-rule-ratannia-m-mapabilityproperties-bonusmovespeed-m-subclassscalefunction-class","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_mapAbilityProperties/BonusMoveSpeed/m_subclassScaleFunction/_class","label":"Ability properties: Bonus move speed: M subclass scale function: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"scale_function_single_stat","unit":"","notes":"in_notes","note_ref":"rat-king-rule-ratannia-bonusmovespeed","text":"Rat King, Rule, Ratannia!: Ability properties: Bonus move speed: M subclass scale function: Class scale_function_single_stat to none","ai_label":"Rule, Ratannia! bonus move speed scaling with Spirit (removed)"},
+ {"id":"rat-king-rule-ratannia-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -20, property name AbilityCooldown","unit":"","notes":"unmatched","text":"Rat King, Rule, Ratannia!: Ability upgrades 1: Property upgrades: ability cooldown bonus -20, property name AbilityCooldown to none","ai_label":"Rule, Ratannia! T1 cooldown reduction (removed)"},
+ {"id":"rat-king-rule-ratannia-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilityduration","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 2: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 8, property name AbilityDuration","unit":"","notes":"unmatched","text":"Rat King, Rule, Ratannia!: Ability upgrades 2: Property upgrades: ability duration bonus 8, property name AbilityDuration to none","ai_label":"Rule, Ratannia! T2 charge duration bonus (removed)"},
+ {"id":"rat-king-rule-ratannia-m-flchargefallgravityscale","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_flChargeFallGravityScale","label":"Charge fall gravity scale","raw_label":true,"kind":"changed","layer":"mechanic","new":1.6,"unit":"","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Now falls faster while charging","note_index":10,"text":"Rat King, Rule, Ratannia!: Charge fall gravity scale none to 1.6","ai_label":"Rule, Ratannia! fall gravity while charging"},
+ {"id":"rat-king-m-strherodebutsound","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_strHeroDebutSound","label":"Hero debut sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Generated.Ratking.Hero.Reveal.VO","new":"soundevent:Generated.Ratking.Hero.Debut.VO","unit":"","text":"Rat King: Hero debut sound soundevent:Generated.Ratking.Hero.Reveal.VO to soundevent:Generated.Ratking.Hero.Debut.VO"},
+ {"id":"rem-naptime-m-hudpanel-m-vechudelements-1-m-etype","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_eType","label":"Hud panel: Hud elements 2: Type","raw_label":true,"kind":"changed","layer":"internal","old":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET","new":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON","unit":"","text":"Rem, Naptime: Hud panel: Hud elements 2: Type CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET to CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON"},
+ {"id":"sinclair-rabbit-hex-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":6.5,"new":6,"unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - Radius reduced from 6.5m to 6m","note_index":21,"text":"Sinclair, Rabbit Hex: Radius 6.5m to 6m"},
+ {"id":"sinclair-rabbit-hex-3-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:Radius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":2,"old_display":"+3m","new_display":"+2m","unit":"m","direction":"nerf","notes":"in_notes","note":"Sinclair: Rabbit Hex - T3 reduced from +3m Radius to +2m","note_index":22,"text":"Sinclair, Rabbit Hex T3 upgrade: +3m Radius to +2m Radius"},
+ {"id":"sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note":"Sinclair: Spectral Assistant - Gun falloff range reduced from 25-61 to 20-60","note_index":20,"text":"Sinclair, Spectral Assistant: Falloff end range 2400 to 2362.205"},
+ {"id":"sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":1000,"new":787.402,"unit":"","notes":"in_notes","note_ref":"sinclair-spectral-assistant-m-fldamagefalloffendrange","text":"Sinclair, Spectral Assistant: Falloff start range 1000 to 787.402"},
+ {"id":"sinclair-audience-participation-copycooldownpercentage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyCooldownPercentage","label":"Copied Cooldown","kind":"changed","layer":"value","old":40,"new":60,"unit":"%","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copied cooldown increased from 40% to 60%","note_index":24,"text":"Sinclair, Audience Participation: Copied Cooldown 40% to 60%"},
+ {"id":"sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","layer":"value","old":12,"new":9,"unit":"s","direction":"nerf","notes":"in_notes","note":"Sinclair: Audience Participation - Copy duration reduced from 12s to 9s","note_index":23,"text":"Sinclair, Audience Participation: Copy Duration 12s to 9s"},
+ {"id":"sinclair-audience-participation-m-veccompanionabilities","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_vecCompanionAbilities","label":"Companion abilities","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 1","unit":"","notes":"unmatched","text":"Sinclair, Audience Participation: Companion abilities none to list of 1","ai_label":"Audience Participation companion abilities (added)"},
+ {"id":"sinclair-vexing-bolt-m-flbossdamagescale","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_flBossDamageScale","label":"Boss damage scale","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.5,"unit":"","notes":"in_notes","note":"Sinclair: Vexing Bolt - Now does half damage to objectives","note_index":19,"text":"Sinclair, Vexing Bolt: Boss damage scale 1 to 0.5","ai_label":"Vexing Bolt damage to objectives"},
+ {"id":"sinclair-ebasehealthregen","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2,"new":1,"unit":"/s","direction":"nerf","notes":"in_notes","note":"Sinclair: Base HP Regen reduced from 2 to 1","note_index":16,"text":"Sinclair: Health regen 2/s to 1/s"},
+ {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":17.76,"new":16.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Sinclair: Gun - Falloff range reduced from 25-61 to 20-60","note_index":17,"text":"Sinclair, Weapon: Bullet damage 17.76 to 16.5"},
+ {"id":"sinclair-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2400,"new":2362.205,"unit":"","notes":"in_notes","note_ref":"sinclair-weapon-m-flbulletdamage","text":"Sinclair, Weapon: Falloff end range 2400 to 2362.205"},
+ {"id":"sinclair-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":1000,"new":787.402,"unit":"","notes":"in_notes","note_ref":"sinclair-weapon-m-flbulletdamage","text":"Sinclair, Weapon: Falloff start range 1000 to 787.402"},
+ {"id":"baba-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-lev","group":"general","entity":"hero_baba","entity_name":"Baba (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":1.1,"new":0.7,"unit":"","trend":"down","notes":"unmatched","text":"Baba (in development): Standard level up upgrades: Modifier value base melee damage from level 1.1 to 0.7","ai_label":"Baba (in development) base melee damage per level"},
+ {"id":"breakable-prop-tough-crate-map-object-m-flbreakdebrisspeed","group":"general","entity":"misc-citadel_breakable_prop_tough_crate","entity_name":"Breakable prop tough crate (map object)","section":"base","section_name":"","stat":"struct:m_flBreakDebrisSpeed","label":"Break debris speed","raw_label":true,"kind":"changed","layer":"mechanic","new":150,"unit":"","notes":"unmatched","text":"Breakable prop tough crate (map object): Break debris speed none to 150","ai_label":"Tough crate break debris speed"},
+ {"id":"breakable-prop-wooden-crate-map-object-m-flbreakdebrisspeed","group":"general","entity":"misc-citadel_breakable_prop_wooden_crate","entity_name":"Breakable prop wooden crate (map object)","section":"base","section_name":"","stat":"struct:m_flBreakDebrisSpeed","label":"Break debris speed","raw_label":true,"kind":"changed","layer":"mechanic","new":75,"unit":"","notes":"unmatched","text":"Breakable prop wooden crate (map object): Break debris speed none to 75","ai_label":"Wooden crate break debris speed"},
+ {"id":"game-m-mapresourcetypes-eresourcetype-blood","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_mapResourceTypes/EResourceType_Blood","label":"Resource types: E resource type blood","raw_label":true,"kind":"changed","layer":"mechanic","new":"cant cast out of resource token , hud snippet name blood","unit":"","notes":"unmatched","text":"Game: Resource types: E resource type blood none to cant cast out of resource token , hud snippet name blood","ai_label":"Blood resource type: cannot cast out of"},
+ {"id":"other-abilities-ability-familiar-alt-weapon-m-hudpanel-m-vechudelements-0-m-etype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_familiar_alt_weapon","section_name":"ability_familiar_alt_weapon","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_eType","label":"Hud panel: Hud elements 1: Type","raw_label":true,"kind":"changed","layer":"internal","old":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET","new":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON","unit":"","text":"Other abilities: Hud panel: Hud elements 1: Type CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET to CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON"},
+ {"id":"other-abilities-citadel-base-lockon-ability-m-hudpanel-m-vechudelements-0-m-etype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_base_lockon_ability","section_name":"citadel_base_lockon_ability","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_eType","label":"Hud panel: Hud elements 1: Type","raw_label":true,"kind":"changed","layer":"internal","old":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET","new":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON","unit":"","text":"Other abilities: Hud panel: Hud elements 1: Type CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET to CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON"},
+ {"id":"other-abilities-citadel-base-tiered-lockon-ability-m-hudpanel-m-vechudelements-0-m-etype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_base_tiered_lockon_ability","section_name":"citadel_base_tiered_lockon_ability","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_eType","label":"Hud panel: Hud elements 1: Type","raw_label":true,"kind":"changed","layer":"internal","old":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET","new":"CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON","unit":"","text":"Other abilities: Hud panel: Hud elements 1: Type CITADEL_ABILITY_HUD_ELEMENT_TYPE_UNIT_TARGET to CITADEL_ABILITY_HUD_ELEMENT_TYPE_LOCK_ON"},
+ {"id":"trooper-base-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":200,"unit":"","trend":"down","notes":"unmatched","text":"Trooper base (NPC): Acceleration 1000 to 200","ai_label":"Base trooper acceleration"},
+ {"id":"trooper-medic-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":200,"unit":"","trend":"down","notes":"unmatched","text":"Trooper medic (NPC): Acceleration 1000 to 200","ai_label":"Medic trooper acceleration"},
+ {"id":"trooper-melee-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":200,"unit":"","trend":"down","notes":"unmatched","text":"Trooper melee (NPC): Acceleration 1000 to 200","ai_label":"Melee trooper acceleration"},
+ {"id":"trooper-normal-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":200,"unit":"","trend":"down","notes":"unmatched","text":"Trooper normal (NPC): Acceleration 1000 to 200","ai_label":"Normal trooper acceleration"},
+ {"id":"trooper-zipline-container-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":200,"unit":"","trend":"down","notes":"unmatched","text":"Trooper zipline container (NPC): Acceleration 1000 to 200","ai_label":"Zipline container trooper acceleration"}
  ]
 }

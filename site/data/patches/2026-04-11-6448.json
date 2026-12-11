@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-11-6448",
  "build": 6448,
  "previous_build": 6447,
@@ -11,8 +11,43 @@
   "previous_commit": "533f6b7068247571f85907821a7692558767b408",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/533f6b706824...0fafbc31bf2f"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_power_slash": {
+   "name": "Power Slash",
+   "hero": "hero_yamato",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_power_slash.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"yamato-power-slash-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-slide-on","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_SLIDE_ON_CAST","label":"Behaviour flag: dont interrupt slide on cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Yamato, Power Slash: Behaviour flag: dont interrupt slide on cast on to off"}
+ {"id":"yamato-power-slash-m-abilitybehaviorsbits-citadel-ability-behavior-dont-interrupt-slide-on","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DONT_INTERRUPT_SLIDE_ON_CAST","label":"Behaviour flag: dont interrupt slide on cast","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Yamato, Power Slash: Behaviour flag: dont interrupt slide on cast on to off"}
  ]
 }

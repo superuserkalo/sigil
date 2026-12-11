@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-20-5629",
  "build": 5629,
  "previous_build": 5627,
@@ -11,8 +11,36 @@
   "previous_commit": "cbff3041434f2f0bedbbe48316388285e937529d",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cbff3041434f...69f84506659f"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_burst_fire": {
+   "name": "Burst Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "burst-fire",
+   "icon": "/img/items/upgrade_burst_fire.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 1,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"burst-fire-abilitycooldown","group":"items","entity":"upgrade_burst_fire","entity_name":"Burst Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":8,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Burst Fire: Cooldown 8s to 7s"}
+ {"id":"burst-fire-abilitycooldown","group":"items","entity":"upgrade_burst_fire","entity_name":"Burst Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":8,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Burst Fire: Cooldown 8s to 7s"}
  ]
 }

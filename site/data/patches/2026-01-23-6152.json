@@ -1,32 +1,158 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-01-23-6152",
  "build": 6152,
- "previous_build": 6146,
+ "previous_build": 6148,
  "date": "2026-01-23",
  "time": "2026-01-24T03:58:00Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "651651d367edb4869f942e38208f8a71eb7135ef",
-  "previous_commit": "fc33d91e4d8964ac110bbe31664dffc09648fe50",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc33d91e4d89...651651d367ed"
+  "previous_commit": "05da14b9aba0b0385da0b17a56cf770d4823be79",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/05da14b9aba0...651651d367ed"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "upgrade_celestial_guidance": {
+   "name": "Celestial Blessing",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "celestial-blessing",
+   "icon": "/img/items/upgrade_celestial_guidance.webp"
+  },
+  "upgrade_electric_slippers": {
+   "name": "Electric Slippers",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "electric-slippers",
+   "icon": "/img/items/upgrade_electric_slippers.webp"
+  },
+  "upgrade_icarus_wings": {
+   "name": "Seraphim Wings",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "seraphim-wings",
+   "icon": "/img/items/upgrade_icarus_wings.webp"
+  }
+ },
+ "abilities": {
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 11,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 3,
+  "values": 2,
+  "mechanic": 2,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f409f4ff71e860cd865c08bf354ad41d3c722cb1bc9b87f1d9b6f375b423ae0f",
+  "generated": "2026-12-11T04:32:42Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5dec111804a583ef0ce16517f3257f6dfbb193cf1e3b21dc7ae346eeb6018839",
+  "generated": "2026-12-11T04:32:44Z",
+  "headline": "Mirage: Fire Scarabs gain a 40s cooldown, reduced by 15s with the first upgrade",
+  "summary": "Mirage's Fire Scarabs now have a 40s cooldown, where the data previously showed none. The first ability upgrade cuts 15s from that cooldown, so Mirage needs to choose that upgrade to use the scarabs at a reasonable rate. No other hero-specific changes are listed.",
+  "game_wide": "There are no game-wide stat changes; the only other change is Street Brawl respawn times dropping from 30 to 25 seconds, which speeds up respawns in that mode only.",
+  "heroes": [
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 832,
+   "output": 1139
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mirage-fire-scarabs-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 0s to 40s"},
- {"id":"mirage-fire-scarabs-1-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-15,"unit":"s","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown (upgrade 1) none to -15s"}
+ {"id":"mirage-fire-scarabs-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 0s to 40s"},
+ {"id":"mirage-fire-scarabs-1-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-15,"new_display":"-15s","unit":"s","notes":"no_notes","text":"Mirage, Fire Scarabs T1 upgrade now changes Cooldown by -15s"},
+ {"id":"mirage-fire-scarabs-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -15, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -15, property name AbilityCooldown","ai_label":"Mirage Fire Scarabs ability cooldown upgrade"},
+ {"id":"mirage-fire-scarabs-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpropertie","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=LaunchWindowCooldown]","label":"Ability tooltip details: Ability info sections 1: Basic properties: LaunchWindowCooldown","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mirage, Fire Scarabs: Ability tooltip details: Ability info sections 1: Basic properties: LaunchWindowCooldown"},
+ {"id":"mirage-djinn-s-mark-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3","raw_label":true,"kind":"changed","layer":"internal","old":"important property ProcCooldown","unit":"","text":"Mirage, Djinn's Mark: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3 important property ProcCooldown to none"},
+ {"id":"celestial-blessing-m-strcastsound","group":"items","entity":"upgrade_celestial_guidance","entity_name":"Celestial Blessing","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Armor.DebuffRemover.Cast","new":"soundevent:Mods.Celestial.Blessing.Cast","unit":"","text":"Celestial Blessing: Cast sound soundevent:Mods.Armor.DebuffRemover.Cast to soundevent:Mods.Celestial.Blessing.Cast"},
+ {"id":"celestial-blessing-m-strpurgesound","group":"items","entity":"upgrade_celestial_guidance","entity_name":"Celestial Blessing","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strPurgeSound","label":"Purge sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Celestial.Blessing.Purge","unit":"","text":"Celestial Blessing: Purge sound none to soundevent:Mods.Celestial.Blessing.Purge"},
+ {"id":"electric-slippers-m-autointrinsicmodifiers-modifier-electric-slippers-m-sambientloopingsou","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_electric_slippers]/m_sAmbientLoopingSound","label":"Auto intrinsic modifiers: electric slippers: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Electric Slippers: Auto intrinsic modifiers: electric slippers: Ambient looping sound none to soundevent:"},
+ {"id":"electric-slippers-m-autointrinsicmodifiers-modifier-electric-slippers-m-strslideloopsound","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_electric_slippers]/m_strSlideLoopSound","label":"Auto intrinsic modifiers: electric slippers: Slide loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Electric.Slippers.Lp","unit":"","text":"Electric Slippers: Auto intrinsic modifiers: electric slippers: Slide loop sound none to soundevent:Mods.Electric.Slippers.Lp"},
+ {"id":"seraphim-wings-m-autointrinsicmodifiers-modifier-icarus-wings-m-strflyingsound","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_icarus_wings]/m_strFlyingSound","label":"Auto intrinsic modifiers: icarus wings: Flying sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Seraphim.Wings.Lp","unit":"","text":"Seraphim Wings: Auto intrinsic modifiers: icarus wings: Flying sound none to soundevent:Mods.Seraphim.Wings.Lp"},
+ {"id":"game-m-streetbrawl-m-vecrespawntimes-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_vecRespawnTimes/[2]","label":"Street Brawl: Respawn times 3","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":25,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Respawn times 3 30 to 25","ai_label":"Street Brawl respawn time, third respawn entry"}
  ]
 }

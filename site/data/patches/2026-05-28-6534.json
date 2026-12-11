@@ -1,0 +1,224 @@
+{
+ "schema": 2,
+ "id": "2026-05-28-6534",
+ "build": 6534,
+ "previous_build": 6531,
+ "date": "2026-05-28",
+ "time": "2026-05-28T17:18:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0479e118ac4740557a8df3b6eb8a6aa9fb81a572",
+  "previous_commit": "820e05ee87d163ac357ef06b7b3d2df48180805f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/820e05ee87d1...0479e118ac47"
+ },
+ "kind": "data",
+ "official_notes": {
+  "title": "Minor Update - 05-25-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1833968530888746",
+  "posted": "2026-05-28T16:28:44Z",
+  "gid": "1833968530888746"
+ },
+ "notes": {
+  "title": "Minor Update - 05-25-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1833968530888746",
+  "posted": "2026-05-28T16:28:44Z",
+  "gid": "1833968530888746",
+  "lines": [
+   "Urn drop off point is moved from the above bridge in the mid lane to under the bridge in the side lane",
+   "Urn timer extension when contested increased from 1.25s to 3s",
+   "Urn deposit timers for favored/neutral/unfavored increased from 3/5/10s to 5/10/15s",
+   "Urn comeback bullet and spirit resist auras reduced from 50% to 35%",
+   "Urn pickup spot is now where the old comeback drop off spots were for when your team is behind",
+   "Urn runner no longer has sprint disabled",
+   "Urn runner now has max sprint acceleration",
+   "Urn runner now gains +2m Sprint, +1 Stamina, +10% Dash Distance and +15% Stamina Regen",
+   "Urn runner for the team that is behind now gains an extra +4m Sprint",
+   "Urn collision radius increased by 20%",
+   "Various smaller urn holding timers and variables adjusted to account for the new location",
+   "Please continue to give feedback on the Urn as we work through iterations on it."
+  ],
+  "checked": true
+ },
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_crackshot": {
+   "name": "Crackshot",
+   "hero": "hero_astro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_crackshot.webp"
+  },
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "ability_gravity_lasso": {
+   "name": "Spirit Lasso",
+   "hero": "hero_astro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_gravity_lasso.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_magician_shadowclone": {
+   "name": "The Great Homonculus!",
+   "icon": "/img/abilities/ability_magician_shadowclone.webp"
+  },
+  "ability_magician_stage": {
+   "name": "Captive Audience",
+   "icon": "/img/abilities/ability_magician_stage.webp"
+  },
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  },
+  "drifter_darkness": {
+   "name": "Eternal Night",
+   "hero": "hero_drifter",
+   "slot": 4,
+   "icon": "/img/abilities/drifter_darkness.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  }
+ },
+ "counts": {
+  "changes": 49,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 5,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 26,
+  "heroes": 4,
+  "items": 0,
+  "values": 2,
+  "mechanic": 24,
+  "internal": 23,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ca984a3ab4ef2348c4237d3c8408915da386a7899a16a82f137ceb5f5426ae7e",
+  "generated": "2026-12-11T04:31:41Z",
+  "count": 24
+ },
+ "changes": [
+ {"id":"drifter-eternal-night-m-castermodifier-m-strhudmessagetext","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"struct:m_CasterModifier/m_strHudMessageText","label":"Caster modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#drifter_darkness","unit":"","text":"Drifter, Eternal Night: Caster modifier: Hud message text #drifter_darkness to none"},
+ {"id":"drifter-eternal-night-m-hudpanel","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Drifter, Eternal Night: Hud panel none to block of 1 value"},
+ {"id":"drifter-stalker-s-mark-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Drifter, Stalker's Mark: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"drifter-stalker-s-mark-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_drifter.vcss","unit":"","text":"Drifter, Stalker's Mark: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_drifter.vcss"},
+ {"id":"drifter-stalker-s-mark-m-hudsharedstyle","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_drifter.vcss","unit":"","text":"Drifter, Stalker's Mark: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_drifter.vcss"},
+ {"id":"holliday-crackshot-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{resources}/layout/ability_hud_elements/element_circular_progress.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Holliday, Crackshot: Hud panel: Hud elements 1: Layout panorama:file://{resources}/layout/ability_hud_elements/element_circular_progress.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"holliday-crackshot-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss","unit":"","text":"Holliday, Crackshot: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss"},
+ {"id":"holliday-crackshot-m-hudpanel-m-vechudelements-1-m-layout","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Layout","label":"Hud panel: Hud elements 2: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Holliday, Crackshot: Hud panel: Hud elements 2: Layout panorama:file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"holliday-crackshot-m-hudpanel-m-vechudelements-1-m-style","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Style","label":"Hud panel: Hud elements 2: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss","unit":"","text":"Holliday, Crackshot: Hud panel: Hud elements 2: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss"},
+ {"id":"holliday-spirit-lasso-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Holliday, Spirit Lasso: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"holliday-spirit-lasso-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss","unit":"","text":"Holliday, Spirit Lasso: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss"},
+ {"id":"holliday-spirit-lasso-m-hudsharedstyle","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_vampirebat_batswarm.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss","unit":"","text":"Holliday, Spirit Lasso: Hud shared style resource_name:panorama/styles/ability_hud_elements/ability_vampirebat_batswarm.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_astro.vcss"},
+ {"id":"sinclair-spectral-assistant-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Sinclair, Spectral Assistant: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"sinclair-spectral-assistant-m-hudpanel-m-vechudelements-0-m-breverseprogress","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_bReverseProgress","label":"Hud panel: Hud elements 1: Reverse progress","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Sinclair, Spectral Assistant: Hud panel: Hud elements 1: Reverse progress none to yes"},
+ {"id":"sinclair-spectral-assistant-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss","unit":"","text":"Sinclair, Spectral Assistant: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss"},
+ {"id":"sinclair-audience-participation-m-hudsharedstyle","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss","unit":"","text":"Sinclair, Audience Participation: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss"},
+ {"id":"yamato-shadow-transformation-m-hudpanel-m-vechudelements-0-m-layout","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Yamato, Shadow Transformation: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"yamato-shadow-transformation-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss","unit":"","text":"Yamato, Shadow Transformation: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss"},
+ {"id":"yamato-shadow-transformation-m-hudpanel-m-vechudelements-1-m-layout","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Layout","label":"Hud panel: Hud elements 2: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Yamato, Shadow Transformation: Hud panel: Hud elements 2: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"yamato-shadow-transformation-m-hudpanel-m-vechudelements-1-m-style","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Style","label":"Hud panel: Hud elements 2: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss","unit":"","text":"Yamato, Shadow Transformation: Hud panel: Hud elements 2: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss"},
+ {"id":"yamato-shadow-transformation-m-hudsharedstyle","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss","unit":"","text":"Yamato, Shadow Transformation: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_yamato.vcss"},
+ {"id":"idol-comeback-modifier-entry","group":"general","entity":"modifiers-modifier_idol_comeback","entity_name":"Idol comeback (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"Entry removed","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Idol comeback (modifier): Entry removed","ai_label":"Idol comeback modifier entry (removed)"},
+ {"id":"idol-walkback-modifier-m-flautoruntime","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flAutoRunTime","label":"Auto run time","raw_label":true,"kind":"changed","layer":"mechanic","old":70,"unit":"","notes":"unmatched","text":"Idol walkback (modifier): Auto run time 70 to none","ai_label":"Idol walkback auto run time (removed)"},
+ {"id":"idol-walkback-modifier-m-flmaxspeeddistance","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flMaxSpeedDistance","label":"Max speed distance","raw_label":true,"kind":"changed","layer":"mechanic","old":1600,"unit":"","notes":"unmatched","text":"Idol walkback (modifier): Max speed distance 1600 to none","ai_label":"Idol walkback max speed distance (removed)"},
+ {"id":"idol-walkback-modifier-m-flslowspeed","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flSlowSpeed","label":"Slow speed","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"unit":"","notes":"unmatched","text":"Idol walkback (modifier): Slow speed 30 to none","ai_label":"Idol walkback slow speed (removed)"},
+ {"id":"idol-walkback-modifier-m-flstopdistance","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flStopDistance","label":"Stop distance","raw_label":true,"kind":"changed","layer":"mechanic","old":1000,"new":1574.8,"unit":"","trend":"up","notes":"unmatched","text":"Idol walkback (modifier): Stop distance 1000 to 1574.8","ai_label":"Idol walkback stop distance"},
+ {"id":"idol-walkback-modifier-m-fltimetostartautorun","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flTimeToStartAutoRun","label":"Time to start auto run","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"unit":"","notes":"unmatched","text":"Idol walkback (modifier): Time to start auto run 0 to none","ai_label":"Idol walkback time to start auto run (removed)"},
+ {"id":"idol-walkback-modifier-m-flwaittimedistance","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flWaitTimeDistance","label":"Wait time distance","raw_label":true,"kind":"changed","layer":"mechanic","old":1574.8,"unit":"","notes":"unmatched","text":"Idol walkback (modifier): Wait time distance 1574.8 to none","ai_label":"Idol walkback wait time distance (removed)"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":16,"new":13,"unit":"","trend":"down","notes":"unmatched","text":"Medic trooper aoe health pickup amber (map object): Missing pct regen: Base 16 to 13","ai_label":"Amber health pickup missing health regen percent (base)"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flregenduration","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flRegenDuration","label":"Regen duration","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":4,"unit":"","trend":"up","notes":"unmatched","text":"Medic trooper aoe health pickup amber (map object): Regen duration 2 to 4","ai_label":"Amber health pickup regen duration"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flregenfixed-m-flperminuteafterstart","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flPerMinuteAfterStart","label":"Regen fixed: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":4,"new":2,"unit":"","trend":"down","notes":"unmatched","text":"Medic trooper aoe health pickup amber (map object): Regen fixed: Per minute after start 4 to 2","ai_label":"Amber health pickup fixed regen per minute after start"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-regenmodifier-m-nattributes","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_RegenModifier/m_nAttributes","label":"Regen modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"unmatched","text":"Medic trooper aoe health pickup amber (map object): Regen modifier: Attributes MODIFIER_ATTRIBUTE_MULTIPLE to none","ai_label":"Amber health pickup regen modifier stacking attribute (removed)"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":16,"new":13,"unit":"","trend":"down","notes":"unmatched","text":"Medic trooper aoe health pickup sapphire (map object): Missing pct regen: Base 16 to 13","ai_label":"Sapphire health pickup missing health regen percent (base)"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flregenduration","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flRegenDuration","label":"Regen duration","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":4,"unit":"","trend":"up","notes":"unmatched","text":"Medic trooper aoe health pickup sapphire (map object): Regen duration 2 to 4","ai_label":"Sapphire health pickup regen duration"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flregenfixed-m-flperminuteafterstart","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flPerMinuteAfterStart","label":"Regen fixed: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":4,"new":2,"unit":"","trend":"down","notes":"unmatched","text":"Medic trooper aoe health pickup sapphire (map object): Regen fixed: Per minute after start 4 to 2","ai_label":"Sapphire health pickup fixed regen per minute after start"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-regenmodifier-m-nattributes","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_RegenModifier/m_nAttributes","label":"Regen modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"unmatched","text":"Medic trooper aoe health pickup sapphire (map object): Regen modifier: Attributes MODIFIER_ATTRIBUTE_MULTIPLE to none","ai_label":"Sapphire health pickup regen modifier stacking attribute (removed)"},
+ {"id":"other-abilities-soul-urn-trailingteambonusarmordamageresist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:TrailingTeamBonusArmorDamageResist","label":"Trailing team bonus armor damage resist","kind":"changed","layer":"value","new":35,"unit":"","notes":"unmatched","text":"Other abilities: Trailing team bonus armor damage resist none to 35"},
+ {"id":"other-abilities-soul-urn-trailingteambonustechresist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:TrailingTeamBonusTechResist","label":"Trailing team bonus tech resist","kind":"changed","layer":"value","new":35,"unit":"","notes":"unmatched","text":"Other abilities: Trailing team bonus tech resist none to 35"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BulletResist]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BulletResist","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BulletResist","ai_label":"Urn comeback bullet resist aura value link"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste-2","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechResist]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechResist","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechResist","ai_label":"Urn comeback spirit resist aura value link"},
+ {"id":"other-abilities-soul-urn-m-flheldtimeradius","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flHeldTimeRadius","label":"Held time radius","raw_label":true,"kind":"changed","layer":"mechanic","new":1574.8,"unit":"","notes":"unmatched","text":"Other abilities: Held time radius none to 1574.8","ai_label":"Soul Urn held time radius"},
+ {"id":"other-abilities-soul-urn-m-fljuggletimeadd","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flJuggleTimeAdd","label":"Juggle time add","raw_label":true,"kind":"changed","layer":"mechanic","new":2,"unit":"","notes":"unmatched","text":"Other abilities: Juggle time add none to 2","ai_label":"Soul Urn juggle time added"},
+ {"id":"other-abilities-soul-urn-m-flnopickuptime","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flNoPickupTime","label":"No pickup time","raw_label":true,"kind":"changed","layer":"mechanic","old":12,"unit":"","notes":"unmatched","text":"Other abilities: No pickup time 12 to none","ai_label":"Soul Urn no pickup time (removed)"},
+ {"id":"other-abilities-soul-urn-m-bonus02","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_Bonus02","label":"Removed modifier: idol bonus 02 (bonus02)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Other abilities: Removed modifier: idol bonus 02 (bonus02)","ai_label":"Soul Urn idol bonus 02 modifier (removed)"},
+ {"id":"other-abilities-soul-urn-m-nopickupmodifier","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_NoPickupModifier","label":"Removed modifier: no pickup (no pickup modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Other abilities: Removed modifier: no pickup (no pickup modifier)","ai_label":"Soul Urn no pickup modifier (removed)"},
+ {"id":"other-abilities-soul-urn-m-fltimetodamage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flTimeToDamage","label":"Time to damage","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":30,"unit":"","notes":"unmatched","text":"Other abilities: Time to damage 50 to 30","ai_label":"Soul Urn time to damage"},
+ {"id":"other-abilities-soul-urn-m-fltimetorunbackinstantly","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flTimeToRunBackInstantly","label":"Time to run back instantly","raw_label":true,"kind":"changed","layer":"mechanic","new":45,"unit":"","notes":"unmatched","text":"Other abilities: Time to run back instantly none to 45","ai_label":"Soul Urn time to run back instantly"},
+ {"id":"other-abilities-the-great-homonculus-m-hudsharedstyle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_magician_shadowclone","section_name":"The Great Homonculus!","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss","unit":"","text":"Other abilities: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss"},
+ {"id":"other-abilities-captive-audience-m-hudsharedstyle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_magician_stage","section_name":"Captive Audience","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss","unit":"","text":"Other abilities: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_magician.vcss"}
+ ]
+}

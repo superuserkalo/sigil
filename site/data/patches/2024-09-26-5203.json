@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2024-09-26-5203",
+ "build": 5203,
+ "previous_build": 5202,
+ "date": "2024-09-26",
+ "time": "2024-09-26T23:17:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b5e187b458bc709494958278be8f872f5c3326ce",
+  "previous_commit": "ddb8008c4405ae4bf119b40325224115061d60db",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ddb8008c4405...b5e187b458bc"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "ability_warden_crowd_control": {
+   "name": "Alchemical Flask",
+   "hero": "hero_warden",
+   "slot": 1,
+   "icon": "/img/abilities/ability_warden_crowd_control.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e945e8c752ea68382fee59c5367fc687567bbb2110ae4c383c4321e9fc705c31",
+  "generated": "2026-12-11T04:35:09Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"warden-alchemical-flask-m-eabilityactivation","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_PRESS","new":"CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","unit":"","notes":"no_notes","text":"Warden, Alchemical Flask: Ability activation CITADEL_ABILITY_ACTIVATION_PRESS to CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","ai_label":"Alchemical Flask activation method"}
+ ]
+}

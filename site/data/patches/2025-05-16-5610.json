@@ -1,0 +1,116 @@
+{
+ "schema": 2,
+ "id": "2025-05-16-5610",
+ "build": 5610,
+ "previous_build": 5609,
+ "date": "2025-05-16",
+ "time": "2025-05-16T23:32:42Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "42e477a4c4f536082e60f08b9865d19a0d0bca26",
+  "previous_commit": "2feb03fd717f00dd28d9e7ba2b7322cf3bcb1c2d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2feb03fd717f...42e477a4c4f5"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_bebop_laser_beam": {
+   "name": "Hyper Beam",
+   "hero": "hero_bebop",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bebop_laser_beam.webp"
+  }
+ },
+ "counts": {
+  "changes": 30,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 30,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cd5530f55c8f68b7c79c9d3ca2d8e6a7ccea8fa89a48df03ecd03a152ffbfcb0",
+  "generated": "2026-12-11T04:33:52Z",
+  "count": 30
+ },
+ "changes": [
+ {"id":"bebop-hyper-beam-m-restrictionmodifier","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_RestrictionModifier","label":"New modifier: bebop laser slow (restriction modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Hyper Beam: New modifier: bebop laser slow (restriction modifier)","ai_label":"Bebop Hyper Beam slow effect (added)"},
+ {"id":"base-glass-horiz-01-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_base_glass_horiz_01","entity_name":"Base glass horiz 01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Base glass horiz 01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: horizontal glass panel"},
+ {"id":"base-glass-vert-01-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_base_glass_vert_01","entity_name":"Base glass vert 01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Base glass vert 01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: vertical glass panel"},
+ {"id":"breakable-item-container-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_item_container","entity_name":"Breakable item container (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":50,"unit":"","trend":"down","notes":"no_notes","text":"Breakable item container (map object): Primary drop chance 60 to 50","ai_label":"Primary item drop chance: item container"},
+ {"id":"breakable-jar-01-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_jar_01","entity_name":"Breakable jar 01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable jar 01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: jar"},
+ {"id":"breakable-lion-statue-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_lion_statue","entity_name":"Breakable lion statue (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable lion statue (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: lion statue"},
+ {"id":"breakable-prop-box-multi-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_box_multi","entity_name":"Breakable prop box multi (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop box multi (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: multi-box prop"},
+ {"id":"breakable-prop-car-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_car","entity_name":"Breakable prop car (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop car (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: car prop"},
+ {"id":"breakable-prop-drop-gold-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_drop_gold","entity_name":"Breakable prop drop gold (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop drop gold (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: gold drop prop"},
+ {"id":"breakable-prop-drop-powerups-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_drop_powerups","entity_name":"Breakable prop drop powerups (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":50,"unit":"","trend":"down","notes":"no_notes","text":"Breakable prop drop powerups (map object): Primary drop chance 60 to 50","ai_label":"Primary item drop chance: powerup drop prop"},
+ {"id":"breakable-prop-pumpkin01-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_pumpkin01","entity_name":"Breakable prop pumpkin01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop pumpkin01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: pumpkin prop 01"},
+ {"id":"breakable-prop-pumpkin02-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_pumpkin02","entity_name":"Breakable prop pumpkin02 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop pumpkin02 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: pumpkin prop 02"},
+ {"id":"breakable-prop-pumpkin03-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_pumpkin03","entity_name":"Breakable prop pumpkin03 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop pumpkin03 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: pumpkin prop 03"},
+ {"id":"breakable-prop-pumpkin04-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_pumpkin04","entity_name":"Breakable prop pumpkin04 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop pumpkin04 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: pumpkin prop 04"},
+ {"id":"breakable-prop-vase-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_vase","entity_name":"Breakable prop vase (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop vase (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: vase"},
+ {"id":"breakable-prop-wooden-crate-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_wooden_crate","entity_name":"Breakable prop wooden crate (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop wooden crate (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: wooden crate prop"},
+ {"id":"breakable-prop-xmaspresent01-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent01","entity_name":"Breakable prop xmaspresent01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop xmaspresent01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: holiday present prop 01"},
+ {"id":"breakable-prop-xmaspresent02-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent02","entity_name":"Breakable prop xmaspresent02 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop xmaspresent02 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: holiday present prop 02"},
+ {"id":"breakable-prop-xmaspresent03-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent03","entity_name":"Breakable prop xmaspresent03 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop xmaspresent03 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: holiday present prop 03"},
+ {"id":"breakable-sake-barrel-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_sake_barrel","entity_name":"Breakable sake barrel (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable sake barrel (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: sake barrel"},
+ {"id":"breakable-wooden-crate-02-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_wooden_crate_02","entity_name":"Breakable wooden crate 02 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable wooden crate 02 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: wooden crate 02"},
+ {"id":"breakable-wooden-crate-03-map-object-m-flprimarydropchance","group":"general","entity":"misc-citadel_breakable_wooden_crate_03","entity_name":"Breakable wooden crate 03 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Breakable wooden crate 03 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: wooden crate 03"},
+ {"id":"vehicle-bike-flying-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_bike_flying","entity_name":"Vehicle bike flying (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle bike flying (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: flying bike vehicle"},
+ {"id":"vehicle-car-01-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_car_01","entity_name":"Vehicle car 01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle car 01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: car 01 vehicle"},
+ {"id":"vehicle-car-04-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_car_04","entity_name":"Vehicle car 04 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle car 04 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: car 04 vehicle"},
+ {"id":"vehicle-car-05-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_car_05","entity_name":"Vehicle car 05 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle car 05 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: car 05 vehicle"},
+ {"id":"vehicle-ground-ship-03-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_ground_ship_03","entity_name":"Vehicle ground ship 03 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle ground ship 03 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: ground ship 03 vehicle"},
+ {"id":"vehicle-large-truck-01-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_large_truck_01","entity_name":"Vehicle large truck 01 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle large truck 01 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: large truck 01 vehicle"},
+ {"id":"vehicle-large-truck-02-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_large_truck_02","entity_name":"Vehicle large truck 02 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle large truck 02 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: large truck 02 vehicle"},
+ {"id":"vehicle-mini-truck-03-map-object-m-flprimarydropchance","group":"general","entity":"misc-vehicle_mini_truck_03","entity_name":"Vehicle mini truck 03 (map object)","section":"base","section_name":"","stat":"struct:m_flPrimaryDropChance","label":"Primary drop chance","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Vehicle mini truck 03 (map object): Primary drop chance 50 to 60","ai_label":"Primary item drop chance: mini truck 03 vehicle"}
+ ]
+}

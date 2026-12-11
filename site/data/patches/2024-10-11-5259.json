@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-11-5259",
  "build": 5259,
  "previous_build": 5258,
@@ -11,28 +11,207 @@
   "previous_commit": "dcb77dae709ca588408cfea3eb378c0fff80802c",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dcb77dae709c...d45add6ae752"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_hornet",
+   "hero_mirage"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_tech_damage_pulse": {
+   "name": "Torment Pulse",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "torment-pulse",
+   "icon": "/img/items/upgrade_tech_damage_pulse.webp"
+  }
+ },
+ "abilities": {
+  "ability_guided_arrow": {
+   "name": "Guided Owl",
+   "hero": "hero_orion",
+   "slot": 4,
+   "icon": "/img/abilities/ability_guided_arrow.webp"
+  },
+  "citadel_ability_bebop_laser_beam": {
+   "name": "Hyper Beam",
+   "hero": "hero_bebop",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bebop_laser_beam.webp"
+  },
+  "citadel_ability_hook": {
+   "name": "Hook",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 8,
+  "changes": 13,
   "buffs": 2,
   "nerfs": 3,
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 3,
-  "items": 1
+  "heroes": 4,
+  "items": 2,
+  "values": 7,
+  "mechanic": 4,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1a05725e72e5df5242b9f59970e69d44619a3a77a834739822fb252fc5193f1e",
+  "generated": "2026-12-11T04:34:55Z",
+  "count": 3
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "94ff87ac6f2ad0af7b4b4285533ec182b79442b2a546d7a6baa8aa409ed02adf",
+  "generated": "2026-12-11T04:43:21Z",
+  "headline": "Mirage and Vindicta get buffs; Torment Pulse is nerfed; Bebop trades damage for a longer channel",
+  "summary": "Mirage gains full armor penetration on Fire Scarabs and Vindicta gets faster movement, both clear buffs. Torment Pulse takes a cooldown, lower spirit scaling and a removed pulse rate, which weakens it. Bebop's Hyper Beam channel gets longer, but Sticky Bomb's per-hit damage is cut, so his net change depends on how often he lands many hits.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 1085,
+   "output": 1680
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_hornet"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_mirage",
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-hyper-beam-abilitychanneltime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityChannelTime","label":"Channel Duration","kind":"changed","old":10,"new":11,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Hyper Beam: Channel Duration 10s to 11s"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","old":4,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 4 to 3"},
- {"id":"bebop-sticky-bomb-bonusmaxstacks","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusMaxStacks","label":"Bonus max stacks","kind":"changed","old":15,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus max stacks 15 to none"},
- {"id":"grey-talon-guided-owl-m-abilitybehaviorsbits-citadel-ability-behavior-require-ability-butt","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","label":"Behaviour flag: require ability button to cancel","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Guided Owl: Behaviour flag: require ability button to cancel on to off"},
- {"id":"vindicta-emaxmovespeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":8.3,"new":9,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Vindicta: Move speed 8.3m/s to 9m/s"},
- {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0,"new":1.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Cooldown 0s to 1.5s"},
- {"id":"torment-pulse-damagepulseamount","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DamagePulseAmount","label":"Pulse Damage spirit scaling","kind":"changed","old":0.33,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage spirit scaling 0.33 to 0.3"},
- {"id":"torment-pulse-pulserate","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:PulseRate","label":"Pulse rate","kind":"changed","old":1.5,"unit":"","notes":"no_notes","text":"Torment Pulse: Pulse rate 1.5 to none"}
+ {"id":"bebop-hyper-beam-abilitychanneltime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityChannelTime","label":"Channel Duration","kind":"changed","layer":"value","old":10,"new":11,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Hyper Beam: Channel Duration 10s to 11s"},
+ {"id":"bebop-hook-m-fltrooperhitradius","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"struct:m_flTrooperHitRadius","label":"Trooper hit radius","raw_label":true,"kind":"changed","layer":"mechanic","new":12,"unit":"","notes":"no_notes","text":"Bebop, Hook: Trooper hit radius none to 12","ai_label":"Bebop Hook hit radius against troopers"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","layer":"value","old":4,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 4 to 3"},
+ {"id":"bebop-sticky-bomb-bonusmaxstacks","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusMaxStacks","label":"Bonus max stacks","kind":"changed","layer":"value","old":15,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus max stacks 15 to none"},
+ {"id":"grey-talon-guided-owl-m-abilitybehaviorsbits-citadel-ability-behavior-require-ability-butt","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REQUIRE_ABILITY_BUTTON_TO_CANCEL","label":"Behaviour flag: require ability button to cancel","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Guided Owl: Behaviour flag: require ability button to cancel on to off"},
+ {"id":"grey-talon-guided-owl-m-hudpanel-m-vecbuttonhints-1-m-ebutton1","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"struct:m_HUDPanel/m_vecButtonHints/[1]/m_eButton1","label":"Hud panel: Button hints 2: Button1","raw_label":true,"kind":"changed","layer":"internal","old":"EButtonHint_AbilityKey","new":"EButtonHint_CancelKey","unit":"","text":"Grey Talon, Guided Owl: Hud panel: Button hints 2: Button1 EButtonHint_AbilityKey to EButtonHint_CancelKey"},
+ {"id":"mirage-fire-scarabs-m-weaponinfo-m-flpenetrationpercent","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_WeaponInfo/m_flPenetrationPercent","label":"Weapon info: Penetration percent","raw_label":true,"kind":"changed","layer":"mechanic","new":100,"unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Weapon info: Penetration percent none to 100","ai_label":"Mirage Fire Scarabs penetration percent"},
+ {"id":"vindicta-emaxmovespeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":8.3,"new":9,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Vindicta: Move speed 8.3m/s to 9m/s"},
+ {"id":"ethereal-shift-m-mapabilityproperties-abilityduration-m-subclassscalefunction-m-bfunctiond","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_mapAbilityProperties/AbilityDuration/m_subclassScaleFunction/m_bFunctionDisabled","label":"Ability properties: Ability duration: M subclass scale function: Function disabled","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Ethereal Shift: Ability properties: Ability duration: M subclass scale function: Function disabled none to yes","ai_label":"Ethereal Shift duration scaling function disabled"},
+ {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0,"new":1.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Cooldown 0s to 1.5s"},
+ {"id":"torment-pulse-damagepulseamount","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DamagePulseAmount","label":"Pulse Damage spirit scaling","kind":"changed","layer":"value","old":0.33,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage spirit scaling 0.33 to 0.3"},
+ {"id":"torment-pulse-pulserate","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:PulseRate","label":"Pulse rate","kind":"changed","layer":"value","old":1.5,"unit":"","notes":"no_notes","text":"Torment Pulse: Pulse rate 1.5 to none"},
+ {"id":"torment-pulse-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityproperties-pu","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=PulseRate]","label":"Tooltip section info 2: Section attributes 1: Ability properties: PulseRate","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Torment Pulse: Tooltip section info 2: Section attributes 1: Ability properties: PulseRate"}
  ]
 }

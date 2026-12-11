@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-07-5342",
  "build": 5342,
  "previous_build": 5340,
@@ -11,10 +11,76 @@
   "previous_commit": "eadbd6ebb4d8761d364c2d6c00870ec65786ea58",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eadbd6ebb4d8...ab95eff7942c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_chrono",
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_synth"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_weapon_chrono_set": {
+   "name": "Weapon",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_weapon_chrono_set.webp"
+  },
+  "citadel_weapon_warden_set": {
+   "name": "Weapon",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_weapon_warden_set.webp"
+  },
+  "synth_barrage": {
+   "name": "Barrage",
+   "hero": "hero_synth",
+   "slot": 1,
+   "icon": "/img/abilities/synth_barrage.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 7,
   "buffs": 1,
   "nerfs": 1,
   "added": 0,
@@ -22,11 +88,78 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 2,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bd094284aff62992fa7c847663cf7df3a78b14d045cbd0f5942f1c7ecf34444c",
+  "generated": "2026-12-11T04:34:40Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "efbede4c8d97b32e30b0dffc58fa3ef4353021d3ce04296586ee783bbfb6cfe5",
+  "generated": "2026-12-11T04:39:02Z",
+  "headline": "Paradox gets faster Time Wall and bullets; Pocket's Barrage damage is halved; Warden's bullets speed up",
+  "summary": "Paradox gets the update's clearest buff: Time Wall's cooldown drops from 37s to 25s and its bullet speed curve rises, so it lands more often and hits more reliably. Pocket takes the biggest hit, with Barrage damage per projectile falling from 75 to 35. Warden's bullet speed curve rises from 8400 to 11417.3, which mainly helps its accuracy at range.",
+  "game_wide": "No game-wide changes are included in this update, so the effects are limited to the three heroes listed.",
+  "heroes": [
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Barrage damage per projectile falls from 75 to 35. Halving the damage of each hit cuts its burst output sharply in every fight."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Bullet speed curve rises from 8400 to 11417.3, so shots connect more reliably at range. Damage and cooldowns are unchanged."
+   }
+  ],
+  "tokens": {
+   "input": 1000,
+   "output": 1189
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_chrono"
+  ],
+  "nerfed": [
+   "hero_synth"
+  ],
+  "adjusted": [
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paradox-time-wall-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":25,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Time Wall: Cooldown 37s to 25s"},
- {"id":"pocket-barrage-damageperprojectile","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"prop:DamagePerProjectile","label":"Damage Per Projectile","kind":"changed","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Barrage: Damage Per Projectile 75 to 35"}
+ {"id":"paradox-time-wall-abilitycooldown","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":37,"new":25,"unit":"s","direction":"buff","notes":"no_notes","text":"Paradox, Time Wall: Cooldown 37s to 25s"},
+ {"id":"paradox-weapon-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":19685,"new":20669.3,"unit":"","notes":"no_notes","text":"Paradox, Weapon: Weapon info: Bullet speed curve: Domain maxs 2 19685 to 20669.3","ai_label":"Paradox bullet speed curve end of range"},
+ {"id":"paradox-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":16200,"new":20669.3,"unit":"","notes":"no_notes","text":"Paradox, Weapon: Weapon info: Bullet speed curve: M spline 1: Y 16200 to 20669.3","ai_label":"Paradox bullet speed curve first point speed"},
+ {"id":"paradox-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":16200,"new":20669.3,"unit":"","notes":"no_notes","text":"Paradox, Weapon: Weapon info: Bullet speed curve: M spline 2: Y 16200 to 20669.3","ai_label":"Paradox bullet speed curve second point speed"},
+ {"id":"pocket-barrage-damageperprojectile","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"prop:DamagePerProjectile","label":"Damage Per Projectile","kind":"changed","layer":"value","old":75,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Barrage: Damage Per Projectile 75 to 35"},
+ {"id":"warden-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":8400,"new":11417.3,"unit":"","notes":"no_notes","text":"Warden, Weapon: Weapon info: Bullet speed curve: M spline 1: Y 8400 to 11417.3","ai_label":"Warden bullet speed curve first point speed"},
+ {"id":"warden-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":8400,"new":11417.3,"unit":"","notes":"no_notes","text":"Warden, Weapon: Weapon info: Bullet speed curve: M spline 2: Y 8400 to 11417.3","ai_label":"Warden bullet speed curve second point speed"}
  ]
 }

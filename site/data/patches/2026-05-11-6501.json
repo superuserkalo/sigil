@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2026-05-11-6501",
+ "build": 6501,
+ "previous_build": 6490,
+ "date": "2026-05-11",
+ "time": "2026-05-11T23:16:54Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8436e875358fba6c36debbb1d39bdc78ecf88c60",
+  "previous_commit": "7c7bbaee7a842bf50e68d809807c4628a8c4a162",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7c7bbaee7a84...8436e875358f"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 8,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 8,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1add558f1bc6dd6188b13e49b57ba585f52a5c5e290cb2960a951c99ea5e4c7c",
+  "generated": "2026-12-11T04:31:42Z",
+  "count": 8
+ },
+ "changes": [
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-1-m-mapbuckets-good","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_1/m_mapBuckets/Good","label":"Street Brawl: Item tier to item draft buckets: E mod tier 1: Buckets: Good","raw_label":true,"kind":"changed","layer":"mechanic","old":70,"new":60,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 1: Buckets: Good 70 to 60","ai_label":"Street Brawl item draft weight for Good items, mod tier 1"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-1-m-mapbuckets-normal","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_1/m_mapBuckets/Normal","label":"Street Brawl: Item tier to item draft buckets: E mod tier 1: Buckets: Normal","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 1: Buckets: Normal 30 to 40","ai_label":"Street Brawl item draft weight for Normal items, mod tier 1"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-2-m-mapbuckets-good","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_2/m_mapBuckets/Good","label":"Street Brawl: Item tier to item draft buckets: E mod tier 2: Buckets: Good","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":50,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 2: Buckets: Good 60 to 50","ai_label":"Street Brawl item draft weight for Good items, mod tier 2"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-2-m-mapbuckets-normal","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_2/m_mapBuckets/Normal","label":"Street Brawl: Item tier to item draft buckets: E mod tier 2: Buckets: Normal","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 2: Buckets: Normal 40 to 50","ai_label":"Street Brawl item draft weight for Normal items, mod tier 2"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-3-m-mapbuckets-good","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_3/m_mapBuckets/Good","label":"Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Good","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":50,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Good 60 to 50","ai_label":"Street Brawl item draft weight for Good items, mod tier 3"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-3-m-mapbuckets-normal","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_3/m_mapBuckets/Normal","label":"Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Normal","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Normal 40 to 50","ai_label":"Street Brawl item draft weight for Normal items, mod tier 3"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-4-m-mapbuckets-good","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_4/m_mapBuckets/Good","label":"Street Brawl: Item tier to item draft buckets: E mod tier 4: Buckets: Good","raw_label":true,"kind":"changed","layer":"mechanic","old":55,"new":45,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 4: Buckets: Good 55 to 45","ai_label":"Street Brawl item draft weight for Good items, mod tier 4"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-4-m-mapbuckets-normal","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_4/m_mapBuckets/Normal","label":"Street Brawl: Item tier to item draft buckets: E mod tier 4: Buckets: Normal","raw_label":true,"kind":"changed","layer":"mechanic","old":45,"new":55,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 4: Buckets: Normal 45 to 55","ai_label":"Street Brawl item draft weight for Normal items, mod tier 4"}
+ ]
+}

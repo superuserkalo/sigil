@@ -1,0 +1,95 @@
+{
+ "schema": 2,
+ "id": "2026-01-30-6217",
+ "build": 6217,
+ "previous_build": 6216,
+ "date": "2026-01-30",
+ "time": "2026-01-31T05:53:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f1dc2b11a63155bdbdb8f54ff93e4706420595e8",
+  "previous_commit": "54f075a644b6da9c1bcd5d887a0752bec1b1f459",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/54f075a644b6...f1dc2b11a631"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "upgrade_tech_bleed": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb"
+  }
+ },
+ "abilities": {
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  }
+ },
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 2,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e36e148fb0146da6350940391a4c77dd1056745accc62e028844dcf0bc43ae74",
+  "generated": "2026-12-11T04:32:32Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"bebop-exploding-uppercut-m-mapabilityproperties-missinghpheal-m-subclassscalefunction","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_mapAbilityProperties/MissingHPHeal/m_subclassScaleFunction","label":"New block: missing HP heal scale function (ability properties: missing hp heal: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Exploding Uppercut: New block: missing HP heal scale function (ability properties: missing hp heal: m subclass scale function)","ai_label":"Bebop Exploding Uppercut missing HP heal scaling function"},
+ {"id":"bebop-exploding-uppercut-m-mapabilityproperties-missinghpheal-m-strcssclass","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_mapAbilityProperties/MissingHPHeal/m_strCSSClass","label":"Ability properties: Missing hp heal: Css class","raw_label":true,"kind":"changed","layer":"internal","new":"healing","unit":"","text":"Bebop, Exploding Uppercut: Ability properties: Missing hp heal: Css class none to healing"},
+ {"id":"bebop-exploding-uppercut-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"StatusEffectDisplacement","new":"MissingHPHeal","unit":"","text":"Bebop, Exploding Uppercut: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property StatusEffectDisplacement to MissingHPHeal"},
+ {"id":"bebop-exploding-uppercut-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_bShowPropertyValue","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Show property value","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Bebop, Exploding Uppercut: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Show property value yes to none"},
+ {"id":"bebop-exploding-uppercut-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr-3","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strStatusEffectValue","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Status effect value","raw_label":true,"kind":"changed","layer":"internal","old":"TossDuration","unit":"","text":"Bebop, Exploding Uppercut: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Status effect value TossDuration to none"},
+ {"id":"bebop-exploding-uppercut-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr-4","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3","raw_label":true,"kind":"changed","layer":"internal","new":"show property value True, important property StatusEffectDisplacement, status effect value TossDuration","unit":"","text":"Bebop, Exploding Uppercut: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3 none to show property value True, important property StatusEffectDisplacement, status effect value TossDuration"},
+ {"id":"mystic-reverb-m-autointrinsicmodifiers-modifier-tech-bleed-proc-m-vecprocdamagetypes-citad","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_bleed_proc]/m_vecProcDamageTypes/[=CITADEL_DAMAGETYPE_BULLET]","label":"Auto intrinsic modifiers: tech bleed proc: Proc damage types: CITADEL_DAMAGETYPE_BULLET","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Mystic Reverb: Auto intrinsic modifiers: tech bleed proc: Proc damage types: CITADEL_DAMAGETYPE_BULLET","ai_label":"Mystic Reverb Spirit tech bleed proc: bullet damage type"}
+ ]
+}

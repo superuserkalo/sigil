@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-27-6877",
  "build": 6877,
  "previous_build": 6875,
@@ -11,10 +11,53 @@
   "previous_commit": "6d9ccf2531f8b097e7b97908765eda6f1b501de1",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6d9ccf2531f8...d2920730705c"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_shivas_bracelet": {
+   "name": "Frostbite Charm",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "frostbite-charm",
+   "icon": "/img/items/upgrade_shivas_bracelet.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_projectmind": {
+   "name": "Project Mind",
+   "hero": "hero_wraith",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_projectmind.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +66,21 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "39d7c5cfbf495e653f403b2876493cdc81a62dd6037bd0a4860d266b582a0455",
+  "generated": "2026-12-11T04:30:43Z",
+  "count": 1
  },
  "changes": [
- {"id":"wraith-project-mind-m-bitsinterruptingstates-modifier-state-chrono-swapping","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_projectmind","section_name":"Project Mind","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_CHRONO_SWAPPING","label":"Interrupted by: chrono swapping","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Wraith, Project Mind: Interrupted by: chrono swapping off to on"}
+ {"id":"wraith-project-mind-m-bitsinterruptingstates-modifier-state-chrono-swapping","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_projectmind","section_name":"Project Mind","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_CHRONO_SWAPPING","label":"Interrupted by: chrono swapping","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Wraith, Project Mind: Interrupted by: chrono swapping off to on"},
+ {"id":"frostbite-charm-m-autointrinsicmodifiers-modifier-shivas-bracelet-watcher-m-freezemodifier","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_shivas_bracelet_watcher]/m_FreezeModifier/m_nEnabledStateMask","label":"Auto intrinsic modifiers: shivas bracelet watcher: Freeze modifier: Enabled state mask","ai_label":"Frostbite Charm (Spirit): freeze effect enabled states","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_IMMOBILIZED","new":"MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES","unit":"","notes":"no_notes","text":"Frostbite Charm: Auto intrinsic modifiers: shivas bracelet watcher: Freeze modifier: Enabled state mask MODIFIER_STATE_IMMOBILIZED to MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES"}
  ]
 }

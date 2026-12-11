@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-05-31-6539",
  "build": 6539,
  "previous_build": 6536,
@@ -11,52 +11,370 @@
   "previous_commit": "b7bade7169a7ca1f97b90a1f152194d0671ec42f",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b7bade7169a7...229a74a27241"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 05-31-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1833968530895860",
   "posted": "2026-05-31T19:45:54Z",
   "gid": "1833968530895860"
  },
+ "notes": {
+  "title": "Minor Update - 05-31-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1833968530895860",
+  "posted": "2026-05-31T19:45:54Z",
+  "gid": "1833968530895860",
+  "lines": [
+   "Apollo: Disengaging Sigil T2 increased from +20% Fire Rate to +30%",
+   "Apollo: Flawless Advance T1 heal from 30+0.75 to 35+1.0",
+   "Apollo: Flawless Advance T2 increased from -10s Cooldown to -12s",
+   "Apollo: Itani Lo Sahn damage increased from 190 to 200",
+   "Apollo: Itani Lo Sahn spirit scaling increased from 2.3 to 2.6",
+   "Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit",
+   "Graves: Ghouls damage reduced by 15%",
+   "Graves: Ghouls bounty increased from 25+1/min to 35+2/min",
+   "McGinnis: Heavy Barrage range reduced from 50m to 36m",
+   "McGinnis: Heavy Barrage T1 Dash Slow reduced from 30% to 18% (regular slow still 30%)",
+   "McGinnis: Heavy Barrage T3 Damage Per Rocket reduced from +18 to +15",
+   "Pocket: Flying Cloak T3 reduced from -14s Cooldown to -13s",
+   "Pocket: Affliction T3 reduced from +18 DPS to +14",
+   "Silver: Slam Fire Current Health as Damage reduced from 3% to 2.5%",
+   "Silver: Slam Fire T3 reduced from 8% Current Health as Damage to 7%",
+   "Silver: Entangling Bola cooldown increased from 20s to 23s",
+   "Silver: Entangling Bola T2 increased from -5s Cooldown to -8s",
+   "Silver: Lycan Curse Fire Rate reduced from 65% to 60%",
+   "Victor: Shocking Reanimation T3 reduced from -130s Cooldown to -120s",
+   "Yamato: Power Slash spirit scaling reduced from 2.1 to 1.85",
+   "Yamato: Flying Slash cast range reduced from 30m to 28m"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [
+   "hero_forge",
+   "hero_frank",
+   "hero_necro",
+   "hero_synth",
+   "hero_werewolf",
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_enchanted_holsters": {
+   "name": "Spellslinger",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spellslinger",
+   "icon": "/img/items/upgrade_enchanted_holsters.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_lunge": {
+   "name": "Flawless Advance",
+   "hero": "hero_fencer",
+   "slot": 3,
+   "icon": "/img/abilities/ability_fencer_lunge.webp"
+  },
+  "ability_fencer_throwblade": {
+   "name": "Disengaging Sigil",
+   "hero": "hero_fencer",
+   "slot": 1,
+   "icon": "/img/abilities/ability_fencer_throwblade.webp"
+  },
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_werewolf_netshot": {
+   "name": "Entangling Bola",
+   "hero": "hero_werewolf",
+   "slot": 3,
+   "icon": "/img/abilities/ability_werewolf_netshot.webp"
+  },
+  "ability_werewolf_transformation": {
+   "name": "Lycan Curse",
+   "hero": "hero_werewolf",
+   "slot": 4,
+   "icon": "/img/abilities/ability_werewolf_transformation.webp"
+  },
+  "ability_werewolf_unloadgun": {
+   "name": "Slam Fire",
+   "hero": "hero_werewolf",
+   "slot": 1,
+   "icon": "/img/abilities/ability_werewolf_unloadgun.webp"
+  },
+  "citadel_ability_flying_strike": {
+   "name": "Flying Slash",
+   "hero": "hero_yamato",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_flying_strike.webp"
+  },
+  "citadel_ability_melee_parry": {
+   "name": "Parry"
+  },
+  "citadel_ability_power_slash": {
+   "name": "Power Slash",
+   "hero": "hero_yamato",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_power_slash.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "synth_affliction": {
+   "name": "Affliction",
+   "hero": "hero_synth",
+   "slot": 4,
+   "icon": "/img/abilities/synth_affliction.webp"
+  },
+  "synth_plasma_flux": {
+   "name": "Flying Cloak",
+   "hero": "hero_synth",
+   "slot": 2,
+   "icon": "/img/abilities/synth_plasma_flux.webp"
+  }
+ },
  "counts": {
-  "changes": 27,
+  "changes": 39,
   "buffs": 6,
   "nerfs": 19,
   "added": 0,
   "removed": 0,
-  "in_notes": 26,
+  "in_notes": 31,
   "not_in_notes": 1,
   "unmatched": 0,
   "heroes": 7,
-  "items": 1
+  "items": 2,
+  "values": 27,
+  "mechanic": 5,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7c4d31abc659954bf07dfb2a36d94b5f2fa44a1a19d9991472af6c1ec907fdf0",
+  "generated": "2026-12-11T04:31:38Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d6c267aa7cf77f8de834e80059aac0a943475834d589531c8b6870164e3c3f80",
+  "generated": "2026-12-11T04:37:50Z",
+  "headline": "Apollo buffed; McGinnis, Graves and Silver nerfed; Pocket, Victor and Yamato trimmed",
+  "summary": "Apollo is the clear winner, with more sustain, uptime and damage. McGinnis takes the heaviest cut through lost range, weaker dash slow and smaller rockets. Graves, Silver and the smaller trims mostly reduce damage or late-game cooldown value.",
+  "game_wide": "Alchemical Fire's spirit scaling drops from 0.4 to 0.04, so its burn no longer scales with spirit power and becomes a much weaker late-game damage source.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Sigil fire rate 20% to 30%, Advance heal 30 to 35 and cooldown -10s to -12s at T2. Itani Lo Sahn rises 190 to 200."
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed",
+    "why": "Heavy Barrage range 50m to 36m, rocket damage 18 to 15 and dash slow 30% to 18%. Several cuts hit the same core kit."
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Affliction DPS 18 to 14 at T3 and Flying Cloak cooldown -14s to -13s. Both trim late-game output modestly."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Slam Fire health damage 3% to 2.5%, Lycan Curse fire rate 65% to 60%. Bola cooldown 20s to 23s, offset by T2 -5s to -8s."
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Shocking Reanimation T3 cooldown reduction -130s to -120s. A small cut to a late upgrade; the rest of the kit is unchanged."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Power Slash spirit scaling 2.1 to 1.85 and Flying Slash range 30m to 28m. Modest cuts to damage scaling and reach."
+   }
+  ],
+  "tokens": {
+   "input": 2742,
+   "output": 3256
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [
+   "hero_frank",
+   "hero_necro",
+   "hero_synth",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_forge",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-flawless-advance-1-healfixedhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:1:HealFixedHealth","label":"Heal on hero hit","tier":1,"kind":"changed","old":30,"new":35,"unit":"","direction":"buff","notes":"in_notes","note":"Apollo: Flawless Advance T1 heal from 30+0.75 to 35+1.0","text":"Apollo, Flawless Advance: Heal on hero hit (upgrade 1) 30 to 35"},
- {"id":"apollo-flawless-advance-1-healfixedhealth-eaddtoscale","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:1:HealFixedHealth:EAddToScale","label":"Heal on hero hit spirit scaling","tier":1,"kind":"changed","old":0.75,"new":1,"unit":"","direction":"buff","notes":"in_notes","note":"Apollo: Flawless Advance T1 heal from 30+0.75 to 35+1.0","text":"Apollo, Flawless Advance: Heal on hero hit spirit scaling (upgrade 1) 0.75 to 1"},
- {"id":"apollo-flawless-advance-2-abilitycooldown","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-10,"new":-12,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Flawless Advance T2 increased from -10s Cooldown to -12s","text":"Apollo, Flawless Advance: Cooldown (upgrade 2) -10s to -12s"},
- {"id":"apollo-disengaging-sigil-2-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusFireRate","label":"Fire Rate","tier":2,"kind":"changed","old":20,"new":30,"unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 increased from +20% Fire Rate to +30%","text":"Apollo, Disengaging Sigil: Fire Rate (upgrade 2) 20% to 30%"},
- {"id":"apollo-itani-lo-sahn-delayeddamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:DelayedDamage","label":"Delayed Damage","kind":"changed","old":190,"new":200,"unit":"","notes":"in_notes","note":"Apollo: Itani Lo Sahn damage increased from 190 to 200","text":"Apollo, Itani Lo Sahn: Delayed Damage 190 to 200"},
- {"id":"apollo-itani-lo-sahn-delayeddamage-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"scale:DelayedDamage","label":"Delayed Damage spirit scaling","kind":"changed","old":2.3,"new":2.6,"unit":"","notes":"in_notes","note":"Apollo: Itani Lo Sahn damage increased from 190 to 200","text":"Apollo, Itani Lo Sahn: Delayed Damage spirit scaling 2.3 to 2.6"},
- {"id":"graves-borrowed-decree-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:Damage","label":"Damage","kind":"changed","old":135,"new":115,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","text":"Graves, Borrowed Decree: Damage 135 to 115"},
- {"id":"graves-borrowed-decree-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.5,"new":1.27,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Ghouls damage reduced by 15%","text":"Graves, Borrowed Decree: Damage spirit scaling 1.5 to 1.27"},
- {"id":"graves-borrowed-decree-summonmeleedamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonMeleeDamage","label":"Melee Damage","kind":"changed","old":40,"new":34,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Ghouls damage reduced by 15%","text":"Graves, Borrowed Decree: Melee Damage 40 to 34"},
- {"id":"graves-borrowed-decree-summonmeleedamage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonMeleeDamage","label":"Melee Damage spirit scaling","kind":"changed","old":0.5,"new":0.42,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","text":"Graves, Borrowed Decree: Melee Damage spirit scaling 0.5 to 0.42"},
- {"id":"graves-borrowed-decree-3-currenthealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:CurrentHealthDamagePercentage","label":"Current Health as Damage","tier":3,"kind":"changed","old":6,"new":5,"unit":"%","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","text":"Graves, Borrowed Decree: Current Health as Damage (upgrade 3) 6% to 5%"},
- {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","old":20,"new":17,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","text":"Graves, Jar of Dead: Damage 20 to 17"},
- {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.31,"new":0.27,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","text":"Graves, Jar of Dead: Damage spirit scaling 0.31 to 0.27"},
- {"id":"mcginnis-heavy-barrage-abilitycastrange","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":50,"new":36,"unit":"m","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage range reduced from 50m to 36m","text":"McGinnis, Heavy Barrage: Cast Range 50m to 36m"},
- {"id":"mcginnis-heavy-barrage-1-enemydashslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:EnemyDashSlowPercent","label":"Enemy dash slow percent","tier":1,"kind":"changed","old":-30,"new":-18,"unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Heavy Barrage T1 Dash Slow reduced from 30% to 18% (regular slow still 30%)","text":"McGinnis, Heavy Barrage: Enemy dash slow percent (upgrade 1) -30 to -18"},
- {"id":"mcginnis-heavy-barrage-3-damageperrocket","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:3:DamagePerRocket","label":"Damage Per Rocket","tier":3,"kind":"changed","old":18,"new":15,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage T3 Damage Per Rocket reduced from +18 to +15","text":"McGinnis, Heavy Barrage: Damage Per Rocket (upgrade 3) 18 to 15"},
- {"id":"pocket-affliction-3-dps","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"kind":"changed","old":18,"new":14,"unit":"","direction":"nerf","notes":"in_notes","note":"Pocket: Affliction T3 reduced from +18 DPS to +14","text":"Pocket, Affliction: Damage Per Second (upgrade 3) 18 to 14"},
- {"id":"pocket-flying-cloak-3-abilitycooldown","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-14,"new":-13,"unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Flying Cloak T3 reduced from -14s Cooldown to -13s","text":"Pocket, Flying Cloak: Cooldown (upgrade 3) -14s to -13s"},
- {"id":"silver-entangling-bola-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":23,"unit":"s","direction":"nerf","notes":"in_notes","note":"Silver: Entangling Bola cooldown increased from 20s to 23s","text":"Silver, Entangling Bola: Cooldown 20s to 23s"},
- {"id":"silver-entangling-bola-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-5,"new":-8,"unit":"s","direction":"buff","notes":"in_notes","note":"Silver: Entangling Bola cooldown increased from 20s to 23s","text":"Silver, Entangling Bola: Cooldown (upgrade 2) -5s to -8s"},
- {"id":"silver-lycan-curse-bonusfirerate","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":65,"new":60,"unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Lycan Curse Fire Rate reduced from 65% to 60%","text":"Silver, Lycan Curse: Fire Rate 65% to 60%"},
- {"id":"silver-slam-fire-currenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:CurrentHealthDamagePercentage","label":"Current Health as Damage","kind":"changed","old":3,"new":2.5,"unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Slam Fire Current Health as Damage reduced from 3% to 2.5%","text":"Silver, Slam Fire: Current Health as Damage 3% to 2.5%"},
- {"id":"silver-slam-fire-3-bonuscurrenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:3:BonusCurrentHealthDamagePercentage","label":"Bonus Current Health as Damage","tier":3,"kind":"changed","old":8,"new":7,"unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Slam Fire Current Health as Damage reduced from 3% to 2.5%","text":"Silver, Slam Fire: Bonus Current Health as Damage (upgrade 3) 8% to 7%"},
- {"id":"victor-shocking-reanimation-3-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-130,"new":-120,"unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation T3 reduced from -130s Cooldown to -120s","text":"Victor, Shocking Reanimation: Cooldown (upgrade 3) -130s to -120s"},
- {"id":"yamato-flying-slash-abilitycastrange","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":30,"new":28,"unit":"m","direction":"nerf","notes":"in_notes","note":"Yamato: Flying Slash cast range reduced from 30m to 28m","text":"Yamato, Flying Slash: Cast Range 30m to 28m"},
- {"id":"yamato-power-slash-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"scale:FullChargeDamage","label":"Full Charge Damage spirit scaling","kind":"changed","old":2.1,"new":1.85,"unit":"","direction":"nerf","notes":"in_notes","note":"Yamato: Power Slash spirit scaling reduced from 2.1 to 1.85","text":"Yamato, Power Slash: Full Charge Damage spirit scaling 2.1 to 1.85"},
- {"id":"alchemical-fire-dpsincrease","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:DPSIncrease","label":"DPS increase spirit scaling","kind":"changed","old":0.4,"new":0.04,"unit":"","direction":"nerf","notes":"not_in_notes","text":"Alchemical Fire: DPS increase spirit scaling 0.4 to 0.04"}
+ {"id":"apollo-flawless-advance-1-healfixedhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:1:HealFixedHealth","label":"Heal on hero hit","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":35,"old_display":"+30","new_display":"+35","unit":"","direction":"buff","notes":"in_notes","note":"Apollo: Flawless Advance T1 heal from 30+0.75 to 35+1.0","note_index":1,"text":"Apollo, Flawless Advance T1 upgrade: +30 Heal on hero hit to +35 Heal on hero hit"},
+ {"id":"apollo-flawless-advance-1-healfixedhealth-eaddtoscale","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:1:HealFixedHealth:EAddToScale","label":"Heal on hero hit spirit scaling","tier":1,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.75,"new":1,"old_display":"+0.75","new_display":"+1","unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-flawless-advance-1-healfixedhealth","text":"Apollo, Flawless Advance T1 upgrade: +0.75 Heal on hero hit spirit scaling to +1 Heal on hero hit spirit scaling"},
+ {"id":"apollo-flawless-advance-2-abilitycooldown","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"new":-12,"old_display":"-10s","new_display":"-12s","unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Flawless Advance T2 increased from -10s Cooldown to -12s","note_index":2,"text":"Apollo, Flawless Advance T2 upgrade: -10s Cooldown to -12s Cooldown"},
+ {"id":"apollo-disengaging-sigil-2-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusFireRate","label":"Fire Rate","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":30,"old_display":"+20%","new_display":"+30%","unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 increased from +20% Fire Rate to +30%","note_index":0,"text":"Apollo, Disengaging Sigil T2 upgrade: +20% Fire Rate to +30% Fire Rate"},
+ {"id":"apollo-itani-lo-sahn-delayeddamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:DelayedDamage","label":"Delayed Damage","kind":"changed","layer":"value","old":190,"new":200,"unit":"","notes":"in_notes","note":"Apollo: Itani Lo Sahn damage increased from 190 to 200","note_index":3,"text":"Apollo, Itani Lo Sahn: Delayed Damage 190 to 200"},
+ {"id":"apollo-itani-lo-sahn-delayeddamage-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"scale:DelayedDamage","label":"Delayed Damage spirit scaling","kind":"changed","layer":"value","old":2.3,"new":2.6,"unit":"","notes":"in_notes","note":"Apollo: Itani Lo Sahn spirit scaling increased from 2.3 to 2.6","note_index":4,"text":"Apollo, Itani Lo Sahn: Delayed Damage spirit scaling 2.3 to 2.6"},
+ {"id":"graves-borrowed-decree-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":135,"new":115,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 20 + 0.31/spirit to 17 + 0.27/spirit","note_index":5,"text":"Graves, Borrowed Decree: Damage 135 to 115"},
+ {"id":"graves-borrowed-decree-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.5,"new":1.27,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Ghouls damage reduced by 15%","note_index":6,"text":"Graves, Borrowed Decree: Damage spirit scaling 1.5 to 1.27"},
+ {"id":"graves-borrowed-decree-summonmeleedamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonMeleeDamage","label":"Melee Damage","kind":"changed","layer":"value","old":40,"new":34,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"graves-borrowed-decree-damage-2","text":"Graves, Borrowed Decree: Melee Damage 40 to 34"},
+ {"id":"graves-borrowed-decree-summonmeleedamage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonMeleeDamage","label":"Melee Damage spirit scaling","kind":"changed","layer":"value","old":0.5,"new":0.42,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Borrowed Decree: Melee Damage spirit scaling 0.5 to 0.42"},
+ {"id":"graves-borrowed-decree-3-currenthealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:CurrentHealthDamagePercentage","label":"Current Health as Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"new":5,"old_display":"+6%","new_display":"+5%","unit":"%","direction":"nerf","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Borrowed Decree T3 upgrade: +6% Current Health as Damage to +5% Current Health as Damage"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-damage-m-subclassscalefunction-m-flstreetbra","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/Damage/m_subclassScaleFunction/m_flStreetBrawlStatScale","label":"Ability properties: Damage: M subclass scale function: Street brawl stat scale","raw_label":true,"kind":"changed","layer":"mechanic","old":1.05,"new":0.89,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-damage-2","text":"Graves, Borrowed Decree: Ability properties: Damage: M subclass scale function: Street brawl stat scale 1.05 to 0.89","ai_label":"Borrowed Decree damage stat scaling in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-damage-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/Damage/m_strStreetBrawlValue","label":"Ability properties: Damage: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":85,"new":70,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Borrowed Decree: Ability properties: Damage: Street brawl value 85 to 70","ai_label":"Borrowed Decree base damage in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonmeleedamage-m-subclassscalefunction-m","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonMeleeDamage/m_subclassScaleFunction/m_flStreetBrawlStatScale","label":"Ability properties: Summon melee damage: M subclass scale function: Street brawl stat scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.35,"new":0.29,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Borrowed Decree: Ability properties: Summon melee damage: M subclass scale function: Street brawl stat scale 0.35 to 0.29","ai_label":"Borrowed Decree summon melee damage stat scaling in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonmeleedamage-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonMeleeDamage/m_strStreetBrawlValue","label":"Ability properties: Summon melee damage: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":28,"new":24,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-damage-2","text":"Graves, Borrowed Decree: Ability properties: Summon melee damage: Street brawl value 28 to 24","ai_label":"Borrowed Decree summon melee base damage in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-2-m-vecpropertyupgrades-currenthealthdamageper","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=CurrentHealthDamagePercentage]/m_strStreetBrawlBonus","label":"Ability upgrades 3: Property upgrades: current health damage percentage: Street brawl bonus","raw_label":true,"kind":"changed","layer":"mechanic","old":4,"new":3.4,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-damage-2","text":"Graves, Borrowed Decree: Ability upgrades 3: Property upgrades: current health damage percentage: Street brawl bonus 4 to 3.4","ai_label":"Borrowed Decree current health damage bonus in Street Brawl"},
+ {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":20,"new":17,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Jar of Dead: Damage 20 to 17"},
+ {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.31,"new":0.27,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"graves-borrowed-decree-damage","text":"Graves, Jar of Dead: Damage spirit scaling 0.31 to 0.27"},
+ {"id":"mcginnis-heavy-barrage-abilitycastrange","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":50,"new":36,"unit":"m","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage range reduced from 50m to 36m","note_index":8,"text":"McGinnis, Heavy Barrage: Cast Range 50m to 36m"},
+ {"id":"mcginnis-heavy-barrage-1-enemydashslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:EnemyDashSlowPercent","label":"Enemy dash slow percent","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-30,"new":-18,"old_display":"-30","new_display":"-18","unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Heavy Barrage T1 Dash Slow reduced from 30% to 18% (regular slow still 30%)","note_index":9,"text":"McGinnis, Heavy Barrage T1 upgrade: -30 Enemy dash slow percent to -18 Enemy dash slow percent"},
+ {"id":"mcginnis-heavy-barrage-3-damageperrocket","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:3:DamagePerRocket","label":"Damage Per Rocket","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":18,"new":15,"old_display":"+18","new_display":"+15","unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage T3 Damage Per Rocket reduced from +18 to +15","note_index":10,"text":"McGinnis, Heavy Barrage T3 upgrade: +18 Damage Per Rocket to +15 Damage Per Rocket"},
+ {"id":"pocket-affliction-3-dps","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":18,"new":14,"old_display":"+18","new_display":"+14","unit":"","direction":"nerf","notes":"in_notes","note":"Pocket: Affliction T3 reduced from +18 DPS to +14","note_index":12,"text":"Pocket, Affliction T3 upgrade: +18 Damage Per Second to +14 Damage Per Second"},
+ {"id":"pocket-flying-cloak-3-abilitycooldown","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-14,"new":-13,"old_display":"-14s","new_display":"-13s","unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Flying Cloak T3 reduced from -14s Cooldown to -13s","note_index":11,"text":"Pocket, Flying Cloak T3 upgrade: -14s Cooldown to -13s Cooldown"},
+ {"id":"silver-entangling-bola-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":20,"new":23,"unit":"s","direction":"nerf","notes":"in_notes","note":"Silver: Entangling Bola cooldown increased from 20s to 23s","note_index":15,"text":"Silver, Entangling Bola: Cooldown 20s to 23s"},
+ {"id":"silver-entangling-bola-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-5,"new":-8,"old_display":"-5s","new_display":"-8s","unit":"s","direction":"buff","notes":"in_notes","note":"Silver: Entangling Bola T2 increased from -5s Cooldown to -8s","note_index":16,"text":"Silver, Entangling Bola T2 upgrade: -5s Cooldown to -8s Cooldown"},
+ {"id":"silver-lycan-curse-bonusfirerate","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":65,"new":60,"unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Lycan Curse Fire Rate reduced from 65% to 60%","note_index":17,"text":"Silver, Lycan Curse: Fire Rate 65% to 60%"},
+ {"id":"silver-slam-fire-currenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:CurrentHealthDamagePercentage","label":"Current Health as Damage","kind":"changed","layer":"value","old":3,"new":2.5,"unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Slam Fire Current Health as Damage reduced from 3% to 2.5%","note_index":13,"text":"Silver, Slam Fire: Current Health as Damage 3% to 2.5%"},
+ {"id":"silver-slam-fire-3-bonuscurrenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:3:BonusCurrentHealthDamagePercentage","label":"Bonus Current Health as Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"new":7,"old_display":"+8%","new_display":"+7%","unit":"%","direction":"nerf","notes":"in_notes","note":"Silver: Slam Fire T3 reduced from 8% Current Health as Damage to 7%","note_index":14,"text":"Silver, Slam Fire T3 upgrade: +8% Bonus Current Health as Damage to +7% Bonus Current Health as Damage"},
+ {"id":"victor-shocking-reanimation-3-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-130,"new":-120,"old_display":"-130s","new_display":"-120s","unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation T3 reduced from -130s Cooldown to -120s","note_index":18,"text":"Victor, Shocking Reanimation T3 upgrade: -130s Cooldown to -120s Cooldown"},
+ {"id":"yamato-flying-slash-abilitycastrange","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":30,"new":28,"unit":"m","direction":"nerf","notes":"in_notes","note":"Yamato: Flying Slash cast range reduced from 30m to 28m","note_index":20,"text":"Yamato, Flying Slash: Cast Range 30m to 28m"},
+ {"id":"yamato-power-slash-fullchargedamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_power_slash","section_name":"Power Slash","stat":"scale:FullChargeDamage","label":"Full Charge Damage spirit scaling","kind":"changed","layer":"value","old":2.1,"new":1.85,"unit":"","direction":"nerf","notes":"in_notes","note":"Yamato: Power Slash spirit scaling reduced from 2.1 to 1.85","note_index":19,"text":"Yamato, Power Slash: Full Charge Damage spirit scaling 2.1 to 1.85"},
+ {"id":"alchemical-fire-dpsincrease","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:DPSIncrease","label":"DPS increase spirit scaling","kind":"changed","layer":"value","old":0.4,"new":0.04,"unit":"","direction":"nerf","notes":"not_in_notes","text":"Alchemical Fire: DPS increase spirit scaling 0.4 to 0.04"},
+ {"id":"spellslinger-m-autointrinsicmodifiers-modifier-enchanted-holsters-watcher-m-buffmodifier-m-2","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_enchanted_holsters_watcher]/m_BuffModifier/m_eHudDisplayLocation","label":"Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Spellslinger: Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"spellslinger-m-autointrinsicmodifiers-modifier-enchanted-holsters-watcher-m-buffmodifier-m","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_enchanted_holsters_watcher]/m_BuffModifier/m_bIsHidden","label":"Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Spellslinger: Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Is hidden yes to no"},
+ {"id":"spellslinger-m-autointrinsicmodifiers-modifier-enchanted-holsters-watcher-m-buffmodifier-m-3","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_enchanted_holsters_watcher]/m_BuffModifier/m_eModifierDisplayLocaiton","label":"Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Spellslinger: Auto intrinsic modifiers: enchanted holsters watcher: Buff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"all-heroes-parry-m-strsuccessfulparrytroopersound","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_strSuccessfulParryTrooperSound","label":"Successful parry trooper sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Player.Melee.Parry.Trooper.Success","unit":"","text":"All heroes, Parry: Successful parry trooper sound none to soundevent:Player.Melee.Parry.Trooper.Success"},
+ {"id":"other-abilities-soul-urn-m-strurncashedinsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_strUrnCashedInSound","label":"Urn cashed in sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Soul.Urn.CashIn.Complete","unit":"","text":"Other abilities: Urn cashed in sound soundevent:Soul.Urn.CashIn.Complete to none"},
+ {"id":"other-abilities-soul-urn-m-strurncashedinsoundenemy","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_strUrnCashedInSoundEnemy","label":"Urn cashed in sound enemy","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Soul.Urn.CashIn.Complete.Opponent","unit":"","text":"Other abilities: Urn cashed in sound enemy none to soundevent:Soul.Urn.CashIn.Complete.Opponent"},
+ {"id":"other-abilities-soul-urn-m-strurncashedinsoundfriendly","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_strUrnCashedInSoundFriendly","label":"Urn cashed in sound friendly","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Soul.Urn.CashIn.Complete.Team","unit":"","text":"Other abilities: Urn cashed in sound friendly none to soundevent:Soul.Urn.CashIn.Complete.Team"}
  ]
 }

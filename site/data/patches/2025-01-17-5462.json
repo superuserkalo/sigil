@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "id": "2025-01-17-5462",
+ "build": 5462,
+ "previous_build": 5460,
+ "date": "2025-01-17",
+ "time": "2025-01-17T23:23:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "410fef9a7da2fce53418de6d2e79cf4cf2ae6c02",
+  "previous_commit": "85b4ac786d2ee13dfeb17b968bb1ccb85c27f699",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/85b4ac786d2e...410fef9a7da2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_nano"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_nano_dash": {
+   "name": "Leaping Slash",
+   "hero": "hero_nano",
+   "slot": 2,
+   "icon": "/img/abilities/ability_nano_dash.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b7d089b430b22eb93fe4d8c59064ea6a403caa0c0d30403688c58757f1c2c2b7",
+  "generated": "2026-12-11T04:34:16Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"calico-leaping-slash-m-mapabilityproperties-healamount-m-subclassscalefunction-m-vecscalin","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"struct:m_mapAbilityProperties/HealAmount/m_subclassScaleFunction/m_vecScalingStats","label":"Ability properties: Heal amount: M subclass scale function: Scaling stats","raw_label":true,"kind":"changed","layer":"mechanic","new":"ETechPower, EHealingOutput","unit":"","notes":"no_notes","text":"Calico, Leaping Slash: Ability properties: Heal amount: M subclass scale function: Scaling stats none to ETechPower, EHealingOutput","ai_label":"Calico Leaping Slash heal amount: stats that scale it"}
+ ]
+}

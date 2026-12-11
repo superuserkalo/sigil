@@ -1,20 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-01-20-6110",
  "build": 6110,
- "previous_build": 6106,
+ "previous_build": 6108,
  "date": "2026-01-20",
  "time": "2026-01-21T02:12:10Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "074c8716f815e22307c84475e9bdb40fb7037250",
-  "previous_commit": "65fa05a67fd462c02792e572845cce512673f9f0",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/65fa05a67fd4...074c8716f815"
+  "previous_commit": "37709e2ea6d8cf044fcd7141e3b569ae47dee6bd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/37709e2ea6d8...074c8716f815"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_kinetic_sash": {
+   "name": "Kinetic Dash",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "kinetic-dash",
+   "icon": "/img/items/upgrade_kinetic_sash.webp"
+  }
+ },
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -23,9 +56,21 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ce6ffd0e28e0710fa3d5f7f0d36931dbd2d770ff1641b0768d3cf10de154a495",
+  "generated": "2026-12-11T04:32:45Z",
+  "count": 1
  },
  "changes": [
- {"id":"kinetic-dash-bonusclipsize","group":"items","entity":"upgrade_kinetic_sash","entity_name":"Kinetic Dash","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusClipSize","label":"Ammo","kind":"changed","old":8,"new":6,"unit":"","direction":"nerf","notes":"no_notes","text":"Kinetic Dash: Ammo 8 to 6"}
+ {"id":"kinetic-dash-bonusclipsize","group":"items","entity":"upgrade_kinetic_sash","entity_name":"Kinetic Dash","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusClipSize","label":"Ammo","kind":"changed","layer":"value","old":8,"new":6,"unit":"","direction":"nerf","notes":"no_notes","text":"Kinetic Dash: Ammo 8 to 6"},
+ {"id":"other-abilities-ability-golden-idol-m-projectileinfo-m-nbehaviors","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_projectileInfo/m_nBehaviors","label":"M projectile info: Behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"PBF_BounceOffWall | PBF_DetonateOnHitWorld | PBF_DetonateOnLifetimeExpire","new":"PBF_BounceOffWall | PBF_DetonateOnHitWorld | PBF_DetonateOnLifetimeExpire | PBF_DontTravelThroughPortals","unit":"","notes":"no_notes","text":"Other abilities: M projectile info: Behaviors PBF_BounceOffWall | PBF_DetonateOnHitWorld | PBF_DetonateOnLifetimeExpire to PBF_BounceOffWall | PBF_DetonateOnHitWorld | PBF_DetonateOnLifetimeExpire | PBF_DontTravelThroughPortals","ai_label":"Golden Idol projectile behavior flags (bounce, detonate on hit)"}
  ]
 }

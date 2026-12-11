@@ -1,0 +1,67 @@
+{
+ "schema": 2,
+ "id": "2024-09-09-5127",
+ "build": 5127,
+ "previous_build": 5124,
+ "date": "2024-09-09",
+ "time": "2024-09-09T23:08:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e3450bcf209da3e3640008711fcb83fc9fef9802",
+  "previous_commit": "91f2fe4972ed9df6e82dfebc8404b898ee3f2a32",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/91f2fe4972ed...e3450bcf209d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_medic_trooper_heal": {
+   "name": "ability_medic_trooper_heal"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 5,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"other-abilities-ability-medic-trooper-heal-m-shealanimparam","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_medic_trooper_heal","section_name":"ability_medic_trooper_heal","stat":"struct:m_sHealAnimParam","label":"Heal anim param","raw_label":true,"kind":"changed","layer":"internal","old":"b_medic_heal","unit":"","text":"Other abilities: Heal anim param b_medic_heal to none"},
+ {"id":"trooper-medic-ag2-npc-m-sag2variationname","group":"general","entity":"npc_units-trooper_medic_ag2","entity_name":"Trooper medic ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_medic.vnmvar","new":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_medic.vnmvar","unit":"","text":"Trooper medic ag2 (NPC): Ag2 variation name resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_medic.vnmvar to resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_medic.vnmvar"},
+ {"id":"trooper-melee-ag2-npc-m-sag2variationname","group":"general","entity":"npc_units-trooper_melee_ag2","entity_name":"Trooper melee ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_melee.vnmvar","new":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_melee.vnmvar","unit":"","text":"Trooper melee ag2 (NPC): Ag2 variation name resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_melee.vnmvar to resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_melee.vnmvar"},
+ {"id":"trooper-normal-ag2-npc-m-sag2variationname","group":"general","entity":"npc_units-trooper_normal_ag2","entity_name":"Trooper normal ag2 (NPC)","section":"base","section_name":"","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_humanoid.vnmvar","new":"resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_humanoid.vnmvar","unit":"","text":"Trooper normal ag2 (NPC): Ag2 variation name resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid_trooper_humanoid.vnmvar to resource_name:models/animgraph2/trooper_humanoid/trooper_humanoid----trooper_humanoid.vnmvar"},
+ {"id":"trooper-zipline-container-npc-m-sag2variationname","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:models/npc/trooper_zipline_container/trooper_zipline_container----default.vnmvar","unit":"","text":"Trooper zipline container (NPC): Ag2 variation name none to resource_name:models/npc/trooper_zipline_container/trooper_zipline_container----default.vnmvar"}
+ ]
+}

@@ -1,33 +1,137 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-08-20-6683",
  "build": 6683,
- "previous_build": 6677,
+ "previous_build": 6679,
  "date": "2026-08-20",
  "time": "2026-08-20T20:05:30Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "81d89681e81e209f0432cb6b4c11666645fdd75a",
-  "previous_commit": "746408aad188b2c48986275c682e7717fa85eefe",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/746408aad188...81d89681e81e"
+  "previous_commit": "ce1d5d2afb817e646fc00dcd354b8c271ed7c80d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ce1d5d2afb81...81d89681e81e"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm",
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Bookwyrm",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "synth_barrage": {
+   "name": "Barrage",
+   "hero": "hero_synth",
+   "slot": 1,
+   "icon": "/img/abilities/synth_barrage.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 4,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7227d49a1269a8e14a4524099fb0a6ed6ab6cd1d70946e96f6f78be1114fe082",
+  "generated": "2026-12-11T04:31:13Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "22fb11ce93b7b9f6ff716d4d79e41b4704d56e66cc803febb4e41ee0425034aa",
+  "generated": "2026-12-11T04:40:01Z",
+  "headline": "Small update: Paige's Bookwyrm aura spacing doubles, Pocket's Barrage gains zoom and action-lock changes",
+  "summary": "This update touches only two heroes, with no game-wide changes and no Valve notes. Paige's Bookwyrm ground aura spacing doubles from 1 to 2, which changes how densely the aura covers the ground, and a new scaling block for that spacing was added. Pocket's Barrage now sets a busy-with-action state before the cast and allows zoom while channeling, trading some commitment for more aiming flexibility.",
+  "game_wide": "No game-wide changes are included in this update, so the effects are limited to Paige and Pocket.",
+  "heroes": [
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 808,
+   "output": 1235
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm",
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paige-bookwyrm-groundauraspacing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"prop:GroundAuraSpacing","label":"Ground aura spacing","kind":"changed","old":1,"new":2,"unit":"","notes":"no_notes","text":"Paige, Bookwyrm: Ground aura spacing 1 to 2"},
- {"id":"pocket-barrage-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State before cast: busy with action off to on"},
- {"id":"pocket-barrage-m-bitschannelenabledstatemask-modifier-state-in-ability-allow-zoom","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State while channeling: in ability allow zoom","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State while channeling: in ability allow zoom off to on"}
+ {"id":"paige-bookwyrm-groundauraspacing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"prop:GroundAuraSpacing","label":"Ground aura spacing","kind":"changed","layer":"value","old":1,"new":2,"unit":"","notes":"no_notes","text":"Paige, Bookwyrm: Ground aura spacing 1 to 2"},
+ {"id":"paige-bookwyrm-m-mapabilityproperties-groundauraspacing-m-subclassscalefunction","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"struct:m_mapAbilityProperties/GroundAuraSpacing/m_subclassScaleFunction","label":"New block: spacingsf (ability properties: ground aura spacing: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Paige, Bookwyrm: New block: spacingsf (ability properties: ground aura spacing: m subclass scale function)","ai_label":"Paige ground aura spacing scaling function"},
+ {"id":"pocket-barrage-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State before cast: busy with action off to on"},
+ {"id":"pocket-barrage-m-bitschannelenabledstatemask-modifier-state-in-ability-allow-zoom","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_IN_ABILITY_ALLOW_ZOOM","label":"State while channeling: in ability allow zoom","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Pocket, Barrage: State while channeling: in ability allow zoom off to on"}
  ]
 }

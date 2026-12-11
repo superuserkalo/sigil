@@ -1,0 +1,100 @@
+{
+ "schema": 2,
+ "id": "2026-02-09-6274",
+ "build": 6274,
+ "previous_build": 6268,
+ "date": "2026-02-09",
+ "time": "2026-02-10T00:06:40Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "88e8a5c90f78e91c7c84a8bdb5d500e08ee09cb2",
+  "previous_commit": "d1c93f863dfc581a4244dd90b918e6497ffc24f9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d1c93f863dfc...88e8a5c90f78"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "citadel_weapon_unicorn_set": {
+   "name": "Weapon",
+   "hero": "hero_unicorn",
+   "icon": "/img/abilities/citadel_weapon_unicorn_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 15,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 14,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7261a453e4d3d0a2bc270ada9c12de42d213816a2f0d2e5e052d104bf0649985",
+  "generated": "2026-12-11T04:32:26Z",
+  "count": 14
+ },
+ "changes": [
+ {"id":"celeste-m-mapitemdraftweights-upgrade-ability-power-shard","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_ability_power_shard","label":"Item draft weights: Upgrade ability power shard","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade ability power shard 1 to 2.4","ai_label":"Item draft weight for Upgrade Ability Power Shard"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-ability-refresher","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_ability_refresher","label":"Item draft weights: Upgrade ability refresher","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade ability refresher 1 to 2.4","ai_label":"Item draft weight for Upgrade Ability Refresher"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-arctic-blast","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_arctic_blast","label":"Item draft weights: Upgrade arctic blast","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade arctic blast 1 to 2.4","ai_label":"Item draft weight for Upgrade Arctic Blast"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-chonky","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_chonky","label":"Item draft weights: Upgrade chonky","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade chonky 2.4 to 1","ai_label":"Item draft weight for Upgrade Chonky"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-cold-front","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_cold_front","label":"Item draft weights: Upgrade cold front","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade cold front 1 to 2.4","ai_label":"Item draft weight for Upgrade Cold Front"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-crackshot","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_crackshot","label":"Item draft weights: Upgrade crackshot","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade crackshot 2.4 to 1","ai_label":"Item draft weight for Upgrade Crackshot"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-escalating-exposure","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_escalating_exposure","label":"Item draft weights: Upgrade escalating exposure","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade escalating exposure 1 to 2.4","ai_label":"Item draft weight for Upgrade Escalating Exposure"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-infuser","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_infuser","label":"Item draft weights: Upgrade infuser","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade infuser 1 to 2.4","ai_label":"Item draft weight for Upgrade Infuser"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-kinetic-sash","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_kinetic_sash","label":"Item draft weights: Upgrade kinetic sash","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade kinetic sash 2.4 to 1","ai_label":"Item draft weight for Upgrade Kinetic Sash"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-magic-shock","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_magic_shock","label":"Item draft weights: Upgrade magic shock","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade magic shock 1 to 2.4","ai_label":"Item draft weight for Upgrade Magic Shock"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade mystic reverb 1 to 2.4","ai_label":"Item draft weight for Upgrade Mystic Reverb"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-regenerating-bullet-shield","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_regenerating_bullet_shield","label":"Item draft weights: Upgrade regenerating bullet shield","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade regenerating bullet shield 2.4 to 1","ai_label":"Item draft weight for Upgrade Regenerating Bullet Shield"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-spirit-burn","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_spirit_burn","label":"Item draft weights: Upgrade spirit burn","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade spirit burn 1 to 2.4","ai_label":"Item draft weight for Upgrade Spirit Burn"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-toxic-bullets","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_toxic_bullets","label":"Item draft weights: Upgrade toxic bullets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade toxic bullets 2.4 to 1","ai_label":"Item draft weight for Upgrade Toxic Bullets"},
+ {"id":"celeste-weapon-m-strfiringloopsound","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"struct:m_strFiringLoopSound","label":"Firing loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Unicorn.Weapon.Loop","unit":"","text":"Celeste, Weapon: Firing loop sound none to soundevent:Unicorn.Weapon.Loop"}
+ ]
+}

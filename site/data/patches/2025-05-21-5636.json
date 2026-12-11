@@ -1,75 +1,418 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-21-5636",
  "build": 5636,
- "previous_build": 5629,
+ "previous_build": 5633,
  "date": "2025-05-21",
  "time": "2025-05-21T22:56:17Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "0164072259e0ba6fce9d36476754250745159e48",
-  "previous_commit": "69f84506659fd7d3f19978dd0a24ca2c3b2304a1",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/69f84506659f...0164072259e0"
+  "previous_commit": "1966933b8a04755bda68cfee58d0c0aa0ccbe008",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1966933b8a04...0164072259e0"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-base-modifier-value-base-melee-damage-from-level",
+   "label": "Melee damage per boon",
+   "section_name": "Base stats",
+   "stat": "level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL",
+   "unit": "",
+   "count": 26,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bebop",
+    "hero_chrono",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [],
+   "delta_pct": -5.3,
+   "direction": "nerf"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_cooldown_reduction": {
+   "name": "Superior Cooldown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "superior-cooldown",
+   "icon": "/img/items/upgrade_cooldown_reduction.webp"
+  },
+  "upgrade_express_shot": {
+   "name": "Express Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "express-shot",
+   "icon": "/img/items/upgrade_express_shot.webp"
+  },
+  "upgrade_fervor": {
+   "name": "Frenzy",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "frenzy",
+   "icon": "/img/items/upgrade_fervor.webp"
+  },
+  "upgrade_headhunter": {
+   "name": "Headhunter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "headhunter",
+   "icon": "/img/items/upgrade_headhunter.webp"
+  },
+  "upgrade_headshot_booster": {
+   "name": "Headshot Booster",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "headshot-booster",
+   "icon": "/img/items/upgrade_headshot_booster.webp"
+  },
+  "upgrade_non_player_bonus_sacrifice": {
+   "name": "Cultist Sacrifice",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "cultist-sacrifice",
+   "icon": "/img/items/upgrade_non_player_bonus_sacrifice.webp"
+  },
+  "upgrade_rupture": {
+   "name": "Decay",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "decay",
+   "icon": "/img/items/upgrade_rupture.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 45,
+  "changes": 82,
   "buffs": 2,
   "nerfs": 37,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 26,
-  "items": 8
+  "items": 8,
+  "values": 45,
+  "mechanic": 36,
+  "internal": 1,
+  "folded": 26
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ce27e407686747a0a13c7b70eba3b4c4fb3f50f62410a52c656071fa180e8cab",
+  "generated": "2026-12-11T04:33:50Z",
+  "count": 36
  },
  "changes": [
- {"id":"abrams-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Abrams: Melee damage per boon 2.6714 to 2.53"},
- {"id":"bebop-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop: Melee damage per boon 2.6714 to 2.53"},
- {"id":"calico-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico: Melee damage per boon 2.6714 to 2.53"},
- {"id":"dynamo-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Dynamo: Melee damage per boon 2.6714 to 2.53"},
- {"id":"grey-talon-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Melee damage per boon 2.6714 to 2.53"},
- {"id":"haze-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Haze: Melee damage per boon 2.6714 to 2.53"},
- {"id":"holliday-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday: Melee damage per boon 2.6714 to 2.53"},
- {"id":"infernus-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus: Melee damage per boon 2.6714 to 2.53"},
- {"id":"ivy-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.27,"new":2.15,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy: Melee damage per boon 2.27 to 2.15"},
- {"id":"kelvin-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin: Melee damage per boon 2.6714 to 2.53"},
- {"id":"lady-geist-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist: Melee damage per boon 2.6714 to 2.53"},
- {"id":"lash-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash: Melee damage per boon 2.6714 to 2.53"},
- {"id":"mcginnis-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis: Melee damage per boon 2.6714 to 2.53"},
- {"id":"mirage-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Melee damage per boon 2.6714 to 2.53"},
- {"id":"mo-krill-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Melee damage per boon 2.6714 to 2.53"},
- {"id":"paradox-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox: Melee damage per boon 2.6714 to 2.53"},
- {"id":"pocket-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket: Melee damage per boon 2.6714 to 2.53"},
- {"id":"seven-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven: Melee damage per boon 2.6714 to 2.53"},
- {"id":"shiv-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv: Melee damage per boon 2.6714 to 2.53"},
- {"id":"sinclair-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Sinclair: Melee damage per boon 2.6714 to 2.53"},
- {"id":"vindicta-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta: Melee damage per boon 2.6714 to 2.53"},
- {"id":"viscous-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous: Melee damage per boon 2.6714 to 2.53"},
- {"id":"vyper-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper: Melee damage per boon 2.6714 to 2.53"},
- {"id":"warden-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Melee damage per boon 2.6714 to 2.53"},
- {"id":"wraith-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith: Melee damage per boon 2.6714 to 2.53"},
- {"id":"yamato-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":2.671429,"new":2.53,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Melee damage per boon 2.6714 to 2.53"},
- {"id":"cultist-sacrifice-bonushealth","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":275,"new":250,"unit":"","direction":"nerf","notes":"no_notes","text":"Cultist Sacrifice: Bonus Health 275 to 250"},
- {"id":"cultist-sacrifice-abilityduration","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":170,"new":160,"unit":"s","direction":"nerf","notes":"no_notes","text":"Cultist Sacrifice: Duration 170s to 160s"},
- {"id":"decay-dothealthpercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","old":2.5,"new":2.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Bleed Damage 2.5 to 2.4"},
- {"id":"decay-dothealthpercent-2","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DotHealthPercent","label":"Bleed Damage spirit scaling","kind":"changed","old":0.00465,"new":0.0038,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Bleed Damage spirit scaling 0.0046 to 0.0038"},
- {"id":"decay-abilitycastrange","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:AbilityCastRange","label":"Cast Range spirit scaling","kind":"changed","old":0.1302,"new":0.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Cast Range spirit scaling 0.1302 to 0.1"},
- {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Decay: Cooldown 30s to 36s"},
- {"id":"decay-healampreceivepenaltypercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","old":-35,"new":-40,"unit":"%","notes":"no_notes","text":"Decay: Healing Reduction -35% to -40%"},
- {"id":"decay-healampregenpenaltypercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","old":-35,"new":-40,"unit":"%","notes":"no_notes","text":"Decay: Healing Reduction -35% to -40%"},
- {"id":"express-shot-procbaseattackdamagepercent","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercent","label":"Proc base attack damage percent","kind":"changed","old":125,"new":150,"unit":"","direction":"buff","notes":"no_notes","text":"Express Shot: Proc base attack damage percent 125 to 150"},
- {"id":"express-shot-procbaseattackdamagepercentaltfire","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercentAltFire","label":"Proc base attack damage percent alt fire","kind":"changed","new":75,"unit":"","notes":"no_notes","text":"Express Shot: Proc base attack damage percent alt fire none to 75"},
- {"id":"frenzy-fervortechresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorTechResist","label":"Spirit Resist","kind":"changed","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Spirit Resist 40% to 30%"},
- {"id":"headhunter-headshotbonusdamage","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:HeadShotBonusDamage","label":"Head Shot Bonus Damage","kind":"changed","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage 120 to 100"},
- {"id":"headhunter-headshotbonusdamage-2","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HeadShotBonusDamage","label":"Head Shot Bonus Damage spirit scaling","kind":"changed","new":0.3,"unit":"","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage spirit scaling none to 0.3"},
- {"id":"headhunter-healpercentperheadshot","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:HealPercentPerHeadshot","label":"Heal Per Headshot","kind":"changed","old":6,"new":4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Headhunter: Heal Per Headshot 6% to 4%"},
- {"id":"headhunter-healpercentperheadshot-2","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HealPercentPerHeadshot","label":"Heal Per Headshot spirit scaling","kind":"changed","new":0.014,"unit":"","notes":"no_notes","text":"Headhunter: Heal Per Headshot spirit scaling none to 0.014"},
- {"id":"headshot-booster-bonushealth","group":"items","entity":"upgrade_headshot_booster","entity_name":"Headshot Booster","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":65,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Headshot Booster: Bonus Health 65 to 40"},
- {"id":"siphon-bullets-healthsteal","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","old":65,"new":55,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet 65 to 55"},
- {"id":"siphon-bullets-techresist","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":12,"new":10,"unit":"%","direction":"nerf","notes":"no_notes","text":"Siphon Bullets: Spirit Resist 12% to 10%"},
- {"id":"superior-cooldown-cooldownreduction","group":"items","entity":"upgrade_cooldown_reduction","entity_name":"Superior Cooldown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:CooldownReduction","label":"Cooldown Reduction","kind":"changed","old":27,"new":26,"unit":"%","direction":"buff","notes":"no_notes","text":"Superior Cooldown: Cooldown Reduction 27% to 26%"}
+ {"id":"abrams-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Abrams: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"bebop-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Bebop: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"calico-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Calico: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"dynamo-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Dynamo: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"grey-talon-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Grey Talon: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"haze-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Haze: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"holliday-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Holliday: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"infernus-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Infernus: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"ivy-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.27,"new":2.15,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Ivy: Melee damage per boon 2.27 to 2.15"},
+ {"id":"kelvin-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Kelvin: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"lady-geist-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lady Geist: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"lash-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lash: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"mcginnis-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"McGinnis: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"mirage-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mirage: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"mo-krill-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mo & Krill: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"paradox-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Paradox: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"pocket-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Pocket: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"seven-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Seven: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"shiv-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Shiv: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"sinclair-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Sinclair: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"vindicta-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vindicta: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"viscous-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Viscous: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"vyper-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vyper: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"warden-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Warden: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"wraith-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Wraith: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"yamato-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":2.671429,"new":2.53,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Yamato: Melee damage per boon 2.6714 to 2.53"},
+ {"id":"cultist-sacrifice-bonushealth","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":275,"new":250,"unit":"","direction":"nerf","notes":"no_notes","text":"Cultist Sacrifice: Bonus Health 275 to 250"},
+ {"id":"cultist-sacrifice-abilityduration","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":170,"new":160,"unit":"s","direction":"nerf","notes":"no_notes","text":"Cultist Sacrifice: Duration 170s to 160s"},
+ {"id":"decay-dothealthpercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","layer":"value","old":2.5,"new":2.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Bleed Damage 2.5 to 2.4"},
+ {"id":"decay-dothealthpercent-2","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DotHealthPercent","label":"Bleed Damage spirit scaling","kind":"changed","layer":"value","old":0.00465,"new":0.0038,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Bleed Damage spirit scaling 0.0046 to 0.0038"},
+ {"id":"decay-abilitycastrange","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:AbilityCastRange","label":"Cast Range spirit scaling","kind":"changed","layer":"value","old":0.1302,"new":0.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Decay: Cast Range spirit scaling 0.1302 to 0.1"},
+ {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Decay: Cooldown 30s to 36s"},
+ {"id":"decay-healampreceivepenaltypercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":-35,"new":-40,"unit":"%","notes":"no_notes","text":"Decay: Healing Reduction -35% to -40%"},
+ {"id":"decay-healampregenpenaltypercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":-35,"new":-40,"unit":"%","notes":"no_notes","text":"Decay: Healing Reduction -35% to -40%"},
+ {"id":"express-shot-procbaseattackdamagepercent","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercent","label":"Proc base attack damage percent","kind":"changed","layer":"value","old":125,"new":150,"unit":"","direction":"buff","notes":"no_notes","text":"Express Shot: Proc base attack damage percent 125 to 150"},
+ {"id":"express-shot-procbaseattackdamagepercentaltfire","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcBaseAttackDamagePercentAltFire","label":"Proc base attack damage percent alt fire","kind":"changed","layer":"value","new":75,"unit":"","notes":"no_notes","text":"Express Shot: Proc base attack damage percent alt fire none to 75"},
+ {"id":"express-shot-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilityprope","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[1]","label":"Tooltip section info 2: Section attributes 1: Important ability properties 2","raw_label":true,"kind":"changed","layer":"internal","new":"important property ProcBaseAttackDamagePercentAltFire","unit":"","text":"Express Shot: Tooltip section info 2: Section attributes 1: Important ability properties 2 none to important property ProcBaseAttackDamagePercentAltFire"},
+ {"id":"frenzy-fervortechresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorTechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Spirit Resist 40% to 30%"},
+ {"id":"headhunter-headshotbonusdamage","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:HeadShotBonusDamage","label":"Head Shot Bonus Damage","kind":"changed","layer":"value","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage 120 to 100"},
+ {"id":"headhunter-headshotbonusdamage-2","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HeadShotBonusDamage","label":"Head Shot Bonus Damage spirit scaling","kind":"changed","layer":"value","new":0.3,"unit":"","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage spirit scaling none to 0.3"},
+ {"id":"headhunter-healpercentperheadshot","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:HealPercentPerHeadshot","label":"Heal Per Headshot","kind":"changed","layer":"value","old":6,"new":4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Headhunter: Heal Per Headshot 6% to 4%"},
+ {"id":"headhunter-healpercentperheadshot-2","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HealPercentPerHeadshot","label":"Heal Per Headshot spirit scaling","kind":"changed","layer":"value","new":0.014,"unit":"","notes":"no_notes","text":"Headhunter: Heal Per Headshot spirit scaling none to 0.014"},
+ {"id":"headhunter-m-mapabilityproperties-healpercentperheadshot-m-subclassscalefunction-m-vecscal","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/HealPercentPerHeadshot/m_subclassScaleFunction/m_vecScalingStats","label":"Ability properties: Heal percent per headshot: M subclass scale function: Scaling stats","raw_label":true,"kind":"changed","layer":"mechanic","new":"EHealingOutput, ETechPower","unit":"","notes":"no_notes","text":"Headhunter: Ability properties: Heal percent per headshot: M subclass scale function: Scaling stats none to EHealingOutput, ETechPower","ai_label":"Headhunter heal per headshot and its scaling stats"},
+ {"id":"headhunter-m-mapabilityproperties-headshotbonusdamage-m-subclassscalefunction","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/HeadShotBonusDamage/m_subclassScaleFunction","label":"New block: damage scale function (ability properties: head shot bonus damage: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Headhunter: New block: damage scale function (ability properties: head shot bonus damage: m subclass scale function)","ai_label":"Headhunter headshot bonus damage scaling (new block)"},
+ {"id":"headshot-booster-bonushealth","group":"items","entity":"upgrade_headshot_booster","entity_name":"Headshot Booster","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":65,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Headshot Booster: Bonus Health 65 to 40"},
+ {"id":"siphon-bullets-healthsteal","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","layer":"value","old":65,"new":55,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet 65 to 55"},
+ {"id":"siphon-bullets-techresist","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":12,"new":10,"unit":"%","direction":"nerf","notes":"no_notes","text":"Siphon Bullets: Spirit Resist 12% to 10%"},
+ {"id":"siphon-bullets-m-autointrinsicmodifiers-modifier-siphon-bullets-m-brequirestargetfilter","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_siphon_bullets]/m_bRequiresTargetFilter","label":"Auto intrinsic modifiers: siphon bullets: Requires target filter","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Siphon Bullets: Auto intrinsic modifiers: siphon bullets: Requires target filter none to yes","ai_label":"Siphon Bullets intrinsic modifier: requires target filter"},
+ {"id":"siphon-bullets-m-autointrinsicmodifiers-modifier-siphon-bullets-m-bshouldapplyabilitycoold","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_siphon_bullets]/m_bShouldApplyAbilityCooldown","label":"Auto intrinsic modifiers: siphon bullets: Should apply ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Siphon Bullets: Auto intrinsic modifiers: siphon bullets: Should apply ability cooldown none to no","ai_label":"Siphon Bullets intrinsic modifier: applies ability cooldown"},
+ {"id":"siphon-bullets-m-permanenthealthloss-m-vecscriptvalues-modifier-value-health-max-m-value","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_PermanentHealthLoss/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":-65,"new":-55,"unit":"","notes":"no_notes","text":"Siphon Bullets: Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value -65 to -55","ai_label":"Siphon Bullets permanent max health loss"},
+ {"id":"superior-cooldown-cooldownreduction","group":"items","entity":"upgrade_cooldown_reduction","entity_name":"Superior Cooldown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:CooldownReduction","label":"Cooldown Reduction","kind":"changed","layer":"value","old":27,"new":26,"unit":"%","direction":"buff","notes":"no_notes","text":"Superior Cooldown: Cooldown Reduction 27% to 26%"},
+ {"id":"alt-npc-boss-tier3-npc-m-enemytrooperdamagereduction-m-fldamagereductionfortroopers","group":"general","entity":"npc_units-alt_npc_boss_tier3","entity_name":"Alt npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction/m_flDamageReductionForTroopers","label":"Enemy trooper damage reduction: Damage reduction for troopers","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier3 (NPC): Enemy trooper damage reduction: Damage reduction for troopers 50 to 40","ai_label":"Damage reduction from enemy troopers for this NPC"},
+ {"id":"boho-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-lev","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Boho (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"bomber-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-l","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Bomber (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"bookworm-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_bookworm","entity_name":"Bookworm (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Bookworm (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"cadence-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Cadence (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"destroyable-building-npc-m-enemytrooperdamagereduction-m-fldamagereductionfortroopers","group":"general","entity":"npc_units-destroyable_building","entity_name":"Destroyable building (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction/m_flDamageReductionForTroopers","label":"Enemy trooper damage reduction: Damage reduction for troopers","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Destroyable building (NPC): Enemy trooper damage reduction: Damage reduction for troopers 50 to 40","ai_label":"Damage reduction from enemy troopers for this NPC"},
+ {"id":"doorman-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_doorman","entity_name":"Doorman (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Doorman (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"drifter-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_drifter","entity_name":"Drifter (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Drifter (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"fathom-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-l","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Fathom (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"frank-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-le","group":"general","entity":"hero_frank","entity_name":"Frank (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Frank (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"generic-person-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damag","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Generic Person (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"gunslinger-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-fr","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Gunslinger (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstandardlevelupupgrades-modifier-value-base-melee","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Hero template (all heroes inherit it): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"kali-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-lev","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Kali (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"npc-barrack-boss-npc-m-enemytrooperdamagereduction-m-fldamagereductionfortroopers","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction/m_flDamageReductionForTroopers","label":"Enemy trooper damage reduction: Damage reduction for troopers","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Npc barrack boss (NPC): Enemy trooper damage reduction: Damage reduction for troopers 50 to 40","ai_label":"Damage reduction from enemy troopers for this NPC"},
+ {"id":"npc-boss-tier3-npc-m-enemytrooperdamagereduction-m-fldamagereductionfortroopers","group":"general","entity":"npc_units-npc_boss_tier3","entity_name":"Npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction/m_flDamageReductionForTroopers","label":"Enemy trooper damage reduction: Damage reduction for troopers","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier3 (NPC): Enemy trooper damage reduction: Damage reduction for troopers 50 to 40","ai_label":"Damage reduction from enemy troopers for this NPC"},
+ {"id":"priest-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-l","group":"general","entity":"hero_priest","entity_name":"Priest (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Priest (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"punkgoat-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_punkgoat","entity_name":"Punkgoat (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Punkgoat (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"raven-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-le","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Raven (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"rutger-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-l","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Rutger (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"shield-guy-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-fr","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Shield Guy (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"skyrunner-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-fro","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Skyrunner (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"swan-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-lev","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Swan (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"targetdummy-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-f","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"TargetDummy (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"the-boss-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"The Boss (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"thumper-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Thumper (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"tokamak-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Tokamak (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"trapper-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Trapper (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"vampirebat-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-fr","group":"general","entity":"hero_vampirebat","entity_name":"VampireBat (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"VampireBat (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"vandal-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-l","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Vandal (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"},
+ {"id":"wrecker-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":2.671429,"new":2.53,"unit":"","trend":"down","notes":"no_notes","text":"Wrecker (in development): Standard level up upgrades: Modifier value base melee damage from level 2.6714 to 2.53","ai_label":"Base melee damage gained per level-up"}
  ]
 }

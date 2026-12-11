@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-05-6245",
  "build": 6245,
  "previous_build": 6237,
@@ -11,30 +11,758 @@
   "previous_commit": "618c4a0dec41cef522efecdaa1425dc29c37ffbb",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/618c4a0dec41...c878d676ffa3"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Some Are Merciful, The Venator Is Not",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1823825466497894",
+  "posted": "2026-02-05T22:00:06Z",
+  "gid": "1823825466497894"
+ },
+ "notes": {
+  "title": "Some Are Merciful, The Venator Is Not",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1823825466497894",
+  "posted": "2026-02-05T22:00:06Z",
+  "gid": "1823825466497894",
+  "lines": [
+   "Evil stirs in New York, and the Venator is here to answer.",
+   "Venator",
+   "Venator doesn't walk the righteous path, he blazes the trail so that others may do so safely. His biggest challenge is knowing which weapon to use first. Firing a Consecrating Grenade into the fray softens up his enemies and keeps them from restoring health, and his Hex-Lined Snap Trap scatters across the ground to lock them in place. A Gutshot from his shotgun will knock back enemies who get too close, and when the time is right, Ira Domini will rid the world of evil once and for all. - \"Today, nine commandments will have to do.\"",
+   "Venator joins the ritual now. The countdown for our final two heroes is upon us, and we'll see you back here on Monday February 9th at 2pm PST for our next release!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_unicorn"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_orion",
+   "hero_priest",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_werewolf",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_colossus": {
+   "name": "Colossus",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "colossus",
+   "icon": "/img/items/upgrade_colossus.webp"
+  },
+  "upgrade_mystic_reverb": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb",
+   "icon": "/img/items/upgrade_mystic_reverb.webp"
+  },
+  "upgrade_tech_bleed": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb"
+  }
+ },
+ "abilities": {
+  "ability_melee_priest": {
+   "name": "Melee",
+   "hero": "hero_priest",
+   "icon": "/img/abilities/ability_melee_priest.webp"
+  },
+  "ability_priest_antispiritvest": {
+   "name": "Blessed Tac-Vest",
+   "icon": "/img/abilities/ability_priest_antispiritvest.webp"
+  },
+  "ability_priest_barrage": {
+   "name": "Witching Hour"
+  },
+  "ability_priest_beartrap": {
+   "name": "Hex-Lined Snap Trap",
+   "hero": "hero_priest",
+   "slot": 3,
+   "icon": "/img/abilities/ability_priest_beartrap.webp"
+  },
+  "ability_priest_flashbang": {
+   "name": "Consecrating Grenade",
+   "hero": "hero_priest",
+   "slot": 1,
+   "icon": "/img/abilities/ability_priest_flashbang.webp"
+  },
+  "ability_priest_knockback": {
+   "name": "Gutshot",
+   "hero": "hero_priest",
+   "slot": 2,
+   "icon": "/img/abilities/ability_priest_knockback.webp"
+  },
+  "ability_priest_selfheal": {
+   "name": "Potent Vapors",
+   "icon": "/img/abilities/ability_priest_selfheal.webp"
+  },
+  "ability_priest_silencebomb": {
+   "name": "Choking Incense",
+   "icon": "/img/abilities/ability_priest_silencebomb.webp"
+  },
+  "ability_priest_smokegrenade": {
+   "name": "Teargas Grenade",
+   "icon": "/img/abilities/ability_priest_smokegrenade.webp"
+  },
+  "ability_priest_stackingdefense": {
+   "name": "Grit",
+   "icon": "/img/abilities/ability_priest_stackingdefense.webp"
+  },
+  "ability_priest_weaponswap": {
+   "name": "Ira Domini",
+   "hero": "hero_priest",
+   "slot": 4,
+   "icon": "/img/abilities/ability_priest_weaponswap.webp"
+  },
+  "citadel_ability_bull_charge": {
+   "name": "Shoulder Charge",
+   "hero": "hero_atlas",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_bull_charge.webp"
+  },
+  "citadel_ability_bull_heal": {
+   "name": "Siphon Life",
+   "hero": "hero_atlas",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_bull_heal.webp"
+  },
+  "citadel_ability_bull_leap": {
+   "name": "Seismic Impact",
+   "hero": "hero_atlas",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bull_leap.webp"
+  },
+  "citadel_ability_charged_tackle": {
+   "name": "citadel_ability_charged_tackle",
+   "icon": "/img/abilities/citadel_ability_charged_tackle.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_static_charge": {
+   "name": "Static Charge",
+   "hero": "hero_gigawatt",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_static_charge.webp"
+  },
+  "citadel_ability_static_charge_v2": {
+   "name": "Static Charge",
+   "icon": "/img/abilities/citadel_ability_static_charge_v2.webp"
+  },
+  "citadel_ability_stomp": {
+   "name": "Kinetic Pulse",
+   "hero": "hero_dynamo",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_stomp.webp"
+  },
+  "citadel_weapon_priest_crossbow": {
+   "name": "Ira Domini",
+   "icon": "/img/abilities/citadel_weapon_priest_crossbow.webp"
+  },
+  "citadel_weapon_priest_set": {
+   "name": "Weapon",
+   "hero": "hero_priest",
+   "icon": "/img/abilities/citadel_weapon_priest_set.webp"
+  },
+  "thumper_ability_2": {
+   "name": "thumper_ability_2",
+   "slot": 2,
+   "icon": "/img/abilities/thumper_ability_2.webp"
+  }
+ },
  "counts": {
-  "changes": 10,
+  "changes": 192,
   "buffs": 0,
   "nerfs": 1,
-  "added": 7,
-  "removed": 1,
+  "added": 15,
+  "removed": 2,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 2
+  "heroes": 38,
+  "items": 3,
+  "values": 10,
+  "mechanic": 146,
+  "internal": 36,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5453941b622e4b39686df0577928a4dae0234d1c181443492e207aa0d43c9954",
+  "generated": "2026-12-11T04:32:37Z",
+  "count": 80
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2d20bc84e1d8b509ff02d9c592856a04a512402b269e2334a3eb40e508b813dd",
+  "generated": "2026-12-11T04:38:03Z",
+  "headline": "Venator joins as a new hero; Celeste loses headshot and E crit scaling but gains stamina",
+  "summary": "Venator arrives as a new hero with a full kit, so his strength can't be judged from the numbers here, only from his item draft weights. Celeste takes a clear nerf to her headshot and E crit damage, with a stamina gain as the only offset. Game-wide, Mystic Reverb replaces Tech Bleed in the upgrade pool.",
+  "game_wide": "Mystic Reverb replaces Tech Bleed as a draft upgrade for most heroes, and the spirit upgrade group swaps the same way, so the item pool shifts without any change to stats.",
+  "heroes": [
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 4297,
+   "output": 1563
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_unicorn"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_orion",
+   "hero_priest",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_werewolf",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"celeste-ecritdamagebonusscale","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":1,"new":0.75,"unit":"x","direction":"nerf","notes":"no_notes","text":"Celeste: Headshot damage bonus 1x to 0.75x"},
- {"id":"celeste-estamina","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","old":3,"new":4,"unit":"","notes":"no_notes","text":"Celeste: Stamina 3 to 4"},
- {"id":"venator-melee-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_melee_priest","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Melee: New ability"},
- {"id":"venator-hex-lined-snap-trap-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: New ability"},
- {"id":"venator-consecrating-grenade-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Consecrating Grenade: New ability"},
- {"id":"venator-gutshot-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Gutshot: New ability"},
- {"id":"venator-ira-domini-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Ira Domini: New ability"},
- {"id":"venator-weapon-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"citadel_weapon_priest_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Venator, Weapon: New ability"},
- {"id":"mystic-reverb-added","group":"items","entity":"upgrade_mystic_reverb","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:added","label":"Added to the shop","kind":"added","unit":"","notes":"no_notes","text":"Mystic Reverb: Added to the shop"},
- {"id":"mystic-reverb-removed","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:removed","label":"Removed from the shop","kind":"removed","unit":"","notes":"no_notes","text":"Mystic Reverb: Removed from the shop"}
+ {"id":"abrams-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Abrams: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"abrams-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Abrams: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"abrams-shoulder-charge-m-strcastsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_charge","section_name":"Shoulder Charge","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bull.Charge.Cast","new":"soundevent:Abrams.Charge.Cast","unit":"","text":"Abrams, Shoulder Charge: Cast sound soundevent:Ability.Bull.Charge.Cast to soundevent:Abrams.Charge.Cast"},
+ {"id":"abrams-shoulder-charge-m-strhitenemysound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_charge","section_name":"Shoulder Charge","stat":"struct:m_strHitEnemySound","label":"Hit enemy sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bull.Charge.HitEnemy","new":"soundevent:Abrams.Charge.HitEnemy","unit":"","text":"Abrams, Shoulder Charge: Hit enemy sound soundevent:Ability.Bull.Charge.HitEnemy to soundevent:Abrams.Charge.HitEnemy"},
+ {"id":"abrams-shoulder-charge-m-strwallslamsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_charge","section_name":"Shoulder Charge","stat":"struct:m_strWallSlamSound","label":"Wall slam sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bull.Charge.Wall.Impact","new":"soundevent:Abrams.Charge.Wall.Impact","unit":"","text":"Abrams, Shoulder Charge: Wall slam sound soundevent:Ability.Bull.Charge.Wall.Impact to soundevent:Abrams.Charge.Wall.Impact"},
+ {"id":"abrams-siphon-life-m-auramodifier-m-sambientloopingsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"struct:m_AuraModifier/m_sAmbientLoopingSound","label":"Aura modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A1.SiphonLife.Loop","new":"soundevent:Abrams.A1.SiphonLife.Loop","unit":"","text":"Abrams, Siphon Life: Aura modifier: Ambient looping sound soundevent:Ability.A1.SiphonLife.Loop to soundevent:Abrams.A1.SiphonLife.Loop"},
+ {"id":"abrams-siphon-life-m-auramodifier-m-sexpiredsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"struct:m_AuraModifier/m_sExpiredSound","label":"Aura modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A1.SiphonLife.End","new":"soundevent:Abrams.A1.SiphonLife.End","unit":"","text":"Abrams, Siphon Life: Aura modifier: Expired sound soundevent:Ability.A1.SiphonLife.End to soundevent:Abrams.A1.SiphonLife.End"},
+ {"id":"abrams-siphon-life-m-strcastsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A1.SiphonLife.Cast","new":"soundevent:Abrams.A1.SiphonLife.Cast","unit":"","text":"Abrams, Siphon Life: Cast sound soundevent:Ability.A1.SiphonLife.Cast to soundevent:Abrams.A1.SiphonLife.Cast"},
+ {"id":"abrams-seismic-impact-m-activemodifier-m-sambientloopingsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"struct:m_ActiveModifier/m_sAmbientLoopingSound","label":"Active modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A4.Leap.Float.Lp","new":"soundevent:Abrams.A4.Leap.Float.Lp","unit":"","text":"Abrams, Seismic Impact: Active modifier: Ambient looping sound soundevent:Ability.A4.Leap.Float.Lp to soundevent:Abrams.A4.Leap.Float.Lp"},
+ {"id":"abrams-seismic-impact-m-strcastsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A4.Leap.Cast","new":"soundevent:Abrams.A4.Leap.Cast","unit":"","text":"Abrams, Seismic Impact: Cast sound soundevent:Ability.A4.Leap.Cast to soundevent:Abrams.A4.Leap.Cast"},
+ {"id":"abrams-seismic-impact-m-strcrashingsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"struct:m_strCrashingSound","label":"Crashing sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.A4.Leap.Descend","new":"soundevent:Abrams.A4.Leap.Descend","unit":"","text":"Abrams, Seismic Impact: Crashing sound soundevent:Ability.A4.Leap.Descend to soundevent:Abrams.A4.Leap.Descend"},
+ {"id":"abrams-seismic-impact-m-strimpactsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"struct:m_strImpactSound","label":"Impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bull.Leap.Impact","new":"soundevent:Abrams.A4.Leap.Impact","unit":"","text":"Abrams, Seismic Impact: Impact sound soundevent:Ability.Bull.Leap.Impact to soundevent:Abrams.A4.Leap.Impact"},
+ {"id":"apollo-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Apollo: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"apollo-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Apollo: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"bebop-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Bebop: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"bebop-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Bebop: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"billy-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Billy: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"billy-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Billy: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"calico-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Calico: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"calico-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Calico: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"celeste-ecritdamagebonusscale","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","layer":"value","old":1,"new":0.75,"unit":"x","direction":"nerf","notes":"no_notes","text":"Celeste: Headshot damage bonus 1x to 0.75x"},
+ {"id":"celeste-estamina","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EStamina","label":"Stamina","kind":"changed","layer":"value","old":3,"new":4,"unit":"","notes":"no_notes","text":"Celeste: Stamina 3 to 4"},
+ {"id":"celeste-ecritdamagebonusscale-2","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:ECritDamageBonusScale","label":"E crit damage bonus scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.75,"unit":"","notes":"no_notes","text":"Celeste: E crit damage bonus scale 0.75 to none","ai_label":"Celeste E critical damage bonus scale"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"drifter-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Drifter: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"drifter-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Drifter: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"dynamo-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Dynamo: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"dynamo-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Dynamo: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"dynamo-kinetic-pulse-m-strstompexplosionsound","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"struct:m_strStompExplosionSound","label":"Stomp explosion sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.A1.Stomp.Explode","new":"soundevent:Dynamo.A1.Stomp.Hit","unit":"","text":"Dynamo, Kinetic Pulse: Stomp explosion sound soundevent:Dynamo.A1.Stomp.Explode to soundevent:Dynamo.A1.Stomp.Hit"},
+ {"id":"graves-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Graves: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"graves-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Graves: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"grey-talon-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"holliday-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Holliday: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"holliday-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Holliday: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"infernus-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Infernus: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"infernus-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Infernus: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"ivy-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Ivy: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"ivy-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Ivy: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"kelvin-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Kelvin: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"kelvin-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Kelvin: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"lady-geist-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Lady Geist: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"lady-geist-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Lady Geist: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"lash-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Lash: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"lash-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Lash: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"mcginnis-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"McGinnis: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"mcginnis-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"McGinnis: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"mcginnis-heavy-barrage-m-camerasequenceselected-m-vecdistanceoperations-0-m-flspringtarget","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_cameraSequenceSelected/m_vecDistanceOperations/[0]/m_flSpringTarget","label":"M camera sequence selected: Distance operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":150,"new":300,"unit":"","text":"McGinnis, Heavy Barrage: M camera sequence selected: Distance operations 1: Spring target 150 to 300"},
+ {"id":"mcginnis-heavy-barrage-m-camerasequenceselected-m-vechorizoffsetoperations-0","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_cameraSequenceSelected/m_vecHorizOffsetOperations/[0]","label":"M camera sequence selected: Horiz offset operations 1","raw_label":true,"kind":"changed","layer":"internal","old":"spring to default False, camera operation k_ECameraOp_Spring, spring strength 20.0, spring target -30.0","unit":"","text":"McGinnis, Heavy Barrage: M camera sequence selected: Horiz offset operations 1 spring to default False, camera operation k_ECameraOp_Spring, spring strength 20.0, spring target -30.0 to none"},
+ {"id":"mcginnis-heavy-barrage-m-camerasequenceselected-m-vechorizoffsetoperations-1","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_cameraSequenceSelected/m_vecHorizOffsetOperations/[1]","label":"M camera sequence selected: Horiz offset operations 2","raw_label":true,"kind":"changed","layer":"internal","old":"camera operation k_ECameraOp_Maintain","unit":"","text":"McGinnis, Heavy Barrage: M camera sequence selected: Horiz offset operations 2 camera operation k_ECameraOp_Maintain to none"},
+ {"id":"mcginnis-heavy-barrage-m-camerasequenceselected-m-vecvertoffsetoperations-0-m-flspringtarg","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_cameraSequenceSelected/m_vecVertOffsetOperations/[0]/m_flSpringTarget","label":"M camera sequence selected: Vert offset operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":20,"new":100,"unit":"","text":"McGinnis, Heavy Barrage: M camera sequence selected: Vert offset operations 1: Spring target 20 to 100"},
+ {"id":"mina-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Mina: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"mina-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Mina: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"mirage-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Mirage: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"mirage-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Mirage: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"mo-krill-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Mo & Krill: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"mo-krill-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Mo & Krill: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"paige-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Paige: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"paige-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Paige: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"paradox-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Paradox: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"paradox-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Paradox: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"pocket-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Pocket: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"pocket-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Pocket: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"rem-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Rem: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"rem-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Rem: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"seven-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Seven: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"seven-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Seven: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"seven-static-charge-m-staticchargemodifier-m-strchargehit","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_static_charge","section_name":"Static Charge","stat":"struct:m_StaticChargeModifier/m_strChargeHit","label":"Static charge modifier: Charge hit","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Gigawatt.StaticCharge.Proc.Other","unit":"","text":"Seven, Static Charge: Static charge modifier: Charge hit none to soundevent:Gigawatt.StaticCharge.Proc.Other"},
+ {"id":"shiv-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Shiv: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"shiv-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Shiv: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"silver-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Silver: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"silver-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Silver: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"sinclair-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Sinclair: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"sinclair-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Sinclair: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"the-doorman-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"The Doorman: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"the-doorman-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"The Doorman: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"venator-melee-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_melee_priest","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Melee: New ability"},
+ {"id":"venator-hex-lined-snap-trap-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: New ability"},
+ {"id":"venator-consecrating-grenade-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Consecrating Grenade: New ability"},
+ {"id":"venator-gutshot-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Gutshot: New ability"},
+ {"id":"venator-ira-domini-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_weaponswap","section_name":"Ira Domini","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Ira Domini: New ability"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-aprounds","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_aprounds","label":"Item draft weights: Upgrade aprounds","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade aprounds 1 to 2.4","ai_label":"Item draft weight: Aprounds upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-arcane-extension","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_arcane_extension","label":"Item draft weights: Upgrade arcane extension","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade arcane extension 2.4 to 1","ai_label":"Item draft weight: Arcane Extension upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-burst-fire","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_burst_fire","label":"Item draft weights: Upgrade burst fire","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade burst fire 1 to 2.4","ai_label":"Item draft weight: Burst Fire upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-dps-aura","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_dps_aura","label":"Item draft weights: Upgrade dps aura","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade dps aura 1 to 2.4","ai_label":"Item draft weight: DPS Aura upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-fleetfoot-boots","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_fleetfoot_boots","label":"Item draft weights: Upgrade fleetfoot boots","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2.4,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade fleetfoot boots 1 to 2.4","ai_label":"Item draft weight: Fleetfoot Boots upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-imbued-duration-extender","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_imbued_duration_extender","label":"Item draft weights: Upgrade imbued duration extender","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade imbued duration extender 2.4 to 1","ai_label":"Item draft weight: Imbued Duration Extender upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-magic-reach","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_magic_reach","label":"Item draft weights: Upgrade magic reach","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"new":1,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade magic reach 2.4 to 1","ai_label":"Item draft weight: Magic Reach upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"venator-m-bprereleaseonly","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Venator: Prerelease only yes to no","ai_label":"Venator prerelease only flag"},
+ {"id":"venator-m-strhideoutrichpresence","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_strHideoutRichPresence","label":"Hideout rich presence","raw_label":true,"kind":"changed","layer":"internal","new":"#Steam_Citadel_Hideout_Bless","unit":"","text":"Venator: Hideout rich presence none to #Steam_Citadel_Hideout_Bless"},
+ {"id":"venator-m-shopstatdisplay-m-eweaponstatsdisplay-m-eweaponattributes","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_eWeaponAttributes","label":"Shop stat display: Weapon stats display: Weapon attributes","raw_label":true,"kind":"changed","layer":"internal","old":"EWeaponAttribute_MediumRange | EWeaponAttribute_Projectile","new":"EWeaponAttribute_RapidFire | EWeaponAttribute_MediumRange","unit":"","text":"Venator: Shop stat display: Weapon stats display: Weapon attributes EWeaponAttribute_MediumRange | EWeaponAttribute_Projectile to EWeaponAttribute_RapidFire | EWeaponAttribute_MediumRange"},
+ {"id":"venator-weapon-added","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"citadel_weapon_priest_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Venator, Weapon: New ability"},
+ {"id":"victor-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Victor: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"victor-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Victor: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"victor-m-strherosortname","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_strHeroSortName","label":"Hero sort name","raw_label":true,"kind":"changed","layer":"internal","new":"#hero_frank_sort","unit":"","text":"Victor: Hero sort name none to #hero_frank_sort"},
+ {"id":"vindicta-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Vindicta: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"vindicta-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Vindicta: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"vindicta-m-strherosortname","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_strHeroSortName","label":"Hero sort name","raw_label":true,"kind":"changed","layer":"internal","new":"#hero_hornet_sort","unit":"","text":"Vindicta: Hero sort name none to #hero_hornet_sort"},
+ {"id":"viscous-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Viscous: Item draft weights: Upgrade mystic reverb none to 2.4","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"viscous-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Viscous: Item draft weights: Upgrade tech bleed 2.4 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"vyper-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Vyper: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"vyper-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Vyper: Item draft weights: Upgrade tech bleed 1 to none","ai_label":"Item draft weight: Tech Bleed upgrade"},
+ {"id":"warden-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Warden: Item draft weights: Upgrade mystic reverb none to 1","ai_label":"Item draft weight: Mystic Reverb upgrade"},
+ {"id":"warden-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Warden: Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"wraith-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Wraith: Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"wraith-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Wraith: Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"yamato-m-mapitemdraftweights-upgrade-mystic-reverb","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":2.4,"unit":"","notes":"no_notes","text":"Yamato: Item draft weights: Upgrade mystic reverb none to 2.4"},
+ {"id":"yamato-m-mapitemdraftweights-upgrade-tech-bleed","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":2.4,"unit":"","notes":"no_notes","text":"Yamato: Item draft weights: Upgrade tech bleed 2.4 to none"},
+ {"id":"colossus-m-buffmodifier-m-camerasequencecreated","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_cameraSequenceCreated","label":"Buff modifier: M camera sequence created","raw_label":true,"kind":"changed","layer":"internal","new":"block of 4 values","unit":"","text":"Colossus: Buff modifier: M camera sequence created none to block of 4 values"},
+ {"id":"mystic-reverb-added","group":"items","entity":"upgrade_mystic_reverb","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:added","label":"Added to the shop","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Mystic Reverb: Added to the shop"},
+ {"id":"mystic-reverb-removed","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"entity:removed","label":"Removed from the shop","kind":"removed","layer":"value","unit":"","notes":"no_notes","text":"Mystic Reverb: Removed from the shop"},
+ {"id":"alt-npc-boss-tier1-npc-m-flbeamweaponwidth","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flBeamWeaponWidth","label":"Beam weapon width","raw_label":true,"kind":"changed","layer":"mechanic","old":6,"new":12,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Beam weapon width 6 to 12"},
+ {"id":"boho-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Boho (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"boho-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Boho (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"bomber-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Bomber (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"bomber-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Bomber (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"cadence-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Cadence (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"cadence-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Cadence (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"druid-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Druid (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"druid-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Druid (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"fathom-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Fathom (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"fathom-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Fathom (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"fortuna-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Fortuna (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"fortuna-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Fortuna (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"game-m-vecspiritgroups-7-m-vecupgrades-upgrade-mystic-reverb","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_vecSpiritGroups/[7]/m_vecUpgrades/[=upgrade_mystic_reverb]","label":"Spirit groups 8: Upgrades: upgrade_mystic_reverb","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Game: Spirit groups 8: Upgrades: upgrade_mystic_reverb"},
+ {"id":"game-m-vecspiritgroups-7-m-vecupgrades-upgrade-tech-bleed","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_vecSpiritGroups/[7]/m_vecUpgrades/[=upgrade_tech_bleed]","label":"Spirit groups 8: Upgrades: upgrade_tech_bleed","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Game: Spirit groups 8: Upgrades: upgrade_tech_bleed"},
+ {"id":"generic-person-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Generic Person (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"generic-person-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Generic Person (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"graf-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Graf (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"graf-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Graf (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"gunslinger-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Gunslinger (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"gunslinger-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Gunslinger (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"hero_airheart (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"hero_airheart (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"heroes-in-development-thumper-ability-2-m-strcastdelaysound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"thumper_ability_2","section_name":"thumper_ability_2","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.Stomp.PreCast","unit":"","text":"Heroes in development: Cast delay sound soundevent:Dynamo.Stomp.PreCast to none"},
+ {"id":"heroes-in-development-thumper-ability-2-m-strcastsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"thumper_ability_2","section_name":"thumper_ability_2","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.Stomp.Cast","unit":"","text":"Heroes in development: Cast sound soundevent:Dynamo.Stomp.Cast to none"},
+ {"id":"heroes-in-development-thumper-ability-2-m-strstompexplosionsound","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"thumper_ability_2","section_name":"thumper_ability_2","stat":"struct:m_strStompExplosionSound","label":"Stomp explosion sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.Stomp.Explode","new":"soundevent:","unit":"","text":"Heroes in development: Stomp explosion sound soundevent:Dynamo.Stomp.Explode to soundevent:"},
+ {"id":"kali-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Kali (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"kali-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Kali (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"npc-boss-tier1-npc-m-flbeamweaponwidth","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flBeamWeaponWidth","label":"Beam weapon width","raw_label":true,"kind":"changed","layer":"mechanic","old":6,"new":12,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier1 (NPC): Beam weapon width 6 to 12"},
+ {"id":"npc-shielded-sentry-npc-m-slasthitsound","group":"general","entity":"npc_units-npc_shielded_sentry","entity_name":"Npc shielded sentry (NPC)","section":"base","section_name":"","stat":"struct:m_sLastHitSound","label":"Last hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:LastHit.Default","unit":"","text":"Npc shielded sentry (NPC): Last hit sound none to soundevent:LastHit.Default"},
+ {"id":"opera-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Opera (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"opera-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Opera (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"other-abilities-blessed-tac-vest-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_antispiritvest","section_name":"Blessed Tac-Vest","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-witching-hour-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_barrage","section_name":"Witching Hour","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-potent-vapors-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_selfheal","section_name":"Potent Vapors","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-choking-incense-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_silencebomb","section_name":"Choking Incense","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-teargas-grenade-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_smokegrenade","section_name":"Teargas Grenade","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-grit-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_priest_stackingdefense","section_name":"Grit","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-citadel-ability-charged-tackle-m-chargeactivemodifier-m-sstartsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_charged_tackle","section_name":"citadel_ability_charged_tackle","stat":"struct:m_ChargeActiveModifier/m_sStartSound","label":"Charge active modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Sumo.ChargedTackle.Cast","new":"soundevent:","unit":"","text":"Other abilities: Charge active modifier: Start sound soundevent:Sumo.ChargedTackle.Cast to soundevent:"},
+ {"id":"other-abilities-citadel-ability-charged-tackle-m-chargepreparemodifier-m-sstartsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_charged_tackle","section_name":"citadel_ability_charged_tackle","stat":"struct:m_ChargePrepareModifier/m_sStartSound","label":"Charge prepare modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.ChargedTackle.Channel","new":"soundevent:","unit":"","text":"Other abilities: Charge prepare modifier: Start sound soundevent:Dynamo.ChargedTackle.Channel to soundevent:"},
+ {"id":"other-abilities-citadel-ability-charged-tackle-m-strhitconfirmationsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_charged_tackle","section_name":"citadel_ability_charged_tackle","stat":"struct:m_strHitConfirmationSound","label":"Hit confirmation sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.ChargedTackle.Impact","unit":"","text":"Other abilities: Hit confirmation sound soundevent:Dynamo.ChargedTackle.Impact to none"},
+ {"id":"other-abilities-citadel-ability-charged-tackle-m-strhitsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_charged_tackle","section_name":"citadel_ability_charged_tackle","stat":"struct:m_strHitSound","label":"Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Charge.HitEnemy","new":"soundevent:","unit":"","text":"Other abilities: Hit sound soundevent:Ability.Charge.HitEnemy to soundevent:"},
+ {"id":"other-abilities-static-charge-m-staticchargemodifier-m-strchargehit","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_static_charge_v2","section_name":"Static Charge","stat":"struct:m_StaticChargeModifier/m_strChargeHit","label":"Static charge modifier: Charge hit","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Other abilities: Static charge modifier: Charge hit none to soundevent:"},
+ {"id":"other-abilities-ira-domini-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_priest_crossbow","section_name":"Ira Domini","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"raven-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Raven (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"raven-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Raven (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"rutger-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Rutger (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"rutger-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Rutger (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"shield-guy-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Shield Guy (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"shield-guy-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Shield Guy (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"skyrunner-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Skyrunner (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"skyrunner-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Skyrunner (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"swan-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Swan (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"swan-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Swan (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"targetdummy-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"targetdummy-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"the-boss-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"The Boss (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"the-boss-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"The Boss (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"thumper-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Thumper (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"thumper-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Thumper (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"tokamak-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Tokamak (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"tokamak-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Tokamak (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"trapper-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Trapper (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"trapper-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Trapper (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"trooper-base-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper base (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"trooper-medic-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper medic (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"trooper-melee-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper melee (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"trooper-necro-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_necro","entity_name":"Trooper necro (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper necro (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"trooper-normal-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper normal (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"trooper-zipline-container-npc-m-jumpparticle","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_JumpParticle","label":"Jump particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/npc/npc_trooper_jump.vpcf","unit":"","text":"Trooper zipline container (NPC): Jump particle none to resource_name:particles/npc/npc_trooper_jump.vpcf"},
+ {"id":"vandal-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Vandal (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"vandal-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Vandal (in development): Item draft weights: Upgrade tech bleed 1 to none"},
+ {"id":"wrecker-in-development-m-mapitemdraftweights-upgrade-mystic-reverb","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_mystic_reverb","label":"Item draft weights: Upgrade mystic reverb","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Wrecker (in development): Item draft weights: Upgrade mystic reverb none to 1"},
+ {"id":"wrecker-in-development-m-mapitemdraftweights-upgrade-tech-bleed","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_tech_bleed","label":"Item draft weights: Upgrade tech bleed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Wrecker (in development): Item draft weights: Upgrade tech bleed 1 to none"}
  ]
 }

@@ -1,20 +1,68 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-07-5240",
  "build": 5240,
- "previous_build": 5234,
+ "previous_build": 5237,
  "date": "2024-10-07",
  "time": "2024-10-07T19:44:47Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "1f2a281d02dba19253a3cfdfdf0ec666d8b642ca",
-  "previous_commit": "6b32e004b3d544beba915b9f46b0945573fbf5e2",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6b32e004b3d5...1f2a281d02db"
+  "previous_commit": "c03637c5ea316a2d90a03c8111adf139984e6600",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c03637c5ea31...1f2a281d02db"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_wraith"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_cloaking_device_active": {
+   "name": "Shadow Weave",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "shadow-weave",
+   "icon": "/img/items/upgrade_cloaking_device_active.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 7,
   "buffs": 0,
   "nerfs": 2,
   "added": 0,
@@ -23,10 +71,57 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 1
+  "items": 1,
+  "values": 2,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a9a6dbd42a73342c04a6723eec3495ec19883405f768c095b2d584679ea36a80",
+  "generated": "2026-12-11T04:35:03Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "aed8a790afac32c48a259fa52b73b1ba8d836f1855da9638c3732aca0c2ac484",
+  "generated": "2026-12-11T04:35:04Z",
+  "headline": "Wraith's Card Trick loses spirit scaling, and Shadow Weave and neutral hulls also shrink",
+  "summary": "Wraith is the only hero with a direct change here: Card Trick's spirit damage scaling drops from 1.5 to 1.2, which weakens her spirit-built damage. The other changes are to Shadow Weave's ambush fire rate and to neutral NPC collision hulls, which are not hero-specific.",
+  "game_wide": "Neutral camp hull radii shrink by 67% to 78%, so jungle creeps have much smaller collision bodies, while Shadow Weave's ambush fire rate falls from 40% to 30%.",
+  "heroes": [
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 963,
+   "output": 1098
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_wraith"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.5,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.5 to 1.2"},
- {"id":"shadow-weave-ambushbonusfirerate","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AmbushBonusFireRate","label":"Ambush Fire Rate","kind":"changed","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Shadow Weave: Ambush Fire Rate 40% to 30%"}
+ {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.5,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.5 to 1.2"},
+ {"id":"shadow-weave-ambushbonusfirerate","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AmbushBonusFireRate","label":"Ambush Fire Rate","kind":"changed","layer":"value","old":40,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Shadow Weave: Ambush Fire Rate 40% to 30%"},
+ {"id":"neutral-trashbug-npc-m-flhullcapsuleradius","group":"general","entity":"npc_units-neutral_trashbug","entity_name":"Neutral trashbug (NPC)","section":"base","section_name":"","stat":"struct:m_flHullCapsuleRadius","label":"Hull capsule radius","raw_label":true,"kind":"changed","layer":"mechanic","old":90,"new":20,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trashbug (NPC): Hull capsule radius 90 to 20","ai_label":"Trashbug neutral collision hull radius"},
+ {"id":"neutral-trooper-normal-npc-m-flhullcapsuleradius","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flHullCapsuleRadius","label":"Hull capsule radius","raw_label":true,"kind":"changed","layer":"mechanic","old":90,"new":30,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper normal (NPC): Hull capsule radius 90 to 30","ai_label":"Trooper neutral collision hull radius"},
+ {"id":"neutral-trooper-weak-npc-m-flhullcapsuleradius","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flHullCapsuleRadius","label":"Hull capsule radius","raw_label":true,"kind":"changed","layer":"mechanic","old":90,"new":20,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper weak (NPC): Hull capsule radius 90 to 20","ai_label":"Weak trooper neutral collision hull radius"},
+ {"id":"neutral-whack-a-ghost-npc-m-flhullcapsuleradius","group":"general","entity":"npc_units-neutral_whack_a_ghost","entity_name":"Neutral whack a ghost (NPC)","section":"base","section_name":"","stat":"struct:m_flHullCapsuleRadius","label":"Hull capsule radius","raw_label":true,"kind":"changed","layer":"mechanic","old":90,"new":30,"unit":"","trend":"down","notes":"no_notes","text":"Neutral whack a ghost (NPC): Hull capsule radius 90 to 30","ai_label":"Whack-a-ghost neutral collision hull radius"},
+ {"id":"npc-super-neutral-herotest-npc-m-flhullcapsuleradius","group":"general","entity":"npc_units-npc_super_neutral_herotest","entity_name":"Npc super neutral herotest (NPC)","section":"base","section_name":"","stat":"struct:m_flHullCapsuleRadius","label":"Hull capsule radius","raw_label":true,"kind":"changed","layer":"mechanic","old":90,"new":20,"unit":"","trend":"down","notes":"no_notes","text":"Npc super neutral herotest (NPC): Hull capsule radius 90 to 20","ai_label":"Super neutral test NPC collision hull radius"}
  ]
 }

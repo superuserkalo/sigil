@@ -1,0 +1,139 @@
+{
+ "schema": 2,
+ "id": "2026-02-24-6338",
+ "build": 6338,
+ "previous_build": 6336,
+ "date": "2026-02-24",
+ "time": "2026-02-24T21:07:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2a763af826ad935ee2bc49850548d7bd7b928ca9",
+  "previous_commit": "5b3673eb8c9c86618dac48559122a5de5cd14d14",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5b3673eb8c9c...2a763af826ad"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "upgrade_unstoppable": {
+   "name": "Unstoppable",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "unstoppable",
+   "icon": "/img/items/upgrade_unstoppable.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_werewolf_frenzy": {
+   "name": "Go For The Throat",
+   "icon": "/img/abilities/ability_werewolf_frenzy.webp"
+  },
+  "citadel_ability_bull_heal": {
+   "name": "Siphon Life",
+   "hero": "hero_atlas",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_bull_heal.webp"
+  },
+  "citadel_weapon_werewolf_claws": {
+   "name": "Lycan Claws",
+   "icon": "/img/abilities/citadel_weapon_werewolf_claws.webp"
+  },
+  "citadel_weapon_werewolf_rifle": {
+   "name": "Weapon",
+   "hero": "hero_werewolf",
+   "icon": "/img/abilities/citadel_weapon_werewolf_rifle.webp"
+  }
+ },
+ "counts": {
+  "changes": 16,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 14,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"abrams-siphon-life-m-auramodifier-m-bishidden","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"struct:m_AuraModifier/m_bIsHidden","label":"Aura modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":false,"new":true,"unit":"","text":"Abrams, Siphon Life: Aura modifier: Is hidden no to yes"},
+ {"id":"graves-borrowed-decree-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityprop","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1","raw_label":true,"kind":"changed","layer":"internal","old":"important property AbilityDuration","unit":"","text":"Graves, Borrowed Decree: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1 important property AbilityDuration to none"},
+ {"id":"graves-borrowed-decree-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproper","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=SummonFrequency]","label":"Ability tooltip details: Ability info sections 1: Basic properties: SummonFrequency","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Graves, Borrowed Decree: Ability tooltip details: Ability info sections 1: Basic properties: SummonFrequency"},
+ {"id":"graves-borrowed-decree-m-abilitytooltipdetails-m-vecabilityinfosections-1-m-vecbasicproper","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[1]/m_vecBasicProperties/[=SummonFrequency]","label":"Ability tooltip details: Ability info sections 2: Basic properties: SummonFrequency","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Graves, Borrowed Decree: Ability tooltip details: Ability info sections 2: Basic properties: SummonFrequency"},
+ {"id":"silver-weapon-m-customcrosshairsettings-m-flbasespread","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"struct:m_CustomCrosshairSettings/m_flBaseSpread","label":"Custom crosshair settings: Base spread","raw_label":true,"kind":"changed","layer":"internal","new":1.7,"unit":"","text":"Silver, Weapon: Custom crosshair settings: Base spread none to 1.7"},
+ {"id":"silver-weapon-m-customcrosshairsettings-m-ndotoutlinegap","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"struct:m_CustomCrosshairSettings/m_nDotOutlineGap","label":"Custom crosshair settings: Dot outline gap","raw_label":true,"kind":"changed","layer":"internal","old":7,"new":0,"unit":"","text":"Silver, Weapon: Custom crosshair settings: Dot outline gap 7 to 0"},
+ {"id":"the-doorman-hotel-guest-m-hotelmodifier-m-strsmalliconcssclass","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_HotelModifier/m_strSmallIconCssClass","label":"Hotel modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"ability_doorman_hotel","unit":"","text":"The Doorman, Hotel Guest: Hotel modifier: Small icon css class none to ability_doorman_hotel"},
+ {"id":"the-doorman-hotel-guest-m-hudpanel","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"The Doorman, Hotel Guest: Hud panel none to block of 1 value"},
+ {"id":"the-doorman-hotel-guest-m-hudsharedstyle","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_doorman.vcss","unit":"","text":"The Doorman, Hotel Guest: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_doorman.vcss"},
+ {"id":"unstoppable-m-buffmodifier-m-layout","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_Layout","label":"Buff modifier: Layout","raw_label":true,"kind":"changed","layer":"internal","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Unstoppable: Buff modifier: Layout none to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"unstoppable-m-buffmodifier-m-breversehudprogressbar","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_bReverseHudProgressBar","label":"Buff modifier: Reverse hud progress bar","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Unstoppable: Buff modifier: Reverse hud progress bar none to yes"},
+ {"id":"unstoppable-m-buffmodifier-m-strsmalliconcssclass","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_strSmallIconCssClass","label":"Buff modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","old":"unstoppable","new":"upgrade_self_buff_modifier","unit":"","text":"Unstoppable: Buff modifier: Small icon css class unstoppable to upgrade_self_buff_modifier"},
+ {"id":"unstoppable-m-buffmodifier-m-style","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_Style","label":"Buff modifier: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Unstoppable: Buff modifier: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"unstoppable-m-hudsharedstyle","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Unstoppable: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"other-abilities-go-for-the-throat-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_werewolf_frenzy","section_name":"Go For The Throat","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Behaviour flag: use lag compensation for unit targeting off to on"},
+ {"id":"other-abilities-lycan-claws-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compen","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_werewolf_claws","section_name":"Lycan Claws","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Behaviour flag: use lag compensation for unit targeting off to on"}
+ ]
+}

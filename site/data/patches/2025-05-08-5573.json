@@ -1,0 +1,87 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5573",
+ "build": 5573,
+ "previous_build": 5571,
+ "date": "2025-05-08",
+ "time": "2025-05-09T02:01:25Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a9a0c570160dff9e678ff37c920d0b034ec8f5a0",
+  "previous_commit": "790dc675584d81f8d06cfc18de2f3b4bd717249f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/790dc675584d...a9a0c570160d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_healbuff": {
+   "name": "Healing Tempo",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "healing-tempo",
+   "icon": "/img/items/upgrade_healbuff.webp"
+  },
+  "upgrade_non_player_bonus_sacrifice": {
+   "name": "Cultist Sacrifice",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "cultist-sacrifice",
+   "icon": "/img/items/upgrade_non_player_bonus_sacrifice.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2,
+  "values": 0,
+  "mechanic": 8,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bd301e0b80c4f3a60713bccd26aca89daf52035324536849a92508ff6c292174",
+  "generated": "2026-12-11T04:33:59Z",
+  "count": 8
+ },
+ "changes": [
+ {"id":"cultist-sacrifice-m-mapabilityproperties-techradiusmultiplier-m-eapplyfilter","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRadiusMultiplier/m_eApplyFilter","label":"Ability properties: Tech radius multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Ability properties: Tech radius multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Cultist Sacrifice weapon: tech radius bonus apply condition"},
+ {"id":"cultist-sacrifice-m-mapabilityproperties-techradiusmultiplier-m-estatsusageflags","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRadiusMultiplier/m_eStatsUsageFlags","label":"Ability properties: Tech radius multiplier: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","new":"ConditionallyApplied","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Ability properties: Tech radius multiplier: Stats usage flags  to ConditionallyApplied","ai_label":"Cultist Sacrifice weapon: tech radius bonus usage flags"},
+ {"id":"cultist-sacrifice-m-mapabilityproperties-techrangemultiplier-m-eapplyfilter","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRangeMultiplier/m_eApplyFilter","label":"Ability properties: Tech range multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Ability properties: Tech range multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Cultist Sacrifice weapon: tech range bonus apply condition"},
+ {"id":"cultist-sacrifice-m-mapabilityproperties-techrangemultiplier-m-estatsusageflags","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRangeMultiplier/m_eStatsUsageFlags","label":"Ability properties: Tech range multiplier: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","new":"ConditionallyApplied","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Ability properties: Tech range multiplier: Stats usage flags  to ConditionallyApplied","ai_label":"Cultist Sacrifice weapon: tech range bonus usage flags"},
+ {"id":"cultist-sacrifice-m-buffmodifier-m-nattributes","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_BuffModifier/m_nAttributes","label":"Buff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","new":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Buff modifier: Attributes MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"Cultist Sacrifice weapon: buff modifier attributes"},
+ {"id":"cultist-sacrifice-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname-tec","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechRangeMultiplier]","label":"Buff modifier: Auto register modifier value from ability property name: TechRangeMultiplier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Cultist Sacrifice: Buff modifier: Auto register modifier value from ability property name: TechRangeMultiplier","ai_label":"Cultist Sacrifice weapon: buff linked to tech range bonus value"},
+ {"id":"healing-tempo-m-mapabilityproperties-bonushealthregen-m-eprovidedpropertytype","group":"items","entity":"upgrade_healbuff","entity_name":"Healing Tempo","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_eProvidedPropertyType","label":"Ability properties: Bonus health regen: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_HEALTH_MAX","new":"MODIFIER_VALUE_HEALTH_REGEN_PER_SECOND","unit":"","notes":"no_notes","text":"Healing Tempo: Ability properties: Bonus health regen: Provided property type MODIFIER_VALUE_HEALTH_MAX to MODIFIER_VALUE_HEALTH_REGEN_PER_SECOND","ai_label":"Healing Tempo: bonus health regen stat type"},
+ {"id":"healing-tempo-m-mapabilityproperties-bonushealthregen-m-estatsusageflags","group":"items","entity":"upgrade_healbuff","entity_name":"Healing Tempo","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_eStatsUsageFlags","label":"Ability properties: Bonus health regen: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"","unit":"","notes":"no_notes","text":"Healing Tempo: Ability properties: Bonus health regen: Stats usage flags none to ","ai_label":"Healing Tempo: bonus health regen usage flags"},
+ {"id":"healing-tempo-m-mapabilityproperties-bonushealthregen-m-strcssclass","group":"items","entity":"upgrade_healbuff","entity_name":"Healing Tempo","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_strCSSClass","label":"Ability properties: Bonus health regen: Css class","raw_label":true,"kind":"changed","layer":"internal","old":"health","new":"healing","unit":"","text":"Healing Tempo: Ability properties: Bonus health regen: Css class health to healing"},
+ {"id":"healing-tempo-m-mapabilityproperties-bonushealthregen-m-edisplaytype","group":"items","entity":"upgrade_healbuff","entity_name":"Healing Tempo","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_eDisplayType","label":"Ability properties: Bonus health regen: Display type","raw_label":true,"kind":"changed","layer":"internal","old":"EMaxHealth","new":"EBaseHealthRegen","unit":"","text":"Healing Tempo: Ability properties: Bonus health regen: Display type EMaxHealth to EBaseHealthRegen"}
+ ]
+}

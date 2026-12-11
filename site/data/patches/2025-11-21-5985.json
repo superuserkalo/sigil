@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-11-21-5985",
+ "build": 5985,
+ "previous_build": 5984,
+ "date": "2025-11-21",
+ "time": "2025-11-22T00:08:32Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0a17a7d9ab367905410804cef7893e63656680d9",
+  "previous_commit": "3bbd5e3b579ce8362d76d12e207060c45029251d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3bbd5e3b579c...0a17a7d9ab36"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_punkgoat_slide": {
+   "name": "ability_punkgoat_slide",
+   "hero": "hero_punkgoat"
+  },
+  "citadel_ability_slide": {
+   "name": "citadel_ability_slide"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"billy-ability-punkgoat-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-flapproac","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_slide","section_name":"ability_punkgoat_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_flApproachTarget","label":"M camera sequence start sliding: Fov operations 1: Approach target","raw_label":true,"kind":"changed","layer":"internal","old":85,"new":95,"unit":"","text":"Billy, ability_punkgoat_slide: M camera sequence start sliding: Fov operations 1: Approach target 85 to 95"},
+ {"id":"all-heroes-citadel-ability-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-flapp","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_slide","section_name":"citadel_ability_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_flApproachTarget","label":"M camera sequence start sliding: Fov operations 1: Approach target","raw_label":true,"kind":"changed","layer":"internal","old":85,"new":95,"unit":"","text":"All heroes, citadel_ability_slide: M camera sequence start sliding: Fov operations 1: Approach target 85 to 95"}
+ ]
+}

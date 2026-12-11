@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-16-6790",
  "build": 6790,
  "previous_build": 6785,
@@ -8,24 +8,341 @@
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "9b616d3093a7f3e25e852ec93c9b818c5d2c94ed",
-  "previous_commit": "c9e648071661aaaa794507bb304cf52679eb2a10",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c9e648071661...9b616d3093a7"
+  "previous_commit": "4e0f960a9d175b18757ac607c04e70f15dabe7e3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4e0f960a9d17...9b616d3093a7"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Paint the Town",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846651706683085",
+  "posted": "2026-10-16T21:00:07Z",
+  "gid": "1846651706683085"
+ },
+ "notes": {
+  "title": "Paint the Town",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846651706683085",
+  "posted": "2026-10-16T21:00:07Z",
+  "gid": "1846651706683085",
+  "lines": [
+   "Brush in hand, Violet approaches the ritual with the same precision she does her art, wielding Living Ink that both empowers her bullets, and draws mere inspiration into reality. When entering Flow State, her ink glides easily, weaving towards danger to deal damage, or away from it to make a quick getaway. By creating a Still Life Violet can truly capture her enemies' likeness to stunning results. And with Abstract Landscape she surrounds herself and those nearby with her biggest and most ambitious piece yet, leaving onlookers completely speechless. - \"I worked too hard to get here, I can't stop now.\"",
+   "Violet is available in-game now! Which means that our final hero - Nurse Harrow - will be joining us Next Tuesday October 20th at 2pm PDT. We want to thank everyone for participating in voting once again, and we'll see you next week for the culmination of our City Never Sleeps update. Have a good weekend!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_deadpack"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_chessmaster",
+   "hero_familiar"
+  ],
+  "added": [
+   "hero_artist"
+  ],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_headhunter": {
+   "name": "Headhunter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "headhunter",
+   "icon": "/img/items/upgrade_headhunter.webp"
+  },
+  "upgrade_medic_bullets": {
+   "name": "Restorative Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "restorative-shot",
+   "icon": "/img/items/upgrade_medic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "ability_artist_bamboogrove": {
+   "name": "Abstract Landscape",
+   "hero": "hero_artist",
+   "slot": 4,
+   "icon": "/img/abilities/ability_artist_bamboogrove.webp"
+  },
+  "ability_artist_bamboogrove_trigger": {
+   "name": "ability_artist_bamboogrove_trigger",
+   "icon": "/img/abilities/ability_artist_bamboogrove_trigger.webp"
+  },
+  "ability_artist_homingbrush": {
+   "name": "Living Ink",
+   "hero": "hero_artist",
+   "slot": 1,
+   "icon": "/img/abilities/ability_artist_homingbrush.webp"
+  },
+  "ability_artist_pullbrush": {
+   "name": "Living Ink"
+  },
+  "ability_artist_rollingprojectile": {
+   "name": "Flow State",
+   "hero": "hero_artist",
+   "slot": 2,
+   "icon": "/img/abilities/ability_artist_rollingprojectile.webp"
+  },
+  "ability_artist_rollingprojectile_trigger": {
+   "name": "ability_artist_rollingprojectile_trigger",
+   "icon": "/img/abilities/ability_artist_rollingprojectile_trigger.webp"
+  },
+  "ability_artist_tether": {
+   "name": "Still Life",
+   "hero": "hero_artist",
+   "slot": 3,
+   "icon": "/img/abilities/ability_artist_tether.webp"
+  },
+  "ability_chessmaster_knightbuff": {
+   "name": "Kingside Knight",
+   "hero": "hero_chessmaster",
+   "slot": 2,
+   "icon": "/img/abilities/ability_chessmaster_knightbuff.webp"
+  },
+  "ability_chessmaster_knightbuff_trigger": {
+   "name": "Move King",
+   "icon": "/img/abilities/ability_chessmaster_knightbuff_trigger.webp"
+  },
+  "ability_chessmaster_movechesspiece": {
+   "name": "Move Piece",
+   "icon": "/img/abilities/ability_chessmaster_movechesspiece.webp"
+  },
+  "ability_deadpack_ultimate": {
+   "name": "Close The Deal",
+   "hero": "hero_deadpack",
+   "slot": 4,
+   "icon": "/img/abilities/ability_deadpack_ultimate.webp"
+  },
+  "ability_familiar_helpinghands": {
+   "name": "Lil Helpers",
+   "hero": "hero_familiar",
+   "slot": 3,
+   "icon": "/img/abilities/ability_familiar_helpinghands.webp"
+  },
+  "ability_melee_artist": {
+   "name": "Melee",
+   "hero": "hero_artist",
+   "icon": "/img/abilities/ability_melee_artist.webp"
+  },
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  },
+  "citadel_weapon_artist_projectile": {
+   "name": "citadel_weapon_artist_projectile",
+   "icon": "/img/abilities/citadel_weapon_artist_projectile.webp"
+  },
+  "citadel_weapon_artist_set": {
+   "name": "Weapon",
+   "hero": "hero_artist",
+   "icon": "/img/abilities/citadel_weapon_artist_set.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 58,
   "buffs": 0,
   "nerfs": 0,
-  "added": 1,
-  "removed": 0,
+  "added": 21,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 5,
+  "items": 2,
+  "values": 6,
+  "mechanic": 36,
+  "internal": 16,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "86fd952fead045c60d01ab9d331d9f8e8364ade52c83835bf040bd7ac58b4125",
+  "generated": "2026-12-11T04:30:56Z",
+  "count": 25
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "25f650e5631ed82de8e8ee46208d1f1eb4a18fe6615f99f0da89146e5eac4924",
+  "generated": "2026-12-11T04:43:15Z",
+  "headline": "Violet joins as a new hero; Nurse Harrow's bullet damage growth drops 20%; Danny's Close The Deal becomes unpurgeable",
+  "summary": "Violet arrives as a new hero, with no earlier numbers to compare against, so her real strength will show only once play data builds up. The clearest balance change is Nurse Harrow's base bullet damage per level falling from 0.5318 to 0.4254, a 20% cut to a stat that compounds as she levels, though she is still in development. Items (Headhunter, Restorative Shot) also changed, but they are not hero-specific and are not scored here.",
+  "game_wide": "No game-wide stat lines this update; the broader effects come from Move Piece's new bishop modifier and cooldown behavior, plus the new map objects, which do not change any hero's numbers.",
+  "heroes": [
+   {
+    "id": "hero_deadpack",
+    "hero": "Deadman Danny",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Close The Deal's auto-cast and target modifiers can no longer be purged, so enemy cleanses cannot strip the ability's effects."
+   },
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Adds an infest owner watcher modifier to Lil Helpers with no listed numbers. Its effect on the familiars is unclear from the data."
+   },
+   {
+    "id": "hero_chessmaster",
+    "hero": "Solomon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_artist",
+    "hero": "Violet",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown",
+    "why": "Brand-new hero with a full new kit and no prior numbers, so her power level is untested. Judge her after the first stats come in."
+   }
+  ],
+  "tokens": {
+   "input": 1811,
+   "output": 2496
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_chessmaster",
+   "hero_deadpack",
+   "hero_familiar"
+  ],
+  "added": [
+   "hero_artist"
+  ],
+  "removed": []
  },
  "changes": [
- {"id":"violet-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Violet: New hero"}
+ {"id":"deadman-danny-close-the-deal-m-autocastdelaymodifier-m-nattributes","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_AutoCastDelayModifier/m_nAttributes","label":"Auto cast delay modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Deadman Danny, Close The Deal: Auto cast delay modifier: Attributes none to MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"Deadman Danny auto-cast delay modifier flags"},
+ {"id":"deadman-danny-close-the-deal-m-targetmodifier-m-nattributes","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_TargetModifier/m_nAttributes","label":"Target modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Deadman Danny, Close The Deal: Target modifier: Attributes none to MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"Deadman Danny target modifier flags"},
+ {"id":"ivy-air-drop-m-grabmodifier-m-strbomblaunchsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_GrabModifier/m_strBombLaunchSound","label":"Grab modifier: Bomb launch sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Ivy.AirDrop.Bomb.Launch","unit":"","text":"Ivy, Air Drop: Grab modifier: Bomb launch sound none to soundevent:Ivy.AirDrop.Bomb.Launch"},
+ {"id":"rem-lil-helpers-m-infestownerwatchermodifier","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"struct:m_InfestOwnerWatcherModifier","label":"New modifier: familiar infest owner watcher (infest owner watcher modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rem, Lil Helpers: New modifier: familiar infest owner watcher (infest owner watcher modifier)","ai_label":"Rem infest owner watcher modifier (new)"},
+ {"id":"solomon-kingside-knight-m-mapdependentabilities-ability-chessmaster-knightbuff-trigger","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_knightbuff","section_name":"Kingside Knight","stat":"struct:m_mapDependentAbilities/ability_chessmaster_knightbuff_trigger","label":"Dependent abilities: Ability chessmaster knightbuff trigger","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 0 values","unit":"","notes":"no_notes","text":"Solomon, Kingside Knight: Dependent abilities: Ability chessmaster knightbuff trigger none to block of 0 values","ai_label":"Solomon dependent abilities: knight buff trigger"},
+ {"id":"solomon-kingside-knight-m-buffmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_knightbuff","section_name":"Kingside Knight","stat":"struct:m_BuffModifier/m_eHudDisplayLocation","label":"Buff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_CENTER","unit":"","text":"Solomon, Kingside Knight: Buff modifier: Hud display location none to DISPLAY_HUD_CENTER"},
+ {"id":"solomon-kingside-knight-m-buffmodifier-m-bishidden","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_knightbuff","section_name":"Kingside Knight","stat":"struct:m_BuffModifier/m_bIsHidden","label":"Buff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Solomon, Kingside Knight: Buff modifier: Is hidden yes to no"},
+ {"id":"solomon-kingside-knight-m-hudsharedstyle","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_knightbuff","section_name":"Kingside Knight","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_chessmaster.vcss","unit":"","text":"Solomon, Kingside Knight: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_chessmaster.vcss"},
+ {"id":"violet-abstract-landscape-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_artist_bamboogrove","section_name":"Abstract Landscape","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Abstract Landscape: New ability"},
+ {"id":"violet-living-ink-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_artist_homingbrush","section_name":"Living Ink","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Living Ink: New ability"},
+ {"id":"violet-flow-state-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_artist_rollingprojectile","section_name":"Flow State","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Flow State: New ability"},
+ {"id":"violet-still-life-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_artist_tether","section_name":"Still Life","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Still Life: New ability"},
+ {"id":"violet-melee-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_melee_artist","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Melee: New ability"},
+ {"id":"violet-weapon-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"citadel_weapon_artist_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Weapon: New ability"},
+ {"id":"violet-added","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Violet: New hero"},
+ {"id":"headhunter-m-autointrinsicmodifiers-modifier-headhunter-watcher-m-bproconfriendlybullethit","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_headhunter_watcher]/m_bProcOnFriendlyBulletHits","label":"Auto intrinsic modifiers: headhunter watcher: Proc on friendly bullet hits","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Headhunter: Auto intrinsic modifiers: headhunter watcher: Proc on friendly bullet hits none to yes","ai_label":"Headhunter watcher: proc on friendly bullet hits"},
+ {"id":"restorative-shot-m-nabilitytargettypes","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY","new":"CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_HERO_FRIENDLY","unit":"","notes":"no_notes","text":"Restorative Shot: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY to CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_HERO_FRIENDLY","ai_label":"Restorative Shot ability target types"},
+ {"id":"artist-strokeblocker-npc-entry","group":"general","entity":"npc_units-citadel_artist_strokeblocker","entity_name":"Artist strokeblocker (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Artist strokeblocker (NPC): New entry","ai_label":"Artist strokeblocker NPC (new)"},
+ {"id":"breakable-prop-tough-crate-hideout-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_tough_crate_hideout","entity_name":"Breakable prop tough crate hideout (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop tough crate hideout (map object): New entry","ai_label":"Tough crate hideout breakable prop (new)"},
+ {"id":"nurse-harrow-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage","group":"general","entity":"hero_nurse","entity_name":"Nurse Harrow (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.53176,"new":0.42541,"unit":"","trend":"down","notes":"no_notes","text":"Nurse Harrow (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.5318 to 0.4254","ai_label":"Nurse Harrow base bullet damage gained per level"},
+ {"id":"other-abilities-ability-artist-bamboogrove-trigger-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_artist_bamboogrove_trigger","section_name":"ability_artist_bamboogrove_trigger","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-living-ink-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_artist_pullbrush","section_name":"Living Ink","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-ability-artist-rollingprojectile-trigger-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_artist_rollingprojectile_trigger","section_name":"ability_artist_rollingprojectile_trigger","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-move-king-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_knightbuff_trigger","section_name":"Move King","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-move-piece-damage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":40,"unit":"","notes":"no_notes","text":"Other abilities: Damage 40 to none"},
+ {"id":"other-abilities-move-piece-hitboxactiveduration","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"prop:HitboxActiveDuration","label":"Hitbox active duration","kind":"changed","layer":"value","old":1,"unit":"","notes":"no_notes","text":"Other abilities: Hitbox active duration 1 to none"},
+ {"id":"other-abilities-move-piece-tossbackspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"prop:TossBackSpeed","label":"Toss back speed","kind":"changed","layer":"value","old":450,"unit":"","notes":"no_notes","text":"Other abilities: Toss back speed 450 to none"},
+ {"id":"other-abilities-move-piece-tossupduration","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"prop:TossUpDuration","label":"Toss up duration","kind":"changed","layer":"value","old":0.4,"unit":"","notes":"no_notes","text":"Other abilities: Toss up duration 0.4 to none"},
+ {"id":"other-abilities-move-piece-tossupspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"prop:TossUpSpeed","label":"Toss up speed","kind":"changed","layer":"value","old":300,"unit":"","notes":"no_notes","text":"Other abilities: Toss up speed 300 to none"},
+ {"id":"other-abilities-move-piece-m-ballowselftarget","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_bAllowSelfTarget","label":"Allow self target","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Other abilities: Allow self target none to no","ai_label":"Move Piece: allow self target"},
+ {"id":"other-abilities-move-piece-m-bapplymovecooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_bApplyMoveCooldown","label":"Apply move cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Other abilities: Apply move cooldown none to yes","ai_label":"Move Piece: apply move cooldown"},
+ {"id":"other-abilities-move-piece-m-bmoveallfixeddistance","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_bMoveAllFixedDistance","label":"Move all fixed distance","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Other abilities: Move all fixed distance no to none","ai_label":"Move Piece: move all fixed distance (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-class","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/_class","label":"Move king modifier: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"modifier_movechesspiece","unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Class modifier_movechesspiece to none","ai_label":"Move Piece king move modifier class (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-nenabledstatemask","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_nEnabledStateMask","label":"Move king modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_DO_NOT_DRAW_MODEL","unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Enabled state mask MODIFIER_STATE_DO_NOT_DRAW_MODEL to none","ai_label":"Move Piece king move modifier enabled state mask (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-bimmuneduringmove","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_bImmuneDuringMove","label":"Move king modifier: Immune during move","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Immune during move yes to none","ai_label":"Move Piece king move modifier immune during move (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-bmoveonrighttriangle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_bMoveOnRightTriangle","label":"Move king modifier: Move on right triangle","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Move on right triangle no to none","ai_label":"Move Piece king move modifier right triangle movement (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-movementcurve","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_MovementCurve","label":"Move king modifier: Movement curve","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 4 values","unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Movement curve block of 4 values to none","ai_label":"Move Piece king move modifier movement curve (removed)"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-verticaloffsetcurve","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_VerticalOffsetCurve","label":"Move king modifier: Vertical offset curve","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 4 values","unit":"","notes":"no_notes","text":"Other abilities: Move king modifier: Vertical offset curve block of 4 values to none","ai_label":"Move Piece king move modifier vertical offset curve (removed)"},
+ {"id":"other-abilities-move-piece-m-movebishopmodifier","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveBishopModifier","label":"New modifier: move (move bishop modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New modifier: move (move bishop modifier)","ai_label":"Move Piece bishop move modifier (new)"},
+ {"id":"other-abilities-move-piece-m-movemodifier","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveModifier","label":"Removed modifier: move (move modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Removed modifier: move (move modifier)","ai_label":"Move Piece base move modifier (removed)"},
+ {"id":"other-abilities-move-piece-m-abilitytooltipdetails-m-vecabilityinfosections-0","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]","label":"Ability tooltip details: Ability info sections 1","raw_label":true,"kind":"changed","layer":"internal","old":"block of 2 values","unit":"","text":"Other abilities: Ability tooltip details: Ability info sections 1 block of 2 values to none"},
+ {"id":"other-abilities-move-piece-m-choveroutlinecolor-0","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_cHoverOutlineColor/[0]","label":"M c hover outline color 1","raw_label":true,"kind":"changed","layer":"internal","old":0,"new":119,"unit":"","text":"Other abilities: M c hover outline color 1 0 to 119"},
+ {"id":"other-abilities-move-piece-m-choveroutlinecolor-1","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_cHoverOutlineColor/[1]","label":"M c hover outline color 2","raw_label":true,"kind":"changed","layer":"internal","old":234,"new":208,"unit":"","text":"Other abilities: M c hover outline color 2 234 to 208"},
+ {"id":"other-abilities-move-piece-m-choveroutlinecolor-2","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_cHoverOutlineColor/[2]","label":"M c hover outline color 3","raw_label":true,"kind":"changed","layer":"internal","old":234,"new":170,"unit":"","text":"Other abilities: M c hover outline color 3 234 to 170"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-sambientloopingsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_sAmbientLoopingSound","label":"Move king modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Chessmaster.King.Move.Lp","unit":"","text":"Other abilities: Move king modifier: Ambient looping sound soundevent:Chessmaster.King.Move.Lp to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-sexpiredsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_sExpiredSound","label":"Move king modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Chessmaster.King.Move.End","unit":"","text":"Other abilities: Move king modifier: Expired sound soundevent:Chessmaster.King.Move.End to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-ehuddisplaylocation","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_eHudDisplayLocation","label":"Move king modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","old":"DISPLAY_HUD_CENTER","unit":"","text":"Other abilities: Move king modifier: Hud display location DISPLAY_HUD_CENTER to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-bishidden","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_bIsHidden","label":"Move king modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Other abilities: Move king modifier: Is hidden no to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-slocalizationname","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_sLocalizationName","label":"Move king modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"MODIFIER_STATE_INVULNERABLE","unit":"","text":"Other abilities: Move king modifier: Localization name MODIFIER_STATE_INVULNERABLE to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-camerasequencecreated","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_cameraSequenceCreated","label":"Move king modifier: M camera sequence created","raw_label":true,"kind":"changed","layer":"internal","old":"block of 3 values","unit":"","text":"Other abilities: Move king modifier: M camera sequence created block of 3 values to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-pathparticle","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_PathParticle","label":"Move king modifier: Path particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/chessmaster/chessmaster_move_king.vpcf","unit":"","text":"Other abilities: Move king modifier: Path particle resource_name:particles/abilities/chessmaster/chessmaster_move_king.vpcf to none"},
+ {"id":"other-abilities-move-piece-m-movekingmodifier-m-sstartsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"struct:m_MoveKingModifier/m_sStartSound","label":"Move king modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Other abilities: Move king modifier: Start sound soundevent: to none"},
+ {"id":"other-abilities-citadel-weapon-artist-projectile-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_artist_projectile","section_name":"citadel_weapon_artist_projectile","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"pickup-artist-drawing-assassin-map-object-entry","group":"general","entity":"misc-pickup_artist_drawing_assassin","entity_name":"Pickup artist drawing assassin (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup artist drawing assassin (map object): New entry","ai_label":"Pickup artist drawing assassin map object (new)"},
+ {"id":"pickup-artist-drawing-base-map-object-entry","group":"general","entity":"misc-pickup_artist_drawing_base","entity_name":"Pickup artist drawing base (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup artist drawing base (map object): New entry","ai_label":"Pickup artist drawing base map object (new)"},
+ {"id":"pickup-artist-drawing-brawler-map-object-entry","group":"general","entity":"misc-pickup_artist_drawing_brawler","entity_name":"Pickup artist drawing brawler (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup artist drawing brawler (map object): New entry","ai_label":"Pickup artist drawing brawler map object (new)"},
+ {"id":"pickup-artist-drawing-marksman-map-object-entry","group":"general","entity":"misc-pickup_artist_drawing_marksman","entity_name":"Pickup artist drawing marksman (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup artist drawing marksman (map object): New entry","ai_label":"Pickup artist drawing marksman map object (new)"},
+ {"id":"pickup-artist-drawing-mystic-map-object-entry","group":"general","entity":"misc-pickup_artist_drawing_mystic","entity_name":"Pickup artist drawing mystic (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pickup artist drawing mystic (map object): New entry","ai_label":"Pickup artist drawing mystic map object (new)"}
  ]
 }

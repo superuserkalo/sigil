@@ -1,20 +1,88 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-30-5231",
  "build": 5231,
- "previous_build": 5224,
+ "previous_build": 5226,
  "date": "2024-09-30",
  "time": "2024-10-01T00:20:14Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "5ab92a93f10597df816c428f4c8c4bca97a68053",
-  "previous_commit": "2a326bdc5b9003a5a95a25160babf6ee2f852705",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a326bdc5b90...5ab92a93f105"
+  "previous_commit": "7191357af9be1c6f0696c260b2a72a21cd31a42a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7191357af9be...5ab92a93f105"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_tengu"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_phantom_strike": {
+   "name": "Phantom Strike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "phantom-strike",
+   "icon": "/img/items/upgrade_phantom_strike.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_warp_stone": {
+   "name": "Warp Stone",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "warp-stone",
+   "icon": "/img/items/upgrade_warp_stone.webp"
+  }
+ },
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "citadel_ability_tengu_urn": {
+   "name": "Kudzu Bomb",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 8,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,10 +91,59 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 1
+  "items": 3,
+  "values": 1,
+  "mechanic": 7,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "079cfa3a0184da1155de19f7aaae63349529b88fbfaf9791f8ac1795b729a869",
+  "generated": "2026-12-11T04:35:06Z",
+  "count": 6
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "01e00e0c6eeb6f6f04cb18c3127cba2a959dfd33c3e5ea662b40a1d9b021eefc",
+  "generated": "2026-12-11T04:39:12Z",
+  "headline": "Ivy's Kudzu Bomb arc drops; idol carriers lose teleporters; Warp Stone and Phantom Strike mobility shifts",
+  "summary": "The only hero-specific change is Ivy's Kudzu Bomb, whose height falls from 3 to 2, making it a flatter throw that clears less cover. The item and objective changes are not tied to a hero: Warp Stone loses its velocity boost, Phantom Strike gains one, and Ethereal Shift is no longer channelled. Carrying the Golden Idol now also disables teleporters.",
+  "game_wide": "Holding the Golden Idol or picking it up now disables teleporters, which changes how idol carriers can escape, while Warp Stone's dash is removed and Phantom Strike gains a dash component.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Kudzu Bomb height cut from 3 to 2 gives a flatter arc, so it clears less cover and loses some of its lob utility."
+   }
+  ],
+  "tokens": {
+   "input": 1200,
+   "output": 1574
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-kudzu-bomb-height","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"prop:Height","label":"Height","kind":"changed","old":3,"new":2,"unit":"","notes":"no_notes","text":"Ivy, Kudzu Bomb: Height 3 to 2"},
- {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"}
+ {"id":"ivy-kudzu-bomb-height","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"prop:Height","label":"Height","kind":"changed","layer":"value","old":3,"new":2,"unit":"","notes":"no_notes","text":"Ivy, Kudzu Bomb: Height 3 to 2"},
+ {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"},
+ {"id":"phantom-strike-m-flvelocityscale","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_flVelocityScale","label":"Velocity scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":0.5,"unit":"","notes":"no_notes","text":"Phantom Strike: Velocity scale 0 to 0.5","ai_label":"Phantom Strike velocity scale"},
+ {"id":"warp-stone-m-flvelocityscale","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_flVelocityScale","label":"Velocity scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.75,"new":0,"unit":"","notes":"no_notes","text":"Warp Stone: Velocity scale 0.75 to 0","ai_label":"Warp Stone velocity scale"},
+ {"id":"bring-urn-to-an-altar-modifier-m-nenabledstatemask","group":"general","entity":"modifiers-modifier_citadel_holding_golden_idol","entity_name":"Bring Urn to an Altar (modifier)","section":"base","section_name":"","stat":"struct:m_nEnabledStateMask","label":"Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED","unit":"","notes":"no_notes","text":"Bring Urn to an Altar (modifier): Enabled state mask MODIFIER_STATE_HOLDING_IDOL to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED","ai_label":"Bring Urn to an Altar: states applied while carrying urn"},
+ {"id":"idol-pickup-aura-modifier-m-modifierprovidedbyaura-m-nenabledstatemask","group":"general","entity":"modifiers-modifier_idol_pickup_aura","entity_name":"Idol pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_nEnabledStateMask","label":"M modifier provided by aura: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_TELEPORTER_DISABLED","unit":"","notes":"no_notes","text":"Idol pickup aura (modifier): M modifier provided by aura: Enabled state mask none to MODIFIER_STATE_TELEPORTER_DISABLED","ai_label":"Idol pickup aura: states applied to affected units"},
+ {"id":"idol-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-nenabledstatema","group":"general","entity":"modifiers-modifier_idol_pickup_aura","entity_name":"Idol pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_nEnabledStateMask","label":"M modifier provided by aura: Pickup timer modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_TELEPORTER_DISABLED","unit":"","notes":"no_notes","text":"Idol pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Enabled state mask none to MODIFIER_STATE_TELEPORTER_DISABLED","ai_label":"Idol pickup aura: pickup timer states applied to affected units"},
+ {"id":"other-abilities-ability-golden-idol-m-autointrinsicmodifiers-modifier-citadel-holding-gold","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_citadel_holding_golden_idol]/m_nEnabledStateMask","label":"Auto intrinsic modifiers: holding golden idol: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: holding golden idol: Enabled state mask MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","ai_label":"Golden Idol: states auto-applied while holding the idol"}
  ]
 }

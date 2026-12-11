@@ -1,0 +1,62 @@
+{
+ "schema": 2,
+ "id": "2026-05-25-6524",
+ "build": 6524,
+ "previous_build": 6522,
+ "date": "2026-05-25",
+ "time": "2026-05-26T02:40:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "22cf34aba8bdac4027c9a6814100ba810303addd",
+  "previous_commit": "fb84a5687ff22d250a9f0caf058320a19520b2ae",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fb84a5687ff2...22cf34aba8bd"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6bb9b0cb690be9855b849972ff353ea1a89088cd1494e12a6dbe0065ea0f040a",
+  "generated": "2026-12-11T04:31:38Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"idol-comeback-modifier-m-modifierprovidedbyaura-m-vecscriptvalues-modifier-value-bullet-ar","group":"general","entity":"modifiers-modifier_idol_comeback","entity_name":"Idol comeback (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_vecScriptValues/[=MODIFIER_VALUE_BULLET_ARMOR_DAMAGE_RESIST]/m_value","label":"M modifier provided by aura: Script values: MODIFIER VALUE BULLET ARMOR DAMAGE RESIST: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":35,"unit":"","trend":"down","notes":"no_notes","text":"Idol comeback (modifier): M modifier provided by aura: Script values: MODIFIER VALUE BULLET ARMOR DAMAGE RESIST: M value 50 to 35","ai_label":"Idol comeback bullet damage resistance"},
+ {"id":"idol-comeback-modifier-m-modifierprovidedbyaura-m-vecscriptvalues-modifier-value-tech-armo","group":"general","entity":"modifiers-modifier_idol_comeback","entity_name":"Idol comeback (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_vecScriptValues/[=MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST]/m_value","label":"M modifier provided by aura: Script values: MODIFIER VALUE TECH ARMOR DAMAGE RESIST: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":35,"unit":"","trend":"down","notes":"no_notes","text":"Idol comeback (modifier): M modifier provided by aura: Script values: MODIFIER VALUE TECH ARMOR DAMAGE RESIST: M value 50 to 35","ai_label":"Idol comeback spirit damage resistance"}
+ ]
+}

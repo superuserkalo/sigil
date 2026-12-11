@@ -1,0 +1,83 @@
+{
+ "schema": 2,
+ "id": "2026-06-12-6573",
+ "build": 6573,
+ "previous_build": 6572,
+ "date": "2026-06-12",
+ "time": "2026-06-12T17:19:41Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4b57de25b4a842fb4d5f69ed2f293cf55ce4b79b",
+  "previous_commit": "a4f9d37f567cd145ffe6d963f49414e6451d6723",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a4f9d37f567c...4b57de25b4a8"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e56e0671c7e99a89fdb58eca034b9978dcb6587928dfad1658e78f45a4fb7e82",
+  "generated": "2026-12-11T04:31:25Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"shiv-killing-blow-m-flcheckradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_flCheckRadius","label":"Check radius","raw_label":true,"kind":"changed","layer":"mechanic","old":70,"new":130,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Check radius 70 to 130","ai_label":"Shiv Killing Blow check radius"},
+ {"id":"shiv-killing-blow-m-flslashradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_flSlashRadius","label":"Slash radius","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":240,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Slash radius 200 to 240","ai_label":"Shiv Killing Blow slash radius"}
+ ]
+}

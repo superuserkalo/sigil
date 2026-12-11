@@ -1,20 +1,79 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-20-5794",
  "build": 5794,
- "previous_build": 5789,
+ "previous_build": 5790,
  "date": "2025-08-20",
  "time": "2025-08-20T23:32:08Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "94e2b5b6cdfb922989e77fdc2c68d55cf83eda2e",
-  "previous_commit": "a1084d7a977f0fc9d157d43d11a2ccb301213d73",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a1084d7a977f...94e2b5b6cdfb"
+  "previous_commit": "8b33f7278879d36224bc2c5082afece9d2ee2f37",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8b33f7278879...94e2b5b6cdfb"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_magician",
+   "hero_punkgoat"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_punkgoat_blasted": {
+   "name": "Blasted",
+   "hero": "hero_punkgoat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_punkgoat_blasted.webp"
+  },
+  "ability_punkgoat_tether": {
+   "name": "Chain Gang",
+   "hero": "hero_punkgoat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_punkgoat_tether.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 7,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +81,67 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 5,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "14d9bac93bed825b52e1fa640ae7041d1d36899ad14d48c0d10c1ef3d7ca1678",
+  "generated": "2026-12-11T04:33:28Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4ad378cd554ef175410cdabfc7ac16791d252a98772ac144c2a9d16e2f4d437c",
+  "generated": "2026-12-11T04:33:31Z",
+  "headline": "Billy's Blasted lasts nearly four times longer, and his Chain Gang pull becomes a debuff that tenacity can't shorten",
+  "summary": "This update is a Billy buff with one clear, large change: Blasted's max duration goes from 9s to 35s. Chain Gang's pull also becomes a debuff with a non-reducible duration, which makes it harder to shorten. Sinclair gets a small line-of-sight change to Spectral Assistant, and the hideout ball NPC has a collision change that doesn't affect heroes.",
+  "game_wide": "No game-wide changes are listed in this data, so the update only touches Billy, Sinclair and the hideout ball NPC.",
+  "heroes": [
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 892,
+   "output": 1119
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_punkgoat"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"billy-blasted-maxduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:MaxDuration","label":"Max duration","kind":"changed","old":9,"new":35,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Max duration 9s to 35s"}
+ {"id":"billy-blasted-maxduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"prop:MaxDuration","label":"Max duration","kind":"changed","layer":"value","old":9,"new":35,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Max duration 9s to 35s"},
+ {"id":"billy-chain-gang-m-pullmodifier-m-edebufftype","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"struct:m_PullModifier/m_eDebuffType","label":"Pull modifier: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_DEBUFF_NO","new":"MODIFIER_DEBUFF_YES","unit":"","notes":"no_notes","text":"Billy, Chain Gang: Pull modifier: Debuff type MODIFIER_DEBUFF_NO to MODIFIER_DEBUFF_YES","ai_label":"Billy chain pull modifier: debuff type"},
+ {"id":"billy-chain-gang-m-pullmodifier-m-bdurationreducible","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"struct:m_PullModifier/m_bDurationReducible","label":"Pull modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Billy, Chain Gang: Pull modifier: Duration reducible none to no","ai_label":"Billy chain pull modifier: duration reducible"},
+ {"id":"sinclair-spectral-assistant-m-deploymentinfo-m-bdowncheckignorelos","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_deploymentInfo/m_bDownCheckIgnoreLos","label":"M deployment info: Down check ignore los","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Sinclair, Spectral Assistant: M deployment info: Down check ignore los none to yes","ai_label":"Sinclair deployment: down check ignores line of sight"},
+ {"id":"hideout-ball-npc-m-flballtouchradius","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flBallTouchRadius","label":"Ball touch radius","raw_label":true,"kind":"changed","layer":"mechanic","new":40,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Ball touch radius none to 40","ai_label":"Hideout ball touch radius"},
+ {"id":"hideout-ball-npc-m-flcollisionradius","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":7,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Collision radius 7 to none","ai_label":"Hideout ball collision radius (removed)"},
+ {"id":"hideout-ball-npc-m-strgoalsoundname","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_strGoalSoundName","label":"Goal sound name","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Hideout.Ball.GoalScored","unit":"","text":"Hideout ball (NPC): Goal sound name none to soundevent:Hideout.Ball.GoalScored"}
  ]
 }

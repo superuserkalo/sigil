@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-07-01-6612",
  "build": 6612,
  "previous_build": 6611,
@@ -11,33 +11,152 @@
   "previous_commit": "6f125403f39c5aeca37b73d86fd55c3117a717fa",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6f125403f39c...2dad3ece22d9"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 07-01-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1836506165566600",
   "posted": "2026-07-01T22:54:59Z",
   "gid": "1836506165566600"
  },
+ "notes": {
+  "title": "Minor Update - 07-01-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1836506165566600",
+  "posted": "2026-07-01T22:54:59Z",
+  "gid": "1836506165566600",
+  "lines": [
+   "Shiv: Alt Fire ammo cost reduced from 5 to 4",
+   "Shiv: Weapon now has fixed pellet spread",
+   "Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies",
+   "Shiv: Slice and Dice damage increased from 60 to 75",
+   "Shiv: Killing Blow T3 reduced from +10% Enemy Health Threshold to +8%"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  },
+  "citadel_weapon_shiv_alt": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_alt.webp"
+  },
+  "citadel_weapon_shiv_set": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_set.webp"
+  }
+ },
  "counts": {
-  "changes": 8,
+  "changes": 16,
   "buffs": 2,
   "nerfs": 0,
   "added": 0,
   "removed": 0,
-  "in_notes": 8,
+  "in_notes": 10,
   "not_in_notes": 0,
-  "unmatched": 0,
+  "unmatched": 3,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 8,
+  "mechanic": 5,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a3223df13f11386b98eb916bfa290bec26964463d700b7de4791e753b21724ce",
+  "generated": "2026-12-11T04:31:24Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "31dda3a9b97c4e7c7095cd1ef05a02066649d256d23112f3048052039e76bf0c",
+  "generated": "2026-12-11T04:31:24Z",
+  "headline": "Shiv gets cheaper alt fire, tighter pellets and a stronger Slice and Dice, with a small Killing Blow nerf",
+  "summary": "This update is a clear buff to Shiv. Slice and Dice goes from 60 to 75 damage and returns to spirit damage with Spirit Resistance reduction, which makes the ability a real damage source again. The gun gets cheaper alt fire (ammo per shot 5 to 4) and fixed pellet spread (1.5 to 0), so its shots land more reliably. The only downside is a smaller Killing Blow execute threshold at tier 3.",
+  "game_wide": "No game-wide changes are included in this update, so the changes are limited to Shiv.",
+  "heroes": [
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 981,
+   "output": 862
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-slice-and-dice-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:VulnerabilityPerStack","label":"Damage Amplification","kind":"changed","old":4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Damage Amplification 4% to none"},
- {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":25,"new":75,"unit":"","direction":"buff","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage 25 to 75"},
- {"id":"shiv-slice-and-dice-impactdamage-elightmeleedamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage:ELightMeleeDamage","label":"Impact Damage scaling with e light melee damage","kind":"changed","old":1,"unit":"","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage scaling with e light melee damage 1 to none"},
- {"id":"shiv-slice-and-dice-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","new":1.4415,"unit":"","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Impact Damage spirit scaling none to 1.4415"},
- {"id":"shiv-slice-and-dice-2-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:VulnerabilityPerStack","label":"Damage Amplification","tier":2,"kind":"changed","old":4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Damage Amplification (upgrade 2) 4% to none"},
- {"id":"shiv-slice-and-dice-2-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"kind":"changed","new":-6,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","text":"Shiv, Slice and Dice: Tech armor damage reduction (upgrade 2) none to -6%"},
- {"id":"shiv-killing-blow-3-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:EnemyHealthPercent","label":"Enemy health threshold","tier":3,"kind":"changed","old":10,"new":8,"unit":"%","notes":"in_notes","note":"Shiv: Killing Blow T3 reduced from +10% Enemy Health Threshold to +8%","text":"Shiv, Killing Blow: Enemy health threshold (upgrade 3) 10% to 8%"},
- {"id":"shiv-weapon-m-spread","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","old":1.5,"new":0,"unit":"","direction":"buff","notes":"in_notes","note":"Shiv: Weapon now has fixed pellet spread","text":"Shiv, Weapon: Spread 1.5 to 0"}
+ {"id":"shiv-slice-and-dice-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:VulnerabilityPerStack","label":"Damage Amplification","kind":"changed","layer":"value","old":4,"unit":"%","notes":"in_notes","note":"Shiv: Slice and Dice is now back to doing spirit damage and reducing Spirit Resistance from enemies","note_index":2,"text":"Shiv, Slice and Dice: Damage Amplification 4% to none"},
+ {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","layer":"value","old":25,"new":75,"unit":"","direction":"buff","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice: Impact Damage 25 to 75"},
+ {"id":"shiv-slice-and-dice-impactdamage-elightmeleedamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage:ELightMeleeDamage","label":"Impact Damage scaling with light melee damage","kind":"changed","layer":"value","old":1,"unit":"","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice: Impact Damage scaling with light melee damage 1 to none"},
+ {"id":"shiv-slice-and-dice-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","layer":"value","new":1.4415,"unit":"","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice: Impact Damage spirit scaling none to 1.4415"},
+ {"id":"shiv-slice-and-dice-2-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:VulnerabilityPerStack","label":"Damage Amplification","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"old_display":"+4%","unit":"%","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice T2 upgrade no longer changes Damage Amplification (was +4%)"},
+ {"id":"shiv-slice-and-dice-2-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-6,"new_display":"-6%","unit":"%","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice T2 upgrade now changes Tech armor damage reduction by -6%"},
+ {"id":"shiv-slice-and-dice-m-vecabilityupgrades-1-m-vecpropertyupgrades-techarmordamagereduction","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=TechArmorDamageReduction]","label":"Ability upgrades 2: Property upgrades: tech armor damage reduction","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -6, property name TechArmorDamageReduction","unit":"","notes":"in_notes","note_ref":"shiv-slice-and-dice-vulnerabilityperstack","text":"Shiv, Slice and Dice: Ability upgrades 2: Property upgrades: tech armor damage reduction none to bonus -6, property name TechArmorDamageReduction","ai_label":"Slice and Dice enemy Spirit Resistance reduction (added)"},
+ {"id":"shiv-slice-and-dice-m-vecabilityupgrades-1-m-vecpropertyupgrades-vulnerabilityperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=VulnerabilityPerStack]","label":"Ability upgrades 2: Property upgrades: vulnerability per stack","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 4, property name VulnerabilityPerStack","unit":"","notes":"unmatched","text":"Shiv, Slice and Dice: Ability upgrades 2: Property upgrades: vulnerability per stack bonus 4, property name VulnerabilityPerStack to none","ai_label":"Slice and Dice vulnerability per stack (removed)"},
+ {"id":"shiv-slice-and-dice-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"unmatched","text":"Shiv, Slice and Dice: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Slice and Dice debuff attributes (added)"},
+ {"id":"shiv-slice-and-dice-m-debuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"TechArmorDamageReduction","unit":"","notes":"unmatched","text":"Shiv, Slice and Dice: Debuff modifier: Auto register modifier value from ability property name none to TechArmorDamageReduction","ai_label":"Slice and Dice debuff value tied to Spirit Resistance (added)"},
+ {"id":"shiv-slice-and-dice-m-mapabilityproperties-impactdamage-m-strcssclass","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_mapAbilityProperties/ImpactDamage/m_strCSSClass","label":"Ability properties: Impact damage: Css class","raw_label":true,"kind":"changed","layer":"internal","old":"melee_damage","new":"tech_damage","unit":"","text":"Shiv, Slice and Dice: Ability properties: Impact damage: Css class melee_damage to tech_damage"},
+ {"id":"shiv-slice-and-dice-m-mapabilityproperties-impactdamage-m-subclassscalefunction-class","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_mapAbilityProperties/ImpactDamage/m_subclassScaleFunction/_class","label":"Ability properties: Impact damage: M subclass scale function: Class","raw_label":true,"kind":"changed","layer":"internal","old":"scale_function_single_stat","new":"scale_function_tech_damage","unit":"","text":"Shiv, Slice and Dice: Ability properties: Impact damage: M subclass scale function: Class scale_function_single_stat to scale_function_tech_damage"},
+ {"id":"shiv-slice-and-dice-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"VulnerabilityPerStack","new":"TechArmorDamageReduction","unit":"","text":"Shiv, Slice and Dice: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property VulnerabilityPerStack to TechArmorDamageReduction"},
+ {"id":"shiv-killing-blow-3-enemyhealthpercent","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:EnemyHealthPercent","label":"Enemy health threshold","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"new":8,"old_display":"+10%","new_display":"+8%","unit":"%","notes":"in_notes","note":"Shiv: Killing Blow T3 reduced from +10% Enemy Health Threshold to +8%","note_index":4,"text":"Shiv, Killing Blow T3 upgrade: +10% Enemy health threshold to +8% Enemy health threshold"},
+ {"id":"shiv-weapon-m-weaponinfo-m-iammoconsumedpershot","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_alt","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_iAmmoConsumedPerShot","label":"Weapon info: Ammo consumed per shot","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":4,"unit":"","notes":"in_notes","note":"Shiv: Alt Fire ammo cost reduced from 5 to 4","note_index":0,"text":"Shiv, Weapon: Weapon info: Ammo consumed per shot 5 to 4","ai_label":"Shiv Alt Fire ammo cost per shot"},
+ {"id":"shiv-weapon-m-spread","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","layer":"value","old":1.5,"new":0,"unit":"","direction":"buff","notes":"in_notes","note":"Shiv: Weapon now has fixed pellet spread","note_index":1,"text":"Shiv, Weapon: Spread 1.5 to 0"}
  ]
 }

@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-06-09-5663",
+ "build": 5663,
+ "previous_build": 5662,
+ "date": "2025-06-09",
+ "time": "2025-06-09T23:46:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "90cf252ea091eedbed16f8d01ecae2cb6f416004",
+  "previous_commit": "7f5a3532a84872067659421bda24786c460da23d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7f5a3532a848...90cf252ea091"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_crushing_fists": {
+   "name": "Crushing Fists",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crushing-fists",
+   "icon": "/img/items/upgrade_crushing_fists.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "178144b06726ba9679363d29c67258ed8c4d126abc1100c0ab74a7dadeb72c95",
+  "generated": "2026-12-11T04:33:38Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"crushing-fists-m-autointrinsicmodifiers-modifier-crushing-fists-watcher-m-stackingdebuffmo","group":"items","entity":"upgrade_crushing_fists","entity_name":"Crushing Fists","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_crushing_fists_watcher]/m_StackingDebuffModifier/m_nAttributes","label":"Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Crushing Fists: Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Crushing Fists stacking debuff attributes"}
+ ]
+}

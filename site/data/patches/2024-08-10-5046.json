@@ -1,0 +1,54 @@
+{
+ "schema": 2,
+ "id": "2024-08-10-5046",
+ "build": 5046,
+ "previous_build": 5044,
+ "date": "2024-08-10",
+ "time": "2024-08-10T22:54:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a6da26e34ab92344210dac594c76c5e949def423",
+  "previous_commit": "95d5a13670a375c6e545515ae1905fe3839776cc",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/95d5a13670a3...a6da26e34ab9"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 0,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "changes": [
+
+ ]
+}

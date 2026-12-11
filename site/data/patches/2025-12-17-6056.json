@@ -1,62 +1,401 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-12-17-6056",
  "build": 6056,
- "previous_build": 6045,
+ "previous_build": 6052,
  "date": "2025-12-17",
  "time": "2025-12-17T20:44:57Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "dcac8387821c5454515438264db8b0a61e6b2086",
-  "previous_commit": "790711b647a9cb93f34dacaa0fee62c4c88add40",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/790711b647a9...dcac8387821c"
+  "previous_commit": "1234f0c49e3c7c738c78eabfd728f5291e958113",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1234f0c49e3c...dcac8387821c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_kelvin"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-base-estaminaregenpersecond",
+   "label": "Stamina cooldown",
+   "section_name": "Base stats",
+   "stat": "stat:EStaminaRegenPerSecond",
+   "unit": "s",
+   "count": 31,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bebop",
+    "hero_bookworm",
+    "hero_chrono",
+    "hero_doorman",
+    "hero_drifter",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_frank",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_punkgoat",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_vampirebat",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [
+    "hero_kelvin"
+   ],
+   "delta_pct": -9.1,
+   "direction": "buff"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 32,
-  "buffs": 0,
+  "changes": 58,
+  "buffs": 32,
   "nerfs": 0,
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 32,
-  "items": 0
+  "items": 0,
+  "values": 32,
+  "mechanic": 26,
+  "internal": 0,
+  "folded": 31
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "feef0fbf6f5bf94aae3e2b1240adba926ea17e23689b5e4e5838e5e0b7157970",
+  "generated": "2026-12-11T04:32:55Z",
+  "count": 26
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b3adbddb221ff117e795c93fbfeb8336292a4782f298a66776df8edfbf583dde",
+  "generated": "2026-12-11T04:32:56Z",
+  "headline": "Stamina cooldown cut about 9% across 31 heroes; Kelvin gets a matching cut",
+  "summary": "Stamina recovers sooner after use for most of the roster, with stamina cooldown down about 9.1% on 31 heroes. Kelvin is the only released hero with a hero-specific change, and it is the same kind of cut, so his stamina timing moves with the field. The in-development entries and hero template get an E stamina regen increase but are not playable heroes.",
+  "game_wide": "Stamina cooldown drops about 9.1% on 31 heroes, so sprint and ability stamina come back faster after use, which speeds up repositioning and back-to-back ability use everywhere.",
+  "heroes": [
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 1990,
+   "output": 1259
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_kelvin"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Abrams: Stamina regen 0.2/s to 0.22/s"},
- {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Bebop: Stamina regen 0.2/s to 0.22/s"},
- {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Billy: Stamina regen 0.2/s to 0.22/s"},
- {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Calico: Stamina regen 0.2/s to 0.22/s"},
- {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Drifter: Stamina regen 0.2/s to 0.22/s"},
- {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Dynamo: Stamina regen 0.2/s to 0.22/s"},
- {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Grey Talon: Stamina regen 0.2/s to 0.22/s"},
- {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Haze: Stamina regen 0.2/s to 0.22/s"},
- {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Holliday: Stamina regen 0.2/s to 0.22/s"},
- {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Infernus: Stamina regen 0.2/s to 0.22/s"},
- {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Ivy: Stamina regen 0.2/s to 0.22/s"},
- {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.1666,"new":0.183,"unit":"/s","notes":"no_notes","text":"Kelvin: Stamina regen 0.1666/s to 0.183/s"},
- {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Lady Geist: Stamina regen 0.2/s to 0.22/s"},
- {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Lash: Stamina regen 0.2/s to 0.22/s"},
- {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"McGinnis: Stamina regen 0.2/s to 0.22/s"},
- {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.25,"new":0.275,"unit":"/s","notes":"no_notes","text":"Mina: Stamina regen 0.25/s to 0.275/s"},
- {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Mirage: Stamina regen 0.2/s to 0.22/s"},
- {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Mo & Krill: Stamina regen 0.2/s to 0.22/s"},
- {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Paige: Stamina regen 0.2/s to 0.22/s"},
- {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Paradox: Stamina regen 0.2/s to 0.22/s"},
- {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Pocket: Stamina regen 0.2/s to 0.22/s"},
- {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Seven: Stamina regen 0.2/s to 0.22/s"},
- {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Shiv: Stamina regen 0.2/s to 0.22/s"},
- {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Sinclair: Stamina regen 0.2/s to 0.22/s"},
- {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"The Doorman: Stamina regen 0.2/s to 0.22/s"},
- {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Victor: Stamina regen 0.2/s to 0.22/s"},
- {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Vindicta: Stamina regen 0.2/s to 0.22/s"},
- {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Viscous: Stamina regen 0.2/s to 0.22/s"},
- {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Vyper: Stamina regen 0.2/s to 0.22/s"},
- {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Warden: Stamina regen 0.2/s to 0.22/s"},
- {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Wraith: Stamina regen 0.2/s to 0.22/s"},
- {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2,"new":0.22,"unit":"/s","notes":"no_notes","text":"Yamato: Stamina regen 0.2/s to 0.22/s"}
+ {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Abrams: Stamina cooldown 5s to 4.545s"},
+ {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Bebop: Stamina cooldown 5s to 4.545s"},
+ {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Billy: Stamina cooldown 5s to 4.545s"},
+ {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Calico: Stamina cooldown 5s to 4.545s"},
+ {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Drifter: Stamina cooldown 5s to 4.545s"},
+ {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Dynamo: Stamina cooldown 5s to 4.545s"},
+ {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Grey Talon: Stamina cooldown 5s to 4.545s"},
+ {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Haze: Stamina cooldown 5s to 4.545s"},
+ {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Holliday: Stamina cooldown 5s to 4.545s"},
+ {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Infernus: Stamina cooldown 5s to 4.545s"},
+ {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Ivy: Stamina cooldown 5s to 4.545s"},
+ {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":6.002,"new":5.464,"unit":"s","direction":"buff","notes":"no_notes","text":"Kelvin: Stamina cooldown 6.002s to 5.464s"},
+ {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lady Geist: Stamina cooldown 5s to 4.545s"},
+ {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lash: Stamina cooldown 5s to 4.545s"},
+ {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"McGinnis: Stamina cooldown 5s to 4.545s"},
+ {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4,"new":3.636,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mina: Stamina cooldown 4s to 3.636s"},
+ {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mirage: Stamina cooldown 5s to 4.545s"},
+ {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mo & Krill: Stamina cooldown 5s to 4.545s"},
+ {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paige: Stamina cooldown 5s to 4.545s"},
+ {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paradox: Stamina cooldown 5s to 4.545s"},
+ {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Pocket: Stamina cooldown 5s to 4.545s"},
+ {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Seven: Stamina cooldown 5s to 4.545s"},
+ {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Shiv: Stamina cooldown 5s to 4.545s"},
+ {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Sinclair: Stamina cooldown 5s to 4.545s"},
+ {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"The Doorman: Stamina cooldown 5s to 4.545s"},
+ {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Victor: Stamina cooldown 5s to 4.545s"},
+ {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vindicta: Stamina cooldown 5s to 4.545s"},
+ {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Viscous: Stamina cooldown 5s to 4.545s"},
+ {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vyper: Stamina cooldown 5s to 4.545s"},
+ {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Warden: Stamina cooldown 5s to 4.545s"},
+ {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Wraith: Stamina cooldown 5s to 4.545s"},
+ {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5,"new":4.545,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Yamato: Stamina cooldown 5s to 4.545s"},
+ {"id":"alt-npc-boss-tier3-npc-m-defenderinpitinvulnerable","group":"general","entity":"npc_units-alt_npc_boss_tier3","entity_name":"Alt npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_DefenderInPitInvulnerable","label":"New modifier: defender in put (defender in pit invulnerable)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier3 (NPC): New modifier: defender in put (defender in pit invulnerable)","ai_label":"Defender in pit invulnerability modifier (new)"},
+ {"id":"boho-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Boho (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"bomber-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"cadence-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"druid-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Druid (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"fathom-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"fortuna-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Fortuna (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"generic-person-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"graf-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Graf (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"kali-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"npc-boss-tier3-npc-m-defenderinpitinvulnerable","group":"general","entity":"npc_units-npc_boss_tier3","entity_name":"Npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_DefenderInPitInvulnerable","label":"New modifier: defender in put (defender in pit invulnerable)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier3 (NPC): New modifier: defender in put (defender in pit invulnerable)","ai_label":"Defender in pit invulnerability modifier (new)"},
+ {"id":"raven-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Raven (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"rutger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Skyrunner (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"swan-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Swan (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"the-boss-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"thumper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"tokamak-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"trapper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"vandal-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"venator-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Venator (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"},
+ {"id":"wrecker-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.22,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E stamina regen per second 0.2 to 0.22","ai_label":"Starting stamina regen per second"}
  ]
 }

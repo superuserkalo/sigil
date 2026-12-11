@@ -1,75 +1,420 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-05-6851",
  "build": 6851,
- "previous_build": 6842,
+ "previous_build": 6849,
  "date": "2026-11-05",
  "time": "2026-11-05T14:48:30Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "87a62330fc2bff904c29d0ed381a15a50d7ba9ae",
-  "previous_commit": "fc53d8b267db6949b03d3fdb975dff4c9028f77b",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc53d8b267db...87a62330fc2b"
+  "previous_commit": "3e41d1b1f0e5d618857da005aef1e8aec5a657ca",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3e41d1b1f0e5...87a62330fc2b"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 11-04-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1848664643339845",
   "posted": "2026-11-05T05:02:30Z",
   "gid": "1848664643339845"
  },
+ "notes": {
+  "title": "Minor Update - 11-04-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1848664643339845",
+  "posted": "2026-11-05T05:02:30Z",
+  "gid": "1848664643339845",
+  "lines": [
+   "Healbane: Stacks now diminish 20% more aggressively (at 2 stacks 57.8%->54.7%, at 4 stacks 82.2% to 72%)",
+   "Apollo: Riposte - Pommel Hit now also disarms the enemy",
+   "Apollo: Riposte - Pummel hit now ends any preexisting parry on the target",
+   "Apollo: Riposte - T2 increased from +0.6s duration to +0.7s",
+   "Apollo: Itani Lo Sahn - T3 bonus damage increased from +50% to +60%",
+   "Baba: Spirit Resistance scaling reduced from 0.7 to 0.5",
+   "Baba: Melee damage per boon reduced by 10%",
+   "Baba: Baba's Brew - Cooldown increased from 27s to 28s",
+   "Baba: Baba's Brew - Burn DPS spirit scaling reduced from 0.15 to 0.13",
+   "Baba: Baba's Brew - Cycle time increased from 1.5s to 1.6s",
+   "Baba: Granny Long Legs - Melee Resist reduced from 30% to 25%",
+   "Baba: Granny Long Legs - Debuff Resist reduced from 30% to 25%",
+   "Celeste: Dazzling Trick - T3 silence duration reduced from +1.25s to +0.75s",
+   "Celeste: Radiant Daggers - Cast range reduced from 30m to 25m (moved to T2)",
+   "Celeste: Radiant Daggers - Spirit Amp per Stack reduced from +7% to +6% (moved to T3)",
+   "Celeste: Shining Wonder - Slow reduced from -32% Movement to -28%",
+   "Celeste: Shining Wonder - Cooldown increased from 160s to 170s",
+   "Celeste: Shining Wonder - Bounce range reduced from 15.5m to 15m",
+   "Celeste: Shining Wonder - T1 move speed slow reduced from -16% to -14%",
+   "Celeste: Shining Wonder - T2 bonus damage reduced from +90 to +80",
+   "Deadman Danny: Close The Deal - Bonus damage to under half health targets reduced from +75% to +55%",
+   "Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%",
+   "Deadman Danny: Chimera Mk1 - T2 reduced from 150 Heal On Hit to 125",
+   "Deadman Danny: Chimera Mk1 - T2 heal spirit scaling reduced from 2.0 to 1.7",
+   "Mo & Krill: Scorn - Heal from heroes increased from 1.2x to 1.3x",
+   "Mo & Krill: Burrow - Damage radius increased by +0.5m",
+   "Mo & Krill: Sand Blast - T2 slow from -24% Slow and -26% Dash distance to -28% for both",
+   "Mo & Krill: Combo - Health per kill increased from 40 to 50",
+   "Nurse Harrow: Bullet damage increased by 8%",
+   "Nurse Harrow: Lurking Terrors - Vertical angle increased from 50% to 65%",
+   "Nurse Harrow: Lurking Terrors - Fear buildup time reduced from 2s to 1.75s",
+   "Rat King: Bullet damage increased from 5.7 to 5.8",
+   "Rat King: Ammo increased from 24 to 26",
+   "Rat King: Scrap Grenade - Meleeing the grenade fuse time extension reduced from 0.4s to 0.25s",
+   "Rat King: Rule, Ratannia! - Move Speed increased from +3m to +4m",
+   "Rat King: Rule, Ratannia! - T1 now also reduces cooldown by -25s"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_fencer",
+   "hero_krill",
+   "hero_nurse",
+   "hero_ratking"
+  ],
+  "nerfed": [
+   "hero_baba",
+   "hero_deadpack",
+   "hero_unicorn"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "upgrade_healbane": {
+   "name": "Healbane",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "healbane",
+   "icon": "/img/items/upgrade_healbane.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_hexing_brew": {
+   "name": "Baba's Brew",
+   "hero": "hero_baba",
+   "slot": 3,
+   "icon": "/img/abilities/ability_baba_hexing_brew.webp"
+  },
+  "ability_burrow": {
+   "name": "Burrow",
+   "hero": "hero_krill",
+   "slot": 2,
+   "icon": "/img/abilities/ability_burrow.webp"
+  },
+  "ability_deadpack_chargeblast": {
+   "name": "Strix Salvo",
+   "hero": "hero_deadpack",
+   "slot": 1,
+   "icon": "/img/abilities/ability_deadpack_chargeblast.webp"
+  },
+  "ability_deadpack_rocketeer": {
+   "name": "Chimera Mk1",
+   "hero": "hero_deadpack",
+   "slot": 2,
+   "icon": "/img/abilities/ability_deadpack_rocketeer.webp"
+  },
+  "ability_deadpack_ultimate": {
+   "name": "Close The Deal",
+   "hero": "hero_deadpack",
+   "slot": 4,
+   "icon": "/img/abilities/ability_deadpack_ultimate.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  },
+  "ability_intimidate": {
+   "name": "Scorn",
+   "hero": "hero_krill",
+   "slot": 1,
+   "icon": "/img/abilities/ability_intimidate.webp"
+  },
+  "ability_nurse_fear": {
+   "name": "Lurking Terrors",
+   "hero": "hero_nurse",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nurse_fear.webp"
+  },
+  "ability_ratking_scrap_grenade": {
+   "name": "Scrap Grenade",
+   "hero": "hero_ratking",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ratking_scrap_grenade.webp"
+  },
+  "ability_ratking_standard_bearer": {
+   "name": "Rule, Ratannia!",
+   "hero": "hero_ratking",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ratking_standard_bearer.webp"
+  },
+  "ability_throw_sand": {
+   "name": "Sand Blast",
+   "hero": "hero_krill",
+   "slot": 3,
+   "icon": "/img/abilities/ability_throw_sand.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  },
+  "ability_unicorn_luminousstrike": {
+   "name": "Radiant Daggers",
+   "hero": "hero_unicorn",
+   "slot": 3,
+   "icon": "/img/abilities/ability_unicorn_luminousstrike.webp"
+  },
+  "ability_unicorn_prismaticguard": {
+   "name": "Dazzling Trick",
+   "hero": "hero_unicorn",
+   "slot": 2,
+   "icon": "/img/abilities/ability_unicorn_prismaticguard.webp"
+  },
+  "citadel_weapon_nurse_set": {
+   "name": "Weapon",
+   "hero": "hero_nurse",
+   "icon": "/img/abilities/citadel_weapon_nurse_set.webp"
+  },
+  "citadel_weapon_ratking_set": {
+   "name": "Weapon",
+   "hero": "hero_ratking",
+   "icon": "/img/abilities/citadel_weapon_ratking_set.webp"
+  }
+ },
  "counts": {
-  "changes": 40,
+  "changes": 45,
   "buffs": 13,
   "nerfs": 21,
   "added": 0,
   "removed": 0,
-  "in_notes": 39,
+  "in_notes": 36,
   "not_in_notes": 0,
-  "unmatched": 1,
+  "unmatched": 9,
   "heroes": 7,
-  "items": 1
+  "items": 1,
+  "values": 40,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9fb0852d5a3d6db2e3fe6ac17ecce150ade5a281527f53066067d9feaab4bc17",
+  "generated": "2026-12-11T04:30:49Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9005354f515d255460d88b2d94126a4eb0f67b65a4e2eed66dd5061f77628b7c",
+  "generated": "2026-12-11T04:43:14Z",
+  "headline": "Baba and Celeste take the heaviest nerfs, while Nurse Harrow, Mo & Krill and Rat King get buffs",
+  "summary": "Baba and Celeste lose the most, with lower spirit scaling, longer cooldowns and weaker slows across their kits. Nurse Harrow, Mo & Krill, Rat King and Apollo gain damage, durability or control, and Danny's damage and healing are trimmed. Healbane's stacking penalty also gets harsher.",
+  "game_wide": "No game-wide changes are listed in this update, so all balance shifts are hero-specific.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed",
+    "why": "Shining Wonder slow falls from 32% to 28% with a 160s to 170s cooldown, and Dazzling Trick T3 silence drops from 1.25s to 0.75s."
+   },
+   {
+    "id": "hero_deadpack",
+    "hero": "Deadman Danny",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_nurse",
+    "hero": "Nurse Harrow",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Bullet damage rises 8% (13.372 to 14.442), and Lurking Terrors gets a 65% vertical angle and fear buildup cut from 2s to 1.75s."
+   },
+   {
+    "id": "hero_ratking",
+    "hero": "Rat King",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 3895,
+   "output": 2628
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_fencer",
+   "hero_nurse",
+   "hero_ratking"
+  ],
+  "nerfed": [
+   "hero_deadpack"
+  ],
+  "adjusted": [
+   "hero_baba",
+   "hero_krill",
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-riposte-2-stunduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:StunDuration","label":"Stun Duration","tier":2,"kind":"changed","old":0.6,"new":0.7,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - T2 increased from +0.6s duration to +0.7s","text":"Apollo, Riposte: Stun Duration (upgrade 2) 0.6s to 0.7s"},
- {"id":"apollo-itani-lo-sahn-3-bonusdamagepercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"upgrade:3:BonusDamagePercent","label":"Bonus Damage","tier":3,"kind":"changed","old":50,"new":60,"unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Itani Lo Sahn - T3 bonus damage increased from +50% to +60%","text":"Apollo, Itani Lo Sahn: Bonus Damage (upgrade 3) 50% to 60%"},
- {"id":"baba-granny-long-legs-statusresistancepercent","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:StatusResistancePercent","label":"Debuff Resist","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Baba: Granny Long Legs - Melee Resist reduced from 30% to 25%","text":"Baba, Granny Long Legs: Debuff Resist 30% to 25%"},
- {"id":"baba-granny-long-legs-meleeresist","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:MeleeResist","label":"Melee Resist","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Baba: Granny Long Legs - Melee Resist reduced from 30% to 25%","text":"Baba, Granny Long Legs: Melee Resist 30% to 25%"},
- {"id":"baba-baba-s-brew-barrierwindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:BarrierWindow","label":"Barrier window","kind":"changed","old":1.5,"new":1.6,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Baba's Brew - Cycle time increased from 1.5s to 1.6s","text":"Baba, Baba's Brew: Barrier window 1.5 to 1.6"},
- {"id":"baba-baba-s-brew-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":27,"new":28,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Cooldown increased from 27s to 28s","text":"Baba, Baba's Brew: Cooldown 27s to 28s"},
- {"id":"baba-baba-s-brew-damagepersecond","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"scale:DamagePerSecond","label":"Damage Per Second spirit scaling","kind":"changed","old":0.152,"new":0.13,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Burn DPS spirit scaling reduced from 0.15 to 0.13","text":"Baba, Baba's Brew: Damage Per Second spirit scaling 0.152 to 0.13"},
- {"id":"baba-baba-s-brew-firewindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:FireWindow","label":"Fire window","kind":"changed","old":1.5,"new":1.6,"unit":"","notes":"in_notes","note":"Baba: Baba's Brew - Cycle time increased from 1.5s to 1.6s","text":"Baba, Baba's Brew: Fire window 1.5 to 1.6"},
- {"id":"baba-baba-s-brew-silencewindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:SilenceWindow","label":"Silence window","kind":"changed","old":1.5,"new":1.6,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Baba's Brew - Cycle time increased from 1.5s to 1.6s","text":"Baba, Baba's Brew: Silence window 1.5 to 1.6"},
- {"id":"baba-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":0.7,"new":0.63,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Melee damage per boon reduced by 10%","text":"Baba: Melee damage per boon 0.7 to 0.63"},
- {"id":"baba-etecharmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"scaling:ETechArmorDamageReduction","label":"Spirit resist spirit scaling","kind":"changed","old":0.07,"new":0.05,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Spirit Resistance scaling reduced from 0.7 to 0.5","text":"Baba: Spirit resist spirit scaling 0.07 to 0.05"},
- {"id":"celeste-shining-wonder-bounceradius","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:BounceRadius","label":"Bounce Range","kind":"changed","old":15.5,"new":15,"unit":"m","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - Bounce range reduced from 15.5m to 15m","text":"Celeste, Shining Wonder: Bounce Range 15.5m to 15m"},
- {"id":"celeste-shining-wonder-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":160,"new":170,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - Cooldown increased from 160s to 170s","text":"Celeste, Shining Wonder: Cooldown 160s to 170s"},
- {"id":"celeste-shining-wonder-slowpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","old":32,"new":28,"unit":"%","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - T1 move speed slow reduced from -16% to -14%","text":"Celeste, Shining Wonder: Move Speed 32% to 28%"},
- {"id":"celeste-shining-wonder-1-slowpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"upgrade:1:SlowPercent","label":"Move Speed","tier":1,"kind":"changed","old":16,"new":14,"unit":"%","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - T1 move speed slow reduced from -16% to -14%","text":"Celeste, Shining Wonder: Move Speed (upgrade 1) 16% to 14%"},
- {"id":"celeste-radiant-daggers-abilitycastrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":30,"new":25,"unit":"m","direction":"nerf","notes":"in_notes","note":"Celeste: Radiant Daggers - Cast range reduced from 30m to 25m (moved to T2)","text":"Celeste, Radiant Daggers: Cast Range 30m to 25m"},
- {"id":"celeste-radiant-daggers-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:MagicIncreasePerStack","label":"Spirit Amp per Stack","kind":"changed","old":7,"new":6,"unit":"%","direction":"nerf","notes":"in_notes","note":"Celeste: Radiant Daggers - Spirit Amp per Stack reduced from +7% to +6% (moved to T3)","text":"Celeste, Radiant Daggers: Spirit Amp per Stack 7% to 6%"},
- {"id":"celeste-radiant-daggers-2-abilitycastrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:2:AbilityCastRange","label":"Cast Range","tier":2,"kind":"changed","new":5,"unit":"m","notes":"in_notes","note":"Celeste: Radiant Daggers - Cast range reduced from 30m to 25m (moved to T2)","text":"Celeste, Radiant Daggers: Cast Range (upgrade 2) none to 5m"},
- {"id":"celeste-radiant-daggers-3-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:3:MagicIncreasePerStack","label":"Spirit Amp per Stack","tier":3,"kind":"changed","old":4,"new":5,"unit":"%","direction":"buff","notes":"in_notes","note":"Celeste: Radiant Daggers - Spirit Amp per Stack reduced from +7% to +6% (moved to T3)","text":"Celeste, Radiant Daggers: Spirit Amp per Stack (upgrade 3) 4% to 5%"},
- {"id":"celeste-dazzling-trick-3-debuffduration","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":1.25,"new":0.75,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Dazzling Trick - T3 silence duration reduced from +1.25s to +0.75s","text":"Celeste, Dazzling Trick: Debuff Duration (upgrade 3) 1.25s to 0.75s"},
- {"id":"deadman-danny-strix-salvo-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.74,"new":0.681,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%","text":"Deadman Danny, Strix Salvo: Damage spirit scaling 0.74 to 0.681"},
- {"id":"deadman-danny-strix-salvo-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:CoatedDamage","label":"Marked Damage spirit scaling","kind":"changed","old":1.1,"new":1.012,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%","text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling 1.1 to 1.012"},
- {"id":"deadman-danny-strix-salvo-3-damage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":0.35,"new":0.322,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%","text":"Deadman Danny, Strix Salvo: Damage spirit scaling (upgrade 3) 0.35 to 0.322"},
- {"id":"deadman-danny-strix-salvo-3-coateddamage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:CoatedDamage:EAddToScale","label":"Marked Damage spirit scaling","tier":3,"kind":"changed","old":0.35,"new":0.322,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%","text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling (upgrade 3) 0.35 to 0.322"},
- {"id":"deadman-danny-chimera-mk1-2-healonhit","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit","label":"Heal On Hit","tier":2,"kind":"changed","old":150,"new":125,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - T2 reduced from 150 Heal On Hit to 125","text":"Deadman Danny, Chimera Mk1: Heal On Hit (upgrade 2) 150 to 125"},
- {"id":"deadman-danny-chimera-mk1-2-healonhit-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit:EAddToScale","label":"Heal On Hit spirit scaling","tier":2,"kind":"changed","old":2,"new":1.7,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - T2 reduced from 150 Heal On Hit to 125","text":"Deadman Danny, Chimera Mk1: Heal On Hit spirit scaling (upgrade 2) 2 to 1.7"},
- {"id":"deadman-danny-close-the-deal-bonusdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","old":75,"new":55,"unit":"%","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Close The Deal - Bonus damage to under half health targets reduced from +75% to +55%","text":"Deadman Danny, Close The Deal: Bonus Damage 75% to 55%"},
- {"id":"mo-krill-burrow-radius","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"prop:Radius","label":"Radius","kind":"changed","old":5,"new":5.5,"unit":"m","direction":"buff","notes":"in_notes","note":"Mo & Krill: Burrow - Damage radius increased by +0.5m","text":"Mo & Krill, Burrow: Radius 5m to 5.5m"},
- {"id":"mo-krill-scorn-damagehealmult","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_intimidate","section_name":"Scorn","stat":"prop:DamageHealMult","label":"Hero Damage to Heal","kind":"changed","old":1.2,"new":1.3,"unit":"","direction":"buff","notes":"in_notes","note":"Mo & Krill: Scorn - Heal from heroes increased from 1.2x to 1.3x","text":"Mo & Krill, Scorn: Hero Damage to Heal 1.2 to 1.3"},
- {"id":"mo-krill-sand-blast-2-grounddashreductionpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:GroundDashReductionPercent","label":"Dash Distance","tier":2,"kind":"changed","old":-26,"new":-28,"unit":"%","direction":"nerf","notes":"in_notes","note":"Mo & Krill: Sand Blast - T2 slow from -24% Slow and -26% Dash distance to -28% for both","text":"Mo & Krill, Sand Blast: Dash Distance (upgrade 2) -26% to -28%"},
- {"id":"mo-krill-sand-blast-2-slowpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:SlowPercent","label":"Move Speed","tier":2,"kind":"changed","old":24,"new":28,"unit":"%","direction":"buff","notes":"in_notes","note":"Mo & Krill: Sand Blast - T2 slow from -24% Slow and -26% Dash distance to -28% for both","text":"Mo & Krill, Sand Blast: Move Speed (upgrade 2) 24% to 28%"},
- {"id":"mo-krill-combo-bonushealthonkill","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:BonusHealthOnKill","label":"Bonus Max Health Per Kill","kind":"changed","old":40,"new":50,"unit":"","direction":"buff","notes":"in_notes","note":"Mo & Krill: Combo - Health per kill increased from 40 to 50","text":"Mo & Krill, Combo: Bonus Max Health Per Kill 40 to 50"},
- {"id":"nurse-harrow-lurking-terrors-builduplookanglevertical","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"ability_nurse_fear","section_name":"Lurking Terrors","stat":"prop:BuildupLookAngleVertical","label":"Buildup look angle vertical","kind":"changed","old":50,"new":65,"unit":"","notes":"in_notes","note":"Nurse Harrow: Lurking Terrors - Vertical angle increased from 50% to 65%","text":"Nurse Harrow, Lurking Terrors: Buildup look angle vertical 50 to 65"},
- {"id":"nurse-harrow-lurking-terrors-builduptime","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"ability_nurse_fear","section_name":"Lurking Terrors","stat":"prop:BuildupTime","label":"Buildup time","kind":"changed","old":2,"new":1.75,"unit":"","notes":"in_notes","note":"Nurse Harrow: Lurking Terrors - Fear buildup time reduced from 2s to 1.75s","text":"Nurse Harrow, Lurking Terrors: Buildup time 2 to 1.75"},
- {"id":"nurse-harrow-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"citadel_weapon_nurse_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":13.372,"new":14.442,"unit":"","direction":"buff","notes":"in_notes","note":"Nurse Harrow: Bullet damage increased by 8%","text":"Nurse Harrow, Weapon: Bullet damage 13.372 to 14.442"},
- {"id":"rat-king-rule-ratannia-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","old":3,"new":4,"unit":"m","direction":"buff","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Move Speed increased from +3m to +4m","text":"Rat King, Rule, Ratannia!: Move Speed 3m to 4m"},
- {"id":"rat-king-rule-ratannia-1-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-25,"unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - T1 now also reduces cooldown by -25s","text":"Rat King, Rule, Ratannia!: Cooldown (upgrade 1) none to -25s"},
- {"id":"rat-king-weapon-m-iclipsize","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_weapon_ratking_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","old":24,"new":26,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Bullet damage increased from 5.7 to 5.8","text":"Rat King, Weapon: Ammo 24 to 26"},
- {"id":"rat-king-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_weapon_ratking_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.7,"new":5.8,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Bullet damage increased from 5.7 to 5.8","text":"Rat King, Weapon: Bullet damage 5.7 to 5.8"},
- {"id":"healbane-stackingpenaltyanchorpercent","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:StackingPenaltyAnchorPercent","label":"Stacking penalty anchor percent","kind":"changed","new":80,"unit":"","notes":"unmatched","text":"Healbane: Stacking penalty anchor percent none to 80"}
+ {"id":"apollo-riposte-2-stunduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:StunDuration","label":"Stun Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.6,"new":0.7,"old_display":"+0.6s","new_display":"+0.7s","unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte - T2 increased from +0.6s duration to +0.7s","note_index":3,"text":"Apollo, Riposte T2 upgrade: +0.6s Stun Duration to +0.7s Stun Duration"},
+ {"id":"apollo-riposte-m-immobilizemodifier-m-nenabledstatemask","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"struct:m_ImmobilizeModifier/m_nEnabledStateMask","label":"Immobilize modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_PARRY_DISABLED","new":"MODIFIER_STATE_PARRY_DISABLED | MODIFIER_STATE_DISARMED","unit":"","notes":"unmatched","text":"Apollo, Riposte: Immobilize modifier: Enabled state mask MODIFIER_STATE_PARRY_DISABLED to MODIFIER_STATE_PARRY_DISABLED | MODIFIER_STATE_DISARMED","ai_label":"Riposte pommel hit immobilize state (adds disarm)"},
+ {"id":"apollo-itani-lo-sahn-3-bonusdamagepercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"upgrade:3:BonusDamagePercent","label":"Bonus Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"new":60,"old_display":"+50%","new_display":"+60%","unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Itani Lo Sahn - T3 bonus damage increased from +50% to +60%","note_index":4,"text":"Apollo, Itani Lo Sahn T3 upgrade: +50% Bonus Damage to +60% Bonus Damage"},
+ {"id":"baba-granny-long-legs-statusresistancepercent","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:StatusResistancePercent","label":"Debuff Resist","kind":"changed","layer":"value","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Baba: Granny Long Legs - Melee Resist reduced from 30% to 25%","note_index":10,"text":"Baba, Granny Long Legs: Debuff Resist 30% to 25%"},
+ {"id":"baba-granny-long-legs-meleeresist","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:MeleeResist","label":"Melee Resist","kind":"changed","layer":"value","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note_ref":"baba-granny-long-legs-statusresistancepercent","text":"Baba, Granny Long Legs: Melee Resist 30% to 25%"},
+ {"id":"baba-baba-s-brew-barrierwindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:BarrierWindow","label":"Barrier window","kind":"changed","layer":"value","old":1.5,"new":1.6,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Baba's Brew - Cycle time increased from 1.5s to 1.6s","note_index":9,"text":"Baba, Baba's Brew: Barrier window 1.5 to 1.6"},
+ {"id":"baba-baba-s-brew-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":27,"new":28,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Cooldown increased from 27s to 28s","note_index":7,"text":"Baba, Baba's Brew: Cooldown 27s to 28s"},
+ {"id":"baba-baba-s-brew-damagepersecond","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"scale:DamagePerSecond","label":"Damage Per Second spirit scaling","kind":"changed","layer":"value","old":0.152,"new":0.13,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Burn DPS spirit scaling reduced from 0.15 to 0.13","note_index":8,"text":"Baba, Baba's Brew: Damage Per Second spirit scaling 0.152 to 0.13"},
+ {"id":"baba-baba-s-brew-firewindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:FireWindow","label":"Fire window","kind":"changed","layer":"value","old":1.5,"new":1.6,"unit":"","notes":"in_notes","note_ref":"baba-baba-s-brew-barrierwindow","text":"Baba, Baba's Brew: Fire window 1.5 to 1.6"},
+ {"id":"baba-baba-s-brew-silencewindow","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:SilenceWindow","label":"Silence window","kind":"changed","layer":"value","old":1.5,"new":1.6,"unit":"","direction":"buff","notes":"in_notes","note_ref":"baba-baba-s-brew-barrierwindow","text":"Baba, Baba's Brew: Silence window 1.5 to 1.6"},
+ {"id":"baba-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":0.7,"new":0.63,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Melee damage per boon reduced by 10%","note_index":6,"text":"Baba: Melee damage per boon 0.7 to 0.63"},
+ {"id":"baba-etecharmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"scaling:ETechArmorDamageReduction","label":"Spirit resist spirit scaling","kind":"changed","layer":"value","old":0.07,"new":0.05,"unit":"","direction":"nerf","notes":"unmatched","text":"Baba: Spirit resist spirit scaling 0.07 to 0.05"},
+ {"id":"celeste-shining-wonder-bounceradius","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:BounceRadius","label":"Bounce Range","kind":"changed","layer":"value","old":15.5,"new":15,"unit":"m","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - Bounce range reduced from 15.5m to 15m","note_index":17,"text":"Celeste, Shining Wonder: Bounce Range 15.5m to 15m"},
+ {"id":"celeste-shining-wonder-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":160,"new":170,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Shining Wonder - Cooldown increased from 160s to 170s","note_index":16,"text":"Celeste, Shining Wonder: Cooldown 160s to 170s"},
+ {"id":"celeste-shining-wonder-slowpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","layer":"value","old":32,"new":28,"unit":"%","direction":"nerf","notes":"unmatched","text":"Celeste, Shining Wonder: Move Speed 32% to 28%"},
+ {"id":"celeste-shining-wonder-1-slowpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"upgrade:1:SlowPercent","label":"Move Speed","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":16,"new":14,"old_display":"+16%","new_display":"+14%","unit":"%","direction":"nerf","notes":"unmatched","text":"Celeste, Shining Wonder T1 upgrade: +16% Move Speed to +14% Move Speed"},
+ {"id":"celeste-radiant-daggers-abilitycastrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":30,"new":25,"unit":"m","direction":"nerf","notes":"in_notes","note":"Celeste: Radiant Daggers - Cast range reduced from 30m to 25m (moved to T2)","note_index":13,"text":"Celeste, Radiant Daggers: Cast Range 30m to 25m"},
+ {"id":"celeste-radiant-daggers-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:MagicIncreasePerStack","label":"Spirit Amp per Stack","kind":"changed","layer":"value","old":7,"new":6,"unit":"%","direction":"nerf","notes":"in_notes","note":"Celeste: Radiant Daggers - Spirit Amp per Stack reduced from +7% to +6% (moved to T3)","note_index":14,"text":"Celeste, Radiant Daggers: Spirit Amp per Stack 7% to 6%"},
+ {"id":"celeste-radiant-daggers-2-abilitycastrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:2:AbilityCastRange","label":"Cast Range","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":5,"new_display":"+5m","unit":"m","notes":"unmatched","text":"Celeste, Radiant Daggers T2 upgrade now changes Cast Range by +5m"},
+ {"id":"celeste-radiant-daggers-3-magicincreaseperstack","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:3:MagicIncreasePerStack","label":"Spirit Amp per Stack","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"new":5,"old_display":"+4%","new_display":"+5%","unit":"%","direction":"buff","notes":"unmatched","text":"Celeste, Radiant Daggers T3 upgrade: +4% Spirit Amp per Stack to +5% Spirit Amp per Stack"},
+ {"id":"celeste-radiant-daggers-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycastrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCastRange]","label":"Ability upgrades 2: Property upgrades: ability cast range","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 5m, property name AbilityCastRange","unit":"","notes":"unmatched","text":"Celeste, Radiant Daggers: Ability upgrades 2: Property upgrades: ability cast range none to bonus 5m, property name AbilityCastRange","ai_label":"Radiant Daggers cast range upgrade (tier 2)"},
+ {"id":"celeste-dazzling-trick-3-debuffduration","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1.25,"new":0.75,"old_display":"+1.25s","new_display":"+0.75s","unit":"s","direction":"nerf","notes":"in_notes","note":"Celeste: Dazzling Trick - T3 silence duration reduced from +1.25s to +0.75s","note_index":12,"text":"Celeste, Dazzling Trick T3 upgrade: +1.25s Debuff Duration to +0.75s Debuff Duration"},
+ {"id":"deadman-danny-strix-salvo-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.74,"new":0.681,"unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Spirit scaling reduced by 8%","note_index":21,"text":"Deadman Danny, Strix Salvo: Damage spirit scaling 0.74 to 0.681"},
+ {"id":"deadman-danny-strix-salvo-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:CoatedDamage","label":"Marked Damage spirit scaling","kind":"changed","layer":"value","old":1.1,"new":1.012,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-damage","text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling 1.1 to 1.012"},
+ {"id":"deadman-danny-strix-salvo-3-damage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.35,"new":0.322,"old_display":"+0.35","new_display":"+0.322","unit":"","direction":"nerf","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-damage","text":"Deadman Danny, Strix Salvo T3 upgrade: +0.35 Damage spirit scaling to +0.322 Damage spirit scaling"},
+ {"id":"deadman-danny-strix-salvo-3-coateddamage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:CoatedDamage:EAddToScale","label":"Marked Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.35,"new":0.322,"old_display":"+0.35","new_display":"+0.322","unit":"","direction":"nerf","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-damage","text":"Deadman Danny, Strix Salvo T3 upgrade: +0.35 Marked Damage spirit scaling to +0.322 Marked Damage spirit scaling"},
+ {"id":"deadman-danny-chimera-mk1-2-healonhit","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit","label":"Heal On Hit","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":150,"new":125,"old_display":"+150","new_display":"+125","unit":"","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - T2 reduced from 150 Heal On Hit to 125","note_index":22,"text":"Deadman Danny, Chimera Mk1 T2 upgrade: +150 Heal On Hit to +125 Heal On Hit"},
+ {"id":"deadman-danny-chimera-mk1-2-healonhit-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit:EAddToScale","label":"Heal On Hit spirit scaling","tier":2,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":2,"new":1.7,"old_display":"+2","new_display":"+1.7","unit":"","direction":"nerf","notes":"in_notes","note_ref":"deadman-danny-chimera-mk1-2-healonhit","text":"Deadman Danny, Chimera Mk1 T2 upgrade: +2 Heal On Hit spirit scaling to +1.7 Heal On Hit spirit scaling"},
+ {"id":"deadman-danny-close-the-deal-bonusdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","layer":"value","old":75,"new":55,"unit":"%","direction":"nerf","notes":"in_notes","note":"Deadman Danny: Close The Deal - Bonus damage to under half health targets reduced from +75% to +55%","note_index":20,"text":"Deadman Danny, Close The Deal: Bonus Damage 75% to 55%"},
+ {"id":"mo-krill-burrow-radius","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":5,"new":5.5,"unit":"m","direction":"buff","notes":"in_notes","note":"Mo & Krill: Burrow - Damage radius increased by +0.5m","note_index":25,"text":"Mo & Krill, Burrow: Radius 5m to 5.5m"},
+ {"id":"mo-krill-scorn-damagehealmult","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_intimidate","section_name":"Scorn","stat":"prop:DamageHealMult","label":"Hero Damage to Heal","kind":"changed","layer":"value","old":1.2,"new":1.3,"unit":"","direction":"buff","notes":"in_notes","note":"Mo & Krill: Scorn - Heal from heroes increased from 1.2x to 1.3x","note_index":24,"text":"Mo & Krill, Scorn: Hero Damage to Heal 1.2 to 1.3"},
+ {"id":"mo-krill-sand-blast-2-grounddashreductionpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:GroundDashReductionPercent","label":"Dash Distance","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-26,"new":-28,"old_display":"-26%","new_display":"-28%","unit":"%","direction":"nerf","notes":"in_notes","note":"Mo & Krill: Sand Blast - T2 slow from -24% Slow and -26% Dash distance to -28% for both","note_index":26,"text":"Mo & Krill, Sand Blast T2 upgrade: -26% Dash Distance to -28% Dash Distance"},
+ {"id":"mo-krill-sand-blast-2-slowpercent","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"upgrade:2:SlowPercent","label":"Move Speed","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":24,"new":28,"old_display":"+24%","new_display":"+28%","unit":"%","direction":"buff","notes":"in_notes","note_ref":"mo-krill-sand-blast-2-grounddashreductionpercent","text":"Mo & Krill, Sand Blast T2 upgrade: +24% Move Speed to +28% Move Speed"},
+ {"id":"mo-krill-combo-bonushealthonkill","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:BonusHealthOnKill","label":"Bonus Max Health Per Kill","kind":"changed","layer":"value","old":40,"new":50,"unit":"","direction":"buff","notes":"in_notes","note":"Mo & Krill: Combo - Health per kill increased from 40 to 50","note_index":27,"text":"Mo & Krill, Combo: Bonus Max Health Per Kill 40 to 50"},
+ {"id":"nurse-harrow-lurking-terrors-builduplookanglevertical","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"ability_nurse_fear","section_name":"Lurking Terrors","stat":"prop:BuildupLookAngleVertical","label":"Buildup look angle vertical","kind":"changed","layer":"value","old":50,"new":65,"unit":"","notes":"in_notes","note":"Nurse Harrow: Lurking Terrors - Vertical angle increased from 50% to 65%","note_index":29,"text":"Nurse Harrow, Lurking Terrors: Buildup look angle vertical 50 to 65"},
+ {"id":"nurse-harrow-lurking-terrors-builduptime","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"ability_nurse_fear","section_name":"Lurking Terrors","stat":"prop:BuildupTime","label":"Buildup time","kind":"changed","layer":"value","old":2,"new":1.75,"unit":"","notes":"in_notes","note":"Nurse Harrow: Lurking Terrors - Fear buildup time reduced from 2s to 1.75s","note_index":30,"text":"Nurse Harrow, Lurking Terrors: Buildup time 2 to 1.75"},
+ {"id":"nurse-harrow-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"citadel_weapon_nurse_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":13.372,"new":14.442,"unit":"","direction":"buff","notes":"in_notes","note":"Nurse Harrow: Bullet damage increased by 8%","note_index":28,"text":"Nurse Harrow, Weapon: Bullet damage 13.372 to 14.442"},
+ {"id":"rat-king-scrap-grenade-m-flmeleeminfuseremaining","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"struct:m_flMeleeMinFuseRemaining","label":"Melee min fuse remaining","raw_label":true,"kind":"changed","layer":"mechanic","old":0.4,"new":0.25,"unit":"","notes":"in_notes","note":"Rat King: Scrap Grenade - Meleeing the grenade fuse time extension reduced from 0.4s to 0.25s","note_index":33,"text":"Rat King, Scrap Grenade: Melee min fuse remaining 0.4 to 0.25","ai_label":"Scrap Grenade fuse extension from melee hits"},
+ {"id":"rat-king-rule-ratannia-bonusmovespeed","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":3,"new":4,"unit":"m","direction":"buff","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Move Speed increased from +3m to +4m","note_index":34,"text":"Rat King, Rule, Ratannia!: Move Speed 3m to 4m"},
+ {"id":"rat-king-rule-ratannia-1-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-25,"new_display":"-25s","unit":"s","notes":"in_notes","note":"Rat King: Rule, Ratannia! - T1 now also reduces cooldown by -25s","note_index":35,"text":"Rat King, Rule, Ratannia! T1 upgrade now changes Cooldown by -25s"},
+ {"id":"rat-king-rule-ratannia-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -25, property name AbilityCooldown","unit":"","notes":"in_notes","note_ref":"rat-king-rule-ratannia-1-abilitycooldown","text":"Rat King, Rule, Ratannia!: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -25, property name AbilityCooldown","ai_label":"Rule, Ratannia! tier 1 cooldown reduction"},
+ {"id":"rat-king-weapon-m-iclipsize","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_weapon_ratking_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":24,"new":26,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Ammo increased from 24 to 26","note_index":32,"text":"Rat King, Weapon: Ammo 24 to 26"},
+ {"id":"rat-king-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_weapon_ratking_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.7,"new":5.8,"unit":"","direction":"buff","notes":"in_notes","note":"Rat King: Bullet damage increased from 5.7 to 5.8","note_index":31,"text":"Rat King, Weapon: Bullet damage 5.7 to 5.8"},
+ {"id":"healbane-stackingpenaltyanchorpercent","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:StackingPenaltyAnchorPercent","label":"Stacking penalty anchor percent","kind":"changed","layer":"value","new":80,"unit":"","notes":"unmatched","text":"Healbane: Stacking penalty anchor percent none to 80"},
+ {"id":"healbane-m-autointrinsicmodifiers-modifier-healbane-debuff-proc-m-debuffmodifier-m-vecauto","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_healbane_debuff_proc]/m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Auto intrinsic modifiers: healbane debuff proc: Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"HealAmpReceivePenaltyPercent, HealAmpRegenPenaltyPercent","unit":"","notes":"unmatched","text":"Healbane: Auto intrinsic modifiers: healbane debuff proc: Debuff modifier: Auto register modifier value from ability property name HealAmpReceivePenaltyPercent, HealAmpRegenPenaltyPercent to none","ai_label":"Vitality debuff proc heal amp penalty links (removed)"}
  ]
 }

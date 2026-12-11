@@ -1,0 +1,112 @@
+{
+ "schema": 2,
+ "id": "2024-09-27-5213",
+ "build": 5213,
+ "previous_build": 5212,
+ "date": "2024-09-27",
+ "time": "2024-09-27T18:51:08Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a6e2a6325b7283299a9b8913fbc45ee347febe8c",
+  "previous_commit": "9d7ec5ccf52ac6ae63e36375f6b654bafbee2dc6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9d7ec5ccf52a...a6e2a6325b72"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 2,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 0,
+  "values": 0,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2a55a8746dff56a38c221963cbb391ecc627128eec6391c560b2d0c324e86caf",
+  "generated": "2026-12-11T04:35:08Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"bebop-sticky-bomb-m-eabilityactivation","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_PRESS","new":"CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Ability activation CITADEL_ABILITY_ACTIVATION_PRESS to CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","ai_label":"Bebop Sticky Bomb ability activation type"},
+ {"id":"paradox-time-wall-m-auramodifier-m-debuffmodifier","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_AuraModifier/m_DebuffModifier","label":"New modifier: silenced (aura modifier: debuff modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Paradox, Time Wall: New modifier: silenced (aura modifier: debuff modifier)","ai_label":"Paradox Time Wall: silence debuff from aura (added)"},
+ {"id":"paradox-time-wall-m-auramodifier-m-modifierprovidedbyaura-m-debuffmodifier","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_DebuffModifier","label":"Removed modifier: silenced (aura modifier: m modifier provided by aura: debuff modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Paradox, Time Wall: Removed modifier: silenced (aura modifier: m modifier provided by aura: debuff modifier)","ai_label":"Paradox Time Wall: silence debuff from aura (removed)"},
+ {"id":"shiv-killing-blow-m-eabilityactivation","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_PRESS","new":"CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Ability activation CITADEL_ABILITY_ACTIVATION_PRESS to CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","ai_label":"Shiv Killing Blow ability activation type"},
+ {"id":"cheater-curse-modifier-entry","group":"general","entity":"modifiers-modifier_citadel_cheater_curse","entity_name":"Cheater curse (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Cheater curse (modifier): New entry","ai_label":"Cheater curse modifier entry (added)"}
+ ]
+}

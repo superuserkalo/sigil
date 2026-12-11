@@ -1,20 +1,120 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-12-01-6894",
  "build": 6894,
- "previous_build": 6890,
+ "previous_build": 6891,
  "date": "2026-12-01",
  "time": "2026-12-01T21:52:21Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "8de0b7c31084164b89ad4b3fbdc533145e224abb",
-  "previous_commit": "cc5743b6987030a2afec4f7f1bddefe5b4510732",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cc5743b69870...8de0b7c31084"
+  "previous_commit": "fa8be5c2272c70971b3838fe00b0bb5d9e99407e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fa8be5c2272c...8de0b7c31084"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_chrono",
+   "hero_ghost",
+   "hero_haze",
+   "hero_inferno",
+   "hero_priest",
+   "hero_yamato"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_flame_dash": {
+   "name": "Flame Dash",
+   "hero": "hero_inferno",
+   "slot": 2,
+   "icon": "/img/abilities/ability_flame_dash.webp"
+  },
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "ability_priest_flashbang": {
+   "name": "Consecrating Grenade",
+   "hero": "hero_priest",
+   "slot": 1,
+   "icon": "/img/abilities/ability_priest_flashbang.webp"
+  },
+  "ability_smoke_bomb": {
+   "name": "Smoke Bomb",
+   "hero": "hero_haze",
+   "slot": 2,
+   "icon": "/img/abilities/ability_smoke_bomb.webp"
+  },
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_flying_strike": {
+   "name": "Flying Slash",
+   "hero": "hero_yamato",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_flying_strike.webp"
+  }
+ },
  "counts": {
-  "changes": 6,
+  "changes": 12,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,14 +123,108 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 6,
-  "items": 0
+  "items": 0,
+  "values": 6,
+  "mechanic": 6,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f8576ee3591c302c28eff0e4b97dbe0cc880d747d32d6aa7e76ea76f70ccac12",
+  "generated": "2026-12-11T04:30:45Z",
+  "count": 6
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9961eb63d81f10bade91c65796a9021e708927a254c8b469a66557001bb3052d",
+  "generated": "2026-12-11T04:30:49Z",
+  "headline": "Six heroes lose a charge-delay upgrade bonus, making their charged abilities recharge faster",
+  "summary": "This update removes the between-charge cooldown bonus from one upgrade on six heroes. Because the bonus added time between charges, removing it should make those upgrades more useful, so the changes lean toward buffs. The size varies a lot, from Infernus and Haze, where the removed delay is large, to Lady Geist, where it is 0.1s.",
+  "game_wide": "No game-wide changes were included in this update.",
+  "heroes": [
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "unknown",
+    "why": "Smoke Bomb's upgrade 2 loses its 7s between-charge delay, so the second charge is available much sooner."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "unknown",
+    "why": "Flame Dash no longer gets the 14s between-charge delay from upgrade 3, so dash charges come back much sooner in fights."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Life Drain upgrade 3 drops a 0.1s between-charge delay, a negligible change in real play."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Time Wall upgrade 3 loses a 2s between-charge delay, which speeds up re-casting the wall in a fight."
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Consecrating Grenade upgrade 3 loses a 3s between-charge delay, so grenades can be thrown back to back more quickly."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Flying Slash upgrade 3 drops a 5s between-charge delay, letting Yamato chain slashes more often."
+   }
+  ],
+  "tokens": {
+   "input": 1310,
+   "output": 1741
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_chrono",
+   "hero_ghost",
+   "hero_haze",
+   "hero_inferno",
+   "hero_priest",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"haze-smoke-bomb-2-abilitycooldownbetweencharge","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"upgrade:2:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":2,"kind":"changed","old":7,"unit":"s","notes":"no_notes","text":"Haze, Smoke Bomb: Charge Delay (upgrade 2) 7s to none"},
- {"id":"infernus-flame-dash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":14,"unit":"s","notes":"no_notes","text":"Infernus, Flame Dash: Charge Delay (upgrade 3) 14s to none"},
- {"id":"lady-geist-life-drain-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":0.1,"unit":"s","notes":"no_notes","text":"Lady Geist, Life Drain: Charge Delay (upgrade 3) 0.1s to none"},
- {"id":"paradox-time-wall-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":2,"unit":"s","notes":"no_notes","text":"Paradox, Time Wall: Charge Delay (upgrade 3) 2s to none"},
- {"id":"venator-consecrating-grenade-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":3,"unit":"s","notes":"no_notes","text":"Venator, Consecrating Grenade: Charge Delay (upgrade 3) 3s to none"},
- {"id":"yamato-flying-slash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":5,"unit":"s","notes":"no_notes","text":"Yamato, Flying Slash: Charge Delay (upgrade 3) 5s to none"}
+ {"id":"haze-smoke-bomb-2-abilitycooldownbetweencharge","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"upgrade:2:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":7,"old_display":"+7s","unit":"s","notes":"no_notes","text":"Haze, Smoke Bomb T2 upgrade no longer changes Charge Delay (was +7s)"},
+ {"id":"haze-smoke-bomb-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycooldownbetweencharge","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 2: Property upgrades: ability cooldown between charge","ai_label":"Haze Smoke Bomb cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 7, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Haze, Smoke Bomb: Ability upgrades 2: Property upgrades: ability cooldown between charge bonus 7, property name AbilityCooldownBetweenCharge to none"},
+ {"id":"infernus-flame-dash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":14,"old_display":"+14s","unit":"s","notes":"no_notes","text":"Infernus, Flame Dash T3 upgrade no longer changes Charge Delay (was +14s)"},
+ {"id":"infernus-flame-dash-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownbetweencha","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 3: Property upgrades: ability cooldown between charge","ai_label":"Infernus Flame Dash cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 14, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Infernus, Flame Dash: Ability upgrades 3: Property upgrades: ability cooldown between charge bonus 14, property name AbilityCooldownBetweenCharge to none"},
+ {"id":"lady-geist-life-drain-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.1,"old_display":"+0.1s","unit":"s","notes":"no_notes","text":"Lady Geist, Life Drain T3 upgrade no longer changes Charge Delay (was +0.1s)"},
+ {"id":"lady-geist-life-drain-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownbetweenc","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 3: Property upgrades: ability cooldown between charge","ai_label":"Lady Geist Life Drain cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 0.1, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Lady Geist, Life Drain: Ability upgrades 3: Property upgrades: ability cooldown between charge bonus 0.1, property name AbilityCooldownBetweenCharge to none"},
+ {"id":"paradox-time-wall-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"old_display":"+2s","unit":"s","notes":"no_notes","text":"Paradox, Time Wall T3 upgrade no longer changes Charge Delay (was +2s)"},
+ {"id":"paradox-time-wall-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownbetweencharg","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 3: Property upgrades: ability cooldown between charge","ai_label":"Paradox Time Wall cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 2, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Paradox, Time Wall: Ability upgrades 3: Property upgrades: ability cooldown between charge bonus 2, property name AbilityCooldownBetweenCharge to none"},
+ {"id":"venator-consecrating-grenade-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"old_display":"+3s","unit":"s","notes":"no_notes","text":"Venator, Consecrating Grenade T3 upgrade no longer changes Charge Delay (was +3s)"},
+ {"id":"venator-consecrating-grenade-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownb","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 3: Property upgrades: ability cooldown between charge","ai_label":"Venator Consecrating Grenade cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 3, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Venator, Consecrating Grenade: Ability upgrades 3: Property upgrades: ability cooldown between charge bonus 3, property name AbilityCooldownBetweenCharge to none"},
+ {"id":"yamato-flying-slash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"old_display":"+5s","unit":"s","notes":"no_notes","text":"Yamato, Flying Slash T3 upgrade no longer changes Charge Delay (was +5s)"},
+ {"id":"yamato-flying-slash-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownbetweencha","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownBetweenCharge]","label":"Ability upgrades 3: Property upgrades: ability cooldown between charge","ai_label":"Yamato Flying Slash cooldown between charges upgrade (removed)","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 5, property name AbilityCooldownBetweenCharge","unit":"","notes":"no_notes","text":"Yamato, Flying Slash: Ability upgrades 3: Property upgrades: ability cooldown between charge bonus 5, property name AbilityCooldownBetweenCharge to none"}
  ]
 }

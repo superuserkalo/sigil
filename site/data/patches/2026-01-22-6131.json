@@ -1,0 +1,90 @@
+{
+ "schema": 2,
+ "id": "2026-01-22-6131",
+ "build": 6131,
+ "previous_build": 6128,
+ "date": "2026-01-22",
+ "time": "2026-01-23T01:33:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "41883df382a30ba33e3584707b80db77b0296d78",
+  "previous_commit": "96edfbcab1cb366e0efd59a4cb63deae6fd68919",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/96edfbcab1cb...41883df382a3"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_rechargingbullets": {
+   "name": "Recharging Rush",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "recharging-rush",
+   "icon": "/img/items/upgrade_rechargingbullets.webp"
+  }
+ },
+ "abilities": {
+  "cosmetic_item_voting_poster": {
+   "name": "Place Poster"
+  }
+ },
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 6,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d3efbf1d12da4bc919fa29203cfdb8ad83ef94d9153ccb0da703a23510f20a7f",
+  "generated": "2026-12-11T04:32:45Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"recharging-rush-m-strprocsound","group":"items","entity":"upgrade_rechargingbullets","entity_name":"Recharging Rush","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strProcSound","label":"Proc sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Armor.Witchmail.Proc","new":"soundevent:Mods.Weapon.Recharging.Rush.Proc","unit":"","text":"Recharging Rush: Proc sound soundevent:Mods.Armor.Witchmail.Proc to soundevent:Mods.Weapon.Recharging.Rush.Proc"},
+ {"id":"all-heroes-place-poster-m-abilitybehaviorsbits-citadel-ability-behavior-not-silencable","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"cosmetic_item_voting_poster","section_name":"Place Poster","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_NOT_SILENCABLE","label":"Behaviour flag: not silencable","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"All heroes, Place Poster: Behaviour flag: not silencable off to on"},
+ {"id":"no-teleport-modifier-entry","group":"general","entity":"modifiers-modifier_no_teleport","entity_name":"No teleport (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"No teleport (modifier): New entry"},
+ {"id":"street-brawl-intro-player-modifier-m-vecpostprocesseffects-1-m-flstartdelay","group":"general","entity":"modifiers-modifier_street_brawl_intro_player","entity_name":"Street brawl intro player (modifier)","section":"base","section_name":"","stat":"struct:m_vecPostProcessEffects/[1]/m_flStartDelay","label":"Post process effects 2: Start delay","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":4,"unit":"","trend":"down","notes":"no_notes","text":"Street brawl intro player (modifier): Post process effects 2: Start delay 5 to 4","ai_label":"Street brawl intro post-process effect 2 start delay"},
+ {"id":"street-brawl-intro-player-modifier-m-flpostprocessingfadeintime","group":"general","entity":"modifiers-modifier_street_brawl_intro_player","entity_name":"Street brawl intro player (modifier)","section":"base","section_name":"","stat":"struct:m_flPostProcessingFadeInTime","label":"Post processing fade in time","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"unit":"","notes":"no_notes","text":"Street brawl intro player (modifier): Post processing fade in time 0 to none","ai_label":"Street brawl intro post-process fade-in time (removed)"},
+ {"id":"street-brawl-intro-player-modifier-m-flpostprocessingfadeouttime","group":"general","entity":"modifiers-modifier_street_brawl_intro_player","entity_name":"Street brawl intro player (modifier)","section":"base","section_name":"","stat":"struct:m_flPostProcessingFadeOutTime","label":"Post processing fade out time","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"unit":"","notes":"no_notes","text":"Street brawl intro player (modifier): Post processing fade out time 5 to none","ai_label":"Street brawl intro post-process fade-out time (removed)"},
+ {"id":"street-brawl-intro-player-modifier-m-flpostprocessingholdtime","group":"general","entity":"modifiers-modifier_street_brawl_intro_player","entity_name":"Street brawl intro player (modifier)","section":"base","section_name":"","stat":"struct:m_flPostProcessingHoldTime","label":"Post processing hold time","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"unit":"","notes":"no_notes","text":"Street brawl intro player (modifier): Post processing hold time 2 to none","ai_label":"Street brawl intro post-process hold time (removed)"}
+ ]
+}

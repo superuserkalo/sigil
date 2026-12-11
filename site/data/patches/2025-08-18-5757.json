@@ -1,20 +1,58 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-18-5757",
  "build": 5757,
- "previous_build": 5747,
+ "previous_build": 5752,
  "date": "2025-08-18",
  "time": "2025-08-18T23:51:41Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "5ecd30a074ca44cac50ee00951cbeb8f2c2d36c3",
-  "previous_commit": "04fc45ebd4ec67f38eacd0ec04d988fb4882c4b6",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/04fc45ebd4ec...5ecd30a074ca"
+  "previous_commit": "6eb678600f6ee41def82f2ecc727e3ffdbbc888e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6eb678600f6e...5ecd30a074ca"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_drifter"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  }
+ },
+ "abilities": {
+  "ability_vampirebat_batblink_trigger": {
+   "name": "ability_vampirebat_batblink_trigger",
+   "icon": "/img/abilities/ability_vampirebat_batblink_trigger.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 2,
   "added": 0,
@@ -23,10 +61,47 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3d68d76b39ec2ab8f993913c5d0f229872337d49d14386d1ab56a3d6e8ee7c8c",
+  "generated": "2026-12-11T04:38:30Z",
+  "headline": "Drifter nerfed slightly: lower bullet damage per boon and a smaller headshot bonus",
+  "summary": "Drifter is the only hero with hero-specific stat changes here, and both are reductions to his gun damage. A separate Vampire Bat behaviour flag change is listed under Other abilities with no hero attached, so it gets no verdict here.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Trims gun damage per boon and the headshot bonus. Hurts precision players most; the rest of his kit is untouched."
+   }
+  ],
+  "tokens": {
+   "input": 785,
+   "output": 864
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_drifter"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.786,"new":0.77,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.786 to 0.77"},
- {"id":"drifter-ecritdamagebonusscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":0.6,"new":0.55,"unit":"x","direction":"nerf","notes":"no_notes","text":"Drifter: Headshot damage bonus 0.6x to 0.55x"}
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.786,"new":0.77,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.786 to 0.77"},
+ {"id":"drifter-ecritdamagebonusscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","layer":"value","old":0.6,"new":0.55,"unit":"x","direction":"nerf","notes":"no_notes","text":"Drifter: Headshot damage bonus 0.6x to 0.55x"},
+ {"id":"other-abilities-ability-vampirebat-batblink-trigger-m-abilitybehaviorsbits-citadel-ability","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_vampirebat_batblink_trigger","section_name":"ability_vampirebat_batblink_trigger","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TRIGGER","label":"Behaviour flag: trigger","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Behaviour flag: trigger off to on"}
  ]
 }

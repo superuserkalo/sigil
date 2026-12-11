@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-06-6364",
  "build": 6364,
  "previous_build": 6362,
@@ -11,22 +11,154 @@
   "previous_commit": "30c58e4f445de47fec5c19ce1122de8df29461e7",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/30c58e4f445d...8ba1a546522a"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_mirage"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost",
+   "hero_kelvin"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "ability_health_swap": {
+   "name": "Soul Exchange",
+   "hero": "hero_ghost",
+   "slot": 4,
+   "icon": "/img/abilities/ability_health_swap.webp"
+  },
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 7,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 1,
+  "mechanic": 6,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "68f64f1a9946f817ec923c1024ce8a15cb3ac8485e1e5b13a53feb87ecdf7ea3",
+  "generated": "2026-12-11T04:32:10Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b1b0be64c5b4c07c6319ff1d5a49a213a87511a55b6ffd6102f204d96709c3e1",
+  "generated": "2026-12-11T04:37:54Z",
+  "headline": "Mirage's Djinn's Mark procs faster, Kelvin's Frozen Shelter is recast as a cone, Lady Geist has no balance change",
+  "summary": "This update has no Valve notes and touches three heroes. Mirage gets a small buff to Djinn's Mark at its third upgrade, while Kelvin's Frozen Shelter is reworked from a circle cast on release into a cone cast on press. Lady Geist's change only registers modifier values and does not change any numbers.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Soul Exchange registers TechPower and TechResist modifier values. No numbers changed, so this has no balance effect."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Djinn's Mark gets a -1s max frequency and a bonus -1 proc cooldown at upgrade 3, so the mark procs more often in late fights."
+   }
+  ],
+  "tokens": {
+   "input": 1066,
+   "output": 1210
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost",
+   "hero_kelvin",
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"kelvin-frozen-shelter-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-uni","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frozen Shelter: Behaviour flag: use instant cast unit target ui off to on"},
- {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"kind":"changed","new":-1,"unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark: Max Frequency (upgrade 3) none to -1s"}
+ {"id":"kelvin-frozen-shelter-m-eabilityactivation","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_ON_BUTTON_RELEASE","new":"CITADEL_ABILITY_ACTIVATION_PRESS","unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ability activation CITADEL_ABILITY_ACTIVATION_ON_BUTTON_RELEASE to CITADEL_ABILITY_ACTIVATION_PRESS","ai_label":"Frozen Shelter cast trigger (button press or release)"},
+ {"id":"kelvin-frozen-shelter-m-eabilitytargetingshape","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_eAbilityTargetingShape","label":"Ability targeting shape","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_TARGETING_SHAPE_CIRCLE","new":"CITADEL_ABILITY_TARGETING_SHAPE_CONE","unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ability targeting shape CITADEL_ABILITY_TARGETING_SHAPE_CIRCLE to CITADEL_ABILITY_TARGETING_SHAPE_CONE","ai_label":"Frozen Shelter targeting area shape"},
+ {"id":"kelvin-frozen-shelter-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-uni","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frozen Shelter: Behaviour flag: use instant cast unit target ui off to on"},
+ {"id":"lady-geist-soul-exchange-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyn","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechPower]","label":"Buff modifier: Auto register modifier value from ability property name: TechPower","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Buff modifier: Auto register modifier value from ability property name: TechPower","ai_label":"Soul Exchange buff: Tech Power auto-applied to modifier"},
+ {"id":"lady-geist-soul-exchange-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyn-2","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechResist]","label":"Buff modifier: Auto register modifier value from ability property name: TechResist","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Buff modifier: Auto register modifier value from ability property name: TechResist","ai_label":"Soul Exchange buff: Tech Resist auto-applied to modifier"},
+ {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-1,"new_display":"-1s","unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark T3 upgrade now changes Max Frequency by -1s"},
+ {"id":"mirage-djinn-s-mark-m-vecabilityupgrades-2-m-vecpropertyupgrades-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ProcCooldown]","label":"Ability upgrades 3: Property upgrades: proc cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -1, property name ProcCooldown","unit":"","notes":"no_notes","text":"Mirage, Djinn's Mark: Ability upgrades 3: Property upgrades: proc cooldown none to bonus -1, property name ProcCooldown","ai_label":"Djinn's Mark upgrade 3: proc cooldown bonus"}
  ]
 }

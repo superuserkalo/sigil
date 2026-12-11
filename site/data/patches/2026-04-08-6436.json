@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-08-6436",
  "build": 6436,
  "previous_build": 6430,
@@ -11,21 +11,102 @@
   "previous_commit": "62397d414e8239791e5b1551031d8d7924ca270c",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/62397d414e82...640afc33fc38"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar",
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "upgrade_ultimate_burst": {
+   "name": "Lightning Scroll",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "lightning-scroll",
+   "icon": "/img/items/upgrade_ultimate_burst.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  },
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 5,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 1,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9dbd0f237e6ac19dad9687f3ca75474b364d30e2b4117371f9b846280308c6ac",
+  "generated": "2026-12-11T04:31:49Z",
+  "count": 3
  },
  "changes": [
- {"id":"rem-tag-along-m-abilitybehaviorsbits-citadel-ability-behavior-can-cancel-during-cast-delay","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_CANCEL_DURING_CAST_DELAY","label":"Behaviour flag: can cancel during cast delay","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Rem, Tag Along: Behaviour flag: can cancel during cast delay on to off"}
+ {"id":"rem-tag-along-m-abilitybehaviorsbits-citadel-ability-behavior-can-cancel-during-cast-delay","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_CANCEL_DURING_CAST_DELAY","label":"Behaviour flag: can cancel during cast delay","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Rem, Tag Along: Behaviour flag: can cancel during cast delay on to off"},
+ {"id":"vindicta-assassinate-m-flkillcheckduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_flKillCheckDuration","label":"Kill check duration","raw_label":true,"kind":"changed","layer":"mechanic","new":4,"unit":"","notes":"no_notes","text":"Vindicta, Assassinate: Kill check duration none to 4","ai_label":"Vindicta Assassinate kill check duration"},
+ {"id":"vindicta-assassinate-m-killcheckmodifier-m-flduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_KillCheckModifier/m_flDuration","label":"Kill check modifier: Duration","raw_label":true,"kind":"changed","layer":"mechanic","old":4,"unit":"","notes":"no_notes","text":"Vindicta, Assassinate: Kill check modifier: Duration 4 to none","ai_label":"Vindicta Assassinate kill check modifier duration (removed)"},
+ {"id":"lightning-scroll-m-vectooltipsectioninfo-2","group":"items","entity":"upgrade_ultimate_burst","entity_name":"Lightning Scroll","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/[2]","label":"Tooltip section info 3","raw_label":true,"kind":"changed","layer":"internal","new":"block of 2 values","unit":"","text":"Lightning Scroll: Tooltip section info 3 none to block of 2 values"},
+ {"id":"stunned-no-cc-diminish-modifier-entry","group":"general","entity":"modifiers-modifier_citadel_stunned_no_cc_diminish","entity_name":"Stunned no cc diminish (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Stunned no cc diminish (modifier): New entry"}
  ]
 }

@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "id": "2024-09-13-5151",
+ "build": 5151,
+ "previous_build": 5145,
+ "date": "2024-09-13",
+ "time": "2024-09-14T00:52:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "907ad15084df5e59a07c12f3a08bc7a96f499809",
+  "previous_commit": "0252eeaf5afd1a40f313d3421d8b69fa335265f9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0252eeaf5afd...907ad15084df"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  }
+ },
+ "abilities": {
+  "ability_warden_lock_down": {
+   "name": "Binding Word",
+   "hero": "hero_warden",
+   "slot": 3,
+   "icon": "/img/abilities/ability_warden_lock_down.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3980791e854bac9d6472e896d11d1d4f16cd0ac9f1bdffbae4d631cd9f3301f7",
+  "generated": "2026-12-11T04:35:12Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"warden-binding-word-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_lock_down","section_name":"Binding Word","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Warden, Binding Word: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Warden Binding Word debuff modifier attributes"}
+ ]
+}

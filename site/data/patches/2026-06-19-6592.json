@@ -1,0 +1,322 @@
+{
+ "schema": 2,
+ "id": "2026-06-19-6592",
+ "build": 6592,
+ "previous_build": 6591,
+ "date": "2026-06-19",
+ "time": "2026-06-19T22:07:23Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9acfa2f78ed73aa4c8270ddf3ca74d3c7c16c9f5",
+  "previous_commit": "934774b42e9bace969562c41957f81496a3f0bd3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/934774b42e9b...9acfa2f78ed7"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 40,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 38,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 40,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"abrams-m-strrosteravoidedsound","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Atlas.Hero.Avoided.VO","unit":"","text":"Abrams: Roster avoided sound none to soundevent:Generated.Atlas.Hero.Avoided.VO"},
+ {"id":"apollo-m-strrosteravoidedsound","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Fencer.Hero.Avoided.VO","unit":"","text":"Apollo: Roster avoided sound none to soundevent:Generated.Fencer.Hero.Avoided.VO"},
+ {"id":"bebop-m-strrosteravoidedsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Bebop.Hero.Avoided.VO","unit":"","text":"Bebop: Roster avoided sound none to soundevent:Generated.Bebop.Hero.Avoided.VO"},
+ {"id":"billy-m-strrosteravoidedsound","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Punkgoat.Hero.Avoided.VO","unit":"","text":"Billy: Roster avoided sound none to soundevent:Generated.Punkgoat.Hero.Avoided.VO"},
+ {"id":"calico-m-strrosteravoidedsound","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Nano.Hero.Avoided.VO","unit":"","text":"Calico: Roster avoided sound none to soundevent:Generated.Nano.Hero.Avoided.VO"},
+ {"id":"celeste-m-strrosteravoidedsound","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Unicorn.Hero.Avoided.VO","unit":"","text":"Celeste: Roster avoided sound none to soundevent:Generated.Unicorn.Hero.Avoided.VO"},
+ {"id":"drifter-m-strrosteravoidedsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Drifter.Hero.Avoided.VO","unit":"","text":"Drifter: Roster avoided sound none to soundevent:Generated.Drifter.Hero.Avoided.VO"},
+ {"id":"dynamo-m-strrosteravoidedsound","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Dynamo.Hero.Avoided.VO","unit":"","text":"Dynamo: Roster avoided sound none to soundevent:Generated.Dynamo.Hero.Avoided.VO"},
+ {"id":"graves-m-strrosteravoidedsound","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Necro.Hero.Avoided.VO","unit":"","text":"Graves: Roster avoided sound none to soundevent:Generated.Necro.Hero.Avoided.VO"},
+ {"id":"grey-talon-m-strrosteravoidedsound","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Orion.Hero.Avoided.VO","unit":"","text":"Grey Talon: Roster avoided sound none to soundevent:Generated.Orion.Hero.Avoided.VO"},
+ {"id":"haze-m-strrosteravoidedsound","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Haze.Hero.Avoided.VO","unit":"","text":"Haze: Roster avoided sound none to soundevent:Generated.Haze.Hero.Avoided.VO"},
+ {"id":"holliday-m-strrosteravoidedsound","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Astro.Hero.Avoided.VO","unit":"","text":"Holliday: Roster avoided sound none to soundevent:Generated.Astro.Hero.Avoided.VO"},
+ {"id":"infernus-m-strrosteravoidedsound","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Inferno.Hero.Avoided.VO","unit":"","text":"Infernus: Roster avoided sound none to soundevent:Generated.Inferno.Hero.Avoided.VO"},
+ {"id":"ivy-m-strrosteravoidedsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Tengu.Hero.Avoided.VO","unit":"","text":"Ivy: Roster avoided sound none to soundevent:Generated.Tengu.Hero.Avoided.VO"},
+ {"id":"kelvin-m-strrosteravoidedsound","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Kelvin.Hero.Avoided.VO","unit":"","text":"Kelvin: Roster avoided sound none to soundevent:Generated.Kelvin.Hero.Avoided.VO"},
+ {"id":"lady-geist-m-strrosteravoidedsound","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Ghost.Hero.Avoided.VO","unit":"","text":"Lady Geist: Roster avoided sound none to soundevent:Generated.Ghost.Hero.Avoided.VO"},
+ {"id":"lash-m-strrosteravoidedsound","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Lash.Hero.Avoided.VO","unit":"","text":"Lash: Roster avoided sound none to soundevent:Generated.Lash.Hero.Avoided.VO"},
+ {"id":"mcginnis-m-strrosteravoidedsound","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Forge.Hero.Avoided.VO","unit":"","text":"McGinnis: Roster avoided sound none to soundevent:Generated.Forge.Hero.Avoided.VO"},
+ {"id":"mina-m-strrosteravoidedsound","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Vampirebat.Hero.Avoided.VO","unit":"","text":"Mina: Roster avoided sound none to soundevent:Generated.Vampirebat.Hero.Avoided.VO"},
+ {"id":"mirage-m-strrosteravoidedsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Mirage.Hero.Avoided.VO","unit":"","text":"Mirage: Roster avoided sound none to soundevent:Generated.Mirage.Hero.Avoided.VO"},
+ {"id":"mo-krill-m-strrosteravoidedsound","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Krill.Hero.Avoided.VO","unit":"","text":"Mo & Krill: Roster avoided sound none to soundevent:Generated.Krill.Hero.Avoided.VO"},
+ {"id":"paige-m-strrosteravoidedsound","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Bookworm.Hero.Avoided.VO","unit":"","text":"Paige: Roster avoided sound none to soundevent:Generated.Bookworm.Hero.Avoided.VO"},
+ {"id":"paradox-m-strrosteravoidedsound","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Chrono.Hero.Avoided.VO","unit":"","text":"Paradox: Roster avoided sound none to soundevent:Generated.Chrono.Hero.Avoided.VO"},
+ {"id":"pocket-m-strrosteravoidedsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Synth.Hero.Avoided.VO","unit":"","text":"Pocket: Roster avoided sound none to soundevent:Generated.Synth.Hero.Avoided.VO"},
+ {"id":"rem-m-strrosteravoidedsound","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Familiar.Hero.Avoided.VO","unit":"","text":"Rem: Roster avoided sound none to soundevent:Generated.Familiar.Hero.Avoided.VO"},
+ {"id":"seven-m-strrosteravoidedsound","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Gigawatt.Hero.Avoided.VO","unit":"","text":"Seven: Roster avoided sound none to soundevent:Generated.Gigawatt.Hero.Avoided.VO"},
+ {"id":"shiv-m-strrosteravoidedsound","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Shiv.Hero.Avoided.VO","unit":"","text":"Shiv: Roster avoided sound none to soundevent:Generated.Shiv.Hero.Avoided.VO"},
+ {"id":"silver-m-strrosteravoidedsound","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Werewolf.Hero.Avoided.VO","unit":"","text":"Silver: Roster avoided sound none to soundevent:Generated.Werewolf.Hero.Avoided.VO"},
+ {"id":"sinclair-m-strrosteravoidedsound","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Magician.Hero.Avoided.VO","unit":"","text":"Sinclair: Roster avoided sound none to soundevent:Generated.Magician.Hero.Avoided.VO"},
+ {"id":"the-doorman-m-strrosteravoidedsound","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Doorman.Hero.Avoided.VO","unit":"","text":"The Doorman: Roster avoided sound none to soundevent:Generated.Doorman.Hero.Avoided.VO"},
+ {"id":"venator-m-strrosteravoidedsound","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Priest.Hero.Avoided.VO","unit":"","text":"Venator: Roster avoided sound none to soundevent:Generated.Priest.Hero.Avoided.VO"},
+ {"id":"victor-m-strrosteravoidedsound","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Frank.Hero.Avoided.VO","unit":"","text":"Victor: Roster avoided sound none to soundevent:Generated.Frank.Hero.Avoided.VO"},
+ {"id":"vindicta-m-strrosteravoidedsound","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Hornet.Hero.Avoided.VO","unit":"","text":"Vindicta: Roster avoided sound none to soundevent:Generated.Hornet.Hero.Avoided.VO"},
+ {"id":"viscous-m-strrosteravoidedsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Viscous.Hero.Avoided.VO","unit":"","text":"Viscous: Roster avoided sound none to soundevent:Generated.Viscous.Hero.Avoided.VO"},
+ {"id":"vyper-m-strrosteravoidedsound","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Viper.Hero.Avoided.VO","unit":"","text":"Vyper: Roster avoided sound none to soundevent:Generated.Viper.Hero.Avoided.VO"},
+ {"id":"warden-m-strrosteravoidedsound","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Warden.Hero.Avoided.VO","unit":"","text":"Warden: Roster avoided sound none to soundevent:Generated.Warden.Hero.Avoided.VO"},
+ {"id":"wraith-m-strrosteravoidedsound","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Wraith.Hero.Avoided.VO","unit":"","text":"Wraith: Roster avoided sound none to soundevent:Generated.Wraith.Hero.Avoided.VO"},
+ {"id":"yamato-m-strrosteravoidedsound","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Yamato.Hero.Avoided.VO","unit":"","text":"Yamato: Roster avoided sound none to soundevent:Generated.Yamato.Hero.Avoided.VO"},
+ {"id":"hero-airheart-in-development-m-hgeneratedvoeventscript","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_hGeneratedVOEventScript","label":"Generated vo event script","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:soundevents/vo/generated_vo_hero_airheart.vsndevts","unit":"","text":"hero_airheart (in development): Generated vo event script none to resource_name:soundevents/vo/generated_vo_hero_airheart.vsndevts"},
+ {"id":"wrecker-in-development-m-strrosteravoidedsound","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_strRosterAvoidedSound","label":"Roster avoided sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Wrecker.Hero.Avoided.VO","unit":"","text":"Wrecker (in development): Roster avoided sound none to soundevent:Generated.Wrecker.Hero.Avoided.VO"}
+ ]
+}

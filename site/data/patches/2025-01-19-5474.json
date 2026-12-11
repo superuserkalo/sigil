@@ -1,125 +1,833 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-01-19-5474",
  "build": 5474,
- "previous_build": 5467,
+ "previous_build": 5470,
  "date": "2025-01-19",
  "time": "2025-01-20T00:03:55Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "4d079289562df7a50e9866fde5cdcdb04683cc5e",
-  "previous_commit": "b733fa4f83d8fa23fb3c68109c0612ba7e8fb63f",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b733fa4f83d8...4d079289562d"
+  "previous_commit": "f0a15c5b3e7359b1dfb08f4364bf7bff6056707f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f0a15c5b3e73...4d079289562d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_kelvin",
+   "hero_nano"
+  ],
+  "nerfed": [
+   "hero_bebop",
+   "hero_hornet",
+   "hero_magician",
+   "hero_shiv",
+   "hero_viper",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-weapon-m-flbulletdamage",
+   "label": "Bullet damage",
+   "section_name": "Weapon",
+   "stat": "weapon:m_flBulletDamage",
+   "unit": "",
+   "count": 23,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bebop",
+    "hero_chrono",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_orion",
+    "hero_synth",
+    "hero_tengu",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [
+    "hero_nano",
+    "hero_shiv",
+    "hero_viper"
+   ],
+   "delta_pct": -10,
+   "direction": "nerf"
+  },
+  {
+   "id": "global-base-modifier-value-base-bullet-damage-from-level",
+   "label": "Bullet damage per boon",
+   "section_name": "Base stats",
+   "stat": "level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL",
+   "unit": "",
+   "count": 24,
+   "heroes": [
+    "hero_atlas",
+    "hero_bebop",
+    "hero_chrono",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith"
+   ],
+   "except": [
+    "hero_astro",
+    "hero_yamato"
+   ],
+   "delta_pct": -10,
+   "direction": "nerf"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_bullet_armor_reduction_aura": {
+   "name": "Hunter's Aura",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "hunter-s-aura",
+   "icon": "/img/items/upgrade_bullet_armor_reduction_aura.webp"
+  },
+  "upgrade_improved_stamina": {
+   "name": "Extra Stamina",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "extra-stamina",
+   "icon": "/img/items/upgrade_improved_stamina.webp"
+  },
+  "upgrade_sharpshooter": {
+   "name": "Sharpshooter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "sharpshooter",
+   "icon": "/img/items/upgrade_sharpshooter.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  }
+ },
+ "abilities": {
+  "ability_crackshot": {
+   "name": "Crackshot",
+   "hero": "hero_astro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_crackshot.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_gravity_lasso": {
+   "name": "Spirit Lasso",
+   "hero": "hero_astro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_gravity_lasso.webp"
+  },
+  "ability_magician_animalcurse": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalcurse.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "ability_nano_dash": {
+   "name": "Leaping Slash",
+   "hero": "hero_nano",
+   "slot": 2,
+   "icon": "/img/abilities/ability_nano_dash.webp"
+  },
+  "ability_viper_snakedash": {
+   "name": "Slither",
+   "hero": "hero_viper",
+   "slot": 3,
+   "icon": "/img/abilities/ability_viper_snakedash.webp"
+  },
+  "ability_viper_venom": {
+   "name": "Lethal Venom",
+   "hero": "hero_viper",
+   "slot": 2,
+   "icon": "/img/abilities/ability_viper_venom.webp"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_ability_hook": {
+   "name": "Hook",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  },
+  "citadel_ability_psychic_lift": {
+   "name": "Telekinesis",
+   "hero": "hero_wraith",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_psychic_lift.webp"
+  },
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "citadel_weapon_archer_set": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/citadel_weapon_archer_set.webp"
+  },
+  "citadel_weapon_astro_set": {
+   "name": "Weapon",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/citadel_weapon_astro_set.webp"
+  },
+  "citadel_weapon_bebop_set": {
+   "name": "Weapon",
+   "hero": "hero_bebop",
+   "icon": "/img/abilities/citadel_weapon_bebop_set.webp"
+  },
+  "citadel_weapon_bull_set": {
+   "name": "Weapon",
+   "hero": "hero_atlas",
+   "icon": "/img/abilities/citadel_weapon_bull_set.webp"
+  },
+  "citadel_weapon_chrono_set": {
+   "name": "Weapon",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_weapon_chrono_set.webp"
+  },
+  "citadel_weapon_digger_set": {
+   "name": "Weapon",
+   "hero": "hero_krill",
+   "icon": "/img/abilities/citadel_weapon_digger_set.webp"
+  },
+  "citadel_weapon_engineer_set": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_weapon_engineer_set.webp"
+  },
+  "citadel_weapon_ghost_set": {
+   "name": "Weapon",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/citadel_weapon_ghost_set.webp"
+  },
+  "citadel_weapon_gigawatt_set": {
+   "name": "Weapon",
+   "hero": "hero_gigawatt",
+   "icon": "/img/abilities/citadel_weapon_gigawatt_set.webp"
+  },
+  "citadel_weapon_haze_set": {
+   "name": "Weapon",
+   "hero": "hero_haze",
+   "icon": "/img/abilities/citadel_weapon_haze_set.webp"
+  },
+  "citadel_weapon_hornet_set": {
+   "name": "Weapon",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_weapon_hornet_set.webp"
+  },
+  "citadel_weapon_inferno_set": {
+   "name": "Weapon",
+   "hero": "hero_inferno",
+   "icon": "/img/abilities/citadel_weapon_inferno_set.webp"
+  },
+  "citadel_weapon_kelvin_set": {
+   "name": "Weapon",
+   "hero": "hero_kelvin",
+   "icon": "/img/abilities/citadel_weapon_kelvin_set.webp"
+  },
+  "citadel_weapon_lash_set": {
+   "name": "Weapon",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/citadel_weapon_lash_set.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  },
+  "citadel_weapon_mirage_set": {
+   "name": "Weapon",
+   "hero": "hero_mirage",
+   "icon": "/img/abilities/citadel_weapon_mirage_set.webp"
+  },
+  "citadel_weapon_nano_set": {
+   "name": "Weapon",
+   "hero": "hero_nano",
+   "icon": "/img/abilities/citadel_weapon_nano_set.webp"
+  },
+  "citadel_weapon_shiv_set": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_set.webp"
+  },
+  "citadel_weapon_slork_set": {
+   "name": "citadel_weapon_slork_set",
+   "icon": "/img/abilities/citadel_weapon_slork_set.webp"
+  },
+  "citadel_weapon_sumo_set": {
+   "name": "Weapon",
+   "hero": "hero_dynamo",
+   "icon": "/img/abilities/citadel_weapon_sumo_set.webp"
+  },
+  "citadel_weapon_synth_set": {
+   "name": "Weapon",
+   "hero": "hero_synth",
+   "icon": "/img/abilities/citadel_weapon_synth_set.webp"
+  },
+  "citadel_weapon_tengu_set": {
+   "name": "Weapon",
+   "hero": "hero_tengu",
+   "icon": "/img/abilities/citadel_weapon_tengu_set.webp"
+  },
+  "citadel_weapon_viper_set": {
+   "name": "Weapon",
+   "hero": "hero_viper",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  },
+  "citadel_weapon_viscous_set": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/citadel_weapon_viscous_set.webp"
+  },
+  "citadel_weapon_warden_set": {
+   "name": "Weapon",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_weapon_warden_set.webp"
+  },
+  "citadel_weapon_wraith_set": {
+   "name": "Weapon",
+   "hero": "hero_wraith",
+   "icon": "/img/abilities/citadel_weapon_wraith_set.webp"
+  },
+  "citadel_weapon_wrecker_set": {
+   "name": "citadel_weapon_wrecker_set",
+   "icon": "/img/abilities/citadel_weapon_wrecker_set.webp"
+  },
+  "citadel_weapon_yamato_set": {
+   "name": "Weapon",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/citadel_weapon_yamato_set.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 95,
+  "changes": 113,
   "buffs": 13,
-  "nerfs": 73,
+  "nerfs": 75,
   "added": 0,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 26,
-  "items": 4
+  "items": 4,
+  "values": 97,
+  "mechanic": 16,
+  "internal": 0,
+  "folded": 47
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c59eb46010ccf25db4d817301becbc7b34680990ff611c552c8b7090da65894b",
+  "generated": "2026-12-11T04:34:20Z",
+  "count": 16
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4d42bc0e397f6c86c24dc77ca0127e1f6df4b49f6a94428bffcccfb210d777bf",
+  "generated": "2026-12-11T04:43:17Z",
+  "headline": "Broad gun damage cut hits most heroes; Shiv, Vyper, Vindicta and Bebop take the heaviest nerfs",
+  "summary": "This update cuts gun damage across most of the roster, then layers hero-specific cuts on top for several of the heaviest hitters. Calico, Kelvin and Sinclair's Rabbit Hex get the clearest buffs, while Shiv, Vyper and Vindicta take the sharpest hits.",
+  "game_wide": "Most heroes lose 10% bullet damage and 10% of their per-boon gun scaling, which lowers time-to-kill for gun-focused builds and makes ability damage matter more.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Leaping Slash gets a wider radius and a much stronger second upgrade, and Ava's move speed bonus rises. Her gun drop is only 1%."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "mixed",
+    "why": "Gun scaling per boon rises slightly and Spirit Lasso lasts longer, but Powder Keg's second upgrade explosion damage is cut."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Max health rises from 600 to 650, a modest durability gain that helps him survive trades and sustain."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Fire Scarabs loses base HP steal but gains much more spirit scaling. It is weaker early and stronger for high-spirit builds."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "THE MAGNIFICENT SINCLAIR",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Gun damage falls 30%, Lethal Venom max damage drops from 200 to 180, and move speed and Slither's slide resist are also reduced."
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Gun damage per boon drops 20%, and she is excluded from the game-wide per-boon cut, so this is her main scaling change."
+   }
+  ],
+  "tokens": {
+   "input": 3358,
+   "output": 3361
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_kelvin",
+   "hero_mirage"
+  ],
+  "nerfed": [
+   "hero_bebop",
+   "hero_hornet",
+   "hero_viper",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_magician",
+   "hero_nano",
+   "hero_shiv",
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.251429,"new":0.226286,"unit":"","direction":"nerf","notes":"no_notes","text":"Abrams: Bullet damage per boon 0.2514 to 0.2263"},
- {"id":"abrams-weapon-m-flbulletdamage","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_weapon_bull_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.5,"new":4.05,"unit":"","direction":"nerf","notes":"no_notes","text":"Abrams, Weapon: Bullet damage 4.5 to 4.05"},
- {"id":"bebop-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.33,"new":0.297,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop: Bullet damage per boon 0.33 to 0.297"},
- {"id":"bebop-hook-1-bulletamp","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"upgrade:1:BulletAmp","label":"Bullet amp","tier":1,"kind":"changed","old":30,"new":25,"unit":"","notes":"no_notes","text":"Bebop, Hook: Bullet amp (upgrade 1) 30 to 25"},
- {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 120 to 110"},
- {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":80,"new":75,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage (upgrade 2) 80 to 75"},
- {"id":"bebop-exploding-uppercut-2-buffbaseweaponpct","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:2:BuffBaseWeaponPct","label":"Buff base weapon pct","tier":2,"kind":"changed","old":60,"new":50,"unit":"","notes":"no_notes","text":"Bebop, Exploding Uppercut: Buff base weapon pct (upgrade 2) 60 to 50"},
- {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.3,"new":4.77,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Weapon: Bullet damage 5.3 to 4.77"},
- {"id":"calico-ava-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"kind":"changed","old":25,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"Calico, Ava: Move Speed bonus (upgrade 2) 25% to 35%"},
- {"id":"calico-leaping-slash-slashradius","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"prop:SlashRadius","label":"Slash Radius","kind":"changed","old":4,"new":4.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Slash Radius 4m to 4.5m"},
- {"id":"calico-leaping-slash-2-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":50,"new":75,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Damage (upgrade 2) 50 to 75"},
- {"id":"calico-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.124929,"new":0.112436,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico: Bullet damage per boon 0.1249 to 0.1124"},
- {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":2,"new":1.98,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Bullet damage 2 to 1.98"},
- {"id":"dynamo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.707143,"new":0.636429,"unit":"","direction":"nerf","notes":"no_notes","text":"Dynamo: Bullet damage per boon 0.7071 to 0.6364"},
- {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":13,"new":11.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Dynamo, Weapon: Bullet damage 13 to 11.7"},
- {"id":"grey-talon-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.62,"new":1.458,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Bullet damage per boon 1.62 to 1.458"},
- {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":25,"new":22.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 25 to 22.5"},
- {"id":"haze-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.223929,"new":0.201536,"unit":"","direction":"nerf","notes":"no_notes","text":"Haze: Bullet damage per boon 0.2239 to 0.2015"},
- {"id":"haze-weapon-m-flbulletdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"citadel_weapon_haze_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.6,"new":5.04,"unit":"","direction":"nerf","notes":"no_notes","text":"Haze, Weapon: Bullet damage 5.6 to 5.04"},
- {"id":"holliday-crackshot-crackshotnpccdreduction","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"prop:CrackshotNPCCDReduction","label":"Crackshot NPCCD reduction","kind":"changed","new":50,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Crackshot NPCCD reduction none to 50"},
- {"id":"holliday-crackshot-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"prop:Damage","label":"Damage","kind":"changed","old":75,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Crackshot: Damage 75 to 60"},
- {"id":"holliday-crackshot-damage-eweapondamagescale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"scale:Damage:EWeaponDamageScale","label":"Damage scaling with e weapon damage scale","kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Damage scaling with e weapon damage scale 1 to none"},
- {"id":"holliday-crackshot-damage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","new":1.2,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Damage spirit scaling none to 1.2"},
- {"id":"holliday-crackshot-2-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":75,"new":85,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot: Damage (upgrade 2) 75 to 85"},
- {"id":"holliday-crackshot-3-abilitycooldownperheadshotnpc","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshotNPC","label":"Cooldown Per Headshot NPC","tier":3,"kind":"changed","new":-2,"unit":"s","notes":"no_notes","text":"Holliday, Crackshot: Cooldown Per Headshot NPC (upgrade 3) none to -2s"},
- {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":140,"new":120,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 140 to 120"},
- {"id":"holliday-spirit-lasso-2-abilityduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"kind":"changed","old":0.5,"new":0.75,"unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Spirit Lasso: Duration (upgrade 2) 0.5s to 0.75s"},
- {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.492857,"new":1.53,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.4929 to 1.53"},
- {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":32.2,"new":28.98,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 32.2 to 28.98"},
- {"id":"infernus-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.282857,"new":0.254571,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus: Bullet damage per boon 0.2829 to 0.2546"},
- {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.6,"new":5.94,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Weapon: Bullet damage 6.6 to 5.94"},
- {"id":"ivy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.34,"new":0.306,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy: Bullet damage per boon 0.34 to 0.306"},
- {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.2,"new":4.68,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Weapon: Bullet damage 5.2 to 4.68"},
- {"id":"kelvin-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.71,"new":0.639,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin: Bullet damage per boon 0.71 to 0.639"},
- {"id":"kelvin-emaxhealth","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":600,"new":650,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin: Max health 600 to 650"},
- {"id":"kelvin-weapon-m-flbulletdamage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"citadel_weapon_kelvin_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":21,"new":18.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Weapon: Bullet damage 21 to 18.9"},
- {"id":"lady-geist-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.65,"new":1.485,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist: Bullet damage per boon 1.65 to 1.485"},
- {"id":"lady-geist-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":25,"new":22.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Weapon: Bullet damage 25 to 22.5"},
- {"id":"lash-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.707143,"new":0.636429,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash: Bullet damage per boon 0.7071 to 0.6364"},
- {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":9,"new":8.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash, Weapon: Bullet damage 9 to 8.1"},
- {"id":"mcginnis-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.345714,"new":0.311143,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis: Bullet damage per boon 0.3457 to 0.3111"},
- {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.15,"new":6.435,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Weapon: Bullet damage 7.15 to 6.435"},
- {"id":"mirage-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Bullet damage per boon 1 to 0.9"},
- {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":18,"new":16.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Weapon: Bullet damage 18 to 16.2"},
- {"id":"mirage-fire-scarabs-healthsteal","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","old":75,"new":50,"unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet 75 to 50"},
- {"id":"mirage-fire-scarabs-healthsteal-2","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"scale:HealthSteal","label":"Max HP Steal Per Bullet spirit scaling","kind":"changed","old":0.9,"new":1.4,"unit":"","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet spirit scaling 0.9 to 1.4"},
- {"id":"mo-krill-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.196429,"new":0.176786,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Bullet damage per boon 0.1964 to 0.1768"},
- {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":3.6,"new":3.24,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Weapon: Bullet damage 3.6 to 3.24"},
- {"id":"paradox-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.45,"new":0.405,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox: Bullet damage per boon 0.45 to 0.405"},
- {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.2,"new":6.48,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Weapon: Bullet damage 7.2 to 6.48"},
- {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.314286,"new":0.282857,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket: Bullet damage per boon 0.3143 to 0.2829"},
- {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5,"new":4.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Weapon: Bullet damage 5 to 4.5"},
- {"id":"seven-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.597143,"new":0.537429,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven: Bullet damage per boon 0.5971 to 0.5374"},
- {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":11.5,"new":10.35,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Weapon: Bullet damage 11.5 to 10.35"},
- {"id":"shiv-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.274286,"new":0.246857,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv: Bullet damage per boon 0.2743 to 0.2469"},
- {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:ImpactDamage","label":"Damage","kind":"changed","old":110,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Damage 110 to 100"},
- {"id":"shiv-slice-and-dice-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Damage spirit scaling","kind":"changed","old":1.3,"new":1.55,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Slice and Dice: Damage spirit scaling 1.3 to 1.55"},
- {"id":"shiv-slice-and-dice-2-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":70,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Damage (upgrade 2) 70 to 60"},
- {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":50,"new":60,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 50s to 60s"},
- {"id":"shiv-bloodletting-deferreddamageduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DeferredDamageDuration","label":"Deferred Damage Duration","kind":"changed","old":13,"new":12,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting: Deferred Damage Duration 13s to 12s"},
- {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.7,"new":4.95,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 5.7 to 4.95"},
- {"id":"the-magnificent-sinclair-rabbit-hex-movespeedbonuspct","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","old":25,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Move Speed bonus 25% to 35%"},
- {"id":"the-magnificent-sinclair-spectral-assistant-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Cooldown 30s to 40s"},
- {"id":"the-magnificent-sinclair-spectral-assistant-abilityduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":8,"new":6,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Duration 8s to 6s"},
- {"id":"the-magnificent-sinclair-vexing-bolt-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Damage","label":"Damage","kind":"changed","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage 120 to 110"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage","label":"Assistant Damage","tier":3,"kind":"changed","old":150,"new":140,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage (upgrade 3) 150 to 140"},
- {"id":"the-magnificent-sinclair-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.597143,"new":0.537429,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Bullet damage per boon 0.5971 to 0.5374"},
- {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":30,"new":27,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 30 to 27"},
- {"id":"vindicta-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.8,"new":0.72,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta: Bullet damage per boon 0.8 to 0.72"},
- {"id":"vindicta-emaxmovespeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":9,"new":8,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Vindicta: Move speed 9m/s to 8m/s"},
- {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":13,"new":11.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 13 to 11.7"},
- {"id":"viscous-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.9,"new":0.81,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous: Bullet damage per boon 0.9 to 0.81"},
- {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":11,"new":9.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Weapon: Bullet damage 11 to 9.9"},
- {"id":"vyper-slither-3-slideresist","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:3:SlideResist","label":"Slide resist","tier":3,"kind":"changed","old":30,"new":25,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Slither: Slide resist (upgrade 3) 30 to 25"},
- {"id":"vyper-lethal-venom-venommaxdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"prop:VenomMaxDamage","label":"Max Venom Damage","kind":"changed","old":200,"new":180,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Lethal Venom: Max Venom Damage 200 to 180"},
- {"id":"vyper-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.36,"new":0.324,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper: Bullet damage per boon 0.36 to 0.324"},
- {"id":"vyper-emaxmovespeed","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":7.3,"new":7,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Vyper: Move speed 7.3m/s to 7m/s"},
- {"id":"vyper-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":9,"new":6.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Weapon: Bullet damage 9 to 6.3"},
- {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.9,"new":0.81,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Bullet damage per boon 0.9 to 0.81"},
- {"id":"warden-weapon-m-flbulletdamage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":19.5,"new":17.55,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Weapon: Bullet damage 19.5 to 17.55"},
- {"id":"wraith-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.39,"new":0.351,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith: Bullet damage per boon 0.39 to 0.351"},
- {"id":"wraith-card-trick-abilitycooldown","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.65,"new":0.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Cooldown 0.65s to 0.75s"},
- {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.1,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.1 to 0.9"},
- {"id":"wraith-telekinesis-abilitycastdelay","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","old":0.4,"new":0.3,"unit":"s","notes":"no_notes","text":"Wraith, Telekinesis: Cast Delay 0.4s to 0.3s"},
- {"id":"wraith-telekinesis-abilityduration","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":2.5,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Wraith, Telekinesis: Duration 2.5s to 3s"},
- {"id":"wraith-weapon-m-flbulletdamage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_weapon_wraith_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.5,"new":4.95,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Weapon: Bullet damage 5.5 to 4.95"},
- {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.27,"new":0.216,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.27 to 0.216"},
- {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.65,"new":5.085,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Weapon: Bullet damage 5.65 to 5.085"},
- {"id":"alchemical-fire-nonheroreductionpercent","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:NonHeroReductionPercent","label":"Non hero reduction percent","kind":"changed","old":40,"new":50,"unit":"","notes":"no_notes","text":"Alchemical Fire: Non hero reduction percent 40 to 50"},
- {"id":"alchemical-fire-bonusbaseweapondamagetaken","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusBaseWeaponDamageTaken","label":"Weapon Damage","kind":"changed","old":50,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: Weapon Damage 50% to 40%"},
- {"id":"extra-stamina-bonusfirerate","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":5,"new":4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Extra Stamina: Fire Rate 5% to 4%"},
- {"id":"hunter-s-aura-bulletarmorreduction","group":"items","entity":"upgrade_bullet_armor_reduction_aura","entity_name":"Hunter's Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","old":-9,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Hunter's Aura: Bullet Resist -9% to -8%"},
- {"id":"hunter-s-aura-firerateslow","group":"items","entity":"upgrade_bullet_armor_reduction_aura","entity_name":"Hunter's Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:FireRateSlow","label":"Fire Rate Slow","kind":"changed","old":9,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Hunter's Aura: Fire Rate Slow 9% to 10%"},
- {"id":"sharpshooter-bonusmovespeed","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","old":-0.5,"new":-1,"unit":"","direction":"nerf","notes":"no_notes","text":"Sharpshooter: Move Speed -0.5 to -1"},
- {"id":"sharpshooter-baseattackdamagepercent","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":30,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Sharpshooter: Weapon Damage 30% to 20%"}
+ {"id":"abrams-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.251429,"new":0.226286,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Abrams: Bullet damage per boon 0.2514 to 0.2263"},
+ {"id":"abrams-weapon-m-flbulletdamage","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_weapon_bull_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.5,"new":4.05,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Abrams, Weapon: Bullet damage 4.5 to 4.05"},
+ {"id":"bebop-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.33,"new":0.297,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Bebop: Bullet damage per boon 0.33 to 0.297"},
+ {"id":"bebop-hook-1-bulletamp","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"upgrade:1:BulletAmp","label":"Bullet amp","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":25,"old_display":"+30","new_display":"+25","unit":"","notes":"no_notes","text":"Bebop, Hook T1 upgrade: +30 Bullet amp to +25 Bullet amp"},
+ {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 120 to 110"},
+ {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":80,"new":75,"old_display":"+80","new_display":"+75","unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb T2 upgrade: +80 Damage to +75 Damage"},
+ {"id":"bebop-exploding-uppercut-2-buffbaseweaponpct","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:2:BuffBaseWeaponPct","label":"Buff base weapon pct","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":50,"old_display":"+60","new_display":"+50","unit":"","notes":"no_notes","text":"Bebop, Exploding Uppercut T2 upgrade: +60 Buff base weapon pct to +50 Buff base weapon pct"},
+ {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.3,"new":4.77,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Bebop, Weapon: Bullet damage 5.3 to 4.77"},
+ {"id":"calico-ava-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":25,"new":35,"old_display":"+25%","new_display":"+35%","unit":"%","direction":"buff","notes":"no_notes","text":"Calico, Ava T2 upgrade: +25% Move Speed bonus to +35% Move Speed bonus"},
+ {"id":"calico-leaping-slash-slashradius","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"prop:SlashRadius","label":"Slash Radius","kind":"changed","layer":"value","old":4,"new":4.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Slash Radius 4m to 4.5m"},
+ {"id":"calico-leaping-slash-2-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"new":75,"old_display":"+50","new_display":"+75","unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash T2 upgrade: +50 Damage to +75 Damage"},
+ {"id":"calico-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.124929,"new":0.112436,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Calico: Bullet damage per boon 0.1249 to 0.1124"},
+ {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":2,"new":1.98,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Bullet damage 2 to 1.98"},
+ {"id":"dynamo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.707143,"new":0.636429,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Dynamo: Bullet damage per boon 0.7071 to 0.6364"},
+ {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":13,"new":11.7,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Dynamo, Weapon: Bullet damage 13 to 11.7"},
+ {"id":"grey-talon-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.62,"new":1.458,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Grey Talon: Bullet damage per boon 1.62 to 1.458"},
+ {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":25,"new":22.5,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 25 to 22.5"},
+ {"id":"haze-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.223929,"new":0.201536,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Haze: Bullet damage per boon 0.2239 to 0.2015"},
+ {"id":"haze-weapon-m-flbulletdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"citadel_weapon_haze_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.6,"new":5.04,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Haze, Weapon: Bullet damage 5.6 to 5.04"},
+ {"id":"holliday-crackshot-crackshotnpccdreduction","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"prop:CrackshotNPCCDReduction","label":"Crackshot NPCCD reduction","kind":"changed","layer":"value","new":50,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Crackshot NPCCD reduction none to 50"},
+ {"id":"holliday-crackshot-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":75,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Crackshot: Damage 75 to 60"},
+ {"id":"holliday-crackshot-damage-eweapondamagescale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"scale:Damage:EWeaponDamageScale","label":"Damage scaling with weapon damage scale","kind":"changed","layer":"value","old":1,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Damage scaling with weapon damage scale 1 to none"},
+ {"id":"holliday-crackshot-damage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","new":1.2,"unit":"","notes":"no_notes","text":"Holliday, Crackshot: Damage spirit scaling none to 1.2"},
+ {"id":"holliday-crackshot-2-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":75,"new":85,"old_display":"+75","new_display":"+85","unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot T2 upgrade: +75 Damage to +85 Damage"},
+ {"id":"holliday-crackshot-3-abilitycooldownperheadshotnpc","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshotNPC","label":"Cooldown Per Headshot NPC","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-2,"new_display":"-2s","unit":"s","notes":"no_notes","text":"Holliday, Crackshot T3 upgrade now changes Cooldown Per Headshot NPC by -2s"},
+ {"id":"holliday-crackshot-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldownperheadshot","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldownPerHeadshotNPC]","label":"Ability upgrades 3: Property upgrades: ability cooldown per headshot NPC","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -2, property name AbilityCooldownPerHeadshotNPC","unit":"","notes":"no_notes","text":"Holliday, Crackshot: Ability upgrades 3: Property upgrades: ability cooldown per headshot NPC none to bonus -2, property name AbilityCooldownPerHeadshotNPC","ai_label":"Crackshot ability cooldown change per headshot on NPCs"},
+ {"id":"holliday-crackshot-m-debuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"","unit":"","notes":"no_notes","text":"Holliday, Crackshot: Debuff modifier: Auto register modifier value from ability property name  to none"},
+ {"id":"holliday-crackshot-m-debuffmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_DebuffModifier/m_nEnabledStateMask","label":"Debuff modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_GLOW_THROUGH_WALLS_TO_PROVIDER | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES","unit":"","notes":"no_notes","text":"Holliday, Crackshot: Debuff modifier: Enabled state mask MODIFIER_STATE_GLOW_THROUGH_WALLS_TO_PROVIDER | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES to none","ai_label":"Crackshot debuff modifier enabled states"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":140,"new":120,"old_display":"+140","new_display":"+120","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg T2 upgrade: +140 Explosion Damage to +120 Explosion Damage"},
+ {"id":"holliday-spirit-lasso-2-abilityduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.5,"new":0.75,"old_display":"+0.5s","new_display":"+0.75s","unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Spirit Lasso T2 upgrade: +0.5s Duration to +0.75s Duration"},
+ {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.492857,"new":1.53,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.4929 to 1.53"},
+ {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":32.2,"new":28.98,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Holliday, Weapon: Bullet damage 32.2 to 28.98"},
+ {"id":"infernus-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.282857,"new":0.254571,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Infernus: Bullet damage per boon 0.2829 to 0.2546"},
+ {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.6,"new":5.94,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Infernus, Weapon: Bullet damage 6.6 to 5.94"},
+ {"id":"ivy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.34,"new":0.306,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Ivy: Bullet damage per boon 0.34 to 0.306"},
+ {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.2,"new":4.68,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Ivy, Weapon: Bullet damage 5.2 to 4.68"},
+ {"id":"kelvin-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.71,"new":0.639,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Kelvin: Bullet damage per boon 0.71 to 0.639"},
+ {"id":"kelvin-emaxhealth","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":600,"new":650,"unit":"","direction":"buff","notes":"no_notes","text":"Kelvin: Max health 600 to 650"},
+ {"id":"kelvin-weapon-m-flbulletdamage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"citadel_weapon_kelvin_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":21,"new":18.9,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Kelvin, Weapon: Bullet damage 21 to 18.9"},
+ {"id":"lady-geist-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.65,"new":1.485,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lady Geist: Bullet damage per boon 1.65 to 1.485"},
+ {"id":"lady-geist-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":25,"new":22.5,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lady Geist, Weapon: Bullet damage 25 to 22.5"},
+ {"id":"lash-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.707143,"new":0.636429,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lash: Bullet damage per boon 0.7071 to 0.6364"},
+ {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":9,"new":8.1,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lash, Weapon: Bullet damage 9 to 8.1"},
+ {"id":"mcginnis-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.345714,"new":0.311143,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"McGinnis: Bullet damage per boon 0.3457 to 0.3111"},
+ {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.15,"new":6.435,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"McGinnis, Weapon: Bullet damage 7.15 to 6.435"},
+ {"id":"mirage-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1,"new":0.9,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mirage: Bullet damage per boon 1 to 0.9"},
+ {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":18,"new":16.2,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mirage, Weapon: Bullet damage 18 to 16.2"},
+ {"id":"mirage-fire-scarabs-healthsteal","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","layer":"value","old":75,"new":50,"unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet 75 to 50"},
+ {"id":"mirage-fire-scarabs-healthsteal-2","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"scale:HealthSteal","label":"Max HP Steal Per Bullet spirit scaling","kind":"changed","layer":"value","old":0.9,"new":1.4,"unit":"","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet spirit scaling 0.9 to 1.4"},
+ {"id":"mo-krill-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.196429,"new":0.176786,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mo & Krill: Bullet damage per boon 0.1964 to 0.1768"},
+ {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":3.6,"new":3.24,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mo & Krill, Weapon: Bullet damage 3.6 to 3.24"},
+ {"id":"paradox-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.45,"new":0.405,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Paradox: Bullet damage per boon 0.45 to 0.405"},
+ {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.2,"new":6.48,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Paradox, Weapon: Bullet damage 7.2 to 6.48"},
+ {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.314286,"new":0.282857,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Pocket: Bullet damage per boon 0.3143 to 0.2829"},
+ {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5,"new":4.5,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Pocket, Weapon: Bullet damage 5 to 4.5"},
+ {"id":"seven-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.597143,"new":0.537429,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Seven: Bullet damage per boon 0.5971 to 0.5374"},
+ {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":11.5,"new":10.35,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Seven, Weapon: Bullet damage 11.5 to 10.35"},
+ {"id":"shiv-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.274286,"new":0.246857,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Shiv: Bullet damage per boon 0.2743 to 0.2469"},
+ {"id":"shiv-slice-and-dice-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:ImpactDamage","label":"Damage","kind":"changed","layer":"value","old":110,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Damage 110 to 100"},
+ {"id":"shiv-slice-and-dice-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"scale:ImpactDamage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.3,"new":1.55,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Slice and Dice: Damage spirit scaling 1.3 to 1.55"},
+ {"id":"shiv-slice-and-dice-2-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":70,"new":60,"old_display":"+70","new_display":"+60","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice T2 upgrade: +70 Damage to +60 Damage"},
+ {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":50,"new":60,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 50s to 60s"},
+ {"id":"shiv-bloodletting-deferreddamageduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DeferredDamageDuration","label":"Deferred Damage Duration","kind":"changed","layer":"value","old":13,"new":12,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting: Deferred Damage Duration 13s to 12s"},
+ {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.7,"new":4.95,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 5.7 to 4.95"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-movespeedbonuspct","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","layer":"value","old":25,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Move Speed bonus 25% to 35%"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Cooldown 30s to 40s"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-abilityduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":8,"new":6,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Duration 8s to 6s"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage 120 to 110"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage","label":"Assistant Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":150,"new":140,"old_display":"+150","new_display":"+140","unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade: +150 Assistant Damage to +140 Assistant Damage"},
+ {"id":"the-magnificent-sinclair-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.597143,"new":0.537429,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Bullet damage per boon 0.5971 to 0.5374"},
+ {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":30,"new":27,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 30 to 27"},
+ {"id":"vindicta-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.8,"new":0.72,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vindicta: Bullet damage per boon 0.8 to 0.72"},
+ {"id":"vindicta-emaxmovespeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":9,"new":8,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Vindicta: Move speed 9m/s to 8m/s"},
+ {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":13,"new":11.7,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 13 to 11.7"},
+ {"id":"vindicta-weapon-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":31889,"new":29133.9,"unit":"","notes":"no_notes","text":"Vindicta, Weapon: Weapon info: Bullet speed curve: Domain maxs 2 31889 to 29133.9","ai_label":"Vindicta bullet speed curve: domain max 2"},
+ {"id":"vindicta-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":31889,"new":29133.9,"unit":"","notes":"no_notes","text":"Vindicta, Weapon: Weapon info: Bullet speed curve: M spline 1: Y 31889 to 29133.9","ai_label":"Vindicta bullet speed curve: first spline point Y"},
+ {"id":"vindicta-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":31889,"new":29133.9,"unit":"","notes":"no_notes","text":"Vindicta, Weapon: Weapon info: Bullet speed curve: M spline 2: Y 31889 to 29133.9","ai_label":"Vindicta bullet speed curve: second spline point Y"},
+ {"id":"viscous-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.9,"new":0.81,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Viscous: Bullet damage per boon 0.9 to 0.81"},
+ {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":11,"new":9.9,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Viscous, Weapon: Bullet damage 11 to 9.9"},
+ {"id":"vyper-slither-3-slideresist","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:3:SlideResist","label":"Slide resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":25,"old_display":"+30","new_display":"+25","unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Slither T3 upgrade: +30 Slide resist to +25 Slide resist"},
+ {"id":"vyper-lethal-venom-venommaxdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"prop:VenomMaxDamage","label":"Max Venom Damage","kind":"changed","layer":"value","old":200,"new":180,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Lethal Venom: Max Venom Damage 200 to 180"},
+ {"id":"vyper-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.36,"new":0.324,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vyper: Bullet damage per boon 0.36 to 0.324"},
+ {"id":"vyper-emaxmovespeed","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":7.3,"new":7,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Vyper: Move speed 7.3m/s to 7m/s"},
+ {"id":"vyper-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":9,"new":6.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Weapon: Bullet damage 9 to 6.3"},
+ {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.9,"new":0.81,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Warden: Bullet damage per boon 0.9 to 0.81"},
+ {"id":"warden-weapon-m-flbulletdamage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":19.5,"new":17.55,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Warden, Weapon: Bullet damage 19.5 to 17.55"},
+ {"id":"wraith-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.39,"new":0.351,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Wraith: Bullet damage per boon 0.39 to 0.351"},
+ {"id":"wraith-card-trick-abilitycooldown","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.65,"new":0.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Cooldown 0.65s to 0.75s"},
+ {"id":"wraith-card-trick-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.1,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Damage spirit scaling 1.1 to 0.9"},
+ {"id":"wraith-telekinesis-abilitycastdelay","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","layer":"value","old":0.4,"new":0.3,"unit":"s","notes":"no_notes","text":"Wraith, Telekinesis: Cast Delay 0.4s to 0.3s"},
+ {"id":"wraith-telekinesis-abilityduration","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":2.5,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Wraith, Telekinesis: Duration 2.5s to 3s"},
+ {"id":"wraith-telekinesis-m-liftmodifier-m-flrisetime","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"struct:m_LiftModifier/m_flRiseTime","label":"Lift modifier: Rise time","raw_label":true,"kind":"changed","layer":"mechanic","old":0.75,"new":1,"unit":"","notes":"no_notes","text":"Wraith, Telekinesis: Lift modifier: Rise time 0.75 to 1","ai_label":"Wraith Telekinesis lift rise time"},
+ {"id":"wraith-weapon-m-flbulletdamage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_weapon_wraith_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.5,"new":4.95,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Wraith, Weapon: Bullet damage 5.5 to 4.95"},
+ {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.27,"new":0.216,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.27 to 0.216"},
+ {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.65,"new":5.085,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Yamato, Weapon: Bullet damage 5.65 to 5.085"},
+ {"id":"alchemical-fire-nonheroreductionpercent","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:NonHeroReductionPercent","label":"Non hero reduction percent","kind":"changed","layer":"value","old":40,"new":50,"unit":"","notes":"no_notes","text":"Alchemical Fire: Non hero reduction percent 40 to 50"},
+ {"id":"alchemical-fire-bonusbaseweapondamagetaken","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusBaseWeaponDamageTaken","label":"Weapon Damage","kind":"changed","layer":"value","old":50,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: Weapon Damage 50% to 40%"},
+ {"id":"extra-stamina-bonusfirerate","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":5,"new":4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Extra Stamina: Fire Rate 5% to 4%"},
+ {"id":"hunter-s-aura-bulletarmorreduction","group":"items","entity":"upgrade_bullet_armor_reduction_aura","entity_name":"Hunter's Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","layer":"value","old":-9,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Hunter's Aura: Bullet Resist -9% to -8%"},
+ {"id":"hunter-s-aura-firerateslow","group":"items","entity":"upgrade_bullet_armor_reduction_aura","entity_name":"Hunter's Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:FireRateSlow","label":"Fire Rate Slow","kind":"changed","layer":"value","old":9,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Hunter's Aura: Fire Rate Slow 9% to 10%"},
+ {"id":"sharpshooter-bonusmovespeed","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":-0.5,"new":-1,"unit":"","direction":"nerf","notes":"no_notes","text":"Sharpshooter: Move Speed -0.5 to -1"},
+ {"id":"sharpshooter-baseattackdamagepercent","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","layer":"value","old":30,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Sharpshooter: Weapon Damage 30% to 20%"},
+ {"id":"bomber-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.124929,"new":0.112436,"unit":"","trend":"down","notes":"no_notes","text":"Bomber (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.1249 to 0.1124","ai_label":"Bomber (in development): bullet damage scaling per level"},
+ {"id":"fathom-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.35,"new":0.315,"unit":"","trend":"down","notes":"no_notes","text":"Fathom (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.35 to 0.315","ai_label":"Fathom (in development): bullet damage scaling per level"},
+ {"id":"gunslinger-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-f","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":1.49286,"new":1.343574,"unit":"","trend":"down","notes":"no_notes","text":"Gunslinger (in development): Standard level up upgrades: Modifier value base bullet damage from level 1.4929 to 1.3436","ai_label":"Gunslinger (in development): bullet damage scaling per level"},
+ {"id":"heroes-in-development-citadel-weapon-slork-set-m-flbulletdamage","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_slork_set","section_name":"citadel_weapon_slork_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4,"new":3.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Heroes in development: Bullet damage 4 to 3.6"},
+ {"id":"heroes-in-development-citadel-weapon-wrecker-set-m-flbulletdamage","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_wrecker_set","section_name":"citadel_weapon_wrecker_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":21,"new":18.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Heroes in development: Bullet damage 21 to 18.9"},
+ {"id":"operative-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-fr","group":"general","entity":"hero_operative","entity_name":"Operative (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":1.3,"new":1.17,"unit":"","trend":"down","notes":"no_notes","text":"Operative (in development): Standard level up upgrades: Modifier value base bullet damage from level 1.3 to 1.17","ai_label":"Operative (in development): bullet damage scaling per level"},
+ {"id":"shield-guy-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-f","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.124929,"new":0.112436,"unit":"","trend":"down","notes":"no_notes","text":"Shield Guy (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.1249 to 0.1124","ai_label":"Shield Guy (in development): bullet damage scaling per level"},
+ {"id":"tokamak-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.666836,"new":0.600152,"unit":"","trend":"down","notes":"no_notes","text":"Tokamak (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.6668 to 0.6002","ai_label":"Tokamak (in development): bullet damage scaling per level"},
+ {"id":"trapper-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.36,"new":0.324,"unit":"","trend":"down","notes":"no_notes","text":"Trapper (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.36 to 0.324","ai_label":"Trapper (in development): bullet damage scaling per level"},
+ {"id":"vandal-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.392857,"new":0.353571,"unit":"","trend":"down","notes":"no_notes","text":"Vandal (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.3929 to 0.3536","ai_label":"Vandal (in development): bullet damage scaling per level"},
+ {"id":"wrecker-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":1.241429,"new":1.117286,"unit":"","trend":"down","notes":"no_notes","text":"Wrecker (in development): Standard level up upgrades: Modifier value base bullet damage from level 1.2414 to 1.1173","ai_label":"Wrecker (in development): bullet damage scaling per level"}
  ]
 }

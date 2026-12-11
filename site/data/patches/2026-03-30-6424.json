@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-30-6424",
  "build": 6424,
  "previous_build": 6423,
@@ -11,10 +11,56 @@
   "previous_commit": "e37074ab6ece39f24033bb5a1498af7e8975285a",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e37074ab6ece...55ceaf4277a4"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_necro"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  }
+ },
+ "abilities": {
+  "ability_necro_fear": {
+   "name": "Essence Theft",
+   "hero": "hero_necro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_necro_fear.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  }
+ },
  "counts": {
-  "changes": 9,
+  "changes": 17,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,17 +69,67 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 9,
+  "mechanic": 8,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3cf1832d2ab40e1f17238db653ced0219f8e8eedae520e5c9cab8b02b1a30046",
+  "generated": "2026-12-11T04:31:52Z",
+  "count": 8
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8573c6e2351481715962c296738a370afbc7bed94785aa582f1da549c3233d73",
+  "generated": "2026-12-11T04:31:53Z",
+  "headline": "Graves reworks Essence Theft and adds a skull lifetime upgrade to Jar of Dead; net effect unclear",
+  "summary": "Graves gets changes to two abilities: Essence Theft has four values removed and six added, and Jar of Dead gains a new Deadhead upgrade that sets skull lifetime to 4s. The data does not show which values changed, so the real strength of these edits can't be judged from it. The Essence Theft rework is the change to watch, since it is the larger edit.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 812,
+   "output": 846
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_necro"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"graves-essence-theft-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"prop:SkullBuildUp","label":"Skull build up","kind":"changed","old":0.15,"new":0,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Skull build up 0.15 to 0"},
- {"id":"graves-essence-theft-3-bonusweaponangle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponAngle","label":"Bonus weapon angle","tier":3,"kind":"changed","old":35,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Bonus weapon angle (upgrade 3) 35 to none"},
- {"id":"graves-essence-theft-3-bonusweapontethers","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponTethers","label":"Bonus weapon tethers","tier":3,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Bonus weapon tethers (upgrade 3) 1 to none"},
- {"id":"graves-essence-theft-3-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:SkullBuildUp","label":"Skull build up","tier":3,"kind":"changed","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Skull build up (upgrade 3) none to 0.15"},
- {"id":"graves-essence-theft-3-zombieexplosionbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieExplosionBuildUp","label":"Zombie explosion build up","tier":3,"kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Zombie explosion build up (upgrade 3) none to 1"},
- {"id":"graves-essence-theft-3-zombiemeleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieMeleeBuildUp","label":"Zombie melee build up","tier":3,"kind":"changed","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Zombie melee build up (upgrade 3) none to 0.15"},
- {"id":"graves-jar-of-dead-2-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:2:SkullLifetime","label":"Deadhead Lifetime","tier":2,"kind":"changed","old":4,"unit":"s","notes":"no_notes","text":"Graves, Jar of Dead: Deadhead Lifetime (upgrade 2) 4s to none"},
- {"id":"graves-jar-of-dead-3-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullLifetime","label":"Deadhead Lifetime","tier":3,"kind":"changed","new":4,"unit":"s","notes":"no_notes","text":"Graves, Jar of Dead: Deadhead Lifetime (upgrade 3) none to 4s"},
- {"id":"graves-jar-of-dead-3-skullsapplypassive","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullsApplyPassive","label":"Skulls apply passive","tier":3,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Skulls apply passive (upgrade 3) 1 to none"}
+ {"id":"graves-essence-theft-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"prop:SkullBuildUp","label":"Skull build up","kind":"changed","layer":"value","old":0.15,"new":0,"unit":"","notes":"no_notes","text":"Graves, Essence Theft: Skull build up 0.15 to 0"},
+ {"id":"graves-essence-theft-3-bonusweaponangle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponAngle","label":"Bonus weapon angle","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":35,"old_display":"+35","unit":"","notes":"no_notes","text":"Graves, Essence Theft T3 upgrade no longer changes Bonus weapon angle (was +35)"},
+ {"id":"graves-essence-theft-3-bonusweapontethers","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:BonusWeaponTethers","label":"Bonus weapon tethers","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1","unit":"","notes":"no_notes","text":"Graves, Essence Theft T3 upgrade no longer changes Bonus weapon tethers (was +1)"},
+ {"id":"graves-essence-theft-3-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:SkullBuildUp","label":"Skull build up","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.15,"new_display":"+0.15","unit":"","notes":"no_notes","text":"Graves, Essence Theft T3 upgrade now changes Skull build up by +0.15"},
+ {"id":"graves-essence-theft-3-zombieexplosionbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieExplosionBuildUp","label":"Zombie explosion build up","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"no_notes","text":"Graves, Essence Theft T3 upgrade now changes Zombie explosion build up by +1"},
+ {"id":"graves-essence-theft-3-zombiemeleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"upgrade:3:ZombieMeleeBuildUp","label":"Zombie melee build up","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.15,"new_display":"+0.15","unit":"","notes":"no_notes","text":"Graves, Essence Theft T3 upgrade now changes Zombie melee build up by +0.15"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusweaponangle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusWeaponAngle]","label":"Ability upgrades 3: Property upgrades: bonus weapon angle","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 35, property name BonusWeaponAngle","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: bonus weapon angle bonus 35, property name BonusWeaponAngle to none","ai_label":"Essence Theft bonus weapon angle, upgrade 3 (removed)"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusweapontethers","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusWeaponTethers]","label":"Ability upgrades 3: Property upgrades: bonus weapon tethers","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1, property name BonusWeaponTethers","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: bonus weapon tethers bonus 1, property name BonusWeaponTethers to none","ai_label":"Essence Theft bonus weapon tethers, upgrade 3 (removed)"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-skullbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SkullBuildUp]","label":"Ability upgrades 3: Property upgrades: skull build up","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 0.15, property name SkullBuildUp","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: skull build up none to bonus 0.15, property name SkullBuildUp","ai_label":"Essence Theft skull build up, upgrade 3 (added)"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-zombieexplosionbuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ZombieExplosionBuildUp]","label":"Ability upgrades 3: Property upgrades: zombie explosion build up","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1.0, property name ZombieExplosionBuildUp","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: zombie explosion build up none to bonus 1.0, property name ZombieExplosionBuildUp","ai_label":"Essence Theft zombie explosion build up, upgrade 3 (added)"},
+ {"id":"graves-essence-theft-m-vecabilityupgrades-2-m-vecpropertyupgrades-zombiemeleebuildup","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ZombieMeleeBuildUp]","label":"Ability upgrades 3: Property upgrades: zombie melee build up","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 0.15, property name ZombieMeleeBuildUp","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Ability upgrades 3: Property upgrades: zombie melee build up none to bonus 0.15, property name ZombieMeleeBuildUp","ai_label":"Essence Theft zombie melee build up, upgrade 3 (added)"},
+ {"id":"graves-jar-of-dead-2-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:2:SkullLifetime","label":"Deadhead Lifetime","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"old_display":"+4s","unit":"s","notes":"no_notes","text":"Graves, Jar of Dead T2 upgrade no longer changes Deadhead Lifetime (was +4s)"},
+ {"id":"graves-jar-of-dead-3-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullLifetime","label":"Deadhead Lifetime","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4,"new_display":"+4s","unit":"s","notes":"no_notes","text":"Graves, Jar of Dead T3 upgrade now changes Deadhead Lifetime by +4s"},
+ {"id":"graves-jar-of-dead-3-skullsapplypassive","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:3:SkullsApplyPassive","label":"Skulls apply passive","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1","unit":"","notes":"no_notes","text":"Graves, Jar of Dead T3 upgrade no longer changes Skulls apply passive (was +1)"},
+ {"id":"graves-jar-of-dead-m-vecabilityupgrades-1-m-vecpropertyupgrades-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=SkullLifetime]","label":"Ability upgrades 2: Property upgrades: skull lifetime","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 4, property name SkullLifetime","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Ability upgrades 2: Property upgrades: skull lifetime bonus 4, property name SkullLifetime to none","ai_label":"Jar of Dead skull lifetime, upgrade 2 (removed)"},
+ {"id":"graves-jar-of-dead-m-vecabilityupgrades-2-m-vecpropertyupgrades-skulllifetime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SkullLifetime]","label":"Ability upgrades 3: Property upgrades: skull lifetime","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 4, property name SkullLifetime","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Ability upgrades 3: Property upgrades: skull lifetime none to bonus 4, property name SkullLifetime","ai_label":"Jar of Dead skull lifetime, upgrade 3 (added)"},
+ {"id":"graves-jar-of-dead-m-vecabilityupgrades-2-m-vecpropertyupgrades-skullsapplypassive","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SkullsApplyPassive]","label":"Ability upgrades 3: Property upgrades: skulls apply passive","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1, property name SkullsApplyPassive","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Ability upgrades 3: Property upgrades: skulls apply passive bonus 1, property name SkullsApplyPassive to none","ai_label":"Jar of Dead skulls apply passive, upgrade 3 (removed)"}
  ]
 }

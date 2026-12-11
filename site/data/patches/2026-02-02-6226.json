@@ -1,0 +1,105 @@
+{
+ "schema": 2,
+ "id": "2026-02-02-6226",
+ "build": 6226,
+ "previous_build": 6224,
+ "date": "2026-02-02",
+ "time": "2026-02-02T23:14:11Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "248a2a50e1ca30f92cf8bae5cb245d9efc162a8c",
+  "previous_commit": "22da51e0aafdad55fb6e41b7a9dba33ba3603715",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/22da51e0aafd...248a2a50e1ca"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_haze"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  }
+ },
+ "abilities": {
+  "ability_stacking_damage": {
+   "name": "Fixation",
+   "hero": "hero_haze",
+   "slot": 3,
+   "icon": "/img/abilities/ability_stacking_damage.webp"
+  }
+ },
+ "counts": {
+  "changes": 19,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 18,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1cc8efd6ad29f601af988e7198eed0a846795795c52c663485051c1d9143701c",
+  "generated": "2026-12-11T04:32:30Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"haze-fixation-m-mapabilityproperties-damagebonusfixedperstack-m-subclassscalefunction","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"struct:m_mapAbilityProperties/DamageBonusFixedPerStack/m_subclassScaleFunction","label":"New block: fixation scale function (ability properties: damage bonus fixed per stack: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Haze, Fixation: New block: fixation scale function (ability properties: damage bonus fixed per stack: m subclass scale function)","ai_label":"Haze Fixation bonus damage per stack scaling function"},
+ {"id":"alt-npc-boss-tier1-npc-m-steam1materialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_sTeam1MaterialGroupName","label":"Team1 material group name","raw_label":true,"kind":"changed","layer":"internal","old":"Amber","unit":"","text":"Alt npc boss tier1 (NPC): Team1 material group name Amber to none"},
+ {"id":"alt-npc-boss-tier1-npc-m-steam2materialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_sTeam2MaterialGroupName","label":"Team2 material group name","raw_label":true,"kind":"changed","layer":"internal","old":"Sapphire","unit":"","text":"Alt npc boss tier1 (NPC): Team2 material group name Sapphire to none"},
+ {"id":"alt-npc-boss-tier1-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Alt npc boss tier1 (NPC): Use team relative material groups no to none"},
+ {"id":"alt-npc-boss-tier2-npc-m-sdefaultmaterialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_sDefaultMaterialGroupName","label":"Default material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"friendly","unit":"","text":"Alt npc boss tier2 (NPC): Default material group name  to friendly"},
+ {"id":"alt-npc-boss-tier2-npc-m-senemymaterialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_sEnemyMaterialGroupName","label":"Enemy material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"enemy","unit":"","text":"Alt npc boss tier2 (NPC): Enemy material group name  to enemy"},
+ {"id":"alt-npc-boss-tier2-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Alt npc boss tier2 (NPC): Use team relative material groups no to none"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-sdefaultmaterialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_sDefaultMaterialGroupName","label":"Default material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"friendly","unit":"","text":"Alt npc boss tier2 weak (NPC): Default material group name  to friendly"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-senemymaterialgroupname","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_sEnemyMaterialGroupName","label":"Enemy material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"enemy","unit":"","text":"Alt npc boss tier2 weak (NPC): Enemy material group name  to enemy"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Alt npc boss tier2 weak (NPC): Use team relative material groups no to none"},
+ {"id":"npc-boss-tier1-npc-m-steam1materialgroupname","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_sTeam1MaterialGroupName","label":"Team1 material group name","raw_label":true,"kind":"changed","layer":"internal","old":"Amber","unit":"","text":"Npc boss tier1 (NPC): Team1 material group name Amber to none"},
+ {"id":"npc-boss-tier1-npc-m-steam2materialgroupname","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_sTeam2MaterialGroupName","label":"Team2 material group name","raw_label":true,"kind":"changed","layer":"internal","old":"Sapphire","unit":"","text":"Npc boss tier1 (NPC): Team2 material group name Sapphire to none"},
+ {"id":"npc-boss-tier1-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Npc boss tier1 (NPC): Use team relative material groups no to none"},
+ {"id":"npc-boss-tier2-npc-m-sdefaultmaterialgroupname","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_sDefaultMaterialGroupName","label":"Default material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"friendly","unit":"","text":"Npc boss tier2 (NPC): Default material group name  to friendly"},
+ {"id":"npc-boss-tier2-npc-m-senemymaterialgroupname","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_sEnemyMaterialGroupName","label":"Enemy material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"enemy","unit":"","text":"Npc boss tier2 (NPC): Enemy material group name  to enemy"},
+ {"id":"npc-boss-tier2-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Npc boss tier2 (NPC): Use team relative material groups no to none"},
+ {"id":"npc-boss-tier2-weak-npc-m-sdefaultmaterialgroupname","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_sDefaultMaterialGroupName","label":"Default material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"friendly","unit":"","text":"Npc boss tier2 weak (NPC): Default material group name  to friendly"},
+ {"id":"npc-boss-tier2-weak-npc-m-senemymaterialgroupname","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_sEnemyMaterialGroupName","label":"Enemy material group name","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"enemy","unit":"","text":"Npc boss tier2 weak (NPC): Enemy material group name  to enemy"},
+ {"id":"npc-boss-tier2-weak-npc-m-buseteamrelativematerialgroups","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_bUseTeamRelativeMaterialGroups","label":"Use team relative material groups","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Npc boss tier2 weak (NPC): Use team relative material groups no to none"}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": 2,
+ "id": "2026-01-25-6163",
+ "build": 6163,
+ "previous_build": 6162,
+ "date": "2026-01-25",
+ "time": "2026-01-25T22:02:54Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "12d9df5750efb1b21b7ff5c1d151bd28c8b110ff",
+  "previous_commit": "c1cee444d8064585122bd87e1a35abade3916af7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c1cee444d806...12d9df5750ef"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"game-m-outlinecolorenemyhero","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_OutlineColorEnemyHero","label":"Outline color enemy hero","raw_label":true,"kind":"changed","layer":"internal","new":"162, 34, 34, 255","unit":"","text":"Game: Outline color enemy hero none to 162, 34, 34, 255"}
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schema": 2,
+ "id": "2025-05-13-5591",
+ "build": 5591,
+ "previous_build": 5584,
+ "date": "2025-05-13",
+ "time": "2025-05-13T07:28:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2349f67b22a1f29ea3045573d76c7bdf26e88022",
+  "previous_commit": "cd27c2f4f3127a4fec8bcad168f0892d06089251",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cd27c2f4f312...2349f67b22a1"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_suppressor": {
+   "name": "Suppressor",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "suppressor",
+   "icon": "/img/items/upgrade_suppressor.webp"
+  }
+ },
+ "abilities": {
+  "ability_blood_shards": {
+   "name": "Malice",
+   "hero": "hero_ghost",
+   "slot": 3,
+   "icon": "/img/abilities/ability_blood_shards.webp"
+  },
+  "citadel_weapon_engineer_set": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_weapon_engineer_set.webp"
+  },
+  "citadel_weapon_wraith_set": {
+   "name": "Weapon",
+   "hero": "hero_wraith",
+   "icon": "/img/abilities/citadel_weapon_wraith_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d292d3336987fa3c1cfa49aebfc16ac2d2b02863f779f5ea1c85705313b878b7",
+  "generated": "2026-12-11T04:33:54Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"lady-geist-malice-m-debuffmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_blood_shards","section_name":"Malice","stat":"struct:m_DebuffModifier/m_eHudDisplayLocation","label":"Debuff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Lady Geist, Malice: Debuff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"lady-geist-malice-m-debuffmodifier-m-bishidden","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_blood_shards","section_name":"Malice","stat":"struct:m_DebuffModifier/m_bIsHidden","label":"Debuff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Lady Geist, Malice: Debuff modifier: Is hidden yes to none"},
+ {"id":"lady-geist-malice-m-debuffmodifier-m-emodifierdisplaylocaiton","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_blood_shards","section_name":"Malice","stat":"struct:m_DebuffModifier/m_eModifierDisplayLocaiton","label":"Debuff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Lady Geist, Malice: Debuff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"mcginnis-weapon-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","new":false,"unit":"","text":"McGinnis, Weapon: Weapon info: Enable tracer recycling none to no"},
+ {"id":"wraith-weapon-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_weapon_wraith_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","new":false,"unit":"","text":"Wraith, Weapon: Weapon info: Enable tracer recycling none to no"},
+ {"id":"suppressor-m-autointrinsicmodifiers-modifier-suppressor-proc-m-vecautoregistermodifiervalu","group":"items","entity":"upgrade_suppressor","entity_name":"Suppressor","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_suppressor_proc]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechPower]","label":"Auto intrinsic modifiers: suppressor proc: Auto register modifier value from ability property name: TechPower","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Suppressor: Auto intrinsic modifiers: suppressor proc: Auto register modifier value from ability property name: TechPower","ai_label":"Suppressor proc effect value taken from Tech Power"},
+ {"id":"npc-super-neutral-npc-m-istartinghealth","group":"general","entity":"npc_units-npc_super_neutral","entity_name":"Npc super neutral (NPC)","section":"base","section_name":"","stat":"struct:m_iStartingHealth","label":"Starting health","raw_label":true,"kind":"changed","layer":"mechanic","old":5250,"new":5850,"unit":"","trend":"up","notes":"no_notes","text":"Npc super neutral (NPC): Starting health 5250 to 5850","ai_label":"Super neutral starting health"}
+ ]
+}

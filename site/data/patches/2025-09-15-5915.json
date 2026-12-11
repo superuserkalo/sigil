@@ -1,0 +1,62 @@
+{
+ "schema": 2,
+ "id": "2025-09-15-5915",
+ "build": 5915,
+ "previous_build": 5913,
+ "date": "2025-09-15",
+ "time": "2025-09-15T21:13:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fd1e6ca069e6d49cd0ec6c5222df5d74919d72e9",
+  "previous_commit": "a8c537328fa989f6a2a450df159b028fbd240e8d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a8c537328fa9...fd1e6ca069e6"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9a733bbf937ac5aa99fc9dc86a77b2ac996b7e1eb884cc21b4af4dead6dc1bd9",
+  "generated": "2026-12-11T04:33:09Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"generic-person-in-development-m-bdisabled","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_bDisabled","label":"Disabled","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Generic Person (in development): Disabled yes to no","ai_label":"Generic Person disabled state"},
+ {"id":"targetdummy-in-development-m-bdisabled","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_bDisabled","label":"Disabled","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Disabled yes to no","ai_label":"TargetDummy disabled state"}
+ ]
+}

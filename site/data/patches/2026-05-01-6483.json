@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-05-01-6483",
  "build": 6483,
  "previous_build": 6478,
@@ -8,26 +8,124 @@
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "acc52fc4f749ec5518d5dbcf19f86e8d656c043b",
-  "previous_commit": "5d0a7ce9230b56fcb1b95bc7cfc030708c8b3dc9",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5d0a7ce9230b...acc52fc4f749"
+  "previous_commit": "379a4287ad7515be919468be6c1b19f28996a72b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/379a4287ad75...acc52fc4f749"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_familiar"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "upgrade_auto_cleanse": {
+   "name": "Indomitable",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "indomitable",
+   "icon": "/img/items/upgrade_auto_cleanse.webp"
+  },
+  "upgrade_trophy_collector": {
+   "name": "Trophy Collector",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "trophy-collector",
+   "icon": "/img/items/upgrade_trophy_collector.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 7,
   "buffs": 1,
   "nerfs": 1,
-  "added": 0,
-  "removed": 0,
+  "added": 3,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 2
+  "items": 2,
+  "values": 3,
+  "mechanic": 1,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "eaec422117fe26caf003eae21020f2bd281f0c09c3939f7ccc4488b9b2eaf3ba",
+  "generated": "2026-12-11T04:31:44Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d9b5ba4cb28283946d4ed365e5ea9d4586452dd437b754e1e66f9b8d39e8159c",
+  "generated": "2026-12-11T04:31:46Z",
+  "headline": "Rem's Naptime sleep lasts longer; Indomitable and Trophy Collector are trimmed",
+  "summary": "Rem is the only hero with a direct change: Naptime's sleep duration goes from 0.5s to 0.75s, which makes the ability more reliable in fights. The item changes are a Vitality-tree nerf: Indomitable's cooldown reduction drops from -42s to -35s, and Trophy Collector gains a -15% weapon damage penalty against NPCs, which weakens its farming and jungle value.",
+  "game_wide": "The update carries no game-wide changes, so the impact stays with Rem and the two Vitality items.",
+  "heroes": [
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Naptime's upgrade 2 sleep goes from 0.5s to 0.75s, a 50% longer lockdown that makes the ability land more often in fights."
+   }
+  ],
+  "tokens": {
+   "input": 852,
+   "output": 1089
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_familiar"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"rem-naptime-2-sleepduration","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:2:SleepDuration","label":"Sleep Duration","tier":2,"kind":"changed","old":0.5,"new":0.75,"unit":"s","direction":"buff","notes":"no_notes","text":"Rem, Naptime: Sleep Duration (upgrade 2) 0.5s to 0.75s"},
- {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-42,"new":-35,"unit":"s","direction":"nerf","notes":"no_notes","text":"Indomitable: Cooldown (upgrade 1) -42s to -35s"},
- {"id":"trophy-collector-nonplayerbonusweaponpower","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:NonPlayerBonusWeaponPower","label":"Weapon Damage vs. NPCs","kind":"changed","new":-15,"unit":"%","notes":"no_notes","text":"Trophy Collector: Weapon Damage vs. NPCs none to -15%"}
+ {"id":"rem-naptime-2-sleepduration","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:2:SleepDuration","label":"Sleep Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.5,"new":0.75,"old_display":"+0.5s","new_display":"+0.75s","unit":"s","direction":"buff","notes":"no_notes","text":"Rem, Naptime T2 upgrade: +0.5s Sleep Duration to +0.75s Sleep Duration"},
+ {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-42,"new":-35,"old_display":"-42s","new_display":"-35s","unit":"s","direction":"nerf","notes":"no_notes","text":"Indomitable T1 upgrade: -42s Cooldown to -35s Cooldown"},
+ {"id":"trophy-collector-nonplayerbonusweaponpower","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:NonPlayerBonusWeaponPower","label":"Weapon Damage vs. NPCs","kind":"changed","layer":"value","new":-15,"unit":"%","notes":"no_notes","text":"Trophy Collector: Weapon Damage vs. NPCs none to -15%"},
+ {"id":"trophy-collector-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifie","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=NonPlayerBonusWeaponPower]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: NonPlayerBonusWeaponPower","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Trophy Collector: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: NonPlayerBonusWeaponPower","ai_label":"Trophy Collector, Vitality: non-player bonus weapon power modifier"},
+ {"id":"trophy-collector-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityproperties","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=BonusSprintSpeed]","label":"Tooltip section info 1: Section attributes 1: Ability properties: BonusSprintSpeed","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Trophy Collector: Tooltip section info 1: Section attributes 1: Ability properties: BonusSprintSpeed"},
+ {"id":"trophy-collector-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityproperties-2","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=NonPlayerBonusWeaponPower]","label":"Tooltip section info 1: Section attributes 1: Ability properties: NonPlayerBonusWeaponPower","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Trophy Collector: Tooltip section info 1: Section attributes 1: Ability properties: NonPlayerBonusWeaponPower"},
+ {"id":"trophy-collector-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecelevatedabilitypr","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecElevatedAbilityProperties/[=BonusSprintSpeed]","label":"Tooltip section info 1: Section attributes 1: Elevated ability properties: BonusSprintSpeed","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Trophy Collector: Tooltip section info 1: Section attributes 1: Elevated ability properties: BonusSprintSpeed"}
  ]
 }

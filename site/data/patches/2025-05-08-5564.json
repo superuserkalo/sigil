@@ -1,0 +1,72 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5564",
+ "build": 5564,
+ "previous_build": 5563,
+ "date": "2025-05-08",
+ "time": "2025-05-08T22:31:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d0755fab09406ab05a5f2fcc84908ecc7bd8d63d",
+  "previous_commit": "3adbab640fd7e13a7c54b1768a8bca931184c7ca",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3adbab640fd7...d0755fab0940"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_ability_jump": {
+   "name": "Jump"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "39fbaf94f1fc3570042011ccf35317ccff8893973aab7d92f3e8c1d76a01dc96",
+  "generated": "2026-12-11T04:33:58Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"all-heroes-jump-m-flwalljumpmaxoutspeed","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_flWallJumpMaxOutSpeed","label":"Wall jump max out speed","raw_label":true,"kind":"changed","layer":"mechanic","old":250,"new":310,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump max out speed 250 to 310","ai_label":"Wall jump maximum outward speed"},
+ {"id":"all-heroes-jump-m-flwalljumpminoutspeed","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_flWallJumpMinOutSpeed","label":"Wall jump min out speed","raw_label":true,"kind":"changed","layer":"mechanic","old":250,"new":225,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump min out speed 250 to 225","ai_label":"Wall jump minimum outward speed"},
+ {"id":"all-heroes-jump-m-flwalljumpupspeed","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_flWallJumpUpSpeed","label":"Wall jump up speed","raw_label":true,"kind":"changed","layer":"mechanic","old":500,"new":525,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump up speed 500 to 525","ai_label":"Wall jump upward speed"}
+ ]
+}

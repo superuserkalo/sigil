@@ -1,0 +1,63 @@
+{
+ "schema": 2,
+ "id": "2026-01-23-6142",
+ "build": 6142,
+ "previous_build": 6140,
+ "date": "2026-01-23",
+ "time": "2026-01-23T16:41:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b0df7213df97e377f3d7039dd702ffeab8212661",
+  "previous_commit": "3861eec070ce462bea1b150e24dbcebdb7d8fc43",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3861eec070ce...b0df7213df97"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_nullification_aura": {
+   "name": "Nullification Burst",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "nullification-burst",
+   "icon": "/img/items/upgrade_nullification_aura.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"nullification-burst-m-vectooltipsectioninfo-1-m-eabilitysectiontype","group":"items","entity":"upgrade_nullification_aura","entity_name":"Nullification Burst","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_eAbilitySectionType","label":"Tooltip section info 2: Ability section type","raw_label":true,"kind":"changed","layer":"internal","old":"EArea_Passive","new":"EArea_Active","unit":"","text":"Nullification Burst: Tooltip section info 2: Ability section type EArea_Passive to EArea_Active"}
+ ]
+}

@@ -1,20 +1,200 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-01-6428",
  "build": 6428,
- "previous_build": 6424,
+ "previous_build": 6426,
  "date": "2026-04-01",
  "time": "2026-04-01T16:38:44Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e113e0964237387ae4de2ac8a04698783da93900",
-  "previous_commit": "55ceaf4277a4476848da8730a53d02ed8df44467",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/55ceaf4277a4...e113e0964237"
+  "previous_commit": "00d1bef55834ce7c65e618f83bbcb89ffe0d78ae",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/00d1bef55834...e113e0964237"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_krill",
+   "hero_mirage",
+   "hero_necro",
+   "hero_shiv",
+   "hero_vampirebat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  }
+ },
+ "abilities": {
+  "ability_afterburn": {
+   "name": "Afterburn",
+   "hero": "hero_inferno",
+   "slot": 3,
+   "icon": "/img/abilities/ability_afterburn.webp"
+  },
+  "ability_intimidate": {
+   "name": "Scorn",
+   "hero": "hero_krill",
+   "slot": 1,
+   "icon": "/img/abilities/ability_intimidate.webp"
+  },
+  "ability_necro_fear": {
+   "name": "Essence Theft",
+   "hero": "hero_necro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_necro_fear.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_stacking_damage": {
+   "name": "Fixation",
+   "hero": "hero_haze",
+   "slot": 3,
+   "icon": "/img/abilities/ability_stacking_damage.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "ability_vampirebat_lovebites": {
+   "name": "Love Bites",
+   "hero": "hero_vampirebat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_vampirebat_lovebites.webp"
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+   "name": "Pulse Grenade",
+   "hero": "hero_chrono",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_chrono_pulse_grenade.webp"
+  },
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_weapon_necro_set": {
+   "name": "Weapon",
+   "hero": "hero_necro",
+   "icon": "/img/abilities/citadel_weapon_necro_set.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 22,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +202,42 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 10,
+  "items": 0,
+  "values": 0,
+  "mechanic": 22,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "dc0334b198ff9fa74af523a1d15aac70c4bbdb29bb0a276255dec095b2d0bd29",
+  "generated": "2026-12-11T04:31:53Z",
+  "count": 21
  },
  "changes": [
- {"id":"graves-borrowed-decree-m-abilitybehaviorsbits-citadel-ability-behavior-refund-full-cooldow","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REFUND_FULL_COOLDOWN_ON_CHANNEL_INTERRUPT","label":"Behaviour flag: refund full cooldown on channel interrupt","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Graves, Borrowed Decree: Behaviour flag: refund full cooldown on channel interrupt off to on"}
+ {"id":"bebop-sticky-bomb-m-killcheckmodifier-m-nattributes","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_KillCheckModifier/m_nAttributes","label":"Kill check modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Kill check modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Bebop Sticky Bomb kill check modifier attributes"},
+ {"id":"graves-essence-theft-m-autointrinsicmodifiers","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_AutoIntrinsicModifiers","label":"Auto intrinsic modifiers","raw_label":true,"kind":"changed","layer":"mechanic","old":"list of 1","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Auto intrinsic modifiers list of 1 to none","ai_label":"Graves Essence Theft auto-applied modifiers (removed)"},
+ {"id":"graves-essence-theft-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Graves Essence Theft debuff modifier attributes"},
+ {"id":"graves-essence-theft-m-strsecondarystatname","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_fear","section_name":"Essence Theft","stat":"struct:m_strSecondaryStatName","label":"Secondary stat name","raw_label":true,"kind":"changed","layer":"mechanic","old":"ability_vampirebat_lovebites_flatdamage","new":"ability_vampirebat_necro_weapon_secondary","unit":"","notes":"no_notes","text":"Graves, Essence Theft: Secondary stat name ability_vampirebat_lovebites_flatdamage to ability_vampirebat_necro_weapon_secondary","ai_label":"Graves Essence Theft secondary stat name"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-bonushealthregen-m-subclassscalefunction-m-v","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/BonusHealthRegen/m_subclassScaleFunction/m_vecScalingStats","label":"Ability properties: Bonus health regen: M subclass scale function: Scaling stats","raw_label":true,"kind":"changed","layer":"mechanic","old":"ETechPower, EHealingOutput","unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability properties: Bonus health regen: M subclass scale function: Scaling stats ETechPower, EHealingOutput to none","ai_label":"Graves Borrowed Decree bonus health regen scaling stats (removed)"},
+ {"id":"graves-borrowed-decree-m-abilitybehaviorsbits-citadel-ability-behavior-refund-full-cooldow","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_REFUND_FULL_COOLDOWN_ON_CHANNEL_INTERRUPT","label":"Behaviour flag: refund full cooldown on channel interrupt","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Graves, Borrowed Decree: Behaviour flag: refund full cooldown on channel interrupt off to on"},
+ {"id":"graves-jar-of-dead-m-mapabilityproperties-healperpickup-m-subclassscalefunction-m-vecscali","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_mapAbilityProperties/HealPerPickup/m_subclassScaleFunction/m_vecScalingStats","label":"Ability properties: Heal per pickup: M subclass scale function: Scaling stats","raw_label":true,"kind":"changed","layer":"mechanic","old":"ETechPower, EHealingOutput","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Ability properties: Heal per pickup: M subclass scale function: Scaling stats ETechPower, EHealingOutput to none","ai_label":"Graves Jar of Dead heal per pickup scaling stats (removed)"},
+ {"id":"graves-weapon-m-dummytethermodifier-m-nattributes","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"struct:m_DummyTetherModifier/m_nAttributes","label":"Dummy tether modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Graves, Weapon: Dummy tether modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Graves Weapon dummy tether modifier attributes"},
+ {"id":"graves-weapon-m-tethermodifier-m-nattributes","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"struct:m_TetherModifier/m_nAttributes","label":"Tether modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Graves, Weapon: Tether modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Graves Weapon tether modifier attributes"},
+ {"id":"haze-fixation-m-stackingmodifier-m-nattributes","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_stacking_damage","section_name":"Fixation","stat":"struct:m_StackingModifier/m_nAttributes","label":"Stacking modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Haze, Fixation: Stacking modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Haze Fixation stacking modifier attributes"},
+ {"id":"infernus-afterburn-m-autointrinsicmodifiers-modifier-afterburn-watcher-m-afterburndotmodif","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_afterburn_watcher]/m_AfterburnDotModifier/m_nAttributes","label":"Auto intrinsic modifiers: afterburn watcher: Afterburn dot modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Infernus, Afterburn: Auto intrinsic modifiers: afterburn watcher: Afterburn dot modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Infernus Afterburn watcher afterburn DoT modifier attributes"},
+ {"id":"infernus-afterburn-m-autointrinsicmodifiers-modifier-afterburn-watcher-m-buildupmodifier-m","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_afterburn_watcher]/m_BuildUpModifier/m_nAttributes","label":"Auto intrinsic modifiers: afterburn watcher: Build up modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Infernus, Afterburn: Auto intrinsic modifiers: afterburn watcher: Build up modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Infernus Afterburn watcher build up modifier attributes"},
+ {"id":"mina-love-bites-m-buildupmodifier-m-nattributes","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"struct:m_BuildUpModifier/m_nAttributes","label":"Build up modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Mina, Love Bites: Build up modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Mina Love Bites build up modifier attributes"},
+ {"id":"mina-love-bites-m-damageprocmodifier-m-nattributes","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"struct:m_DamageProcModifier/m_nAttributes","label":"Damage proc modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Mina, Love Bites: Damage proc modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Mina Love Bites damage proc modifier attributes"},
+ {"id":"mirage-djinn-s-mark-m-autointrinsicmodifiers-modifier-mirage-sand-phantom-proc-m-passivevi","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_mirage_sand_phantom_proc]/m_PassiveVictimModifier/m_nAttributes","label":"Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Mirage, Djinn's Mark: Auto intrinsic modifiers: mirage sand phantom proc: Passive victim modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Mirage Djinn's Mark sand phantom passive victim modifier attributes"},
+ {"id":"mo-krill-scorn-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_intimidate","section_name":"Scorn","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Mo & Krill, Scorn: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Mo & Krill Scorn debuff modifier attributes"},
+ {"id":"mo-krill-combo-m-killcheckmodifier-m-nattributes","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"struct:m_KillCheckModifier/m_nAttributes","label":"Kill check modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Mo & Krill, Combo: Kill check modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Mo & Krill Combo kill check modifier attributes"},
+ {"id":"paradox-pulse-grenade-m-pulseareamodifier-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"struct:m_PulseAreaModifier/m_DebuffModifier/m_nAttributes","label":"Pulse area modifier: Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Paradox, Pulse Grenade: Pulse area modifier: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Paradox Pulse Grenade pulse area debuff modifier attributes"},
+ {"id":"shiv-serrated-knives-m-damagedebuffmodifier-m-nattributes","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_DamageDebuffModifier/m_nAttributes","label":"Damage debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Shiv, Serrated Knives: Damage debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Shiv Serrated Knives damage debuff modifier attributes"},
+ {"id":"vindicta-flight-m-killcheckmodifier-m-nattributes","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_KillCheckModifier/m_nAttributes","label":"Kill check modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Vindicta, Flight: Kill check modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Vindicta Flight kill check modifier attributes"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-3-m-mapbuckets-good","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_3/m_mapBuckets/Good","label":"Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Good","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":60,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Good 50 to 60","ai_label":"Street Brawl tier 3 Good item draft bucket weight"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets-emodtier-3-m-mapbuckets-normal","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets/EModTier_3/m_mapBuckets/Normal","label":"Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Normal","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets: E mod tier 3: Buckets: Normal 50 to 40","ai_label":"Street Brawl tier 3 Normal item draft bucket weight"}
  ]
 }

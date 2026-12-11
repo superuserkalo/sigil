@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-27-5219",
  "build": 5219,
  "previous_build": 5218,
@@ -11,10 +11,61 @@
   "previous_commit": "da362f8927c7b97f4f6b6f9df980338f96a1104f",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/da362f8927c7...883d9c4c6e4f"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  }
+ },
  "counts": {
-  "changes": 4,
+  "changes": 6,
   "buffs": 0,
   "nerfs": 2,
   "added": 0,
@@ -23,12 +74,56 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 4,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cabcf7c548814f91053b1eb841fb246fd9f78b0c0f32cb83640429b45b03ae0c",
+  "generated": "2026-12-11T04:35:07Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b3d0f37a5022dae3938a50b2e85a8fc4d6527ffbca55d4ef98338a9ab1447583",
+  "generated": "2026-12-11T04:35:08Z",
+  "headline": "Mirage nerfed: shorter Tornado lift and lower bullet evasion, partly offset by faster Djinn's Mark procs",
+  "summary": "Mirage's only changes are to Tornado, which is cut in two ways: the lift is shorter and bullet evasion is lower. Djinn's Mark gets a faster proc cooldown on its third upgrade, which partly offsets the Tornado changes but only applies to one upgrade tier. Overall he is weaker in the fights where Tornado matters most.",
+  "game_wide": "No game-wide changes apply to this update.",
+  "heroes": [
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 882,
+   "output": 877
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"kind":"changed","new":-0.5,"unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark: Max Frequency (upgrade 3) none to -0.5s"},
- {"id":"mirage-tornado-whirlwindevasionchance","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:WhirlwindEvasionChance","label":"Bullet Evasion Chance","kind":"changed","old":30,"new":25,"unit":"%","notes":"no_notes","text":"Mirage, Tornado: Bullet Evasion Chance 30% to 25%"},
- {"id":"mirage-tornado-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:HoldInPlaceDuration","label":"Lift Duration","kind":"changed","old":1.5,"new":1.2,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration 1.5s to 1.2s"},
- {"id":"mirage-tornado-1-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"upgrade:1:HoldInPlaceDuration","label":"Lift Duration","tier":1,"kind":"changed","old":0.5,"new":0.4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration (upgrade 1) 0.5s to 0.4s"}
+ {"id":"mirage-djinn-s-mark-3-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:3:ProcCooldown","label":"Max Frequency","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-0.5,"new_display":"-0.5s","unit":"s","notes":"no_notes","text":"Mirage, Djinn's Mark T3 upgrade now changes Max Frequency by -0.5s"},
+ {"id":"mirage-djinn-s-mark-m-vecabilityupgrades-2-m-vecpropertyupgrades-proccooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ProcCooldown]","label":"Ability upgrades 3: Property upgrades: proc cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -0.5, property name ProcCooldown","unit":"","notes":"no_notes","text":"Mirage, Djinn's Mark: Ability upgrades 3: Property upgrades: proc cooldown none to bonus -0.5, property name ProcCooldown","ai_label":"Djinn's Mark proc cooldown upgrade"},
+ {"id":"mirage-tornado-whirlwindevasionchance","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:WhirlwindEvasionChance","label":"Bullet Evasion Chance","kind":"changed","layer":"value","old":30,"new":25,"unit":"%","notes":"no_notes","text":"Mirage, Tornado: Bullet Evasion Chance 30% to 25%"},
+ {"id":"mirage-tornado-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:HoldInPlaceDuration","label":"Lift Duration","kind":"changed","layer":"value","old":1.5,"new":1.2,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration 1.5s to 1.2s"},
+ {"id":"mirage-tornado-1-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"upgrade:1:HoldInPlaceDuration","label":"Lift Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.5,"new":0.4,"old_display":"+0.5s","new_display":"+0.4s","unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado T1 upgrade: +0.5s Lift Duration to +0.4s Lift Duration"},
+ {"id":"small-gold-pickup-map-object-m-snamelocstring","group":"general","entity":"misc-small_gold_pickup","entity_name":"Small gold pickup (map object)","section":"base","section_name":"","stat":"struct:m_sNameLocString","label":"Name loc string","raw_label":true,"kind":"changed","layer":"internal","old":"small_gold_pickup_label:p","new":"small_gold_pickup_label","unit":"","text":"Small gold pickup (map object): Name loc string small_gold_pickup_label:p to small_gold_pickup_label"}
  ]
 }

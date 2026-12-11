@@ -1,0 +1,84 @@
+{
+ "schema": 2,
+ "id": "2026-01-22-6134",
+ "build": 6134,
+ "previous_build": 6131,
+ "date": "2026-01-22",
+ "time": "2026-01-23T02:41:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ba167b9ccc5db5b6face3a4b4115bab668060b9d",
+  "previous_commit": "41883df382a30ba33e3584707b80db77b0296d78",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/41883df382a3...ba167b9ccc5d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_bulletshredimbue": {
+   "name": "Ballistic Enchantment",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "ballistic-enchantment",
+   "icon": "/img/items/upgrade_bulletshredimbue.webp"
+  },
+  "upgrade_rechargingbullets": {
+   "name": "Recharging Rush",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "recharging-rush",
+   "icon": "/img/items/upgrade_rechargingbullets.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 2,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cdcf2abb5045aab0470f69111e90e29eee0d1c8934459ce43f4de6428423f52f",
+  "generated": "2026-12-11T04:32:44Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"ballistic-enchantment-m-iupdatetime","group":"items","entity":"upgrade_bulletshredimbue","entity_name":"Ballistic Enchantment","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_iUpdateTime","label":"Update time","raw_label":true,"kind":"changed","layer":"mechanic","old":1765526400,"new":1769068800,"unit":"","notes":"no_notes","text":"Ballistic Enchantment: Update time 1765526400 to 1769068800","ai_label":"Item data update timestamp"},
+ {"id":"recharging-rush-m-iupdatetime","group":"items","entity":"upgrade_rechargingbullets","entity_name":"Recharging Rush","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_iUpdateTime","label":"Update time","raw_label":true,"kind":"changed","layer":"mechanic","old":1765526400,"new":1769068800,"unit":"","notes":"no_notes","text":"Recharging Rush: Update time 1765526400 to 1769068800","ai_label":"Item data update timestamp"}
+ ]
+}

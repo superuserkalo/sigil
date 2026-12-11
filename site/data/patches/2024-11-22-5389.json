@@ -1,0 +1,108 @@
+{
+ "schema": 2,
+ "id": "2024-11-22-5389",
+ "build": 5389,
+ "previous_build": 5388,
+ "date": "2024-11-22",
+ "time": "2024-11-22T22:09:50Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9fa08389c62928688c58d9bb8acb2e8b6fea3dd8",
+  "previous_commit": "79009d3bff831a1fac1c98a4313f871764c1cacf",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/79009d3bff83...9fa08389c629"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "citadel_ability_hornet_sting": {
+   "name": "Crow Familiar",
+   "hero": "hero_hornet",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hornet_sting.webp"
+  },
+  "citadel_ability_jump": {
+   "name": "Jump"
+  }
+ },
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 4,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cc25317dfa65e5eeb9e09975e60fd8ba6d0896b8df79fab66d135f0e5abe9311",
+  "generated": "2026-12-11T04:34:31Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-explodeparticle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_ExplodeParticle","label":"Bullet flurry modifier: Explode particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/upgrades/crack_shot_hit.vpcf","new":"resource_name:particles/weapon_fx/haze/haze_tracer_impact_spirit.vpcf","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Explode particle resource_name:particles/upgrades/crack_shot_hit.vpcf to resource_name:particles/weapon_fx/haze/haze_tracer_impact_spirit.vpcf"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-impactparticle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_ImpactParticle","label":"Bullet flurry modifier: Impact particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/mirage/mirage_sand_phantom_whirlwind_evasion.vpcf","new":"resource_name:","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Impact particle resource_name:particles/abilities/mirage/mirage_sand_phantom_whirlwind_evasion.vpcf to resource_name:"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-traceradditionparticle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_TracerAdditionParticle","label":"Bullet flurry modifier: Tracer addition particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/items/crackshot_tracer.vpcf","new":"resource_name:particles/weapon_fx/haze/haze_tracer_spirit.vpcf","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Tracer addition particle resource_name:particles/items/crackshot_tracer.vpcf to resource_name:particles/weapon_fx/haze/haze_tracer_spirit.vpcf"},
+ {"id":"vindicta-crow-familiar-m-mapabilityproperties-techarmordamagereduction-m-strloctokenoverri","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"struct:m_mapAbilityProperties/TechArmorDamageReduction/m_strLocTokenOverride","label":"Ability properties: Tech armor damage reduction: Loc token override","raw_label":true,"kind":"changed","layer":"internal","new":"MagicResistReduction","unit":"","text":"Vindicta, Crow Familiar: Ability properties: Tech armor damage reduction: Loc token override none to MagicResistReduction"},
+ {"id":"all-heroes-jump-abilitycooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0,"new":0.15,"unit":"s","direction":"nerf","notes":"no_notes","text":"All heroes, Jump: Cooldown 0s to 0.15s"},
+ {"id":"alt-npc-boss-tier2-npc-m-friendlyauramodifier-m-flauraradius","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_FriendlyAuraModifier/m_flAuraRadius","label":"Friendly aura modifier: Aura radius","raw_label":true,"kind":"changed","layer":"mechanic","old":905.51,"new":1400,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Friendly aura modifier: Aura radius 905.51 to 1400","ai_label":"Friendly aura radius for alternate tier 2 boss NPC"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-friendlyauramodifier-m-flauraradius","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_FriendlyAuraModifier/m_flAuraRadius","label":"Friendly aura modifier: Aura radius","raw_label":true,"kind":"changed","layer":"mechanic","old":905.51,"new":1400,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Friendly aura modifier: Aura radius 905.51 to 1400","ai_label":"Friendly aura radius for weakened alternate tier 2 boss NPC"},
+ {"id":"npc-boss-tier2-npc-m-friendlyauramodifier-m-flauraradius","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_FriendlyAuraModifier/m_flAuraRadius","label":"Friendly aura modifier: Aura radius","raw_label":true,"kind":"changed","layer":"mechanic","old":905.51,"new":1400,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 (NPC): Friendly aura modifier: Aura radius 905.51 to 1400","ai_label":"Friendly aura radius for tier 2 boss NPC"},
+ {"id":"npc-boss-tier2-weak-npc-m-friendlyauramodifier-m-flauraradius","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_FriendlyAuraModifier/m_flAuraRadius","label":"Friendly aura modifier: Aura radius","raw_label":true,"kind":"changed","layer":"mechanic","old":905.51,"new":1400,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Friendly aura modifier: Aura radius 905.51 to 1400","ai_label":"Friendly aura radius for weakened tier 2 boss NPC"}
+ ]
+}

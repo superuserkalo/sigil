@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5559",
+ "build": 5559,
+ "previous_build": 5556,
+ "date": "2025-05-08",
+ "time": "2025-05-08T20:57:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d885b17eb8c2df0bf82316db5f148b29a081c051",
+  "previous_commit": "eca9a7c70324e9eec51ca6d7536814b5aa7f8d23",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eca9a7c70324...d885b17eb8c2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_weapon_shielding": {
+   "name": "Weapon Shielding",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "weapon-shielding",
+   "icon": "/img/items/upgrade_weapon_shielding.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "dd4191617b275e81ca1f28e085290150f70e7b92cfe035b3caf2bae04a9a32b5",
+  "generated": "2026-12-11T04:33:59Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"weapon-shielding-m-autointrinsicmodifiers","group":"items","entity":"upgrade_weapon_shielding","entity_name":"Weapon Shielding","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers","label":"Auto intrinsic modifiers","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 1","unit":"","notes":"no_notes","text":"Weapon Shielding: Auto intrinsic modifiers none to list of 1"}
+ ]
+}

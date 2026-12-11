@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2026-04-11-6447",
+ "build": 6447,
+ "previous_build": 6446,
+ "date": "2026-04-11",
+ "time": "2026-04-11T12:03:23Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "533f6b7068247571f85907821a7692558767b408",
+  "previous_commit": "78e04be215f8430f5223891976acce725f92d8fc",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/78e04be215f8...533f6b706824"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "464bc3ee484e30d07fb8187ecf4ebd4a2ea13da7192a6240eaff44bd9aa8f8bd",
+  "generated": "2026-12-11T04:31:46Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"the-doorman-luggage-cart-m-modifierdrag-m-bdurationreduciblebycrowdcontroldiminish","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_ModifierDrag/m_bDurationReducibleByCrowdControlDiminish","label":"Modifier drag: Duration reducible by crowd control diminish","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Modifier drag: Duration reducible by crowd control diminish none to no","ai_label":"The Doorman drag duration reduced by crowd control diminishing"}
+ ]
+}

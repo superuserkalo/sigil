@@ -1,18 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-30-5655",
  "build": 5655,
- "previous_build": 5652,
+ "previous_build": 5654,
  "date": "2025-05-30",
  "time": "2025-05-30T17:42:50Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "51289ba11c597e795defe5d3a5adcfc6351aff63",
-  "previous_commit": "6fa850fe788166885a73c2b1d382d2a73776088d",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6fa850fe7881...51289ba11c59"
+  "previous_commit": "9ed5f83383f6b224ea33f0503398106ab955829e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9ed5f83383f6...51289ba11c59"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_atlas"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_bull_leap": {
+   "name": "Seismic Impact",
+   "hero": "hero_atlas",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bull_leap.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 1,
@@ -23,9 +58,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "87fda2362fee0c1ea334bc01b4204de2bc93f266860f356e58011ac155055f29",
+  "generated": "2026-12-11T04:38:34Z",
+  "headline": "Abrams: Seismic Impact toss speed raised 36% (330 to 450)",
+  "summary": "This update changes one value: Abrams' Seismic Impact toss speed rises from 330 to 450. Abrams gets a faster, harder-to-dodge movement effect on a core engage ability, so he is stronger in fights. No other hero or game-wide values are changed.",
+  "game_wide": "No game-wide changes are listed in this update, so the balance impact is limited to Abrams.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 693,
+   "output": 635
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_atlas"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-seismic-impact-tossspeed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","old":330,"new":450,"unit":"","direction":"buff","notes":"no_notes","text":"Abrams, Seismic Impact: Toss speed 330 to 450"}
+ {"id":"abrams-seismic-impact-tossspeed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_leap","section_name":"Seismic Impact","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","layer":"value","old":330,"new":450,"unit":"","direction":"buff","notes":"no_notes","text":"Abrams, Seismic Impact: Toss speed 330 to 450"}
  ]
 }

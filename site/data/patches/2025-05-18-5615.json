@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-05-18-5615",
+ "build": 5615,
+ "previous_build": 5614,
+ "date": "2025-05-18",
+ "time": "2025-05-18T14:22:30Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9dfe7b2661c0cce76ba5ad4e2bc880539b86ed78",
+  "previous_commit": "6f054a8135ec79fa4641241d735decbbdff9ef5d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6f054a8135ec...9dfe7b2661c0"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_greater_withering_whip": {
+   "name": "Disarming Hex",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "disarming-hex",
+   "icon": "/img/items/upgrade_greater_withering_whip.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "69d7f64b49936c004efa3acad47c1f7e11ef3640d129e88983d4018ade4db930",
+  "generated": "2026-12-11T04:33:48Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"disarming-hex-m-targetmodifier-m-nenabledstatemask","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_TargetModifier/m_nEnabledStateMask","label":"Target modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES | MODIFIER_STATE_DISARMED","new":"MODIFIER_STATE_DISARMED","unit":"","notes":"no_notes","text":"Disarming Hex: Target modifier: Enabled state mask MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES | MODIFIER_STATE_DISARMED to MODIFIER_STATE_DISARMED","ai_label":"Disarming Hex: status effects applied to the target"}
+ ]
+}

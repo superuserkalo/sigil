@@ -1,20 +1,81 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-11-5257",
  "build": 5257,
- "previous_build": 5254,
+ "previous_build": 5255,
  "date": "2024-10-11",
  "time": "2024-10-11T18:54:34Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "44ac05f420da7607352eb6862f0372fad000863b",
-  "previous_commit": "aaca5e83ac20e69df51f20636457b63393a8d510",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/aaca5e83ac20...44ac05f420da"
+  "previous_commit": "486252003bea00417be73df7c3520b1454cac7f7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/486252003bea...44ac05f420da"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost",
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 6,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +83,66 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 1
+  "heroes": 2,
+  "items": 1,
+  "values": 1,
+  "mechanic": 3,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ea36f065c94f5b6f714dade8d7610868034996b9c50ae085f1820bd4a2968059",
+  "generated": "2026-12-11T04:34:57Z",
+  "count": 3
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "69e0f82d90629c34ebd2594825c23ef94b35c5bd87ec1c20afb63c8295575770",
+  "generated": "2026-12-11T04:41:12Z",
+  "headline": "Grey Talon airborne Rain of Arrows reworked, Lady Geist's Life Drain retargeted, Toxic Bullets stacks faster",
+  "summary": "Grey Talon's Rain of Arrows changes how it behaves in the air and during Power Jump, and the data is truncated, so the full effect is unclear. Lady Geist's Life Drain changes which units it can target, a core change to how the ability works. Toxic Bullets builds up 35% faster per shot, a clear buff to the item.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Removes the air spread penalty for Rain of Arrows, but Power Jump now disables jump and zipline. Truncated data limits the read."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1020,
+   "output": 1582
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost",
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"toxic-bullets-builduppershot","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","old":0.68,"new":0.92,"unit":"","notes":"no_notes","text":"Toxic Bullets: Build up per shot 0.68 to 0.92"}
+ {"id":"grey-talon-rain-of-arrows-m-inairmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_InAirModifier/m_nEnabledStateMask","label":"In air modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","new":"MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: In air modifier: Enabled state mask MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES to MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","ai_label":"Rain of Arrows in-air modifier: enabled state mask"},
+ {"id":"grey-talon-rain-of-arrows-m-powerjumpmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_PowerJumpModifier/m_nEnabledStateMask","label":"Power jump modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Power jump modifier: Enabled state mask none to MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_JUMP_DISABLED","ai_label":"Rain of Arrows power jump modifier: enabled state mask"},
+ {"id":"lady-geist-life-drain-m-nabilitytargettypes","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_FRIENDLY | CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET...","unit":"","notes":"no_notes","text":"Lady Geist, Life Drain: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY to CITADEL_UNIT_TARGET_HERO_FRIENDLY | CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET...","ai_label":"Life Drain: ability target types"},
+ {"id":"lady-geist-life-drain-m-straltcastbuttonloctoken","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_strAltCastButtonLocToken","label":"Alt cast button loc token","raw_label":true,"kind":"changed","layer":"internal","new":"#AbilityButtonHint_AlotCastLifeDrain","unit":"","text":"Lady Geist, Life Drain: Alt cast button loc token none to #AbilityButtonHint_AlotCastLifeDrain"},
+ {"id":"lady-geist-life-drain-m-strcastbuttonloctoken","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"struct:m_strCastButtonLocToken","label":"Cast button loc token","raw_label":true,"kind":"changed","layer":"internal","new":"#AbilityButtonHint_CastLifeDrain","unit":"","text":"Lady Geist, Life Drain: Cast button loc token none to #AbilityButtonHint_CastLifeDrain"},
+ {"id":"toxic-bullets-builduppershot","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","layer":"value","old":0.68,"new":0.92,"unit":"","notes":"no_notes","text":"Toxic Bullets: Build up per shot 0.68 to 0.92"}
  ]
 }

@@ -1,0 +1,141 @@
+{
+ "schema": 2,
+ "id": "2026-02-06-6256",
+ "build": 6256,
+ "previous_build": 6253,
+ "date": "2026-02-06",
+ "time": "2026-02-07T00:33:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "724f3431cfe38c1bbe8282ba3e84a902e14b23a2",
+  "previous_commit": "74f9858f8e55c3fda5fee7e2cf99ce2e9af36640",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/74f9858f8e55...724f3431cfe3"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "upgrade_fleetfoot_boots": {
+   "name": "Fleetfoot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "fleetfoot",
+   "icon": "/img/items/upgrade_fleetfoot_boots.webp"
+  },
+  "upgrade_warp_stone": {
+   "name": "Warp Stone",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "warp-stone",
+   "icon": "/img/items/upgrade_warp_stone.webp"
+  }
+ },
+ "abilities": {
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_frank_selfzap": {
+   "name": "Jumpstart",
+   "hero": "hero_frank",
+   "slot": 2,
+   "icon": "/img/abilities/ability_frank_selfzap.webp"
+  },
+  "ability_viper_debuffdagger": {
+   "name": "Screwjab Dagger",
+   "hero": "hero_viper",
+   "slot": 1,
+   "icon": "/img/abilities/ability_viper_debuffdagger.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "hero": "hero_viper",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  },
+  "citadel_ability_hornet_chain": {
+   "name": "Stake",
+   "hero": "hero_hornet",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_hornet_chain.webp"
+  }
+ },
+ "counts": {
+  "changes": 11,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 2,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 11,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"victor-aura-of-suffering-m-hudpanel-m-vechudelements-0","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]","label":"Hud panel: Hud elements 1","raw_label":true,"kind":"changed","layer":"internal","new":"block of 5 values","unit":"","text":"Victor, Aura of Suffering: Hud panel: Hud elements 1 none to block of 5 values"},
+ {"id":"victor-shocking-reanimation-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_frank_revive.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_frank.vcss","unit":"","text":"Victor, Shocking Reanimation: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/ability_frank_revive.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_frank.vcss"},
+ {"id":"victor-jumpstart-m-buffmodifier-m-bishidden","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"struct:m_BuffModifier/m_bIsHidden","label":"Buff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Victor, Jumpstart: Buff modifier: Is hidden none to yes"},
+ {"id":"victor-jumpstart-m-hudpanel","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 2 values","unit":"","text":"Victor, Jumpstart: Hud panel none to block of 2 values"},
+ {"id":"vindicta-stake-m-chainmodifier-m-slocalizationname","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"struct:m_ChainModifier/m_sLocalizationName","label":"Chain modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_citadel_tethered","unit":"","text":"Vindicta, Stake: Chain modifier: Localization name none to modifier_citadel_tethered"},
+ {"id":"vyper-screwjab-dagger-m-debuffmodifier-m-bishidden","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"struct:m_DebuffModifier/m_bIsHidden","label":"Debuff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":false,"new":true,"unit":"","text":"Vyper, Screwjab Dagger: Debuff modifier: Is hidden no to yes"},
+ {"id":"vyper-screwjab-dagger-m-slowmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"struct:m_SlowModifier/m_eHudDisplayLocation","label":"Slow modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Vyper, Screwjab Dagger: Slow modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"vyper-petrifying-bola-m-petrifymodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"struct:m_PetrifyModifier/m_eHudDisplayLocation","label":"Petrify modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_CENTER","unit":"","text":"Vyper, Petrifying Bola: Petrify modifier: Hud display location none to DISPLAY_HUD_CENTER"},
+ {"id":"vyper-petrifying-bola-m-petrifymodifier-m-strsmalliconcssclass","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"struct:m_PetrifyModifier/m_strSmallIconCssClass","label":"Petrify modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"viper_petrify","unit":"","text":"Vyper, Petrifying Bola: Petrify modifier: Small icon css class none to viper_petrify"},
+ {"id":"fleetfoot-m-fleetfootbootsmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_fleetfoot_boots","entity_name":"Fleetfoot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_FleetfootBootsModifier/m_strHudMessageText","label":"Fleetfoot boots modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_fleetfoot_boots","new":"","unit":"","text":"Fleetfoot: Fleetfoot boots modifier: Hud message text #upgrade_fleetfoot_boots to "},
+ {"id":"warp-stone-m-castermodifier-m-strhudmessagetext","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_CasterModifier/m_strHudMessageText","label":"Caster modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_warp_stone","new":"","unit":"","text":"Warp Stone: Caster modifier: Hud message text #upgrade_warp_stone to "}
+ ]
+}

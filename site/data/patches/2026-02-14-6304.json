@@ -1,0 +1,83 @@
+{
+ "schema": 2,
+ "id": "2026-02-14-6304",
+ "build": 6304,
+ "previous_build": 6303,
+ "date": "2026-02-14",
+ "time": "2026-02-14T20:07:26Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4649f30783755539f0dde8321201ca471fe5ea84",
+  "previous_commit": "a1e3f27bbc75251a13ab5577b627840cf47431c2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a1e3f27bbc75...4649f3078375"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_fencer"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8a2b597bf2ca69bcf07203fa3ba6d9c1be1059ac84db25fcfebdc3f2c3596edd",
+  "generated": "2026-12-11T04:32:17Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"apollo-itani-lo-sahn-m-targetmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"struct:m_TargetModifier/m_nEnabledStateMask","label":"Target modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_GLITCHED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SIL...","new":"MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Target modifier: Enabled state mask MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_GLITCHED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SIL... to MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES","ai_label":"Apollo target debuff states applied (disarm, silence, and others)"},
+ {"id":"apollo-itani-lo-sahn-m-targetmodifier-m-slocalizationname","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"struct:m_TargetModifier/m_sLocalizationName","label":"Target modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_citadel_cursed","new":"Citadel_StatusEffectEMP","unit":"","text":"Apollo, Itani Lo Sahn: Target modifier: Localization name modifier_citadel_cursed to Citadel_StatusEffectEMP"}
+ ]
+}

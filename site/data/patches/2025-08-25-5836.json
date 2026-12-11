@@ -1,0 +1,95 @@
+{
+ "schema": 2,
+ "id": "2025-08-25-5836",
+ "build": 5836,
+ "previous_build": 5835,
+ "date": "2025-08-25",
+ "time": "2025-08-26T01:06:13Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5384194e760567e731a27bbaba99f28e74e15ca6",
+  "previous_commit": "e58749f7b4d5d3070da1777d636281727aaf1803",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e58749f7b4d5...5384194e7605"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_aoemagic": {
+   "name": "Captivating Read",
+   "hero": "hero_bookworm",
+   "slot": 3,
+   "icon": "/img/abilities/ability_bookworm_aoemagic.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "da44f655491d443175d91305f3fb27d6cb705cbf3653c5342475cc3b7ae09bf4",
+  "generated": "2026-12-11T04:33:22Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"mirage-m-shopstatdisplay-m-eweaponstatsdisplay-m-strweaponimage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_strWeaponImage","label":"Shop stat display: Weapon stats display: Weapon image","raw_label":true,"kind":"changed","layer":"internal","new":"panorama:file://{images}/heroes/guns/mirage_gun.psd","unit":"","text":"Mirage: Shop stat display: Weapon stats display: Weapon image none to panorama:file://{images}/heroes/guns/mirage_gun.psd"},
+ {"id":"paige-captivating-read-m-areamodifier-m-rootmodifier-slowcurve","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"struct:m_AreaModifier/m_RootModifier/slowCurve","label":"Area modifier: Root modifier: Slow curve","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 4 values","unit":"","notes":"no_notes","text":"Paige, Captivating Read: Area modifier: Root modifier: Slow curve block of 4 values to none","ai_label":"Paige Captivating Read root area slow curve"},
+ {"id":"paige-captivating-read-m-areamodifier-m-rootmodifier-m-bstopmovementxy","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"struct:m_AreaModifier/m_RootModifier/m_bStopMovementXY","label":"Area modifier: Root modifier: Stop movement xy","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Paige, Captivating Read: Area modifier: Root modifier: Stop movement xy none to no","ai_label":"Paige Captivating Read root stops horizontal movement"}
+ ]
+}

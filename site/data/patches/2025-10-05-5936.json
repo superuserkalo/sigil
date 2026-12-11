@@ -1,18 +1,65 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-10-05-5936",
  "build": 5936,
- "previous_build": 5931,
+ "previous_build": 5935,
  "date": "2025-10-05",
  "time": "2025-10-05T18:06:31Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e799b944c7f675eea852bab821c50ab125b1012c",
-  "previous_commit": "2b9f71b1a75a2d306d855362db2a6272055444b8",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2b9f71b1a75a...e799b944c7f6"
+  "previous_commit": "09aadbeb016c3872d6ac66a10135a429c91811af",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/09aadbeb016c...e799b944c7f6"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_frank"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  }
+ },
+ "abilities": {
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_frank_selfzap": {
+   "name": "Jumpstart",
+   "hero": "hero_frank",
+   "slot": 2,
+   "icon": "/img/abilities/ability_frank_selfzap.webp"
+  }
+ },
  "counts": {
   "changes": 8,
   "buffs": 4,
@@ -23,16 +70,51 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 8,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d828891ef8f55a97aad08ddf4c3d4b83b985ae6390a052dd979509958922afac",
+  "generated": "2026-12-11T04:33:09Z",
+  "headline": "Victor buffed: stronger Aura of Suffering DPS and less self damage, with a smaller radius",
+  "summary": "This update only changes Victor. His Aura of Suffering hits harder and costs him less health, which is the change that matters most for his trades and sustain. The aura gives up a little radius and Jumpstart and Shocking Reanimation get small utility gains.",
+  "game_wide": "No game-wide changes are listed in this update, so the effects are confined to Victor.",
+  "heroes": [
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 962,
+   "output": 678
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_frank"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"victor-aura-of-suffering-maxdps","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:MaxDPS","label":"Max DPS","kind":"changed","old":75,"new":80,"unit":"","direction":"buff","notes":"no_notes","text":"Victor, Aura of Suffering: Max DPS 75 to 80"},
- {"id":"victor-aura-of-suffering-maxdps-2","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"scale:MaxDPS","label":"Max DPS spirit scaling","kind":"changed","old":1.1,"new":1.15,"unit":"","direction":"buff","notes":"no_notes","text":"Victor, Aura of Suffering: Max DPS spirit scaling 1.1 to 1.15"},
- {"id":"victor-aura-of-suffering-mindps","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:MinDPS","label":"Minimum DPS","kind":"changed","old":15,"new":16,"unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Minimum DPS 15 to 16"},
- {"id":"victor-aura-of-suffering-mindps-2","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"scale:MinDPS","label":"Minimum DPS spirit scaling","kind":"changed","old":0.22,"new":0.23,"unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Minimum DPS spirit scaling 0.22 to 0.23"},
- {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","old":8,"new":7.7,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 8m to 7.7m"},
- {"id":"victor-aura-of-suffering-selfdamagepercentage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:SelfDamagePercentage","label":"Self Damage","kind":"changed","old":80,"new":70,"unit":"%","notes":"no_notes","text":"Victor, Aura of Suffering: Self Damage 80% to 70%"},
- {"id":"victor-shocking-reanimation-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:Radius","label":"Radius","kind":"changed","old":12,"new":13,"unit":"m","direction":"buff","notes":"no_notes","text":"Victor, Shocking Reanimation: Radius 12m to 13m"},
- {"id":"victor-jumpstart-abilityduration","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":4,"new":4.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Victor, Jumpstart: Duration 4s to 4.5s"}
+ {"id":"victor-aura-of-suffering-maxdps","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:MaxDPS","label":"Max DPS","kind":"changed","layer":"value","old":75,"new":80,"unit":"","direction":"buff","notes":"no_notes","text":"Victor, Aura of Suffering: Max DPS 75 to 80"},
+ {"id":"victor-aura-of-suffering-maxdps-2","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"scale:MaxDPS","label":"Max DPS spirit scaling","kind":"changed","layer":"value","old":1.1,"new":1.15,"unit":"","direction":"buff","notes":"no_notes","text":"Victor, Aura of Suffering: Max DPS spirit scaling 1.1 to 1.15"},
+ {"id":"victor-aura-of-suffering-mindps","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:MinDPS","label":"Minimum DPS","kind":"changed","layer":"value","old":15,"new":16,"unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Minimum DPS 15 to 16"},
+ {"id":"victor-aura-of-suffering-mindps-2","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"scale:MinDPS","label":"Minimum DPS spirit scaling","kind":"changed","layer":"value","old":0.22,"new":0.23,"unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Minimum DPS spirit scaling 0.22 to 0.23"},
+ {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":8,"new":7.7,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 8m to 7.7m"},
+ {"id":"victor-aura-of-suffering-selfdamagepercentage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:SelfDamagePercentage","label":"Self Damage","kind":"changed","layer":"value","old":80,"new":70,"unit":"%","notes":"no_notes","text":"Victor, Aura of Suffering: Self Damage 80% to 70%"},
+ {"id":"victor-shocking-reanimation-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":12,"new":13,"unit":"m","direction":"buff","notes":"no_notes","text":"Victor, Shocking Reanimation: Radius 12m to 13m"},
+ {"id":"victor-jumpstart-abilityduration","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":4,"new":4.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Victor, Jumpstart: Duration 4s to 4.5s"}
  ]
 }

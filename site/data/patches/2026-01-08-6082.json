@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-01-08-6082",
  "build": 6082,
  "previous_build": 6081,
@@ -11,10 +11,45 @@
   "previous_commit": "c26a5bdb9cd19df66623a58fe253abdc5be1b0cd",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c26a5bdb9cd1...afcc5c0f1175"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +58,22 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e632cdc9dd5bd8270ba5cbff601462c323850ada88207f0b7f0f53518f98a6b6",
+  "generated": "2026-12-11T04:32:49Z",
+  "count": 2
  },
  "changes": [
- {"id":"sinclair-vexing-bolt-m-abilitybehaviorsbits-citadel-ability-behavior-target-through-walls","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TARGET_THROUGH_WALLS","label":"Behaviour flag: target through walls","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Sinclair, Vexing Bolt: Behaviour flag: target through walls off to on"}
+ {"id":"sinclair-vexing-bolt-m-nabilitytargettypes","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_HERO_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY","unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Ability target types CITADEL_UNIT_TARGET_HERO_ENEMY to CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY","ai_label":"Sinclair Vexing Bolt valid target types"},
+ {"id":"sinclair-vexing-bolt-m-abilitybehaviorsbits-citadel-ability-behavior-target-through-walls","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TARGET_THROUGH_WALLS","label":"Behaviour flag: target through walls","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Sinclair, Vexing Bolt: Behaviour flag: target through walls off to on"},
+ {"id":"sinclair-vexing-bolt-m-etargettingloscheck","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_eTargettingLOSCheck","label":"Targetting los check","raw_label":true,"kind":"changed","layer":"mechanic","old":"ELOSCheck_Bounds_IgnoreObscureBlockers","unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Targetting los check ELOSCheck_Bounds_IgnoreObscureBlockers to none","ai_label":"Sinclair Vexing Bolt line-of-sight targeting check"}
  ]
 }

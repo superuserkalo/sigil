@@ -1,0 +1,91 @@
+{
+ "schema": 2,
+ "id": "2026-01-29-6201",
+ "build": 6201,
+ "previous_build": 6200,
+ "date": "2026-01-29",
+ "time": "2026-01-30T00:39:55Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "daf3c7b68be0be2df397cec0767226a21c0b40ee",
+  "previous_commit": "a751df2423921cfd40084bf4a4dd59a7bf2685ac",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a751df242392...daf3c7b68be0"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_familiar"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_helpinghands": {
+   "name": "Lil Helpers",
+   "hero": "hero_familiar",
+   "slot": 3,
+   "icon": "/img/abilities/ability_familiar_helpinghands.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "730adf9dd7d64e355e66732b42d2a816ac2a889f5c929b61b38368901b6993f1",
+  "generated": "2026-12-11T04:32:35Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"bebop-sticky-bomb-m-autointrinsicmodifiers","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_AutoIntrinsicModifiers","label":"Auto intrinsic modifiers","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 1","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Auto intrinsic modifiers none to list of 1"},
+ {"id":"rem-lil-helpers-m-infestwaitingmodifier","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"struct:m_InfestWaitingModifier","label":"New modifier: infestwaiting (infest waiting modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rem, Lil Helpers: New modifier: infestwaiting (infest waiting modifier)","ai_label":"Lil Helpers infest-waiting status modifier (added)"}
+ ]
+}

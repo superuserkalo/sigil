@@ -1,21 +1,83 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-02-5234",
  "build": 5234,
- "previous_build": 5231,
+ "previous_build": 5233,
  "date": "2024-10-02",
  "time": "2024-10-03T00:20:17Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "6b32e004b3d544beba915b9f46b0945573fbf5e2",
-  "previous_commit": "5ab92a93f10597df816c428f4c8c4bca97a68053",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5ab92a93f105...6b32e004b3d5"
+  "previous_commit": "509674c5a1f5af722e3c68d819e9cc6f9e71aa87",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/509674c5a1f5...6b32e004b3d5"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage",
+   "hero_tengu"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_tengu_urn": {
+   "name": "Kudzu Bomb",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  },
+  "citadel_ability_zipline_boost": {
+   "name": "citadel_ability_zipline_boost",
+   "icon": "/img/abilities/citadel_ability_zipline_boost.webp"
+  },
+  "citadel_weapon_mirage_set": {
+   "name": "Weapon",
+   "hero": "hero_mirage",
+   "icon": "/img/abilities/citadel_weapon_mirage_set.webp"
+  },
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  }
+ },
  "counts": {
-  "changes": 6,
-  "buffs": 0,
+  "changes": 7,
+  "buffs": 1,
   "nerfs": 4,
   "added": 0,
   "removed": 0,
@@ -23,14 +85,59 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 6,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0edfea44937ee001c156b125a797b667402d2cd12e09a6080e8c394aada0e351",
+  "generated": "2026-12-11T04:41:13Z",
+  "headline": "Ivy's Kudzu Bomb and Mirage's Tornado and weapon are all weakened; zipline boost cooldown drops",
+  "summary": "This update nerfs both heroes with hero-specific changes. Ivy's Kudzu Bomb loses damage on both its base and spirit scaling. Mirage's Tornado loses lift and duration and can no longer be cast while busy, and his weapon bullet radius shrinks. A game-wide zipline boost cooldown cut makes repositioning more frequent for everyone.",
+  "game_wide": "The zipline boost cooldown falls from 340s to 280s for all heroes, so mobility-based repositioning comes up more often in every fight.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Kudzu Bomb DPS drops from 60 to 50 on upgrade 3 and spirit scaling falls from 0.7 to 0.6, cutting its main damage source."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 931,
+   "output": 851
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage",
+   "hero_tengu"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-kudzu-bomb-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","old":0.7,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Kudzu Bomb: DPS spirit scaling 0.7 to 0.6"},
- {"id":"ivy-kudzu-bomb-3-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"upgrade:3:DPS","label":"DPS","tier":3,"kind":"changed","old":60,"new":50,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Kudzu Bomb: DPS (upgrade 3) 60 to 50"},
- {"id":"mirage-weapon-m-flbulletradius","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":8,"new":6,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Weapon: Bullet radius 8 to 6"},
- {"id":"mirage-tornado-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mirage, Tornado: Behaviour flag: castable while busy on to off"},
- {"id":"mirage-tornado-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:HoldInPlaceDuration","label":"Lift Duration","kind":"changed","old":1.2,"new":1.1,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration 1.2s to 1.1s"},
- {"id":"mirage-tornado-enemyliftduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:EnemyLiftDuration","label":"Lift Up Time","kind":"changed","old":0.3,"new":0.2,"unit":"s","notes":"no_notes","text":"Mirage, Tornado: Lift Up Time 0.3s to 0.2s"}
+ {"id":"ivy-kudzu-bomb-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"scale:DPS","label":"DPS spirit scaling","kind":"changed","layer":"value","old":0.7,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Kudzu Bomb: DPS spirit scaling 0.7 to 0.6"},
+ {"id":"ivy-kudzu-bomb-3-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"upgrade:3:DPS","label":"DPS","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":50,"old_display":"+60","new_display":"+50","unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Kudzu Bomb T3 upgrade: +60 DPS to +50 DPS"},
+ {"id":"mirage-weapon-m-flbulletradius","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":8,"new":6,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Weapon: Bullet radius 8 to 6"},
+ {"id":"mirage-tornado-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:HoldInPlaceDuration","label":"Lift Duration","kind":"changed","layer":"value","old":1.2,"new":1.1,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Tornado: Lift Duration 1.2s to 1.1s"},
+ {"id":"mirage-tornado-enemyliftduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:EnemyLiftDuration","label":"Lift Up Time","kind":"changed","layer":"value","old":0.3,"new":0.2,"unit":"s","notes":"no_notes","text":"Mirage, Tornado: Lift Up Time 0.3s to 0.2s"},
+ {"id":"mirage-tornado-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mirage, Tornado: Behaviour flag: castable while busy on to off"},
+ {"id":"all-heroes-citadel-ability-zipline-boost-abilitycooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zipline_boost","section_name":"citadel_ability_zipline_boost","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":340,"new":280,"unit":"s","direction":"buff","notes":"no_notes","text":"All heroes, citadel_ability_zipline_boost: Cooldown 340s to 280s"}
  ]
 }

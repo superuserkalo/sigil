@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-21-5379",
  "build": 5379,
  "previous_build": 5378,
@@ -11,21 +11,106 @@
   "previous_commit": "2a0691e27de16cc65c7cdfc6b752e0aae06285ce",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a0691e27de1...1790f3c92cac"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_forge"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 4,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b36fec2a01fd583da53041423a733f5ebf9d582e59adfe8961c7ce96eaa81121",
+  "generated": "2026-12-11T04:34:33Z",
+  "headline": "McGinnis Mini Turret gains health scaling per level-up boon, making it tougher late in matches",
+  "summary": "McGinnis's Mini Turret now gains 20 health per level-up boon, where it previously had no boon-based scaling. A new base health scale function was also added, but the input gives no values for it, so its effect cannot be judged. The change is a straightforward buff to turret durability in longer games.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 738,
+   "output": 611
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_forge"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ff20a825ba80a30deb83414e4b70f7e965a05d87d89928dde422efbb703699ea",
+  "generated": "2026-12-11T04:34:33Z",
+  "count": 1
  },
  "changes": [
- {"id":"mcginnis-mini-turret-turretbasehealth-elevelupboons","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretBaseHealth:ELevelUpBoons","label":"Turret Health scaling with e level up boons","kind":"changed","new":20,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret Health scaling with e level up boons none to 20"}
+ {"id":"mcginnis-mini-turret-turretbasehealth-elevelupboons","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretBaseHealth:ELevelUpBoons","label":"Turret Health scaling with level up boons","kind":"changed","layer":"value","new":20,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret Health scaling with level up boons none to 20"},
+ {"id":"mcginnis-mini-turret-m-mapabilityproperties-turretbasehealth-m-subclassscalefunction","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_mapAbilityProperties/TurretBaseHealth/m_subclassScaleFunction","label":"New block: turret base health scale function (ability properties: turret base health: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: New block: turret base health scale function (ability properties: turret base health: m subclass scale function)","ai_label":"McGinnis mini turret base health scale function"},
+ {"id":"mcginnis-mini-turret-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproper","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"TurretAttackRange","new":"TurretBaseHealth","unit":"","text":"McGinnis, Mini Turret: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property TurretAttackRange to TurretBaseHealth"},
+ {"id":"mcginnis-mini-turret-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproper-2","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3","raw_label":true,"kind":"changed","layer":"internal","new":"important property TurretAttackRange","unit":"","text":"McGinnis, Mini Turret: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3 none to important property TurretAttackRange"}
  ]
 }

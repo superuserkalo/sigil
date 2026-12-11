@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-20-6332",
  "build": 6332,
  "previous_build": 6329,
@@ -11,21 +11,136 @@
   "previous_commit": "64e3a98529271b23ac6d11156aad1e929cec818e",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/64e3a9852927...0dbe03664a34"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_forge"
+  ],
+  "adjusted": [
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 4,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
-  "removed": 0,
+  "removed": 2,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "12794ec480f8eeb91995f277a12c39d2a1d0557652ebf5c8e6910d766cf4ef0b",
+  "generated": "2026-12-11T04:32:13Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6028c12c2f7b4897b3a7bd2c5f1a2c934d2a2b870ffd1052c442dc7f421edc2e",
+  "generated": "2026-12-11T04:32:15Z",
+  "headline": "Small update: McGinnis's Mini Turret loses per-boon health; Mirage gets a non-stat hook",
+  "summary": "This is a minimal update with no Valve notes. McGinnis's Mini Turret loses its per-boon health scaling, which makes the turret less durable as a match goes on. Mirage's Fire Scarabs gain a cast-completed event hook with no stat change, so nothing changes in play.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Mini Turret per-boon health drops from 10 to null, so the turret no longer gains health from boons and holds up less late."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Fire Scarabs get a cast-completed action hook with no value change, so there is no balance effect in the data."
+   }
+  ],
+  "tokens": {
+   "input": 732,
+   "output": 1028
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_forge",
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mcginnis-mini-turret-turrethealthperboon","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretHealthPerBoon","label":"Turret health per boon","kind":"changed","old":10,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret health per boon 10 to none"}
+ {"id":"mcginnis-heavy-barrage-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproper","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=GroundDashReductionPercent]","label":"Ability tooltip details: Ability info sections 1: Basic properties: GroundDashReductionPercent","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"McGinnis, Heavy Barrage: Ability tooltip details: Ability info sections 1: Basic properties: GroundDashReductionPercent"},
+ {"id":"mcginnis-heavy-barrage-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproper-2","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=MoveSlowDuration]","label":"Ability tooltip details: Ability info sections 1: Basic properties: MoveSlowDuration","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"McGinnis, Heavy Barrage: Ability tooltip details: Ability info sections 1: Basic properties: MoveSlowDuration"},
+ {"id":"mcginnis-mini-turret-turrethealthperboon","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretHealthPerBoon","label":"Turret health per boon","kind":"changed","layer":"value","old":10,"unit":"","notes":"no_notes","text":"McGinnis, Mini Turret: Turret health per boon 10 to none"},
+ {"id":"mirage-fire-scarabs-m-strag2castcompletedaction","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_strAG2CastCompletedAction","label":"Ag2 cast completed action","raw_label":true,"kind":"changed","layer":"mechanic","new":"scarab_cast_completed","unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Ag2 cast completed action none to scarab_cast_completed","ai_label":"Mirage Fire Scarabs cast completion animation event"}
  ]
 }

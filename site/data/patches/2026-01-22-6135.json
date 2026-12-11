@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-01-22-6135",
  "build": 6135,
  "previous_build": 6134,
@@ -11,8 +11,36 @@
   "previous_commit": "ba167b9ccc5db5b6face3a4b4115bab668060b9d",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ba167b9ccc5d...4d0faf7f1fb3"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_eternal_gift": {
+   "name": "Eternal Gift",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "eternal-gift",
+   "icon": "/img/items/upgrade_eternal_gift.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"eternal-gift-respawntime","group":"items","entity":"upgrade_eternal_gift","entity_name":"Eternal Gift","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"prop:RespawnTime","label":"Respawn Time","kind":"changed","old":-90,"new":-70,"unit":"%","notes":"no_notes","text":"Eternal Gift: Respawn Time -90% to -70%"}
+ {"id":"eternal-gift-respawntime","group":"items","entity":"upgrade_eternal_gift","entity_name":"Eternal Gift","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"prop:RespawnTime","label":"Respawn Time","kind":"changed","layer":"value","old":-90,"new":-70,"unit":"%","notes":"no_notes","text":"Eternal Gift: Respawn Time -90% to -70%"}
  ]
 }

@@ -1,20 +1,318 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-02-6842",
  "build": 6842,
- "previous_build": 6833,
+ "previous_build": 6841,
  "date": "2026-11-02",
  "time": "2026-11-02T21:40:46Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "fc53d8b267db6949b03d3fdb975dff4c9028f77b",
-  "previous_commit": "b18c406df07927fc6041d5d010241e7e88b8323b",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b18c406df079...fc53d8b267db"
+  "previous_commit": "e7cb6805c7925c119bd4781789528543f59b28bd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e7cb6805c792...fc53d8b267db"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 71,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -22,12 +320,84 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 44,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 68,
+  "folded": 0
  },
  "changes": [
- {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: busy with action on to off"},
- {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-items-disabled","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_ITEMS_DISABLED","label":"State before cast: items disabled","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: items disabled off to on"},
- {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-melee-disabled","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_MELEE_DISABLED","label":"State before cast: melee disabled","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: melee disabled off to on"}
+ {"id":"abrams-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Abrams: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"apollo-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Apollo: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"baba-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Baba: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"bebop-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Bebop: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"billy-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Billy: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"calico-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Calico: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"celeste-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Celeste: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"deadman-danny-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Deadman Danny: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"drifter-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Drifter: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"dynamo-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Dynamo: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"graves-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Graves: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"grey-talon-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Grey Talon: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"haze-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Haze: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"holliday-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Holliday: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"infernus-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Infernus: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"ivy-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Ivy: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"kelvin-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Kelvin: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"lady-geist-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Lady Geist: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"lash-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Lash: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"mcginnis-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"McGinnis: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"mina-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Mina: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"mirage-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Mirage: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"mo-krill-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Mo & Krill: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"nurse-harrow-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Nurse Harrow: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"paige-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Paige: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"paradox-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Paradox: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"pocket-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Pocket: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"rat-king-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Rat King: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"rem-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Rem: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"seven-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Seven: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"shiv-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Shiv: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"silver-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Silver: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"sinclair-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Sinclair: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"solomon-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Solomon: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"the-doorman-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"The Doorman: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"venator-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Venator: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"victor-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Victor: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"vindicta-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Vindicta: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"violet-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Violet: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"viscous-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Viscous: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-busy-with-action","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_BUSY_WITH_ACTION","label":"State before cast: busy with action","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: busy with action on to off"},
+ {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-items-disabled","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_ITEMS_DISABLED","label":"State before cast: items disabled","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: items disabled off to on"},
+ {"id":"viscous-goo-ball-m-bitsprecastenabledstatemask-modifier-state-melee-disabled","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"flag:m_bitsPreCastEnabledStateMask:MODIFIER_STATE_MELEE_DISABLED","label":"State before cast: melee disabled","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Goo Ball: State before cast: melee disabled off to on"},
+ {"id":"vyper-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Vyper: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"warden-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Warden: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"wraith-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Wraith: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"yamato-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Yamato: Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"boho-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Boho (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"bomber-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Bomber (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"cadence-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Cadence (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"druid-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Druid (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"fathom-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Fathom (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"fortuna-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Fortuna (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"generic-person-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Generic Person (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"graf-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Graf (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"gunslinger-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Gunslinger (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Hero template (all heroes inherit it): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"hero-testhero-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"hero_testhero (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"kali-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Kali (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"opera-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Opera (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"raven-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Raven (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"rutger-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Rutger (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"shield-guy-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Shield Guy (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"skyrunner-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Skyrunner (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"swan-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Swan (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"targetdummy-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"TargetDummy (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"the-boss-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"The Boss (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"thumper-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Thumper (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"trapper-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Trapper (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"vandal-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Vandal (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"},
+ {"id":"wrecker-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"seasonal_ability_eat_halloween_candy","unit":"","text":"Wrecker (in development): Bound abilities: E slot cosmetic 1 seasonal_ability_eat_halloween_candy to none"}
  ]
 }

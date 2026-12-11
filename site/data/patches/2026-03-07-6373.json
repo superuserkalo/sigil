@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-07-6373",
  "build": 6373,
  "previous_build": 6369,
@@ -11,10 +11,157 @@
   "previous_commit": "8fbc3f565f8d9a244d9df51a403bda28fa809548",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8fbc3f565f8d...66e0d43e1717"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_werewolf"
+  ],
+  "nerfed": [
+   "hero_doorman",
+   "hero_tengu",
+   "hero_viscous",
+   "hero_wraith"
+  ],
+  "adjusted": [
+   "hero_chrono"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_goose_egg": {
+   "name": "Golden Goose Egg",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "golden-goose-egg",
+   "icon": "/img/items/upgrade_goose_egg.webp"
+  },
+  "upgrade_tech_damage_pulse": {
+   "name": "Torment Pulse",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "torment-pulse",
+   "icon": "/img/items/upgrade_tech_damage_pulse.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  },
+  "ability_werewolf_transformation": {
+   "name": "Lycan Curse",
+   "hero": "hero_werewolf",
+   "slot": 4,
+   "icon": "/img/abilities/ability_werewolf_transformation.webp"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+   "name": "Pulse Grenade",
+   "hero": "hero_chrono",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_chrono_pulse_grenade.webp"
+  },
+  "citadel_ability_chrono_swap": {
+   "name": "Paradoxical Swap",
+   "hero": "hero_chrono",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_chrono_swap.webp"
+  },
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_psychic_lift": {
+   "name": "Telekinesis",
+   "hero": "hero_wraith",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_psychic_lift.webp"
+  },
+  "citadel_ability_tengu_urn": {
+   "name": "Entangling Thorns",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  },
+  "viscous_goo_grenade": {
+   "name": "Splatter",
+   "hero": "hero_viscous",
+   "slot": 1,
+   "icon": "/img/abilities/viscous_goo_grenade.webp"
+  },
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
  "counts": {
-  "changes": 25,
+  "changes": 36,
   "buffs": 4,
   "nerfs": 11,
   "added": 0,
@@ -23,33 +170,129 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 6,
-  "items": 2
+  "items": 2,
+  "values": 24,
+  "mechanic": 6,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "63a171e9e088a7215a2ebf858166ea80c03e1f477a25e8ba2cc082e80651d782",
+  "generated": "2026-12-11T04:32:07Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a6636ca364aff0b7175ba574c09bfed06fa82ef6d4328c20336e5b5ff8389a4a",
+  "generated": "2026-12-11T04:32:10Z",
+  "headline": "Silver gets a stronger Lycan Curse; Ivy, Viscous, Wraith and Doorman take nerfs; Paradox is mixed",
+  "summary": "Silver is the clearest buff, with more bonus health and move speed on Lycan Curse. Ivy, Viscous, Wraith and The Doorman lose spirit scaling or damage, and Wraith's Card Trick heal and damage cuts are only partly offset by a gain on upgrade 3. Paradox trades a weaker Pulse Grenade for a much longer Time Wall aura, and its Paradoxical Swap rework has no readable numbers, so that hero's net effect is uncertain.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Hotel Guest late checkout cooldown on upgrade 3 rises from 10 to 13, so the upgrade can be reused less often in a fight."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 1519,
+   "output": 1719
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_werewolf"
+  ],
+  "nerfed": [
+   "hero_doorman",
+   "hero_tengu",
+   "hero_viscous"
+  ],
+  "adjusted": [
+   "hero_chrono",
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-entangling-thorns-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","old":0.55,"new":0.45,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Entangling Thorns: Damage Per Second spirit scaling 0.55 to 0.45"},
- {"id":"paradox-pulse-grenade-pulsedamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"scale:PulseDamage","label":"Pulse Damage spirit scaling","kind":"changed","old":0.4,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Pulse Grenade: Pulse Damage spirit scaling 0.4 to 0.3"},
- {"id":"paradox-paradoxical-swap-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: Behaviour flag: allow alt cast off to on"},
- {"id":"paradox-paradoxical-swap-currenthealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:CurrentHealthDamage","label":"Current Health Damage","kind":"changed","old":10,"unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap: Current Health Damage 10% to none"},
- {"id":"paradox-paradoxical-swap-swapdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:SwapDamage","label":"Swap Damage","kind":"changed","new":125,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap Damage none to 125"},
- {"id":"paradox-paradoxical-swap-swapdamage-2","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"scale:SwapDamage","label":"Swap Damage spirit scaling","kind":"changed","new":1.1,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap Damage spirit scaling none to 1.1"},
- {"id":"paradox-paradoxical-swap-3-currenthealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"upgrade:3:CurrentHealthDamage","label":"Current Health Damage","tier":3,"kind":"changed","old":10,"unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap: Current Health Damage (upgrade 3) 10% to none"},
- {"id":"paradox-paradoxical-swap-3-maxhealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"upgrade:3:MaxHealthDamage","label":"Max Health Damage","tier":3,"kind":"changed","new":10,"unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap: Max Health Damage (upgrade 3) none to 10%"},
- {"id":"paradox-time-wall-auraeffectduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AuraEffectDuration","label":"Aura effect duration","kind":"changed","old":1.25,"new":2,"unit":"","direction":"buff","notes":"no_notes","text":"Paradox, Time Wall: Aura effect duration 1.25 to 2"},
- {"id":"paradox-time-wall-1-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"kind":"changed","new":2.5,"unit":"s","notes":"no_notes","text":"Paradox, Time Wall: Duration (upgrade 1) none to 2.5s"},
- {"id":"paradox-time-wall-2-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"kind":"changed","new":2.3,"unit":"s","notes":"no_notes","text":"Paradox, Time Wall: Debuff Duration (upgrade 2) none to 2.3s"},
- {"id":"paradox-time-wall-2-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"kind":"changed","old":2.5,"unit":"s","notes":"no_notes","text":"Paradox, Time Wall: Duration (upgrade 2) 2.5s to none"},
- {"id":"silver-lycan-curse-bonushealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":75,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Bonus Health 75 to 125"},
- {"id":"silver-lycan-curse-2-bonusmovespeed","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"upgrade:2:BonusMoveSpeed","label":"Move Speed","tier":2,"kind":"changed","old":3,"new":4,"unit":"m","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Move Speed (upgrade 2) 3m to 4m"},
- {"id":"the-doorman-hotel-guest-3-latecheckoutcooldown","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"upgrade:3:LateCheckoutCooldown","label":"Late checkout cooldown","tier":3,"kind":"changed","old":10,"new":13,"unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Hotel Guest: Late checkout cooldown (upgrade 3) 10 to 13"},
- {"id":"viscous-splatter-3-damage-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":1.3,"new":1.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Splatter: Damage spirit scaling (upgrade 3) 1.3 to 1.1"},
- {"id":"viscous-puddle-punch-damage-elightmeleedamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"scale:Damage:ELightMeleeDamage","label":"Damage scaling with e light melee damage","kind":"changed","old":1.1,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage scaling with e light melee damage 1.1 to 1"},
- {"id":"viscous-puddle-punch-3-damageheavymelee-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":1.1,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage spirit scaling (upgrade 3) 1.1 to 1"},
- {"id":"wraith-card-trick-spadedamagebonus","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:SpadeDamageBonus","label":"Bonus Damage","kind":"changed","old":70,"new":60,"unit":"%","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Bonus Damage 70% to 60%"},
- {"id":"wraith-card-trick-heartheal","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:HeartHeal","label":"Heal spirit scaling","kind":"changed","old":1.25,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Heal spirit scaling 1.25 to 1"},
- {"id":"wraith-card-trick-3-heartheal-eaddtoscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:HeartHeal:EAddToScale","label":"Heal spirit scaling","tier":3,"kind":"changed","old":0.5,"new":0.75,"unit":"","direction":"buff","notes":"no_notes","text":"Wraith, Card Trick: Heal spirit scaling (upgrade 3) 0.5 to 0.75"},
- {"id":"wraith-telekinesis-abilityduration","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":3,"new":2.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Wraith, Telekinesis: Duration 3s to 2.75s"},
- {"id":"golden-goose-egg-bonusgoldperminute","group":"items","entity":"upgrade_goose_egg","entity_name":"Golden Goose Egg","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusGoldPerMinute","label":"Bonus gold per minute","kind":"changed","old":75,"new":90,"unit":"","notes":"no_notes","text":"Golden Goose Egg: Bonus gold per minute 75 to 90"},
- {"id":"torment-pulse-damagepulseamount","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:DamagePulseAmount","label":"Pulse Damage","kind":"changed","old":27,"new":25,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage 27 to 25"},
- {"id":"torment-pulse-damagepulseamount-2","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DamagePulseAmount","label":"Pulse Damage spirit scaling","kind":"changed","old":0.25,"new":0.23,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage spirit scaling 0.25 to 0.23"}
+ {"id":"ivy-entangling-thorns-dps","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","layer":"value","old":0.55,"new":0.45,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Entangling Thorns: Damage Per Second spirit scaling 0.55 to 0.45"},
+ {"id":"paradox-pulse-grenade-pulsedamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"scale:PulseDamage","label":"Pulse Damage spirit scaling","kind":"changed","layer":"value","old":0.4,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Pulse Grenade: Pulse Damage spirit scaling 0.4 to 0.3"},
+ {"id":"paradox-paradoxical-swap-currenthealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:CurrentHealthDamage","label":"Current Health Damage","kind":"changed","layer":"value","old":10,"unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap: Current Health Damage 10% to none"},
+ {"id":"paradox-paradoxical-swap-swapdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:SwapDamage","label":"Swap Damage","kind":"changed","layer":"value","new":125,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap Damage none to 125"},
+ {"id":"paradox-paradoxical-swap-swapdamage-2","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"scale:SwapDamage","label":"Swap Damage spirit scaling","kind":"changed","layer":"value","new":1.1,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap Damage spirit scaling none to 1.1"},
+ {"id":"paradox-paradoxical-swap-3-currenthealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"upgrade:3:CurrentHealthDamage","label":"Current Health Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"old_display":"+10%","unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap T3 upgrade no longer changes Current Health Damage (was +10%)"},
+ {"id":"paradox-paradoxical-swap-3-maxhealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"upgrade:3:MaxHealthDamage","label":"Max Health Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":10,"new_display":"+10%","unit":"%","notes":"no_notes","text":"Paradox, Paradoxical Swap T3 upgrade now changes Max Health Damage by +10%"},
+ {"id":"paradox-paradoxical-swap-m-vecabilityupgrades-2-m-vecpropertyupgrades-currenthealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=CurrentHealthDamage]","label":"Ability upgrades 3: Property upgrades: current health damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 10, property name CurrentHealthDamage","unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Ability upgrades 3: Property upgrades: current health damage bonus 10, property name CurrentHealthDamage to none","ai_label":"Paradoxical Swap current health damage bonus (removed)"},
+ {"id":"paradox-paradoxical-swap-m-vecabilityupgrades-2-m-vecpropertyupgrades-maxhealthdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=MaxHealthDamage]","label":"Ability upgrades 3: Property upgrades: max health damage","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 10, property name MaxHealthDamage","unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Ability upgrades 3: Property upgrades: max health damage none to bonus 10, property name MaxHealthDamage","ai_label":"Paradoxical Swap max health damage bonus (added)"},
+ {"id":"paradox-paradoxical-swap-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Paradox, Paradoxical Swap: Behaviour flag: allow alt cast off to on"},
+ {"id":"paradox-paradoxical-swap-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"CurrentHealthDamage","new":"SwapDamage","unit":"","text":"Paradox, Paradoxical Swap: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property CurrentHealthDamage to SwapDamage"},
+ {"id":"paradox-paradoxical-swap-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypr-2","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2","raw_label":true,"kind":"changed","layer":"internal","new":"important property MaxHealthDamage","unit":"","text":"Paradox, Paradoxical Swap: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2 none to important property MaxHealthDamage"},
+ {"id":"paradox-time-wall-auraeffectduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"prop:AuraEffectDuration","label":"Aura effect duration","kind":"changed","layer":"value","old":1.25,"new":2,"unit":"","direction":"buff","notes":"no_notes","text":"Paradox, Time Wall: Aura effect duration 1.25 to 2"},
+ {"id":"paradox-time-wall-1-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":2.5,"new_display":"+2.5s","unit":"s","notes":"no_notes","text":"Paradox, Time Wall T1 upgrade now changes Duration by +2.5s"},
+ {"id":"paradox-time-wall-2-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":2.3,"new_display":"+2.3s","unit":"s","notes":"no_notes","text":"Paradox, Time Wall T2 upgrade now changes Debuff Duration by +2.3s"},
+ {"id":"paradox-time-wall-2-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2.5,"old_display":"+2.5s","unit":"s","notes":"no_notes","text":"Paradox, Time Wall T2 upgrade no longer changes Duration (was +2.5s)"},
+ {"id":"paradox-time-wall-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 1: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 2.5, property name AbilityDuration","unit":"","notes":"no_notes","text":"Paradox, Time Wall: Ability upgrades 1: Property upgrades: ability duration none to bonus 2.5, property name AbilityDuration","ai_label":"Time Wall duration bonus, first upgrade slot (added)"},
+ {"id":"paradox-time-wall-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilityduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 2: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 2.5, property name AbilityDuration","unit":"","notes":"no_notes","text":"Paradox, Time Wall: Ability upgrades 2: Property upgrades: ability duration bonus 2.5, property name AbilityDuration to none","ai_label":"Time Wall duration bonus, second upgrade slot (removed)"},
+ {"id":"paradox-time-wall-m-vecabilityupgrades-1-m-vecpropertyupgrades-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=DebuffDuration]","label":"Ability upgrades 2: Property upgrades: debuff duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 2.3, property name DebuffDuration","unit":"","notes":"no_notes","text":"Paradox, Time Wall: Ability upgrades 2: Property upgrades: debuff duration none to bonus 2.3, property name DebuffDuration","ai_label":"Time Wall debuff duration bonus, second upgrade slot (added)"},
+ {"id":"paradox-time-wall-m-mapabilityproperties-debuffduration-m-strloctokenoverride","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_mapAbilityProperties/DebuffDuration/m_strLocTokenOverride","label":"Ability properties: Debuff duration: Loc token override","raw_label":true,"kind":"changed","layer":"internal","new":"TimeWallSilenceDuration","unit":"","text":"Paradox, Time Wall: Ability properties: Debuff duration: Loc token override none to TimeWallSilenceDuration"},
+ {"id":"paradox-time-wall-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropertie","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"TimeScaleDuration","new":"DebuffDuration","unit":"","text":"Paradox, Time Wall: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property TimeScaleDuration to DebuffDuration"},
+ {"id":"paradox-time-wall-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropertie-2","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"FriendlyBulletDamageBonus","new":"TimeScaleDuration","unit":"","text":"Paradox, Time Wall: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3: Important property FriendlyBulletDamageBonus to TimeScaleDuration"},
+ {"id":"paradox-time-wall-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropertie-3","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[3]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 4","raw_label":true,"kind":"changed","layer":"internal","new":"important property FriendlyBulletDamageBonus","unit":"","text":"Paradox, Time Wall: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 4 none to important property FriendlyBulletDamageBonus"},
+ {"id":"silver-lycan-curse-bonushealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":75,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Bonus Health 75 to 125"},
+ {"id":"silver-lycan-curse-2-bonusmovespeed","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"upgrade:2:BonusMoveSpeed","label":"Move Speed","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":4,"old_display":"+3m","new_display":"+4m","unit":"m","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse T2 upgrade: +3m Move Speed to +4m Move Speed"},
+ {"id":"the-doorman-hotel-guest-3-latecheckoutcooldown","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"upgrade:3:LateCheckoutCooldown","label":"Late checkout cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"new":13,"old_display":"+10","new_display":"+13","unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Hotel Guest T3 upgrade: +10 Late checkout cooldown to +13 Late checkout cooldown"},
+ {"id":"viscous-splatter-3-damage-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1.3,"new":1.1,"old_display":"+1.3","new_display":"+1.1","unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Splatter T3 upgrade: +1.3 Damage spirit scaling to +1.1 Damage spirit scaling"},
+ {"id":"viscous-puddle-punch-damage-elightmeleedamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"scale:Damage:ELightMeleeDamage","label":"Damage scaling with light melee damage","kind":"changed","layer":"value","old":1.1,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage scaling with light melee damage 1.1 to 1"},
+ {"id":"viscous-puddle-punch-3-damageheavymelee-eaddtoscale","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1.1,"new":1,"old_display":"+1.1","new_display":"+1","unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch T3 upgrade: +1.1 Damage spirit scaling to +1 Damage spirit scaling"},
+ {"id":"wraith-card-trick-spadedamagebonus","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:SpadeDamageBonus","label":"Bonus Damage","kind":"changed","layer":"value","old":70,"new":60,"unit":"%","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Bonus Damage 70% to 60%"},
+ {"id":"wraith-card-trick-heartheal","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:HeartHeal","label":"Heal spirit scaling","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Heal spirit scaling 1.25 to 1"},
+ {"id":"wraith-card-trick-3-heartheal-eaddtoscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:HeartHeal:EAddToScale","label":"Heal spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.5,"new":0.75,"old_display":"+0.5","new_display":"+0.75","unit":"","direction":"buff","notes":"no_notes","text":"Wraith, Card Trick T3 upgrade: +0.5 Heal spirit scaling to +0.75 Heal spirit scaling"},
+ {"id":"wraith-telekinesis-abilityduration","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":3,"new":2.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Wraith, Telekinesis: Duration 3s to 2.75s"},
+ {"id":"golden-goose-egg-bonusgoldperminute","group":"items","entity":"upgrade_goose_egg","entity_name":"Golden Goose Egg","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusGoldPerMinute","label":"Bonus gold per minute","kind":"changed","layer":"value","old":75,"new":90,"unit":"","notes":"no_notes","text":"Golden Goose Egg: Bonus gold per minute 75 to 90"},
+ {"id":"torment-pulse-damagepulseamount","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:DamagePulseAmount","label":"Pulse Damage","kind":"changed","layer":"value","old":27,"new":25,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage 27 to 25"},
+ {"id":"torment-pulse-damagepulseamount-2","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DamagePulseAmount","label":"Pulse Damage spirit scaling","kind":"changed","layer":"value","old":0.25,"new":0.23,"unit":"","direction":"nerf","notes":"no_notes","text":"Torment Pulse: Pulse Damage spirit scaling 0.25 to 0.23"}
  ]
 }

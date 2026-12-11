@@ -1,20 +1,60 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-22-5639",
  "build": 5639,
- "previous_build": 5636,
+ "previous_build": 5638,
  "date": "2025-05-22",
  "time": "2025-05-22T19:30:29Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "05500472c380667c45d389d28af416f8ee69ac16",
-  "previous_commit": "0164072259e0ba6fce9d36476754250745159e48",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0164072259e0...05500472c380"
+  "previous_commit": "c7e98d09b4190718d79bd337efc8407a9c2048df",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c7e98d09b419...05500472c380"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_forge"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -23,9 +63,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "28ab646c1726a456a11e2257dc492305f92e9bed7ab787604488052a35d2a524",
+  "generated": "2026-12-11T04:38:34Z",
+  "headline": "McGinnis Mini Turret gains less health per boon, so it dies sooner in fights",
+  "summary": "This update makes one change: McGinnis's Mini Turret gets less health from each boon, dropping from 30 to 20. Turrets that were sturdy into the mid game will now fall faster to enemy fire and recover less value from invested boons. No other hero or game-wide changes are listed.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 695,
+   "output": 560
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_forge"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mcginnis-mini-turret-turrethealthperboon","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretHealthPerBoon","label":"Turret health per boon","kind":"changed","old":30,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Mini Turret: Turret health per boon 30 to 20"}
+ {"id":"mcginnis-mini-turret-turrethealthperboon","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretHealthPerBoon","label":"Turret health per boon","kind":"changed","layer":"value","old":30,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Mini Turret: Turret health per boon 30 to 20"},
+ {"id":"small-gold-pickup-map-object-m-spickupsound","group":"general","entity":"misc-small_gold_pickup","entity_name":"Small gold pickup (map object)","section":"base","section_name":"","stat":"struct:m_sPickupSound","label":"Pickup sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Player.ClaimOrb","new":"soundevent:Powerup.Pickup.Souls","unit":"","text":"Small gold pickup (map object): Pickup sound soundevent:Player.ClaimOrb to soundevent:Powerup.Pickup.Souls"}
  ]
 }

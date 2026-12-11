@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2024-08-20-5089",
+ "build": 5089,
+ "previous_build": 5088,
+ "date": "2024-08-20",
+ "time": "2024-08-20T19:45:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9d37dac65e3e842ffdeaf2840adf8cdaa35b4c93",
+  "previous_commit": "38d10ee7ad9f4e73488497dfdea0be28b3713296",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/38d10ee7ad9f...9d37dac65e3e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_ricochet": {
+   "name": "Ricochet",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "ricochet",
+   "icon": "/img/items/upgrade_ricochet.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "86a4f110fd927a3a11263ab25589818a489aef3b005448ed29d6cba997eb2cc4",
+  "generated": "2026-12-11T04:35:23Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"ricochet-class","group":"items","entity":"upgrade_ricochet","entity_name":"Ricochet","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:_class","label":"Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"citadel_item","new":"upgrade_ricochet","unit":"","notes":"no_notes","text":"Ricochet: Class citadel_item to upgrade_ricochet"}
+ ]
+}

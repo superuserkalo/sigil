@@ -1,20 +1,77 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-09-10-5912",
  "build": 5912,
- "previous_build": 5909,
+ "previous_build": 5911,
  "date": "2025-09-10",
  "time": "2025-09-10T21:12:24Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "23e5ec0a66f78e987e099a3c215737a2e2514276",
-  "previous_commit": "995499562bcf86a16daf322c04a8e437ba7eb84d",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/995499562bcf...23e5ec0a66f7"
+  "previous_commit": "6bbaaa0037306acf5e16d77483f426da619c2881",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6bbaaa003730...23e5ec0a66f7"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bookworm"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_bookworm_knightcharge": {
+   "name": "Rallying Charge",
+   "hero": "hero_bookworm",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bookworm_knightcharge.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 2,
   "nerfs": 0,
   "added": 0,
@@ -22,11 +79,48 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 2,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b8ead85bd7a67160d2f05b56193a73d8d8bd3957dbd3f68859a721e2c25f6a6e",
+  "generated": "2026-12-11T04:33:11Z",
+  "headline": "Paige: Conjure Dragon and Rallying Charge gain timed durations (0s to 5s and 0s to 13s)",
+  "summary": "This update gives Paige two abilities lasting time where the data shows none before: Conjure Dragon goes from 0s to 5s and Rallying Charge from 0s to 13s. Both changes add uptime to effects that previously had no duration, so they read as buffs. The data does not show how either ability was used before, so the size of the impact depends on how much those effects matter in her kit.",
+  "game_wide": "No GAME-WIDE changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Conjure Dragon goes from 0s to 5s and Rallying Charge from 0s to 13s, adding timed uptime to both abilities."
+   }
+  ],
+  "tokens": {
+   "input": 713,
+   "output": 726
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bookworm"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paige-conjure-dragon-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Conjure Dragon: Duration 0s to 5s"},
- {"id":"paige-rallying-charge-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Rallying Charge: Duration 0s to 13s"}
+ {"id":"billy-m-strhideoutrichpresence","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_strHideoutRichPresence","label":"Hideout rich presence","raw_label":true,"kind":"changed","layer":"internal","old":"#Steam_Citadel_Hideout_Rant","new":"#Steam_Citadel_Hideout_Ranting","unit":"","text":"Billy: Hideout rich presence #Steam_Citadel_Hideout_Rant to #Steam_Citadel_Hideout_Ranting"},
+ {"id":"paige-conjure-dragon-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":0,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Conjure Dragon: Duration 0s to 5s"},
+ {"id":"paige-rallying-charge-abilityduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":0,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige, Rallying Charge: Duration 0s to 13s"}
  ]
 }

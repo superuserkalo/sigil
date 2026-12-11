@@ -1,52 +1,272 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-03-13-5510",
  "build": 5510,
- "previous_build": 5497,
+ "previous_build": 5509,
  "date": "2025-03-13",
  "time": "2025-03-13T18:44:12Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e8851f08f4b24f33836ef2d9e975e89b3976f3cd",
-  "previous_commit": "07b63d18f279e4d2dd1eacc7b2d70cf03da40f9d",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/07b63d18f279...e8851f08f4b2"
+  "previous_commit": "5f7648ea4549252e9fe1e3e47c7d00aa574e5e54",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5f7648ea4549...e8851f08f4b2"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_magician"
+  ],
+  "adjusted": [
+   "hero_haze"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "upgrade_cold_front": {
+   "name": "Cold Front",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "cold-front",
+   "icon": "/img/items/upgrade_cold_front.webp"
+  }
+ },
+ "abilities": {
+  "ability_bounce_pad": {
+   "name": "Bounce Pad",
+   "hero": "hero_astro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bounce_pad.webp"
+  },
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  }
+ },
  "counts": {
-  "changes": 22,
+  "changes": 80,
   "buffs": 0,
   "nerfs": 4,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 3,
-  "items": 1
+  "heroes": 4,
+  "items": 1,
+  "values": 22,
+  "mechanic": 52,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "623d418f257774dc1e4092d478c7227f409dde742c29f5e7375af609b97cb5e5",
+  "generated": "2026-12-11T04:34:11Z",
+  "headline": "Neutral gold and camp timing cut and slowed; Holliday and Sinclair take damage nerfs",
+  "summary": "This update slows the early and mid-game economy: neutral camps pay about 15% less gold and respawn later, while permanent pickups and XP orbs are weakened or adjusted. Hero changes are narrow. Holliday's Powder Keg and The Magnificent Sinclair's Spectral Assistant lose damage, and Haze's Bullet Dance has only restructured values with no clear number change.",
+  "game_wide": "Neutral gold payouts drop roughly 13 to 15 percent, the per-minute gold bonus falls from 1.08 to 0.92, and camps spawn later, so jungle farming gives less gold per minute and lanes depend more on other sources.",
+  "heroes": [
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "THE MAGNIFICENT SINCLAIR",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 2916,
+   "output": 1324
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_magician"
+  ],
+  "adjusted": [
+   "hero_haze"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9deadab69922e28008290ec4d56aef05e338437b523996580a5d194fca39081b",
+  "generated": "2026-12-11T04:34:16Z",
+  "count": 52
  },
  "changes": [
- {"id":"haze-bullet-dance-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:SpiritDamage","label":"Spirit Damage","kind":"changed","old":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage 6 to none"},
- {"id":"haze-bullet-dance-spiritdamage-2","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"scale:SpiritDamage","label":"Spirit Damage spirit scaling","kind":"changed","old":0.1,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage spirit scaling 0.1 to none"},
- {"id":"haze-bullet-dance-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:WeaponDamageBonus","label":"Weapon Damage","kind":"changed","new":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage none to 6"},
- {"id":"haze-bullet-dance-1-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:SpiritDamage","label":"Spirit Damage","tier":1,"kind":"changed","old":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage (upgrade 1) 6 to none"},
- {"id":"haze-bullet-dance-1-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:WeaponDamageBonus","label":"Weapon Damage","tier":1,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage (upgrade 1) none to 4"},
- {"id":"holliday-bounce-pad-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":41,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Cooldown 37s to 41s"},
- {"id":"holliday-bounce-pad-1-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-10,"unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad: Cooldown (upgrade 1) none to -10s"},
- {"id":"holliday-bounce-pad-1-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:SpeedOnLand","label":"Speed on land","tier":1,"kind":"changed","old":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land (upgrade 1) 4 to none"},
- {"id":"holliday-bounce-pad-2-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLand","label":"Speed on land","tier":2,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land (upgrade 2) none to 4"},
- {"id":"holliday-bounce-pad-2-speedonlandduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLandDuration","label":"Speed on land duration","tier":2,"kind":"changed","new":4,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Speed on land duration (upgrade 2) none to 4"},
- {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"kind":"changed","old":80,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 2) 80 to none"},
- {"id":"holliday-bounce-pad-2-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":2,"kind":"changed","old":1.04832,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling (upgrade 2) 1.0483 to none"},
- {"id":"holliday-bounce-pad-3-stompstunduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompStunDuration","label":"Duration","tier":3,"kind":"changed","old":1,"unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad: Duration (upgrade 3) 1s to none"},
- {"id":"holliday-bounce-pad-3-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage","label":"Stomp Damage","tier":3,"kind":"changed","new":80,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 3) none to 80"},
- {"id":"holliday-bounce-pad-3-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":3,"kind":"changed","new":0.346,"unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling (upgrade 3) none to 0.346"},
- {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 120 to 100"},
- {"id":"the-magnificent-sinclair-spectral-assistant-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:Damage","label":"Damage","kind":"changed","old":30,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage 30 to 20"},
- {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndScale","label":"Damage at falloff end","kind":"changed","new":0.3,"unit":"x","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff end none to 0.3x"},
- {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartScale","label":"Damage at falloff start","kind":"changed","new":1,"unit":"x","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff start none to 1x"},
- {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","new":2400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff end range none to 2400"},
- {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","new":1000,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff start range none to 1000"},
- {"id":"cold-front-npcdamagemult","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:NPCDamageMult","label":"NPC damage mult","kind":"changed","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Cold Front: NPC damage mult 2 to 1"}
+ {"id":"haze-bullet-dance-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:SpiritDamage","label":"Spirit Damage","kind":"changed","layer":"value","old":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage 6 to none"},
+ {"id":"haze-bullet-dance-spiritdamage-2","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"scale:SpiritDamage","label":"Spirit Damage spirit scaling","kind":"changed","layer":"value","old":0.1,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Spirit Damage spirit scaling 0.1 to none"},
+ {"id":"haze-bullet-dance-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:WeaponDamageBonus","label":"Weapon Damage","kind":"changed","layer":"value","new":6,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Weapon Damage none to 6"},
+ {"id":"haze-bullet-dance-1-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:SpiritDamage","label":"Spirit Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"old_display":"+6","unit":"","notes":"no_notes","text":"Haze, Bullet Dance T1 upgrade no longer changes Spirit Damage (was +6)"},
+ {"id":"haze-bullet-dance-1-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:1:WeaponDamageBonus","label":"Weapon Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4,"new_display":"+4","unit":"","notes":"no_notes","text":"Haze, Bullet Dance T1 upgrade now changes Weapon Damage by +4"},
+ {"id":"haze-bullet-dance-m-vecabilityupgrades-0-m-vecpropertyupgrades-spiritdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=SpiritDamage]","label":"Ability upgrades 1: Property upgrades: spirit damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 6, property name SpiritDamage","unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Ability upgrades 1: Property upgrades: spirit damage bonus 6, property name SpiritDamage to none","ai_label":"Haze Bullet Dance spirit damage upgrade (removed)"},
+ {"id":"haze-bullet-dance-m-vecabilityupgrades-0-m-vecpropertyupgrades-weapondamagebonus","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=WeaponDamageBonus]","label":"Ability upgrades 1: Property upgrades: weapon damage bonus","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 4, property name WeaponDamageBonus","unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Ability upgrades 1: Property upgrades: weapon damage bonus none to bonus 4, property name WeaponDamageBonus","ai_label":"Haze Bullet Dance weapon damage bonus upgrade (added)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-nabilitytargettypes","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_nAbilityTargetTypes","label":"Bullet flurry modifier: Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY","unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY to none","ai_label":"Haze bullet flurry: ability target types (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-vecautoregistermodifiervaluefromabilityproperty","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=WeaponDamageBonus]","label":"Bullet flurry modifier: Auto register modifier value from ability property name: WeaponDamageBonus","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Auto register modifier value from ability property name: WeaponDamageBonus","ai_label":"Bullet flurry modifier: auto-register value from weapon damage bonus"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-bcanbeevaded","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bCanBeEvaded","label":"Bullet flurry modifier: Can be evaded","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Can be evaded no to none","ai_label":"Haze bullet flurry: can be evaded (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-bcanprocmultipletimesfromsameshot","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bCanProcMultipleTimesFromSameShot","label":"Bullet flurry modifier: Can proc multiple times from same shot","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Can proc multiple times from same shot no to none","ai_label":"Haze bullet flurry: can proc multiple times from same shot (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-bcanprocmultipletimesononetarget","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bCanProcMultipleTimesOnOneTarget","label":"Bullet flurry modifier: Can proc multiple times on one target","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Can proc multiple times on one target no to none","ai_label":"Haze bullet flurry: can proc multiple times on one target (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-flmaxbulletstoprocinshot","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_flMaxBulletsToProcInShot","label":"Bullet flurry modifier: Max bullets to proc in shot","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Max bullets to proc in shot 1 to none","ai_label":"Haze bullet flurry: max bullets to proc per shot (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-brequirestargetfilter","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bRequiresTargetFilter","label":"Bullet flurry modifier: Requires target filter","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Requires target filter yes to none","ai_label":"Haze bullet flurry: requires target filter (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-brollonceforallbulletsinashot","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bRollOnceForAllBulletsInAShot","label":"Bullet flurry modifier: Roll once for all bullets in a shot","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Roll once for all bullets in a shot no to none","ai_label":"Haze bullet flurry: roll once for all bullets in a shot (removed)"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-bshouldapplyabilitycooldown","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_bShouldApplyAbilityCooldown","label":"Bullet flurry modifier: Should apply ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":false,"unit":"","notes":"no_notes","text":"Haze, Bullet Dance: Bullet flurry modifier: Should apply ability cooldown no to none","ai_label":"Haze bullet flurry: applies ability cooldown (removed)"},
+ {"id":"haze-bullet-dance-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropertie","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"SpiritDamage","new":"WeaponDamageBonus","unit":"","text":"Haze, Bullet Dance: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property SpiritDamage to WeaponDamageBonus"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-explodeparticle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_ExplodeParticle","label":"Bullet flurry modifier: Explode particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/haze/haze_tracer_impact_spirit.vpcf","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Explode particle resource_name:particles/weapon_fx/haze/haze_tracer_impact_spirit.vpcf to none"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-traceradditionparticle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_TracerAdditionParticle","label":"Bullet flurry modifier: Tracer addition particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/haze/haze_tracer_spirit.vpcf","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Tracer addition particle resource_name:particles/weapon_fx/haze/haze_tracer_spirit.vpcf to none"},
+ {"id":"holliday-bounce-pad-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":37,"new":41,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Cooldown 37s to 41s"},
+ {"id":"holliday-bounce-pad-1-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-10,"new_display":"-10s","unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad T1 upgrade now changes Cooldown by -10s"},
+ {"id":"holliday-bounce-pad-1-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:1:SpeedOnLand","label":"Speed on land","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"old_display":"+4","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T1 upgrade no longer changes Speed on land (was +4)"},
+ {"id":"holliday-bounce-pad-2-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLand","label":"Speed on land","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4,"new_display":"+4","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T2 upgrade now changes Speed on land by +4"},
+ {"id":"holliday-bounce-pad-2-speedonlandduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:SpeedOnLandDuration","label":"Speed on land duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4,"new_display":"+4","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T2 upgrade now changes Speed on land duration by +4"},
+ {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":80,"old_display":"+80","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T2 upgrade no longer changes Stomp Damage (was +80)"},
+ {"id":"holliday-bounce-pad-2-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":2,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1.04832,"old_display":"+1.0483","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T2 upgrade no longer changes Stomp Damage spirit scaling (was +1.0483)"},
+ {"id":"holliday-bounce-pad-3-stompstunduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompStunDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1s","unit":"s","notes":"no_notes","text":"Holliday, Bounce Pad T3 upgrade no longer changes Duration (was +1s)"},
+ {"id":"holliday-bounce-pad-3-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage","label":"Stomp Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":80,"new_display":"+80","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T3 upgrade now changes Stomp Damage by +80"},
+ {"id":"holliday-bounce-pad-3-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.346,"new_display":"+0.346","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad T3 upgrade now changes Stomp Damage spirit scaling by +0.346"},
+ {"id":"holliday-bounce-pad-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -10, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -10, property name AbilityCooldown","ai_label":"Holliday Bounce Pad ability cooldown upgrade (added)"},
+ {"id":"holliday-bounce-pad-m-vecabilityupgrades-0-m-vecpropertyupgrades-speedonland","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=SpeedOnLand]","label":"Ability upgrades 1: Property upgrades: speed on land","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 4m, property name SpeedOnLand","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Ability upgrades 1: Property upgrades: speed on land bonus 4m, property name SpeedOnLand to none","ai_label":"Holliday Bounce Pad speed on land upgrade (removed)"},
+ {"id":"holliday-bounce-pad-m-vecabilityupgrades-2-m-vecpropertyupgrades-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[1]","label":"Ability upgrades 3: Property upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","new":"upgrade type EAddToScale, bonus 0.346, property name StompDamage","unit":"","notes":"no_notes","text":"Holliday, Bounce Pad: Ability upgrades 3: Property upgrades 2 none to upgrade type EAddToScale, bonus 0.346, property name StompDamage","ai_label":"Holliday ability upgrade 3: second property upgrade (added)"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":120,"new":100,"old_display":"+120","new_display":"+100","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg T2 upgrade: +120 Explosion Damage to +100 Explosion Damage"},
+ {"id":"shiv-serrated-knives-m-damagedebuffmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_DamageDebuffModifier/m_eHudDisplayLocation","label":"Damage debuff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Shiv, Serrated Knives: Damage debuff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"shiv-serrated-knives-m-damagedebuffmodifier-m-bishidden","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_DamageDebuffModifier/m_bIsHidden","label":"Damage debuff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Shiv, Serrated Knives: Damage debuff modifier: Is hidden yes to none"},
+ {"id":"shiv-serrated-knives-m-damagedebuffmodifier-m-emodifierdisplaylocaiton","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"struct:m_DamageDebuffModifier/m_eModifierDisplayLocaiton","label":"Damage debuff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Shiv, Serrated Knives: Damage debuff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":30,"new":20,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage 30 to 20"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndScale","label":"Damage at falloff end","kind":"changed","layer":"value","new":30,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff end none to 30%"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartScale","label":"Damage at falloff start","kind":"changed","layer":"value","new":100,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Damage at falloff start none to 100%"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffendrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","new":2400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff end range none to 2400"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","new":1000,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Falloff start range none to 1000"},
+ {"id":"cold-front-npcdamagemult","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:NPCDamageMult","label":"NPC damage mult","kind":"changed","layer":"value","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Cold Front: NPC damage mult 2 to 1"},
+ {"id":"ammo-permanent-pickup-map-object-m-smodifer-m-vecscriptvalues-modifier-value-ammo-clip-siz","group":"general","entity":"misc-ammo_permanent_pickup","entity_name":"Ammo permanent pickup (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_AMMO_CLIP_SIZE_PERCENT]/m_value","label":"Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":4,"new":3,"unit":"","trend":"down","notes":"no_notes","text":"Ammo permanent pickup (map object): Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value 4 to 3","ai_label":"Ammo permanent pickup clip size percent"},
+ {"id":"ammo-permanent-pickup-lv2-map-object-m-smodifer-m-vecscriptvalues-modifier-value-ammo-clip","group":"general","entity":"misc-ammo_permanent_pickup_lv2","entity_name":"Ammo permanent pickup lv2 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_AMMO_CLIP_SIZE_PERCENT]/m_value","label":"Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":6,"new":5,"unit":"","trend":"down","notes":"no_notes","text":"Ammo permanent pickup lv2 (map object): Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value 6 to 5","ai_label":"Ammo permanent pickup lv2 clip size percent"},
+ {"id":"ammo-permanent-pickup-lv3-map-object-m-smodifer-m-vecscriptvalues-modifier-value-ammo-clip","group":"general","entity":"misc-ammo_permanent_pickup_lv3","entity_name":"Ammo permanent pickup lv3 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_AMMO_CLIP_SIZE_PERCENT]/m_value","label":"Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":8,"new":7,"unit":"","trend":"down","notes":"no_notes","text":"Ammo permanent pickup lv3 (map object): Modifer: Script values: MODIFIER VALUE AMMO CLIP SIZE PERCENT: M value 8 to 7","ai_label":"Ammo permanent pickup lv3 clip size percent"},
+ {"id":"hp-permanent-pickup-map-object-m-smodifer-m-vecscriptvalues-modifier-value-health-max-m-va","group":"general","entity":"misc-hp_permanent_pickup","entity_name":"Hp permanent pickup (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Hp permanent pickup (map object): Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value 20 to 15","ai_label":"Hp permanent pickup max health"},
+ {"id":"hp-permanent-pickup-lv2-map-object-m-smodifer-m-vecscriptvalues-modifier-value-health-max","group":"general","entity":"misc-hp_permanent_pickup_lv2","entity_name":"Hp permanent pickup lv2 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":25,"unit":"","trend":"down","notes":"no_notes","text":"Hp permanent pickup lv2 (map object): Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value 30 to 25","ai_label":"Hp permanent pickup lv2 max health"},
+ {"id":"hp-permanent-pickup-lv3-map-object-m-smodifer-m-vecscriptvalues-modifier-value-health-max","group":"general","entity":"misc-hp_permanent_pickup_lv3","entity_name":"Hp permanent pickup lv3 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":35,"unit":"","trend":"down","notes":"no_notes","text":"Hp permanent pickup lv3 (map object): Modifer: Script values: MODIFIER VALUE HEALTH MAX: M value 40 to 35","ai_label":"Hp permanent pickup lv3 max health"},
+ {"id":"neutral-base-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":100,"new":85,"unit":"","trend":"down","notes":"no_notes","text":"Neutral base (NPC): Gold reward 100 to 85","ai_label":"Neutral base gold reward"},
+ {"id":"neutral-base-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral base (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral base gold reward bonus per minute"},
+ {"id":"neutral-camp-medium-map-object-m-iinitialspawndelayinseconds","group":"general","entity":"misc-neutral_camp_medium","entity_name":"Neutral camp medium (map object)","section":"base","section_name":"","stat":"struct:m_iInitialSpawnDelayInSeconds","label":"Initial spawn delay in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":300,"new":360,"unit":"","trend":"up","notes":"no_notes","text":"Neutral camp medium (map object): Initial spawn delay in seconds 300 to 360","ai_label":"Neutral camp medium initial spawn delay"},
+ {"id":"neutral-camp-medium-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_medium","entity_name":"Neutral camp medium (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":300,"new":360,"unit":"","trend":"up","notes":"no_notes","text":"Neutral camp medium (map object): Spawn interval in seconds 300 to 360","ai_label":"Neutral camp medium spawn interval"},
+ {"id":"neutral-camp-vaults-map-object-m-iinitialspawndelayinseconds","group":"general","entity":"misc-neutral_camp_vaults","entity_name":"Neutral camp vaults (map object)","section":"base","section_name":"","stat":"struct:m_iInitialSpawnDelayInSeconds","label":"Initial spawn delay in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":480,"new":600,"unit":"","trend":"up","notes":"no_notes","text":"Neutral camp vaults (map object): Initial spawn delay in seconds 480 to 600","ai_label":"Neutral camp vaults initial spawn delay"},
+ {"id":"neutral-camp-vaults-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_vaults","entity_name":"Neutral camp vaults (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":240,"new":300,"unit":"","trend":"up","notes":"no_notes","text":"Neutral camp vaults (map object): Spawn interval in seconds 240 to 300","ai_label":"Neutral camp vaults spawn interval"},
+ {"id":"neutral-gargoyle-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_gargoyle","entity_name":"Neutral gargoyle (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":190,"new":162,"unit":"","trend":"down","notes":"no_notes","text":"Neutral gargoyle (NPC): Gold reward 190 to 162","ai_label":"Neutral gargoyle gold reward"},
+ {"id":"neutral-gargoyle-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_gargoyle","entity_name":"Neutral gargoyle (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral gargoyle (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral gargoyle gold reward bonus per minute"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":300,"new":255,"unit":"","trend":"down","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward 300 to 255","ai_label":"Neutral sinners sacrifice gold reward"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral sinners sacrifice gold reward bonus per minute"},
+ {"id":"neutral-trashbug-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trashbug","entity_name":"Neutral trashbug (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":38,"new":33,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trashbug (NPC): Gold reward 38 to 33","ai_label":"Neutral trashbug gold reward"},
+ {"id":"neutral-trashbug-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trashbug","entity_name":"Neutral trashbug (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trashbug (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral trashbug gold reward bonus per minute"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":76,"new":65,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper normal (NPC): Gold reward 76 to 65","ai_label":"Neutral trooper normal gold reward"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper normal (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral trooper normal gold reward bonus per minute"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":190,"new":162,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper strong (NPC): Gold reward 190 to 162","ai_label":"Neutral trooper strong gold reward"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper strong (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral trooper strong gold reward bonus per minute"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":38,"new":33,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper weak (NPC): Gold reward 38 to 33","ai_label":"Neutral trooper weak gold reward"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper weak (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral trooper weak gold reward bonus per minute"},
+ {"id":"neutral-vault-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_vault","entity_name":"Neutral vault (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":300,"new":255,"unit":"","trend":"down","notes":"no_notes","text":"Neutral vault (NPC): Gold reward 300 to 255","ai_label":"Neutral vault gold reward"},
+ {"id":"neutral-vault-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_vault","entity_name":"Neutral vault (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral vault (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral vault gold reward bonus per minute"},
+ {"id":"neutral-whack-a-ghost-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_whack_a_ghost","entity_name":"Neutral whack a ghost (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":76,"new":65,"unit":"","trend":"down","notes":"no_notes","text":"Neutral whack a ghost (NPC): Gold reward 76 to 65","ai_label":"Neutral whack a ghost gold reward"},
+ {"id":"neutral-whack-a-ghost-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_whack_a_ghost","entity_name":"Neutral whack a ghost (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Neutral whack a ghost (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral whack a ghost gold reward bonus per minute"},
+ {"id":"npc-super-neutral-herotest-npc-m-flgoldreward","group":"general","entity":"npc_units-npc_super_neutral_herotest","entity_name":"Npc super neutral herotest (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":38,"new":33,"unit":"","trend":"down","notes":"no_notes","text":"Npc super neutral herotest (NPC): Gold reward 38 to 33","ai_label":"Neutral super herotest gold reward"},
+ {"id":"npc-super-neutral-herotest-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-npc_super_neutral_herotest","entity_name":"Npc super neutral herotest (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":0.92,"unit":"","trend":"down","notes":"no_notes","text":"Npc super neutral herotest (NPC): Gold reward bonus percent per minute 1.08 to 0.92","ai_label":"Neutral super herotest gold reward bonus per minute"},
+ {"id":"spirit-permanent-pickup-lv3-map-object-m-smodifer-m-vecscriptvalues-modifier-value-tech-po","group":"general","entity":"misc-spirit_permanent_pickup_lv3","entity_name":"Spirit permanent pickup lv3 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_TECH_POWER]/m_value","label":"Modifer: Script values: MODIFIER VALUE TECH POWER: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":4,"unit":"","trend":"down","notes":"no_notes","text":"Spirit permanent pickup lv3 (map object): Modifer: Script values: MODIFIER VALUE TECH POWER: M value 5 to 4","ai_label":"Spirit permanent pickup lv3 tech power"},
+ {"id":"wp-permanent-pickup-lv3-map-object-m-smodifer-m-vecscriptvalues-modifier-value-baseattack","group":"general","entity":"misc-wp_permanent_pickup_lv3","entity_name":"Wp permanent pickup lv3 (map object)","section":"base","section_name":"","stat":"struct:m_sModifer/m_vecScriptValues/[=MODIFIER_VALUE_BASEATTACK_DAMAGE_PERCENT]/m_value","label":"Modifer: Script values: MODIFIER VALUE BASEATTACK DAMAGE PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":7,"new":6,"unit":"","trend":"down","notes":"no_notes","text":"Wp permanent pickup lv3 (map object): Modifer: Script values: MODIFIER VALUE BASEATTACK DAMAGE PERCENT: M value 7 to 6","ai_label":"Wp permanent pickup lv3 base attack damage percent"},
+ {"id":"xp-orb-spawner-map-object-m-flinvulduration","group":"general","entity":"misc-xp_orb_spawner","entity_name":"Xp orb spawner (map object)","section":"base","section_name":"","stat":"struct:m_flInvulDuration","label":"Invul duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.05,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb spawner (map object): Invul duration 0.05 to 0.2","ai_label":"Xp orb spawner invul duration"},
+ {"id":"xp-orb-spawner-map-object-m-flkillerplanehorizontalspeedx","group":"general","entity":"misc-xp_orb_spawner","entity_name":"Xp orb spawner (map object)","section":"base","section_name":"","stat":"struct:m_flKillerPlaneHorizontalSpeedX","label":"Killer plane horizontal speed x","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb spawner (map object): Killer plane horizontal speed x 20 to 40","ai_label":"Xp orb spawner killer plane horizontal speed X"},
+ {"id":"xp-orb-spawner-map-object-m-florbspawndelaymax","group":"general","entity":"misc-xp_orb_spawner","entity_name":"Xp orb spawner (map object)","section":"base","section_name":"","stat":"struct:m_flOrbSpawnDelayMax","label":"Orb spawn delay max","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.7,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb spawner (map object): Orb spawn delay max 0.2 to 0.7","ai_label":"Xp orb spawner orb spawn delay max"},
+ {"id":"xp-orb-trooper-map-object-m-flinvulduration","group":"general","entity":"misc-xp_orb_trooper","entity_name":"Xp orb trooper (map object)","section":"base","section_name":"","stat":"struct:m_flInvulDuration","label":"Invul duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.05,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb trooper (map object): Invul duration 0.05 to 0.2","ai_label":"Xp orb trooper invul duration"},
+ {"id":"xp-orb-trooper-map-object-m-flkillerplanehorizontalspeedx","group":"general","entity":"misc-xp_orb_trooper","entity_name":"Xp orb trooper (map object)","section":"base","section_name":"","stat":"struct:m_flKillerPlaneHorizontalSpeedX","label":"Killer plane horizontal speed x","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb trooper (map object): Killer plane horizontal speed x 20 to 40","ai_label":"Xp orb trooper killer plane horizontal speed X"},
+ {"id":"xp-orb-trooper-map-object-m-florbspawndelaymax","group":"general","entity":"misc-xp_orb_trooper","entity_name":"Xp orb trooper (map object)","section":"base","section_name":"","stat":"struct:m_flOrbSpawnDelayMax","label":"Orb spawn delay max","raw_label":true,"kind":"changed","layer":"mechanic","old":0.2,"new":0.7,"unit":"","trend":"up","notes":"no_notes","text":"Xp orb trooper (map object): Orb spawn delay max 0.2 to 0.7","ai_label":"Xp orb trooper orb spawn delay max"}
  ]
 }

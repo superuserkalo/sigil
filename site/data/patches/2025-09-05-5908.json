@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-09-05-5908",
  "build": 5908,
  "previous_build": 5906,
@@ -11,22 +11,105 @@
   "previous_commit": "772f187e92e1939f06e8789484822de92f07175a",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/772f187e92e1...813b14029c7c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bookworm"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_knightcharge": {
+   "name": "Rallying Charge",
+   "hero": "hero_bookworm",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bookworm_knightcharge.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 1,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "355e4c51184a06a89220a87b59a4be46516f00fec309e40ce9d90a92b4412f18",
+  "generated": "2026-12-11T04:33:11Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "39c06815a48dfa61b864a4f525a507a88cac2ce66704aad026e0e461f69e279c",
+  "generated": "2026-12-11T04:40:34Z",
+  "headline": "Paige: Rallying Charge gets narrower and its knight spread widens, both nerfs to the ultimate",
+  "summary": "This update changes only Paige, and both of its numeric changes target Rallying Charge, her ultimate. The charge line is narrower and the knights spread further apart, so the ability is harder to land cleanly and to keep grouped. A new spread scaling function is added, but it has no stated value change on its own.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 778,
+   "output": 834
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bookworm"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paige-rallying-charge-knightchargewidth","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightChargeWidth","label":"Knight charge width","kind":"changed","old":2.2,"new":1.7,"unit":"","notes":"no_notes","text":"Paige, Rallying Charge: Knight charge width 2.2 to 1.7"},
- {"id":"paige-rallying-charge-knightpositionspread","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightPositionSpread","label":"Knight Spread","kind":"changed","old":1.5,"new":1.8,"unit":"m","direction":"nerf","notes":"no_notes","text":"Paige, Rallying Charge: Knight Spread 1.5m to 1.8m"}
+ {"id":"paige-rallying-charge-knightchargewidth","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightChargeWidth","label":"Knight charge width","kind":"changed","layer":"value","old":2.2,"new":1.7,"unit":"","notes":"no_notes","text":"Paige, Rallying Charge: Knight charge width 2.2 to 1.7"},
+ {"id":"paige-rallying-charge-knightpositionspread","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:KnightPositionSpread","label":"Knight Spread","kind":"changed","layer":"value","old":1.5,"new":1.8,"unit":"m","direction":"nerf","notes":"no_notes","text":"Paige, Rallying Charge: Knight Spread 1.5m to 1.8m"},
+ {"id":"paige-rallying-charge-m-mapabilityproperties-knightpositionspread-m-subclassscalefunction","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"struct:m_mapAbilityProperties/KnightPositionSpread/m_subclassScaleFunction","label":"New block: spreadsf (ability properties: knight position spread: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Paige, Rallying Charge: New block: spreadsf (ability properties: knight position spread: m subclass scale function)","ai_label":"Rallying Charge knight position spread scale function (new, unset)"}
  ]
 }

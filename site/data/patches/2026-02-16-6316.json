@@ -1,34 +1,194 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-16-6316",
  "build": 6316,
- "previous_build": 6307,
+ "previous_build": 6313,
  "date": "2026-02-16",
  "time": "2026-02-16T19:47:16Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "6570044007833a8b0ab1c7a01911e550c818119b",
-  "previous_commit": "8f0e21bca8349fcb05dcac453a7ecade274f3d4b",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8f0e21bca834...657004400783"
+  "previous_commit": "ef359ec2fa6bd7e372e336ee3e8ee53c93c39345",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ef359ec2fa6b...657004400783"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar",
+   "hero_fencer",
+   "hero_necro",
+   "hero_priest",
+   "hero_unicorn",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  },
+  "ability_necro_zombiewall": {
+   "name": "Grasping Hands",
+   "hero": "hero_necro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_necro_zombiewall.webp"
+  },
+  "ability_priest_knockback": {
+   "name": "Gutshot",
+   "hero": "hero_priest",
+   "slot": 2,
+   "icon": "/img/abilities/ability_priest_knockback.webp"
+  }
+ },
  "counts": {
-  "changes": 4,
+  "changes": 17,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
-  "removed": 0,
+  "removed": 2,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 6,
+  "items": 0,
+  "values": 4,
+  "mechanic": 10,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "04abdf90bf7583aaceb97475a6ffaa5567299bdca7f65ab143f4e7888665eb2d",
+  "generated": "2026-12-11T04:32:17Z",
+  "count": 10
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2ad184dcf1891a3262966b560671cfcfdf6d369c44608a1376a0b59840216583",
+  "generated": "2026-12-11T04:32:22Z",
+  "headline": "Apollo's Itani Lo Sahn is reworked into a healing-disabled debuff; Venator's Gutshot changes are unclear",
+  "summary": "This is a light balance update. Apollo's Itani Lo Sahn replaces its flat 100% healing reduction with a healing-disabled state plus heal amp and regen penalties, and the magnitudes of those penalties are not shown. Venator's Gutshot gains three values, but the data does not say what they are, so its direction cannot be judged.",
+  "game_wide": "No game-wide changes are listed; the base stat entries for six heroes only clear a timestamp field and have no gameplay effect.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Gutshot gains three new values, but the data does not show what they are, so no clear buff or nerf can be called."
+   }
+  ],
+  "tokens": {
+   "input": 981,
+   "output": 1893
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar",
+   "hero_fencer",
+   "hero_necro",
+   "hero_priest",
+   "hero_unicorn",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-itani-lo-sahn-healampreceivepenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
- {"id":"apollo-itani-lo-sahn-healampregenpenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
- {"id":"venator-gutshot-m-ibullets","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","new":12,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Bullets per shot none to 12"},
- {"id":"venator-gutshot-m-spread","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_Spread","label":"Spread","kind":"changed","new":30,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Spread none to 30"}
+ {"id":"apollo-itani-lo-sahn-healampreceivepenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
+ {"id":"apollo-itani-lo-sahn-healampregenpenaltypercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":100,"unit":"%","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Healing Reduction 100% to none"},
+ {"id":"apollo-itani-lo-sahn-m-targetmodifier-m-vecautoregistermodifiervaluefromabilitypropertynam","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"struct:m_TargetModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=HealAmpReceivePenaltyPercent]","label":"Target modifier: Auto register modifier value from ability property name: HealAmpReceivePenaltyPercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Target modifier: Auto register modifier value from ability property name: HealAmpReceivePenaltyPercent","ai_label":"Apollo target debuff: healing received reduction value"},
+ {"id":"apollo-itani-lo-sahn-m-targetmodifier-m-vecautoregistermodifiervaluefromabilitypropertynam-2","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"struct:m_TargetModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=HealAmpRegenPenaltyPercent]","label":"Target modifier: Auto register modifier value from ability property name: HealAmpRegenPenaltyPercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Target modifier: Auto register modifier value from ability property name: HealAmpRegenPenaltyPercent","ai_label":"Apollo target debuff: heal-over-time reduction value"},
+ {"id":"apollo-itani-lo-sahn-m-targetmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"struct:m_TargetModifier/m_nEnabledStateMask","label":"Target modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES","new":"MODIFIER_STATE_HEALING_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_S...","unit":"","notes":"no_notes","text":"Apollo, Itani Lo Sahn: Target modifier: Enabled state mask MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES to MODIFIER_STATE_HEALING_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DASH_DISABLED_DEBUFF | MODIFIER_S...","ai_label":"Apollo target debuff: status effects applied (healing off, disarm, silence)"},
+ {"id":"apollo-m-iaddedtime","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Apollo: Added time 1768852800 to none"},
+ {"id":"celeste-m-iaddedtime","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Celeste: Added time 1768852800 to none"},
+ {"id":"graves-grasping-hands-m-immobilizemodifier-m-strparticleeffect","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_ImmobilizeModifier/m_strParticleEffect","label":"Immobilize modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/necro/necro_root.vpcf","unit":"","text":"Graves, Grasping Hands: Immobilize modifier: Particle effect resource_name: to resource_name:particles/abilities/necro/necro_root.vpcf"},
+ {"id":"graves-grasping-hands-m-tethermodifier-m-strparticleeffect","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_strParticleEffect","label":"Tether modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/necro/necro_root.vpcf","new":"resource_name:","unit":"","text":"Graves, Grasping Hands: Tether modifier: Particle effect resource_name:particles/abilities/necro/necro_root.vpcf to resource_name:"},
+ {"id":"graves-grasping-hands-m-wallparticle","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_WallParticle","label":"Wall particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/debug_test.vpcf","new":"resource_name:","unit":"","text":"Graves, Grasping Hands: Wall particle resource_name:particles/debug_test.vpcf to resource_name:"},
+ {"id":"graves-m-iaddedtime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Graves: Added time 1768852800 to none"},
+ {"id":"rem-m-iaddedtime","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Rem: Added time 1768852800 to none"},
+ {"id":"silver-m-iaddedtime","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Silver: Added time 1768852800 to none"},
+ {"id":"venator-gutshot-m-ibullets","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","layer":"value","new":12,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Bullets per shot none to 12"},
+ {"id":"venator-gutshot-m-spread","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"weapon:m_Spread","label":"Spread","kind":"changed","layer":"value","new":30,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Spread none to 30"},
+ {"id":"venator-gutshot-m-weaponinfo-m-busesspreadpattern","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"struct:m_WeaponInfo/m_bUsesSpreadPattern","label":"Weapon info: Uses spread pattern","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Weapon info: Uses spread pattern none to no","ai_label":"Venator Gutshot: uses spread pattern"},
+ {"id":"venator-m-iaddedtime","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_iAddedTime","label":"Added time","raw_label":true,"kind":"changed","layer":"mechanic","old":1768852800,"unit":"","notes":"no_notes","text":"Venator: Added time 1768852800 to none"}
  ]
 }

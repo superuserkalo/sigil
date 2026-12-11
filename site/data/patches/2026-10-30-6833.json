@@ -1,0 +1,65 @@
+{
+ "schema": 2,
+ "id": "2026-10-30-6833",
+ "build": 6833,
+ "previous_build": 6831,
+ "date": "2026-10-30",
+ "time": "2026-10-30T22:20:35Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b18c406df07927fc6041d5d010241e7e88b8323b",
+  "previous_commit": "f6be4e77c8be192a904a22de58adf3e66a26104f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f6be4e77c8be...b18c406df079"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_baba_bench_melee": {
+   "name": "Melee"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3b088ac57d799587bb8f3f4bbd81661836b886046d4be444df02afd57bb0f498",
+  "generated": "2026-12-11T04:30:47Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-melee-m-mapattacks-ebababenchmeleeattack-heavy-m-flcooldownonmiss","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_baba_bench_melee","section_name":"Melee","stat":"struct:m_mapAttacks/EBabaBenchMeleeAttack_Heavy/m_flCooldownOnMiss","label":"Attacks: E baba bench melee attack heavy: Cooldown on miss","raw_label":true,"kind":"changed","layer":"mechanic","old":1.6,"new":1.5,"unit":"","notes":"no_notes","text":"Other abilities: Attacks: E baba bench melee attack heavy: Cooldown on miss 1.6 to 1.5","ai_label":"Heavy melee attack cooldown after a miss"}
+ ]
+}

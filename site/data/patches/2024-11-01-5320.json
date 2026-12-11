@@ -1,0 +1,95 @@
+{
+ "schema": 2,
+ "id": "2024-11-01-5320",
+ "build": 5320,
+ "previous_build": 5319,
+ "date": "2024-11-01",
+ "time": "2024-11-02T02:28:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "77b2ce36e2b7b8edb7e063849b443e17d5f2ffd4",
+  "previous_commit": "a2042d1de6af0b74fb136532d3514ccb568741e8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a2042d1de6af...77b2ce36e2b7"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_weapon_slork_set": {
+   "name": "citadel_weapon_slork_set",
+   "icon": "/img/abilities/citadel_weapon_slork_set.webp"
+  },
+  "fathom_defer_damage": {
+   "name": "Fathom Bloodletting",
+   "slot": 3
+  },
+  "fathom_scalding_spray": {
+   "name": "Scalding Spray",
+   "slot": 1
+  }
+ },
+ "counts": {
+  "changes": 12,
+  "buffs": 2,
+  "nerfs": 3,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 9,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e590fb318d233bcae132f865e88a4e2c136a0a5bc1c4e77870166881304faf18",
+  "generated": "2026-12-11T04:34:42Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"fathom-in-development-m-mapstandardlevelupupgrades-modifier-value-base-health-from-level","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base health from level","raw_label":true,"kind":"changed","layer":"mechanic","old":41,"new":36,"unit":"","trend":"down","notes":"no_notes","text":"Fathom (in development): Standard level up upgrades: Modifier value base health from level 41 to 36","ai_label":"Fathom base health gained per level up (standard level up upgrades)"},
+ {"id":"heroes-in-development-citadel-weapon-slork-set-m-flbulletdamage","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_slork_set","section_name":"citadel_weapon_slork_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.5,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Heroes in development: Bullet damage 4.5 to 4"},
+ {"id":"heroes-in-development-citadel-weapon-slork-set-m-fldamagefalloffstartrange","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_slork_set","section_name":"citadel_weapon_slork_set","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":708.66,"new":629.921,"unit":"","notes":"no_notes","text":"Heroes in development: Falloff start range 708.66 to 629.921"},
+ {"id":"heroes-in-development-fathom-bloodletting-abilitycooldown","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":21,"new":50,"unit":"s","direction":"nerf","notes":"no_notes","text":"Heroes in development: Cooldown 21s to 50s"},
+ {"id":"heroes-in-development-fathom-bloodletting-deferreddamageduration","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"prop:DeferredDamageDuration","label":"Deferred Damage Duration","kind":"changed","layer":"value","old":10,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Heroes in development: Deferred Damage Duration 10s to 13s"},
+ {"id":"heroes-in-development-fathom-bloodletting-damagepctdeferred","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","layer":"value","old":30,"new":22,"unit":"%","notes":"no_notes","text":"Heroes in development: Incoming Damage Deferred 30% to 22%"},
+ {"id":"heroes-in-development-fathom-bloodletting-1-deferreddamageduration","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"upgrade:1:DeferredDamageDuration","label":"Deferred Damage Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"old_display":"+5s","unit":"s","notes":"no_notes","text":"Heroes in development T1 upgrade no longer changes Deferred Damage Duration (was +5s)"},
+ {"id":"heroes-in-development-fathom-bloodletting-1-damagepctdeferred","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"upgrade:1:DamagePctDeferred","label":"Incoming Damage Deferred","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":8,"new_display":"+8%","unit":"%","notes":"no_notes","text":"Heroes in development T1 upgrade now changes Incoming Damage Deferred by +8%"},
+ {"id":"heroes-in-development-fathom-bloodletting-2-abilitycooldown","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-4.75,"new":-25,"old_display":"-4.75s","new_display":"-25s","unit":"s","direction":"buff","notes":"no_notes","text":"Heroes in development T2 upgrade: -4.75s Cooldown to -25s Cooldown"},
+ {"id":"heroes-in-development-fathom-bloodletting-m-vecabilityupgrades-0-m-vecpropertyupgrades-dam","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=DamagePctDeferred]","label":"Ability upgrades 1: Property upgrades: damage pct deferred","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 8, property name DamagePctDeferred","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 1: Property upgrades: damage pct deferred none to bonus 8, property name DamagePctDeferred","ai_label":"Fathom Bloodletting deferred damage percent (added)"},
+ {"id":"heroes-in-development-fathom-bloodletting-m-vecabilityupgrades-0-m-vecpropertyupgrades-def","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_defer_damage","section_name":"Fathom Bloodletting","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=DeferredDamageDuration]","label":"Ability upgrades 1: Property upgrades: deferred damage duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 5, property name DeferredDamageDuration","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 1: Property upgrades: deferred damage duration bonus 5, property name DeferredDamageDuration to none","ai_label":"Fathom Bloodletting deferred damage duration (removed)"},
+ {"id":"heroes-in-development-scalding-spray-weapondamagebonuspersec","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_scalding_spray","section_name":"Scalding Spray","stat":"prop:WeaponDamageBonusPerSec","label":"Weapon Damage Gain Per Sec","kind":"changed","layer":"value","old":8,"new":7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Heroes in development: Weapon Damage Gain Per Sec 8% to 7%"}
+ ]
+}

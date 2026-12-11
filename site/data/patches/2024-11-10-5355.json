@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-10-5355",
  "build": 5355,
  "previous_build": 5354,
@@ -11,10 +11,63 @@
   "previous_commit": "fc8760a347b98663ee328f66ea8403e2c289f969",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc8760a347b9...4c439e2551ac"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_chrono",
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_swap": {
+   "name": "Paradoxical Swap",
+   "hero": "hero_chrono",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_chrono_swap.webp"
+  },
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  }
+ },
  "counts": {
-  "changes": 6,
+  "changes": 11,
   "buffs": 0,
   "nerfs": 4,
   "added": 0,
@@ -23,14 +76,70 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 6,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4cf1850c794aa2b1192ec68f1aedfc541338d7bedac09a0003b2430971940d3c",
+  "generated": "2026-12-11T04:34:38Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "695f4031bc585b83a14b34cc1b8d51a5b8b366b91c673174d1fa16bddf57ccef",
+  "generated": "2026-12-11T04:34:40Z",
+  "headline": "Paradox swaps slow slightly; Yamato's transformation is nerfed across all four stats",
+  "summary": "This update weakens Yamato's Shadow Transformation on every axis: less resistance, a shorter duration, and less healing. Paradox's Paradoxical Swap is slightly slower to complete. The game-wide soul share cuts take effect from the second lane phase onward.",
+  "game_wide": "Soul share falls by roughly a quarter to a third at each phase from 2 to 6, so the economy shifts less toward trailing players and comebacks become harder once a lead forms.",
+  "heroes": [
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 1114,
+   "output": 1040
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_chrono"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paradox-paradoxical-swap-minswaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:MinSwapTime","label":"Min swap time","kind":"changed","old":0.3,"new":0.4,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Min swap time 0.3 to 0.4"},
- {"id":"paradox-paradoxical-swap-swaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:SwapTime","label":"Swap time","kind":"changed","old":0.6,"new":0.7,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap time 0.6 to 0.7"},
- {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 60% to 50%"},
- {"id":"yamato-shadow-transformation-abilityduration","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":6,"new":5.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Duration 6s to 5.5s"},
- {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 30% to 25%"},
- {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 60% to 50%"}
+ {"id":"paradox-paradoxical-swap-minswaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:MinSwapTime","label":"Min swap time","kind":"changed","layer":"value","old":0.3,"new":0.4,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Min swap time 0.3 to 0.4"},
+ {"id":"paradox-paradoxical-swap-swaptime","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"prop:SwapTime","label":"Swap time","kind":"changed","layer":"value","old":0.6,"new":0.7,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Swap time 0.6 to 0.7"},
+ {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 60% to 50%"},
+ {"id":"yamato-shadow-transformation-abilityduration","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":6,"new":5.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Duration 6s to 5.5s"},
+ {"id":"yamato-shadow-transformation-maxhealthregen","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:MaxHealthRegen","label":"Max Health Heal","kind":"changed","layer":"value","old":30,"new":25,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Max Health Heal 30% to 25%"},
+ {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":60,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 60% to 50%"},
+ {"id":"game-m-flpostlanephasegoldsharefrac-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac/[1]","label":"Soul share after the lane phase 2","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.75,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share after the lane phase 2 1 to 0.75"},
+ {"id":"game-m-flpostlanephasegoldsharefrac-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac/[2]","label":"Soul share after the lane phase 3","raw_label":true,"kind":"changed","layer":"mechanic","old":0.66,"new":0.5,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share after the lane phase 3 0.66 to 0.5"},
+ {"id":"game-m-flpostlanephasegoldsharefrac-3","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac/[3]","label":"Soul share after the lane phase 4","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":0.35,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share after the lane phase 4 0.5 to 0.35"},
+ {"id":"game-m-flpostlanephasegoldsharefrac-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac/[4]","label":"Soul share after the lane phase 5","raw_label":true,"kind":"changed","layer":"mechanic","old":0.4,"new":0.28,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share after the lane phase 5 0.4 to 0.28"},
+ {"id":"game-m-flpostlanephasegoldsharefrac-5","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flPostLanePhaseGoldShareFrac/[5]","label":"Soul share after the lane phase 6","raw_label":true,"kind":"changed","layer":"mechanic","old":0.33,"new":0.22,"unit":"","trend":"down","notes":"no_notes","text":"Game: Soul share after the lane phase 6 0.33 to 0.22"}
  ]
 }

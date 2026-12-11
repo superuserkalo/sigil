@@ -1,0 +1,74 @@
+{
+ "schema": 2,
+ "id": "2026-03-06-6367",
+ "build": 6367,
+ "previous_build": 6364,
+ "date": "2026-03-06",
+ "time": "2026-03-07T01:38:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "39ee4d0017132cacf51a6c4b0855470bf386814f",
+  "previous_commit": "8ba1a546522af614241b1d418dd83659aa0ca909",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8ba1a546522a...39ee4d001713"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"mcginnis-medicinal-specter-m-strselectedsound","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Forge.Specter.Select","unit":"","text":"McGinnis, Medicinal Specter: Selected sound none to soundevent:Forge.Specter.Select"},
+ {"id":"mcginnis-medicinal-specter-m-strunselectedsound","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_strUnselectedSound","label":"Unselected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Forge.Specter.Unselect","unit":"","text":"McGinnis, Medicinal Specter: Unselected sound none to soundevent:Forge.Specter.Unselect"}
+ ]
+}

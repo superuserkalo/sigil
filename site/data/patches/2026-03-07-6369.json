@@ -1,32 +1,119 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-07-6369",
  "build": 6369,
- "previous_build": 6367,
+ "previous_build": 6368,
  "date": "2026-03-07",
  "time": "2026-03-07T16:56:44Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "8fbc3f565f8d9a244d9df51a403bda28fa809548",
-  "previous_commit": "39ee4d0017132cacf51a6c4b0855470bf386814f",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/39ee4d001713...8fbc3f565f8d"
+  "previous_commit": "10fcc9b74f97956c81ab4058d6c7690b7e95b59f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/10fcc9b74f97...8fbc3f565f8d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_ghost"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  }
+ },
+ "abilities": {
+  "ability_health_swap": {
+   "name": "Soul Exchange",
+   "hero": "hero_ghost",
+   "slot": 4,
+   "icon": "/img/abilities/ability_health_swap.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 6,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "675e714b19fb3e17d642ca9f5f7400b42c827d9a63fbb33dc78c75dd9eebe476",
+  "generated": "2026-12-11T04:32:09Z",
+  "count": 4
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "af9eec59ef559b6eab66882d529b882e45da2ce310d9b434b3fdc76e0f5d6e92",
+  "generated": "2026-12-11T04:32:10Z",
+  "headline": "Lady Geist's Soul Exchange upgrade 3 now adds 60 spirit power instead of 60 tech power",
+  "summary": "This update makes one upgrade on Soul Exchange (upgrade 3) add bonus spirit power in place of bonus tech power, with the value unchanged at 60. Nothing else about Lady Geist or the game is changed. The effect on her is a retarget of one upgrade rather than a number change.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Upgrade 3 on Soul Exchange now adds 60 spirit power instead of 60 tech power, so it feeds the stat her kit is built to scale on."
+   }
+  ],
+  "tokens": {
+   "input": 941,
+   "output": 1102
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_ghost"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"lady-geist-soul-exchange-3-bonusspirit","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:BonusSpirit","label":"Spirit Power","tier":3,"kind":"changed","new":60,"unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Spirit Power (upgrade 3) none to 60"},
- {"id":"lady-geist-soul-exchange-3-techpower","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:TechPower","label":"Spirit Power","tier":3,"kind":"changed","old":60,"unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Spirit Power (upgrade 3) 60 to none"}
+ {"id":"lady-geist-soul-exchange-3-bonusspirit","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:BonusSpirit","label":"Spirit Power","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":60,"new_display":"+60","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange T3 upgrade now changes Spirit Power by +60"},
+ {"id":"lady-geist-soul-exchange-3-techpower","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"upgrade:3:TechPower","label":"Spirit Power","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"old_display":"+60","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange T3 upgrade no longer changes Spirit Power (was +60)"},
+ {"id":"lady-geist-soul-exchange-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusspirit","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusSpirit]","label":"Ability upgrades 3: Property upgrades: bonus spirit","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 60, property name BonusSpirit","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Ability upgrades 3: Property upgrades: bonus spirit none to bonus 60, property name BonusSpirit","ai_label":"Soul Exchange tier 3 upgrade: bonus spirit property"},
+ {"id":"lady-geist-soul-exchange-m-vecabilityupgrades-2-m-vecpropertyupgrades-techpower","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=TechPower]","label":"Ability upgrades 3: Property upgrades: tech power","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 60, property name TechPower","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Ability upgrades 3: Property upgrades: tech power bonus 60, property name TechPower to none","ai_label":"Soul Exchange tier 3 upgrade: tech power property"},
+ {"id":"lady-geist-soul-exchange-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyn","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusSpirit]","label":"Buff modifier: Auto register modifier value from ability property name: BonusSpirit","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Buff modifier: Auto register modifier value from ability property name: BonusSpirit","ai_label":"Soul Exchange buff: auto-register value from property BonusSpirit"},
+ {"id":"lady-geist-soul-exchange-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyn-2","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_health_swap","section_name":"Soul Exchange","stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechPower]","label":"Buff modifier: Auto register modifier value from ability property name: TechPower","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Lady Geist, Soul Exchange: Buff modifier: Auto register modifier value from ability property name: TechPower","ai_label":"Soul Exchange buff: auto-register value from property TechPower"}
  ]
 }

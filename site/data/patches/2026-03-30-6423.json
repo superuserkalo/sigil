@@ -1,20 +1,55 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-30-6423",
  "build": 6423,
- "previous_build": 6415,
+ "previous_build": 6418,
  "date": "2026-03-30",
  "time": "2026-03-30T22:26:15Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e37074ab6ece39f24033bb5a1498af7e8975285a",
-  "previous_commit": "8788b221e754eb6756b0ebb9ec7239a6ef5e690d",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8788b221e754...e37074ab6ece"
+  "previous_commit": "1e01de581caea442bebadd2e27a37256b736456d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1e01de581cae...e37074ab6ece"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_necro"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  }
+ },
+ "abilities": {
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -23,9 +58,53 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e46504a68fbfdf8020442aad4ac310f78aed743ac1a11d659b55e89c82c5f168",
+  "generated": "2026-12-11T04:31:54Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7753a5a679b086d75309053e4a7ee2db2433ced8105af67bf0dfb871eccb8f3f",
+  "generated": "2026-12-11T04:40:07Z",
+  "headline": "Graves: Jar of Dead heal loses almost all of its spirit scaling",
+  "summary": "This update changes only Graves, and it is a nerf to his sustain. Jar of Dead's heal-on-pickup spirit scaling drops from 1 to 0.1, and a property upgrade loses its healing output scaling. Graves gets much less out of spirit builds from the jar, so his recovery between fights falls off.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Jar of Dead heal scaling 1 to 0.1 (-90%) cuts the jar's value on spirit builds, and an upgrade loses healing output scaling."
+   }
+  ],
+  "tokens": {
+   "input": 776,
+   "output": 654
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_necro"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"graves-jar-of-dead-1-healperpickup-eaddtoscale","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:1:HealPerPickup:EAddToScale","label":"Heal On Pickup spirit scaling","tier":1,"kind":"changed","old":1,"new":0.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Heal On Pickup spirit scaling (upgrade 1) 1 to 0.1"}
+ {"id":"graves-jar-of-dead-1-healperpickup-eaddtoscale","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"upgrade:1:HealPerPickup:EAddToScale","label":"Heal On Pickup spirit scaling","tier":1,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1,"new":0.1,"old_display":"+1","new_display":"+0.1","unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead T1 upgrade: +1 Heal On Pickup spirit scaling to +0.1 Heal On Pickup spirit scaling"},
+ {"id":"graves-jar-of-dead-m-vecabilityupgrades-0-m-vecpropertyupgrades-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[2]","label":"Ability upgrades 1: Property upgrades 3","raw_label":true,"kind":"changed","layer":"mechanic","old":"scale stat filter EHealingOutput, upgrade type EAddToScale, bonus 1.0, property name HealPerPickup","unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Ability upgrades 1: Property upgrades 3 scale stat filter EHealingOutput, upgrade type EAddToScale, bonus 1.0, property name HealPerPickup to none","ai_label":"Jar of Dead upgrade: healing output added to scale (removed)"}
  ]
 }

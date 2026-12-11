@@ -1,0 +1,56 @@
+{
+ "schema": 2,
+ "id": "2026-01-24-6155",
+ "build": 6155,
+ "previous_build": 6153,
+ "date": "2026-01-24",
+ "time": "2026-01-24T16:12:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ee32705aca34115656cdd4bb6a1bec63dbc47c13",
+  "previous_commit": "ef7aefb620c6eec8aabcd5629b76a4ecbc23a2bf",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ef7aefb620c6...ee32705aca34"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 3,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"trooper-base-npc-m-floutlinerange","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flOutlineRange","label":"Outline range","raw_label":true,"kind":"changed","layer":"internal","old":1400,"unit":"","text":"Trooper base (NPC): Outline range 1400 to none"},
+ {"id":"trooper-necro-npc-m-floutlinerange","group":"general","entity":"npc_units-trooper_necro","entity_name":"Trooper necro (NPC)","section":"base","section_name":"","stat":"struct:m_flOutlineRange","label":"Outline range","raw_label":true,"kind":"changed","layer":"internal","old":1400,"unit":"","text":"Trooper necro (NPC): Outline range 1400 to none"},
+ {"id":"trooper-zipline-container-npc-m-floutlinerange","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flOutlineRange","label":"Outline range","raw_label":true,"kind":"changed","layer":"internal","old":1400,"unit":"","text":"Trooper zipline container (NPC): Outline range 1400 to none"}
+ ]
+}

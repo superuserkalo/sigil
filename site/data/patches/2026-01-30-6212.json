@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-01-30-6212",
+ "build": 6212,
+ "previous_build": 6211,
+ "date": "2026-01-30",
+ "time": "2026-01-31T01:01:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e908ad117b73abca003c736928bd784f2db6fece",
+  "previous_commit": "29cbd50bc955cfd7c27af903e7ab093c8d940bb8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/29cbd50bc955...e908ad117b73"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_tech_bleed": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9c34aee98213990053a5ecfcf8c300c6e8b5125861c23a053b4fef28eee8e0bc",
+  "generated": "2026-12-11T04:32:32Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"mystic-reverb-m-autointrinsicmodifiers-modifier-tech-bleed-proc-m-vecprocdamagetypes","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_bleed_proc]/m_vecProcDamageTypes","label":"Auto intrinsic modifiers: tech bleed proc: Proc damage types","raw_label":true,"kind":"changed","layer":"mechanic","new":"CITADEL_DAMAGETYPE_ABILITY","unit":"","notes":"no_notes","text":"Mystic Reverb: Auto intrinsic modifiers: tech bleed proc: Proc damage types none to CITADEL_DAMAGETYPE_ABILITY","ai_label":"Mystic Reverb tech bleed trigger damage types"}
+ ]
+}

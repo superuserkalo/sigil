@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2024-12-18-5443",
+ "build": 5443,
+ "previous_build": 5441,
+ "date": "2024-12-18",
+ "time": "2024-12-18T21:58:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b62b3714eef574972d09d58c2f8180f758bc79dd",
+  "previous_commit": "8e12e0d141f598e02e5b2ed25c7cc58ce03d818f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8e12e0d141f5...b62b3714eef5"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5ee1794c637e2a98b1fbac09fa13ef0e18a18637d8b87c53e93077a245b53414",
+  "generated": "2026-12-11T04:34:22Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-ability-golden-idol-m-revealedholdingidolmodifier-m-nenabledstatemask","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_RevealedHoldingIdolModifier/m_nEnabledStateMask","label":"Revealed holding idol modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","unit":"","notes":"no_notes","text":"Other abilities: Revealed holding idol modifier: Enabled state mask MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_... to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","ai_label":"Revealed idol holder modifier: enabled states"}
+ ]
+}

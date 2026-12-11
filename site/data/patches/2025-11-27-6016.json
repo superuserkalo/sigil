@@ -1,0 +1,62 @@
+{
+ "schema": 2,
+ "id": "2025-11-27-6016",
+ "build": 6016,
+ "previous_build": 6015,
+ "date": "2025-11-27",
+ "time": "2025-11-27T20:31:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7d85a3a2a1b0df1867d1288a0fda6ca9b7465749",
+  "previous_commit": "37836a5a557b7a9997c25dc4bf0940c0790f5908",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/37836a5a557b...7d85a3a2a1b0"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "59c71ace6de20bed8e5f24d68ef7a438c5436c00211b110bd04114369a6b617f",
+  "generated": "2026-12-11T04:32:59Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"alt-npc-boss-tier2-weak-npc-m-nmaxhealth","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":12880,"new":8000,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Max health 12880 to 8000","ai_label":"Alternate tier 2 weakened boss NPC max health"},
+ {"id":"npc-boss-tier2-weak-npc-m-nmaxhealth","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":12880,"new":8000,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Max health 12880 to 8000","ai_label":"Tier 2 weakened boss NPC max health"}
+ ]
+}

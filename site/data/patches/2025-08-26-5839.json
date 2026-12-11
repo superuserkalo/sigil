@@ -1,0 +1,123 @@
+{
+ "schema": 2,
+ "id": "2025-08-26-5839",
+ "build": 5839,
+ "previous_build": 5837,
+ "date": "2025-08-26",
+ "time": "2025-08-26T23:25:15Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8aa28642f286c9740bb3e4def876f399efdd9dc2",
+  "previous_commit": "a39ca04f334f8112a6db4048193e892aef83c1df",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a39ca04f334f...8aa28642f286"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_bookworm_knightbarrier": {
+   "name": "Defend and Fight!",
+   "hero": "hero_bookworm",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bookworm_knightbarrier.webp"
+  },
+  "citadel_ability_trooper_zip_line": {
+   "name": "citadel_ability_trooper_zip_line"
+  },
+  "citadel_ability_zip_line": {
+   "name": "Hyperline"
+  }
+ },
+ "counts": {
+  "changes": 30,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 21,
+  "internal": 9,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9d9df7e99a15a459b64a4eb76c0b9048572dd88ccb54e901c07538fe9033374b",
+  "generated": "2026-12-11T04:33:24Z",
+  "count": 21
+ },
+ "changes": [
+ {"id":"paige-conjure-dragon-fldamperconstant","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flDamperConstant","label":"Damper constant","raw_label":true,"kind":"changed","layer":"mechanic","old":6,"new":9,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Damper constant 6 to 9","ai_label":"Paige damper constant"},
+ {"id":"paige-conjure-dragon-m-flfloorraycastforward","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_flFloorRaycastForward","label":"Floor raycast forward","raw_label":true,"kind":"changed","layer":"mechanic","new":60,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Floor raycast forward none to 60","ai_label":"Paige floor raycast forward distance"},
+ {"id":"paige-conjure-dragon-flforwardtracedistance","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardTraceDistance","label":"Forward trace distance","raw_label":true,"kind":"changed","layer":"mechanic","new":100,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward trace distance none to 100","ai_label":"Paige forward trace distance"},
+ {"id":"paige-conjure-dragon-flforwardtraceradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardTraceRadius","label":"Forward trace radius","raw_label":true,"kind":"changed","layer":"mechanic","old":15,"new":45,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward trace radius 15 to 45","ai_label":"Paige forward trace radius"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-1-m-flslopeincoming","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[1]/m_flSlopeIncoming","label":"Forward velocity curve: M spline 2: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":0.821115,"new":3.210826,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 2: Slope incoming 0.8211 to 3.2108","ai_label":"Forward velocity curve point 2: incoming slope"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-1-m-flslopeoutgoing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[1]/m_flSlopeOutgoing","label":"Forward velocity curve: M spline 2: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":0.821115,"new":3.210826,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 2: Slope outgoing 0.8211 to 3.2108","ai_label":"Forward velocity curve point 2: outgoing slope"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-1-x","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[1]/x","label":"Forward velocity curve: M spline 2: X","raw_label":true,"kind":"changed","layer":"mechanic","old":0.3333,"new":0.097908,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 2: X 0.3333 to 0.0979","ai_label":"Forward velocity curve point 2: horizontal position"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-1-y","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[1]/y","label":"Forward velocity curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65463,"new":0.542407,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 2: Y 0.6546 to 0.5424","ai_label":"Forward velocity curve point 2: vertical position"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-2-m-flslopeincoming","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[2]/m_flSlopeIncoming","label":"Forward velocity curve: M spline 3: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":0.207218,"new":0.821115,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 3: Slope incoming 0.2072 to 0.8211","ai_label":"Forward velocity curve point 3: incoming slope"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-2-m-flslopeoutgoing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[2]/m_flSlopeOutgoing","label":"Forward velocity curve: M spline 3: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":0.821115,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 3: Slope outgoing 0 to 0.8211","ai_label":"Forward velocity curve point 3: outgoing slope"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-2-x","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[2]/x","label":"Forward velocity curve: M spline 3: X","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":0.267959,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 3: X 2 to 0.268","ai_label":"Forward velocity curve point 3: horizontal position"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-2-y","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[2]/y","label":"Forward velocity curve: M spline 3: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.86037,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 3: Y 1 to 0.8604","ai_label":"Forward velocity curve point 3: vertical position"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-spline-3","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_spline/[3]","label":"Forward velocity curve: M spline 4","raw_label":true,"kind":"changed","layer":"mechanic","new":"slope incoming 0.080616, slope outgoing 0.0, x 2.0, y 1.0","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M spline 4 none to slope incoming 0.080616, slope outgoing 0.0, x 2.0, y 1.0","ai_label":"Forward velocity curve point 4"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-tangents-1-m-nincomingtangent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_tangents/[1]/m_nIncomingTangent","label":"Forward velocity curve: M tangents 2: Incoming tangent","raw_label":true,"kind":"changed","layer":"mechanic","old":"CURVE_TANGENT_FREE","new":"CURVE_TANGENT_MIRROR","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M tangents 2: Incoming tangent CURVE_TANGENT_FREE to CURVE_TANGENT_MIRROR","ai_label":"Forward velocity curve point 2: incoming tangent type"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-tangents-1-m-noutgoingtangent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_tangents/[1]/m_nOutgoingTangent","label":"Forward velocity curve: M tangents 2: Outgoing tangent","raw_label":true,"kind":"changed","layer":"mechanic","old":"CURVE_TANGENT_MIRROR","new":"CURVE_TANGENT_SPLINE","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M tangents 2: Outgoing tangent CURVE_TANGENT_MIRROR to CURVE_TANGENT_SPLINE","ai_label":"Forward velocity curve point 2: outgoing tangent type"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-tangents-2-m-nincomingtangent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_tangents/[2]/m_nIncomingTangent","label":"Forward velocity curve: M tangents 3: Incoming tangent","raw_label":true,"kind":"changed","layer":"mechanic","old":"CURVE_TANGENT_LINEAR","new":"CURVE_TANGENT_FREE","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M tangents 3: Incoming tangent CURVE_TANGENT_LINEAR to CURVE_TANGENT_FREE","ai_label":"Forward velocity curve point 3: incoming tangent type"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-tangents-2-m-noutgoingtangent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_tangents/[2]/m_nOutgoingTangent","label":"Forward velocity curve: M tangents 3: Outgoing tangent","raw_label":true,"kind":"changed","layer":"mechanic","old":"CURVE_TANGENT_LINEAR","new":"CURVE_TANGENT_MIRROR","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M tangents 3: Outgoing tangent CURVE_TANGENT_LINEAR to CURVE_TANGENT_MIRROR","ai_label":"Forward velocity curve point 3: outgoing tangent type"},
+ {"id":"paige-conjure-dragon-flforwardvelocitycurve-m-tangents-3","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardVelocityCurve/m_tangents/[3]","label":"Forward velocity curve: M tangents 4","raw_label":true,"kind":"changed","layer":"mechanic","new":"incoming tangent CURVE_TANGENT_LINEAR, outgoing tangent CURVE_TANGENT_LINEAR","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward velocity curve: M tangents 4 none to incoming tangent CURVE_TANGENT_LINEAR, outgoing tangent CURVE_TANGENT_LINEAR","ai_label":"Forward velocity curve point 4 tangents"},
+ {"id":"paige-conjure-dragon-m-flgravity","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_flGravity","label":"Gravity","raw_label":true,"kind":"changed","layer":"mechanic","new":-40,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Gravity none to -40","ai_label":"Paige gravity"},
+ {"id":"paige-conjure-dragon-flidealspringlength","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flIdealSpringLength","label":"Ideal spring length","raw_label":true,"kind":"changed","layer":"mechanic","old":120,"new":170,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Ideal spring length 120 to 170","ai_label":"Paige ideal spring length"},
+ {"id":"paige-conjure-dragon-flspringconstant","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flSpringConstant","label":"Spring constant","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":50,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Spring constant 20 to 50","ai_label":"Paige spring constant"},
+ {"id":"paige-conjure-dragon-bshouldchangeforwarddirectionbasedonimpactnormal","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:bShouldChangeForwardDirectionBasedOnImpactNormal","label":"Should change forward direction based on impact normal","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Paige, Conjure Dragon: Should change forward direction based on impact normal yes to none"},
+ {"id":"paige-conjure-dragon-flvelocityimpactonangle","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flVelocityImpactOnAngle","label":"Velocity impact on angle","raw_label":true,"kind":"changed","layer":"internal","old":0,"new":0.002,"unit":"","text":"Paige, Conjure Dragon: Velocity impact on angle 0 to 0.002"},
+ {"id":"paige-defend-and-fight-m-barriermodifier-m-sambientloopingsound","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Defend and Fight!","stat":"struct:m_BarrierModifier/m_sAmbientLoopingSound","label":"Barrier modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Bookworm.Barrier.Lp","unit":"","text":"Paige, Defend and Fight!: Barrier modifier: Ambient looping sound none to soundevent:Bookworm.Barrier.Lp"},
+ {"id":"all-heroes-hyperline-m-dofwhileziplining-m-fldoffarblurry","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"struct:m_DOFWhileZiplining/m_flDofFarBlurry","label":"Dof while ziplining: Dof far blurry","raw_label":true,"kind":"changed","layer":"internal","old":1000001,"new":0,"unit":"","text":"All heroes, Hyperline: Dof while ziplining: Dof far blurry 1000001 to 0"},
+ {"id":"all-heroes-hyperline-m-dofwhileziplining-m-fldoffarcrisp","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"struct:m_DOFWhileZiplining/m_flDofFarCrisp","label":"Dof while ziplining: Dof far crisp","raw_label":true,"kind":"changed","layer":"internal","old":1000000,"new":0,"unit":"","text":"All heroes, Hyperline: Dof while ziplining: Dof far crisp 1000000 to 0"},
+ {"id":"all-heroes-hyperline-m-dofwhileziplining-m-fldofnearcrisp","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"struct:m_DOFWhileZiplining/m_flDofNearCrisp","label":"Dof while ziplining: Dof near crisp","raw_label":true,"kind":"changed","layer":"internal","old":200,"new":0,"unit":"","text":"All heroes, Hyperline: Dof while ziplining: Dof near crisp 200 to 0"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-m-dofwhileziplining-m-fldoffarblurry","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"struct:m_DOFWhileZiplining/m_flDofFarBlurry","label":"Dof while ziplining: Dof far blurry","raw_label":true,"kind":"changed","layer":"internal","old":1000001,"new":0,"unit":"","text":"Other abilities: Dof while ziplining: Dof far blurry 1000001 to 0"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-m-dofwhileziplining-m-fldoffarcrisp","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"struct:m_DOFWhileZiplining/m_flDofFarCrisp","label":"Dof while ziplining: Dof far crisp","raw_label":true,"kind":"changed","layer":"internal","old":1000000,"new":0,"unit":"","text":"Other abilities: Dof while ziplining: Dof far crisp 1000000 to 0"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-m-dofwhileziplining-m-fldofnearcrisp","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"struct:m_DOFWhileZiplining/m_flDofNearCrisp","label":"Dof while ziplining: Dof near crisp","raw_label":true,"kind":"changed","layer":"internal","old":200,"new":0,"unit":"","text":"Other abilities: Dof while ziplining: Dof near crisp 200 to 0"}
+ ]
+}

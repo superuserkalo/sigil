@@ -1,0 +1,703 @@
+{
+ "schema": 2,
+ "id": "2024-11-26-5402",
+ "build": 5402,
+ "previous_build": 5400,
+ "date": "2024-11-26",
+ "time": "2024-11-26T22:53:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5df28be343ce83699d7888b02d1559b5bc6b754c",
+  "previous_commit": "605895089ce656a3d68d064ca6772a3de7a4cecd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/605895089ce6...5df28be343ce"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_atlas"
+  ],
+  "adjusted": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_orion",
+   "hero_shiv",
+   "hero_tengu",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_melee_archer": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/ability_melee_archer.webp"
+  },
+  "ability_melee_astro": {
+   "name": "Melee",
+   "icon": "/img/abilities/ability_melee_astro.webp"
+  },
+  "ability_melee_bomber": {
+   "name": "ability_melee_bomber",
+   "icon": "/img/abilities/ability_melee_bomber.webp"
+  },
+  "ability_melee_butcher": {
+   "name": "ability_melee_butcher",
+   "icon": "/img/abilities/ability_melee_butcher.webp"
+  },
+  "ability_melee_digger": {
+   "name": "Weapon",
+   "hero": "hero_krill",
+   "icon": "/img/abilities/ability_melee_digger.webp"
+  },
+  "ability_melee_ghost": {
+   "name": "Weapon",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/ability_melee_ghost.webp"
+  },
+  "ability_melee_haze": {
+   "name": "Weapon",
+   "hero": "hero_haze",
+   "icon": "/img/abilities/ability_melee_haze.webp"
+  },
+  "ability_melee_inferno": {
+   "name": "Weapon",
+   "hero": "hero_inferno",
+   "icon": "/img/abilities/ability_melee_inferno.webp"
+  },
+  "ability_melee_kelvin": {
+   "name": "Weapon",
+   "hero": "hero_kelvin",
+   "icon": "/img/abilities/ability_melee_kelvin.webp"
+  },
+  "ability_melee_lash": {
+   "name": "Weapon",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/ability_melee_lash.webp"
+  },
+  "ability_melee_magician": {
+   "name": "ability_melee_magician",
+   "icon": "/img/abilities/ability_melee_magician.webp"
+  },
+  "ability_melee_nano": {
+   "name": "Melee",
+   "icon": "/img/abilities/ability_melee_nano.webp"
+  },
+  "ability_melee_shieldguy": {
+   "name": "ability_melee_shieldguy",
+   "icon": "/img/abilities/ability_melee_shieldguy.webp"
+  },
+  "ability_melee_trapper": {
+   "name": "ability_melee_trapper",
+   "icon": "/img/abilities/ability_melee_trapper.webp"
+  },
+  "ability_melee_vandal": {
+   "name": "ability_melee_vandal",
+   "icon": "/img/abilities/ability_melee_vandal.webp"
+  },
+  "ability_melee_viper": {
+   "name": "ability_melee_viper",
+   "icon": "/img/abilities/ability_melee_viper.webp"
+  },
+  "ability_melee_viscous": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/ability_melee_viscous.webp"
+  },
+  "ability_melee_wrecker": {
+   "name": "Melee",
+   "icon": "/img/abilities/ability_melee_wrecker.webp"
+  },
+  "ability_melee_yamato": {
+   "name": "Weapon",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/ability_melee_yamato.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  },
+  "citadel_ability_bull_heal": {
+   "name": "Siphon Life",
+   "hero": "hero_atlas",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_bull_heal.webp"
+  },
+  "citadel_ability_melee_architect": {
+   "name": "citadel_ability_melee_architect",
+   "icon": "/img/abilities/citadel_ability_melee_architect.webp"
+  },
+  "citadel_ability_melee_bebop": {
+   "name": "Weapon",
+   "hero": "hero_bebop",
+   "icon": "/img/abilities/citadel_ability_melee_bebop.webp"
+  },
+  "citadel_ability_melee_bull": {
+   "name": "Weapon",
+   "hero": "hero_atlas",
+   "icon": "/img/abilities/citadel_ability_melee_bull.webp"
+  },
+  "citadel_ability_melee_butcher": {
+   "name": "citadel_ability_melee_butcher",
+   "icon": "/img/abilities/citadel_ability_melee_butcher.webp"
+  },
+  "citadel_ability_melee_cadence": {
+   "name": "citadel_ability_melee_cadence",
+   "icon": "/img/abilities/citadel_ability_melee_cadence.webp"
+  },
+  "citadel_ability_melee_chrono": {
+   "name": "Weapon",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_ability_melee_chrono.webp"
+  },
+  "citadel_ability_melee_engineer": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_ability_melee_engineer.webp"
+  },
+  "citadel_ability_melee_genericperson": {
+   "name": "Melee",
+   "icon": "/img/abilities/citadel_ability_melee_genericperson.webp"
+  },
+  "citadel_ability_melee_gigawatt": {
+   "name": "Weapon",
+   "hero": "hero_gigawatt",
+   "icon": "/img/abilities/citadel_ability_melee_gigawatt.webp"
+  },
+  "citadel_ability_melee_gunslinger": {
+   "name": "citadel_ability_melee_gunslinger",
+   "icon": "/img/abilities/citadel_ability_melee_gunslinger.webp"
+  },
+  "citadel_ability_melee_hornet": {
+   "name": "Weapon",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_ability_melee_hornet.webp"
+  },
+  "citadel_ability_melee_kali": {
+   "name": "Melee",
+   "icon": "/img/abilities/citadel_ability_melee_kali.webp"
+  },
+  "citadel_ability_melee_shiv": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_ability_melee_shiv.webp"
+  },
+  "citadel_ability_melee_sumo": {
+   "name": "Weapon",
+   "hero": "hero_dynamo",
+   "icon": "/img/abilities/citadel_ability_melee_sumo.webp"
+  },
+  "citadel_ability_melee_targetdummy": {
+   "name": "citadel_ability_melee_targetdummy"
+  },
+  "citadel_ability_melee_tengu": {
+   "name": "Weapon",
+   "hero": "hero_tengu",
+   "icon": "/img/abilities/citadel_ability_melee_tengu.webp"
+  },
+  "citadel_ability_melee_thumper": {
+   "name": "citadel_ability_melee_thumper",
+   "icon": "/img/abilities/citadel_ability_melee_thumper.webp"
+  },
+  "citadel_ability_melee_tokamak": {
+   "name": "Melee"
+  },
+  "citadel_ability_melee_warden": {
+   "name": "Weapon",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_ability_melee_warden.webp"
+  },
+  "citadel_ability_melee_wraith": {
+   "name": "Weapon",
+   "hero": "hero_wraith",
+   "icon": "/img/abilities/citadel_ability_melee_wraith.webp"
+  },
+  "citadel_ability_melee_yakuza": {
+   "name": "citadel_ability_melee_yakuza",
+   "icon": "/img/abilities/citadel_ability_melee_yakuza.webp"
+  },
+  "citadel_hold_melee": {
+   "name": "citadel_hold_melee"
+  },
+  "citadel_weapon_viper_set": {
+   "name": "citadel_weapon_viper_set",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 90,
+  "buffs": 2,
+  "nerfs": 1,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 20,
+  "items": 0,
+  "values": 3,
+  "mechanic": 87,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "21034bc058f0da01ef8321cfdee3587b99b39950f8ff25c721b001781e7759a3",
+  "generated": "2026-12-11T04:34:33Z",
+  "count": 80
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bf598fbae1bb8fc9995b55dabcc0282386004e03e63b9290deebd894f8665c94",
+  "generated": "2026-12-11T04:43:23Z",
+  "headline": "Melee dodge distances set for many heroes; Abrams Siphon Life now needs line of sight",
+  "summary": "This update is mostly technical. Most heroes gain a fixed back dash (55) and side dash (50) dodge distance, which makes melee dodging consistent across the roster. The one live hero-specific gameplay change is a line-of-sight check on Abrams' Siphon Life, which makes it harder to drain enemies behind cover.",
+  "game_wide": "Melee back and side dash dodge distances are now set to 55 and 50 across heroes, which gives all melee dodges a defined range and does not change ability numbers.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Siphon Life gains a line-of-sight check, so enemies behind walls are no longer drained. Also gets the 55/50 dodge distances."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_dynamo",
+    "hero": "Dynamo",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Melee back dash dodge distance set from none to 55 and side dash from none to 50. Slightly more reliable dodging, no other change."
+   }
+  ],
+  "tokens": {
+   "input": 2571,
+   "output": 3168
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_chrono",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_orion",
+   "hero_shiv",
+   "hero_tengu",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "changes": [
+ {"id":"abrams-siphon-life-m-auramodifier-m-eloscheck","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_bull_heal","section_name":"Siphon Life","stat":"struct:m_AuraModifier/m_eLOSCheck","label":"Aura modifier: Los check","raw_label":true,"kind":"changed","layer":"mechanic","new":"ELOSCheck_Bounds","unit":"","notes":"no_notes","text":"Abrams, Siphon Life: Aura modifier: Los check none to ELOSCheck_Bounds","ai_label":"Siphon Life aura line of sight check"},
+ {"id":"abrams-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_melee_bull","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Abrams, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"abrams-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_melee_bull","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Abrams, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"bebop-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_melee_bebop","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Bebop, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"bebop-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_melee_bebop","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Bebop, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"dynamo-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_melee_sumo","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Dynamo, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"dynamo-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_melee_sumo","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Dynamo, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"grey-talon-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_melee_archer","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Grey Talon, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"grey-talon-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_melee_archer","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Grey Talon, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"haze-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_melee_haze","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Haze, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"haze-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_melee_haze","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Haze, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"infernus-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_melee_inferno","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Infernus, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"infernus-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_melee_inferno","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Infernus, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"ivy-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_melee_tengu","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Ivy, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"ivy-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_melee_tengu","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Ivy, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"kelvin-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_melee_kelvin","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Kelvin, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"kelvin-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_melee_kelvin","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Kelvin, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"lady-geist-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_melee_ghost","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"lady-geist-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_melee_ghost","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"lash-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_melee_lash","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Lash, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"lash-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_melee_lash","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Lash, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"mcginnis-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_melee_engineer","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"McGinnis, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"mcginnis-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_melee_engineer","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"McGinnis, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"mo-krill-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_melee_digger","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Mo & Krill, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"mo-krill-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_melee_digger","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Mo & Krill, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"paradox-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_melee_chrono","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Paradox, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"paradox-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_melee_chrono","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Paradox, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"seven-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_melee_gigawatt","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Seven, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"seven-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_melee_gigawatt","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Seven, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"shiv-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_melee_shiv","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Shiv, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"shiv-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_melee_shiv","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Shiv, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"vindicta-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_melee_hornet","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Vindicta, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"vindicta-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_melee_hornet","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Vindicta, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"viscous-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"ability_melee_viscous","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Viscous, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"viscous-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"ability_melee_viscous","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Viscous, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"warden-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_ability_melee_warden","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Warden, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"warden-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_ability_melee_warden","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Warden, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"wraith-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_melee_wraith","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Wraith, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"wraith-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_melee_wraith","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Wraith, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"yamato-weapon-m-flbackdashdodgedist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"ability_melee_yamato","section_name":"Weapon","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Yamato, Weapon: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"yamato-weapon-m-flsidedashdodgedist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"ability_melee_yamato","section_name":"Weapon","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Yamato, Weapon: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"all-heroes-melee-m-flbackdashdodgedist","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_genericperson","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"All heroes, Melee: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"all-heroes-melee-m-flsidedashdodgedist","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_genericperson","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"All heroes, Melee: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_astro","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_astro","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-bomber-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_bomber","section_name":"ability_melee_bomber","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-bomber-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_bomber","section_name":"ability_melee_bomber","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-magician-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_magician","section_name":"ability_melee_magician","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-magician-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_magician","section_name":"ability_melee_magician","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flbackdashdodgedist-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_nano","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flsidedashdodgedist-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_nano","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-shieldguy-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_shieldguy","section_name":"ability_melee_shieldguy","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-shieldguy-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_shieldguy","section_name":"ability_melee_shieldguy","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-trapper-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_trapper","section_name":"ability_melee_trapper","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-trapper-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_trapper","section_name":"ability_melee_trapper","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-vandal-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_vandal","section_name":"ability_melee_vandal","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-vandal-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_vandal","section_name":"ability_melee_vandal","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-viper-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_viper","section_name":"ability_melee_viper","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-ability-melee-viper-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_viper","section_name":"ability_melee_viper","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flbackdashdodgedist-3","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_wrecker","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flsidedashdodgedist-3","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_wrecker","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-petrifying-bola-m-flbulletradius","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":30,"new":45,"unit":"","direction":"buff","notes":"no_notes","text":"Heroes in development: Bullet radius 30 to 45"},
+ {"id":"heroes-in-development-citadel-ability-melee-cadence-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_cadence","section_name":"citadel_ability_melee_cadence","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-cadence-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_cadence","section_name":"citadel_ability_melee_cadence","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-gunslinger-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_gunslinger","section_name":"citadel_ability_melee_gunslinger","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-gunslinger-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_gunslinger","section_name":"citadel_ability_melee_gunslinger","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flbackdashdodgedist-4","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_kali","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flsidedashdodgedist-4","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_kali","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-targetdummy-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_targetdummy","section_name":"citadel_ability_melee_targetdummy","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-targetdummy-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_targetdummy","section_name":"citadel_ability_melee_targetdummy","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-thumper-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_thumper","section_name":"citadel_ability_melee_thumper","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-thumper-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_thumper","section_name":"citadel_ability_melee_thumper","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flbackdashdodgedist-5","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_tokamak","section_name":"Melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-melee-m-flsidedashdodgedist-5","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_tokamak","section_name":"Melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-yakuza-m-flbackdashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_yakuza","section_name":"citadel_ability_melee_yakuza","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Heroes in development: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"heroes-in-development-citadel-ability-melee-yakuza-m-flsidedashdodgedist","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_yakuza","section_name":"citadel_ability_melee_yakuza","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Heroes in development: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-iclipsize","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":18,"new":24,"unit":"","direction":"buff","notes":"no_notes","text":"Heroes in development: Ammo 18 to 24"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-flbulletdamage","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":11,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Heroes in development: Bullet damage 11 to 9"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-weaponinfo-m-bulletspeedcurve-m-vdomainma","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":3200,"new":16200,"unit":"","notes":"no_notes","text":"Heroes in development: Weapon info: Bullet speed curve: Domain maxs 2 3200 to 16200","ai_label":"Viper bullet speed curve domain max, point 2"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-weaponinfo-m-bulletspeedcurve-m-spline-0","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3200,"new":16200.000977,"unit":"","notes":"no_notes","text":"Heroes in development: Weapon info: Bullet speed curve: M spline 1: Y 3200 to 16200.001","ai_label":"Viper bullet speed curve point 1 speed"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-weaponinfo-m-bulletspeedcurve-m-spline-1","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3200,"new":16200.000977,"unit":"","notes":"no_notes","text":"Heroes in development: Weapon info: Bullet speed curve: M spline 2: Y 3200 to 16200.001","ai_label":"Viper bullet speed curve point 2 speed"},
+ {"id":"other-abilities-ability-melee-butcher-m-flbackdashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_melee_butcher","section_name":"ability_melee_butcher","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Other abilities: Back dash dodge dist none to 55","ai_label":"Back dash dodge distance"},
+ {"id":"other-abilities-ability-melee-butcher-m-flsidedashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_melee_butcher","section_name":"ability_melee_butcher","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Other abilities: Side dash dodge dist none to 50","ai_label":"Side dash dodge distance"},
+ {"id":"other-abilities-citadel-ability-melee-architect-m-flbackdashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_architect","section_name":"citadel_ability_melee_architect","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Other abilities: Back dash dodge dist none to 55"},
+ {"id":"other-abilities-citadel-ability-melee-architect-m-flsidedashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_architect","section_name":"citadel_ability_melee_architect","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Other abilities: Side dash dodge dist none to 50"},
+ {"id":"other-abilities-citadel-ability-melee-butcher-m-flbackdashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_butcher","section_name":"citadel_ability_melee_butcher","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Other abilities: Back dash dodge dist none to 55"},
+ {"id":"other-abilities-citadel-ability-melee-butcher-m-flsidedashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_butcher","section_name":"citadel_ability_melee_butcher","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Other abilities: Side dash dodge dist none to 50"},
+ {"id":"other-abilities-citadel-hold-melee-m-flbackdashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_hold_melee","section_name":"citadel_hold_melee","stat":"struct:m_flBackDashDodgeDist","label":"Back dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":55,"unit":"","notes":"no_notes","text":"Other abilities: Back dash dodge dist none to 55"},
+ {"id":"other-abilities-citadel-hold-melee-m-flsidedashdodgedist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_hold_melee","section_name":"citadel_hold_melee","stat":"struct:m_flSideDashDodgeDist","label":"Side dash dodge dist","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"no_notes","text":"Other abilities: Side dash dodge dist none to 50"},
+ {"id":"viper-in-development-m-mapstandardlevelupupgrades-modifier-value-base-health-from-level","group":"general","entity":"hero_viper","entity_name":"Viper (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base health from level","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":30,"unit":"","trend":"down","notes":"no_notes","text":"Viper (in development): Standard level up upgrades: Modifier value base health from level 35 to 30"}
+ ]
+}

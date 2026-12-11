@@ -1,0 +1,63 @@
+{
+ "schema": 2,
+ "id": "2024-10-24-5304",
+ "build": 5304,
+ "previous_build": 5303,
+ "date": "2024-10-24",
+ "time": "2024-10-25T04:36:41Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "416f56a1f25bf71571fe3242113da2ac0f1ef835",
+  "previous_commit": "5fc7c126a5503157827ac7d62962acaf9f4bd440",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5fc7c126a550...416f56a1f25b"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_weapon_viper_set": {
+   "name": "citadel_weapon_viper_set",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 3,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 5,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-iclipsize","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":16,"new":18,"unit":"","direction":"buff","notes":"no_notes","text":"Heroes in development: Ammo 16 to 18"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-fldamagefalloffendrange","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":1000,"new":1300,"unit":"","notes":"no_notes","text":"Heroes in development: Falloff end range 1000 to 1300"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-fldamagefalloffstartrange","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":400,"new":500,"unit":"","notes":"no_notes","text":"Heroes in development: Falloff start range 400 to 500"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-flcritbonusend","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_flCritBonusEnd","label":"Headshot multiplier (far)","kind":"changed","layer":"value","old":1.2,"new":1.9,"unit":"x","direction":"buff","notes":"no_notes","text":"Heroes in development: Headshot multiplier (far) 1.2x to 1.9x"},
+ {"id":"heroes-in-development-citadel-weapon-viper-set-m-flcritbonusstart","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_weapon_viper_set","section_name":"citadel_weapon_viper_set","stat":"weapon:m_flCritBonusStart","label":"Headshot multiplier (near)","kind":"changed","layer":"value","old":1.2,"new":1.9,"unit":"x","direction":"buff","notes":"no_notes","text":"Heroes in development: Headshot multiplier (near) 1.2x to 1.9x"}
+ ]
+}

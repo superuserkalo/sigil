@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2026-10-31-6836",
+ "build": 6836,
+ "previous_build": 6835,
+ "date": "2026-10-31",
+ "time": "2026-10-31T14:01:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "054a283124561dedd79df03fe82fcf5d99806680",
+  "previous_commit": "39850583a3cf92559ef285211be91a29467e5172",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/39850583a3cf...054a28312456"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 6,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 6,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2edab068535e5096f6def33ad248890c2e5bcfe58ec9ee571ae37afa4a9bda5f",
+  "generated": "2026-12-11T04:30:47Z",
+  "count": 6
+ },
+ "changes": [
+ {"id":"halloween-candy-pickup-map-object-m-ecollectionmethod","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_eCollectionMethod","label":"Collection method","raw_label":true,"kind":"changed","layer":"mechanic","new":"VacuumTrigger","unit":"","notes":"no_notes","text":"Halloween candy pickup (map object): Collection method none to VacuumTrigger","ai_label":"How Halloween candy gets collected"},
+ {"id":"halloween-candy-pickup-map-object-m-flinitialvacuumsidespeed","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_flInitialVacuumSideSpeed","label":"Initial vacuum side speed","raw_label":true,"kind":"changed","layer":"mechanic","new":"200.0, 200.0","unit":"","notes":"no_notes","text":"Halloween candy pickup (map object): Initial vacuum side speed none to 200.0, 200.0","ai_label":"Halloween candy initial sideways vacuum speed"},
+ {"id":"halloween-candy-pickup-map-object-m-flinitialvacuumupspeed","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_flInitialVacuumUpSpeed","label":"Initial vacuum up speed","raw_label":true,"kind":"changed","layer":"mechanic","new":"100.0, 100.0","unit":"","notes":"no_notes","text":"Halloween candy pickup (map object): Initial vacuum up speed none to 100.0, 100.0","ai_label":"Halloween candy initial upward vacuum speed"},
+ {"id":"halloween-candy-pickup-map-object-m-flpickupradius-m-flbase","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flBase","label":"Pickup radius: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":138,"unit":"","trend":"up","notes":"no_notes","text":"Halloween candy pickup (map object): Pickup radius: Base 50 to 138","ai_label":"Halloween candy pickup radius (base)"},
+ {"id":"halloween-candy-pickup-map-object-m-vacuuminitialvelspeedcurve","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_VacuumInitialVelSpeedCurve","label":"Vacuum initial vel speed curve","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Halloween candy pickup (map object): Vacuum initial vel speed curve none to block of 4 values","ai_label":"Halloween candy initial vacuum velocity speed curve"},
+ {"id":"halloween-candy-pickup-map-object-m-vacuumtoplayerspeedcurve","group":"general","entity":"misc-halloween_candy_pickup","entity_name":"Halloween candy pickup (map object)","section":"base","section_name":"","stat":"struct:m_VacuumToPlayerSpeedCurve","label":"Vacuum to player speed curve","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Halloween candy pickup (map object): Vacuum to player speed curve none to block of 4 values","ai_label":"Halloween candy vacuum speed curve toward player"}
+ ]
+}

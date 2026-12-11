@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-19-5176",
  "build": 5176,
  "previous_build": 5172,
@@ -11,10 +11,70 @@
   "previous_commit": "f8b524676b845b3aa845aa1abf2340a3fc93514b",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f8b524676b84...ec4c06a0794c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "upgrade_veil_walker": {
+   "name": "Veil Walker",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "veil-walker",
+   "icon": "/img/items/upgrade_veil_walker.webp"
+  }
+ },
+ "abilities": {
+  "ability_burrow": {
+   "name": "Burrow",
+   "hero": "hero_krill",
+   "slot": 2,
+   "icon": "/img/abilities/ability_burrow.webp"
+  },
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 4,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -22,10 +82,55 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 1
+  "heroes": 2,
+  "items": 1,
+  "values": 1,
+  "mechanic": 2,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "615b2ca2ffdb8c25e80677e7e37c886e4e0d8a524b168710982643e29747db9a",
+  "generated": "2026-12-11T04:35:10Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b8e5efada7d5fa03c2ba3b2c89777bb96e06a8e2347b4775dee6f80267a993cc",
+  "generated": "2026-12-11T04:41:18Z",
+  "headline": "Vindicta's vertical flight speed reworked; Veil Walker fire rate bonus cut from 30% to 20%",
+  "summary": "Vindicta's vertical flight speed moves from a fixed 320 target to a 1 percent modifier, which changes how her vertical movement scales. The Veil Walker item's Fire Rate bonus drops from 30% to 20%, a clear nerf for anyone building it. No Valve notes accompany this update.",
+  "game_wide": "No game-wide changes apply in this update; the effects are limited to Vindicta's flight and the Veil Walker item.",
+  "heroes": [
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 755,
+   "output": 1524
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"veil-walker-bonusfirerate","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":30,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Veil Walker: Fire Rate 30% to 20%"}
+ {"id":"mo-krill-burrow-m-bendchannelstartsequenceonchannelcomplete","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_bEndChannelStartSequenceOnChannelComplete","label":"End channel start sequence on channel complete","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Mo & Krill, Burrow: End channel start sequence on channel complete no to none"},
+ {"id":"vindicta-flight-m-flverticalmovespeedpercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_flVerticalMoveSpeedPercent","label":"Vertical move speed percent","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Vindicta, Flight: Vertical move speed percent none to 1","ai_label":"Vindicta flight vertical move speed percent"},
+ {"id":"vindicta-flight-m-flverticalmovespeedtarget","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_flVerticalMoveSpeedTarget","label":"Vertical move speed target","raw_label":true,"kind":"changed","layer":"mechanic","old":320,"unit":"","notes":"no_notes","text":"Vindicta, Flight: Vertical move speed target 320 to none","ai_label":"Vindicta flight vertical move speed target"},
+ {"id":"veil-walker-bonusfirerate","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":30,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Veil Walker: Fire Rate 30% to 20%"}
  ]
 }

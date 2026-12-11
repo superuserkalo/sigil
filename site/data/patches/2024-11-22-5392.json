@@ -1,0 +1,67 @@
+{
+ "schema": 2,
+ "id": "2024-11-22-5392",
+ "build": 5392,
+ "previous_build": 5391,
+ "date": "2024-11-22",
+ "time": "2024-11-23T05:59:46Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ffd423c22021f14b7f6803c73c23d489e9a76646",
+  "previous_commit": "94de1d7c52fef59b2e4238d8e436cb5485ddb274",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/94de1d7c52fe...ffd423c22021"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 7,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 7,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2ae1576ac748612fe1d9045b15eed3cbd5d07410dcaee03a95a6e6b32e9f2362",
+  "generated": "2026-12-11T04:34:31Z",
+  "count": 7
+ },
+ "changes": [
+ {"id":"in-enemy-base-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_citadel_in_enemy_base","entity_name":"In enemy base (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"In enemy base (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the in-enemy-base modifier"},
+ {"id":"in-friendly-base-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_citadel_in_friendly_base","entity_name":"In friendly base (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"In friendly base (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the in-friendly-base modifier"},
+ {"id":"in-mid-boss-temple-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_citadel_in_mid_boss_temple","entity_name":"In mid boss temple (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"In mid boss temple (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the in mid boss temple modifier"},
+ {"id":"in-shoptunnel-amber-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_citadel_in_shoptunnel_amber","entity_name":"In shoptunnel amber (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"In shoptunnel amber (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the in shoptunnel amber modifier"},
+ {"id":"in-shoptunnel-sapphire-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_citadel_in_shoptunnel_sapphire","entity_name":"In shoptunnel sapphire (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"In shoptunnel sapphire (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the in shoptunnel sapphire modifier"},
+ {"id":"inside-interior-medium-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_inside_interior_medium","entity_name":"Inside interior medium (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Inside interior medium (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the inside interior medium modifier"},
+ {"id":"inside-interior-small-modifier-m-edebufftype","group":"general","entity":"modifiers-modifier_inside_interior_small","entity_name":"Inside interior small (modifier)","section":"base","section_name":"","stat":"struct:m_eDebuffType","label":"Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Inside interior small (modifier): Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Debuff type for the inside interior small modifier"}
+ ]
+}

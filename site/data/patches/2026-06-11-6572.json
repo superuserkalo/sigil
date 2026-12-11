@@ -1,128 +1,834 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-06-11-6572",
  "build": 6572,
- "previous_build": 6547,
+ "previous_build": 6563,
  "date": "2026-06-11",
  "time": "2026-06-12T01:02:53Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "a4f9d37f567cd145ffe6d963f49414e6451d6723",
-  "previous_commit": "c89cb4dab62ee238c27945987a94c8560618ebd0",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c89cb4dab62e...a4f9d37f567c"
+  "previous_commit": "e02ab965c86a39e44abf51b5fec65ee1d7c356aa",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e02ab965c86a...a4f9d37f567c"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 06-11-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1835236783562074",
   "posted": "2026-06-12T00:59:18Z",
   "gid": "1835236783562074"
  },
+ "notes": {
+  "title": "Minor Update - 06-11-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1835236783562074",
+  "posted": "2026-06-12T00:59:18Z",
+  "gid": "1835236783562074",
+  "lines": [
+   "Urn give up time reduced from 75s to 60s",
+   "Urn bounty reduced by 10% (unreduced for trailing team)",
+   "Breakables health permanent bonus reduced from 15/25/35 to 15/20/30 for level 1/2/3",
+   "Kill comeback bounty values increased by 8%",
+   "Street Brawl: All ability and item range/radius values are reduced by 10%",
+   "Opening Rounds: Conditional Weapon Damage bonus reduced from 30% to 25%",
+   "Opening Rounds: Spirit Power increased from +4 to +7",
+   "Arcane Surge: Fixed various cases with the bonuses not working",
+   "Apollo: Disengaging Sigil velocity increased by 50%",
+   "Apollo: Disengaging Sigil velocity's vertical:horizontal ratio changed from 1.5:1 to 1:1",
+   "Apollo: Disengaging Sigil now allows input to alter the direction apollo launches himself (A/D biases to the left/right and W/S affect how much backwards motion is applied",
+   "Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"",
+   "Apollo: Disengaging Sigil T2 changed from \"Gain +30% Fire Rate and +50% Bullet Speed for 10s\" to \"On Player Hit: +1 Stamina restored and resets Air Jump/Dash limit\"",
+   "Apollo: Disengaging Sigil T3 changed from \"On Player Hit: +2 stamina restored and reset Air Jump/Dash limit\" to \"Recast within 4s\"",
+   "Apollo: Flawless Advance now allows Apollo to parry during it",
+   "Bebop: Exploding Uppercut T3 increased from +17% Missing Health to +18%",
+   "Bebop: Fixed Sticky Bomb T3 duration ending once the bomb went off rather than the 5s duration",
+   "Bebop: Sticky Bomb T3 changed from \"On Cast: +5m Move Speed and +20% Fire Rate for 5s\" to \"On Cast: +5m Move Speed and +25% Debuff Resistance for 6s\" (applies retroactively)",
+   "Calico: Gloom Bombs melee resist debuff now stacks additively",
+   "Calico: Gloom Bombs T2 increased from -5% Melee Resist for 5s to -6% for 6s",
+   "Calico: Gloom Bombs melee resist now applies on impact rather than explosion",
+   "Calico: Return to Shadows damage increased from 140 to 150",
+   "Calico: Return to Shadows T2 damage increased from +65 to +75",
+   "Calico: Return to Shadows T3 heal increased from 350 to 450",
+   "Doorman: Call Bell explosion damage spirit scaling reduced from 1.3 to 1.2",
+   "Doorman: Call Bell T3 spirit scaling reduced from 0.4 to 0.35",
+   "Graves: Jar of Dead collection rate reduced by 20% (takes longer to gain a charge)",
+   "Graves: Jar of Dead damage reduced from 17+0.27 to 16+0.25",
+   "Graves: Jar of Dead bounty increased from 5+0.25/boon to 7+0.5/boon",
+   "Graves: Grasping Hands T3 Immobilize duration reduced from +1s to +0.75s",
+   "Grey Talon: Gun cycle time increased from 0.5775 to 0.6 (~4% DPS nerf)",
+   "Grey Talon: Bullet damage growth reduced from +1.0 to +0.85",
+   "Grey Talon: Rain of Arrows cooldown increased from 22s to 23s",
+   "Grey Talon: Rain of Arrows T2 reduced from -13s Cooldown to -12s",
+   "Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet",
+   "Holliday: Powder Keg various improvements to the launch angles, velocities and feel of casting",
+   "Holliday: Powder Keg now starts with 2 charges",
+   "Holliday: Powder Keg Charge Time increased from 3.5s to 7s",
+   "Holliday: Powder Keg spirit scaling reduced from 1.6 to 1.4",
+   "Holliday: Powder Keg T2 changed from \"+58 Damage\" to \"+1 Charge\"",
+   "Holliday: Powder Keg T3 changed from \"+2 Charges and +0.4s Displacement\" to \"+100 Damage, +0.5 Spirit Scaling and -5s Charge Time\"",
+   "Holliday: Fixed various issues with placing bounce pad on elevated areas",
+   "Holliday: Bounce Pad landing radius reduced from 12m to 9m",
+   "Holliday: Bounce Pad T3 changed from \"+68 Stomp Damage and Improved Spirit Scaling\" to \"+0.7s Stomp Stun\" (only triggers from Holliday)",
+   "Infernus: Fixed Afterburn Max duration refreshing not properly accounting for both Debuff Resist and +Ability Duration",
+   "Infernus: Fixed Concussive Combustion cooldown not updating when getting the T2 or other CD reducing items when the ability is on cooldown",
+   "Ivy: Fixed a bug where Stone Form could sometimes do significantly more damage than intended",
+   "McGinnis: Mini Turret DPS rescaled from 30+0.39 to 24+0.42 (break even at 200 spirit power)",
+   "McGinnis: Mini Turrets T3 Fire Rate reduced from +30% to +25%",
+   "McGinnis: Fixed some rare cases where Heavy Barrage would stop working",
+   "McGinnis: Heavy Barrage DPS reduced from 22.5 to 21",
+   "Paige: Rallying Charge distance for max amp reduced from 350m to 250m",
+   "Paige: Rallying Charge T2 increased from -30s Cooldown to -50s",
+   "Paige: Plot Armor barrier spirit scaling increased from 1.3 to 1.5",
+   "Paige: Plot Armor T3 barrier spirit scaling increased from +0.3 to +0.5",
+   "Pocket: Bullet damage growth reduced from +0.2 to +0.16",
+   "Pocket: Flying Cloak T3 reduced from -13s Cooldown to -12s",
+   "Pocket: Affliction now does half damage on objectives",
+   "Seven: Bullet damage growth reduced from 0.337 to 0.24",
+   "Seven: Power Surge T3 reduced from +12s Duration to +10s",
+   "Seven: Storm Cloud now hits breakables",
+   "Shiv: Killing Blow now has +30% more cooldown whenever it does not impact a player",
+   "Silver: Lycan Curse cooldown increased from 40s to 70s",
+   "Silver: Lycan Curse T3 no longer heals",
+   "Viscous: Puddle Punch T2 increased from +40% Lifesteal to +60%",
+   "Viscous: Goo Ball T2 now also increases Bullet and Spirit Resist by +10%",
+   "Victor: Aura of Suffering radius reduced from 9m to 8m",
+   "Victor: Aura of Suffering T3 now also increases radius by +1m",
+   "Victor: Fixed some client performance issues when using Aura of Suffering",
+   "Victor: Shocking Reanimation cooldown increased from 230s to 240s",
+   "Victor: Shocking Reanimation T3 reduced from -120s Cooldown to -110s",
+   "Victor: Shocking Reanimation T3 increased from +150 Damage to +175",
+   "Vindicta: Assassinate Max Bonus Damage spirit scaling increased from 1.7 to 2.0",
+   "Warden: Bullet falloff reduced from 20m->58m to 18m->47m",
+   "Warden: Alchemical Flask spirit scaling reduced from 0.73 to 0.63",
+   "Warden: Alchemical Flask T2 reduced from +40 Damage to +35",
+   "Warden: Alchemical Flask T2 increased from -20% Weapon Damage to -25%",
+   "Warden: Willpower spirit scaling increased from +0.5 to +0.8",
+   "Warden: Binding Word T3 reduced from -18s Cooldown to -14s",
+   "Warden: Last Stand lifesteal increased from 65% to 75%",
+   "Warden: Last Stand T2 increased from -30s Cooldown to -35s",
+   "Warden: Last Stand T3 increased from +3s Duration to +4s"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_fencer",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_nano",
+   "hero_viscous"
+  ],
+  "nerfed": [
+   "hero_astro",
+   "hero_doorman",
+   "hero_forge",
+   "hero_gigawatt",
+   "hero_necro",
+   "hero_orion",
+   "hero_shiv",
+   "hero_synth",
+   "hero_werewolf"
+  ],
+  "adjusted": [
+   "hero_frank",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "upgrade_pristine_emblem": {
+   "name": "Opening Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "opening-rounds",
+   "icon": "/img/items/upgrade_pristine_emblem.webp"
+  }
+ },
+ "abilities": {
+  "ability_afterburn": {
+   "name": "Afterburn",
+   "hero": "hero_inferno",
+   "slot": 3,
+   "icon": "/img/abilities/ability_afterburn.webp"
+  },
+  "ability_bookworm_knightbarrier": {
+   "name": "Plot Armor",
+   "hero": "hero_bookworm",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bookworm_knightbarrier.webp"
+  },
+  "ability_bookworm_knightcharge": {
+   "name": "Rallying Charge",
+   "hero": "hero_bookworm",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bookworm_knightcharge.webp"
+  },
+  "ability_bounce_pad": {
+   "name": "Bounce Pad",
+   "hero": "hero_astro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bounce_pad.webp"
+  },
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_fencer_throwblade": {
+   "name": "Disengaging Sigil",
+   "hero": "hero_fencer",
+   "slot": 1,
+   "icon": "/img/abilities/ability_fencer_throwblade.webp"
+  },
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_necro_zombiewall": {
+   "name": "Grasping Hands",
+   "hero": "hero_necro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_necro_zombiewall.webp"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "ability_power_surge": {
+   "name": "Power Surge",
+   "hero": "hero_gigawatt",
+   "slot": 3,
+   "icon": "/img/abilities/ability_power_surge.webp"
+  },
+  "ability_viper_debuffdagger": {
+   "name": "Screwjab Dagger",
+   "hero": "hero_viper",
+   "slot": 1,
+   "icon": "/img/abilities/ability_viper_debuffdagger.webp"
+  },
+  "ability_warden_crowd_control": {
+   "name": "Alchemical Flask",
+   "hero": "hero_warden",
+   "slot": 1,
+   "icon": "/img/abilities/ability_warden_crowd_control.webp"
+  },
+  "ability_warden_high_alert": {
+   "name": "Willpower",
+   "hero": "hero_warden",
+   "slot": 2,
+   "icon": "/img/abilities/ability_warden_high_alert.webp"
+  },
+  "ability_warden_lock_down": {
+   "name": "Binding Word",
+   "hero": "hero_warden",
+   "slot": 3,
+   "icon": "/img/abilities/ability_warden_lock_down.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "ability_werewolf_transformation": {
+   "name": "Lycan Curse",
+   "hero": "hero_werewolf",
+   "slot": 4,
+   "icon": "/img/abilities/ability_werewolf_transformation.webp"
+  },
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  },
+  "citadel_ability_jump": {
+   "name": "Jump"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "citadel_weapon_archer_set": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/citadel_weapon_archer_set.webp"
+  },
+  "citadel_weapon_warden_set": {
+   "name": "Weapon",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_weapon_warden_set.webp"
+  },
+  "synth_affliction": {
+   "name": "Affliction",
+   "hero": "hero_synth",
+   "slot": 4,
+   "icon": "/img/abilities/synth_affliction.webp"
+  },
+  "synth_plasma_flux": {
+   "name": "Flying Cloak",
+   "hero": "hero_synth",
+   "slot": 2,
+   "icon": "/img/abilities/synth_plasma_flux.webp"
+  },
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  },
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
  "counts": {
-  "changes": 93,
+  "changes": 139,
   "buffs": 17,
   "nerfs": 31,
-  "added": 0,
-  "removed": 0,
-  "in_notes": 90,
+  "added": 5,
+  "removed": 1,
+  "in_notes": 117,
   "not_in_notes": 0,
-  "unmatched": 3,
-  "heroes": 17,
-  "items": 1
+  "unmatched": 11,
+  "heroes": 19,
+  "items": 1,
+  "values": 92,
+  "mechanic": 36,
+  "internal": 11,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0fad26b21be7aa3dc14745b6594b866500a1eb2ad9aa9864febbe4db92f12058",
+  "generated": "2026-12-11T04:31:37Z",
+  "count": 35
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8f3f05c6042b1eb078e4e9610014fc50c63c803f795ef3da12261a88a0d4251f",
+  "generated": "2026-12-11T04:43:24Z",
+  "headline": "Faster urn, Apollo Sigil rework, Silver and Holliday nerfed, Calico and Viscous buffed",
+  "summary": "The urn now resolves faster and pays less, which shifts the pace of objective play. Apollo gets a substantial rework that makes his Sigil faster, steerable and more useful, while Silver's Lycan Curse cooldown jump and Holliday's slower Powder Keg are the clearest hard nerfs. Several heroes, including Calico, Paige and Viscous, pick up notable buffs.",
+  "game_wide": "The urn gives up sooner and pays less unless the team is trailing, breakable health bonuses drop at levels 2 and 3, Street Brawl ability ranges shrink 10%, and Opening Rounds conditional weapon damage falls from 30% to 25%, with comeback bounties going up.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Jar of Dead collects 20% slower, damage goes from 17+0.27 to 16+0.25, and cost rises from 100 to 120. Bounty bump partly offsets."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Gun cycle slows from 0.5775 to 0.6, bullet growth drops from 1.001 to 0.85, and Rain of Arrows cooldown rises from 22s to 23s."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Killing Blow gains a 30% cooldown penalty when it fails to hit a player. Punishes whiffed executes."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Lycan Curse cooldown rises from 40s to 70s and T3 no longer heals. Ability is used far less often and loses its sustain."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Call Bell explosion spirit scaling drops from 1.3 to 1.2 and T3 scaling from 0.4 to 0.35. Less payoff from spirit builds."
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Assassinate max bonus damage spirit scaling rises from 1.7 to 2. Better payoff for spirit-heavy builds."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 6753,
+   "output": 5334
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bebop",
+   "hero_hornet"
+  ],
+  "nerfed": [
+   "hero_doorman",
+   "hero_gigawatt",
+   "hero_orion",
+   "hero_synth",
+   "hero_werewolf"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_bookworm",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_inferno",
+   "hero_nano",
+   "hero_necro",
+   "hero_shiv",
+   "hero_viscous",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-disengaging-sigil-jumpvelocityhidden","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"prop:JumpVelocityHidden","label":"Jump velocity hidden","kind":"changed","old":10.5,"new":16,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity increased by 50%","text":"Apollo, Disengaging Sigil: Jump velocity hidden 10.5 to 16"},
- {"id":"apollo-disengaging-sigil-sigilheight","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"prop:SigilHeight","label":"Sigil height","kind":"changed","old":15,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity increased by 50%","text":"Apollo, Disengaging Sigil: Sigil height 15 to none"},
- {"id":"apollo-disengaging-sigil-1-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BuffDuration","label":"Buff Duration","tier":1,"kind":"changed","new":8,"unit":"s","notes":"in_notes","note":"Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"","text":"Apollo, Disengaging Sigil: Buff Duration (upgrade 1) none to 8s"},
- {"id":"apollo-disengaging-sigil-1-bonusbulletspeedpercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BonusBulletSpeedPercent","label":"Bullet Velocity","tier":1,"kind":"changed","new":25,"unit":"%","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity increased by 50%","text":"Apollo, Disengaging Sigil: Bullet Velocity (upgrade 1) none to 25%"},
- {"id":"apollo-disengaging-sigil-1-damage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":30,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"","text":"Apollo, Disengaging Sigil: Damage (upgrade 1) 30 to none"},
- {"id":"apollo-disengaging-sigil-1-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BonusFireRate","label":"Fire Rate","tier":1,"kind":"changed","new":25,"unit":"%","notes":"in_notes","note":"Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"","text":"Apollo, Disengaging Sigil: Fire Rate (upgrade 1) none to 25%"},
- {"id":"apollo-disengaging-sigil-2-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BuffDuration","label":"Buff Duration","tier":2,"kind":"changed","old":10,"unit":"s","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 changed from \"Gain +30% Fire Rate and +50% Bullet Speed for 10s\" to \"On Player Hit: +1 Stamina restored and resets Air Jump/Dash limit\"","text":"Apollo, Disengaging Sigil: Buff Duration (upgrade 2) 10s to none"},
- {"id":"apollo-disengaging-sigil-2-bonusbulletspeedpercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusBulletSpeedPercent","label":"Bullet Velocity","tier":2,"kind":"changed","old":50,"unit":"%","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity increased by 50%","text":"Apollo, Disengaging Sigil: Bullet Velocity (upgrade 2) 50% to none"},
- {"id":"apollo-disengaging-sigil-2-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusFireRate","label":"Fire Rate","tier":2,"kind":"changed","old":30,"unit":"%","notes":"in_notes","note":"Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"","text":"Apollo, Disengaging Sigil: Fire Rate (upgrade 2) 30% to none"},
- {"id":"apollo-disengaging-sigil-2-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:ResetsAirLimit","label":"Reset Air Limit","tier":2,"kind":"changed","new":1,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity's vertical:horizontal ratio changed from 1.5:1 to 1:1","text":"Apollo, Disengaging Sigil: Reset Air Limit (upgrade 2) none to 1"},
- {"id":"apollo-disengaging-sigil-2-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:StaminaToRestore","label":"Stamina Restored","tier":2,"kind":"changed","new":1,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity's vertical:horizontal ratio changed from 1.5:1 to 1:1","text":"Apollo, Disengaging Sigil: Stamina Restored (upgrade 2) none to 1"},
- {"id":"apollo-disengaging-sigil-3-recasttime","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:RecastTime","label":"Recast time","tier":3,"kind":"changed","new":4,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil T3 changed from \"On Player Hit: +2 stamina restored and reset Air Jump/Dash limit\" to \"Recast within 4s\"","text":"Apollo, Disengaging Sigil: Recast time (upgrade 3) none to 4"},
- {"id":"apollo-disengaging-sigil-3-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:ResetsAirLimit","label":"Reset Air Limit","tier":3,"kind":"changed","old":1,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 changed from \"Gain +30% Fire Rate and +50% Bullet Speed for 10s\" to \"On Player Hit: +1 Stamina restored and resets Air Jump/Dash limit\"","text":"Apollo, Disengaging Sigil: Reset Air Limit (upgrade 3) 1 to none"},
- {"id":"apollo-disengaging-sigil-3-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:StaminaToRestore","label":"Stamina Restored","tier":3,"kind":"changed","old":2,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 changed from \"Gain +30% Fire Rate and +50% Bullet Speed for 10s\" to \"On Player Hit: +1 Stamina restored and resets Air Jump/Dash limit\"","text":"Apollo, Disengaging Sigil: Stamina Restored (upgrade 3) 2 to none"},
- {"id":"bebop-sticky-bomb-3-statusresistancepercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:StatusResistancePercent","label":"Debuff Resist","tier":3,"kind":"changed","new":25,"unit":"%","notes":"in_notes","note":"Bebop: Fixed Sticky Bomb T3 duration ending once the bomb went off rather than the 5s duration","text":"Bebop, Sticky Bomb: Debuff Resist (upgrade 3) none to 25%"},
- {"id":"bebop-sticky-bomb-3-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"kind":"changed","old":20,"unit":"%","notes":"in_notes","note":"Bebop: Fixed Sticky Bomb T3 duration ending once the bomb went off rather than the 5s duration","text":"Bebop, Sticky Bomb: Fire Rate (upgrade 3) 20% to none"},
- {"id":"bebop-sticky-bomb-3-movementspeedbonusduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:MovementSpeedBonusDuration","label":"Move Speed Duration","tier":3,"kind":"changed","old":5,"new":6,"unit":"s","direction":"buff","notes":"in_notes","note":"Bebop: Fixed Sticky Bomb T3 duration ending once the bomb went off rather than the 5s duration","text":"Bebop, Sticky Bomb: Move Speed Duration (upgrade 3) 5s to 6s"},
- {"id":"bebop-exploding-uppercut-3-missinghpheal","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:3:MissingHPHeal","label":"Missing HP Heal","tier":3,"kind":"changed","old":17,"new":18,"unit":"%","direction":"buff","notes":"in_notes","note":"Bebop: Exploding Uppercut T3 increased from +17% Missing Health to +18%","text":"Bebop, Exploding Uppercut: Missing HP Heal (upgrade 3) 17% to 18%"},
- {"id":"calico-gloom-bombs-2-meleeresistreduction","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":-5,"new":-6,"unit":"%","direction":"nerf","notes":"in_notes","note":"Calico: Gloom Bombs melee resist debuff now stacks additively","text":"Calico, Gloom Bombs: Melee Resist (upgrade 2) -5% to -6%"},
- {"id":"calico-gloom-bombs-2-meleeresistreductionduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReductionDuration","label":"Melee Resist Reduction Duration","tier":2,"kind":"changed","old":5,"new":6,"unit":"s","notes":"in_notes","note":"Calico: Gloom Bombs melee resist debuff now stacks additively","text":"Calico, Gloom Bombs: Melee Resist Reduction Duration (upgrade 2) 5s to 6s"},
- {"id":"calico-return-to-shadows-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:Damage","label":"Damage","kind":"changed","old":140,"new":150,"unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows damage increased from 140 to 150","text":"Calico, Return to Shadows: Damage 140 to 150"},
- {"id":"calico-return-to-shadows-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":65,"new":75,"unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows damage increased from 140 to 150","text":"Calico, Return to Shadows: Damage (upgrade 2) 65 to 75"},
- {"id":"calico-return-to-shadows-3-healamount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:3:HealAmount","label":"Heal Amount","tier":3,"kind":"changed","old":350,"new":450,"unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows T3 heal increased from 350 to 450","text":"Calico, Return to Shadows: Heal Amount (upgrade 3) 350 to 450"},
- {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","old":17,"new":16,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 17+0.27 to 16+0.25","text":"Graves, Jar of Dead: Damage 17 to 16"},
- {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.27,"new":0.25,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 17+0.27 to 16+0.25","text":"Graves, Jar of Dead: Damage spirit scaling 0.27 to 0.25"},
- {"id":"graves-jar-of-dead-resourcecost","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:ResourceCost","label":"Resource cost","kind":"changed","old":100,"new":120,"unit":"","direction":"nerf","notes":"unmatched","text":"Graves, Jar of Dead: Resource cost 100 to 120"},
- {"id":"graves-jar-of-dead-skullkillgold","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:SkullKillGold","label":"Skull kill gold","kind":"changed","old":5,"new":7,"unit":"","notes":"in_notes","note":"Graves: Jar of Dead bounty increased from 5+0.25/boon to 7+0.5/boon","text":"Graves, Jar of Dead: Skull kill gold 5 to 7"},
- {"id":"graves-jar-of-dead-skullkillgold-elevelupboons","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:SkullKillGold:ELevelUpBoons","label":"Skull kill gold scaling with e level up boons","kind":"changed","old":0.25,"new":0.5,"unit":"","direction":"buff","notes":"in_notes","note":"Graves: Jar of Dead bounty increased from 5+0.25/boon to 7+0.5/boon","text":"Graves, Jar of Dead: Skull kill gold scaling with e level up boons 0.25 to 0.5"},
- {"id":"graves-grasping-hands-3-immobilizeduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:ImmobilizeDuration","label":"Immobilize Duration","tier":3,"kind":"changed","old":1,"new":0.75,"unit":"s","direction":"nerf","notes":"in_notes","note":"Graves: Grasping Hands T3 Immobilize duration reduced from +1s to +0.75s","text":"Graves, Grasping Hands: Immobilize Duration (upgrade 3) 1s to 0.75s"},
- {"id":"grey-talon-rain-of-arrows-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":23,"unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Rain of Arrows cooldown increased from 22s to 23s","text":"Grey Talon, Rain of Arrows: Cooldown 22s to 23s"},
- {"id":"grey-talon-rain-of-arrows-2-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-13,"new":-12,"unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Rain of Arrows cooldown increased from 22s to 23s","text":"Grey Talon, Rain of Arrows: Cooldown (upgrade 2) -13s to -12s"},
- {"id":"grey-talon-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.001,"new":0.85,"unit":"","direction":"nerf","notes":"in_notes","note":"Grey Talon: Gun cycle time increased from 0.5775 to 0.6 (~4% DPS nerf)","text":"Grey Talon: Bullet damage per boon 1.001 to 0.85"},
- {"id":"grey-talon-weapon-m-flcycletime","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","old":0.5775,"new":0.6,"unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Gun cycle time increased from 0.5775 to 0.6 (~4% DPS nerf)","text":"Grey Talon, Weapon: Time between shots 0.5775s to 0.6s"},
- {"id":"holliday-bounce-pad-radius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"prop:Radius","label":"Radius","kind":"changed","old":12,"new":9,"unit":"m","direction":"nerf","notes":"in_notes","note":"Holliday: Fixed various issues with placing bounce pad on elevated areas","text":"Holliday, Bounce Pad: Radius 12m to 9m"},
- {"id":"holliday-bounce-pad-3-stompstunduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompStunDuration","label":"Duration","tier":3,"kind":"changed","new":0.7,"unit":"s","notes":"in_notes","note":"Holliday: Bounce Pad T3 changed from \"+68 Stomp Damage and Improved Spirit Scaling\" to \"+0.7s Stomp Stun\" (only triggers from Holliday)","text":"Holliday, Bounce Pad: Duration (upgrade 3) none to 0.7s"},
- {"id":"holliday-bounce-pad-3-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage","label":"Stomp Damage","tier":3,"kind":"changed","old":67.5,"unit":"","notes":"in_notes","note":"Holliday: Bounce Pad T3 changed from \"+68 Stomp Damage and Improved Spirit Scaling\" to \"+0.7s Stomp Stun\" (only triggers from Holliday)","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 3) 67.5 to none"},
- {"id":"holliday-bounce-pad-3-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":3,"kind":"changed","old":0.32178,"unit":"","notes":"in_notes","note":"Holliday: Bounce Pad T3 changed from \"+68 Stomp Damage and Improved Spirit Scaling\" to \"+0.7s Stomp Stun\" (only triggers from Holliday)","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling (upgrade 3) 0.3218 to none"},
- {"id":"holliday-powder-keg-armtime","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:ArmTime","label":"Arm Time","kind":"changed","old":0.5,"new":0.1,"unit":"s","notes":"unmatched","text":"Holliday, Powder Keg: Arm Time 0.5s to 0.1s"},
- {"id":"holliday-powder-keg-barrelheavymeleeforceforward","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelHeavyMeleeForceForward","label":"Barrel heavy melee force forward","kind":"changed","old":1100,"new":2000,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel heavy melee force forward 1100 to 2000"},
- {"id":"holliday-powder-keg-barrelheavymeleeforceup","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelHeavyMeleeForceUp","label":"Barrel heavy melee force up","kind":"changed","old":550,"new":300,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel heavy melee force up 550 to 300"},
- {"id":"holliday-powder-keg-barrellightmeleeforceforward","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelLightMeleeForceForward","label":"Barrel light melee force forward","kind":"changed","old":760,"new":1600,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel light melee force forward 760 to 1600"},
- {"id":"holliday-powder-keg-barrellightmeleeforceup","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelLightMeleeForceUp","label":"Barrel light melee force up","kind":"changed","old":550,"new":300,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel light melee force up 550 to 300"},
- {"id":"holliday-powder-keg-barrelpitchmax","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelPitchMax","label":"Barrel pitch max","kind":"changed","old":45,"new":90,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel pitch max 45 to 90"},
- {"id":"holliday-powder-keg-barrelrollspeedmovemin","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelRollSpeedMoveMin","label":"Barrel roll speed move min","kind":"changed","old":15,"new":20,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Barrel roll speed move min 15 to 20"},
- {"id":"holliday-powder-keg-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","text":"Holliday, Powder Keg: Behaviour flag: allow alt cast off to on"},
- {"id":"holliday-powder-keg-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:AbilityCharges","label":"Charges","kind":"changed","old":1,"new":2,"unit":"","direction":"buff","notes":"in_notes","note":"Holliday: Powder Keg now starts with 2 charges","text":"Holliday, Powder Keg: Charges 1 to 2"},
- {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.6,"new":1.4,"unit":"","direction":"nerf","notes":"in_notes","note":"Holliday: Powder Keg spirit scaling reduced from 1.6 to 1.4","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.6 to 1.4"},
- {"id":"holliday-powder-keg-mintimebeforedestroy","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:MinTimeBeforeDestroy","label":"Min time before destroy","kind":"changed","old":1,"new":0.1,"unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Min time before destroy 1 to 0.1"},
- {"id":"holliday-powder-keg-2-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:AbilityCharges","label":"Charges","tier":2,"kind":"changed","new":1,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now starts with 2 charges","text":"Holliday, Powder Keg: Charges (upgrade 2) none to 1"},
- {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":58.5,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg T2 changed from \"+58 Damage\" to \"+1 Charge\"","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 58.5 to none"},
- {"id":"holliday-powder-keg-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","new":-5,"unit":"s","notes":"in_notes","note":"Holliday: Powder Keg now starts with 2 charges","text":"Holliday, Powder Keg: Charge Delay (upgrade 3) none to -5s"},
- {"id":"holliday-powder-keg-3-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"kind":"changed","old":2,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now starts with 2 charges","text":"Holliday, Powder Keg: Charges (upgrade 3) 2 to none"},
- {"id":"holliday-powder-keg-3-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage","label":"Explosion Damage","tier":3,"kind":"changed","new":100,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg T2 changed from \"+58 Damage\" to \"+1 Charge\"","text":"Holliday, Powder Keg: Explosion Damage (upgrade 3) none to 100"},
- {"id":"holliday-powder-keg-3-barreldamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"kind":"changed","new":0.5,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg spirit scaling reduced from 1.6 to 1.4","text":"Holliday, Powder Keg: Explosion Damage spirit scaling (upgrade 3) none to 0.5"},
- {"id":"holliday-powder-keg-3-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossDuration","label":"Toss duration","tier":3,"kind":"changed","old":0.4,"unit":"s","notes":"in_notes","note":"Holliday: Powder Keg T3 changed from \"+2 Charges and +0.4s Displacement\" to \"+100 Damage, +0.5 Spirit Scaling and -5s Charge Time\"","text":"Holliday, Powder Keg: Toss duration (upgrade 3) 0.4s to none"},
- {"id":"holliday-powder-keg-3-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossSpeed","label":"Toss speed","tier":3,"kind":"changed","old":140,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg T3 changed from \"+2 Charges and +0.4s Displacement\" to \"+100 Damage, +0.5 Spirit Scaling and -5s Charge Time\"","text":"Holliday, Powder Keg: Toss speed (upgrade 3) 140 to none"},
- {"id":"mcginnis-heavy-barrage-damageperrocket","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:DamagePerRocket","label":"Damage Per Rocket","kind":"changed","old":22.5,"new":21,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage DPS reduced from 22.5 to 21","text":"McGinnis, Heavy Barrage: Damage Per Rocket 22.5 to 21"},
- {"id":"mcginnis-mini-turret-turretdps","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretDPS","label":"Turret DPS","kind":"changed","old":30,"new":24,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Mini Turret DPS rescaled from 30+0.39 to 24+0.42 (break even at 200 spirit power)","text":"McGinnis, Mini Turret: Turret DPS 30 to 24"},
- {"id":"mcginnis-mini-turret-turretdps-2","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretDPS","label":"Turret DPS spirit scaling","kind":"changed","old":0.39,"new":0.42,"unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Mini Turret DPS rescaled from 30+0.39 to 24+0.42 (break even at 200 spirit power)","text":"McGinnis, Mini Turret: Turret DPS spirit scaling 0.39 to 0.42"},
- {"id":"mcginnis-mini-turret-3-attackspeedmult","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"upgrade:3:AttackSpeedMult","label":"Attack speed mult","tier":3,"kind":"changed","old":30,"new":25,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Mini Turrets T3 Fire Rate reduced from +30% to +25%","text":"McGinnis, Mini Turret: Attack speed mult (upgrade 3) 30 to 25"},
- {"id":"paige-plot-armor-combatbarrier","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","old":1.3,"new":1.5,"unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor barrier spirit scaling increased from 1.3 to 1.5","text":"Paige, Plot Armor: Barrier spirit scaling 1.3 to 1.5"},
- {"id":"paige-plot-armor-3-combatbarrier-eaddtoscale","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"upgrade:3:CombatBarrier:EAddToScale","label":"Barrier spirit scaling","tier":3,"kind":"changed","old":0.3,"new":0.5,"unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor barrier spirit scaling increased from 1.3 to 1.5","text":"Paige, Plot Armor: Barrier spirit scaling (upgrade 3) 0.3 to 0.5"},
- {"id":"paige-rallying-charge-maxampdistance","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:MaxAmpDistance","label":"Max amp distance","kind":"changed","old":350,"new":250,"unit":"m","direction":"nerf","notes":"in_notes","note":"Paige: Rallying Charge distance for max amp reduced from 350m to 250m","text":"Paige, Rallying Charge: Max amp distance 350m to 250m"},
- {"id":"paige-rallying-charge-2-abilitycooldown","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-30,"new":-50,"unit":"s","direction":"buff","notes":"in_notes","note":"Paige: Rallying Charge T2 increased from -30s Cooldown to -50s","text":"Paige, Rallying Charge: Cooldown (upgrade 2) -30s to -50s"},
- {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.2,"new":0.16,"unit":"","direction":"nerf","notes":"in_notes","note":"Pocket: Bullet damage growth reduced from +0.2 to +0.16","text":"Pocket: Bullet damage per boon 0.2 to 0.16"},
- {"id":"pocket-flying-cloak-3-abilitycooldown","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-13,"new":-12,"unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Flying Cloak T3 reduced from -13s Cooldown to -12s","text":"Pocket, Flying Cloak: Cooldown (upgrade 3) -13s to -12s"},
- {"id":"seven-power-surge-3-abilityduration","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"kind":"changed","old":12,"new":10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Seven: Power Surge T3 reduced from +12s Duration to +10s","text":"Seven, Power Surge: Duration (upgrade 3) 12s to 10s"},
- {"id":"seven-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.337,"new":0.24,"unit":"","direction":"nerf","notes":"in_notes","note":"Seven: Bullet damage growth reduced from 0.337 to 0.24","text":"Seven: Bullet damage per boon 0.337 to 0.24"},
- {"id":"shiv-killing-blow-failedexecutecooldownpenalty","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:FailedExecuteCooldownPenalty","label":"Failed execute cooldown penalty","kind":"changed","new":30,"unit":"","notes":"in_notes","note":"Shiv: Killing Blow now has +30% more cooldown whenever it does not impact a player","text":"Shiv, Killing Blow: Failed execute cooldown penalty none to 30"},
- {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":40,"new":70,"unit":"s","direction":"nerf","notes":"in_notes","note":"Silver: Lycan Curse cooldown increased from 40s to 70s","text":"Silver, Lycan Curse: Cooldown 40s to 70s"},
- {"id":"the-doorman-call-bell-explosiondamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"scale:ExplosionDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.3,"new":1.2,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Call Bell explosion damage spirit scaling reduced from 1.3 to 1.2","text":"The Doorman, Call Bell: Explosion Damage spirit scaling 1.3 to 1.2"},
- {"id":"the-doorman-call-bell-3-explosiondamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"upgrade:3:ExplosionDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"kind":"changed","old":0.4,"new":0.35,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Call Bell explosion damage spirit scaling reduced from 1.3 to 1.2","text":"The Doorman, Call Bell: Explosion Damage spirit scaling (upgrade 3) 0.4 to 0.35"},
- {"id":"the-doorman-call-bell-3-impactdamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"upgrade:3:ImpactDamage:EAddToScale","label":"Impact Damage spirit scaling","tier":3,"kind":"changed","old":0.4,"new":0.35,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Call Bell explosion damage spirit scaling reduced from 1.3 to 1.2","text":"The Doorman, Call Bell: Impact Damage spirit scaling (upgrade 3) 0.4 to 0.35"},
- {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","old":9,"new":8,"unit":"m","direction":"nerf","notes":"in_notes","note":"Victor: Aura of Suffering radius reduced from 9m to 8m","text":"Victor, Aura of Suffering: Radius 9m to 8m"},
- {"id":"victor-aura-of-suffering-3-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"upgrade:3:Radius","label":"Radius","tier":3,"kind":"changed","new":1,"unit":"m","notes":"in_notes","note":"Victor: Aura of Suffering radius reduced from 9m to 8m","text":"Victor, Aura of Suffering: Radius (upgrade 3) none to 1m"},
- {"id":"victor-shocking-reanimation-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":230,"new":240,"unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation cooldown increased from 230s to 240s","text":"Victor, Shocking Reanimation: Cooldown 230s to 240s"},
- {"id":"victor-shocking-reanimation-3-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-120,"new":-110,"unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation cooldown increased from 230s to 240s","text":"Victor, Shocking Reanimation: Cooldown (upgrade 3) -120s to -110s"},
- {"id":"victor-shocking-reanimation-3-damage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","old":150,"new":175,"unit":"","direction":"buff","notes":"in_notes","note":"Victor: Shocking Reanimation T3 reduced from -120s Cooldown to -110s","text":"Victor, Shocking Reanimation: Damage (upgrade 3) 150 to 175"},
- {"id":"vindicta-assassinate-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"scale:LowHealthEnemyDamageBonus","label":"Max Bonus Damage spirit scaling","kind":"changed","old":1.7,"new":2,"unit":"","direction":"buff","notes":"in_notes","note":"Vindicta: Assassinate Max Bonus Damage spirit scaling increased from 1.7 to 2.0","text":"Vindicta, Assassinate: Max Bonus Damage spirit scaling 1.7 to 2"},
- {"id":"viscous-goo-ball-2-bulletresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"upgrade:2:BulletResist","label":"Bullet Resist","tier":2,"kind":"changed","new":10,"unit":"%","notes":"in_notes","note":"Viscous: Goo Ball T2 now also increases Bullet and Spirit Resist by +10%","text":"Viscous, Goo Ball: Bullet Resist (upgrade 2) none to 10%"},
- {"id":"viscous-goo-ball-2-techresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"upgrade:2:TechResist","label":"Spirit Resist","tier":2,"kind":"changed","new":10,"unit":"%","notes":"in_notes","note":"Viscous: Goo Ball T2 now also increases Bullet and Spirit Resist by +10%","text":"Viscous, Goo Ball: Spirit Resist (upgrade 2) none to 10%"},
- {"id":"viscous-puddle-punch-2-lifestealpercentonhit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:2:LifeStealPercentOnHit","label":"Life steal percent on hit","tier":2,"kind":"changed","old":40,"new":60,"unit":"","notes":"in_notes","note":"Viscous: Puddle Punch T2 increased from +40% Lifesteal to +60%","text":"Viscous, Puddle Punch: Life steal percent on hit (upgrade 2) 40 to 60"},
- {"id":"warden-alchemical-flask-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.731203,"new":0.63,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Alchemical Flask spirit scaling reduced from 0.73 to 0.63","text":"Warden, Alchemical Flask: Damage spirit scaling 0.7312 to 0.63"},
- {"id":"warden-alchemical-flask-2-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":40,"new":35,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Alchemical Flask T2 reduced from +40 Damage to +35","text":"Warden, Alchemical Flask: Damage (upgrade 2) 40 to 35"},
- {"id":"warden-alchemical-flask-2-weaponpowerdebuff","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:WeaponPowerDebuff","label":"Weapon Damage","tier":2,"kind":"changed","old":-20,"new":-25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Warden: Alchemical Flask T2 reduced from +40 Damage to +35","text":"Warden, Alchemical Flask: Weapon Damage (upgrade 2) -20% to -25%"},
- {"id":"warden-willpower-combatbarrier","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_high_alert","section_name":"Willpower","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","old":0.5,"new":0.8,"unit":"","direction":"buff","notes":"in_notes","note":"Warden: Willpower spirit scaling increased from +0.5 to +0.8","text":"Warden, Willpower: Barrier spirit scaling 0.5 to 0.8"},
- {"id":"warden-binding-word-3-abilitycooldown","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_lock_down","section_name":"Binding Word","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-18,"new":-14,"unit":"s","direction":"nerf","notes":"in_notes","note":"Warden: Binding Word T3 reduced from -18s Cooldown to -14s","text":"Warden, Binding Word: Cooldown (upgrade 3) -18s to -14s"},
- {"id":"warden-last-stand-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:HealthStealPctHero","label":"Hero Lifesteal","kind":"changed","old":65,"new":75,"unit":"%","direction":"buff","notes":"in_notes","note":"Warden: Last Stand lifesteal increased from 65% to 75%","text":"Warden, Last Stand: Hero Lifesteal 65% to 75%"},
- {"id":"warden-last-stand-2-abilitycooldown","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-30,"new":-35,"unit":"s","direction":"buff","notes":"in_notes","note":"Warden: Last Stand T2 increased from -30s Cooldown to -35s","text":"Warden, Last Stand: Cooldown (upgrade 2) -30s to -35s"},
- {"id":"warden-last-stand-3-abilityduration","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"kind":"changed","old":3,"new":4,"unit":"s","direction":"buff","notes":"in_notes","note":"Warden: Last Stand T3 increased from +3s Duration to +4s","text":"Warden, Last Stand: Duration (upgrade 3) 3s to 4s"},
- {"id":"warden-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2264,"new":1850.39,"unit":"","notes":"in_notes","note":"Warden: Bullet falloff reduced from 20m->58m to 18m->47m","text":"Warden, Weapon: Falloff end range 2264 to 1850.39"},
- {"id":"warden-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":787,"new":708.661,"unit":"","notes":"in_notes","note":"Warden: Bullet falloff reduced from 20m->58m to 18m->47m","text":"Warden, Weapon: Falloff start range 787 to 708.661"},
- {"id":"opening-rounds-baseattackdamagepercentbonus","group":"items","entity":"upgrade_pristine_emblem","entity_name":"Opening Rounds","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BaseAttackDamagePercentBonus","label":"Weapon Damage","kind":"changed","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Opening Rounds: Conditional Weapon Damage bonus reduced from 30% to 25%","text":"Opening Rounds: Weapon Damage 30% to 25%"}
+ {"id":"apollo-riposte-m-riposteparriedparticle","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"struct:m_RiposteParriedParticle","label":"Riposte parried particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/fencer/fencer_riposte_counter_stance.vpcf","unit":"","text":"Apollo, Riposte: Riposte parried particle none to resource_name:particles/abilities/fencer/fencer_riposte_counter_stance.vpcf"},
+ {"id":"apollo-disengaging-sigil-jumpvelocityhidden","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"prop:JumpVelocityHidden","label":"Jump velocity hidden","kind":"changed","layer":"value","old":10.5,"new":16,"unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity increased by 50%","note_index":8,"text":"Apollo, Disengaging Sigil: Jump velocity hidden 10.5 to 16"},
+ {"id":"apollo-disengaging-sigil-sigilheight","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"prop:SigilHeight","label":"Sigil height","kind":"changed","layer":"value","old":15,"unit":"","notes":"unmatched","text":"Apollo, Disengaging Sigil: Sigil height 15 to none"},
+ {"id":"apollo-disengaging-sigil-1-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BuffDuration","label":"Buff Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":8,"new_display":"+8s","unit":"s","notes":"in_notes","note":"Apollo: Disengaging Sigil T1 changed from \"+30 Damage\" to \"Gain +25% Fire Rate and Bullet Speed for 8s\"","note_index":11,"text":"Apollo, Disengaging Sigil T1 upgrade now changes Buff Duration by +8s"},
+ {"id":"apollo-disengaging-sigil-1-bonusbulletspeedpercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BonusBulletSpeedPercent","label":"Bullet Velocity","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":25,"new_display":"+25%","unit":"%","notes":"in_notes","note_ref":"apollo-disengaging-sigil-jumpvelocityhidden","text":"Apollo, Disengaging Sigil T1 upgrade now changes Bullet Velocity by +25%"},
+ {"id":"apollo-disengaging-sigil-1-damage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"old_display":"+30","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil T1 upgrade no longer changes Damage (was +30)"},
+ {"id":"apollo-disengaging-sigil-1-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:1:BonusFireRate","label":"Fire Rate","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":25,"new_display":"+25%","unit":"%","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil T1 upgrade now changes Fire Rate by +25%"},
+ {"id":"apollo-disengaging-sigil-2-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BuffDuration","label":"Buff Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"old_display":"+10s","unit":"s","notes":"in_notes","note":"Apollo: Disengaging Sigil T2 changed from \"Gain +30% Fire Rate and +50% Bullet Speed for 10s\" to \"On Player Hit: +1 Stamina restored and resets Air Jump/Dash limit\"","note_index":12,"text":"Apollo, Disengaging Sigil T2 upgrade no longer changes Buff Duration (was +10s)"},
+ {"id":"apollo-disengaging-sigil-2-bonusbulletspeedpercent","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusBulletSpeedPercent","label":"Bullet Velocity","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"old_display":"+50%","unit":"%","notes":"in_notes","note_ref":"apollo-disengaging-sigil-jumpvelocityhidden","text":"Apollo, Disengaging Sigil T2 upgrade no longer changes Bullet Velocity (was +50%)"},
+ {"id":"apollo-disengaging-sigil-2-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:BonusFireRate","label":"Fire Rate","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"old_display":"+30%","unit":"%","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil T2 upgrade no longer changes Fire Rate (was +30%)"},
+ {"id":"apollo-disengaging-sigil-2-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:ResetsAirLimit","label":"Reset Air Limit","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil velocity's vertical:horizontal ratio changed from 1.5:1 to 1:1","note_index":9,"text":"Apollo, Disengaging Sigil T2 upgrade now changes Reset Air Limit by +1"},
+ {"id":"apollo-disengaging-sigil-2-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:2:StaminaToRestore","label":"Stamina Restored","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-resetsairlimit","text":"Apollo, Disengaging Sigil T2 upgrade now changes Stamina Restored by +1"},
+ {"id":"apollo-disengaging-sigil-3-recasttime","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:RecastTime","label":"Recast time","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":4,"new_display":"+4","unit":"","notes":"in_notes","note":"Apollo: Disengaging Sigil T3 changed from \"On Player Hit: +2 stamina restored and reset Air Jump/Dash limit\" to \"Recast within 4s\"","note_index":13,"text":"Apollo, Disengaging Sigil T3 upgrade now changes Recast time by +4"},
+ {"id":"apollo-disengaging-sigil-3-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:ResetsAirLimit","label":"Reset Air Limit","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil T3 upgrade no longer changes Reset Air Limit (was +1)"},
+ {"id":"apollo-disengaging-sigil-3-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"upgrade:3:StaminaToRestore","label":"Stamina Restored","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"old_display":"+2","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil T3 upgrade no longer changes Stamina Restored (was +2)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-0-m-vecpropertyupgrades-bonusbulletspeedperc","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=BonusBulletSpeedPercent]","label":"Ability upgrades 1: Property upgrades: bonus bullet speed percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 25, property name BonusBulletSpeedPercent","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 1: Property upgrades: bonus bullet speed percent none to bonus 25, property name BonusBulletSpeedPercent","ai_label":"Apollo Disengaging Sigil T1 bullet speed bonus"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-0-m-vecpropertyupgrades-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=BonusFireRate]","label":"Ability upgrades 1: Property upgrades: bonus fire rate","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 25, property name BonusFireRate","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 1: Property upgrades: bonus fire rate none to bonus 25, property name BonusFireRate","ai_label":"Apollo Disengaging Sigil T1 fire rate bonus"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-0-m-vecpropertyupgrades-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=BuffDuration]","label":"Ability upgrades 1: Property upgrades: buff duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 8, property name BuffDuration","unit":"","notes":"unmatched","text":"Apollo, Disengaging Sigil: Ability upgrades 1: Property upgrades: buff duration none to bonus 8, property name BuffDuration","ai_label":"Apollo Disengaging Sigil T1 buff duration"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-0-m-vecpropertyupgrades-damage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=Damage]","label":"Ability upgrades 1: Property upgrades: damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 30, property name Damage","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 1: Property upgrades: damage bonus 30, property name Damage to none","ai_label":"Apollo Disengaging Sigil T1 damage bonus (removed)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-1-m-vecpropertyupgrades-bonusbulletspeedperc","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BonusBulletSpeedPercent]","label":"Ability upgrades 2: Property upgrades: bonus bullet speed percent","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 50, property name BonusBulletSpeedPercent","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 2: Property upgrades: bonus bullet speed percent bonus 50, property name BonusBulletSpeedPercent to none","ai_label":"Apollo Disengaging Sigil T2 bullet speed bonus (removed)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-1-m-vecpropertyupgrades-bonusfirerate","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BonusFireRate]","label":"Ability upgrades 2: Property upgrades: bonus fire rate","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 30, property name BonusFireRate","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-1-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 2: Property upgrades: bonus fire rate bonus 30, property name BonusFireRate to none","ai_label":"Apollo Disengaging Sigil T2 fire rate bonus (removed)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-1-m-vecpropertyupgrades-buffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BuffDuration]","label":"Ability upgrades 2: Property upgrades: buff duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 10, property name BuffDuration","unit":"","notes":"unmatched","text":"Apollo, Disengaging Sigil: Ability upgrades 2: Property upgrades: buff duration bonus 10, property name BuffDuration to none","ai_label":"Apollo Disengaging Sigil T2 buff duration (removed)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-1-m-vecpropertyupgrades-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=ResetsAirLimit]","label":"Ability upgrades 2: Property upgrades: resets air limit","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name ResetsAirLimit","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 2: Property upgrades: resets air limit none to bonus 1, property name ResetsAirLimit","ai_label":"Apollo Disengaging Sigil T2 air jump and dash reset on hit"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-1-m-vecpropertyupgrades-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=StaminaToRestore]","label":"Ability upgrades 2: Property upgrades: stamina to restore","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name StaminaToRestore","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 2: Property upgrades: stamina to restore none to bonus 1, property name StaminaToRestore","ai_label":"Apollo Disengaging Sigil T2 stamina restored on hit"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-2-m-vecpropertyupgrades-recasttime","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=RecastTime]","label":"Ability upgrades 3: Property upgrades: recast time","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 4, property name RecastTime","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-3-recasttime","text":"Apollo, Disengaging Sigil: Ability upgrades 3: Property upgrades: recast time none to bonus 4, property name RecastTime","ai_label":"Apollo Disengaging Sigil T3 recast window"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-2-m-vecpropertyupgrades-resetsairlimit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ResetsAirLimit]","label":"Ability upgrades 3: Property upgrades: resets air limit","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1, property name ResetsAirLimit","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 3: Property upgrades: resets air limit bonus 1, property name ResetsAirLimit to none","ai_label":"Apollo Disengaging Sigil T3 air jump and dash reset (removed)"},
+ {"id":"apollo-disengaging-sigil-m-vecabilityupgrades-2-m-vecpropertyupgrades-staminatorestore","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=StaminaToRestore]","label":"Ability upgrades 3: Property upgrades: stamina to restore","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 2, property name StaminaToRestore","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-2-buffduration","text":"Apollo, Disengaging Sigil: Ability upgrades 3: Property upgrades: stamina to restore bonus 2, property name StaminaToRestore to none","ai_label":"Apollo Disengaging Sigil T3 stamina restored on hit (removed)"},
+ {"id":"apollo-disengaging-sigil-m-flmindisengageamountback","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_flMinDisengageAmountBack","label":"Min disengage amount back","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-jumpvelocityhidden","text":"Apollo, Disengaging Sigil: Min disengage amount back none to 0.5","ai_label":"Apollo Disengaging Sigil minimum backward disengage amount"},
+ {"id":"apollo-disengaging-sigil-m-disarmmodifier","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_DisarmModifier","label":"New modifier: greater withering whip debuff (disarm modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"apollo-disengaging-sigil-jumpvelocityhidden","text":"Apollo, Disengaging Sigil: New modifier: greater withering whip debuff (disarm modifier)","ai_label":"Apollo Disengaging Sigil disarm debuff modifier (added)"},
+ {"id":"apollo-disengaging-sigil-m-hudpanel","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_throwblade","section_name":"Disengaging Sigil","stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 2 values","unit":"","text":"Apollo, Disengaging Sigil: Hud panel none to block of 2 values"},
+ {"id":"bebop-sticky-bomb-3-statusresistancepercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:StatusResistancePercent","label":"Debuff Resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":25,"new_display":"+25%","unit":"%","notes":"in_notes","note":"Bebop: Fixed Sticky Bomb T3 duration ending once the bomb went off rather than the 5s duration","note_index":16,"text":"Bebop, Sticky Bomb T3 upgrade now changes Debuff Resist by +25%"},
+ {"id":"bebop-sticky-bomb-3-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"old_display":"+20%","unit":"%","notes":"in_notes","note_ref":"bebop-sticky-bomb-3-statusresistancepercent","text":"Bebop, Sticky Bomb T3 upgrade no longer changes Fire Rate (was +20%)"},
+ {"id":"bebop-sticky-bomb-3-movementspeedbonusduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:MovementSpeedBonusDuration","label":"Move Speed Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":6,"old_display":"+5s","new_display":"+6s","unit":"s","direction":"buff","notes":"in_notes","note_ref":"bebop-sticky-bomb-3-statusresistancepercent","text":"Bebop, Sticky Bomb T3 upgrade: +5s Move Speed Duration to +6s Move Speed Duration"},
+ {"id":"bebop-sticky-bomb-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusFireRate]","label":"Ability upgrades 3: Property upgrades: bonus fire rate","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 20, property name BonusFireRate","unit":"","notes":"in_notes","note":"Bebop: Sticky Bomb T3 changed from \"On Cast: +5m Move Speed and +20% Fire Rate for 5s\" to \"On Cast: +5m Move Speed and +25% Debuff Resistance for 6s\" (applies retroactively)","note_index":17,"text":"Bebop, Sticky Bomb: Ability upgrades 3: Property upgrades: bonus fire rate bonus 20, property name BonusFireRate to none","ai_label":"Sticky Bomb T3 fire rate bonus (removed)"},
+ {"id":"bebop-sticky-bomb-m-vecabilityupgrades-2-m-vecpropertyupgrades-statusresistancepercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=StatusResistancePercent]","label":"Ability upgrades 3: Property upgrades: status resistance percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 25, property name StatusResistancePercent","unit":"","notes":"in_notes","note_ref":"bebop-sticky-bomb-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusfirerate","text":"Bebop, Sticky Bomb: Ability upgrades 3: Property upgrades: status resistance percent none to bonus 25, property name StatusResistancePercent","ai_label":"Sticky Bomb T3 debuff resistance bonus"},
+ {"id":"bebop-sticky-bomb-m-selfbuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_SelfBuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusFireRate]","label":"Self buff modifier: Auto register modifier value from ability property name: BonusFireRate","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"bebop-sticky-bomb-3-statusresistancepercent","text":"Bebop, Sticky Bomb: Self buff modifier: Auto register modifier value from ability property name: BonusFireRate","ai_label":"Sticky Bomb self buff: auto-registered fire rate value"},
+ {"id":"bebop-sticky-bomb-m-selfbuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname-2","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_SelfBuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=StatusResistancePercent]","label":"Self buff modifier: Auto register modifier value from ability property name: StatusResistancePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"bebop-sticky-bomb-3-statusresistancepercent","text":"Bebop, Sticky Bomb: Self buff modifier: Auto register modifier value from ability property name: StatusResistancePercent","ai_label":"Sticky Bomb self buff: auto-registered debuff resistance value"},
+ {"id":"bebop-exploding-uppercut-3-missinghpheal","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:3:MissingHPHeal","label":"Missing HP Heal","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":17,"new":18,"old_display":"+17%","new_display":"+18%","unit":"%","direction":"buff","notes":"in_notes","note":"Bebop: Exploding Uppercut T3 increased from +17% Missing Health to +18%","note_index":15,"text":"Bebop, Exploding Uppercut T3 upgrade: +17% Missing HP Heal to +18% Missing HP Heal"},
+ {"id":"calico-gloom-bombs-2-meleeresistreduction","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-5,"new":-6,"old_display":"-5%","new_display":"-6%","unit":"%","direction":"nerf","notes":"in_notes","note":"Calico: Gloom Bombs melee resist debuff now stacks additively","note_index":18,"text":"Calico, Gloom Bombs T2 upgrade: -5% Melee Resist to -6% Melee Resist"},
+ {"id":"calico-gloom-bombs-2-meleeresistreductionduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReductionDuration","label":"Melee Resist Reduction Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":6,"old_display":"+5s","new_display":"+6s","unit":"s","notes":"in_notes","note_ref":"calico-gloom-bombs-2-meleeresistreduction","text":"Calico, Gloom Bombs T2 upgrade: +5s Melee Resist Reduction Duration to +6s Melee Resist Reduction Duration"},
+ {"id":"calico-gloom-bombs-m-debuffmodifier-m-nattributes","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"in_notes","note_ref":"calico-gloom-bombs-2-meleeresistreduction","text":"Calico, Gloom Bombs: Debuff modifier: Attributes MODIFIER_ATTRIBUTE_MULTIPLE to none","ai_label":"Gloom Bombs melee resist debuff stacking attribute (removed)"},
+ {"id":"calico-gloom-bombs-m-debuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"MeleeResistReduction","unit":"","notes":"in_notes","note_ref":"calico-gloom-bombs-2-meleeresistreduction","text":"Calico, Gloom Bombs: Debuff modifier: Auto register modifier value from ability property name MeleeResistReduction to none","ai_label":"Gloom Bombs melee resist reduction debuff link (removed)"},
+ {"id":"calico-gloom-bombs-m-debuffmodifier-class","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_DebuffModifier/_class","label":"Debuff modifier: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"modifier_base","new":"modifier_nano_cluster_grenade_debuff","unit":"","notes":"in_notes","note_ref":"calico-gloom-bombs-2-meleeresistreduction","text":"Calico, Gloom Bombs: Debuff modifier: Class modifier_base to modifier_nano_cluster_grenade_debuff","ai_label":"Gloom Bombs debuff modifier class"},
+ {"id":"calico-return-to-shadows-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":140,"new":150,"unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows damage increased from 140 to 150","note_index":21,"text":"Calico, Return to Shadows: Damage 140 to 150"},
+ {"id":"calico-return-to-shadows-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":65,"new":75,"old_display":"+65","new_display":"+75","unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows T2 damage increased from +65 to +75","note_index":22,"text":"Calico, Return to Shadows T2 upgrade: +65 Damage to +75 Damage"},
+ {"id":"calico-return-to-shadows-3-healamount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:3:HealAmount","label":"Heal Amount","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":350,"new":450,"old_display":"+350","new_display":"+450","unit":"","direction":"buff","notes":"in_notes","note":"Calico: Return to Shadows T3 heal increased from 350 to 450","note_index":23,"text":"Calico, Return to Shadows T3 upgrade: +350 Heal Amount to +450 Heal Amount"},
+ {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":17,"new":16,"unit":"","direction":"nerf","notes":"in_notes","note":"Graves: Jar of Dead damage reduced from 17+0.27 to 16+0.25","note_index":27,"text":"Graves, Jar of Dead: Damage 17 to 16"},
+ {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.27,"new":0.25,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"graves-jar-of-dead-damage","text":"Graves, Jar of Dead: Damage spirit scaling 0.27 to 0.25"},
+ {"id":"graves-jar-of-dead-resourcecost","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:ResourceCost","label":"Resource cost","kind":"changed","layer":"value","old":100,"new":120,"unit":"","direction":"nerf","notes":"unmatched","text":"Graves, Jar of Dead: Resource cost 100 to 120"},
+ {"id":"graves-jar-of-dead-skullkillgold","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:SkullKillGold","label":"Skull kill gold","kind":"changed","layer":"value","old":5,"new":7,"unit":"","notes":"in_notes","note":"Graves: Jar of Dead bounty increased from 5+0.25/boon to 7+0.5/boon","note_index":28,"text":"Graves, Jar of Dead: Skull kill gold 5 to 7"},
+ {"id":"graves-jar-of-dead-skullkillgold-elevelupboons","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:SkullKillGold:ELevelUpBoons","label":"Skull kill gold scaling with level up boons","kind":"changed","layer":"value","old":0.25,"new":0.5,"unit":"","direction":"buff","notes":"in_notes","note_ref":"graves-jar-of-dead-skullkillgold","text":"Graves, Jar of Dead: Skull kill gold scaling with level up boons 0.25 to 0.5"},
+ {"id":"graves-grasping-hands-3-immobilizeduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:ImmobilizeDuration","label":"Immobilize Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":0.75,"old_display":"+1s","new_display":"+0.75s","unit":"s","direction":"nerf","notes":"in_notes","note":"Graves: Grasping Hands T3 Immobilize duration reduced from +1s to +0.75s","note_index":29,"text":"Graves, Grasping Hands T3 upgrade: +1s Immobilize Duration to +0.75s Immobilize Duration"},
+ {"id":"grey-talon-rain-of-arrows-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":22,"new":23,"unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Rain of Arrows cooldown increased from 22s to 23s","note_index":32,"text":"Grey Talon, Rain of Arrows: Cooldown 22s to 23s"},
+ {"id":"grey-talon-rain-of-arrows-2-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-13,"new":-12,"old_display":"-13s","new_display":"-12s","unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Rain of Arrows T2 reduced from -13s Cooldown to -12s","note_index":33,"text":"Grey Talon, Rain of Arrows T2 upgrade: -13s Cooldown to -12s Cooldown"},
+ {"id":"grey-talon-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.001,"new":0.85,"unit":"","direction":"nerf","notes":"in_notes","note":"Grey Talon: Bullet damage growth reduced from +1.0 to +0.85","note_index":31,"text":"Grey Talon: Bullet damage per boon 1.001 to 0.85"},
+ {"id":"grey-talon-weapon-m-flcycletime","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","layer":"value","old":0.5775,"new":0.6,"unit":"s","direction":"nerf","notes":"in_notes","note":"Grey Talon: Gun cycle time increased from 0.5775 to 0.6 (~4% DPS nerf)","note_index":30,"text":"Grey Talon, Weapon: Time between shots 0.5775s to 0.6s"},
+ {"id":"holliday-bounce-pad-radius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":12,"new":9,"unit":"m","direction":"nerf","notes":"in_notes","note":"Holliday: Fixed various issues with placing bounce pad on elevated areas","note_index":41,"text":"Holliday, Bounce Pad: Radius 12m to 9m"},
+ {"id":"holliday-bounce-pad-3-stompstunduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompStunDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.7,"new_display":"+0.7s","unit":"s","notes":"in_notes","note":"Holliday: Bounce Pad T3 changed from \"+68 Stomp Damage and Improved Spirit Scaling\" to \"+0.7s Stomp Stun\" (only triggers from Holliday)","note_index":43,"text":"Holliday, Bounce Pad T3 upgrade now changes Duration by +0.7s"},
+ {"id":"holliday-bounce-pad-3-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage","label":"Stomp Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":67.5,"old_display":"+67.5","unit":"","notes":"in_notes","note_ref":"holliday-bounce-pad-3-stompstunduration","text":"Holliday, Bounce Pad T3 upgrade no longer changes Stomp Damage (was +67.5)"},
+ {"id":"holliday-bounce-pad-3-stompdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:3:StompDamage:EAddToScale","label":"Stomp Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.32178,"old_display":"+0.3218","unit":"","notes":"in_notes","note_ref":"holliday-bounce-pad-3-stompstunduration","text":"Holliday, Bounce Pad T3 upgrade no longer changes Stomp Damage spirit scaling (was +0.3218)"},
+ {"id":"holliday-bounce-pad-m-vecabilityupgrades-2-m-vecpropertyupgrades-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[1]","label":"Ability upgrades 3: Property upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","old":"upgrade type EAddToScale, bonus 0.32178, property name StompDamage","unit":"","notes":"unmatched","text":"Holliday, Bounce Pad: Ability upgrades 3: Property upgrades 2 upgrade type EAddToScale, bonus 0.32178, property name StompDamage to none","ai_label":"Bounce Pad T3 stomp damage scaling (removed)"},
+ {"id":"holliday-powder-keg-armtime","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:ArmTime","label":"Arm Time","kind":"changed","layer":"value","old":0.5,"new":0.1,"unit":"s","notes":"unmatched","text":"Holliday, Powder Keg: Arm Time 0.5s to 0.1s"},
+ {"id":"holliday-powder-keg-barrelheavymeleeforceforward","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelHeavyMeleeForceForward","label":"Barrel heavy melee force forward","kind":"changed","layer":"value","old":1100,"new":2000,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now has an alt cast behavior to place the barrel at her feet","note_index":34,"text":"Holliday, Powder Keg: Barrel heavy melee force forward 1100 to 2000"},
+ {"id":"holliday-powder-keg-barrelheavymeleeforceup","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelHeavyMeleeForceUp","label":"Barrel heavy melee force up","kind":"changed","layer":"value","old":550,"new":300,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Barrel heavy melee force up 550 to 300"},
+ {"id":"holliday-powder-keg-barrellightmeleeforceforward","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelLightMeleeForceForward","label":"Barrel light melee force forward","kind":"changed","layer":"value","old":760,"new":1600,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Barrel light melee force forward 760 to 1600"},
+ {"id":"holliday-powder-keg-barrellightmeleeforceup","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelLightMeleeForceUp","label":"Barrel light melee force up","kind":"changed","layer":"value","old":550,"new":300,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Barrel light melee force up 550 to 300"},
+ {"id":"holliday-powder-keg-barrelpitchmax","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelPitchMax","label":"Barrel pitch max","kind":"changed","layer":"value","old":45,"new":90,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Barrel pitch max 45 to 90"},
+ {"id":"holliday-powder-keg-barrelrollspeedmovemin","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelRollSpeedMoveMin","label":"Barrel roll speed move min","kind":"changed","layer":"value","old":15,"new":20,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Barrel roll speed move min 15 to 20"},
+ {"id":"holliday-powder-keg-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:AbilityCharges","label":"Charges","kind":"changed","layer":"value","old":1,"new":2,"unit":"","direction":"buff","notes":"in_notes","note":"Holliday: Powder Keg now starts with 2 charges","note_index":36,"text":"Holliday, Powder Keg: Charges 1 to 2"},
+ {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.6,"new":1.4,"unit":"","direction":"nerf","notes":"in_notes","note":"Holliday: Powder Keg spirit scaling reduced from 1.6 to 1.4","note_index":38,"text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.6 to 1.4"},
+ {"id":"holliday-powder-keg-mintimebeforedestroy","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:MinTimeBeforeDestroy","label":"Min time before destroy","kind":"changed","layer":"value","old":1,"new":0.1,"unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Min time before destroy 1 to 0.1"},
+ {"id":"holliday-powder-keg-2-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:AbilityCharges","label":"Charges","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-abilitycharges","text":"Holliday, Powder Keg T2 upgrade now changes Charges by +1"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":58.5,"old_display":"+58.5","unit":"","notes":"in_notes","note":"Holliday: Powder Keg T2 changed from \"+58 Damage\" to \"+1 Charge\"","note_index":39,"text":"Holliday, Powder Keg T2 upgrade no longer changes Explosion Damage (was +58.5)"},
+ {"id":"holliday-powder-keg-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-5,"new_display":"-5s","unit":"s","notes":"in_notes","note_ref":"holliday-powder-keg-abilitycharges","text":"Holliday, Powder Keg T3 upgrade now changes Charge Delay by -5s"},
+ {"id":"holliday-powder-keg-3-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"old_display":"+2","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-abilitycharges","text":"Holliday, Powder Keg T3 upgrade no longer changes Charges (was +2)"},
+ {"id":"holliday-powder-keg-3-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage","label":"Explosion Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":100,"new_display":"+100","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-2-barreldamage","text":"Holliday, Powder Keg T3 upgrade now changes Explosion Damage by +100"},
+ {"id":"holliday-powder-keg-3-barreldamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.5,"new_display":"+0.5","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-2-barreldamage","text":"Holliday, Powder Keg T3 upgrade now changes Explosion Damage spirit scaling by +0.5"},
+ {"id":"holliday-powder-keg-3-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossDuration","label":"Toss duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.4,"old_display":"+0.4s","unit":"s","notes":"in_notes","note":"Holliday: Powder Keg T3 changed from \"+2 Charges and +0.4s Displacement\" to \"+100 Damage, +0.5 Spirit Scaling and -5s Charge Time\"","note_index":40,"text":"Holliday, Powder Keg T3 upgrade no longer changes Toss duration (was +0.4s)"},
+ {"id":"holliday-powder-keg-3-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossSpeed","label":"Toss speed","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":140,"old_display":"+140","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-3-tossduration","text":"Holliday, Powder Keg T3 upgrade no longer changes Toss speed (was +140)"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCharges]","label":"Ability upgrades 2: Property upgrades: ability charges","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name AbilityCharges","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-abilitycharges","text":"Holliday, Powder Keg: Ability upgrades 2: Property upgrades: ability charges none to bonus 1, property name AbilityCharges","ai_label":"Powder Keg T2 extra charge"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-1-m-vecpropertyupgrades-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BarrelDamage]","label":"Ability upgrades 2: Property upgrades: barrel damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 58.5, property name BarrelDamage","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Ability upgrades 2: Property upgrades: barrel damage bonus 58.5, property name BarrelDamage to none","ai_label":"Powder Keg T2 barrel damage bonus (removed)"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-2-m-vecpropertyupgrades-2-m-escalestatfilter","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[2]/m_eScaleStatFilter","label":"Ability upgrades 3: Property upgrades 3: Scale stat filter","raw_label":true,"kind":"changed","layer":"mechanic","new":"ETechPower","unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Ability upgrades 3: Property upgrades 3: Scale stat filter none to ETechPower","ai_label":"Powder Keg T3 spirit scaling stat filter (added)"},
+ {"id":"holliday-powder-keg-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note_ref":"holliday-powder-keg-barrelheavymeleeforceforward","text":"Holliday, Powder Keg: Behaviour flag: allow alt cast off to on"},
+ {"id":"infernus-afterburn-m-mapabilityproperties-buildupduration-m-subclassscalefunction","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_mapAbilityProperties/BuildUpDuration/m_subclassScaleFunction","label":"New block: buildup scale function (ability properties: build up duration: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note":"Infernus: Fixed Afterburn Max duration refreshing not properly accounting for both Debuff Resist and +Ability Duration","note_index":44,"text":"Infernus, Afterburn: New block: buildup scale function (ability properties: build up duration: m subclass scale function)","ai_label":"Afterburn build up duration scaling function (added)"},
+ {"id":"infernus-afterburn-m-mapabilityproperties-refillduration-m-strloctokenoverride","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_mapAbilityProperties/RefillDuration/m_strLocTokenOverride","label":"Ability properties: Refill duration: Loc token override","raw_label":true,"kind":"changed","layer":"internal","new":"RefillDurationHit","unit":"","text":"Infernus, Afterburn: Ability properties: Refill duration: Loc token override none to RefillDurationHit"},
+ {"id":"infernus-afterburn-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties-2","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=RefillDuration]","label":"Ability tooltip details: Ability info sections 1: Basic properties: RefillDuration","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Infernus, Afterburn: Ability tooltip details: Ability info sections 1: Basic properties: RefillDuration"},
+ {"id":"infernus-afterburn-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=RefillDurationCrit]","label":"Ability tooltip details: Ability info sections 1: Basic properties: RefillDurationCrit","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Infernus, Afterburn: Ability tooltip details: Ability info sections 1: Basic properties: RefillDurationCrit"},
+ {"id":"mcginnis-heavy-barrage-damageperrocket","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:DamagePerRocket","label":"Damage Per Rocket","kind":"changed","layer":"value","old":22.5,"new":21,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Heavy Barrage DPS reduced from 22.5 to 21","note_index":50,"text":"McGinnis, Heavy Barrage: Damage Per Rocket 22.5 to 21"},
+ {"id":"mcginnis-mini-turret-turretdps","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretDPS","label":"Turret DPS","kind":"changed","layer":"value","old":30,"new":24,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Mini Turret DPS rescaled from 30+0.39 to 24+0.42 (break even at 200 spirit power)","note_index":47,"text":"McGinnis, Mini Turret: Turret DPS 30 to 24"},
+ {"id":"mcginnis-mini-turret-turretdps-2","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretDPS","label":"Turret DPS spirit scaling","kind":"changed","layer":"value","old":0.39,"new":0.42,"unit":"","direction":"buff","notes":"in_notes","note_ref":"mcginnis-mini-turret-turretdps","text":"McGinnis, Mini Turret: Turret DPS spirit scaling 0.39 to 0.42"},
+ {"id":"mcginnis-mini-turret-3-attackspeedmult","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"upgrade:3:AttackSpeedMult","label":"Attack speed mult","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":25,"old_display":"+30","new_display":"+25","unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Mini Turrets T3 Fire Rate reduced from +30% to +25%","note_index":48,"text":"McGinnis, Mini Turret T3 upgrade: +30 Attack speed mult to +25 Attack speed mult"},
+ {"id":"paige-plot-armor-combatbarrier","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","layer":"value","old":1.3,"new":1.5,"unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor barrier spirit scaling increased from 1.3 to 1.5","note_index":53,"text":"Paige, Plot Armor: Barrier spirit scaling 1.3 to 1.5"},
+ {"id":"paige-plot-armor-3-combatbarrier-eaddtoscale","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"upgrade:3:CombatBarrier:EAddToScale","label":"Barrier spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.3,"new":0.5,"old_display":"+0.3","new_display":"+0.5","unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor T3 barrier spirit scaling increased from +0.3 to +0.5","note_index":54,"text":"Paige, Plot Armor T3 upgrade: +0.3 Barrier spirit scaling to +0.5 Barrier spirit scaling"},
+ {"id":"paige-rallying-charge-maxampdistance","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"prop:MaxAmpDistance","label":"Max amp distance","kind":"changed","layer":"value","old":350,"new":250,"unit":"m","direction":"nerf","notes":"in_notes","note":"Paige: Rallying Charge distance for max amp reduced from 350m to 250m","note_index":51,"text":"Paige, Rallying Charge: Max amp distance 350m to 250m"},
+ {"id":"paige-rallying-charge-2-abilitycooldown","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightcharge","section_name":"Rallying Charge","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-30,"new":-50,"old_display":"-30s","new_display":"-50s","unit":"s","direction":"buff","notes":"in_notes","note":"Paige: Rallying Charge T2 increased from -30s Cooldown to -50s","note_index":52,"text":"Paige, Rallying Charge T2 upgrade: -30s Cooldown to -50s Cooldown"},
+ {"id":"pocket-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.2,"new":0.16,"unit":"","direction":"nerf","notes":"in_notes","note":"Pocket: Bullet damage growth reduced from +0.2 to +0.16","note_index":55,"text":"Pocket: Bullet damage per boon 0.2 to 0.16"},
+ {"id":"pocket-affliction-m-flbossdamagescale","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_flBossDamageScale","label":"Boss damage scale","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.5,"unit":"","notes":"in_notes","note":"Pocket: Affliction now does half damage on objectives","note_index":57,"text":"Pocket, Affliction: Boss damage scale 1 to 0.5","ai_label":"Affliction damage multiplier against bosses"},
+ {"id":"pocket-flying-cloak-3-abilitycooldown","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-13,"new":-12,"old_display":"-13s","new_display":"-12s","unit":"s","direction":"nerf","notes":"in_notes","note":"Pocket: Flying Cloak T3 reduced from -13s Cooldown to -12s","note_index":56,"text":"Pocket, Flying Cloak T3 upgrade: -13s Cooldown to -12s Cooldown"},
+ {"id":"seven-power-surge-3-abilityduration","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":12,"new":10,"old_display":"+12s","new_display":"+10s","unit":"s","direction":"nerf","notes":"in_notes","note":"Seven: Power Surge T3 reduced from +12s Duration to +10s","note_index":59,"text":"Seven, Power Surge T3 upgrade: +12s Duration to +10s Duration"},
+ {"id":"seven-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.337,"new":0.24,"unit":"","direction":"nerf","notes":"in_notes","note":"Seven: Bullet damage growth reduced from 0.337 to 0.24","note_index":58,"text":"Seven: Bullet damage per boon 0.337 to 0.24"},
+ {"id":"shiv-killing-blow-failedexecutecooldownpenalty","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:FailedExecuteCooldownPenalty","label":"Failed execute cooldown penalty","kind":"changed","layer":"value","new":30,"unit":"","notes":"in_notes","note":"Shiv: Killing Blow now has +30% more cooldown whenever it does not impact a player","note_index":61,"text":"Shiv, Killing Blow: Failed execute cooldown penalty none to 30"},
+ {"id":"shiv-killing-blow-m-abilitytooltipdetails-m-vecabilityinfosections-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[2]","label":"Ability tooltip details: Ability info sections 3","raw_label":true,"kind":"changed","layer":"internal","new":"loc string #citadel_ability_shiv_killing_blow_passive_desc_footer","unit":"","text":"Shiv, Killing Blow: Ability tooltip details: Ability info sections 3 none to loc string #citadel_ability_shiv_killing_blow_passive_desc_footer"},
+ {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":40,"new":70,"unit":"s","direction":"nerf","notes":"in_notes","note":"Silver: Lycan Curse cooldown increased from 40s to 70s","note_index":62,"text":"Silver, Lycan Curse: Cooldown 40s to 70s"},
+ {"id":"the-doorman-call-bell-explosiondamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"scale:ExplosionDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.3,"new":1.2,"unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Call Bell explosion damage spirit scaling reduced from 1.3 to 1.2","note_index":24,"text":"The Doorman, Call Bell: Explosion Damage spirit scaling 1.3 to 1.2"},
+ {"id":"the-doorman-call-bell-3-explosiondamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"upgrade:3:ExplosionDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.4,"new":0.35,"old_display":"+0.4","new_display":"+0.35","unit":"","direction":"nerf","notes":"in_notes","note":"Doorman: Call Bell T3 spirit scaling reduced from 0.4 to 0.35","note_index":25,"text":"The Doorman, Call Bell T3 upgrade: +0.4 Explosion Damage spirit scaling to +0.35 Explosion Damage spirit scaling"},
+ {"id":"the-doorman-call-bell-3-impactdamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"upgrade:3:ImpactDamage:EAddToScale","label":"Impact Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.4,"new":0.35,"old_display":"+0.4","new_display":"+0.35","unit":"","direction":"nerf","notes":"in_notes","note_ref":"the-doorman-call-bell-3-explosiondamage-eaddtoscale","text":"The Doorman, Call Bell T3 upgrade: +0.4 Impact Damage spirit scaling to +0.35 Impact Damage spirit scaling"},
+ {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":9,"new":8,"unit":"m","direction":"nerf","notes":"in_notes","note":"Victor: Aura of Suffering radius reduced from 9m to 8m","note_index":66,"text":"Victor, Aura of Suffering: Radius 9m to 8m"},
+ {"id":"victor-aura-of-suffering-3-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"upgrade:3:Radius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1m","unit":"m","notes":"in_notes","note":"Victor: Aura of Suffering T3 now also increases radius by +1m","note_index":67,"text":"Victor, Aura of Suffering T3 upgrade now changes Radius by +1m"},
+ {"id":"victor-aura-of-suffering-m-mapabilityproperties-radius-m-strstreetbrawlvalue","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_mapAbilityProperties/Radius/m_strStreetBrawlValue","label":"Ability properties: Radius: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":7,"new":6.5,"unit":"","notes":"in_notes","note_ref":"victor-aura-of-suffering-3-radius","text":"Victor, Aura of Suffering: Ability properties: Radius: Street brawl value 7 to 6.5","ai_label":"Aura of Suffering radius in Street Brawl"},
+ {"id":"victor-aura-of-suffering-m-vecabilityupgrades-2-m-vecpropertyupgrades-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=Radius]","label":"Ability upgrades 3: Property upgrades: radius","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1m, property name Radius","unit":"","notes":"in_notes","note_ref":"victor-aura-of-suffering-3-radius","text":"Victor, Aura of Suffering: Ability upgrades 3: Property upgrades: radius none to bonus 1m, property name Radius","ai_label":"Aura of Suffering T3 radius bonus"},
+ {"id":"victor-shocking-reanimation-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":230,"new":240,"unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation cooldown increased from 230s to 240s","note_index":69,"text":"Victor, Shocking Reanimation: Cooldown 230s to 240s"},
+ {"id":"victor-shocking-reanimation-3-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-120,"new":-110,"old_display":"-120s","new_display":"-110s","unit":"s","direction":"nerf","notes":"in_notes","note":"Victor: Shocking Reanimation T3 reduced from -120s Cooldown to -110s","note_index":70,"text":"Victor, Shocking Reanimation T3 upgrade: -120s Cooldown to -110s Cooldown"},
+ {"id":"victor-shocking-reanimation-3-damage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"upgrade:3:Damage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":150,"new":175,"old_display":"+150","new_display":"+175","unit":"","direction":"buff","notes":"in_notes","note_ref":"victor-shocking-reanimation-3-abilitycooldown","text":"Victor, Shocking Reanimation T3 upgrade: +150 Damage to +175 Damage"},
+ {"id":"vindicta-assassinate-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"scale:LowHealthEnemyDamageBonus","label":"Max Bonus Damage spirit scaling","kind":"changed","layer":"value","old":1.7,"new":2,"unit":"","direction":"buff","notes":"in_notes","note":"Vindicta: Assassinate Max Bonus Damage spirit scaling increased from 1.7 to 2.0","note_index":72,"text":"Vindicta, Assassinate: Max Bonus Damage spirit scaling 1.7 to 2"},
+ {"id":"viscous-goo-ball-2-bulletresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"upgrade:2:BulletResist","label":"Bullet Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":10,"new_display":"+10%","unit":"%","notes":"in_notes","note":"Viscous: Goo Ball T2 now also increases Bullet and Spirit Resist by +10%","note_index":65,"text":"Viscous, Goo Ball T2 upgrade now changes Bullet Resist by +10%"},
+ {"id":"viscous-goo-ball-2-techresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"upgrade:2:TechResist","label":"Spirit Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":10,"new_display":"+10%","unit":"%","notes":"in_notes","note_ref":"viscous-goo-ball-2-bulletresist","text":"Viscous, Goo Ball T2 upgrade now changes Spirit Resist by +10%"},
+ {"id":"viscous-goo-ball-m-vecabilityupgrades-1-m-vecpropertyupgrades-bulletresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BulletResist]","label":"Ability upgrades 2: Property upgrades: bullet resist","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 10, property name BulletResist","unit":"","notes":"in_notes","note_ref":"viscous-goo-ball-2-bulletresist","text":"Viscous, Goo Ball: Ability upgrades 2: Property upgrades: bullet resist none to bonus 10, property name BulletResist","ai_label":"Goo Ball T2 bullet resist bonus"},
+ {"id":"viscous-goo-ball-m-vecabilityupgrades-1-m-vecpropertyupgrades-techresist","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=TechResist]","label":"Ability upgrades 2: Property upgrades: tech resist","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 10, property name TechResist","unit":"","notes":"in_notes","note_ref":"viscous-goo-ball-2-bulletresist","text":"Viscous, Goo Ball: Ability upgrades 2: Property upgrades: tech resist none to bonus 10, property name TechResist","ai_label":"Goo Ball T2 spirit resist bonus"},
+ {"id":"viscous-puddle-punch-2-lifestealpercentonhit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:2:LifeStealPercentOnHit","label":"Life steal percent on hit","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"new":60,"old_display":"+40","new_display":"+60","unit":"","notes":"in_notes","note":"Viscous: Puddle Punch T2 increased from +40% Lifesteal to +60%","note_index":64,"text":"Viscous, Puddle Punch T2 upgrade: +40 Life steal percent on hit to +60 Life steal percent on hit"},
+ {"id":"vyper-screwjab-dagger-m-debuffmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"struct:m_DebuffModifier/m_eHudDisplayLocation","label":"Debuff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Vyper, Screwjab Dagger: Debuff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"vyper-screwjab-dagger-m-debuffmodifier-m-bishidden","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"struct:m_DebuffModifier/m_bIsHidden","label":"Debuff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Vyper, Screwjab Dagger: Debuff modifier: Is hidden yes to no"},
+ {"id":"vyper-screwjab-dagger-m-debuffmodifier-m-emodifierdisplaylocaiton","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"struct:m_DebuffModifier/m_eModifierDisplayLocaiton","label":"Debuff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Vyper, Screwjab Dagger: Debuff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"warden-alchemical-flask-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.731203,"new":0.63,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Alchemical Flask spirit scaling reduced from 0.73 to 0.63","note_index":74,"text":"Warden, Alchemical Flask: Damage spirit scaling 0.7312 to 0.63"},
+ {"id":"warden-alchemical-flask-2-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"new":35,"old_display":"+40","new_display":"+35","unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Alchemical Flask T2 reduced from +40 Damage to +35","note_index":75,"text":"Warden, Alchemical Flask T2 upgrade: +40 Damage to +35 Damage"},
+ {"id":"warden-alchemical-flask-2-weaponpowerdebuff","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:WeaponPowerDebuff","label":"Weapon Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-20,"new":-25,"old_display":"-20%","new_display":"-25%","unit":"%","direction":"nerf","notes":"in_notes","note_ref":"warden-alchemical-flask-2-damage","text":"Warden, Alchemical Flask T2 upgrade: -20% Weapon Damage to -25% Weapon Damage"},
+ {"id":"warden-willpower-combatbarrier","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_high_alert","section_name":"Willpower","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","layer":"value","old":0.5,"new":0.8,"unit":"","direction":"buff","notes":"in_notes","note":"Warden: Willpower spirit scaling increased from +0.5 to +0.8","note_index":77,"text":"Warden, Willpower: Barrier spirit scaling 0.5 to 0.8"},
+ {"id":"warden-binding-word-3-abilitycooldown","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_lock_down","section_name":"Binding Word","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-18,"new":-14,"old_display":"-18s","new_display":"-14s","unit":"s","direction":"nerf","notes":"in_notes","note":"Warden: Binding Word T3 reduced from -18s Cooldown to -14s","note_index":78,"text":"Warden, Binding Word T3 upgrade: -18s Cooldown to -14s Cooldown"},
+ {"id":"warden-last-stand-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:HealthStealPctHero","label":"Hero Lifesteal","kind":"changed","layer":"value","old":65,"new":75,"unit":"%","direction":"buff","notes":"in_notes","note":"Warden: Last Stand lifesteal increased from 65% to 75%","note_index":79,"text":"Warden, Last Stand: Hero Lifesteal 65% to 75%"},
+ {"id":"warden-last-stand-2-abilitycooldown","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-30,"new":-35,"old_display":"-30s","new_display":"-35s","unit":"s","direction":"buff","notes":"in_notes","note":"Warden: Last Stand T2 increased from -30s Cooldown to -35s","note_index":80,"text":"Warden, Last Stand T2 upgrade: -30s Cooldown to -35s Cooldown"},
+ {"id":"warden-last-stand-3-abilityduration","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":4,"old_display":"+3s","new_display":"+4s","unit":"s","direction":"buff","notes":"in_notes","note":"Warden: Last Stand T3 increased from +3s Duration to +4s","note_index":81,"text":"Warden, Last Stand T3 upgrade: +3s Duration to +4s Duration"},
+ {"id":"warden-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2264,"new":1850.39,"unit":"","notes":"in_notes","note":"Warden: Alchemical Flask T2 increased from -20% Weapon Damage to -25%","note_index":76,"text":"Warden, Weapon: Falloff end range 2264 to 1850.39"},
+ {"id":"warden-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":787,"new":708.661,"unit":"","notes":"in_notes","note_ref":"warden-weapon-m-fldamagefalloffendrange","text":"Warden, Weapon: Falloff start range 787 to 708.661"},
+ {"id":"opening-rounds-baseattackdamagepercentbonus","group":"items","entity":"upgrade_pristine_emblem","entity_name":"Opening Rounds","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BaseAttackDamagePercentBonus","label":"Weapon Damage","kind":"changed","layer":"value","old":30,"new":25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Opening Rounds: Conditional Weapon Damage bonus reduced from 30% to 25%","note_index":5,"text":"Opening Rounds: Weapon Damage 30% to 25%"},
+ {"id":"all-heroes-jump-m-debuffmodifier-m-nattributes","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_DebuffModifier/m_nAttributes","label":"Debuff modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"unmatched","text":"All heroes, Jump: Debuff modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Jump debuff modifier attributes (added)"},
+ {"id":"idol-cashin-map-object-m-icomebackbounty","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_iComebackBounty","label":"Comeback bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":155,"new":170,"unit":"","trend":"up","notes":"unmatched","text":"Idol cashin (map object): Comeback bounty 155 to 170","ai_label":"Urn comeback bounty"},
+ {"id":"idol-cashin-map-object-m-fltimetogiveup","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flTimeToGiveUp","label":"Time to give up","raw_label":true,"kind":"changed","layer":"mechanic","old":75,"new":60,"unit":"","trend":"down","notes":"in_notes","note":"Urn give up time reduced from 75s to 60s","note_index":0,"text":"Idol cashin (map object): Time to give up 75 to 60","ai_label":"Urn give up time"},
+ {"id":"idol-cashin-map-object-m-fltimetowarnaboutgivingup","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flTimeToWarnAboutGivingUp","label":"Time to warn about giving up","raw_label":true,"kind":"changed","layer":"mechanic","old":65,"new":50,"unit":"","trend":"down","notes":"unmatched","text":"Idol cashin (map object): Time to warn about giving up 65 to 50","ai_label":"Urn warning time before giving up"},
+ {"id":"idol-cashin-map-object-m-strurngiveuptempvocalizesound","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_strUrnGiveUpTempVocalizeSound","label":"Urn give up temp vocalize sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:spirit_jar_idol_waiting_on_bridge_09_idol","unit":"","text":"Idol cashin (map object): Urn give up temp vocalize sound soundevent:spirit_jar_idol_waiting_on_bridge_09_idol to none"},
+ {"id":"idol-cashin-map-object-m-strurngiveupwarnsound","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_strUrnGiveUpWarnSound","label":"Urn give up warn sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:spirit_jar_idol_waiting_on_bridge_01_idol","unit":"","text":"Idol cashin (map object): Urn give up warn sound soundevent:spirit_jar_idol_waiting_on_bridge_01_idol to none"}
  ]
 }

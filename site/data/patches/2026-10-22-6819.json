@@ -1,0 +1,65 @@
+{
+ "schema": 2,
+ "id": "2026-10-22-6819",
+ "build": 6819,
+ "previous_build": 6817,
+ "date": "2026-10-22",
+ "time": "2026-10-22T23:53:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "17462b250a0ca80e7f80102f2c83cc3eecff5f12",
+  "previous_commit": "04d261bfd6fddf07647416ab0382f9468c102830",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/04d261bfd6fd...17462b250a0c"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_artist_pullbrush": {
+   "name": "Living Ink"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f8298dbd3d3a9262b40462163d09d8ccf67c0bdc7067b391907ce2087b509005",
+  "generated": "2026-12-11T04:30:49Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-living-ink-m-flminstrokedistance","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_artist_pullbrush","section_name":"Living Ink","stat":"struct:m_flMinStrokeDistance","label":"Min stroke distance","raw_label":true,"kind":"changed","layer":"mechanic","new":15,"unit":"","notes":"no_notes","text":"Other abilities: Min stroke distance none to 15","ai_label":"Living Ink minimum stroke distance"}
+ ]
+}

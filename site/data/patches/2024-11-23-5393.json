@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2024-11-23-5393",
+ "build": 5393,
+ "previous_build": 5392,
+ "date": "2024-11-23",
+ "time": "2024-11-23T17:25:21Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1a22bd5cfb70a25375ba504fa2e5e37cc3af1d8c",
+  "previous_commit": "ffd423c22021f14b7f6803c73c23d489e9a76646",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ffd423c22021...1a22bd5cfb70"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ffc7e2498a48f06ee01c90f4f39fbbc9fede551b0ef4b4d07f16590e01748c09",
+  "generated": "2026-12-11T04:34:29Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-ability-golden-idol-m-flrevealtime","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_flRevealTime","label":"Reveal time","raw_label":true,"kind":"changed","layer":"mechanic","old":25,"new":40,"unit":"","notes":"no_notes","text":"Other abilities: Reveal time 25 to 40","ai_label":"Golden Idol reveal time"}
+ ]
+}

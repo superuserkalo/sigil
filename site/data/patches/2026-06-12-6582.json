@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-06-12-6582",
+ "build": 6582,
+ "previous_build": 6580,
+ "date": "2026-06-12",
+ "time": "2026-06-13T01:34:06Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d6ae4fc853c84e32bc4f5005920bd79a0de15f2a",
+  "previous_commit": "fcaafd57db4914f874c3250b7ee7ffca5d0d799a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fcaafd57db49...d6ae4fc853c8"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"shiv-killing-blow-m-flkillableglowrange","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_flKillableGlowRange","label":"Killable glow range","raw_label":true,"kind":"changed","layer":"internal","new":2000,"unit":"","text":"Shiv, Killing Blow: Killable glow range none to 2000"},
+ {"id":"shiv-killing-blow-m-killablemodifier-m-shivonlydeathstatus","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_KillableModifier/m_ShivOnlyDeathStatus","label":"Killable modifier: Shiv only death status","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/status_fx/status_fx_shiv_killing_blow_indicator.vpcf","new":"resource_name:","unit":"","text":"Shiv, Killing Blow: Killable modifier: Shiv only death status resource_name:particles/status_fx/status_fx_shiv_killing_blow_indicator.vpcf to resource_name:"}
+ ]
+}

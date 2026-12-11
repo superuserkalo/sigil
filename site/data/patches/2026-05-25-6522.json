@@ -1,0 +1,100 @@
+{
+ "schema": 2,
+ "id": "2026-05-25-6522",
+ "build": 6522,
+ "previous_build": 6520,
+ "date": "2026-05-25",
+ "time": "2026-05-26T00:58:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "fb84a5687ff22d250a9f0caf058320a19520b2ae",
+  "previous_commit": "194f533c53144c9376d67850954855e2b41e7a80",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/194f533c5314...fb84a5687ff2"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 25,
+  "buffs": 2,
+  "nerfs": 0,
+  "added": 5,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 7,
+  "mechanic": 18,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "585ccaa82443b053faa73b8100c90e29b4f4bf4356d09db247e567123609d551",
+  "generated": "2026-12-11T04:31:41Z",
+  "count": 18
+ },
+ "changes": [
+ {"id":"idol-cashin-map-object-m-flcashintime","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flCashInTime","label":"Cash in time","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":10,"unit":"","trend":"up","notes":"no_notes","text":"Idol cashin (map object): Cash in time 5 to 10","ai_label":"Idol cash in time"},
+ {"id":"idol-cashin-map-object-m-flcashintimeextension","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flCashInTimeExtension","label":"Cash in time extension","raw_label":true,"kind":"changed","layer":"mechanic","new":3,"unit":"","notes":"no_notes","text":"Idol cashin (map object): Cash in time extension none to 3","ai_label":"Idol cash in time extension"},
+ {"id":"idol-cashin-map-object-m-flcashintimefavored","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flCashInTimeFavored","label":"Cash in time favored","raw_label":true,"kind":"changed","layer":"mechanic","old":3,"new":5,"unit":"","trend":"up","notes":"no_notes","text":"Idol cashin (map object): Cash in time favored 3 to 5","ai_label":"Idol cash in time for favored team"},
+ {"id":"idol-cashin-map-object-m-flcashintimeunfavored","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flCashInTimeUnfavored","label":"Cash in time unfavored","raw_label":true,"kind":"changed","layer":"mechanic","old":10,"new":15,"unit":"","trend":"up","notes":"no_notes","text":"Idol cashin (map object): Cash in time unfavored 10 to 15","ai_label":"Idol cash in time for unfavored team"},
+ {"id":"idol-cashin-map-object-m-comebackauramodifier-m-modifierprovidedbyaura-m-vecscriptvalues-m","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_modifierProvidedByAura/m_vecScriptValues/[=MODIFIER_VALUE_BULLET_ARMOR_DAMAGE_RESIST]/m_value","label":"Comeback aura modifier: M modifier provided by aura: Script values: MODIFIER VALUE BULLET ARMOR DAMAGE RESIST: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":35,"unit":"","trend":"down","notes":"no_notes","text":"Idol cashin (map object): Comeback aura modifier: M modifier provided by aura: Script values: MODIFIER VALUE BULLET ARMOR DAMAGE RESIST: M value 50 to 35","ai_label":"Comeback aura bullet damage resistance"},
+ {"id":"idol-cashin-map-object-m-comebackauramodifier-m-modifierprovidedbyaura-m-vecscriptvalues-m-2","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_modifierProvidedByAura/m_vecScriptValues/[=MODIFIER_VALUE_TECH_ARMOR_DAMAGE_RESIST]/m_value","label":"Comeback aura modifier: M modifier provided by aura: Script values: MODIFIER VALUE TECH ARMOR DAMAGE RESIST: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":50,"new":35,"unit":"","trend":"down","notes":"no_notes","text":"Idol cashin (map object): Comeback aura modifier: M modifier provided by aura: Script values: MODIFIER VALUE TECH ARMOR DAMAGE RESIST: M value 50 to 35","ai_label":"Comeback aura tech damage resistance"},
+ {"id":"idol-cashin-map-object-m-flphysicsradius","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_flPhysicsRadius","label":"Physics radius","raw_label":true,"kind":"changed","layer":"mechanic","old":12,"new":15.6,"unit":"","trend":"up","notes":"no_notes","text":"Idol cashin (map object): Physics radius 12 to 15.6","ai_label":"Idol cash in physics radius"},
+ {"id":"idol-walkback-modifier-m-flautoruntime","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flAutoRunTime","label":"Auto run time","raw_label":true,"kind":"changed","layer":"mechanic","old":45,"new":70,"unit":"","trend":"up","notes":"no_notes","text":"Idol walkback (modifier): Auto run time 45 to 70","ai_label":"Idol walkback auto run time"},
+ {"id":"idol-walkback-modifier-m-flfastspeed","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flFastSpeed","label":"Fast speed","raw_label":true,"kind":"changed","layer":"mechanic","old":400,"new":700,"unit":"","trend":"up","notes":"no_notes","text":"Idol walkback (modifier): Fast speed 400 to 700","ai_label":"Idol walkback fast speed"},
+ {"id":"idol-walkback-modifier-m-flstopdistance","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flStopDistance","label":"Stop distance","raw_label":true,"kind":"changed","layer":"mechanic","old":600,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Idol walkback (modifier): Stop distance 600 to 1000","ai_label":"Idol walkback stop distance"},
+ {"id":"idol-walkback-modifier-m-flwaittimedistance","group":"general","entity":"modifiers-modifier_citadel_idol_walkback","entity_name":"Idol walkback (modifier)","section":"base","section_name":"","stat":"struct:m_flWaitTimeDistance","label":"Wait time distance","raw_label":true,"kind":"changed","layer":"mechanic","new":1574.8,"unit":"","notes":"no_notes","text":"Idol walkback (modifier): Wait time distance none to 1574.8","ai_label":"Idol walkback wait time distance"},
+ {"id":"other-abilities-soul-urn-airmoveincreasepercent","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:AirMoveIncreasePercent","label":"Air Jump/Dash Distance","kind":"changed","layer":"value","new":10,"unit":"%","notes":"no_notes","text":"Other abilities: Air Jump/Dash Distance none to 10%"},
+ {"id":"other-abilities-soul-urn-bonussprintacceleration","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:BonusSprintAcceleration","label":"Bonus sprint acceleration","kind":"changed","layer":"value","new":14,"unit":"","notes":"no_notes","text":"Other abilities: Bonus sprint acceleration none to 14"},
+ {"id":"other-abilities-soul-urn-groundmoveincreasepercent","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:GroundMoveIncreasePercent","label":"Ground move increase percent","kind":"changed","layer":"value","new":10,"unit":"","notes":"no_notes","text":"Other abilities: Ground move increase percent none to 10"},
+ {"id":"other-abilities-soul-urn-bonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","layer":"value","old":0,"new":2,"unit":"m","direction":"buff","notes":"no_notes","text":"Other abilities: Sprint Speed 0m to 2m"},
+ {"id":"other-abilities-soul-urn-stamina","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:Stamina","label":"Stamina","kind":"changed","layer":"value","new":1,"unit":"","notes":"no_notes","text":"Other abilities: Stamina none to 1"},
+ {"id":"other-abilities-soul-urn-staminacooldownreduction","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:StaminaCooldownReduction","label":"Stamina Recovery","kind":"changed","layer":"value","new":15,"unit":"%","notes":"no_notes","text":"Other abilities: Stamina Recovery none to 15%"},
+ {"id":"other-abilities-soul-urn-trailingteambonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"prop:TrailingTeamBonusSprintSpeed","label":"Trailing team bonus sprint speed","kind":"changed","layer":"value","old":0,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Other abilities: Trailing team bonus sprint speed 0 to 6"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=AirMoveIncreasePercent]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: AirMoveIncreasePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: AirMoveIncreasePercent","ai_label":"Soul Urn intrinsic air move increase percent"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste-2","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusSprintAcceleration]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BonusSprintAcceleration","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BonusSprintAcceleration","ai_label":"Soul Urn intrinsic bonus sprint acceleration"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste-3","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=GroundMoveIncreasePercent]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: GroundMoveIncreasePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: GroundMoveIncreasePercent","ai_label":"Soul Urn intrinsic ground move increase percent"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste-5","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=Stamina]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: Stamina","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: Stamina","ai_label":"Soul Urn intrinsic stamina"},
+ {"id":"other-abilities-soul-urn-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregiste-4","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=StaminaCooldownReduction]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: StaminaCooldownReduction","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: StaminaCooldownReduction","ai_label":"Soul Urn intrinsic stamina cooldown reduction"},
+ {"id":"other-abilities-soul-urn-m-holdingidolmodifier-m-nenabledstatemask","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_HoldingIdolModifier/m_nEnabledStateMask","label":"Holding idol modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_SPRINT_DISABLED...","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_ATTRIBUTE_CANNOT_BE_P...","unit":"","notes":"no_notes","text":"Other abilities: Holding idol modifier: Enabled state mask MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_STATE_SPRINT_DISABLED... to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_ZIPLINE_DISABLED | MODIFIER_ATTRIBUTE_CANNOT_BE_P...","ai_label":"Holding idol modifier enabled states"},
+ {"id":"other-abilities-soul-urn-m-fltimetodamage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_flTimeToDamage","label":"Time to damage","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":50,"unit":"","notes":"no_notes","text":"Other abilities: Time to damage 35 to 50","ai_label":"Soul Urn time to damage"}
+ ]
+}

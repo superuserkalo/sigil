@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-10-02-6738",
+ "build": 6738,
+ "previous_build": 6736,
+ "date": "2026-10-02",
+ "time": "2026-10-02T21:25:26Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "86c1ed69fbccaa417824428c6d9407461b550c70",
+  "previous_commit": "2a292817d9cc7bbf474b51f7cec924cbbdcce2fb",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a292817d9cc...86c1ed69fbcc"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"rat-king-m-strherodebutsound","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_strHeroDebutSound","label":"Hero debut sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Generated.Ratking.Hero.Reveal.VO","unit":"","text":"Rat King: Hero debut sound none to soundevent:Generated.Ratking.Hero.Reveal.VO"}
+ ]
+}

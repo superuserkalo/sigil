@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-06-04-6552",
+ "build": 6552,
+ "previous_build": 6547,
+ "date": "2026-06-04",
+ "time": "2026-06-04T22:42:06Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "24ebfd591cd3221eded8b479986034cceca785fc",
+  "previous_commit": "c89cb4dab62ee238c27945987a94c8560618ebd0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c89cb4dab62e...24ebfd591cd3"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "778884a2802ab5ed52f9b294d5a62d2185323b1be6c73ba059c0e9e62cce1807",
+  "generated": "2026-12-11T04:31:26Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"idol-cashin-map-object-m-comebackauramodifier-m-flmodifierprovidedbyauraduration","group":"general","entity":"misc-citadel_idol_cashin","entity_name":"Idol cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier/m_flModifierProvidedByAuraDuration","label":"Comeback aura modifier: Modifier provided by aura duration","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Idol cashin (map object): Comeback aura modifier: Modifier provided by aura duration none to 1","ai_label":"Idol cashin comeback aura modifier duration"}
+ ]
+}

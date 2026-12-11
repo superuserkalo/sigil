@@ -1,31 +1,92 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-10-08-5944",
  "build": 5944,
- "previous_build": 5940,
+ "previous_build": 5942,
  "date": "2025-10-08",
  "time": "2025-10-08T17:11:54Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "ca172755bf2318e7aab4deae0287f8723e98badd",
-  "previous_commit": "b6cc3e9943927a8c8935a115c6e9e703ed35a376",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b6cc3e994392...ca172755bf23"
+  "previous_commit": "27f80159478d1ed93deb59cffaec315b9a974325",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/27f80159478d...ca172755bf23"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_frank",
+   "hero_nano"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ae7dd383298e5475392b35c1d5db3510b0d45b046db39572a5fab96d844faa35",
+  "generated": "2026-12-11T04:33:05Z",
+  "count": 2
  },
  "changes": [
- {"id":"calico-return-to-shadows-m-bitschannelenabledstatemask-modifier-state-do-not-draw-model","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_DO_NOT_DRAW_MODEL","label":"State while channeling: do not draw model","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Calico, Return to Shadows: State while channeling: do not draw model on to off"}
+ {"id":"calico-return-to-shadows-m-autochannelmodifier","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_AutoChannelModifier","label":"New modifier: channeling (auto channel modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Calico, Return to Shadows: New modifier: channeling (auto channel modifier)","ai_label":"Calico auto channel modifier (channeling effect)"},
+ {"id":"calico-return-to-shadows-m-bitschannelenabledstatemask-modifier-state-do-not-draw-model","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_DO_NOT_DRAW_MODEL","label":"State while channeling: do not draw model","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Calico, Return to Shadows: State while channeling: do not draw model on to off"},
+ {"id":"victor-aura-of-suffering-m-auraoffmodifier-m-vecautoregistermodifiervaluefromabilityproper","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_AuraOffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=IncomingDamagePercent]","label":"Aura off modifier: Auto register modifier value from ability property name: IncomingDamagePercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Aura off modifier: Auto register modifier value from ability property name: IncomingDamagePercent","ai_label":"Victor aura-off modifier: incoming damage percent value"}
  ]
 }

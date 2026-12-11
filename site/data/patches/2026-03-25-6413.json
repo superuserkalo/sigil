@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-25-6413",
  "build": 6413,
  "previous_build": 6411,
@@ -11,72 +11,745 @@
   "previous_commit": "000b9ad3afecaea39d4c853b77f3a342f2e1356f",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/000b9ad3afec...0b60ee4ccb11"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_astro",
+   "hero_bebop",
+   "hero_doorman",
+   "hero_familiar",
+   "hero_forge",
+   "hero_inferno",
+   "hero_nano"
+  ],
+  "nerfed": [
+   "hero_ghost",
+   "hero_kelvin",
+   "hero_mirage",
+   "hero_necro",
+   "hero_priest",
+   "hero_unicorn"
+  ],
+  "adjusted": [
+   "hero_frank",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_afterburn": {
+   "name": "Afterburn",
+   "hero": "hero_inferno",
+   "slot": 3,
+   "icon": "/img/abilities/ability_afterburn.webp"
+  },
+  "ability_crackshot": {
+   "name": "Crackshot",
+   "hero": "hero_astro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_crackshot.webp"
+  },
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "ability_doorman_doorway": {
+   "name": "Doorway",
+   "hero": "hero_doorman",
+   "slot": 2,
+   "icon": "/img/abilities/ability_doorman_doorway.webp"
+  },
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  },
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  },
+  "ability_fire_bomb": {
+   "name": "Concussive Combustion",
+   "hero": "hero_inferno",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fire_bomb.webp"
+  },
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_frank_selfzap": {
+   "name": "Jumpstart",
+   "hero": "hero_frank",
+   "slot": 2,
+   "icon": "/img/abilities/ability_frank_selfzap.webp"
+  },
+  "ability_ice_grenade": {
+   "name": "Frost Grenade",
+   "hero": "hero_kelvin",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ice_grenade.webp"
+  },
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "ability_nano_dash": {
+   "name": "Leaping Slash",
+   "hero": "hero_nano",
+   "slot": 2,
+   "icon": "/img/abilities/ability_nano_dash.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_zombiewall": {
+   "name": "Grasping Hands",
+   "hero": "hero_necro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_necro_zombiewall.webp"
+  },
+  "ability_priest_flashbang": {
+   "name": "Consecrating Grenade",
+   "hero": "hero_priest",
+   "slot": 1,
+   "icon": "/img/abilities/ability_priest_flashbang.webp"
+  },
+  "ability_priest_knockback": {
+   "name": "Gutshot",
+   "hero": "hero_priest",
+   "slot": 2,
+   "icon": "/img/abilities/ability_priest_knockback.webp"
+  },
+  "ability_unicorn_prismaticguard": {
+   "name": "Dazzling Trick",
+   "hero": "hero_unicorn",
+   "slot": 2,
+   "icon": "/img/abilities/ability_unicorn_prismaticguard.webp"
+  },
+  "ability_werewolf_unloadgun": {
+   "name": "Slam Fire",
+   "hero": "hero_werewolf",
+   "slot": 1,
+   "icon": "/img/abilities/ability_werewolf_unloadgun.webp"
+  },
+  "citadel_ability_fissure_wall": {
+   "name": "Spectral Wall",
+   "hero": "hero_forge",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_fissure_wall.webp"
+  },
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "citadel_weapon_ghost_set": {
+   "name": "Weapon",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/citadel_weapon_ghost_set.webp"
+  },
+  "citadel_weapon_werewolf_rifle": {
+   "name": "Weapon",
+   "hero": "hero_werewolf",
+   "icon": "/img/abilities/citadel_weapon_werewolf_rifle.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "mirage_tornado": {
+   "name": "Dust Devil",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  }
+ },
  "counts": {
-  "changes": 52,
+  "changes": 128,
   "buffs": 19,
   "nerfs": 22,
   "added": 0,
-  "removed": 0,
+  "removed": 64,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 15,
-  "items": 0
+  "heroes": 38,
+  "items": 0,
+  "values": 52,
+  "mechanic": 10,
+  "internal": 66,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a45c40e24f4e96b8556689193bd92f855b9d7ef50b915fab6bb88aebd4036de8",
+  "generated": "2026-12-11T04:31:58Z",
+  "count": 12
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "434d42d131ccca0cd6381ae18e7a4066fd15b9623537d6859b44d496631c3f2b",
+  "generated": "2026-12-11T04:32:06Z",
+  "headline": "Broad nerfs to Mirage, Graves, Celeste and Venator; Infernus, Bebop and Doorman gain the most",
+  "summary": "This patch mostly tightens damage and sustain on several spirit and gun-based heroes, with Mirage, Graves and Venator losing the most. Infernus, Bebop, The Doorman and Holliday gain clear power, and Victor and Silver trade strengths for weaknesses.",
+  "game_wide": "The only game-wide change is Street Brawl, where per-round AP doubles from 5 to 10, so that mode gets a faster item economy while standard matches are unaffected.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Health regen rises from 1.5 to 2.5, a large jump in sustain that makes him harder to burst down between fights."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Leaping Slash gains 10 impact damage, a flat addition that helps its engage and chase without changing its rhythm."
+   },
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Crackshot's upgrade 3 cooldown reduction per headshot grows from -4s to -6s, and the NPC version from -2s to -3s."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Medicinal Specter upgrade 3 duration rises from 1s to 1.5s and Spectral Wall duration from 5s to 5.5s, adding utility."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Naptime's upgrade 3 now makes him unstoppable while channeling, a new gain that protects his key ability from interruption."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 3158,
+   "output": 3274
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_astro",
+   "hero_bebop",
+   "hero_forge",
+   "hero_inferno",
+   "hero_nano"
+  ],
+  "nerfed": [
+   "hero_kelvin",
+   "hero_necro",
+   "hero_priest",
+   "hero_unicorn"
+  ],
+  "adjusted": [
+   "hero_doorman",
+   "hero_familiar",
+   "hero_frank",
+   "hero_ghost",
+   "hero_mirage",
+   "hero_werewolf"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-ebasehealthregen","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":1.5,"new":2.5,"unit":"/s","direction":"buff","notes":"no_notes","text":"Bebop: Health regen 1.5/s to 2.5/s"},
- {"id":"calico-leaping-slash-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":0,"new":10,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Impact Damage 0 to 10"},
- {"id":"celeste-dazzling-trick-3-debuffduration","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":2,"new":1.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Celeste, Dazzling Trick: Debuff Duration (upgrade 3) 2s to 1.5s"},
- {"id":"celeste-ebasehealthregen","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2,"new":1,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Celeste: Health regen 2/s to 1/s"},
- {"id":"graves-borrowed-decree-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:Damage","label":"Damage","kind":"changed","old":150,"new":135,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Damage 150 to 135"},
- {"id":"graves-borrowed-decree-summonhealth","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonHealth","label":"Summon Health","kind":"changed","old":200,"new":180,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Summon Health 200 to 180"},
- {"id":"graves-borrowed-decree-summonhealth-elevelupboons","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonHealth:ELevelUpBoons","label":"Summon Health scaling with e level up boons","kind":"changed","old":12,"new":8,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Summon Health scaling with e level up boons 12 to 8"},
- {"id":"graves-grasping-hands-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.9,"new":1.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Grasping Hands: Damage spirit scaling 1.9 to 1.6"},
- {"id":"graves-grasping-hands-3-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","new":-10,"unit":"s","notes":"no_notes","text":"Graves, Grasping Hands: Cooldown (upgrade 3) none to -10s"},
- {"id":"graves-grasping-hands-3-summoncount","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:SummonCount","label":"Summon count","tier":3,"kind":"changed","old":2,"new":1,"unit":"","notes":"no_notes","text":"Graves, Grasping Hands: Summon count (upgrade 3) 2 to 1"},
- {"id":"holliday-crackshot-3-abilitycooldownperheadshot","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshot","label":"Cooldown Per Headshot","tier":3,"kind":"changed","old":-4,"new":-6,"unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot: Cooldown Per Headshot (upgrade 3) -4s to -6s"},
- {"id":"holliday-crackshot-3-abilitycooldownperheadshotnpc","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshotNPC","label":"Cooldown Per Headshot NPC","tier":3,"kind":"changed","old":-2,"new":-3,"unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot: Cooldown Per Headshot NPC (upgrade 3) -2s to -3s"},
- {"id":"infernus-afterburn-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","old":12,"new":14,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Afterburn: Damage Per Second 12 to 14"},
- {"id":"infernus-afterburn-1-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"kind":"changed","old":14,"new":16,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Afterburn: Damage Per Second (upgrade 1) 14 to 16"},
- {"id":"infernus-concussive-combustion-2-abilitycooldown","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_fire_bomb","section_name":"Concussive Combustion","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-65,"new":-75,"unit":"s","direction":"buff","notes":"no_notes","text":"Infernus, Concussive Combustion: Cooldown (upgrade 2) -65s to -75s"},
- {"id":"infernus-concussive-combustion-2-lifestealpercentonhit","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_fire_bomb","section_name":"Concussive Combustion","stat":"upgrade:2:LifeStealPercentOnHit","label":"Life steal percent on hit","tier":2,"kind":"changed","old":85,"new":100,"unit":"","notes":"no_notes","text":"Infernus, Concussive Combustion: Life steal percent on hit (upgrade 2) 85 to 100"},
- {"id":"kelvin-frost-grenade-damage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.8,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Frost Grenade: Damage spirit scaling 0.8 to 0.7"},
- {"id":"kelvin-frost-grenade-3-damage-eaddtoscale","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":0.9,"new":0.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Frost Grenade: Damage spirit scaling (upgrade 3) 0.9 to 0.8"},
- {"id":"lady-geist-life-drain-lifedrainpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"scale:LifeDrainPerSecond","label":"Damage Per Second spirit scaling","kind":"changed","old":0.536216,"new":0.43,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Life Drain: Damage Per Second spirit scaling 0.5362 to 0.43"},
- {"id":"lady-geist-life-drain-3-lifedrainpersecond-eaddtoscale","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:LifeDrainPerSecond:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"kind":"changed","old":0.3,"new":0.4,"unit":"","direction":"buff","notes":"no_notes","text":"Lady Geist, Life Drain: Damage Per Second spirit scaling (upgrade 3) 0.3 to 0.4"},
- {"id":"lady-geist-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2047.24,"new":1889.76,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff end range 2047.24 to 1889.76"},
- {"id":"lady-geist-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":787.402,"new":669.291,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff start range 787.402 to 669.291"},
- {"id":"mcginnis-spectral-wall-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_fissure_wall","section_name":"Spectral Wall","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":5,"new":5.5,"unit":"s","direction":"buff","notes":"no_notes","text":"McGinnis, Spectral Wall: Duration 5s to 5.5s"},
- {"id":"mcginnis-medicinal-specter-3-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"kind":"changed","old":1,"new":1.5,"unit":"s","direction":"buff","notes":"no_notes","text":"McGinnis, Medicinal Specter: Duration (upgrade 3) 1s to 1.5s"},
- {"id":"mcginnis-mini-turret-turretdps","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretDPS","label":"Turret DPS spirit scaling","kind":"changed","old":0.389975,"new":0.39,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Mini Turret: Turret DPS spirit scaling 0.39 to 0.39"},
- {"id":"mirage-fire-scarabs-dps","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","old":10,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Damage Per Second 10 to 9"},
- {"id":"mirage-fire-scarabs-1-dps","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"kind":"changed","old":8,"new":7,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Damage Per Second (upgrade 1) 8 to 7"},
- {"id":"mirage-fire-scarabs-3-dps-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"kind":"changed","old":0.23,"new":0.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Damage Per Second spirit scaling (upgrade 3) 0.23 to 0.17"},
- {"id":"mirage-djinn-s-mark-procdamagebase","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"scale:ProcDamageBase","label":"Base Damage spirit scaling","kind":"changed","old":0.44,"new":0.38,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Base Damage spirit scaling 0.44 to 0.38"},
- {"id":"mirage-dust-devil-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Dust Devil: Cooldown 32s to 36s"},
- {"id":"mirage-dust-devil-2-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-8,"new":-12,"unit":"s","direction":"buff","notes":"no_notes","text":"Mirage, Dust Devil: Cooldown (upgrade 2) -8s to -12s"},
- {"id":"mirage-dust-devil-3-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:3:HoldInPlaceDuration","label":"Lift Duration","tier":3,"kind":"changed","new":0.3,"unit":"s","notes":"no_notes","text":"Mirage, Dust Devil: Lift Duration (upgrade 3) none to 0.3s"},
- {"id":"rem-naptime-3-unstoppablewhilechanneling","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:3:UnstoppableWhileChanneling","label":"Unstoppable while channeling","tier":3,"kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Rem, Naptime: Unstoppable while channeling (upgrade 3) none to 1"},
- {"id":"silver-slam-fire-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire: Cooldown 22s to 25s"},
- {"id":"silver-slam-fire-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-7,"new":-10,"unit":"s","direction":"buff","notes":"no_notes","text":"Silver, Slam Fire: Cooldown (upgrade 2) -7s to -10s"},
- {"id":"silver-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.1206,"new":0.124,"unit":"","direction":"buff","notes":"no_notes","text":"Silver: Bullet damage per boon 0.1206 to 0.124"},
- {"id":"silver-weapon-m-flbulletdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.5,"new":5.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver, Weapon: Bullet damage 5.5 to 5.4"},
- {"id":"the-doorman-call-bell-slowpercent","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","old":30,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Move Speed 30% to 35%"},
- {"id":"the-doorman-call-bell-radius","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:Radius","label":"Radius","kind":"changed","old":5,"new":6,"unit":"m","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Radius 5m to 6m"},
- {"id":"the-doorman-doorway-doorwaydistance","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"prop:DoorwayDistance","label":"Doorway Distance","kind":"changed","old":60,"new":70,"unit":"m","direction":"buff","notes":"no_notes","text":"The Doorman, Doorway: Doorway Distance 60m to 70m"},
- {"id":"the-doorman-luggage-cart-2-wallimpactdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:2:WallImpactDamage","label":"Wall impact damage","tier":2,"kind":"changed","new":75,"unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Wall impact damage (upgrade 2) none to 75"},
- {"id":"the-doorman-luggage-cart-2-wallimpactdamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:2:WallImpactDamage:EAddToScale","label":"Wall impact damage spirit scaling","tier":2,"kind":"changed","new":0.6,"unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Wall impact damage spirit scaling (upgrade 2) none to 0.6"},
- {"id":"the-doorman-luggage-cart-3-stunduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:3:StunDuration","label":"Stun Duration","tier":3,"kind":"changed","old":1.5,"new":1.25,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman, Luggage Cart: Stun Duration (upgrade 3) 1.5s to 1.25s"},
- {"id":"venator-consecrating-grenade-damage-ebaseweapondamageincrease","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"scale:Damage:EBaseWeaponDamageIncrease","label":"Damage scaling with e base weapon damage increase","kind":"changed","old":1.2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Venator, Consecrating Grenade: Damage scaling with e base weapon damage increase 1.2 to 1"},
- {"id":"venator-gutshot-damage-ebaseweapondamageincrease","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"scale:Damage:EBaseWeaponDamageIncrease","label":"Damage scaling with e base weapon damage increase","kind":"changed","old":1,"new":0.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Venator, Gutshot: Damage scaling with e base weapon damage increase 1 to 0.8"},
- {"id":"venator-gutshot-stunduration","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","old":0.65,"new":0.6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Venator, Gutshot: Stun Duration 0.65s to 0.6s"},
- {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","old":9.5,"new":9,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 9.5m to 9m"},
- {"id":"victor-jumpstart-3-statusresistancepercent","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"upgrade:3:StatusResistancePercent","label":"Debuff Resist","tier":3,"kind":"changed","new":50,"unit":"%","notes":"no_notes","text":"Victor, Jumpstart: Debuff Resist (upgrade 3) none to 50%"},
- {"id":"victor-jumpstart-3-removedebuffs","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"upgrade:3:RemoveDebuffs","label":"Remove debuffs","tier":3,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Victor, Jumpstart: Remove debuffs (upgrade 3) 1 to none"},
- {"id":"victor-eherobulletlifestealeffectiveness","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EHeroBulletLifestealEffectiveness","label":"E hero bullet lifesteal effectiveness","kind":"changed","old":0.7,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Victor: E hero bullet lifesteal effectiveness 0.7 to 1"},
- {"id":"victor-eherospiritlifestealeffectiveness","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EHeroSpiritLifestealEffectiveness","label":"E hero spirit lifesteal effectiveness","kind":"changed","old":0.7,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Victor: E hero spirit lifesteal effectiveness 0.7 to 1"},
- {"id":"victor-modifier-value-base-health-from-level","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":55,"new":46,"unit":"","direction":"nerf","notes":"no_notes","text":"Victor: Health per boon 55 to 46"}
+ {"id":"abrams-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Abrams: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"apollo-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Apollo: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"bebop-ebasehealthregen","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":1.5,"new":2.5,"unit":"/s","direction":"buff","notes":"no_notes","text":"Bebop: Health regen 1.5/s to 2.5/s"},
+ {"id":"bebop-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Bebop: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"billy-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Billy: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"calico-leaping-slash-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","layer":"value","old":0,"new":10,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Impact Damage 0 to 10"},
+ {"id":"calico-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Calico: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"celeste-dazzling-trick-3-debuffduration","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":1.5,"old_display":"+2s","new_display":"+1.5s","unit":"s","direction":"nerf","notes":"no_notes","text":"Celeste, Dazzling Trick T3 upgrade: +2s Debuff Duration to +1.5s Debuff Duration"},
+ {"id":"celeste-ebasehealthregen","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2,"new":1,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Celeste: Health regen 2/s to 1/s"},
+ {"id":"celeste-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Celeste: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"drifter-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Drifter: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"dynamo-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Dynamo: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"graves-borrowed-decree-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":150,"new":135,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Damage 150 to 135"},
+ {"id":"graves-borrowed-decree-summonhealth","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonHealth","label":"Summon Health","kind":"changed","layer":"value","old":200,"new":180,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Summon Health 200 to 180"},
+ {"id":"graves-borrowed-decree-summonhealth-elevelupboons","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonHealth:ELevelUpBoons","label":"Summon Health scaling with level up boons","kind":"changed","layer":"value","old":12,"new":8,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Summon Health scaling with level up boons 12 to 8"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-damage-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/Damage/m_strStreetBrawlValue","label":"Ability properties: Damage: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":105,"new":85,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability properties: Damage: Street brawl value 105 to 85","ai_label":"Graves Borrowed Decree street brawl damage value"},
+ {"id":"graves-grasping-hands-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.9,"new":1.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Grasping Hands: Damage spirit scaling 1.9 to 1.6"},
+ {"id":"graves-grasping-hands-3-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-10,"new_display":"-10s","unit":"s","notes":"no_notes","text":"Graves, Grasping Hands T3 upgrade now changes Cooldown by -10s"},
+ {"id":"graves-grasping-hands-3-summoncount","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"upgrade:3:SummonCount","label":"Summon count","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":1,"old_display":"+2","new_display":"+1","unit":"","notes":"no_notes","text":"Graves, Grasping Hands T3 upgrade: +2 Summon count to +1 Summon count"},
+ {"id":"graves-grasping-hands-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 3: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -10, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Graves, Grasping Hands: Ability upgrades 3: Property upgrades: ability cooldown none to bonus -10, property name AbilityCooldown","ai_label":"Graves Grasping Hands ability cooldown upgrade"},
+ {"id":"graves-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Graves: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"grey-talon-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestea","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Grey Talon: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"haze-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Haze: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"holliday-crackshot-3-abilitycooldownperheadshot","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshot","label":"Cooldown Per Headshot","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-4,"new":-6,"old_display":"-4s","new_display":"-6s","unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot T3 upgrade: -4s Cooldown Per Headshot to -6s Cooldown Per Headshot"},
+ {"id":"holliday-crackshot-3-abilitycooldownperheadshotnpc","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:3:AbilityCooldownPerHeadshotNPC","label":"Cooldown Per Headshot NPC","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-2,"new":-3,"old_display":"-2s","new_display":"-3s","unit":"s","direction":"buff","notes":"no_notes","text":"Holliday, Crackshot T3 upgrade: -2s Cooldown Per Headshot NPC to -3s Cooldown Per Headshot NPC"},
+ {"id":"holliday-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Holliday: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"infernus-afterburn-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","old":12,"new":14,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Afterburn: Damage Per Second 12 to 14"},
+ {"id":"infernus-afterburn-1-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_afterburn","section_name":"Afterburn","stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":14,"new":16,"old_display":"+14","new_display":"+16","unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Afterburn T1 upgrade: +14 Damage Per Second to +16 Damage Per Second"},
+ {"id":"infernus-concussive-combustion-2-abilitycooldown","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_fire_bomb","section_name":"Concussive Combustion","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-65,"new":-75,"old_display":"-65s","new_display":"-75s","unit":"s","direction":"buff","notes":"no_notes","text":"Infernus, Concussive Combustion T2 upgrade: -65s Cooldown to -75s Cooldown"},
+ {"id":"infernus-concussive-combustion-2-lifestealpercentonhit","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_fire_bomb","section_name":"Concussive Combustion","stat":"upgrade:2:LifeStealPercentOnHit","label":"Life steal percent on hit","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":85,"new":100,"old_display":"+85","new_display":"+100","unit":"","notes":"no_notes","text":"Infernus, Concussive Combustion T2 upgrade: +85 Life steal percent on hit to +100 Life steal percent on hit"},
+ {"id":"infernus-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Infernus: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"ivy-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffect","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Ivy: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"kelvin-frost-grenade-damage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.8,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Frost Grenade: Damage spirit scaling 0.8 to 0.7"},
+ {"id":"kelvin-frost-grenade-3-damage-eaddtoscale","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.9,"new":0.8,"old_display":"+0.9","new_display":"+0.8","unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Frost Grenade T3 upgrade: +0.9 Damage spirit scaling to +0.8 Damage spirit scaling"},
+ {"id":"kelvin-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Kelvin: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"lady-geist-life-drain-lifedrainpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"scale:LifeDrainPerSecond","label":"Damage Per Second spirit scaling","kind":"changed","layer":"value","old":0.536216,"new":0.43,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Life Drain: Damage Per Second spirit scaling 0.5362 to 0.43"},
+ {"id":"lady-geist-life-drain-3-lifedrainpersecond-eaddtoscale","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:LifeDrainPerSecond:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.3,"new":0.4,"old_display":"+0.3","new_display":"+0.4","unit":"","direction":"buff","notes":"no_notes","text":"Lady Geist, Life Drain T3 upgrade: +0.3 Damage Per Second spirit scaling to +0.4 Damage Per Second spirit scaling"},
+ {"id":"lady-geist-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestea","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Lady Geist: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"lady-geist-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2047.24,"new":1889.76,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff end range 2047.24 to 1889.76"},
+ {"id":"lady-geist-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":787.402,"new":669.291,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff start range 787.402 to 669.291"},
+ {"id":"lash-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Lash: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mcginnis-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"McGinnis: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mcginnis-spectral-wall-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_fissure_wall","section_name":"Spectral Wall","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":5,"new":5.5,"unit":"s","direction":"buff","notes":"no_notes","text":"McGinnis, Spectral Wall: Duration 5s to 5.5s"},
+ {"id":"mcginnis-medicinal-specter-3-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":1.5,"old_display":"+1s","new_display":"+1.5s","unit":"s","direction":"buff","notes":"no_notes","text":"McGinnis, Medicinal Specter T3 upgrade: +1s Duration to +1.5s Duration"},
+ {"id":"mcginnis-mini-turret-turretdps","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretDPS","label":"Turret DPS spirit scaling","kind":"changed","layer":"value","old":0.389975,"new":0.39,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Mini Turret: Turret DPS spirit scaling 0.39 to 0.39"},
+ {"id":"mina-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mina: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mirage-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mirage: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mirage-fire-scarabs-dps","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","old":10,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Damage Per Second 10 to 9"},
+ {"id":"mirage-fire-scarabs-1-dps","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":8,"new":7,"old_display":"+8","new_display":"+7","unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs T1 upgrade: +8 Damage Per Second to +7 Damage Per Second"},
+ {"id":"mirage-fire-scarabs-3-dps-eaddtoscale","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.23,"new":0.17,"old_display":"+0.23","new_display":"+0.17","unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs T3 upgrade: +0.23 Damage Per Second spirit scaling to +0.17 Damage Per Second spirit scaling"},
+ {"id":"mirage-djinn-s-mark-procdamagebase","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"scale:ProcDamageBase","label":"Base Damage spirit scaling","kind":"changed","layer":"value","old":0.44,"new":0.38,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Base Damage spirit scaling 0.44 to 0.38"},
+ {"id":"mirage-dust-devil-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":32,"new":36,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Dust Devil: Cooldown 32s to 36s"},
+ {"id":"mirage-dust-devil-2-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-8,"new":-12,"old_display":"-8s","new_display":"-12s","unit":"s","direction":"buff","notes":"no_notes","text":"Mirage, Dust Devil T2 upgrade: -8s Cooldown to -12s Cooldown"},
+ {"id":"mirage-dust-devil-3-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"upgrade:3:HoldInPlaceDuration","label":"Lift Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.3,"new_display":"+0.3s","unit":"s","notes":"no_notes","text":"Mirage, Dust Devil T3 upgrade now changes Lift Duration by +0.3s"},
+ {"id":"mirage-dust-devil-m-vecabilityupgrades-2-m-vecpropertyupgrades-holdinplaceduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Dust Devil","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=HoldInPlaceDuration]","label":"Ability upgrades 3: Property upgrades: hold in place duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 0.3, property name HoldInPlaceDuration","unit":"","notes":"no_notes","text":"Mirage, Dust Devil: Ability upgrades 3: Property upgrades: hold in place duration none to bonus 0.3, property name HoldInPlaceDuration","ai_label":"Mirage Dust Devil hold in place duration upgrade"},
+ {"id":"mo-krill-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mo & Krill: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"paige-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Paige: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"paradox-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Paradox: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"pocket-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Pocket: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"rem-naptime-3-unstoppablewhilechanneling","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:3:UnstoppableWhileChanneling","label":"Unstoppable while channeling","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"no_notes","text":"Rem, Naptime T3 upgrade now changes Unstoppable while channeling by +1"},
+ {"id":"rem-naptime-m-vecabilityupgrades-2-m-vecpropertyupgrades-unstoppablewhilechanneling","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=UnstoppableWhileChanneling]","label":"Ability upgrades 3: Property upgrades: unstoppable while channeling","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name UnstoppableWhileChanneling","unit":"","notes":"no_notes","text":"Rem, Naptime: Ability upgrades 3: Property upgrades: unstoppable while channeling none to bonus 1, property name UnstoppableWhileChanneling","ai_label":"Rem Naptime unstoppable while channeling upgrade"},
+ {"id":"rem-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffect","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Rem: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"seven-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Seven: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"shiv-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Shiv: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"silver-slam-fire-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":22,"new":25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire: Cooldown 22s to 25s"},
+ {"id":"silver-slam-fire-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-7,"new":-10,"old_display":"-7s","new_display":"-10s","unit":"s","direction":"buff","notes":"no_notes","text":"Silver, Slam Fire T2 upgrade: -7s Cooldown to -10s Cooldown"},
+ {"id":"silver-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.1206,"new":0.124,"unit":"","direction":"buff","notes":"no_notes","text":"Silver: Bullet damage per boon 0.1206 to 0.124"},
+ {"id":"silver-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Silver: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"silver-weapon-m-flbulletdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.5,"new":5.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver, Weapon: Bullet damage 5.5 to 5.4"},
+ {"id":"sinclair-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Sinclair: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"the-doorman-call-bell-slowpercent","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","layer":"value","old":30,"new":35,"unit":"%","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Move Speed 30% to 35%"},
+ {"id":"the-doorman-call-bell-radius","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":5,"new":6,"unit":"m","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Radius 5m to 6m"},
+ {"id":"the-doorman-doorway-doorwaydistance","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"prop:DoorwayDistance","label":"Doorway Distance","kind":"changed","layer":"value","old":60,"new":70,"unit":"m","direction":"buff","notes":"no_notes","text":"The Doorman, Doorway: Doorway Distance 60m to 70m"},
+ {"id":"the-doorman-luggage-cart-2-wallimpactdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:2:WallImpactDamage","label":"Wall impact damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":75,"new_display":"+75","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart T2 upgrade now changes Wall impact damage by +75"},
+ {"id":"the-doorman-luggage-cart-2-wallimpactdamage-eaddtoscale","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:2:WallImpactDamage:EAddToScale","label":"Wall impact damage spirit scaling","tier":2,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.6,"new_display":"+0.6","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart T2 upgrade now changes Wall impact damage spirit scaling by +0.6"},
+ {"id":"the-doorman-luggage-cart-3-stunduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"upgrade:3:StunDuration","label":"Stun Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1.5,"new":1.25,"old_display":"+1.5s","new_display":"+1.25s","unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman, Luggage Cart T3 upgrade: +1.5s Stun Duration to +1.25s Stun Duration"},
+ {"id":"the-doorman-luggage-cart-m-vecabilityupgrades-1-m-vecpropertyupgrades-1","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[1]","label":"Ability upgrades 2: Property upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 75, property name WallImpactDamage","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Ability upgrades 2: Property upgrades 2 none to bonus 75, property name WallImpactDamage","ai_label":"The Doorman Luggage Cart wall impact damage upgrade"},
+ {"id":"the-doorman-luggage-cart-m-vecabilityupgrades-1-m-vecpropertyupgrades-2","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[2]","label":"Ability upgrades 2: Property upgrades 3","raw_label":true,"kind":"changed","layer":"mechanic","new":"scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.6, property name WallImpactDamage","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Ability upgrades 2: Property upgrades 3 none to scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.6, property name WallImpactDamage","ai_label":"The Doorman Luggage Cart upgrade scaling with tech power"},
+ {"id":"the-doorman-luggage-cart-m-abilitytooltipdetails-m-vecabilityinfosections-1-m-strabilitypr","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[1]/m_strAbilityPropertyUpgradeRequired","label":"Ability tooltip details: Ability info sections 2: Ability property upgrade required","raw_label":true,"kind":"changed","layer":"internal","old":"StunDuration","new":"WallImpactDamage","unit":"","text":"The Doorman, Luggage Cart: Ability tooltip details: Ability info sections 2: Ability property upgrade required StunDuration to WallImpactDamage"},
+ {"id":"the-doorman-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifeste","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"The Doorman: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"venator-consecrating-grenade-damage-ebaseweapondamageincrease","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_flashbang","section_name":"Consecrating Grenade","stat":"scale:Damage:EBaseWeaponDamageIncrease","label":"Damage scaling with base weapon damage increase","kind":"changed","layer":"value","old":1.2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Venator, Consecrating Grenade: Damage scaling with base weapon damage increase 1.2 to 1"},
+ {"id":"venator-gutshot-damage-ebaseweapondamageincrease","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"scale:Damage:EBaseWeaponDamageIncrease","label":"Damage scaling with base weapon damage increase","kind":"changed","layer":"value","old":1,"new":0.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Venator, Gutshot: Damage scaling with base weapon damage increase 1 to 0.8"},
+ {"id":"venator-gutshot-stunduration","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","layer":"value","old":0.65,"new":0.6,"unit":"s","direction":"nerf","notes":"no_notes","text":"Venator, Gutshot: Stun Duration 0.65s to 0.6s"},
+ {"id":"venator-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Venator: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":9.5,"new":9,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 9.5m to 9m"},
+ {"id":"victor-aura-of-suffering-m-mapabilityproperties-radius-m-strstreetbrawlvalue","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_mapAbilityProperties/Radius/m_strStreetBrawlValue","label":"Ability properties: Radius: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":7.5,"new":7,"unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Ability properties: Radius: Street brawl value 7.5 to 7","ai_label":"Victor Aura of Suffering street brawl radius value"},
+ {"id":"victor-jumpstart-3-statusresistancepercent","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"upgrade:3:StatusResistancePercent","label":"Debuff Resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":50,"new_display":"+50%","unit":"%","notes":"no_notes","text":"Victor, Jumpstart T3 upgrade now changes Debuff Resist by +50%"},
+ {"id":"victor-jumpstart-3-removedebuffs","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"upgrade:3:RemoveDebuffs","label":"Remove debuffs","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1","unit":"","notes":"no_notes","text":"Victor, Jumpstart T3 upgrade no longer changes Remove debuffs (was +1)"},
+ {"id":"victor-jumpstart-m-vecabilityupgrades-2-m-vecpropertyupgrades-removedebuffs","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=RemoveDebuffs]","label":"Ability upgrades 3: Property upgrades: remove debuffs","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1, property name RemoveDebuffs","unit":"","notes":"no_notes","text":"Victor, Jumpstart: Ability upgrades 3: Property upgrades: remove debuffs bonus 1, property name RemoveDebuffs to none","ai_label":"Victor Jumpstart remove debuffs upgrade"},
+ {"id":"victor-jumpstart-m-vecabilityupgrades-2-m-vecpropertyupgrades-statusresistancepercent","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=StatusResistancePercent]","label":"Ability upgrades 3: Property upgrades: status resistance percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 50, property name StatusResistancePercent","unit":"","notes":"no_notes","text":"Victor, Jumpstart: Ability upgrades 3: Property upgrades: status resistance percent none to bonus 50, property name StatusResistancePercent","ai_label":"Victor Jumpstart status resistance percent upgrade"},
+ {"id":"victor-jumpstart-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproperties","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[1]/m_vecAbilityProperties/[2]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 2: Ability properties 3: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"SlowResistance","new":"StatusResistancePercent","unit":"","text":"Victor, Jumpstart: Ability tooltip details: Ability info sections 1: Ability properties block 2: Ability properties 3: Important property SlowResistance to StatusResistancePercent"},
+ {"id":"victor-modifier-value-base-health-from-level","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":55,"new":46,"unit":"","direction":"nerf","notes":"no_notes","text":"Victor: Health per boon 55 to 46"},
+ {"id":"victor-eherobulletlifestealeffectiveness","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EHeroBulletLifestealEffectiveness","label":"Hero bullet lifesteal effectiveness","raw_label":true,"kind":"changed","layer":"value","old":0.7,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Victor: Hero bullet lifesteal effectiveness 0.7 to 1","ai_label":"Victor hero bullet lifesteal effectiveness"},
+ {"id":"victor-eherospiritlifestealeffectiveness","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EHeroSpiritLifestealEffectiveness","label":"Hero spirit lifesteal effectiveness","raw_label":true,"kind":"changed","layer":"value","old":0.7,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Victor: Hero spirit lifesteal effectiveness 0.7 to 1","ai_label":"Victor hero spirit lifesteal effectiveness"},
+ {"id":"victor-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Victor: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vindicta-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Vindicta: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"viscous-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Viscous: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vyper-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Vyper: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"warden-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Warden: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"wraith-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Wraith: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"yamato-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Yamato: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"boho-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Boho (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"bomber-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Bomber (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"cadence-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Cadence (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"druid-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Druid (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"fathom-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Fathom (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"fortuna-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Fortuna (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"game-m-streetbrawl-m-vecapperround-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_vecAPPerRound/[4]","label":"Street Brawl: Ap per round 5","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":10,"unit":"","trend":"up","notes":"no_notes","text":"Game: Street Brawl: Ap per round 5 5 to 10","ai_label":"Street Brawl AP gained in round 5"},
+ {"id":"generic-person-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Generic Person (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"graf-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Graf (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"gunslinger-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eher","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Gunslinger (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"hero-template-all-heroes-inherit-it-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplay","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Hero template (all heroes inherit it): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"hero-airheart-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-e","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"hero_airheart (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"hero-testhero-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-e","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"hero_testhero (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"kali-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Kali (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"opera-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Opera (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"raven-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Raven (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"rutger-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Rutger (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"shield-guy-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eher","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Shield Guy (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"skyrunner-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-ehero","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Skyrunner (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"swan-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Swan (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"targetdummy-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-ehe","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"TargetDummy (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"the-boss-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eheros","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"The Boss (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"thumper-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Thumper (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"tokamak-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Tokamak (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"trapper-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Trapper (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vandal-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Vandal (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"wrecker-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Wrecker (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"}
  ]
 }

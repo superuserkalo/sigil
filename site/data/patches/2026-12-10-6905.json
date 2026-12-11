@@ -1,0 +1,370 @@
+{
+ "schema": 2,
+ "id": "2026-12-10-6905",
+ "build": 6905,
+ "previous_build": 6899,
+ "date": "2026-12-10",
+ "time": "2026-12-10T20:25:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "37c2518b18fb51058f81f08dbe153e1a8cfa2e63",
+  "previous_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/741383d8ab99...37c2518b18fb"
+ },
+ "kind": "data",
+ "official_notes": {
+  "title": "Holiday Greetings from NYC",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1851729137116116",
+  "posted": "2026-12-10T20:23:21Z",
+  "gid": "1851729137116116"
+ },
+ "notes": {
+  "title": "Holiday Greetings from NYC",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1851729137116116",
+  "posted": "2026-12-10T20:23:21Z",
+  "gid": "1851729137116116",
+  "lines": [
+   "Winter winds have breezed through Manhattan, bringing a fresh dusting of snow and decorations to the city streets. Head to the Financial District for a festive tree viewing and while you're there take a spin on the always-popular Fairfax Plaza ice skating rink. Between matches, cozy up to the fireplace in the Hideout to stay warm.",
+   "HOLIDAY GIFTS FROM SANTA",
+   "By winning matches during the event window, you'll earn progress towards three commemorative trinkets to display in your Hideout once the event has ended. But no peeking! Your gifts from Santa can't be opened until December 25th.",
+   "Hopefully you've been good this year, as Santa's gifts only come to those who wound up on the Nice List, and those who have been Naughty might find nothing but coal under their tree.",
+   "WAIT, HAS ANYONE SEEN THE BROKER?",
+   "Walking down Broadway, we've noticed that The Broker's old booth has seen some festive updates, though no one's actually caught a glimpse of him yet... Word on the street is he might make another appearance in the days leading up to Christmas for some holiday fun, until the cops inevitably shut down his stall again.",
+   "This winter event is available in-game now, and will run from Thursday December 10th, 2026 to Tuesday January 12th, 2027. Happy Holidays!"
+  ],
+  "checked": false
+ },
+ "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bebop"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_artist",
+   "hero_frank"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "upgrade_express_shot": {
+   "name": "Express Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "express-shot",
+   "icon": "/img/items/upgrade_express_shot.webp"
+  },
+  "upgrade_mystic_reverb": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb",
+   "icon": "/img/items/upgrade_mystic_reverb.webp"
+  }
+ },
+ "abilities": {
+  "ability_artist_homingbrush": {
+   "name": "Living Ink",
+   "hero": "hero_artist",
+   "slot": 1,
+   "icon": "/img/abilities/ability_artist_homingbrush.webp"
+  },
+  "ability_deadpack_primary_weapon_charge": {
+   "name": "Weapon",
+   "hero": "hero_deadpack",
+   "icon": "/img/abilities/ability_deadpack_primary_weapon_charge.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "citadel_ability_melee_parry": {
+   "name": "Parry"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  }
+ },
+ "counts": {
+  "changes": 128,
+  "buffs": 24,
+  "nerfs": 22,
+  "added": 24,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 5,
+  "items": 2,
+  "values": 47,
+  "mechanic": 48,
+  "internal": 33,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8126538dcab3c635ef5771b337eaf8c2464957f370827a8086dc98bde83e0d7e",
+  "generated": "2026-12-11T04:30:48Z",
+  "headline": "Small hero changes for Bebop, Victor and Violet; the bigger news is softer Corrupted item downsides",
+  "summary": "Hero-specific changes in this update are minor. Bebop gains a small slippery acceleration resistance, and Victor and Violet get modifier wiring changes with no readable values. The main gameplay shift is across all heroes: Corrupted item downsides are reduced in most tiers, and Parry gets a longer hold window.",
+  "game_wide": "Corrupted items carry much weaker penalties at every tier, so they are safer to pick up, and the Parry hold extension of 0.1 gives every hero a slightly more forgiving parry timing.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_artist",
+    "hero": "Violet",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 3982,
+   "output": 1382
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_artist",
+   "hero_bebop",
+   "hero_frank"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6042cd7914b81025cccc48638b40b95c4834338d78ce0c0d9986c83588c4d348",
+  "generated": "2026-12-11T04:30:49Z",
+  "count": 48
+ },
+ "changes": [
+ {"id":"bebop-m-flslipperyaccelresistance","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_flSlipperyAccelResistance","label":"Slippery accel resistance","ai_label":"Bebop slippery acceleration resistance","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"no_notes","text":"Bebop: Slippery accel resistance none to 0.5"},
+ {"id":"bebop-m-banimatelowfrictionfromvelocity","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_bAnimateLowFrictionFromVelocity","label":"Animate low friction from velocity","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Bebop: Animate low friction from velocity none to yes"},
+ {"id":"bebop-sticky-bomb-m-autointrinsicmodifiers-modifier-sticky-bomb-bonus-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_sticky_bomb_bonus_damage]","label":"New modifier: sticky bomb bonus damage (auto intrinsic modifiers)","ai_label":"Bebop sticky bomb bonus damage modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: New modifier: sticky bomb bonus damage (auto intrinsic modifiers)"},
+ {"id":"deadman-danny-weapon-m-autointrinsicmodifiers-modifier-deadpack-shoot-sound","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_deadpack_shoot_sound]","label":"New modifier: deadpack shoot sound (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Deadman Danny, Weapon: New modifier: deadpack shoot sound (auto intrinsic modifiers)"},
+ {"id":"drifter-stalker-s-mark-m-mapabilityproperties-dothealthpercent-m-strloctokenoverride","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_mapAbilityProperties/DotHealthPercent/m_strLocTokenOverride","label":"Ability properties: Dot health percent: Loc token override","raw_label":true,"kind":"changed","layer":"internal","new":"DrifterShadowMark_CurrentHealthBleed","unit":"","text":"Drifter, Stalker's Mark: Ability properties: Dot health percent: Loc token override none to DrifterShadowMark_CurrentHealthBleed"},
+ {"id":"victor-shocking-reanimation-m-revivecooldownbuffmodifier","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"struct:m_ReviveCooldownBuffModifier","label":"New modifier: buff when revive on cooldown (revive cooldown buff modifier)","ai_label":"Victor revive cooldown buff modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Victor, Shocking Reanimation: New modifier: buff when revive on cooldown (revive cooldown buff modifier)"},
+ {"id":"violet-living-ink-m-stackmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname-fi","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"ability_artist_homingbrush","section_name":"Living Ink","stat":"struct:m_StackModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=FireRateSlow]","label":"Stack modifier: Auto register modifier value from ability property name: FireRateSlow","ai_label":"Violet Living Ink fire rate slow stack modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Violet, Living Ink: Stack modifier: Auto register modifier value from ability property name: FireRateSlow"},
+ {"id":"express-shot-m-autointrinsicmodifiers-modifier-express-shot-intrinsic","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_express_shot_intrinsic]","label":"New modifier: express shot intrinsic (auto intrinsic modifiers)","ai_label":"Express Shot weapon intrinsic modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Express Shot: New modifier: express shot intrinsic (auto intrinsic modifiers)"},
+ {"id":"mystic-reverb-m-autointrinsicmodifiers-modifier-mystic-reverb-lifesteal","group":"items","entity":"upgrade_mystic_reverb","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_mystic_reverb_lifesteal]","label":"New modifier: mystic reverb lifesteal (auto intrinsic modifiers)","ai_label":"Mystic Reverb spirit lifesteal modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Mystic Reverb: New modifier: mystic reverb lifesteal (auto intrinsic modifiers)"},
+ {"id":"all-heroes-parry-m-flholdextensiontime","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_flHoldExtensionTime","label":"Hold extension time","ai_label":"Parry hold extension time","raw_label":true,"kind":"changed","layer":"mechanic","new":0.1,"unit":"","notes":"no_notes","text":"All heroes, Parry: Hold extension time none to 0.1"},
+ {"id":"basketball-npc-m-nexplosiondamagefromjuggles","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_nExplosionDamageFromJuggles","label":"Explosion damage from juggles","ai_label":"Basketball NPC explosion damage from juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":10,"unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion damage from juggles none to 10"},
+ {"id":"basketball-npc-m-explosiondamagevsjuggles","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionDamageVsJuggles","label":"Explosion damage vs juggles","ai_label":"Basketball NPC explosion damage vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion damage vs juggles none to block of 4 values"},
+ {"id":"basketball-npc-m-flexplosionedgedamagefrac","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flExplosionEdgeDamageFrac","label":"Explosion edge damage frac","ai_label":"Basketball NPC explosion edge damage fraction","raw_label":true,"kind":"changed","layer":"mechanic","new":0.2,"unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion edge damage frac none to 0.2"},
+ {"id":"basketball-npc-m-flexplosionfulldamageradiusfrac","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flExplosionFullDamageRadiusFrac","label":"Explosion full damage radius frac","ai_label":"Basketball NPC explosion full damage radius fraction","raw_label":true,"kind":"changed","layer":"mechanic","new":0.15,"unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion full damage radius frac none to 0.15"},
+ {"id":"basketball-npc-m-explosionknockbackvsjuggles","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionKnockbackVsJuggles","label":"Explosion knockback vs juggles","ai_label":"Basketball NPC explosion knockback vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion knockback vs juggles none to block of 4 values"},
+ {"id":"basketball-npc-m-explosionradiusvsjuggles","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionRadiusVsJuggles","label":"Explosion radius vs juggles","ai_label":"Basketball NPC explosion radius vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Basketball (NPC): Explosion radius vs juggles none to block of 4 values"},
+ {"id":"basketball-npc-m-flforcemultbullet","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flForceMultBullet","label":"Force mult bullet","ai_label":"Basketball NPC bullet force multiplier","raw_label":true,"kind":"changed","layer":"mechanic","old":12,"new":2,"unit":"","trend":"down","notes":"no_notes","text":"Basketball (NPC): Force mult bullet 12 to 2"},
+ {"id":"basketball-npc-m-bjuggleminigame","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_bJuggleMinigame","label":"Juggle minigame","ai_label":"Basketball NPC juggle minigame toggle","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Basketball (NPC): Juggle minigame none to no"},
+ {"id":"basketball-npc-m-juggleraysthresholds","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRaysThresholds","label":"Juggle rays thresholds","ai_label":"Basketball NPC juggle rays thresholds","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 11","unit":"","notes":"no_notes","text":"Basketball (NPC): Juggle rays thresholds none to list of 11"},
+ {"id":"basketball-npc-m-njugglesrequiredtobeginjugglerun","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_nJugglesRequiredToBeginJuggleRun","label":"Juggles required to begin juggle run","ai_label":"Basketball NPC juggles required to begin juggle run","raw_label":true,"kind":"changed","layer":"mechanic","new":3,"unit":"","notes":"no_notes","text":"Basketball (NPC): Juggles required to begin juggle run none to 3"},
+ {"id":"basketball-npc-m-fllateraldamping","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flLateralDamping","label":"Lateral damping","ai_label":"Basketball NPC lateral damping","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"no_notes","text":"Basketball (NPC): Lateral damping none to 0.5"},
+ {"id":"basketball-npc-m-flminplayerballtouchforce","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flMinPlayerBallTouchForce","label":"Min player ball touch force","ai_label":"Basketball NPC minimum player ball touch force","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"new":40,"unit":"","trend":"down","notes":"no_notes","text":"Basketball (NPC): Min player ball touch force 80 to 40"},
+ {"id":"basketball-npc-m-flminplayerlightmeleeforce","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flMinPlayerLightMeleeForce","label":"Min player light melee force","ai_label":"Basketball NPC minimum player light melee force","raw_label":true,"kind":"changed","layer":"mechanic","old":600,"new":800,"unit":"","trend":"up","notes":"no_notes","text":"Basketball (NPC): Min player light melee force 600 to 800"},
+ {"id":"basketball-npc-m-flplayerlightmeleechipangle","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_flPlayerLightMeleeChipAngle","label":"Player light melee chip angle","ai_label":"Basketball NPC player light melee chip angle","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":65,"unit":"","trend":"up","notes":"no_notes","text":"Basketball (NPC): Player light melee chip angle 60 to 65"},
+ {"id":"basketball-npc-m-ambientparticle","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_AmbientParticle","label":"Ambient particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf","new":"resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf","unit":"","text":"Basketball (NPC): Ambient particle resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf to resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf"},
+ {"id":"basketball-npc-m-explosionparticle","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionParticle","label":"Explosion particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf","unit":"","text":"Basketball (NPC): Explosion particle none to resource_name:particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf"},
+ {"id":"basketball-npc-m-juggleballrenderattributesreset","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleBallRenderAttributesReset","label":"Juggle ball render attributes reset","raw_label":true,"kind":"changed","layer":"internal","new":"list of 3","unit":"","text":"Basketball (NPC): Juggle ball render attributes reset none to list of 3"},
+ {"id":"basketball-npc-m-juggleballrenderfloatsreset","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleBallRenderFloatsReset","label":"Juggle ball render floats reset","raw_label":true,"kind":"changed","layer":"internal","new":"list of 1","unit":"","text":"Basketball (NPC): Juggle ball render floats reset none to list of 1"},
+ {"id":"basketball-npc-m-jugglerunendparticle","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRunEndParticle","label":"Juggle run end particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf","unit":"","text":"Basketball (NPC): Juggle run end particle none to resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf"},
+ {"id":"basketball-npc-m-jugglerunended","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRunEnded","label":"Juggle run ended","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf","unit":"","text":"Basketball (NPC): Juggle run ended resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf to none"},
+ {"id":"basketball-npc-m-nminjugglesbeforedisplay","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_nMinJugglesBeforeDisplay","label":"Min juggles before display","raw_label":true,"kind":"changed","layer":"internal","old":2,"unit":"","text":"Basketball (NPC): Min juggles before display 2 to none"},
+ {"id":"basketball-npc-m-voriginalparticlecolor","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_vOriginalParticleColor","label":"Original particle color","raw_label":true,"kind":"changed","layer":"internal","new":"1.0, 0.0, 0.0","unit":"","text":"Basketball (NPC): Original particle color none to 1.0, 0.0, 0.0"},
+ {"id":"basketball-npc-m-resetmaterialgroup","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_ResetMaterialGroup","label":"Reset material group","raw_label":true,"kind":"changed","layer":"internal","new":"soft","unit":"","text":"Basketball (NPC): Reset material group none to soft"},
+ {"id":"basketball-npc-m-strshattersound","group":"general","entity":"npc_units-citadel_basketball","entity_name":"Basketball (NPC)","section":"base","section_name":"","stat":"struct:m_strShatterSound","label":"Shatter sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Pottery.Break","unit":"","text":"Basketball (NPC): Shatter sound none to soundevent:Pottery.Break"},
+ {"id":"breakable-prop-tough-crate-xmaspresent-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_tough_crate_xmaspresent","entity_name":"Breakable prop tough crate xmaspresent (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"Tough Christmas present crate breakable prop","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop tough crate xmaspresent (map object): New entry"},
+ {"id":"breakable-prop-tough-crate-xmaspresent-hideout-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_tough_crate_xmaspresent_hideout","entity_name":"Breakable prop tough crate xmaspresent hideout (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"Hideout tough Christmas present crate breakable prop","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop tough crate xmaspresent hideout (map object): New entry"},
+ {"id":"breakable-prop-xmaspresent01-map-object-m-sbreaksound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent01","entity_name":"Breakable prop xmaspresent01 (map object)","section":"base","section_name":"","stat":"struct:m_sBreakSound","label":"Break sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Present.Smash_Large","new":"soundevent:Present.Break","unit":"","text":"Breakable prop xmaspresent01 (map object): Break sound soundevent:Present.Smash_Large to soundevent:Present.Break"},
+ {"id":"breakable-prop-xmaspresent01-map-object-m-smeleedamagesound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent01","entity_name":"Breakable prop xmaspresent01 (map object)","section":"base","section_name":"","stat":"struct:m_sMeleeDamageSound","label":"Melee damage sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Prop.Impact","unit":"","text":"Breakable prop xmaspresent01 (map object): Melee damage sound none to soundevent:Present.Prop.Impact"},
+ {"id":"breakable-prop-xmaspresent01-map-object-m-sspawnsound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent01","entity_name":"Breakable prop xmaspresent01 (map object)","section":"base","section_name":"","stat":"struct:m_sSpawnSound","label":"Spawn sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Spawn","unit":"","text":"Breakable prop xmaspresent01 (map object): Spawn sound none to soundevent:Present.Spawn"},
+ {"id":"breakable-prop-xmaspresent02-map-object-m-sbreaksound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent02","entity_name":"Breakable prop xmaspresent02 (map object)","section":"base","section_name":"","stat":"struct:m_sBreakSound","label":"Break sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Present.Smash_Large","new":"soundevent:Present.Break","unit":"","text":"Breakable prop xmaspresent02 (map object): Break sound soundevent:Present.Smash_Large to soundevent:Present.Break"},
+ {"id":"breakable-prop-xmaspresent02-map-object-m-smeleedamagesound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent02","entity_name":"Breakable prop xmaspresent02 (map object)","section":"base","section_name":"","stat":"struct:m_sMeleeDamageSound","label":"Melee damage sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Prop.Impact","unit":"","text":"Breakable prop xmaspresent02 (map object): Melee damage sound none to soundevent:Present.Prop.Impact"},
+ {"id":"breakable-prop-xmaspresent02-map-object-m-sspawnsound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent02","entity_name":"Breakable prop xmaspresent02 (map object)","section":"base","section_name":"","stat":"struct:m_sSpawnSound","label":"Spawn sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Spawn","unit":"","text":"Breakable prop xmaspresent02 (map object): Spawn sound none to soundevent:Present.Spawn"},
+ {"id":"breakable-prop-xmaspresent03-map-object-m-sbreaksound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent03","entity_name":"Breakable prop xmaspresent03 (map object)","section":"base","section_name":"","stat":"struct:m_sBreakSound","label":"Break sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Present.Smash_Large","new":"soundevent:Present.Break","unit":"","text":"Breakable prop xmaspresent03 (map object): Break sound soundevent:Present.Smash_Large to soundevent:Present.Break"},
+ {"id":"breakable-prop-xmaspresent03-map-object-m-smeleedamagesound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent03","entity_name":"Breakable prop xmaspresent03 (map object)","section":"base","section_name":"","stat":"struct:m_sMeleeDamageSound","label":"Melee damage sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Prop.Impact","unit":"","text":"Breakable prop xmaspresent03 (map object): Melee damage sound none to soundevent:Present.Prop.Impact"},
+ {"id":"breakable-prop-xmaspresent03-map-object-m-sspawnsound","group":"general","entity":"misc-citadel_breakable_prop_xmaspresent03","entity_name":"Breakable prop xmaspresent03 (map object)","section":"base","section_name":"","stat":"struct:m_sSpawnSound","label":"Spawn sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Present.Spawn","unit":"","text":"Breakable prop xmaspresent03 (map object): Spawn sound none to soundevent:Present.Spawn"},
+ {"id":"corrupted-items-downside-bullet-resist-bulletresist-bullet-and-melee-resist-reduction-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-bulletresist","section_name":"Downside: bullet resist","stat":"corrupt:BulletResist:BULLET_AND_MELEE_RESIST_REDUCTION:1","label":"Bullet resist, tier 1 items","kind":"changed","layer":"value","old":0,"new":-2,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Bullet resist, tier 1 items 0% to -2%"},
+ {"id":"corrupted-items-downside-bullet-resist-bulletresist-bullet-and-melee-resist-reduction-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-bulletresist","section_name":"Downside: bullet resist","stat":"corrupt:BulletResist:BULLET_AND_MELEE_RESIST_REDUCTION:2","label":"Bullet resist, tier 2 items","kind":"changed","layer":"value","old":0,"new":-5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Bullet resist, tier 2 items 0% to -5%"},
+ {"id":"corrupted-items-downside-bullet-resist-bulletresist-bullet-and-melee-resist-reduction-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-bulletresist","section_name":"Downside: bullet resist","stat":"corrupt:BulletResist:BULLET_AND_MELEE_RESIST_REDUCTION:3","label":"Bullet resist, tier 3 items","kind":"changed","layer":"value","old":-14,"new":-9,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Bullet resist, tier 3 items -14% to -9%"},
+ {"id":"corrupted-items-downside-bullet-resist-bulletresist-bullet-and-melee-resist-reduction-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-bulletresist","section_name":"Downside: bullet resist","stat":"corrupt:BulletResist:BULLET_AND_MELEE_RESIST_REDUCTION:4","label":"Bullet resist, tier 4 items","kind":"changed","layer":"value","old":-18,"new":-12,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Bullet resist, tier 4 items -18% to -12%"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:1","label":"Fire rate, tier 1 items","kind":"changed","layer":"value","old":0,"new":-4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Fire rate, tier 1 items 0% to -4%"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:2","label":"Fire rate, tier 2 items","kind":"changed","layer":"value","old":0,"new":-8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Fire rate, tier 2 items 0% to -8%"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:3","label":"Fire rate, tier 3 items","kind":"changed","layer":"value","old":-25,"new":-16,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Fire rate, tier 3 items -25% to -16%"},
+ {"id":"corrupted-items-downside-fire-rate-firerate-fire-rate-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-firerate","section_name":"Downside: fire rate","stat":"corrupt:FireRate:FIRE_RATE:4","label":"Fire rate, tier 4 items","kind":"changed","layer":"value","old":-30,"new":-20,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Fire rate, tier 4 items -30% to -20%"},
+ {"id":"corrupted-items-downside-health-health-health-max-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-health","section_name":"Downside: health","stat":"corrupt:Health:HEALTH_MAX:1","label":"Max health, tier 1 items","kind":"changed","layer":"value","old":0,"new":-55,"unit":"","direction":"nerf","notes":"no_notes","text":"Corrupted items: Max health, tier 1 items 0 to -55"},
+ {"id":"corrupted-items-downside-health-health-health-max-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-health","section_name":"Downside: health","stat":"corrupt:Health:HEALTH_MAX:2","label":"Max health, tier 2 items","kind":"changed","layer":"value","old":0,"new":-115,"unit":"","direction":"nerf","notes":"no_notes","text":"Corrupted items: Max health, tier 2 items 0 to -115"},
+ {"id":"corrupted-items-downside-health-health-health-max-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-health","section_name":"Downside: health","stat":"corrupt:Health:HEALTH_MAX:3","label":"Max health, tier 3 items","kind":"changed","layer":"value","old":-350,"new":-225,"unit":"","direction":"buff","notes":"no_notes","text":"Corrupted items: Max health, tier 3 items -350 to -225"},
+ {"id":"corrupted-items-downside-health-health-health-max-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-health","section_name":"Downside: health","stat":"corrupt:Health:HEALTH_MAX:4","label":"Max health, tier 4 items","kind":"changed","layer":"value","old":-550,"new":-360,"unit":"","direction":"buff","notes":"no_notes","text":"Corrupted items: Max health, tier 4 items -550 to -360"},
+ {"id":"corrupted-items-downside-move-speed-movespeed-movement-speed-max-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-movespeed","section_name":"Downside: move speed","stat":"corrupt:MoveSpeed:MOVEMENT_SPEED_MAX:1","label":"Move speed, tier 1 items","kind":"changed","layer":"value","old":0,"new":-0.3,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Corrupted items: Move speed, tier 1 items 0m/s to -0.3m/s"},
+ {"id":"corrupted-items-downside-move-speed-movespeed-movement-speed-max-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-movespeed","section_name":"Downside: move speed","stat":"corrupt:MoveSpeed:MOVEMENT_SPEED_MAX:2","label":"Move speed, tier 2 items","kind":"changed","layer":"value","old":0,"new":-0.65,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Corrupted items: Move speed, tier 2 items 0m/s to -0.65m/s"},
+ {"id":"corrupted-items-downside-move-speed-movespeed-movement-speed-max-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-movespeed","section_name":"Downside: move speed","stat":"corrupt:MoveSpeed:MOVEMENT_SPEED_MAX:3","label":"Move speed, tier 3 items","kind":"changed","layer":"value","old":-2,"new":-1.3,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Corrupted items: Move speed, tier 3 items -2m/s to -1.3m/s"},
+ {"id":"corrupted-items-downside-move-speed-movespeed-movement-speed-max-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-movespeed","section_name":"Downside: move speed","stat":"corrupt:MoveSpeed:MOVEMENT_SPEED_MAX:4","label":"Move speed, tier 4 items","kind":"changed","layer":"value","old":-2.75,"new":-1.8,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Corrupted items: Move speed, tier 4 items -2.75m/s to -1.8m/s"},
+ {"id":"corrupted-items-downside-stamina-stamina-weight","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-stamina","section_name":"Downside: stamina","stat":"corrupt:Stamina:weight","label":"Roll weight (chance to get this downside)","kind":"changed","layer":"value","old":1,"new":0.65,"unit":"","notes":"no_notes","text":"Corrupted items: Roll weight (chance to get this downside) 1 to 0.65"},
+ {"id":"corrupted-items-downside-stamina-stamina-stamina-regen-per-second-percentage-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-stamina","section_name":"Downside: stamina","stat":"corrupt:Stamina:STAMINA_REGEN_PER_SECOND_PERCENTAGE:3","label":"Stamina regen, tier 3 items","kind":"changed","layer":"value","old":-18,"new":-12,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Stamina regen, tier 3 items -18% to -12%"},
+ {"id":"corrupted-items-downside-stamina-stamina-stamina-regen-per-second-percentage-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-stamina","section_name":"Downside: stamina","stat":"corrupt:Stamina:STAMINA_REGEN_PER_SECOND_PERCENTAGE:4","label":"Stamina regen, tier 4 items","kind":"changed","layer":"value","old":-24,"new":-16,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Stamina regen, tier 4 items -24% to -16%"},
+ {"id":"corrupted-items-downside-tech-cooldown-techcooldown-cooldown-reduction-percentage-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techcooldown","section_name":"Downside: tech cooldown","stat":"corrupt:TechCooldown:COOLDOWN_REDUCTION_PERCENTAGE:1","label":"Ability cooldown reduction, tier 1 items","kind":"changed","layer":"value","old":0,"new":-2,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability cooldown reduction, tier 1 items 0% to -2%"},
+ {"id":"corrupted-items-downside-tech-cooldown-techcooldown-cooldown-reduction-percentage-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techcooldown","section_name":"Downside: tech cooldown","stat":"corrupt:TechCooldown:COOLDOWN_REDUCTION_PERCENTAGE:2","label":"Ability cooldown reduction, tier 2 items","kind":"changed","layer":"value","old":0,"new":-4,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability cooldown reduction, tier 2 items 0% to -4%"},
+ {"id":"corrupted-items-downside-tech-cooldown-techcooldown-cooldown-reduction-percentage-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techcooldown","section_name":"Downside: tech cooldown","stat":"corrupt:TechCooldown:COOLDOWN_REDUCTION_PERCENTAGE:3","label":"Ability cooldown reduction, tier 3 items","kind":"changed","layer":"value","old":-13,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability cooldown reduction, tier 3 items -13% to -8%"},
+ {"id":"corrupted-items-downside-tech-cooldown-techcooldown-cooldown-reduction-percentage-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techcooldown","section_name":"Downside: tech cooldown","stat":"corrupt:TechCooldown:COOLDOWN_REDUCTION_PERCENTAGE:4","label":"Ability cooldown reduction, tier 4 items","kind":"changed","layer":"value","old":-17,"new":-11,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability cooldown reduction, tier 4 items -17% to -11%"},
+ {"id":"corrupted-items-downside-tech-duration-techduration-bonus-ability-duration-percentage-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techduration","section_name":"Downside: tech duration","stat":"corrupt:TechDuration:BONUS_ABILITY_DURATION_PERCENTAGE:1","label":"Ability duration, tier 1 items","kind":"changed","layer":"value","old":0,"new":-2,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability duration, tier 1 items 0% to -2%"},
+ {"id":"corrupted-items-downside-tech-duration-techduration-bonus-ability-duration-percentage-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techduration","section_name":"Downside: tech duration","stat":"corrupt:TechDuration:BONUS_ABILITY_DURATION_PERCENTAGE:2","label":"Ability duration, tier 2 items","kind":"changed","layer":"value","old":0,"new":-5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability duration, tier 2 items 0% to -5%"},
+ {"id":"corrupted-items-downside-tech-duration-techduration-bonus-ability-duration-percentage-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techduration","section_name":"Downside: tech duration","stat":"corrupt:TechDuration:BONUS_ABILITY_DURATION_PERCENTAGE:3","label":"Ability duration, tier 3 items","kind":"changed","layer":"value","old":-15,"new":-10,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability duration, tier 3 items -15% to -10%"},
+ {"id":"corrupted-items-downside-tech-duration-techduration-bonus-ability-duration-percentage-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techduration","section_name":"Downside: tech duration","stat":"corrupt:TechDuration:BONUS_ABILITY_DURATION_PERCENTAGE:4","label":"Ability duration, tier 4 items","kind":"changed","layer":"value","old":-20,"new":-13,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability duration, tier 4 items -20% to -13%"},
+ {"id":"corrupted-items-downside-tech-power-techpower-tech-power-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techpower","section_name":"Downside: tech power","stat":"corrupt:TechPower:TECH_POWER:1","label":"Spirit power, tier 1 items","kind":"changed","layer":"value","old":0,"new":-5,"unit":"","direction":"nerf","notes":"no_notes","text":"Corrupted items: Spirit power, tier 1 items 0 to -5"},
+ {"id":"corrupted-items-downside-tech-power-techpower-tech-power-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techpower","section_name":"Downside: tech power","stat":"corrupt:TechPower:TECH_POWER:2","label":"Spirit power, tier 2 items","kind":"changed","layer":"value","old":0,"new":-10,"unit":"","direction":"nerf","notes":"no_notes","text":"Corrupted items: Spirit power, tier 2 items 0 to -10"},
+ {"id":"corrupted-items-downside-tech-power-techpower-tech-power-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techpower","section_name":"Downside: tech power","stat":"corrupt:TechPower:TECH_POWER:3","label":"Spirit power, tier 3 items","kind":"changed","layer":"value","old":-30,"new":-20,"unit":"","direction":"buff","notes":"no_notes","text":"Corrupted items: Spirit power, tier 3 items -30 to -20"},
+ {"id":"corrupted-items-downside-tech-power-techpower-tech-power-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techpower","section_name":"Downside: tech power","stat":"corrupt:TechPower:TECH_POWER:4","label":"Spirit power, tier 4 items","kind":"changed","layer":"value","old":-45,"new":-29,"unit":"","direction":"buff","notes":"no_notes","text":"Corrupted items: Spirit power, tier 4 items -45 to -29"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-radius-percent-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RADIUS_PERCENT:1","label":"Ability radius, tier 1 items","kind":"changed","layer":"value","old":0,"new":-3,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability radius, tier 1 items 0% to -3%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-radius-percent-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RADIUS_PERCENT:2","label":"Ability radius, tier 2 items","kind":"changed","layer":"value","old":0,"new":-7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability radius, tier 2 items 0% to -7%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-radius-percent-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RADIUS_PERCENT:3","label":"Ability radius, tier 3 items","kind":"changed","layer":"value","old":-20,"new":-13,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability radius, tier 3 items -20% to -13%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-radius-percent-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RADIUS_PERCENT:4","label":"Ability radius, tier 4 items","kind":"changed","layer":"value","old":-25,"new":-16,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability radius, tier 4 items -25% to -16%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-range-percent-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RANGE_PERCENT:1","label":"Ability range, tier 1 items","kind":"changed","layer":"value","old":0,"new":-3,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability range, tier 1 items 0% to -3%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-range-percent-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RANGE_PERCENT:2","label":"Ability range, tier 2 items","kind":"changed","layer":"value","old":0,"new":-7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Ability range, tier 2 items 0% to -7%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-range-percent-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RANGE_PERCENT:3","label":"Ability range, tier 3 items","kind":"changed","layer":"value","old":-20,"new":-13,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability range, tier 3 items -20% to -13%"},
+ {"id":"corrupted-items-downside-tech-range-techrange-tech-range-percent-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techrange","section_name":"Downside: tech range","stat":"corrupt:TechRange:TECH_RANGE_PERCENT:4","label":"Ability range, tier 4 items","kind":"changed","layer":"value","old":-25,"new":-16,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Ability range, tier 4 items -25% to -16%"},
+ {"id":"corrupted-items-downside-tech-resist-techresist-tech-resist-reduction-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techresist","section_name":"Downside: tech resist","stat":"corrupt:TechResist:TECH_RESIST_REDUCTION:1","label":"Spirit resist, tier 1 items","kind":"changed","layer":"value","old":0,"new":-2,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Spirit resist, tier 1 items 0% to -2%"},
+ {"id":"corrupted-items-downside-tech-resist-techresist-tech-resist-reduction-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techresist","section_name":"Downside: tech resist","stat":"corrupt:TechResist:TECH_RESIST_REDUCTION:2","label":"Spirit resist, tier 2 items","kind":"changed","layer":"value","old":0,"new":-5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Spirit resist, tier 2 items 0% to -5%"},
+ {"id":"corrupted-items-downside-tech-resist-techresist-tech-resist-reduction-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techresist","section_name":"Downside: tech resist","stat":"corrupt:TechResist:TECH_RESIST_REDUCTION:3","label":"Spirit resist, tier 3 items","kind":"changed","layer":"value","old":-14,"new":-9,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Spirit resist, tier 3 items -14% to -9%"},
+ {"id":"corrupted-items-downside-tech-resist-techresist-tech-resist-reduction-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-techresist","section_name":"Downside: tech resist","stat":"corrupt:TechResist:TECH_RESIST_REDUCTION:4","label":"Spirit resist, tier 4 items","kind":"changed","layer":"value","old":-18,"new":-12,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Spirit resist, tier 4 items -18% to -12%"},
+ {"id":"corrupted-items-downside-weapon-damage-weapondamage-weapon-damage-increase-1","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-weapondamage","section_name":"Downside: weapon damage","stat":"corrupt:WeaponDamage:WEAPON_DAMAGE_INCREASE:1","label":"Weapon damage, tier 1 items","kind":"changed","layer":"value","old":0,"new":-7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Weapon damage, tier 1 items 0% to -7%"},
+ {"id":"corrupted-items-downside-weapon-damage-weapondamage-weapon-damage-increase-2","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-weapondamage","section_name":"Downside: weapon damage","stat":"corrupt:WeaponDamage:WEAPON_DAMAGE_INCREASE:2","label":"Weapon damage, tier 2 items","kind":"changed","layer":"value","old":0,"new":-13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Corrupted items: Weapon damage, tier 2 items 0% to -13%"},
+ {"id":"corrupted-items-downside-weapon-damage-weapondamage-weapon-damage-increase-3","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-weapondamage","section_name":"Downside: weapon damage","stat":"corrupt:WeaponDamage:WEAPON_DAMAGE_INCREASE:3","label":"Weapon damage, tier 3 items","kind":"changed","layer":"value","old":-40,"new":-26,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Weapon damage, tier 3 items -40% to -26%"},
+ {"id":"corrupted-items-downside-weapon-damage-weapondamage-weapon-damage-increase-4","group":"general","entity":"corrupted_items","entity_name":"Corrupted items","section":"corrupt-weapondamage","section_name":"Downside: weapon damage","stat":"corrupt:WeaponDamage:WEAPON_DAMAGE_INCREASE:4","label":"Weapon damage, tier 4 items","kind":"changed","layer":"value","old":-55,"new":-36,"unit":"%","direction":"buff","notes":"no_notes","text":"Corrupted items: Weapon damage, tier 4 items -55% to -36%"},
+ {"id":"hideout-ball-npc-m-nexplosiondamagefromjuggles","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_nExplosionDamageFromJuggles","label":"Explosion damage from juggles","ai_label":"Hideout ball NPC explosion damage from juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":10,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion damage from juggles none to 10"},
+ {"id":"hideout-ball-npc-m-explosiondamagevsjuggles","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionDamageVsJuggles","label":"Explosion damage vs juggles","ai_label":"Hideout ball NPC explosion damage vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion damage vs juggles none to block of 4 values"},
+ {"id":"hideout-ball-npc-m-flexplosionedgedamagefrac","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flExplosionEdgeDamageFrac","label":"Explosion edge damage frac","ai_label":"Hideout ball NPC explosion edge damage fraction","raw_label":true,"kind":"changed","layer":"mechanic","new":0.2,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion edge damage frac none to 0.2"},
+ {"id":"hideout-ball-npc-m-flexplosionfulldamageradiusfrac","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flExplosionFullDamageRadiusFrac","label":"Explosion full damage radius frac","ai_label":"Hideout ball NPC explosion full damage radius fraction","raw_label":true,"kind":"changed","layer":"mechanic","new":0.15,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion full damage radius frac none to 0.15"},
+ {"id":"hideout-ball-npc-m-explosionknockbackvsjuggles","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionKnockbackVsJuggles","label":"Explosion knockback vs juggles","ai_label":"Hideout ball NPC explosion knockback vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion knockback vs juggles none to block of 4 values"},
+ {"id":"hideout-ball-npc-m-explosionradiusvsjuggles","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionRadiusVsJuggles","label":"Explosion radius vs juggles","ai_label":"Hideout ball NPC explosion radius vs juggles","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Hideout ball (NPC): Explosion radius vs juggles none to block of 4 values"},
+ {"id":"hideout-ball-npc-m-bjuggleminigame","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_bJuggleMinigame","label":"Juggle minigame","ai_label":"Hideout ball NPC juggle minigame toggle","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Juggle minigame none to yes"},
+ {"id":"hideout-ball-npc-m-juggleraysthresholds","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRaysThresholds","label":"Juggle rays thresholds","ai_label":"Hideout ball NPC juggle rays thresholds","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 11","unit":"","notes":"no_notes","text":"Hideout ball (NPC): Juggle rays thresholds none to list of 11"},
+ {"id":"hideout-ball-npc-m-njugglesrequiredtobeginjugglerun","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_nJugglesRequiredToBeginJuggleRun","label":"Juggles required to begin juggle run","ai_label":"Hideout ball NPC juggles required to begin juggle run","raw_label":true,"kind":"changed","layer":"mechanic","new":3,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Juggles required to begin juggle run none to 3"},
+ {"id":"hideout-ball-npc-m-ambientparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_AmbientParticle","label":"Ambient particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf","new":"resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf","unit":"","text":"Hideout ball (NPC): Ambient particle resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf to resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf"},
+ {"id":"hideout-ball-npc-m-explosionparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ExplosionParticle","label":"Explosion particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf","unit":"","text":"Hideout ball (NPC): Explosion particle none to resource_name:particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf"},
+ {"id":"hideout-ball-npc-m-juggleballrenderattributesreset","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleBallRenderAttributesReset","label":"Juggle ball render attributes reset","raw_label":true,"kind":"changed","layer":"internal","new":"list of 3","unit":"","text":"Hideout ball (NPC): Juggle ball render attributes reset none to list of 3"},
+ {"id":"hideout-ball-npc-m-juggleballrenderfloatsreset","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleBallRenderFloatsReset","label":"Juggle ball render floats reset","raw_label":true,"kind":"changed","layer":"internal","new":"list of 1","unit":"","text":"Hideout ball (NPC): Juggle ball render floats reset none to list of 1"},
+ {"id":"hideout-ball-npc-m-jugglerunendparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRunEndParticle","label":"Juggle run end particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf","unit":"","text":"Hideout ball (NPC): Juggle run end particle none to resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf"},
+ {"id":"hideout-ball-npc-m-jugglerunended","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_JuggleRunEnded","label":"Juggle run ended","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf","unit":"","text":"Hideout ball (NPC): Juggle run ended resource_name:particles/hideout/hideout_ball_juggle_run_landing.vpcf to none"},
+ {"id":"hideout-ball-npc-m-nminjugglesbeforedisplay","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_nMinJugglesBeforeDisplay","label":"Min juggles before display","raw_label":true,"kind":"changed","layer":"internal","old":2,"unit":"","text":"Hideout ball (NPC): Min juggles before display 2 to none"},
+ {"id":"hideout-ball-npc-m-hmodel","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_hModel","label":"Model","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/hideout/hideout_sandbox_ball.vmdl","new":"resource_name:models/hideout/hideout_tree_ornament_ball.vmdl","unit":"","text":"Hideout ball (NPC): Model resource_name:models/hideout/hideout_sandbox_ball.vmdl to resource_name:models/hideout/hideout_tree_ornament_ball.vmdl"},
+ {"id":"hideout-ball-npc-m-voriginalparticlecolor","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_vOriginalParticleColor","label":"Original particle color","raw_label":true,"kind":"changed","layer":"internal","new":"1.0, 0.0, 0.0","unit":"","text":"Hideout ball (NPC): Original particle color none to 1.0, 0.0, 0.0"},
+ {"id":"hideout-ball-npc-m-resetmaterialgroup","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ResetMaterialGroup","label":"Reset material group","raw_label":true,"kind":"changed","layer":"internal","new":"soft","unit":"","text":"Hideout ball (NPC): Reset material group none to soft"},
+ {"id":"hideout-ball-npc-m-strshattersound","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_strShatterSound","label":"Shatter sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Pottery.Break","unit":"","text":"Hideout ball (NPC): Shatter sound none to soundevent:Pottery.Break"},
+ {"id":"hideout-snow-run-modifier-entry","group":"general","entity":"modifiers-modifier_hideout_snow_run","entity_name":"Hideout snow run (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"Hideout snow run modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Hideout snow run (modifier): New entry"},
+ {"id":"new-years-fireworks-map-object-entry","group":"general","entity":"misc-citadel_new_years_fireworks","entity_name":"New years fireworks (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks (map object): New entry"},
+ {"id":"new-years-fireworks-chinatown-lower-random-map-object-entry","group":"general","entity":"misc-new_years_fireworks_chinatown_lower_random","entity_name":"New years fireworks chinatown lower random (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks Chinatown lower random map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks chinatown lower random (map object): New entry"},
+ {"id":"new-years-fireworks-chinatown-random-map-object-entry","group":"general","entity":"misc-new_years_fireworks_chinatown_random","entity_name":"New years fireworks chinatown random (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks Chinatown random map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks chinatown random (map object): New entry"},
+ {"id":"new-years-fireworks-choreo-chinatown-map-object-entry","group":"general","entity":"misc-new_years_fireworks_choreo_chinatown","entity_name":"New years fireworks choreo chinatown (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks Chinatown choreo map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks choreo chinatown (map object): New entry"},
+ {"id":"new-years-fireworks-choreo-example-map-object-entry","group":"general","entity":"misc-new_years_fireworks_choreo_example","entity_name":"New years fireworks choreo example (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks choreo example map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks choreo example (map object): New entry"},
+ {"id":"new-years-fireworks-empty-map-object-entry","group":"general","entity":"misc-new_years_fireworks_empty","entity_name":"New years fireworks empty (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks empty map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks empty (map object): New entry"},
+ {"id":"new-years-fireworks-random-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random","entity_name":"New years fireworks random (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random (map object): New entry"},
+ {"id":"new-years-fireworks-random-105-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_105","entity_name":"New years fireworks random 105 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random 105 map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random 105 (map object): New entry"},
+ {"id":"new-years-fireworks-random-bigboy-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_bigboy","entity_name":"New years fireworks random bigboy (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random bigboy map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random bigboy (map object): New entry"},
+ {"id":"new-years-fireworks-random-finale-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_finale","entity_name":"New years fireworks random finale (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random finale map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random finale (map object): New entry"},
+ {"id":"new-years-fireworks-random-hideout-110-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_hideout_110","entity_name":"New years fireworks random hideout 110 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random Hideout 110 map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random hideout 110 (map object): New entry"},
+ {"id":"new-years-fireworks-random-hideout-80-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_hideout_80","entity_name":"New years fireworks random hideout 80 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random Hideout 80 map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random hideout 80 (map object): New entry"},
+ {"id":"new-years-fireworks-random-hideout-finale-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_hideout_finale","entity_name":"New years fireworks random hideout finale (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random Hideout finale map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random hideout finale (map object): New entry"},
+ {"id":"new-years-fireworks-random-sphere-burst-map-object-entry","group":"general","entity":"misc-new_years_fireworks_random_sphere_burst","entity_name":"New years fireworks random sphere burst (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"New Year's fireworks random sphere burst map object","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"New years fireworks random sphere burst (map object): New entry"},
+ {"id":"viewing-fireplace-modifier-entry","group":"general","entity":"modifiers-modifier_citadel_viewing_fireplace","entity_name":"Viewing fireplace (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","ai_label":"Viewing fireplace modifier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Viewing fireplace (modifier): New entry"}
+ ]
+}

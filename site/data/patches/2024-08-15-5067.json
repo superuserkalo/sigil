@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2024-08-15-5067",
+ "build": 5067,
+ "previous_build": 5064,
+ "date": "2024-08-15",
+ "time": "2024-08-16T01:18:58Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "43762266ac5969349968e9ced1979fcb38827634",
+  "previous_commit": "d67688bbed467e17b9de55c57a26fd54bca48a0f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d67688bbed46...43762266ac59"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"shiv-killing-blow-m-activebuff-m-strparticleeffect","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_ActiveBuff/m_strParticleEffect","label":"Active buff: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/shiv/shiv_trophy_buff.vpcf","new":"resource_name:particles/abilities/shiv/shiv_rage_buff.vpcf","unit":"","text":"Shiv, Killing Blow: Active buff: Particle effect resource_name:particles/abilities/shiv/shiv_trophy_buff.vpcf to resource_name:particles/abilities/shiv/shiv_rage_buff.vpcf"}
+ ]
+}

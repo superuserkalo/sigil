@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-10-6446",
  "build": 6446,
  "previous_build": 6444,
@@ -11,10 +11,64 @@
   "previous_commit": "ed4007924a5fd405fc84c4903842dacbbf4403cb",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ed4007924a5f...78e04be215f8"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_astro"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "citadel_weapon_astro_set": {
+   "name": "Weapon",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/citadel_weapon_astro_set.webp"
+  }
+ },
  "counts": {
-  "changes": 4,
+  "changes": 16,
   "buffs": 3,
   "nerfs": 0,
   "added": 0,
@@ -22,13 +76,76 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 4,
+  "mechanic": 10,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d7f9df994abcc8333dc2860d0b0119b69b46e91df5d302f4a7becf160656e493",
+  "generated": "2026-12-11T04:31:48Z",
+  "count": 10
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2035b5e85c263949457ee00e5814a5a2a46bb57eab48068260e6b0d104bb3c17",
+  "generated": "2026-12-11T04:40:07Z",
+  "headline": "Holliday gets a much more accurate, lower-recoil gun and a faster, larger Powder Keg",
+  "summary": "Holliday's primary weapon becomes far easier to land: bullets are faster, wider and no longer drop, base spread is removed, and recoil is cut sharply. The trade-off is that spread now builds much faster with each shot, so sustained fire loses accuracy quickly. The Powder Keg also travels faster, reacts to a much larger trigger radius and rises faster. The Doorman's Luggage Cart change is a data-level cleanup with no clear gameplay effect.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1261,
+   "output": 1009
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_astro"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"holliday-weapon-m-flbulletgravityscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","old":0.8,"new":0,"unit":"x","notes":"no_notes","text":"Holliday, Weapon: Bullet gravity 0.8x to 0x"},
- {"id":"holliday-weapon-m-flbulletradius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":3,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet radius 3 to 5"},
- {"id":"holliday-weapon-m-flbulletspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","old":25000,"new":45500,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet speed 25000 to 45500"},
- {"id":"holliday-weapon-m-spread","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","old":0.2,"new":0,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Spread 0.2 to 0"}
+ {"id":"holliday-powder-keg-m-projectileinfo-m-flspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_projectileInfo/m_flSpeed","label":"M projectile info: Speed","raw_label":true,"kind":"changed","layer":"mechanic","old":400,"new":600,"unit":"","notes":"no_notes","text":"Holliday, Powder Keg: M projectile info: Speed 400 to 600","ai_label":"Holliday Powder Keg projectile speed"},
+ {"id":"holliday-powder-keg-m-projectileinfo-m-fltriggerradius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_projectileInfo/m_flTriggerRadius","label":"M projectile info: Trigger radius","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":60,"unit":"","notes":"no_notes","text":"Holliday, Powder Keg: M projectile info: Trigger radius 30 to 60","ai_label":"Holliday Powder Keg trigger radius"},
+ {"id":"holliday-powder-keg-m-projectileinfo-m-flupspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_projectileInfo/m_flUpSpeed","label":"M projectile info: Up speed","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":40,"unit":"","notes":"no_notes","text":"Holliday, Powder Keg: M projectile info: Up speed 20 to 40","ai_label":"Holliday Powder Keg projectile upward speed"},
+ {"id":"holliday-powder-keg-m-projectileinfo-m-particle","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_projectileInfo/m_particle","label":"M projectile info: M particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/astro/astro_barrel_rope_burn.vpcf","unit":"","text":"Holliday, Powder Keg: M projectile info: M particle none to resource_name:particles/abilities/astro/astro_barrel_rope_burn.vpcf"},
+ {"id":"holliday-powder-keg-m-projectileinfo-m-flprojectilemodelscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_projectileInfo/m_flProjectileModelScale","label":"M projectile info: Projectile model scale","raw_label":true,"kind":"changed","layer":"internal","new":1,"unit":"","text":"Holliday, Powder Keg: M projectile info: Projectile model scale none to 1"},
+ {"id":"holliday-weapon-m-flbulletgravityscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","layer":"value","old":0.8,"new":0,"unit":"x","notes":"no_notes","text":"Holliday, Weapon: Bullet gravity 0.8x to 0x"},
+ {"id":"holliday-weapon-m-flbulletradius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":3,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet radius 3 to 5"},
+ {"id":"holliday-weapon-m-flbulletspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","layer":"value","old":25000,"new":45500,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Bullet speed 25000 to 45500"},
+ {"id":"holliday-weapon-m-spread","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_Spread","label":"Spread","kind":"changed","layer":"value","old":0.2,"new":0,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Weapon: Spread 0.2 to 0"},
+ {"id":"holliday-weapon-m-weaponinfo-m-horizontalrecoil-m-range-0","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_HorizontalRecoil/m_Range/[0]","label":"Weapon info: Horizontal recoil: Range 1","raw_label":true,"kind":"changed","layer":"mechanic","old":-0.4,"new":0,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Horizontal recoil: Range 1 -0.4 to 0","ai_label":"Holliday weapon horizontal recoil range 1"},
+ {"id":"holliday-weapon-m-weaponinfo-m-horizontalrecoil-m-range-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_HorizontalRecoil/m_Range/[1]","label":"Weapon info: Horizontal recoil: Range 2","raw_label":true,"kind":"changed","layer":"mechanic","old":0.4,"new":0,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Horizontal recoil: Range 2 0.4 to 0","ai_label":"Holliday weapon horizontal recoil range 2"},
+ {"id":"holliday-weapon-m-weaponinfo-m-flrecoilrecoverydelayfactor","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_flRecoilRecoveryDelayFactor","label":"Weapon info: Recoil recovery delay factor","raw_label":true,"kind":"changed","layer":"mechanic","old":0.75,"new":0.1,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Recoil recovery delay factor 0.75 to 0.1","ai_label":"Holliday weapon recoil recovery delay factor"},
+ {"id":"holliday-weapon-m-weaponinfo-m-flshootspreadpenaltypershot","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_flShootSpreadPenaltyPerShot","label":"Weapon info: Shoot spread penalty per shot","raw_label":true,"kind":"changed","layer":"mechanic","old":0.25,"new":1,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Shoot spread penalty per shot 0.25 to 1","ai_label":"Holliday weapon spread penalty per shot"},
+ {"id":"holliday-weapon-m-weaponinfo-m-verticallrecoil-m-range-0","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_VerticallRecoil/m_Range/[0]","label":"Weapon info: Verticall recoil: Range 1","raw_label":true,"kind":"changed","layer":"mechanic","old":0.6,"new":0.25,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Verticall recoil: Range 1 0.6 to 0.25","ai_label":"Holliday weapon vertical recoil range 1"},
+ {"id":"holliday-weapon-m-weaponinfo-m-verticallrecoil-m-range-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_VerticallRecoil/m_Range/[1]","label":"Weapon info: Verticall recoil: Range 2","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.5,"unit":"","notes":"no_notes","text":"Holliday, Weapon: Weapon info: Verticall recoil: Range 2 1 to 0.5","ai_label":"Holliday weapon vertical recoil range 2"},
+ {"id":"the-doorman-luggage-cart-m-modifierdrag-m-edebufftype","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_ModifierDrag/m_eDebuffType","label":"Modifier drag: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: Modifier drag: Debuff type MODIFIER_DEBUFF_NO to none","ai_label":"The Doorman Luggage Cart drag debuff type"}
  ]
 }

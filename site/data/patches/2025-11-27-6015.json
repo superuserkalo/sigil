@@ -1,32 +1,111 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-11-27-6015",
  "build": 6015,
- "previous_build": 6008,
+ "previous_build": 6014,
  "date": "2025-11-27",
  "time": "2025-11-27T19:33:00Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "37836a5a557b7a9997c25dc4bf0940c0790f5908",
-  "previous_commit": "455aa143c370c30302ff2b245dde730df1ff9b5d",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/455aa143c370...37836a5a557b"
+  "previous_commit": "f5b78ae72c064d2dd7e162308015164da02e576b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f5b78ae72c06...37836a5a557b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_focus_lens": {
+   "name": "Focus Lens",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "focus-lens",
+   "icon": "/img/items/upgrade_focus_lens.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 2,
+  "changes": 32,
   "buffs": 0,
   "nerfs": 2,
-  "added": 0,
+  "added": 8,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 2,
+  "mechanic": 26,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5bfd0c321e83406a4f8467e19d3688bb5e55397ed3174320c2b41192fb43a7ca",
+  "generated": "2026-12-11T04:33:02Z",
+  "count": 26
  },
  "changes": [
- {"id":"focus-lens-abilitycooldown","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":32,"new":38,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Cooldown 32s to 38s"},
- {"id":"focus-lens-abilityduration","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":4.25,"new":4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Duration 4.25s to 4s"}
+ {"id":"focus-lens-abilitycooldown","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":32,"new":38,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Cooldown 32s to 38s"},
+ {"id":"focus-lens-abilityduration","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":4.25,"new":4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Focus Lens: Duration 4.25s to 4s"},
+ {"id":"alt-npc-boss-tier2-npc-m-nmaxhealth","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":12880,"new":8000,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Max health 12880 to 8000","ai_label":"Tier 2 boss max health"},
+ {"id":"alt-npc-boss-tier2-npc-m-empoweredmodifierlevel1","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel1","label":"New modifier: tier2 empowered level1 (empowered modifier level1)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 (NPC): New modifier: tier2 empowered level1 (empowered modifier level1)","ai_label":"Tier 2 boss empowered modifier, level 1"},
+ {"id":"alt-npc-boss-tier2-npc-m-empoweredmodifierlevel2","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel2","label":"New modifier: tier2 empowered level2 (empowered modifier level2)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 (NPC): New modifier: tier2 empowered level2 (empowered modifier level2)","ai_label":"Tier 2 boss empowered modifier, level 2"},
+ {"id":"alt-npc-boss-tier2-npc-m-flmodelscale","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_flModelScale","label":"Model scale","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.8,"unit":"","trend":"down","text":"Alt npc boss tier2 (NPC): Model scale 1 to 0.8"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-empoweredmodifierlevel1","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel1","label":"New modifier: tier2 empowered level1 (empowered modifier level1)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): New modifier: tier2 empowered level1 (empowered modifier level1)","ai_label":"Tier 2 weak boss empowered modifier, level 1"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-empoweredmodifierlevel2","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel2","label":"New modifier: tier2 empowered level2 (empowered modifier level2)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): New modifier: tier2 empowered level2 (empowered modifier level2)","ai_label":"Tier 2 weak boss empowered modifier, level 2"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-flmodelscale","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flModelScale","label":"Model scale","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.8,"unit":"","trend":"down","text":"Alt npc boss tier2 weak (NPC): Model scale 1 to 0.8"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flaoeradius","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flAOERadius","label":"Aoe radius","raw_label":true,"kind":"changed","layer":"mechanic","old":1181.1,"new":1377.95,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Aoe radius 1181.1 to 1377.95","ai_label":"Amber medic trooper health pickup AoE radius"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":8,"new":16,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Missing pct regen: Base 8 to 16","ai_label":"Amber health pickup missing health regen percent, base"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flpickupradius-m-flmaxvalue","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flMaxValue","label":"Pickup radius: Max value","raw_label":true,"kind":"changed","layer":"mechanic","new":1023.62,"unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Pickup radius: Max value none to 1023.62","ai_label":"Amber health pickup max pickup radius"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flpickupradius-m-flperminuteafterstart","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flPerMinuteAfterStart","label":"Pickup radius: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":39.3701,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Pickup radius: Per minute after start 0 to 39.3701","ai_label":"Amber health pickup radius growth per minute"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flpickupradius-m-flstartminute","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flStartMinute","label":"Pickup radius: Start minute","raw_label":true,"kind":"changed","layer":"mechanic","new":10,"unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Pickup radius: Start minute none to 10","ai_label":"Amber health pickup radius growth start minute"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flregenduration","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flRegenDuration","label":"Regen duration","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Regen duration 1 to 2","ai_label":"Amber health pickup regen duration"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flregenfixed-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flBase","label":"Regen fixed: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":75,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Regen fixed: Base 75 to 150","ai_label":"Amber health pickup fixed regen, base"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flregenfixed-m-flperminuteafterstart","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flPerMinuteAfterStart","label":"Regen fixed: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":4,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Regen fixed: Per minute after start 2 to 4","ai_label":"Amber health pickup fixed regen growth per minute"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flaoeradius","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flAOERadius","label":"Aoe radius","raw_label":true,"kind":"changed","layer":"mechanic","old":1181.1,"new":1377.95,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Aoe radius 1181.1 to 1377.95","ai_label":"Sapphire medic trooper health pickup AoE radius"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":8,"new":16,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Missing pct regen: Base 8 to 16","ai_label":"Sapphire health pickup missing health regen percent, base"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flpickupradius-m-flmaxvalue","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flMaxValue","label":"Pickup radius: Max value","raw_label":true,"kind":"changed","layer":"mechanic","new":1023.62,"unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Pickup radius: Max value none to 1023.62","ai_label":"Sapphire health pickup max pickup radius"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flpickupradius-m-flperminuteaftersta","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flPerMinuteAfterStart","label":"Pickup radius: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":39.3701,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Pickup radius: Per minute after start 0 to 39.3701","ai_label":"Sapphire health pickup radius growth per minute"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flpickupradius-m-flstartminute","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flStartMinute","label":"Pickup radius: Start minute","raw_label":true,"kind":"changed","layer":"mechanic","new":10,"unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Pickup radius: Start minute none to 10","ai_label":"Sapphire health pickup radius growth start minute"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flregenduration","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flRegenDuration","label":"Regen duration","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":2,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Regen duration 1 to 2","ai_label":"Sapphire health pickup regen duration"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flregenfixed-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flBase","label":"Regen fixed: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":75,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Regen fixed: Base 75 to 150","ai_label":"Sapphire health pickup fixed regen, base"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flregenfixed-m-flperminuteafterstart","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flRegenFixed/m_flPerMinuteAfterStart","label":"Regen fixed: Per minute after start","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":4,"unit":"","trend":"up","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Regen fixed: Per minute after start 2 to 4","ai_label":"Sapphire health pickup fixed regen growth per minute"},
+ {"id":"npc-boss-tier2-npc-m-nmaxhealth","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":12880,"new":8000,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier2 (NPC): Max health 12880 to 8000","ai_label":"Tier 2 boss max health"},
+ {"id":"npc-boss-tier2-npc-m-empoweredmodifierlevel1","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel1","label":"New modifier: tier2 empowered level1 (empowered modifier level1)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 (NPC): New modifier: tier2 empowered level1 (empowered modifier level1)","ai_label":"Tier 2 boss empowered modifier, level 1"},
+ {"id":"npc-boss-tier2-npc-m-empoweredmodifierlevel2","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel2","label":"New modifier: tier2 empowered level2 (empowered modifier level2)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 (NPC): New modifier: tier2 empowered level2 (empowered modifier level2)","ai_label":"Tier 2 boss empowered modifier, level 2"},
+ {"id":"npc-boss-tier2-npc-m-flmodelscale","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_flModelScale","label":"Model scale","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.8,"unit":"","trend":"down","text":"Npc boss tier2 (NPC): Model scale 1 to 0.8"},
+ {"id":"npc-boss-tier2-weak-npc-m-empoweredmodifierlevel1","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel1","label":"New modifier: tier2 empowered level1 (empowered modifier level1)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 weak (NPC): New modifier: tier2 empowered level1 (empowered modifier level1)","ai_label":"Tier 2 weak boss empowered modifier, level 1"},
+ {"id":"npc-boss-tier2-weak-npc-m-empoweredmodifierlevel2","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_EmpoweredModifierLevel2","label":"New modifier: tier2 empowered level2 (empowered modifier level2)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 weak (NPC): New modifier: tier2 empowered level2 (empowered modifier level2)","ai_label":"Tier 2 weak boss empowered modifier, level 2"},
+ {"id":"npc-boss-tier2-weak-npc-m-flmodelscale","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flModelScale","label":"Model scale","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.8,"unit":"","trend":"down","text":"Npc boss tier2 weak (NPC): Model scale 1 to 0.8"}
  ]
 }

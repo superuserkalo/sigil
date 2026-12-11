@@ -1,47 +1,215 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-12-30-6071",
  "build": 6071,
- "previous_build": 6067,
+ "previous_build": 6070,
  "date": "2025-12-30",
  "time": "2025-12-31T06:39:47Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "fc9b360ac08ce4ea30e7c133a11234e8281cd122",
-  "previous_commit": "f005c687a4359e2d74d29d903d3f8a6acf516629",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f005c687a435...fc9b360ac08c"
+  "previous_commit": "e4f583108fc7bf2d27af98343974de662bedafd2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e4f583108fc7...fc9b360ac08c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bebop",
+   "hero_forge"
+  ],
+  "nerfed": [
+   "hero_ghost",
+   "hero_punkgoat"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_weapon_ghost_set": {
+   "name": "Weapon",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/citadel_weapon_ghost_set.webp"
+  },
+  "citadel_weapon_punkgoat_set": {
+   "name": "Weapon",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/citadel_weapon_punkgoat_set.webp"
+  }
+ },
  "counts": {
-  "changes": 17,
-  "buffs": 4,
+  "changes": 19,
+  "buffs": 5,
   "nerfs": 6,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 4,
-  "items": 1
+  "items": 1,
+  "values": 17,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d61eca878aae97a47d5c24120674387dff8f07839b25bccd63a68fc53d36673b",
+  "generated": "2026-12-11T04:32:51Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6f4581d3107e181a1a41150e76828447f787f54f68a0be5508cff90fd2a215b2",
+  "generated": "2026-12-11T04:32:56Z",
+  "headline": "Bebop and McGinnis get buffed on damage, Lady Geist and Billy take weapon nerfs",
+  "summary": "This update leans toward damage: Bebop's Sticky Bomb and McGinnis's Heavy Barrage both hit harder, while Lady Geist and Billy lose weapon damage or range. McGinnis's Medicinal Specter healing is cut across three values, and Toxic Bullets trades some bleed damage for faster build-up.",
+  "game_wide": "No game-wide changes are listed in this update; the only shared-system item change is Toxic Bullets, where bleed damage drops from 2.2 to 2 and build-up per shot rises from 1.058 to 1.1638.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage falls from 6.79 to 6.3, roughly 7% less damage per shot from his main weapon, which lowers his core damage output."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 1480,
+   "output": 1719
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bebop"
+  ],
+  "nerfed": [
+   "hero_ghost",
+   "hero_punkgoat"
+  ],
+  "adjusted": [
+   "hero_forge"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.166667,"new":0.181818,"unit":"/s","notes":"no_notes","text":"Bebop: Stamina regen 0.1667/s to 0.1818/s"},
- {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","old":75,"new":85,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 75 to 85"},
- {"id":"bebop-sticky-bomb-onhitdiminish","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:OnHitDiminish","label":"On hit diminish","kind":"changed","new":100,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: On hit diminish none to 100"},
- {"id":"bebop-sticky-bomb-onkilldiminish","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:OnKillDiminish","label":"On kill diminish","kind":"changed","new":10,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: On kill diminish none to 10"},
- {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":60,"new":70,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage (upgrade 2) 60 to 70"},
- {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.79,"new":6.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Weapon: Bullet damage 6.79 to 6.3"},
- {"id":"lady-geist-weapon-m-iclipsize","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","old":10,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Weapon: Ammo 10 to 9"},
- {"id":"lady-geist-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2264,"new":2047.24,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff end range 2264 to 2047.24"},
- {"id":"lady-geist-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":787,"new":787.402,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff start range 787 to 787.402"},
- {"id":"mcginnis-medicinal-specter-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"scale:AbilityDuration","label":"Duration spirit scaling","kind":"changed","old":0.1116,"new":0.05,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Duration spirit scaling 0.1116 to 0.05"},
- {"id":"mcginnis-medicinal-specter-healradius","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"scale:HealRadius","label":"Heal Radius spirit scaling","kind":"changed","old":0.0465,"new":0.03,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Radius spirit scaling 0.0465 to 0.03"},
- {"id":"mcginnis-medicinal-specter-3-maxhealthregenpct","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:MaxHealthRegenPct","label":"Max Health Regen","tier":3,"kind":"changed","old":3,"new":2.5,"unit":"%","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Max Health Regen (upgrade 3) 3% to 2.5%"},
- {"id":"mcginnis-heavy-barrage-1-enemydashslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:EnemyDashSlowPercent","label":"Enemy dash slow percent","tier":1,"kind":"changed","new":-20,"unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Enemy dash slow percent (upgrade 1) none to -20"},
- {"id":"mcginnis-heavy-barrage-1-moveslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:MoveSlowPercent","label":"Move slow percent","tier":1,"kind":"changed","old":30,"new":40,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Heavy Barrage: Move slow percent (upgrade 1) 30 to 40"},
- {"id":"mcginnis-heavy-barrage-3-damageperrocket-eaddtoscale","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:3:DamagePerRocket:EAddToScale","label":"Damage Per Rocket spirit scaling","tier":3,"kind":"changed","old":0.093,"new":0.2,"unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Heavy Barrage: Damage Per Rocket spirit scaling (upgrade 3) 0.093 to 0.2"},
- {"id":"toxic-bullets-dothealthpercent","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","old":2.2,"new":2,"unit":"","direction":"nerf","notes":"no_notes","text":"Toxic Bullets: Bleed Damage 2.2 to 2"},
- {"id":"toxic-bullets-builduppershot","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","old":1.058,"new":1.1638,"unit":"","notes":"no_notes","text":"Toxic Bullets: Build up per shot 1.058 to 1.1638"}
+ {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":6,"new":5.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop: Stamina cooldown 6s to 5.5s"},
+ {"id":"bebop-sticky-bomb-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":75,"new":85,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Damage 75 to 85"},
+ {"id":"bebop-sticky-bomb-onhitdiminish","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:OnHitDiminish","label":"On hit diminish","kind":"changed","layer":"value","new":100,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: On hit diminish none to 100"},
+ {"id":"bebop-sticky-bomb-onkilldiminish","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:OnKillDiminish","label":"On kill diminish","kind":"changed","layer":"value","new":10,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: On kill diminish none to 10"},
+ {"id":"bebop-sticky-bomb-2-damage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":70,"old_display":"+60","new_display":"+70","unit":"","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb T2 upgrade: +60 Damage to +70 Damage"},
+ {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.79,"new":6.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Weapon: Bullet damage 6.79 to 6.3"},
+ {"id":"lady-geist-weapon-m-iclipsize","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":10,"new":9,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Weapon: Ammo 10 to 9"},
+ {"id":"lady-geist-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2264,"new":2047.24,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff end range 2264 to 2047.24"},
+ {"id":"lady-geist-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":787,"new":787.402,"unit":"","notes":"no_notes","text":"Lady Geist, Weapon: Falloff start range 787 to 787.402"},
+ {"id":"mcginnis-medicinal-specter-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"scale:AbilityDuration","label":"Duration spirit scaling","kind":"changed","layer":"value","old":0.1116,"new":0.05,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Duration spirit scaling 0.1116 to 0.05"},
+ {"id":"mcginnis-medicinal-specter-healradius","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"scale:HealRadius","label":"Heal Radius spirit scaling","kind":"changed","layer":"value","old":0.0465,"new":0.03,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Radius spirit scaling 0.0465 to 0.03"},
+ {"id":"mcginnis-medicinal-specter-3-maxhealthregenpct","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:MaxHealthRegenPct","label":"Max Health Regen","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":2.5,"old_display":"+3%","new_display":"+2.5%","unit":"%","direction":"nerf","notes":"no_notes","text":"McGinnis, Medicinal Specter T3 upgrade: +3% Max Health Regen to +2.5% Max Health Regen"},
+ {"id":"mcginnis-heavy-barrage-1-enemydashslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:EnemyDashSlowPercent","label":"Enemy dash slow percent","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-20,"new_display":"-20","unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage T1 upgrade now changes Enemy dash slow percent by -20"},
+ {"id":"mcginnis-heavy-barrage-1-moveslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:1:MoveSlowPercent","label":"Move slow percent","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":40,"old_display":"+30","new_display":"+40","unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Heavy Barrage T1 upgrade: +30 Move slow percent to +40 Move slow percent"},
+ {"id":"mcginnis-heavy-barrage-3-damageperrocket-eaddtoscale","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"upgrade:3:DamagePerRocket:EAddToScale","label":"Damage Per Rocket spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.093,"new":0.2,"old_display":"+0.093","new_display":"+0.2","unit":"","direction":"buff","notes":"no_notes","text":"McGinnis, Heavy Barrage T3 upgrade: +0.093 Damage Per Rocket spirit scaling to +0.2 Damage Per Rocket spirit scaling"},
+ {"id":"mcginnis-heavy-barrage-m-vecabilityupgrades-0-m-vecpropertyupgrades-enemydashslowpercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=EnemyDashSlowPercent]","label":"Ability upgrades 1: Property upgrades: enemy dash slow percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -20, property name EnemyDashSlowPercent","unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Ability upgrades 1: Property upgrades: enemy dash slow percent none to bonus -20, property name EnemyDashSlowPercent","ai_label":"Heavy Barrage upgrade: enemy dash slow percent"},
+ {"id":"mcginnis-heavy-barrage-m-moveslowmodifier-m-vecautoregistermodifiervaluefromabilitypropert","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_MoveSlowModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=EnemyDashSlowPercent]","label":"Move slow modifier: Auto register modifier value from ability property name: EnemyDashSlowPercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Move slow modifier: Auto register modifier value from ability property name: EnemyDashSlowPercent","ai_label":"Heavy Barrage move slow value tied to enemy dash slow percent"},
+ {"id":"toxic-bullets-dothealthpercent","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","layer":"value","old":2.2,"new":2,"unit":"","direction":"nerf","notes":"no_notes","text":"Toxic Bullets: Bleed Damage 2.2 to 2"},
+ {"id":"toxic-bullets-builduppershot","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","layer":"value","old":1.058,"new":1.1638,"unit":"","notes":"no_notes","text":"Toxic Bullets: Build up per shot 1.058 to 1.1638"}
  ]
 }

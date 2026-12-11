@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-08-12-6677",
  "build": 6677,
  "previous_build": 6675,
@@ -11,78 +11,514 @@
   "previous_commit": "cdff9c36400d8ac1dc10b8925fbae6a4de4ddf37",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cdff9c36400d...746408aad188"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 08-12-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1840944183775204",
   "posted": "2026-08-12T22:57:44Z",
   "gid": "1840944183775204"
  },
+ "notes": {
+  "title": "Minor Update - 08-12-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1840944183775204",
+  "posted": "2026-08-12T22:57:44Z",
+  "gid": "1840944183775204",
+  "lines": [
+   "Apollo: Riposte melee resist reduction increased from -22% to -25%",
+   "Apollo: Riposte T2 changed from \"-30% Melee Resist\" to \"-25% Melee Resist and +0.4s Stun Duration\"",
+   "Apollo: Riposte T3 increased from 60% Lifesteal for 7s to 75% Lifesteal for 13s",
+   "Apollo: Fixed Itani Lo Sahn being canceled with movement abilities",
+   "Billy: Base health regen reduced from 2.5 to 2.0",
+   "Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"",
+   "Billy: Chain Gang spirit scaling reduced from 1 to 0.7",
+   "Doorman: Doorway range reduced from 70m to 65m",
+   "Doorman: Walker will no longer consider Luggage Cart dragged enemies as valid targets to trigger the stomp on until soon after they are dropped off",
+   "Doorman: Similar to the Walker change above, the turrets in the healing area in base now also wait on considering valid targets",
+   "Drifter: Rend spirit scaling reduced from 1.7 to 1.4",
+   "Drifter: Stalker's Mark cooldown increased from 24s to 26s",
+   "Drifter: Stalker's Mark T2 reduced from -12s Cooldown to -10s",
+   "Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)",
+   "Ivy: Stone Form T3 stun duration reduced from +1s to +0.75s",
+   "Lash: Falloff range reduced from 20m->58m to 18m->54m",
+   "McGinnis: Bullet damage base and growth values reduced by 5%",
+   "McGinnis: Spirit Resist per boon reduced from +0.625% to +0.35%",
+   "McGinnis: Mini Turrets no longer shoots heroes on ziplines",
+   "McGinnis: Mini Turrets no longer have 80% decaying resist for the first 6s",
+   "McGinnis: Mini Turrets health increased from 90 + 7.8/boon to 100 + 9/boon",
+   "McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"",
+   "McGinnis: Medicinal Specter T3 no longer increases duration by +1.5s",
+   "McGinnis: Medicinal Specter T3 now also increases spirit resistance by +40%",
+   "Paige: Plot Armor weapon damage scaling increased from 0.2 to 0.3",
+   "Seven: Lightning Ball T3 radius increased from +1.5m to +1.75m",
+   "Vindicta: Stake T1 reduced from +65 Damage to +45",
+   "Vyper: Petrifying Bola radius increased from 8m to 12m",
+   "Vyper: Petrifying Bola petrify duration increased from 2s to 2.2s",
+   "Wraith: Card Trick Heart heal spirit scaling reduced from 1 to 0.75",
+   "Wraith: Full Auto T3 spirit scaling reduced from +0.06 to +0.045"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bookworm",
+   "hero_fencer",
+   "hero_gigawatt",
+   "hero_viper"
+  ],
+  "nerfed": [
+   "hero_doorman",
+   "hero_drifter",
+   "hero_forge",
+   "hero_hornet",
+   "hero_lash",
+   "hero_tengu",
+   "hero_wraith"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_punkgoat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_knightbarrier": {
+   "name": "Plot Armor",
+   "hero": "hero_bookworm",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bookworm_knightbarrier.webp"
+  },
+  "ability_doorman_doorway": {
+   "name": "Doorway",
+   "hero": "hero_doorman",
+   "slot": 2,
+   "icon": "/img/abilities/ability_doorman_doorway.webp"
+  },
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_fencer_ultimate": {
+   "name": "Itani Lo Sahn",
+   "hero": "hero_fencer",
+   "slot": 4,
+   "icon": "/img/abilities/ability_fencer_ultimate.webp"
+  },
+  "ability_punkgoat_goatflip": {
+   "name": "Rising Ram",
+   "hero": "hero_punkgoat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_punkgoat_goatflip.webp"
+  },
+  "ability_punkgoat_tether": {
+   "name": "Chain Gang",
+   "hero": "hero_punkgoat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_punkgoat_tether.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "hero": "hero_viper",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_ability_hornet_chain": {
+   "name": "Stake",
+   "hero": "hero_hornet",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_hornet_chain.webp"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  },
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "citadel_ability_tengu_stone_form": {
+   "name": "Stone Form",
+   "hero": "hero_tengu",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_tengu_stone_form.webp"
+  },
+  "citadel_ability_wraith_rapidfire": {
+   "name": "Full Auto",
+   "hero": "hero_wraith",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_wraith_rapidfire.webp"
+  },
+  "citadel_weapon_engineer_set": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_weapon_engineer_set.webp"
+  },
+  "citadel_weapon_lash_set": {
+   "name": "Weapon",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/citadel_weapon_lash_set.webp"
+  },
+  "drifter_blood_blast": {
+   "name": "Rend",
+   "hero": "hero_drifter",
+   "slot": 1,
+   "icon": "/img/abilities/drifter_blood_blast.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  }
+ },
  "counts": {
-  "changes": 53,
+  "changes": 70,
   "buffs": 9,
   "nerfs": 14,
-  "added": 0,
+  "added": 3,
   "removed": 0,
-  "in_notes": 49,
+  "in_notes": 56,
   "not_in_notes": 0,
-  "unmatched": 4,
+  "unmatched": 10,
   "heroes": 13,
-  "items": 0
+  "items": 0,
+  "values": 52,
+  "mechanic": 14,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "afd9bf1a7b566537ed8d442cda7779d1134a1686158f189810ee85a8fdf2f8ce",
+  "generated": "2026-12-11T04:31:20Z",
+  "count": 13
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b9e98411924031c4b692c3cfff4fbcb78f6f276746d8e1756d76521ccf3ad3d7",
+  "generated": "2026-12-11T04:43:20Z",
+  "headline": "Apollo and Vyper gain; Billy, Drifter, McGinnis, Vindicta and Wraith lose ground in this balance pass",
+  "summary": "Apollo and Vyper see the clearest gains, with Riposte's longer lifesteal and Petrifying Bola's bigger radius and longer petrify. Drifter, Vindicta, Billy and Wraith take the clearest losses through spirit scaling and damage cuts. McGinnis is a net nerf: her bullet damage and spirit resist are cut, and her turret buffs only partly offset that.",
+  "game_wide": "The update lists no game-wide changes, so every effect here is specific to individual heroes.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Riposte T3 lifesteal rises from 60% for 7s to 75% for 13s. The T2 resist cut to -25% is offset by a stun, so the net is positive."
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Plot Armor weapon damage spirit scaling rises from 0.2 to 0.3. A solid gain for builds that lean on spirit items."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Lightning Ball T3 radius increases from 1.5m to 1.75m. A small gain in hit reliability on his ultimate-linked ability."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Stake T1 damage drops from 65 to 45, a 31% cut to an early-game damage source. Lowers her early trading and pressure."
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 3447,
+   "output": 3901
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bookworm",
+   "hero_gigawatt",
+   "hero_viper"
+  ],
+  "nerfed": [
+   "hero_doorman",
+   "hero_drifter",
+   "hero_hornet",
+   "hero_punkgoat",
+   "hero_tengu",
+   "hero_wraith"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_fencer",
+   "hero_forge",
+   "hero_lash"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","old":-22,"new":-25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Apollo: Riposte melee resist reduction increased from -22% to -25%","text":"Apollo, Riposte: Melee Resist -22% to -25%"},
- {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":-30,"new":-25,"unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Riposte melee resist reduction increased from -22% to -25%","text":"Apollo, Riposte: Melee Resist (upgrade 2) -30% to -25%"},
- {"id":"apollo-riposte-2-stunduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:StunDuration","label":"Stun Duration","tier":2,"kind":"changed","new":0.4,"unit":"s","notes":"in_notes","note":"Apollo: Riposte T2 changed from \"-30% Melee Resist\" to \"-25% Melee Resist and +0.4s Stun Duration\"","text":"Apollo, Riposte: Stun Duration (upgrade 2) none to 0.4s"},
- {"id":"apollo-riposte-3-targetlifesteal","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:3:TargetLifesteal","label":"Bullet &amp; Spirit Lifesteal vs Target","tier":3,"kind":"changed","old":60,"new":75,"unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Riposte T3 increased from 60% Lifesteal for 7s to 75% Lifesteal for 13s","text":"Apollo, Riposte: Bullet &amp; Spirit Lifesteal vs Target (upgrade 3) 60% to 75%"},
- {"id":"apollo-riposte-3-targetlifestealduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:3:TargetLifestealDuration","label":"Lifesteal Duration","tier":3,"kind":"changed","old":7,"new":13,"unit":"s","direction":"buff","notes":"in_notes","note":"Apollo: Riposte T2 changed from \"-30% Melee Resist\" to \"-25% Melee Resist and +0.4s Stun Duration\"","text":"Apollo, Riposte: Lifesteal Duration (upgrade 3) 7s to 13s"},
- {"id":"apollo-itani-lo-sahn-m-bitsinterruptingstates-modifier-state-immobilized","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"unmatched","text":"Apollo, Itani Lo Sahn: Interrupted by: immobilized on to off"},
- {"id":"billy-rising-ram-3-dealmaxhealthdamagepct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct","label":"Deal max health damage pct","tier":3,"kind":"changed","old":7,"unit":"%","notes":"in_notes","note":"Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"","text":"Billy, Rising Ram: Deal max health damage pct (upgrade 3) 7% to none"},
- {"id":"billy-rising-ram-3-dealmaxhealthdamagepct-eaddtoscale","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct:EAddToScale","label":"Deal max health damage pct spirit scaling","tier":3,"kind":"changed","old":0.03,"unit":"","notes":"in_notes","note":"Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"","text":"Billy, Rising Ram: Deal max health damage pct spirit scaling (upgrade 3) 0.03 to none"},
- {"id":"billy-rising-ram-3-maxhealthbuffduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:MaxHealthBuffDuration","label":"Max health buff duration","tier":3,"kind":"changed","new":16,"unit":"s","notes":"in_notes","note":"Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"","text":"Billy, Rising Ram: Max health buff duration (upgrade 3) none to 16s"},
- {"id":"billy-rising-ram-3-maxhealthbuffpct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:MaxHealthBuffPct","label":"Max health buff pct","tier":3,"kind":"changed","new":10,"unit":"%","notes":"in_notes","note":"Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"","text":"Billy, Rising Ram: Max health buff pct (upgrade 3) none to 10%"},
- {"id":"billy-chain-gang-damage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1,"new":0.7,"unit":"","direction":"nerf","notes":"in_notes","note":"Billy: Chain Gang spirit scaling reduced from 1 to 0.7","text":"Billy, Chain Gang: Damage spirit scaling 1 to 0.7"},
- {"id":"billy-ebasehealthregen","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2.5,"new":2,"unit":"/s","direction":"nerf","notes":"in_notes","note":"Billy: Base health regen reduced from 2.5 to 2.0","text":"Billy: Health regen 2.5/s to 2/s"},
- {"id":"drifter-rend-bonusdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"scale:BonusDamage","label":"Bonus Damage spirit scaling","kind":"changed","old":1.7,"new":1.4,"unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Rend spirit scaling reduced from 1.7 to 1.4","text":"Drifter, Rend: Bonus Damage spirit scaling 1.7 to 1.4"},
- {"id":"drifter-stalker-s-mark-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":24,"new":26,"unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 24s to 26s","text":"Drifter, Stalker's Mark: Cooldown 24s to 26s"},
- {"id":"drifter-stalker-s-mark-2-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-12,"new":-10,"unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 24s to 26s","text":"Drifter, Stalker's Mark: Cooldown (upgrade 2) -12s to -10s"},
- {"id":"holliday-powder-keg-burnduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BurnDuration","label":"Burn Duration","kind":"changed","new":3,"unit":"s","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Burn Duration none to 3s"},
- {"id":"holliday-powder-keg-dps","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","new":13.3333,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Damage Per Second none to 13.3333"},
- {"id":"holliday-powder-keg-dps-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","new":0.175,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Damage Per Second spirit scaling none to 0.175"},
- {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelDamage","label":"Explosion Damage","kind":"changed","old":80,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Explosion Damage 80 to none"},
- {"id":"holliday-powder-keg-barreldamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.05,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.05 to none"},
- {"id":"holliday-powder-keg-impactdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","new":40,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Impact Damage none to 40"},
- {"id":"holliday-powder-keg-impactdamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","new":0.525,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Impact Damage spirit scaling none to 0.525"},
- {"id":"holliday-powder-keg-tickrate","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TickRate","label":"Tick rate","kind":"changed","new":0.5,"unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Tick rate none to 0.5"},
- {"id":"holliday-powder-keg-3-dps","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"kind":"changed","new":13.3333,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Damage Per Second (upgrade 3) none to 13.3333"},
- {"id":"holliday-powder-keg-3-dps-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"kind":"changed","new":0.083333,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Damage Per Second spirit scaling (upgrade 3) none to 0.0833"},
- {"id":"holliday-powder-keg-3-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage","label":"Explosion Damage","tier":3,"kind":"changed","old":80,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Explosion Damage (upgrade 3) 80 to none"},
- {"id":"holliday-powder-keg-3-barreldamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"kind":"changed","old":0.5,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Explosion Damage spirit scaling (upgrade 3) 0.5 to none"},
- {"id":"holliday-powder-keg-3-impactdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:ImpactDamage","label":"Impact Damage","tier":3,"kind":"changed","new":40,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Impact Damage (upgrade 3) none to 40"},
- {"id":"holliday-powder-keg-3-impactdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:ImpactDamage:EAddToScale","label":"Impact Damage spirit scaling","tier":3,"kind":"changed","new":0.25,"unit":"","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","text":"Holliday, Powder Keg: Impact Damage spirit scaling (upgrade 3) none to 0.25"},
- {"id":"ivy-stone-form-3-stunduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"upgrade:3:StunDuration","label":"Stun Duration","tier":3,"kind":"changed","old":1,"new":0.75,"unit":"s","direction":"nerf","notes":"in_notes","note":"Ivy: Stone Form T3 stun duration reduced from +1s to +0.75s","text":"Ivy, Stone Form: Stun Duration (upgrade 3) 1s to 0.75s"},
- {"id":"lash-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":2264,"new":2125.98,"unit":"","notes":"in_notes","note":"Lash: Falloff range reduced from 20m->58m to 18m->54m","text":"Lash, Weapon: Falloff end range 2264 to 2125.98"},
- {"id":"lash-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":787,"new":708.66,"unit":"","notes":"in_notes","note":"Lash: Falloff range reduced from 20m->58m to 18m->54m","text":"Lash, Weapon: Falloff start range 787 to 708.66"},
- {"id":"mcginnis-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.18,"new":0.171,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Bullet damage base and growth values reduced by 5%","text":"McGinnis: Bullet damage per boon 0.18 to 0.171"},
- {"id":"mcginnis-modifier-value-tech-resist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_RESIST","label":"Spirit resist per boon","kind":"changed","old":0.625,"new":0.35,"unit":"%","direction":"nerf","notes":"in_notes","note":"McGinnis: Spirit Resist per boon reduced from +0.625% to +0.35%","text":"McGinnis: Spirit resist per boon 0.625% to 0.35%"},
- {"id":"mcginnis-medicinal-specter-1-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"kind":"changed","new":1.5,"unit":"s","notes":"in_notes","note":"McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"","text":"McGinnis, Medicinal Specter: Duration (upgrade 1) none to 1.5s"},
- {"id":"mcginnis-medicinal-specter-1-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:1:SpiritResist","label":"Spirit resist","tier":1,"kind":"changed","old":40,"unit":"","notes":"in_notes","note":"McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"","text":"McGinnis, Medicinal Specter: Spirit resist (upgrade 1) 40 to none"},
- {"id":"mcginnis-medicinal-specter-3-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"kind":"changed","old":1.5,"unit":"s","notes":"in_notes","note":"McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"","text":"McGinnis, Medicinal Specter: Duration (upgrade 3) 1.5s to none"},
- {"id":"mcginnis-medicinal-specter-3-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:SpiritResist","label":"Spirit resist","tier":3,"kind":"changed","new":40,"unit":"","notes":"in_notes","note":"McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"","text":"McGinnis, Medicinal Specter: Spirit resist (upgrade 3) none to 40"},
- {"id":"mcginnis-mini-turret-decayingresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:DecayingResist","label":"Decaying resist","kind":"changed","old":80,"new":0,"unit":"","notes":"in_notes","note":"McGinnis: Mini Turrets no longer have 80% decaying resist for the first 6s","text":"McGinnis, Mini Turret: Decaying resist 80 to 0"},
- {"id":"mcginnis-mini-turret-decayingresistduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:DecayingResistDuration","label":"Decaying resist duration","kind":"changed","old":6,"new":0,"unit":"","notes":"in_notes","note":"McGinnis: Mini Turrets no longer have 80% decaying resist for the first 6s","text":"McGinnis, Mini Turret: Decaying resist duration 6 to 0"},
- {"id":"mcginnis-mini-turret-turretbasehealth","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretBaseHealth","label":"Turret Health","kind":"changed","old":90,"new":100,"unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Mini Turrets health increased from 90 + 7.8/boon to 100 + 9/boon","text":"McGinnis, Mini Turret: Turret Health 90 to 100"},
- {"id":"mcginnis-mini-turret-turretbasehealth-elevelupboons","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretBaseHealth:ELevelUpBoons","label":"Turret Health scaling with e level up boons","kind":"changed","old":7.8,"new":9,"unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Mini Turrets health increased from 90 + 7.8/boon to 100 + 9/boon","text":"McGinnis, Mini Turret: Turret Health scaling with e level up boons 7.8 to 9"},
- {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.4,"new":6.08,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Bullet damage base and growth values reduced by 5%","text":"McGinnis, Weapon: Bullet damage 6.4 to 6.08"},
- {"id":"paige-plot-armor-baseattackdamagepercent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"scale:BaseAttackDamagePercent","label":"Weapon Damage spirit scaling","kind":"changed","old":0.2,"new":0.3,"unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor weapon damage scaling increased from 0.2 to 0.3","text":"Paige, Plot Armor: Weapon Damage spirit scaling 0.2 to 0.3"},
- {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"kind":"changed","old":1.5,"new":1.75,"unit":"m","direction":"buff","notes":"in_notes","note":"Seven: Lightning Ball T3 radius increased from +1.5m to +1.75m","text":"Seven, Lightning Ball: Radius (upgrade 3) 1.5m to 1.75m"},
- {"id":"the-doorman-doorway-doorwaydistance","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"prop:DoorwayDistance","label":"Doorway Distance","kind":"changed","old":70,"new":65,"unit":"m","direction":"nerf","notes":"in_notes","note":"Doorman: Doorway range reduced from 70m to 65m","text":"The Doorman, Doorway: Doorway Distance 70m to 65m"},
- {"id":"vindicta-stake-1-damage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":65,"new":45,"unit":"","direction":"nerf","notes":"in_notes","note":"Vindicta: Stake T1 reduced from +65 Damage to +45","text":"Vindicta, Stake: Damage (upgrade 1) 65 to 45"},
- {"id":"vyper-petrifying-bola-petrifyduration","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:PetrifyDuration","label":"Petrify Duration","kind":"changed","old":2,"new":2.2,"unit":"s","direction":"buff","notes":"in_notes","note":"Vyper: Petrifying Bola petrify duration increased from 2s to 2.2s","text":"Vyper, Petrifying Bola: Petrify Duration 2s to 2.2s"},
- {"id":"vyper-petrifying-bola-radius","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:Radius","label":"Radius","kind":"changed","old":8,"new":12,"unit":"m","direction":"buff","notes":"in_notes","note":"Vyper: Petrifying Bola radius increased from 8m to 12m","text":"Vyper, Petrifying Bola: Radius 8m to 12m"},
- {"id":"wraith-card-trick-heartheal","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:HeartHeal","label":"Heal spirit scaling","kind":"changed","old":1,"new":0.75,"unit":"","direction":"nerf","notes":"in_notes","note":"Wraith: Card Trick Heart heal spirit scaling reduced from 1 to 0.75","text":"Wraith, Card Trick: Heal spirit scaling 1 to 0.75"},
- {"id":"wraith-card-trick-clubslowpercent","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:ClubSlowPercent","label":"Move Speed","kind":"changed","old":-30,"new":30,"unit":"%","notes":"unmatched","text":"Wraith, Card Trick: Move Speed -30% to 30%"},
- {"id":"wraith-card-trick-3-clubslowpercent","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:ClubSlowPercent","label":"Move Speed","tier":3,"kind":"changed","old":-20,"new":20,"unit":"%","notes":"unmatched","text":"Wraith, Card Trick: Move Speed (upgrade 3) -20% to 20%"},
- {"id":"wraith-full-auto-3-magicdamageperbullet-eaddtoscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_wraith_rapidfire","section_name":"Full Auto","stat":"upgrade:3:MagicDamagePerBullet:EAddToScale","label":"Spirit Damage Per Bullet spirit scaling","tier":3,"kind":"changed","old":0.06,"new":0.045,"unit":"","direction":"nerf","notes":"in_notes","note":"Wraith: Full Auto T3 spirit scaling reduced from +0.06 to +0.045","text":"Wraith, Full Auto: Spirit Damage Per Bullet spirit scaling (upgrade 3) 0.06 to 0.045"}
+ {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","layer":"value","old":-22,"new":-25,"unit":"%","direction":"nerf","notes":"in_notes","note":"Apollo: Riposte melee resist reduction increased from -22% to -25%","note_index":0,"text":"Apollo, Riposte: Melee Resist -22% to -25%"},
+ {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-30,"new":-25,"old_display":"-30%","new_display":"-25%","unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Riposte T2 changed from \"-30% Melee Resist\" to \"-25% Melee Resist and +0.4s Stun Duration\"","note_index":1,"text":"Apollo, Riposte T2 upgrade: -30% Melee Resist to -25% Melee Resist"},
+ {"id":"apollo-riposte-2-stunduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:StunDuration","label":"Stun Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.4,"new_display":"+0.4s","unit":"s","notes":"in_notes","note_ref":"apollo-riposte-2-meleeresistreduction","text":"Apollo, Riposte T2 upgrade now changes Stun Duration by +0.4s"},
+ {"id":"apollo-riposte-3-targetlifesteal","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:3:TargetLifesteal","label":"Bullet &amp; Spirit Lifesteal vs Target","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":75,"old_display":"+60%","new_display":"+75%","unit":"%","direction":"buff","notes":"in_notes","note":"Apollo: Riposte T3 increased from 60% Lifesteal for 7s to 75% Lifesteal for 13s","note_index":2,"text":"Apollo, Riposte T3 upgrade: +60% Bullet &amp; Spirit Lifesteal vs Target to +75% Bullet &amp; Spirit Lifesteal vs Target"},
+ {"id":"apollo-riposte-3-targetlifestealduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:3:TargetLifestealDuration","label":"Lifesteal Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":7,"new":13,"old_display":"+7s","new_display":"+13s","unit":"s","direction":"buff","notes":"in_notes","note_ref":"apollo-riposte-2-meleeresistreduction","text":"Apollo, Riposte T3 upgrade: +7s Lifesteal Duration to +13s Lifesteal Duration"},
+ {"id":"apollo-riposte-m-vecabilityupgrades-1-m-vecpropertyupgrades-stunduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=StunDuration]","label":"Ability upgrades 2: Property upgrades: stun duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 0.4, property name StunDuration","unit":"","notes":"in_notes","note_ref":"apollo-riposte-2-meleeresistreduction","text":"Apollo, Riposte: Ability upgrades 2: Property upgrades: stun duration none to bonus 0.4, property name StunDuration","ai_label":"Riposte tier 2 stun duration bonus"},
+ {"id":"apollo-itani-lo-sahn-m-bitsinterruptingstates-modifier-state-immobilized","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_ultimate","section_name":"Itani Lo Sahn","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"unmatched","text":"Apollo, Itani Lo Sahn: Interrupted by: immobilized on to off"},
+ {"id":"billy-rising-ram-3-dealmaxhealthdamagepct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct","label":"Deal max health damage pct","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":7,"old_display":"+7%","unit":"%","notes":"in_notes","note":"Billy: Rising Ram T3 changed from \"On Impact: Deal 7% max health as spirit damage\" to \"On hero hit: +10% Max HP for 16s\"","note_index":5,"text":"Billy, Rising Ram T3 upgrade no longer changes Deal max health damage pct (was +7%)"},
+ {"id":"billy-rising-ram-3-dealmaxhealthdamagepct-eaddtoscale","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:DealMaxHealthDamagePct:EAddToScale","label":"Deal max health damage pct spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.03,"old_display":"+0.03","unit":"","notes":"in_notes","note_ref":"billy-rising-ram-3-dealmaxhealthdamagepct","text":"Billy, Rising Ram T3 upgrade no longer changes Deal max health damage pct spirit scaling (was +0.03)"},
+ {"id":"billy-rising-ram-3-maxhealthbuffduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:MaxHealthBuffDuration","label":"Max health buff duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":16,"new_display":"+16s","unit":"s","notes":"in_notes","note_ref":"billy-rising-ram-3-dealmaxhealthdamagepct","text":"Billy, Rising Ram T3 upgrade now changes Max health buff duration by +16s"},
+ {"id":"billy-rising-ram-3-maxhealthbuffpct","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"upgrade:3:MaxHealthBuffPct","label":"Max health buff pct","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":10,"new_display":"+10%","unit":"%","notes":"in_notes","note_ref":"billy-rising-ram-3-dealmaxhealthdamagepct","text":"Billy, Rising Ram T3 upgrade now changes Max health buff pct by +10%"},
+ {"id":"billy-rising-ram-m-maxhealthbuff","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"struct:m_MaxHealthBuff","label":"New modifier: maxhealthbuff (max health buff)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"billy-rising-ram-3-dealmaxhealthdamagepct","text":"Billy, Rising Ram: New modifier: maxhealthbuff (max health buff)","ai_label":"Rising Ram tier 3 max health buff"},
+ {"id":"billy-rising-ram-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproperties","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"DealMaxHealthDamagePct","new":"MaxHealthBuffPct","unit":"","text":"Billy, Rising Ram: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property DealMaxHealthDamagePct to MaxHealthBuffPct"},
+ {"id":"billy-chain-gang-damage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1,"new":0.7,"unit":"","direction":"nerf","notes":"in_notes","note":"Billy: Chain Gang spirit scaling reduced from 1 to 0.7","note_index":6,"text":"Billy, Chain Gang: Damage spirit scaling 1 to 0.7"},
+ {"id":"billy-ebasehealthregen","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2.5,"new":2,"unit":"/s","direction":"nerf","notes":"in_notes","note":"Billy: Base health regen reduced from 2.5 to 2.0","note_index":4,"text":"Billy: Health regen 2.5/s to 2/s"},
+ {"id":"drifter-rend-bonusdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"scale:BonusDamage","label":"Bonus Damage spirit scaling","kind":"changed","layer":"value","old":1.7,"new":1.4,"unit":"","direction":"nerf","notes":"in_notes","note":"Drifter: Rend spirit scaling reduced from 1.7 to 1.4","note_index":10,"text":"Drifter, Rend: Bonus Damage spirit scaling 1.7 to 1.4"},
+ {"id":"drifter-stalker-s-mark-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":24,"new":26,"unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark cooldown increased from 24s to 26s","note_index":11,"text":"Drifter, Stalker's Mark: Cooldown 24s to 26s"},
+ {"id":"drifter-stalker-s-mark-2-abilitycooldown","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-12,"new":-10,"old_display":"-12s","new_display":"-10s","unit":"s","direction":"nerf","notes":"in_notes","note":"Drifter: Stalker's Mark T2 reduced from -12s Cooldown to -10s","note_index":12,"text":"Drifter, Stalker's Mark T2 upgrade: -12s Cooldown to -10s Cooldown"},
+ {"id":"holliday-powder-keg-burnduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BurnDuration","label":"Burn Duration","kind":"changed","layer":"value","new":3,"unit":"s","notes":"in_notes","note":"Holliday: Powder Keg now does half its damage immediately and half over 3s as a damage over time burn (same overall damage, multiple instances stack)","note_index":13,"text":"Holliday, Powder Keg: Burn Duration none to 3s"},
+ {"id":"holliday-powder-keg-dps","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","new":13.3333,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Damage Per Second none to 13.3333"},
+ {"id":"holliday-powder-keg-dps-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","layer":"value","new":0.175,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Damage Per Second spirit scaling none to 0.175"},
+ {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelDamage","label":"Explosion Damage","kind":"changed","layer":"value","old":80,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Explosion Damage 80 to none"},
+ {"id":"holliday-powder-keg-barreldamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.05,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.05 to none"},
+ {"id":"holliday-powder-keg-impactdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","layer":"value","new":40,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Impact Damage none to 40"},
+ {"id":"holliday-powder-keg-impactdamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","layer":"value","new":0.525,"unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: Impact Damage spirit scaling none to 0.525"},
+ {"id":"holliday-powder-keg-tickrate","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TickRate","label":"Tick rate","kind":"changed","layer":"value","new":0.5,"unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Tick rate none to 0.5"},
+ {"id":"holliday-powder-keg-3-dps","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:DPS","label":"Damage Per Second","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":13.3333,"new_display":"+13.3333","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade now changes Damage Per Second by +13.3333"},
+ {"id":"holliday-powder-keg-3-dps-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:DPS:EAddToScale","label":"Damage Per Second spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.083333,"new_display":"+0.0833","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade now changes Damage Per Second spirit scaling by +0.0833"},
+ {"id":"holliday-powder-keg-3-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage","label":"Explosion Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":80,"old_display":"+80","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade no longer changes Explosion Damage (was +80)"},
+ {"id":"holliday-powder-keg-3-barreldamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:BarrelDamage:EAddToScale","label":"Explosion Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.5,"old_display":"+0.5","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade no longer changes Explosion Damage spirit scaling (was +0.5)"},
+ {"id":"holliday-powder-keg-3-impactdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:ImpactDamage","label":"Impact Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":40,"new_display":"+40","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade now changes Impact Damage by +40"},
+ {"id":"holliday-powder-keg-3-impactdamage-eaddtoscale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:ImpactDamage:EAddToScale","label":"Impact Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","new":0.25,"new_display":"+0.25","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg T3 upgrade now changes Impact Damage spirit scaling by +0.25"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-2-m-vecpropertyupgrades-2-m-escalestatfilter","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[2]/m_eScaleStatFilter","label":"Ability upgrades 3: Property upgrades 3: Scale stat filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"ETechPower","unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Ability upgrades 3: Property upgrades 3: Scale stat filter ETechPower to none","ai_label":"Powder Keg tier 3 scaling stat filter (removed)"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-2-m-vecpropertyupgrades-3","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[3]","label":"Ability upgrades 3: Property upgrades 4","raw_label":true,"kind":"changed","layer":"mechanic","new":"scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.25, property name ImpactDamage","unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Ability upgrades 3: Property upgrades 4 none to scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.25, property name ImpactDamage","ai_label":"Powder Keg tier 3 added spirit scaling property (added)"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-2-m-vecpropertyupgrades-4","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[4]","label":"Ability upgrades 3: Property upgrades 5","raw_label":true,"kind":"changed","layer":"mechanic","new":"scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.083333, property name DPS","unit":"","notes":"unmatched","text":"Holliday, Powder Keg: Ability upgrades 3: Property upgrades 5 none to scale stat filter ETechPower, upgrade type EAddToScale, bonus 0.083333, property name DPS","ai_label":"Powder Keg tier 3 added spirit scaling property (added)"},
+ {"id":"holliday-powder-keg-m-burnmodifier","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_BurnModifier","label":"New modifier: barrel burn (burn modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"holliday-powder-keg-burnduration","text":"Holliday, Powder Keg: New modifier: barrel burn (burn modifier)","ai_label":"Powder Keg burn damage over time (added)"},
+ {"id":"holliday-powder-keg-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"ArmTime","new":"ImpactDamage","unit":"","text":"Holliday, Powder Keg: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property ArmTime to ImpactDamage"},
+ {"id":"holliday-powder-keg-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropert-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"BarrelDamage","new":"DPS","unit":"","text":"Holliday, Powder Keg: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property BarrelDamage to DPS"},
+ {"id":"holliday-powder-keg-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpropertie","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties","label":"Ability tooltip details: Ability info sections 1: Basic properties","raw_label":true,"kind":"changed","layer":"internal","new":"BurnDuration, ArmTime","unit":"","text":"Holliday, Powder Keg: Ability tooltip details: Ability info sections 1: Basic properties none to BurnDuration, ArmTime"},
+ {"id":"ivy-stone-form-3-stunduration","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"upgrade:3:StunDuration","label":"Stun Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":0.75,"old_display":"+1s","new_display":"+0.75s","unit":"s","direction":"nerf","notes":"in_notes","note":"Ivy: Stone Form T3 stun duration reduced from +1s to +0.75s","note_index":14,"text":"Ivy, Stone Form T3 upgrade: +1s Stun Duration to +0.75s Stun Duration"},
+ {"id":"lash-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":2264,"new":2125.98,"unit":"","notes":"unmatched","text":"Lash, Weapon: Falloff end range 2264 to 2125.98"},
+ {"id":"lash-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":787,"new":708.66,"unit":"","notes":"unmatched","text":"Lash, Weapon: Falloff start range 787 to 708.66"},
+ {"id":"mcginnis-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.18,"new":0.171,"unit":"","direction":"nerf","notes":"in_notes","note":"McGinnis: Bullet damage base and growth values reduced by 5%","note_index":16,"text":"McGinnis: Bullet damage per boon 0.18 to 0.171"},
+ {"id":"mcginnis-modifier-value-tech-resist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_TECH_RESIST","label":"Spirit resist per boon","kind":"changed","layer":"value","old":0.625,"new":0.35,"unit":"%","direction":"nerf","notes":"in_notes","note":"McGinnis: Spirit Resist per boon reduced from +0.625% to +0.35%","note_index":17,"text":"McGinnis: Spirit resist per boon 0.625% to 0.35%"},
+ {"id":"mcginnis-medicinal-specter-1-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1.5,"new_display":"+1.5s","unit":"s","notes":"in_notes","note":"McGinnis: Medicinal Specter T1 changed from \"Provides +40% Spirit Resist\" to \"+1.5s Duration\"","note_index":21,"text":"McGinnis, Medicinal Specter T1 upgrade now changes Duration by +1.5s"},
+ {"id":"mcginnis-medicinal-specter-1-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:1:SpiritResist","label":"Spirit resist","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"old_display":"+40","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter T1 upgrade no longer changes Spirit resist (was +40)"},
+ {"id":"mcginnis-medicinal-specter-3-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:AbilityDuration","label":"Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1.5,"old_display":"+1.5s","unit":"s","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter T3 upgrade no longer changes Duration (was +1.5s)"},
+ {"id":"mcginnis-medicinal-specter-3-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"upgrade:3:SpiritResist","label":"Spirit resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":40,"new_display":"+40","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter T3 upgrade now changes Spirit resist by +40"},
+ {"id":"mcginnis-medicinal-specter-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 1: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1.5, property name AbilityDuration","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter: Ability upgrades 1: Property upgrades: ability duration none to bonus 1.5, property name AbilityDuration","ai_label":"Medicinal Specter tier 1 duration bonus (added)"},
+ {"id":"mcginnis-medicinal-specter-m-vecabilityupgrades-0-m-vecpropertyupgrades-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=SpiritResist]","label":"Ability upgrades 1: Property upgrades: spirit resist","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 40, property name SpiritResist","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter: Ability upgrades 1: Property upgrades: spirit resist bonus 40, property name SpiritResist to none","ai_label":"Medicinal Specter tier 1 spirit resist bonus (removed)"},
+ {"id":"mcginnis-medicinal-specter-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilityduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 3: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1.5, property name AbilityDuration","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter: Ability upgrades 3: Property upgrades: ability duration bonus 1.5, property name AbilityDuration to none","ai_label":"Medicinal Specter tier 3 duration bonus (removed)"},
+ {"id":"mcginnis-medicinal-specter-m-vecabilityupgrades-2-m-vecpropertyupgrades-spiritresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SpiritResist]","label":"Ability upgrades 3: Property upgrades: spirit resist","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 40, property name SpiritResist","unit":"","notes":"in_notes","note_ref":"mcginnis-medicinal-specter-1-abilityduration","text":"McGinnis, Medicinal Specter: Ability upgrades 3: Property upgrades: spirit resist none to bonus 40, property name SpiritResist","ai_label":"Medicinal Specter tier 3 spirit resist bonus (added)"},
+ {"id":"mcginnis-mini-turret-decayingresist","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:DecayingResist","label":"Decaying resist","kind":"changed","layer":"value","old":80,"new":0,"unit":"","notes":"in_notes","note":"McGinnis: Mini Turrets no longer have 80% decaying resist for the first 6s","note_index":19,"text":"McGinnis, Mini Turret: Decaying resist 80 to 0"},
+ {"id":"mcginnis-mini-turret-decayingresistduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:DecayingResistDuration","label":"Decaying resist duration","kind":"changed","layer":"value","old":6,"new":0,"unit":"","notes":"in_notes","note_ref":"mcginnis-mini-turret-decayingresist","text":"McGinnis, Mini Turret: Decaying resist duration 6 to 0"},
+ {"id":"mcginnis-mini-turret-turretbasehealth","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"prop:TurretBaseHealth","label":"Turret Health","kind":"changed","layer":"value","old":90,"new":100,"unit":"","direction":"buff","notes":"in_notes","note":"McGinnis: Mini Turrets health increased from 90 + 7.8/boon to 100 + 9/boon","note_index":20,"text":"McGinnis, Mini Turret: Turret Health 90 to 100"},
+ {"id":"mcginnis-mini-turret-turretbasehealth-elevelupboons","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"scale:TurretBaseHealth:ELevelUpBoons","label":"Turret Health scaling with level up boons","kind":"changed","layer":"value","old":7.8,"new":9,"unit":"","direction":"buff","notes":"in_notes","note_ref":"mcginnis-mini-turret-turretbasehealth","text":"McGinnis, Mini Turret: Turret Health scaling with level up boons 7.8 to 9"},
+ {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.4,"new":6.08,"unit":"","direction":"nerf","notes":"in_notes","note_ref":"mcginnis-modifier-value-base-bullet-damage-from-level","text":"McGinnis, Weapon: Bullet damage 6.4 to 6.08"},
+ {"id":"paige-plot-armor-baseattackdamagepercent","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Plot Armor","stat":"scale:BaseAttackDamagePercent","label":"Weapon Damage spirit scaling","kind":"changed","layer":"value","old":0.2,"new":0.3,"unit":"","direction":"buff","notes":"in_notes","note":"Paige: Plot Armor weapon damage scaling increased from 0.2 to 0.3","note_index":24,"text":"Paige, Plot Armor: Weapon Damage spirit scaling 0.2 to 0.3"},
+ {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1.5,"new":1.75,"old_display":"+1.5m","new_display":"+1.75m","unit":"m","direction":"buff","notes":"in_notes","note":"Seven: Lightning Ball T3 radius increased from +1.5m to +1.75m","note_index":25,"text":"Seven, Lightning Ball T3 upgrade: +1.5m Radius to +1.75m Radius"},
+ {"id":"the-doorman-doorway-doorwaydistance","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"prop:DoorwayDistance","label":"Doorway Distance","kind":"changed","layer":"value","old":70,"new":65,"unit":"m","direction":"nerf","notes":"in_notes","note":"Doorman: Doorway range reduced from 70m to 65m","note_index":7,"text":"The Doorman, Doorway: Doorway Distance 70m to 65m"},
+ {"id":"the-doorman-luggage-cart-m-modifierdrag-m-flstompignorelingerduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_ModifierDrag/m_flStompIgnoreLingerDuration","label":"Modifier drag: Stomp ignore linger duration","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"in_notes","note":"Doorman: Walker will no longer consider Luggage Cart dragged enemies as valid targets to trigger the stomp on until soon after they are dropped off","note_index":8,"text":"The Doorman, Luggage Cart: Modifier drag: Stomp ignore linger duration none to 0.5","ai_label":"Luggage Cart stomp ignore delay after drop (added)"},
+ {"id":"the-doorman-luggage-cart-m-modifierdrag-m-stompignorelingermodifier","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_ModifierDrag/m_StompIgnoreLingerModifier","label":"New modifier: luggage drag stomp ignore linger (modifier drag: stomp ignore linger modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"in_notes","note_ref":"the-doorman-luggage-cart-m-modifierdrag-m-flstompignorelingerduration","text":"The Doorman, Luggage Cart: New modifier: luggage drag stomp ignore linger (modifier drag: stomp ignore linger modifier)","ai_label":"Walker ignores dragged enemies briefly after drop (added)"},
+ {"id":"vindicta-stake-1-damage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":65,"new":45,"old_display":"+65","new_display":"+45","unit":"","direction":"nerf","notes":"in_notes","note":"Vindicta: Stake T1 reduced from +65 Damage to +45","note_index":26,"text":"Vindicta, Stake T1 upgrade: +65 Damage to +45 Damage"},
+ {"id":"vyper-petrifying-bola-petrifyduration","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:PetrifyDuration","label":"Petrify Duration","kind":"changed","layer":"value","old":2,"new":2.2,"unit":"s","direction":"buff","notes":"in_notes","note":"Vyper: Petrifying Bola petrify duration increased from 2s to 2.2s","note_index":28,"text":"Vyper, Petrifying Bola: Petrify Duration 2s to 2.2s"},
+ {"id":"vyper-petrifying-bola-radius","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":8,"new":12,"unit":"m","direction":"buff","notes":"in_notes","note":"Vyper: Petrifying Bola radius increased from 8m to 12m","note_index":27,"text":"Vyper, Petrifying Bola: Radius 8m to 12m"},
+ {"id":"wraith-card-trick-heartheal","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"scale:HeartHeal","label":"Heal spirit scaling","kind":"changed","layer":"value","old":1,"new":0.75,"unit":"","direction":"nerf","notes":"in_notes","note":"Wraith: Card Trick Heart heal spirit scaling reduced from 1 to 0.75","note_index":29,"text":"Wraith, Card Trick: Heal spirit scaling 1 to 0.75"},
+ {"id":"wraith-card-trick-clubslowpercent","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:ClubSlowPercent","label":"Move Speed","kind":"changed","layer":"value","old":-30,"new":30,"unit":"%","notes":"unmatched","text":"Wraith, Card Trick: Move Speed -30% to 30%"},
+ {"id":"wraith-card-trick-3-clubslowpercent","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:ClubSlowPercent","label":"Move Speed","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-20,"new":20,"old_display":"-20%","new_display":"+20%","unit":"%","notes":"unmatched","text":"Wraith, Card Trick T3 upgrade: -20% Move Speed to +20% Move Speed"},
+ {"id":"wraith-card-trick-m-vecabilityupgrades-2-m-vecpropertyupgrades-4-m-escalestatfilter","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[4]/m_eScaleStatFilter","label":"Ability upgrades 3: Property upgrades 5: Scale stat filter","raw_label":true,"kind":"changed","layer":"mechanic","new":"ETechPower","unit":"","notes":"unmatched","text":"Wraith, Card Trick: Ability upgrades 3: Property upgrades 5: Scale stat filter none to ETechPower","ai_label":"Card Trick tier 3 spirit scaling property (added)"},
+ {"id":"wraith-full-auto-3-magicdamageperbullet-eaddtoscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_wraith_rapidfire","section_name":"Full Auto","stat":"upgrade:3:MagicDamagePerBullet:EAddToScale","label":"Spirit Damage Per Bullet spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.06,"new":0.045,"old_display":"+0.06","new_display":"+0.045","unit":"","direction":"nerf","notes":"in_notes","note":"Wraith: Full Auto T3 spirit scaling reduced from +0.06 to +0.045","note_index":30,"text":"Wraith, Full Auto T3 upgrade: +0.06 Spirit Damage Per Bullet spirit scaling to +0.045 Spirit Damage Per Bullet spirit scaling"}
  ]
 }

@@ -1,0 +1,144 @@
+{
+ "schema": 2,
+ "id": "2026-02-03-6229",
+ "build": 6229,
+ "previous_build": 6228,
+ "date": "2026-02-03",
+ "time": "2026-02-03T20:00:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c40c7c107dc6ac0d38ac911e4fa0531b41328024",
+  "previous_commit": "cfcffb488467e5487a51c53bf697890321888483",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cfcffb488467...c40c7c107dc6"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_forge",
+   "hero_necro"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "upgrade_health_nova": {
+   "name": "Healing Nova",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "healing-nova",
+   "icon": "/img/items/upgrade_health_nova.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  },
+  "citadel_ability_nikuman": {
+   "name": "Rejuvenating Aurora",
+   "hero": "hero_dynamo",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_nikuman.webp"
+  }
+ },
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 5,
+  "items": 1,
+  "values": 0,
+  "mechanic": 8,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "67e2d4bd280e74f217aa44254b87e72796096d3b36cae7257cb7cfb64bf8fcd9",
+  "generated": "2026-12-11T04:32:30Z",
+  "count": 8
+ },
+ "changes": [
+ {"id":"dynamo-rejuvenating-aurora-m-nabilitytargetflags","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_nikuman","section_name":"Rejuvenating Aurora","stat":"struct:m_nAbilityTargetFlags","label":"Ability target flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","unit":"","notes":"no_notes","text":"Dynamo, Rejuvenating Aurora: Ability target flags none to CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","ai_label":"Rejuvenating Aurora ability target flags"},
+ {"id":"graves-jar-of-dead-m-fltargethitrecoilratio","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flTargetHitRecoilRatio","label":"Target hit recoil ratio","raw_label":true,"kind":"changed","layer":"mechanic","old":0.05,"new":0.1,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target hit recoil ratio 0.05 to 0.1","ai_label":"Jar of Dead recoil on target hit ratio"},
+ {"id":"graves-jar-of-dead-m-fltargethitupvelocity","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flTargetHitUpVelocity","label":"Target hit up velocity","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":60,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target hit up velocity 40 to 60","ai_label":"Jar of Dead upward velocity on target hit"},
+ {"id":"graves-m-shopstatdisplay-m-eweaponstatsdisplay-m-eweaponattributes","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_eWeaponAttributes","label":"Shop stat display: Weapon stats display: Weapon attributes","raw_label":true,"kind":"changed","layer":"internal","old":"EWeaponAttribute_BurstFire | EWeaponAttribute_MediumRange","new":"EWeaponAttribute_BeamWeapon | EWeaponAttribute_CloseRange","unit":"","text":"Graves: Shop stat display: Weapon stats display: Weapon attributes EWeaponAttribute_BurstFire | EWeaponAttribute_MediumRange to EWeaponAttribute_BeamWeapon | EWeaponAttribute_CloseRange"},
+ {"id":"mcginnis-medicinal-specter-m-nabilitytargetflags","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_nAbilityTargetFlags","label":"Ability target flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","unit":"","notes":"no_notes","text":"McGinnis, Medicinal Specter: Ability target flags none to CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","ai_label":"Medicinal Specter ability target flags"},
+ {"id":"rem-tag-along-m-mapabilityproperties-missinghealthburstpct-m-subclassscalefunction-class","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_mapAbilityProperties/MissingHealthBurstPct/m_subclassScaleFunction/_class","label":"Ability properties: Missing health burst pct: M subclass scale function: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"scale_function_single_stat","new":"scale_function_multi_stats","unit":"","notes":"no_notes","text":"Rem, Tag Along: Ability properties: Missing health burst pct: M subclass scale function: Class scale_function_single_stat to scale_function_multi_stats","ai_label":"Tag Along missing health burst scaling type"},
+ {"id":"rem-tag-along-m-mapabilityproperties-missinghealthburstpct-m-subclassscalefunction-m-vecsc","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_mapAbilityProperties/MissingHealthBurstPct/m_subclassScaleFunction/m_vecScalingStats","label":"Ability properties: Missing health burst pct: M subclass scale function: Scaling stats","raw_label":true,"kind":"changed","layer":"mechanic","new":"ETechPower, EHealingOutput","unit":"","notes":"no_notes","text":"Rem, Tag Along: Ability properties: Missing health burst pct: M subclass scale function: Scaling stats none to ETechPower, EHealingOutput","ai_label":"Tag Along missing health burst scaling stats"},
+ {"id":"rem-tag-along-m-mapabilityproperties-healthregenduration-m-subclassscalefunction","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_mapAbilityProperties/HealthRegenDuration/m_subclassScaleFunction","label":"New block: health regen duration scale function (ability properties: health regen duration: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rem, Tag Along: New block: health regen duration scale function (ability properties: health regen duration: m subclass scale function)","ai_label":"Tag Along health regen duration scale function (added)"},
+ {"id":"silver-m-shopstatdisplay-m-eweaponstatsdisplay-m-eweaponattributes","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_eWeaponAttributes","label":"Shop stat display: Weapon stats display: Weapon attributes","raw_label":true,"kind":"changed","layer":"internal","old":"EWeaponAttribute_RapidFire | EWeaponAttribute_LongRange","new":"EWeaponAttribute_Spreadshot | EWeaponAttribute_MediumRange","unit":"","text":"Silver: Shop stat display: Weapon stats display: Weapon attributes EWeaponAttribute_RapidFire | EWeaponAttribute_LongRange to EWeaponAttribute_Spreadshot | EWeaponAttribute_MediumRange"},
+ {"id":"healing-nova-m-nabilitytargetflags","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_nAbilityTargetFlags","label":"Ability target flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","unit":"","notes":"no_notes","text":"Healing Nova: Ability target flags none to CITADEL_UNIT_TARGET_FLAG_ALLOW_SMALL_DEPLOYABLES","ai_label":"Vitality ability target flags"}
+ ]
+}

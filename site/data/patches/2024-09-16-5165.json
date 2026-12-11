@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "id": "2024-09-16-5165",
+ "build": 5165,
+ "previous_build": 5164,
+ "date": "2024-09-16",
+ "time": "2024-09-16T21:31:46Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b20b5e74067ee171216be5a5b2a064c40b7e4c3c",
+  "previous_commit": "f55fcf19c28be71d48c4295f665905c24fdb02e0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f55fcf19c28b...b20b5e74067e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_kelvin"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  }
+ },
+ "abilities": {
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4d6862004af0e00b7d089d783ff63c9e991922f47ec2e7af11584626226f436d",
+  "generated": "2026-12-11T04:35:10Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"kelvin-frozen-shelter-m-icedomemodifier-m-enemyauramodifier-m-modifierprovidedbyaura-m-fld","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_IceDomeModifier/m_EnemyAuraModifier/m_modifierProvidedByAura/m_flDuration","label":"Ice dome modifier: Enemy aura modifier: M modifier provided by aura: Duration","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ice dome modifier: Enemy aura modifier: M modifier provided by aura: Duration none to 0.5","ai_label":"Kelvin Frozen Shelter: enemy aura effect duration"},
+ {"id":"kelvin-frozen-shelter-m-icedomemodifier-m-friendlyauramodifier-m-modifierprovidedbyaura-m","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_IceDomeModifier/m_FriendlyAuraModifier/m_modifierProvidedByAura/m_flDuration","label":"Ice dome modifier: Friendly aura modifier: M modifier provided by aura: Duration","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"no_notes","text":"Kelvin, Frozen Shelter: Ice dome modifier: Friendly aura modifier: M modifier provided by aura: Duration none to 0.5","ai_label":"Kelvin Frozen Shelter: friendly aura effect duration"}
+ ]
+}

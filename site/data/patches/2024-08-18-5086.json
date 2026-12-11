@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-18-5086",
  "build": 5086,
  "previous_build": 5085,
@@ -11,8 +11,41 @@
   "previous_commit": "0d12eb889e130292cd3ee0a04c6b851813decfcd",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0d12eb889e13...bb59e31a8bdc"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_restorative_locket": {
+   "name": "Restorative Locket",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "restorative-locket",
+   "icon": "/img/items/upgrade_restorative_locket.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 3,
   "buffs": 0,
@@ -23,11 +56,15 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 3,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"restorative-locket-abilitycooldown","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":24,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Cooldown 24s to 28s"},
- {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealPerStack","label":"Heal Per Stack","kind":"changed","old":40,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Heal Per Stack 40 to 35"},
- {"id":"restorative-locket-techresist","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Spirit Resist 10% to 8%"}
+ {"id":"restorative-locket-abilitycooldown","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":24,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Cooldown 24s to 28s"},
+ {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:HealPerStack","label":"Heal Per Stack","kind":"changed","layer":"value","old":40,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Heal Per Stack 40 to 35"},
+ {"id":"restorative-locket-techresist","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Locket: Spirit Resist 10% to 8%"}
  ]
 }

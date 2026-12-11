@@ -1,20 +1,68 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-11-21-5994",
  "build": 5994,
- "previous_build": 5985,
+ "previous_build": 5991,
  "date": "2025-11-21",
  "time": "2025-11-22T05:08:11Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "b3269b03538c8024be266dab0bd7e094fbdbf4fc",
-  "previous_commit": "0a17a7d9ab367905410804cef7893e63656680d9",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0a17a7d9ab36...b3269b03538c"
+  "previous_commit": "b4a1f810b3e8c0c09c4c7dc60da21cd896b5738f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b4a1f810b3e8...b3269b03538c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_drifter_hunger": {
+   "name": "Bloodscent",
+   "hero": "hero_drifter",
+   "slot": 3,
+   "icon": "/img/abilities/ability_drifter_hunger.webp"
+  },
+  "ability_punkgoat_slide": {
+   "name": "ability_punkgoat_slide",
+   "hero": "hero_punkgoat"
+  },
+  "citadel_ability_slide": {
+   "name": "citadel_ability_slide"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 6,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +70,57 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f181ad603118df148c2e402f6c9b3292973299f13e670e5da563010d52a90bbe",
+  "generated": "2026-12-11T04:33:03Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6f17f40233aebd59c36cb957e586a554d4b2540983da5d2baf14974d8bff932f",
+  "generated": "2026-12-11T04:38:15Z",
+  "headline": "Drifter: Bloodscent's upgrade 3 damage amp rises from 9% to 10%",
+  "summary": "This update touches only Drifter. Bloodscent's third upgrade amplifies damage by 10%, up from 9%, a small raise to the damage Drifter's kit deals. A second data line changes an ability damage property flag on the same ability, but the notes don't explain its effect, so its impact is unclear.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 745,
+   "output": 645
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"kind":"changed","old":9,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Drifter, Bloodscent: Amplified Damage (upgrade 3) 9% to 10%"}
+ {"id":"billy-ability-punkgoat-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-flapproac","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_slide","section_name":"ability_punkgoat_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_flApproachTarget","label":"M camera sequence start sliding: Fov operations 1: Approach target","raw_label":true,"kind":"changed","layer":"internal","old":95,"new":5,"unit":"","text":"Billy, ability_punkgoat_slide: M camera sequence start sliding: Fov operations 1: Approach target 95 to 5"},
+ {"id":"billy-ability-punkgoat-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-bvaluesar","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_slide","section_name":"ability_punkgoat_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_bValuesAreRelative","label":"M camera sequence start sliding: Fov operations 1: Values are relative","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Billy, ability_punkgoat_slide: M camera sequence start sliding: Fov operations 1: Values are relative none to yes"},
+ {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":9,"new":10,"old_display":"+9%","new_display":"+10%","unit":"%","direction":"buff","notes":"no_notes","text":"Drifter, Bloodscent T3 upgrade: +9% Amplified Damage to +10% Amplified Damage"},
+ {"id":"drifter-bloodscent-m-mapabilityproperties-ampdamagepercent-m-bisabilitydamageproperty","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"struct:m_mapAbilityProperties/AmpDamagePercent/m_bIsAbilityDamageProperty","label":"Ability properties: Amp damage percent: Is ability damage property","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"unit":"","notes":"no_notes","text":"Drifter, Bloodscent: Ability properties: Amp damage percent: Is ability damage property yes to none","ai_label":"Whether Bloodscent's amp damage applies to ability damage (removed)"},
+ {"id":"all-heroes-citadel-ability-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-flapp","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_slide","section_name":"citadel_ability_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_flApproachTarget","label":"M camera sequence start sliding: Fov operations 1: Approach target","raw_label":true,"kind":"changed","layer":"internal","old":95,"new":5,"unit":"","text":"All heroes, citadel_ability_slide: M camera sequence start sliding: Fov operations 1: Approach target 95 to 5"},
+ {"id":"all-heroes-citadel-ability-slide-m-camerasequencestartsliding-m-vecfovoperations-0-m-bvalu","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_slide","section_name":"citadel_ability_slide","stat":"struct:m_cameraSequenceStartSliding/m_vecFOVOperations/[0]/m_bValuesAreRelative","label":"M camera sequence start sliding: Fov operations 1: Values are relative","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"All heroes, citadel_ability_slide: M camera sequence start sliding: Fov operations 1: Values are relative none to yes"}
  ]
 }

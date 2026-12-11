@@ -1,0 +1,348 @@
+{
+ "schema": 2,
+ "id": "2026-02-11-6281",
+ "build": 6281,
+ "previous_build": 6280,
+ "date": "2026-02-11",
+ "time": "2026-02-11T22:37:36Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c66c276b6c7d6bb7640a0106f64355b19f5d787c",
+  "previous_commit": "8193724e7a6eef4fe4ab77a76ebe4ba3d2568276",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8193724e7a6e...c66c276b6c7d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  }
+ },
+ "abilities": {
+  "ability_bebop_stickybomb2": {
+   "name": "Sticky Bomb",
+   "icon": "/img/abilities/ability_bebop_stickybomb2.webp"
+  },
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  },
+  "ability_necro_haunt": {
+   "name": "Haunting Spectres",
+   "icon": "/img/abilities/ability_necro_haunt.webp"
+  },
+  "citadel_ability_bebop_laser_beam": {
+   "name": "Hyper Beam",
+   "hero": "hero_bebop",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bebop_laser_beam.webp"
+  },
+  "citadel_ability_hook": {
+   "name": "Grapple Arm",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  },
+  "synth_affliction": {
+   "name": "Affliction",
+   "hero": "hero_synth",
+   "slot": 4,
+   "icon": "/img/abilities/synth_affliction.webp"
+  },
+  "synth_barrage": {
+   "name": "Barrage",
+   "hero": "hero_synth",
+   "slot": 1,
+   "icon": "/img/abilities/synth_barrage.webp"
+  },
+  "synth_plasma_flux": {
+   "name": "Flying Cloak",
+   "hero": "hero_synth",
+   "slot": 2,
+   "icon": "/img/abilities/synth_plasma_flux.webp"
+  },
+  "synth_plasma_flux_trigger": {
+   "name": "synth_plasma_flux_trigger",
+   "icon": "/img/abilities/synth_plasma_flux_trigger.webp"
+  },
+  "synth_pulse": {
+   "name": "Enchanter's Satchel",
+   "hero": "hero_synth",
+   "slot": 3,
+   "icon": "/img/abilities/synth_pulse.webp"
+  },
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  },
+  "viscous_goo_grenade": {
+   "name": "Splatter",
+   "hero": "hero_viscous",
+   "slot": 1,
+   "icon": "/img/abilities/viscous_goo_grenade.webp"
+  },
+  "viscous_goo_puddle": {
+   "name": "viscous_goo_puddle"
+  },
+  "viscous_restorative_goo": {
+   "name": "The Cube",
+   "hero": "hero_viscous",
+   "slot": 2,
+   "icon": "/img/abilities/viscous_restorative_goo.webp"
+  },
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
+ "counts": {
+  "changes": 91,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 14,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 90,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9b319a78e7c6a3a53a63f67fa332f3081c8f11261c72b0fcd97d9d3e963e6cdb",
+  "generated": "2026-12-11T04:32:23Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"bebop-hyper-beam-m-strcastdelaysound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.HyperBeam.Windup","new":"soundevent:Bebop.HyperBeam.Windup","unit":"","text":"Bebop, Hyper Beam: Cast delay sound soundevent:Ability.Bebop.HyperBeam.Windup to soundevent:Bebop.HyperBeam.Windup"},
+ {"id":"bebop-hyper-beam-m-strchannelloopsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_strChannelLoopSound","label":"Channel loop sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.HyperBeam.Loop","new":"soundevent:Bebop.HyperBeam.Loop","unit":"","text":"Bebop, Hyper Beam: Channel loop sound soundevent:Ability.Bebop.HyperBeam.Loop to soundevent:Bebop.HyperBeam.Loop"},
+ {"id":"bebop-hyper-beam-m-strlaserendsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_strLaserEndSound","label":"Laser end sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.HyperBeam.End","new":"soundevent:Bebop.HyperBeam.End","unit":"","text":"Bebop, Hyper Beam: Laser end sound soundevent:Ability.Bebop.HyperBeam.End to soundevent:Bebop.HyperBeam.End"},
+ {"id":"bebop-hyper-beam-m-strlaserhitsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_strLaserHitSound","label":"Laser hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.HyperBeam.Hit","new":"soundevent:Bebop.HyperBeam.Hit","unit":"","text":"Bebop, Hyper Beam: Laser hit sound soundevent:Ability.Bebop.HyperBeam.Hit to soundevent:Bebop.HyperBeam.Hit"},
+ {"id":"bebop-hyper-beam-m-strlaserstartsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"struct:m_strLaserStartSound","label":"Laser start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.HyperBeam.Fire","new":"soundevent:Bebop.HyperBeam.Fire","unit":"","text":"Bebop, Hyper Beam: Laser start sound soundevent:Ability.Bebop.HyperBeam.Fire to soundevent:Bebop.HyperBeam.Fire"},
+ {"id":"bebop-grapple-arm-m-strcastsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Shoot","new":"soundevent:Bebop.Hook.Cast","unit":"","text":"Bebop, Grapple Arm: Cast sound soundevent:Ability.Bebop.Hook.Shoot to soundevent:Bebop.Hook.Cast"},
+ {"id":"bebop-grapple-arm-m-strhookallysound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strHookAllySound","label":"Hook ally sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Success","new":"soundevent:Bebop.Hook.Player","unit":"","text":"Bebop, Grapple Arm: Hook ally sound soundevent:Ability.Bebop.Hook.Success to soundevent:Bebop.Hook.Player"},
+ {"id":"bebop-grapple-arm-m-strhookimpactgeosound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strHookImpactGeoSound","label":"Hook impact geo sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.ImpactGeo","new":"soundevent:","unit":"","text":"Bebop, Grapple Arm: Hook impact geo sound soundevent:Ability.Bebop.Hook.ImpactGeo to soundevent:"},
+ {"id":"bebop-grapple-arm-m-strhookmisssound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strHookMissSound","label":"Hook miss sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Bebop, Grapple Arm: Hook miss sound soundevent: to none"},
+ {"id":"bebop-grapple-arm-m-strhooknpcsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strHookNPCSound","label":"Hook npc sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Bebop.Hook.NPC","unit":"","text":"Bebop, Grapple Arm: Hook npc sound none to soundevent:Bebop.Hook.NPC"},
+ {"id":"bebop-grapple-arm-m-strhooksuccesssound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_strHookSuccessSound","label":"Hook success sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Success","new":"soundevent:Bebop.Hook.Player","unit":"","text":"Bebop, Grapple Arm: Hook success sound soundevent:Ability.Bebop.Hook.Success to soundevent:Bebop.Hook.Player"},
+ {"id":"bebop-grapple-arm-m-projectileinfo-m-autoprojectilemodifier-m-sstartsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_projectileInfo/m_AutoProjectileModifier/m_sStartSound","label":"M projectile info: Auto projectile modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Shoot","new":"soundevent:Bebop.Hook.Cast","unit":"","text":"Bebop, Grapple Arm: M projectile info: Auto projectile modifier: Start sound soundevent:Ability.Bebop.Hook.Shoot to soundevent:Bebop.Hook.Cast"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_sAmbientLoopingSound","label":"Target modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Proj.Lp","new":"soundevent:Bebop.Hook.Retracting.Lp","unit":"","text":"Bebop, Grapple Arm: Target modifier: Ambient looping sound soundevent:Ability.Bebop.Hook.Proj.Lp to soundevent:Bebop.Hook.Retracting.Lp"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-strapproachingwhooshsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_strApproachingWhooshSound","label":"Target modifier: Approaching whoosh sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.TargetApproaching","new":"soundevent:","unit":"","text":"Bebop, Grapple Arm: Target modifier: Approaching whoosh sound soundevent:Ability.Bebop.Hook.TargetApproaching to soundevent:"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-sexpiredsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_sExpiredSound","label":"Target modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Bebop.Hook.RetractEnd","unit":"","text":"Bebop, Grapple Arm: Target modifier: Expired sound none to soundevent:Bebop.Hook.RetractEnd"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-strretractsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_strRetractSound","label":"Target modifier: Retract sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Retract","new":"soundevent:","unit":"","text":"Bebop, Grapple Arm: Target modifier: Retract sound soundevent:Ability.Bebop.Hook.Retract to soundevent:"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-strretractsoundend","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_strRetractSoundEnd","label":"Target modifier: Retract sound end","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.RetractEnd","new":"soundevent:","unit":"","text":"Bebop, Grapple Arm: Target modifier: Retract sound end soundevent:Ability.Bebop.Hook.RetractEnd to soundevent:"},
+ {"id":"bebop-grapple-arm-m-weaponinfo-m-strbulletloopingsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_WeaponInfo/m_strBulletLoopingSound","label":"Weapon info: Bullet looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Hook.Proj.Lp","new":"soundevent:Bebop.Hook.Proj.Lp","unit":"","text":"Bebop, Grapple Arm: Weapon info: Bullet looping sound soundevent:Ability.Bebop.Hook.Proj.Lp to soundevent:Bebop.Hook.Proj.Lp"},
+ {"id":"bebop-sticky-bomb-m-bombattachedmodifier-m-strexplodesound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_BombAttachedModifier/m_strExplodeSound","label":"Bomb attached modifier: Explode sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Explode","new":"soundevent:Bebop.StickyBomb.Explode","unit":"","text":"Bebop, Sticky Bomb: Bomb attached modifier: Explode sound soundevent:Ability.Bebop.StickyBomb.Explode to soundevent:Bebop.StickyBomb.Explode"},
+ {"id":"bebop-sticky-bomb-m-bombattachedmodifier-m-strticktockfastsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_BombAttachedModifier/m_strTickTockFastSound","label":"Bomb attached modifier: Tick tock fast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Detonate","new":"soundevent:Bebop.StickyBomb.Detonate","unit":"","text":"Bebop, Sticky Bomb: Bomb attached modifier: Tick tock fast sound soundevent:Ability.Bebop.StickyBomb.Detonate to soundevent:Bebop.StickyBomb.Detonate"},
+ {"id":"bebop-sticky-bomb-m-bombattachedmodifier-m-strticktocksound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_BombAttachedModifier/m_strTickTockSound","label":"Bomb attached modifier: Tick tock sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Loop","new":"soundevent:Bebop.StickyBomb.Loop","unit":"","text":"Bebop, Sticky Bomb: Bomb attached modifier: Tick tock sound soundevent:Ability.Bebop.StickyBomb.Loop to soundevent:Bebop.StickyBomb.Loop"},
+ {"id":"bebop-sticky-bomb-m-strcastsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Cast","new":"soundevent:Bebop.StickyBomb.Cast","unit":"","text":"Bebop, Sticky Bomb: Cast sound soundevent:Ability.Bebop.StickyBomb.Cast to soundevent:Bebop.StickyBomb.Cast"},
+ {"id":"bebop-sticky-bomb-m-strselectedsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Select","new":"soundevent:Bebop.StickyBomb.Select","unit":"","text":"Bebop, Sticky Bomb: Selected sound soundevent:Ability.Bebop.StickyBomb.Select to soundevent:Bebop.StickyBomb.Select"},
+ {"id":"bebop-sticky-bomb-m-selfbuffmodifier-m-sstartsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_SelfBuffModifier/m_sStartSound","label":"Self buff modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Kali.A3.SpeedBurst.Cast","new":"soundevent:","unit":"","text":"Bebop, Sticky Bomb: Self buff modifier: Start sound soundevent:Kali.A3.SpeedBurst.Cast to soundevent:"},
+ {"id":"bebop-sticky-bomb-m-strunselectedsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_strUnselectedSound","label":"Unselected sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Deselect","new":"soundevent:Bebop.StickyBomb.Deselect","unit":"","text":"Bebop, Sticky Bomb: Unselected sound soundevent:Ability.Bebop.StickyBomb.Deselect to soundevent:Bebop.StickyBomb.Deselect"},
+ {"id":"bebop-exploding-uppercut-m-strcastsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Uppercut.Cast","new":"soundevent:Bebop.Uppercut.Cast","unit":"","text":"Bebop, Exploding Uppercut: Cast sound soundevent:Ability.Bebop.Uppercut.Cast to soundevent:Bebop.Uppercut.Cast"},
+ {"id":"bebop-exploding-uppercut-m-uppercutattackdata-m-strhitherosound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_UppercutAttackData/m_strHitHeroSound","label":"Uppercut attack data: Hit hero sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Uppercut.Impact","new":"soundevent:Bebop.Uppercut.Hit","unit":"","text":"Bebop, Exploding Uppercut: Uppercut attack data: Hit hero sound soundevent:Ability.Bebop.Uppercut.Impact to soundevent:Bebop.Uppercut.Hit"},
+ {"id":"bebop-exploding-uppercut-m-uppercutmodifier-m-sstartsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_UppercutModifier/m_sStartSound","label":"Uppercut modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Uppercut.Uppercutted","new":"soundevent:Bebop.Uppercut.Travel","unit":"","text":"Bebop, Exploding Uppercut: Uppercut modifier: Start sound soundevent:Ability.Bebop.Uppercut.Uppercutted to soundevent:Bebop.Uppercut.Travel"},
+ {"id":"bebop-exploding-uppercut-m-uppercutmodifier-m-strstunsound","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_UppercutModifier/m_strStunSound","label":"Uppercut modifier: Stun sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.Uppercut.Impact","new":"soundevent:Bebop.Uppercut.Impact","unit":"","text":"Bebop, Exploding Uppercut: Uppercut modifier: Stun sound soundevent:Ability.Bebop.Uppercut.Impact to soundevent:Bebop.Uppercut.Impact"},
+ {"id":"calico-m-bnewplayerrecommended","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Calico: New player recommended yes to none"},
+ {"id":"drifter-stalker-s-mark-m-buffmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_BuffModifier/m_sAmbientLoopingSound","label":"Buff modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Lp","new":"soundevent:Pocket.Cloak.Buff.Lp","unit":"","text":"Drifter, Stalker's Mark: Buff modifier: Ambient looping sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Lp to soundevent:Pocket.Cloak.Buff.Lp"},
+ {"id":"drifter-stalker-s-mark-m-buffmodifier-m-sexpiredsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_BuffModifier/m_sExpiredSound","label":"Buff modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.End","new":"soundevent:Pocket.Cloak.Buff.End","unit":"","text":"Drifter, Stalker's Mark: Buff modifier: Expired sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.End to soundevent:Pocket.Cloak.Buff.End"},
+ {"id":"drifter-stalker-s-mark-m-buffmodifier-m-sstartsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"struct:m_BuffModifier/m_sStartSound","label":"Buff modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Start","new":"soundevent:Pocket.Cloak.Buff.Start","unit":"","text":"Drifter, Stalker's Mark: Buff modifier: Start sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Start to soundevent:Pocket.Cloak.Buff.Start"},
+ {"id":"dynamo-m-bnewplayerrecommended","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Dynamo: New player recommended yes to none"},
+ {"id":"grey-talon-m-bnewplayerrecommended","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Grey Talon: New player recommended yes to none"},
+ {"id":"kelvin-m-bnewplayerrecommended","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Kelvin: New player recommended yes to none"},
+ {"id":"mcginnis-m-bnewplayerrecommended","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"McGinnis: New player recommended yes to none"},
+ {"id":"mina-m-bnewplayerrecommended","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Mina: New player recommended none to yes"},
+ {"id":"pocket-affliction-m-strcastdelaysound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Affliction.Cast","new":"soundevent:Pocket.Affliction.Cast","unit":"","text":"Pocket, Affliction: Cast delay sound soundevent:Synth.Affliction.Cast to soundevent:Pocket.Affliction.Cast"},
+ {"id":"pocket-affliction-m-debuffmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_DebuffModifier/m_sAmbientLoopingSound","label":"Debuff modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Affliction.Debuff_Lp","new":"soundevent:Pocket.Affliction.Debuff.Lp","unit":"","text":"Pocket, Affliction: Debuff modifier: Ambient looping sound soundevent:Synth.Affliction.Debuff_Lp to soundevent:Pocket.Affliction.Debuff.Lp"},
+ {"id":"pocket-affliction-m-debuffmodifier-m-strhitsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_DebuffModifier/m_strHitSound","label":"Debuff modifier: Hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Pocket.Affliction.Debuff.Start","unit":"","text":"Pocket, Affliction: Debuff modifier: Hit sound none to soundevent:Pocket.Affliction.Debuff.Start"},
+ {"id":"pocket-affliction-m-debuffmodifier-m-sstartsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_affliction","section_name":"Affliction","stat":"struct:m_DebuffModifier/m_sStartSound","label":"Debuff modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Pocket, Affliction: Debuff modifier: Start sound none to soundevent:"},
+ {"id":"pocket-barrage-m-strcastdelaysound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Barrage.Start","new":"soundevent:Pocket.Barrage.Start","unit":"","text":"Pocket, Barrage: Cast delay sound soundevent:Synth.Barrage.Start to soundevent:Pocket.Barrage.Start"},
+ {"id":"pocket-barrage-m-strprojectilelaunchsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_strProjectileLaunchSound","label":"Projectile launch sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Barrage.Fire","new":"soundevent:Pocket.Barrage.Fire","unit":"","text":"Pocket, Barrage: Projectile launch sound soundevent:Synth.Barrage.Fire to soundevent:Pocket.Barrage.Fire"},
+ {"id":"pocket-barrage-m-weaponinfo-m-strbulletimpactsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_WeaponInfo/m_strBulletImpactSound","label":"Weapon info: Bullet impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Barrage.Proj.Impact","new":"soundevent:Pocket.Barrage.Proj.Impact","unit":"","text":"Pocket, Barrage: Weapon info: Bullet impact sound soundevent:Synth.Barrage.Proj.Impact to soundevent:Pocket.Barrage.Proj.Impact"},
+ {"id":"pocket-flying-cloak-m-strcastsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Cast","new":"soundevent:Pocket.Cloak.Cast","unit":"","text":"Pocket, Flying Cloak: Cast sound soundevent:Synth.A1.Plasma.Flux.Cast to soundevent:Pocket.Cloak.Cast"},
+ {"id":"pocket-flying-cloak-m-strcasterloopingsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strCasterLoopingSound","label":"Caster looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Pocket.A2.Flying.Cloak.Caster.Lp","new":"soundevent:Pocket.Cloak.Caster.Lp","unit":"","text":"Pocket, Flying Cloak: Caster looping sound soundevent:Pocket.A2.Flying.Cloak.Caster.Lp to soundevent:Pocket.Cloak.Caster.Lp"},
+ {"id":"pocket-flying-cloak-m-strhitconfirmationsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strHitConfirmationSound","label":"Hit confirmation sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.DPS.Hit","new":"soundevent:","unit":"","text":"Pocket, Flying Cloak: Hit confirmation sound soundevent:Synth.A1.Plasma.Flux.DPS.Hit to soundevent:"},
+ {"id":"pocket-flying-cloak-m-strimpactsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strImpactSound","label":"Impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Impact","new":"soundevent:Pocket.Cloak.Hit","unit":"","text":"Pocket, Flying Cloak: Impact sound soundevent:Synth.A1.Plasma.Flux.Impact to soundevent:Pocket.Cloak.Hit"},
+ {"id":"pocket-flying-cloak-m-projectileinfo-m-loopingsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_projectileInfo/m_LoopingSound","label":"M projectile info: Looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Proj.Lp","new":"soundevent:Pocket.Cloak.Proj.Lp","unit":"","text":"Pocket, Flying Cloak: M projectile info: Looping sound soundevent:Synth.A1.Plasma.Flux.Proj.Lp to soundevent:Pocket.Cloak.Proj.Lp"},
+ {"id":"pocket-flying-cloak-m-strprojectileexpiresound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strProjectileExpireSound","label":"Projectile expire sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Proj.Expire","new":"soundevent:Pocket.Cloak.Expire","unit":"","text":"Pocket, Flying Cloak: Projectile expire sound soundevent:Synth.A1.Plasma.Flux.Proj.Expire to soundevent:Pocket.Cloak.Expire"},
+ {"id":"pocket-flying-cloak-m-strtimersound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_strTimerSound","label":"Timer sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Timer","new":"soundevent:Pocket.Cloak.Timer","unit":"","text":"Pocket, Flying Cloak: Timer sound soundevent:Synth.A1.Plasma.Flux.Timer to soundevent:Pocket.Cloak.Timer"},
+ {"id":"pocket-flying-cloak-m-weapondamagebonusmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_WeaponDamageBonusModifier/m_sAmbientLoopingSound","label":"Weapon damage bonus modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Lp","new":"soundevent:Pocket.Cloak.Buff.Lp","unit":"","text":"Pocket, Flying Cloak: Weapon damage bonus modifier: Ambient looping sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Lp to soundevent:Pocket.Cloak.Buff.Lp"},
+ {"id":"pocket-flying-cloak-m-weapondamagebonusmodifier-m-sexpiredsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_WeaponDamageBonusModifier/m_sExpiredSound","label":"Weapon damage bonus modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.End","new":"soundevent:Pocket.Cloak.Buff.End","unit":"","text":"Pocket, Flying Cloak: Weapon damage bonus modifier: Expired sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.End to soundevent:Pocket.Cloak.Buff.End"},
+ {"id":"pocket-flying-cloak-m-weapondamagebonusmodifier-m-sstartsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_WeaponDamageBonusModifier/m_sStartSound","label":"Weapon damage bonus modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Start","new":"soundevent:Pocket.Cloak.Buff.Start","unit":"","text":"Pocket, Flying Cloak: Weapon damage bonus modifier: Start sound soundevent:Synth.A1.Plasma.Flux.Tier3.Mod.Start to soundevent:Pocket.Cloak.Buff.Start"},
+ {"id":"pocket-enchanter-s-satchel-m-strcastdelaysound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Pocket.Pulse.Cast","new":"soundevent:Pocket.Satchel.Cast","unit":"","text":"Pocket, Enchanter's Satchel: Cast delay sound soundevent:Pocket.Pulse.Cast to soundevent:Pocket.Satchel.Cast"},
+ {"id":"pocket-enchanter-s-satchel-m-escapemodifier-m-sambientloopingsound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"struct:m_EscapeModifier/m_sAmbientLoopingSound","label":"Escape modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Pulse.Lp","new":"soundevent:Pocket.Satchel.Lp","unit":"","text":"Pocket, Enchanter's Satchel: Escape modifier: Ambient looping sound soundevent:Synth.Pulse.Lp to soundevent:Pocket.Satchel.Lp"},
+ {"id":"pocket-enchanter-s-satchel-m-strexpiresound","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_pulse","section_name":"Enchanter's Satchel","stat":"struct:m_strExpireSound","label":"Expire sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Pocket.Pulse.Explode","new":"soundevent:Pocket.Satchel.Explode","unit":"","text":"Pocket, Enchanter's Satchel: Expire sound soundevent:Pocket.Pulse.Explode to soundevent:Pocket.Satchel.Explode"},
+ {"id":"rem-naptime-m-revealauramodifier","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_RevealAuraModifier","label":"Removed modifier: revealedaura (reveal aura modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Rem, Naptime: Removed modifier: revealedaura (reveal aura modifier)","ai_label":"Naptime reveal aura modifier (removed)"},
+ {"id":"rem-naptime-m-cylinderparticle","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_CylinderParticle","label":"Cylinder particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/familiar/familiar_naptime_cylinder.vpcf","unit":"","text":"Rem, Naptime: Cylinder particle resource_name:particles/abilities/familiar/familiar_naptime_cylinder.vpcf to none"},
+ {"id":"rem-naptime-m-unstoppablewhilechannelingmodifier-m-playershieldparticle","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_UnstoppableWhileChannelingModifier/m_PlayerShieldParticle","label":"Unstoppable while channeling modifier: Player shield particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/abrams/abrams_leap_immunity_buff.vpcf","new":"resource_name:particles/abilities/familiar/familiar_naptime_channel_unstoppable.vpcf","unit":"","text":"Rem, Naptime: Unstoppable while channeling modifier: Player shield particle resource_name:particles/abilities/abrams/abrams_leap_immunity_buff.vpcf to resource_name:particles/abilities/familiar/familiar_naptime_channel_unstoppable.vpcf"},
+ {"id":"rem-naptime-m-unstoppablewhilechannelingmodifier-m-shieldparticle","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_UnstoppableWhileChannelingModifier/m_ShieldParticle","label":"Unstoppable while channeling modifier: Shield particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/abrams/abrams_leap_immunity_buff.vpcf","new":"resource_name:particles/abilities/familiar/familiar_naptime_channel_unstoppable.vpcf","unit":"","text":"Rem, Naptime: Unstoppable while channeling modifier: Shield particle resource_name:particles/abilities/abrams/abrams_leap_immunity_buff.vpcf to resource_name:particles/abilities/familiar/familiar_naptime_channel_unstoppable.vpcf"},
+ {"id":"venator-m-bnewplayerrecommended","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Venator: New player recommended none to yes"},
+ {"id":"vindicta-m-bnewplayerrecommended","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Vindicta: New player recommended yes to none"},
+ {"id":"viscous-goo-ball-m-balljumpsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_BallJumpSound","label":"Ball jump sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Astro.BouncePad.Solo","new":"soundevent:","unit":"","text":"Viscous, Goo Ball: Ball jump sound soundevent:Ability.Astro.BouncePad.Solo to soundevent:"},
+ {"id":"viscous-goo-ball-m-exitballsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_ExitBallSound","label":"Exit ball sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBowlingBall.End","new":"soundevent:","unit":"","text":"Viscous, Goo Ball: Exit ball sound soundevent:Viscous.GooBowlingBall.End to soundevent:"},
+ {"id":"viscous-goo-ball-m-rollingmodifier-m-sexpiredsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_RollingModifier/m_sExpiredSound","label":"Rolling modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viscous.GooBowlingBall.End","unit":"","text":"Viscous, Goo Ball: Rolling modifier: Expired sound none to soundevent:Viscous.GooBowlingBall.End"},
+ {"id":"viscous-splatter-m-googrenadeimpactmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GooGrenadeImpactModifier/m_sAmbientLoopingSound","label":"Goo grenade impact modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Debuff.Dur.Lp","new":"soundevent:","unit":"","text":"Viscous, Splatter: Goo grenade impact modifier: Ambient looping sound soundevent:Viscous.GooBall.Debuff.Dur.Lp to soundevent:"},
+ {"id":"viscous-splatter-m-googrenadeimpactmodifier-m-nambientloopingsoundrecipients","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GooGrenadeImpactModifier/m_nAmbientLoopingSoundRecipients","label":"Goo grenade impact modifier: Ambient looping sound recipients","raw_label":true,"kind":"changed","layer":"internal","old":"MODIFIER_SOUND_RECIPIENT_PARENT_IS_LOCAL_PLAYER","new":"MODIFIER_SOUND_RECIPIENT_ALWAYS","unit":"","text":"Viscous, Splatter: Goo grenade impact modifier: Ambient looping sound recipients MODIFIER_SOUND_RECIPIENT_PARENT_IS_LOCAL_PLAYER to MODIFIER_SOUND_RECIPIENT_ALWAYS"},
+ {"id":"viscous-splatter-m-googrenadeimpactmodifier-m-sexpiredsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GooGrenadeImpactModifier/m_sExpiredSound","label":"Goo grenade impact modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Debuff.End","new":"soundevent:","unit":"","text":"Viscous, Splatter: Goo grenade impact modifier: Expired sound soundevent:Viscous.GooBall.Debuff.End to soundevent:"},
+ {"id":"viscous-splatter-m-googrenadeimpactmodifier-m-sstartsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GooGrenadeImpactModifier/m_sStartSound","label":"Goo grenade impact modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Debuff.Start","new":"soundevent:","unit":"","text":"Viscous, Splatter: Goo grenade impact modifier: Start sound soundevent:Viscous.GooBall.Debuff.Start to soundevent:"},
+ {"id":"viscous-splatter-m-googrenadepuddleauramodifier-m-sstartsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GooGrenadePuddleAuraModifier/m_sStartSound","label":"Goo grenade puddle aura modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viscous.GooBall.Impact","unit":"","text":"Viscous, Splatter: Goo grenade puddle aura modifier: Start sound none to soundevent:Viscous.GooBall.Impact"},
+ {"id":"viscous-splatter-m-grenadehitimpactsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GrenadeHitImpactSound","label":"Grenade hit impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Proj.Hit","unit":"","text":"Viscous, Splatter: Grenade hit impact sound soundevent:Viscous.GooBall.Proj.Hit to none"},
+ {"id":"viscous-splatter-m-grenadehitsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GrenadeHitSound","label":"Grenade hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viscous.GooBall.Hit","unit":"","text":"Viscous, Splatter: Grenade hit sound none to soundevent:Viscous.GooBall.Hit"},
+ {"id":"viscous-splatter-m-grenademissimpactsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_GrenadeMissImpactSound","label":"Grenade miss impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Viscous, Splatter: Grenade miss impact sound soundevent: to none"},
+ {"id":"viscous-splatter-m-projectileinfo-m-hitsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"struct:m_projectileInfo/m_HitSound","label":"M projectile info: Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Proj.Hit","unit":"","text":"Viscous, Splatter: M projectile info: Hit sound soundevent:Viscous.GooBall.Proj.Hit to none"},
+ {"id":"viscous-the-cube-m-restorativegoomodifier-m-sambientloopingsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_restorative_goo","section_name":"The Cube","stat":"struct:m_RestorativeGooModifier/m_sAmbientLoopingSound","label":"Restorative goo modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Viscous.Cube.Dur.Target.Lp","unit":"","text":"Viscous, The Cube: Restorative goo modifier: Ambient looping sound soundevent: to soundevent:Viscous.Cube.Dur.Target.Lp"},
+ {"id":"viscous-the-cube-m-restorativegoomodifier-m-nontargetloopingsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_restorative_goo","section_name":"The Cube","stat":"struct:m_RestorativeGooModifier/m_NonTargetLoopingSound","label":"Restorative goo modifier: Non target looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.Cube.Dur.Lp","new":"soundevent:","unit":"","text":"Viscous, The Cube: Restorative goo modifier: Non target looping sound soundevent:Viscous.Cube.Dur.Lp to soundevent:"},
+ {"id":"viscous-the-cube-m-restorativegoomodifier-m-targetloopingsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_restorative_goo","section_name":"The Cube","stat":"struct:m_RestorativeGooModifier/m_TargetLoopingSound","label":"Restorative goo modifier: Target looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.Cube.Dur.Target.Lp","new":"soundevent:","unit":"","text":"Viscous, The Cube: Restorative goo modifier: Target looping sound soundevent:Viscous.Cube.Dur.Target.Lp to soundevent:"},
+ {"id":"viscous-puddle-punch-m-punchselfsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_PunchSelfSound","label":"Punch self sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Viscous.Telepunch.Hit.Self","unit":"","text":"Viscous, Puddle Punch: Punch self sound none to soundevent:Viscous.Telepunch.Hit.Self"},
+ {"id":"viscous-puddle-punch-m-punchsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_PunchSound","label":"Punch sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.Telepunch.Erupt","new":"soundevent:Viscous.Telepunch.Hit","unit":"","text":"Viscous, Puddle Punch: Punch sound soundevent:Viscous.Telepunch.Erupt to soundevent:Viscous.Telepunch.Hit"},
+ {"id":"viscous-puddle-punch-m-strselectedsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Viscous, Puddle Punch: Selected sound soundevent: to none"},
+ {"id":"viscous-puddle-punch-m-selfportalsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_SelfPortalSound","label":"Self portal sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Viscous, Puddle Punch: Self portal sound soundevent: to none"},
+ {"id":"viscous-puddle-punch-m-windupsound","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_WindupSound","label":"Windup sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Viscous, Puddle Punch: Windup sound soundevent: to none"},
+ {"id":"wraith-m-bnewplayerrecommended","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_bNewPlayerRecommended","label":"New player recommended","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Wraith: New player recommended yes to none"},
+ {"id":"other-abilities-sticky-bomb-m-strcastsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_bebop_stickybomb2","section_name":"Sticky Bomb","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Bebop.StickyBomb.Cast","new":"soundevent:Bebop.StickyBomb.Cast","unit":"","text":"Other abilities: Cast sound soundevent:Ability.Bebop.StickyBomb.Cast to soundevent:Bebop.StickyBomb.Cast"},
+ {"id":"other-abilities-haunting-spectres-m-projectileinfo-m-detonatesound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_necro_haunt","section_name":"Haunting Spectres","stat":"struct:m_projectileInfo/m_DetonateSound","label":"M projectile info: Detonate sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Barrage.Proj.Impact","new":"soundevent:Pocket.Barrage.Proj.Impact","unit":"","text":"Other abilities: M projectile info: Detonate sound soundevent:Synth.Barrage.Proj.Impact to soundevent:Pocket.Barrage.Proj.Impact"},
+ {"id":"other-abilities-synth-plasma-flux-trigger-m-strcastsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"synth_plasma_flux_trigger","section_name":"synth_plasma_flux_trigger","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.A1.Plasma.Flux.Teleport.Arrive","new":"soundevent:Pocket.Cloak.Arrive","unit":"","text":"Other abilities: Cast sound soundevent:Synth.A1.Plasma.Flux.Teleport.Arrive to soundevent:Pocket.Cloak.Arrive"},
+ {"id":"other-abilities-viscous-goo-puddle-m-strcastsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"viscous_goo_puddle","section_name":"viscous_goo_puddle","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.StickyMess.Cast","unit":"","text":"Other abilities: Cast sound soundevent:Viscous.StickyMess.Cast to none"},
+ {"id":"other-abilities-viscous-goo-puddle-m-strchannelsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"viscous_goo_puddle","section_name":"viscous_goo_puddle","stat":"struct:m_strChannelSound","label":"Channel sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Other abilities: Channel sound soundevent: to none"},
+ {"id":"other-abilities-viscous-goo-puddle-m-puddlemodifier-m-sambientloopingsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"viscous_goo_puddle","section_name":"viscous_goo_puddle","stat":"struct:m_PuddleModifier/m_sAmbientLoopingSound","label":"Puddle modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooSprinkler.Lp","new":"soundevent:","unit":"","text":"Other abilities: Puddle modifier: Ambient looping sound soundevent:Viscous.GooSprinkler.Lp to soundevent:"}
+ ]
+}

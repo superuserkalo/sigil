@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-30-6471",
  "build": 6471,
  "previous_build": 6468,
@@ -11,10 +11,38 @@
   "previous_commit": "eafddd10852ff0daa8d68595a87f4c1d812922cb",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eafddd10852f...9876124b86ea"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_auto_cleanse": {
+   "name": "Indomitable",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "indomitable",
+   "icon": "/img/items/upgrade_auto_cleanse.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 4,
+  "changes": 5,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,12 +51,24 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 4,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "62ea4fc0d5bee8075a7243074a7e4ab4a08194d1082a8353d02e829cbb217b69",
+  "generated": "2026-12-11T04:31:43Z",
+  "count": 1
  },
  "changes": [
- {"id":"indomitable-1-bulletresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:BulletResist","label":"Bullet Resist","tier":1,"kind":"changed","new":14,"unit":"%","notes":"no_notes","text":"Indomitable: Bullet Resist (upgrade 1) none to 14%"},
- {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","new":-42,"unit":"s","notes":"no_notes","text":"Indomitable: Cooldown (upgrade 1) none to -42s"},
- {"id":"indomitable-1-techresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:TechResist","label":"Spirit Resist","tier":1,"kind":"changed","new":14,"unit":"%","notes":"no_notes","text":"Indomitable: Spirit Resist (upgrade 1) none to 14%"},
- {"id":"indomitable-1-vexbarriercombatbarrier","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:VexBarrierCombatBarrier","label":"Vex barrier combat barrier","tier":1,"kind":"changed","new":450,"unit":"","notes":"no_notes","text":"Indomitable: Vex barrier combat barrier (upgrade 1) none to 450"}
+ {"id":"indomitable-1-bulletresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:BulletResist","label":"Bullet Resist","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":14,"new_display":"+14%","unit":"%","notes":"no_notes","text":"Indomitable T1 upgrade now changes Bullet Resist by +14%"},
+ {"id":"indomitable-1-abilitycooldown","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-42,"new_display":"-42s","unit":"s","notes":"no_notes","text":"Indomitable T1 upgrade now changes Cooldown by -42s"},
+ {"id":"indomitable-1-techresist","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:TechResist","label":"Spirit Resist","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":14,"new_display":"+14%","unit":"%","notes":"no_notes","text":"Indomitable T1 upgrade now changes Spirit Resist by +14%"},
+ {"id":"indomitable-1-vexbarriercombatbarrier","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"upgrade:1:VexBarrierCombatBarrier","label":"Vex barrier combat barrier","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":450,"new_display":"+450","unit":"","notes":"no_notes","text":"Indomitable T1 upgrade now changes Vex barrier combat barrier by +450"},
+ {"id":"indomitable-m-vecabilityupgrades","group":"items","entity":"upgrade_auto_cleanse","entity_name":"Indomitable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_vecAbilityUpgrades","label":"Ability upgrades","raw_label":true,"kind":"changed","layer":"mechanic","new":"list of 1","unit":"","notes":"no_notes","text":"Indomitable: Ability upgrades none to list of 1","ai_label":"Upgrades list for Vitality ability on Indomitable"}
  ]
 }

@@ -1,0 +1,85 @@
+{
+ "schema": 2,
+ "id": "2026-02-25-6351",
+ "build": 6351,
+ "previous_build": 6348,
+ "date": "2026-02-25",
+ "time": "2026-02-25T22:35:49Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "710a6f6a02b02aa5befa369594d9f3a35ee36b07",
+  "previous_commit": "a787b9958640d2d4f3be50bb49e919b141dd311a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a787b9958640...710a6f6a02b0"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  }
+ },
+ "abilities": {
+  "ability_necro_zombiewall": {
+   "name": "Grasping Hands",
+   "hero": "hero_necro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_necro_zombiewall.webp"
+  },
+  "ability_priest_beartrap": {
+   "name": "Hex-Lined Snap Trap",
+   "hero": "hero_priest",
+   "slot": 3,
+   "icon": "/img/abilities/ability_priest_beartrap.webp"
+  }
+ },
+ "counts": {
+  "changes": 6,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 6,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"graves-grasping-hands-m-tethermodifier-m-strhinttext","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_strHintText","label":"Tether modifier: Hint text","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_citadel_root","unit":"","text":"Graves, Grasping Hands: Tether modifier: Hint text none to modifier_citadel_root"},
+ {"id":"graves-grasping-hands-m-tethermodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_eHudDisplayLocation","label":"Tether modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_CENTER","unit":"","text":"Graves, Grasping Hands: Tether modifier: Hud display location none to DISPLAY_HUD_CENTER"},
+ {"id":"graves-grasping-hands-m-tethermodifier-m-bishidden","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_bIsHidden","label":"Tether modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Graves, Grasping Hands: Tether modifier: Is hidden yes to no"},
+ {"id":"graves-grasping-hands-m-tethermodifier-m-slocalizationname","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_sLocalizationName","label":"Tether modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_citadel_root","unit":"","text":"Graves, Grasping Hands: Tether modifier: Localization name none to modifier_citadel_root"},
+ {"id":"graves-grasping-hands-m-tethermodifier-m-strparticleeffect","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_zombiewall","section_name":"Grasping Hands","stat":"struct:m_TetherModifier/m_strParticleEffect","label":"Tether modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/necro/necro_root.vpcf","unit":"","text":"Graves, Grasping Hands: Tether modifier: Particle effect resource_name: to resource_name:particles/abilities/necro/necro_root.vpcf"},
+ {"id":"venator-hex-lined-snap-trap-m-tethermodifier","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"struct:m_TetherModifier/*","label":"Tether modifier: 6 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":6,"text":"Venator, Hex-Lined Snap Trap: Tether modifier: 6 values changed none to none"}
+ ]
+}

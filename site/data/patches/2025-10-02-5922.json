@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2025-10-02-5922",
+ "build": 5922,
+ "previous_build": 5921,
+ "date": "2025-10-02",
+ "time": "2025-10-02T23:21:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "efcb59bf5248119301642b384da65f9e201140bd",
+  "previous_commit": "01e945fd4de091dfd1ebd63af436133e5e349927",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/01e945fd4de0...efcb59bf5248"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  }
+ },
+ "abilities": {
+  "ability_immobilize_trap": {
+   "name": "Spirit Snare",
+   "hero": "hero_orion",
+   "slot": 3,
+   "icon": "/img/abilities/ability_immobilize_trap.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "75f14a30ff722f8c493f8f5a282de4d1d3abf32ce9953ae8e8a9323b586a507d",
+  "generated": "2026-12-11T04:33:06Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"grey-talon-spirit-snare-m-projectileinfo-m-flbulletonlytriggerradius","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_projectileInfo/m_flBulletOnlyTriggerRadius","label":"M projectile info: Bullet only trigger radius","raw_label":true,"kind":"changed","layer":"mechanic","new":60,"unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: M projectile info: Bullet only trigger radius none to 60","ai_label":"Grey Talon Spirit Snare bullet-only trigger radius"}
+ ]
+}

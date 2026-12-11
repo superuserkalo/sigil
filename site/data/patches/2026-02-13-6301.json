@@ -1,44 +1,199 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-13-6301",
  "build": 6301,
- "previous_build": 6295,
+ "previous_build": 6297,
  "date": "2026-02-13",
  "time": "2026-02-14T05:02:52Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "6bedbdaedcdde7c0507ba3a6e45d2d9ae42811e0",
-  "previous_commit": "324771ed22517d7e92e7c061399454237dfb63ae",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/324771ed2251...6bedbdaedcdd"
+  "previous_commit": "d3e456f03936ceef8b0706b618bfa2f721aefabe",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d3e456f03936...6bedbdaedcdd"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_lunge": {
+   "name": "Flawless Advance",
+   "hero": "hero_fencer",
+   "slot": 3,
+   "icon": "/img/abilities/ability_fencer_lunge.webp"
+  },
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  },
+  "ability_unicorn_luminousstrike": {
+   "name": "Radiant Daggers",
+   "hero": "hero_unicorn",
+   "slot": 3,
+   "icon": "/img/abilities/ability_unicorn_luminousstrike.webp"
+  },
+  "ability_unicorn_radiantblast": {
+   "name": "Light Eater",
+   "hero": "hero_unicorn",
+   "slot": 1,
+   "icon": "/img/abilities/ability_unicorn_radiantblast.webp"
+  },
+  "citadel_weapon_unicorn_set": {
+   "name": "Weapon",
+   "hero": "hero_unicorn",
+   "icon": "/img/abilities/citadel_weapon_unicorn_set.webp"
+  }
+ },
  "counts": {
-  "changes": 14,
+  "changes": 42,
   "buffs": 3,
   "nerfs": 3,
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 13,
+  "mechanic": 28,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6fbb5dedaf48750c951015920ea8e5f6e5892f13862c00694513222c6024fe0b",
+  "generated": "2026-12-11T04:32:23Z",
+  "headline": "Celeste and Apollo both get stronger scaling; Celeste trades base weapon damage and air control for it",
+  "summary": "Apollo gets a straight buff to his per-boon bullet damage and a new dash modifier on Flawless Advance. Celeste's per-boon bullet scaling rises sharply, but her base weapon damage and air control drop, and Radiant Daggers gets slower and weaker, so her early game gets weaker while her late game gets stronger.",
+  "game_wide": "No game-wide changes were listed in this update, so the balance effect is limited to the Apollo and Celeste changes.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 2360,
+   "output": 1357
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "627c030c5bb1f4b8126340b18a10b103430835eead15374d662405af034ac7c8",
+  "generated": "2026-12-11T04:32:25Z",
+  "count": 27
  },
  "changes": [
- {"id":"apollo-flawless-advance-2-bulletresist","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:BulletResist","label":"Bullet Resist","tier":2,"kind":"changed","new":60,"unit":"%","notes":"no_notes","text":"Apollo, Flawless Advance: Bullet Resist (upgrade 2) none to 60%"},
- {"id":"apollo-flawless-advance-2-dashbuffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:DashBuffDuration","label":"Dash buff duration","tier":2,"kind":"changed","new":1.5,"unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: Dash buff duration (upgrade 2) none to 1.5"},
- {"id":"apollo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.6,"new":0.75,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Bullet damage per boon 0.6 to 0.75"},
- {"id":"celeste-radiant-daggers-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":33,"unit":"s","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Cooldown 30s to 33s"},
- {"id":"celeste-radiant-daggers-impactdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":60,"new":55,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Impact Damage 60 to 55"},
- {"id":"celeste-radiant-daggers-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-12,"new":-15,"unit":"s","direction":"buff","notes":"no_notes","text":"Celeste, Radiant Daggers: Cooldown (upgrade 2) -12s to -15s"},
- {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting off to on"},
- {"id":"celeste-light-eater-1-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-10,"unit":"s","notes":"no_notes","text":"Celeste, Light Eater: Cooldown (upgrade 1) -10s to none"},
- {"id":"celeste-light-eater-1-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":1,"kind":"changed","new":15,"unit":"%","notes":"no_notes","text":"Celeste, Light Eater: Spirit Lifesteal (upgrade 1) none to 15%"},
- {"id":"celeste-light-eater-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","new":-10,"unit":"s","notes":"no_notes","text":"Celeste, Light Eater: Cooldown (upgrade 2) none to -10s"},
- {"id":"celeste-light-eater-2-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":2,"kind":"changed","old":15,"unit":"%","notes":"no_notes","text":"Celeste, Light Eater: Spirit Lifesteal (upgrade 2) 15% to none"},
- {"id":"celeste-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.4,"new":0.6,"unit":"","direction":"buff","notes":"no_notes","text":"Celeste: Bullet damage per boon 0.4 to 0.6"},
- {"id":"celeste-weapon-aircontrolaccelpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"prop:AirControlAccelPercent","label":"Air control accel percent","kind":"changed","old":25,"new":18,"unit":"","notes":"no_notes","text":"Celeste, Weapon: Air control accel percent 25 to 18"},
- {"id":"celeste-weapon-m-flbulletdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":25,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Weapon: Bullet damage 25 to 18"}
+ {"id":"apollo-flawless-advance-2-bulletresist","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:BulletResist","label":"Bullet Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":60,"new_display":"+60%","unit":"%","notes":"no_notes","text":"Apollo, Flawless Advance T2 upgrade now changes Bullet Resist by +60%"},
+ {"id":"apollo-flawless-advance-2-dashbuffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"upgrade:2:DashBuffDuration","label":"Dash buff duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1.5,"new_display":"+1.5","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance T2 upgrade now changes Dash buff duration by +1.5"},
+ {"id":"apollo-flawless-advance-m-vecabilityupgrades-1-m-vecpropertyupgrades-bulletresist","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BulletResist]","label":"Ability upgrades 2: Property upgrades: bullet resist","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 60, property name BulletResist","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: Ability upgrades 2: Property upgrades: bullet resist none to bonus 60, property name BulletResist","ai_label":"Apollo second ability upgrade: bullet resist (added)"},
+ {"id":"apollo-flawless-advance-m-vecabilityupgrades-1-m-vecpropertyupgrades-dashbuffduration","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=DashBuffDuration]","label":"Ability upgrades 2: Property upgrades: dash buff duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1.5, property name DashBuffDuration","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: Ability upgrades 2: Property upgrades: dash buff duration none to bonus 1.5, property name DashBuffDuration","ai_label":"Apollo second ability upgrade: dash buff duration (added)"},
+ {"id":"apollo-flawless-advance-m-dashbuffmodifier","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"struct:m_DashBuffModifier","label":"New modifier: dashmodifier (dash buff modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Apollo, Flawless Advance: New modifier: dashmodifier (dash buff modifier)","ai_label":"Apollo dash buff modifier (added)"},
+ {"id":"apollo-flawless-advance-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicprope","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_lunge","section_name":"Flawless Advance","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=BulletResist]","label":"Ability tooltip details: Ability info sections 1: Basic properties: BulletResist","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Apollo, Flawless Advance: Ability tooltip details: Ability info sections 1: Basic properties: BulletResist"},
+ {"id":"apollo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.6,"new":0.75,"unit":"","direction":"buff","notes":"no_notes","text":"Apollo: Bullet damage per boon 0.6 to 0.75"},
+ {"id":"celeste-shining-wonder-m-flmaxfallspeedwhilechanneling","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_flMaxFallSpeedWhileChanneling","label":"Max fall speed while channeling","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Max fall speed while channeling 35 to none","ai_label":"Celeste max fall speed while channeling (removed)"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[0]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 1: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":1631.176514,"new":1347.612915,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 1: Slope incoming 1631.1765 to 1347.6129","ai_label":"Celeste orb projectile speed curve point 1 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-2","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[0]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 1: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":1631.176514,"new":1347.612915,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 1: Slope outgoing 1631.1765 to 1347.6129","ai_label":"Celeste orb projectile speed curve point 1 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-3","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[1]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":973.188049,"new":833.966797,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Slope incoming 973.188 to 833.9668","ai_label":"Celeste orb projectile speed curve point 2 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-4","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[1]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":973.188049,"new":833.966797,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Slope outgoing 973.188 to 833.9668","ai_label":"Celeste orb projectile speed curve point 2 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-5","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[1]/y","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":637.5,"new":580,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 2: Y 637.5 to 580","ai_label":"Celeste orb projectile speed curve point 2 height"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-6","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[2]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":607.638916,"new":551.049438,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Slope incoming 607.6389 to 551.0494","ai_label":"Celeste orb projectile speed curve point 3 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-7","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[2]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":195.111099,"new":273.228516,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Slope outgoing 195.1111 to 273.2285","ai_label":"Celeste orb projectile speed curve point 3 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-8","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[2]/y","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":910.9375,"new":825,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 3: Y 910.9375 to 825","ai_label":"Celeste orb projectile speed curve point 3 height"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-9","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[3]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":195.111099,"new":273.228516,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Slope incoming 195.1111 to 273.2285","ai_label":"Celeste orb projectile speed curve point 4 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-10","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[3]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":378.002502,"new":369.909454,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Slope outgoing 378.0025 to 369.9095","ai_label":"Celeste orb projectile speed curve point 4 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-11","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[3]/x","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: X","raw_label":true,"kind":"changed","layer":"mechanic","old":0.900583,"new":0.9,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: X 0.9006 to 0.9","ai_label":"Celeste orb projectile speed curve point 4 position"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-12","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[3]/y","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":950.073547,"new":875,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 4: Y 950.0735 to 875","ai_label":"Celeste orb projectile speed curve point 4 height"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-13","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[4]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":747.005005,"new":590.00531,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Slope incoming 747.005 to 590.0053","ai_label":"Celeste orb projectile speed curve point 5 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-14","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[4]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":747.005005,"new":590.00531,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Slope outgoing 747.005 to 590.0053","ai_label":"Celeste orb projectile speed curve point 5 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-15","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[4]/y","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":1024.338257,"new":930,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 5: Y 1024.3383 to 930","ai_label":"Celeste orb projectile speed curve point 5 height"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-16","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[5]/m_flSlopeIncoming","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":502.205902,"new":596.159729,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Slope incoming 502.2059 to 596.1597","ai_label":"Celeste orb projectile speed curve point 6 incoming slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-17","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[5]/m_flSlopeOutgoing","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":502.205902,"new":596.159729,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Slope outgoing 502.2059 to 596.1597","ai_label":"Celeste orb projectile speed curve point 6 outgoing slope"},
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-projectilespeedcurve-m-spli-18","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_ProjectileSpeedCurve/m_spline/[5]/y","label":"Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":1175,"new":1100,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Projectile speed curve: M spline 6: Y 1175 to 1100","ai_label":"Celeste orb projectile speed curve point 6 height"},
+ {"id":"celeste-radiant-daggers-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":33,"unit":"s","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Cooldown 30s to 33s"},
+ {"id":"celeste-radiant-daggers-impactdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","layer":"value","old":60,"new":55,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Radiant Daggers: Impact Damage 60 to 55"},
+ {"id":"celeste-radiant-daggers-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-12,"new":-15,"old_display":"-12s","new_display":"-15s","unit":"s","direction":"buff","notes":"no_notes","text":"Celeste, Radiant Daggers T2 upgrade: -12s Cooldown to -15s Cooldown"},
+ {"id":"celeste-light-eater-1-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"old_display":"-10s","unit":"s","notes":"no_notes","text":"Celeste, Light Eater T1 upgrade no longer changes Cooldown (was -10s)"},
+ {"id":"celeste-light-eater-1-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:1:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":15,"new_display":"+15%","unit":"%","notes":"no_notes","text":"Celeste, Light Eater T1 upgrade now changes Spirit Lifesteal by +15%"},
+ {"id":"celeste-light-eater-2-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-10,"new_display":"-10s","unit":"s","notes":"no_notes","text":"Celeste, Light Eater T2 upgrade now changes Cooldown by -10s"},
+ {"id":"celeste-light-eater-2-abilitylifestealpercenthero","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"upgrade:2:AbilityLifestealPercentHero","label":"Spirit Lifesteal","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"old_display":"+15%","unit":"%","notes":"no_notes","text":"Celeste, Light Eater T2 upgrade no longer changes Spirit Lifesteal (was +15%)"},
+ {"id":"celeste-light-eater-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -10, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Celeste, Light Eater: Ability upgrades 1: Property upgrades: ability cooldown bonus -10, property name AbilityCooldown to none","ai_label":"Celeste Light Eater first upgrade: ability cooldown (removed)"},
+ {"id":"celeste-light-eater-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitylifestealpercenthe","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityLifestealPercentHero]","label":"Ability upgrades 1: Property upgrades: ability lifesteal percent hero","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 15, property name AbilityLifestealPercentHero","unit":"","notes":"no_notes","text":"Celeste, Light Eater: Ability upgrades 1: Property upgrades: ability lifesteal percent hero none to bonus 15, property name AbilityLifestealPercentHero","ai_label":"Celeste Light Eater first upgrade: hero lifesteal percent (added)"},
+ {"id":"celeste-light-eater-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 2: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -10, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Celeste, Light Eater: Ability upgrades 2: Property upgrades: ability cooldown none to bonus -10, property name AbilityCooldown","ai_label":"Celeste Light Eater second upgrade: ability cooldown (added)"},
+ {"id":"celeste-light-eater-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitylifestealpercenthe","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityLifestealPercentHero]","label":"Ability upgrades 2: Property upgrades: ability lifesteal percent hero","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 15, property name AbilityLifestealPercentHero","unit":"","notes":"no_notes","text":"Celeste, Light Eater: Ability upgrades 2: Property upgrades: ability lifesteal percent hero bonus 15, property name AbilityLifestealPercentHero to none","ai_label":"Celeste Light Eater second upgrade: hero lifesteal percent (removed)"},
+ {"id":"celeste-light-eater-m-abilitybehaviorsbits-citadel-ability-behavior-use-lag-compensation-f","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_LAG_COMPENSATION_FOR_UNIT_TARGETING","label":"Behaviour flag: use lag compensation for unit targeting","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Celeste, Light Eater: Behaviour flag: use lag compensation for unit targeting off to on"},
+ {"id":"celeste-light-eater-m-flhitconeangleextra","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"struct:m_flHitConeAngleExtra","label":"Hit cone angle extra","raw_label":true,"kind":"changed","layer":"mechanic","new":30,"unit":"","notes":"no_notes","text":"Celeste, Light Eater: Hit cone angle extra none to 30","ai_label":"Celeste Light Eater hit cone angle extra (added)"},
+ {"id":"celeste-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.4,"new":0.6,"unit":"","direction":"buff","notes":"no_notes","text":"Celeste: Bullet damage per boon 0.4 to 0.6"},
+ {"id":"celeste-weapon-aircontrolaccelpercent","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"prop:AirControlAccelPercent","label":"Air control accel percent","kind":"changed","layer":"value","old":25,"new":18,"unit":"","notes":"no_notes","text":"Celeste, Weapon: Air control accel percent 25 to 18"},
+ {"id":"celeste-weapon-m-flbulletdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":25,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Celeste, Weapon: Bullet damage 25 to 18"}
  ]
 }

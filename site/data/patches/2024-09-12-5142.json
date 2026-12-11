@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-12-5142",
  "build": 5142,
  "previous_build": 5140,
@@ -11,10 +11,45 @@
   "previous_commit": "ad10e159aafe68817816721a4059fd7bd86aaecf",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ad10e159aafe...cc12c995c0dd"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +58,52 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cd950f2c6778a21103b507feee41a1307b6262f88ca15bf5bc7eb872fe7037c1",
+  "generated": "2026-12-11T04:35:14Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c787922cbe0d2a19ff62c44e67192b57e014d9be858eb76a3cdcdf5fe78c5092",
+  "generated": "2026-12-11T04:35:15Z",
+  "headline": "Shiv: Slice and Dice dash angle threshold widened from 45 to 89, a mobility buff",
+  "summary": "This update has one hero change, to Shiv. His Slice and Dice dash angle threshold goes from 45 to 89, so the dash can take a much wider angle. A second Slice and Dice line changes ability behaviors, but the visible values shown are identical, so it has no clear effect. No game-wide changes were included.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 828,
+   "output": 688
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-slice-and-dice-dashanglethreshold","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:DashAngleThreshold","label":"Dash angle threshold","kind":"changed","old":45,"new":89,"unit":"","notes":"no_notes","text":"Shiv, Slice and Dice: Dash angle threshold 45 to 89"}
+ {"id":"shiv-slice-and-dice-dashanglethreshold","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"prop:DashAngleThreshold","label":"Dash angle threshold","kind":"changed","layer":"value","old":45,"new":89,"unit":"","notes":"no_notes","text":"Shiv, Slice and Dice: Dash angle threshold 45 to 89"},
+ {"id":"shiv-slice-and-dice-m-nabilitybehaviors","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_DONT_TRIGGER_POST_CAST_ON_CAST_COMPLETE | CITADEL_ABILITY_BEHAVIOR_MOVEMENT","new":"CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_DONT_TRIGGER_POST_CAST_ON_CAST_COMPLETE | CITADEL_ABILITY_BEHAVIOR_MOVEMENT | CITA...","unit":"","notes":"no_notes","text":"Shiv, Slice and Dice: Ability behaviors CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_DONT_TRIGGER_POST_CAST_ON_CAST_COMPLETE | CITADEL_ABILITY_BEHAVIOR_MOVEMENT to CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT | CITADEL_ABILITY_BEHAVIOR_DONT_TRIGGER_POST_CAST_ON_CAST_COMPLETE | CITADEL_ABILITY_BEHAVIOR_MOVEMENT | CITA...","ai_label":"Shiv, Slice and Dice ability behavior flags"}
  ]
 }

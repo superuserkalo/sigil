@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-07-28-6643",
  "build": 6643,
  "previous_build": 6642,
@@ -11,10 +11,53 @@
   "previous_commit": "c4dcfc34a55eb643fbe2a8104c9aa91786a19dfe",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c4dcfc34a55e...2b202629a27a"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_doorman"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "upgrade_tech_overflow": {
+   "name": "Spiritual Overflow",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spiritual-overflow",
+   "icon": "/img/items/upgrade_tech_overflow.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 2,
   "added": 0,
@@ -22,11 +65,54 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 1
+  "heroes": 1,
+  "items": 1,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b84139df00bf138b73fdd8343ec38a61e0899c2867dccb9ff2b36ebc7d0db599",
+  "generated": "2026-12-11T04:31:15Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6ede3c41d9fc4ef8cd65493fcedaf230d4cc66e2a165738e9811bec1a4dbed91",
+  "generated": "2026-12-11T04:39:59Z",
+  "headline": "Doorman's Luggage Cart flies 11% faster; Spiritual Overflow item is nerfed",
+  "summary": "The only hero-specific change is The Doorman's Luggage Cart, whose projectile speed rises from 900 to 1000, making it easier to land at range. Spiritual Overflow, an item rather than a hero, loses duration (15% to 13%) and fire rate (32% to 30%).",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 782,
+   "output": 768
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"spiritual-overflow-bonusabilitydurationpercent","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusAbilityDurationPercent","label":"Ability Duration","kind":"changed","old":15,"new":13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Ability Duration 15% to 13%"},
- {"id":"spiritual-overflow-bonusfirerate","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":32,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Fire Rate 32% to 30%"}
+ {"id":"the-doorman-luggage-cart-m-projectileinfo-m-flspeed","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"struct:m_projectileInfo/m_flSpeed","label":"M projectile info: Speed","raw_label":true,"kind":"changed","layer":"mechanic","old":900,"new":1000,"unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: M projectile info: Speed 900 to 1000","ai_label":"The Doorman luggage cart projectile speed"},
+ {"id":"spiritual-overflow-bonusabilitydurationpercent","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusAbilityDurationPercent","label":"Ability Duration","kind":"changed","layer":"value","old":15,"new":13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Ability Duration 15% to 13%"},
+ {"id":"spiritual-overflow-bonusfirerate","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":32,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spiritual Overflow: Fire Rate 32% to 30%"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-26-5202",
  "build": 5202,
  "previous_build": 5201,
@@ -11,8 +11,48 @@
   "previous_commit": "6d76cf626243c1beac8918fdfd84a234bfbd1cca",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6d76cf626243...ddb8008c4405"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +63,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d22c3c3711cb03d8466ea6bdec80dc67ced20624bdeda5b61c45aaafc13907e0",
+  "generated": "2026-12-11T04:35:12Z",
+  "headline": "Mirage: Djinn's Mark cooldown raised from 0.5s to 2.5s, a clear nerf to his main ability rhythm",
+  "summary": "This update only touches Mirage, and only his Djinn's Mark cooldown, which goes from 0.5s to 2.5s. Mark was close to spammable before, so this removes his ability to apply it repeatedly in fights and forces more deliberate timing. No Valve notes were provided for this update.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 698,
+   "output": 713
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mirage-djinn-s-mark-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.5,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Cooldown 0.5s to 2.5s"}
+ {"id":"mirage-djinn-s-mark-abilitycooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.5,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Cooldown 0.5s to 2.5s"}
  ]
 }

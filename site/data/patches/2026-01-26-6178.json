@@ -1,0 +1,85 @@
+{
+ "schema": 2,
+ "id": "2026-01-26-6178",
+ "build": 6178,
+ "previous_build": 6175,
+ "date": "2026-01-26",
+ "time": "2026-01-27T01:34:04Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ca120412f095498ff34d0574ea85d6b2eb519673",
+  "previous_commit": "7da9002fbedf86aa4af93b3f116afa0b03d61225",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7da9002fbedf...ca120412f095"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  },
+  "cosmetic_item_voting_poster": {
+   "name": "Place Poster"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "60c00369142881ef84c27fc17e297b2255f719b8a07eaa4ee060ebf3e91585b2",
+  "generated": "2026-12-11T04:32:38Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"rem-naptime-m-groundparticle","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"struct:m_GroundParticle","label":"Ground particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/familiar/familiar_naptime_cone_indicator_ground.vpcf","unit":"","text":"Rem, Naptime: Ground particle none to resource_name:particles/abilities/familiar/familiar_naptime_cone_indicator_ground.vpcf"},
+ {"id":"all-heroes-place-poster-m-eabilityactivation","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"cosmetic_item_voting_poster","section_name":"Place Poster","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_PRESS","new":"CITADEL_ABILITY_ACTIVATION_ON_BUTTON_RELEASE","unit":"","notes":"no_notes","text":"All heroes, Place Poster: Ability activation CITADEL_ABILITY_ACTIVATION_PRESS to CITADEL_ABILITY_ACTIVATION_ON_BUTTON_RELEASE","ai_label":"Place Poster: when the ability activates (press or button release)"},
+ {"id":"all-heroes-place-poster-m-abilitybehaviorsbits-citadel-ability-behavior-can-set-quick-cast","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"cosmetic_item_voting_poster","section_name":"Place Poster","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_SET_QUICK_CAST","label":"Behaviour flag: can set quick cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"All heroes, Place Poster: Behaviour flag: can set quick cast off to on"}
+ ]
+}

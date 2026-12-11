@@ -1,20 +1,59 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-18-5763",
  "build": 5763,
- "previous_build": 5757,
+ "previous_build": 5759,
  "date": "2025-08-18",
  "time": "2025-08-19T01:08:20Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "1e5abbbd945bcfc4f75b073558cbd05af5464d1b",
-  "previous_commit": "5ecd30a074ca44cac50ee00951cbeb8f2c2d36c3",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5ecd30a074ca...1e5abbbd945b"
+  "previous_commit": "19bcea035ae5f251db880dd2a45177d923e8c486",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/19bcea035ae5...1e5abbbd945b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_punkgoat"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -22,10 +61,46 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "43e778f6ab8e5681323224a80818f738bdbd0efdfd00ed8aae23ec88a7a61007",
+  "generated": "2026-12-11T04:33:32Z",
+  "headline": "Billy: bullet damage per boon trimmed from 0.18 to 0.17, a small nerf to his gun scaling",
+  "summary": "This update is a single Billy change: bullet damage per boon drops from 0.18 to 0.17, a 6% reduction. It affects only Billy and only the part of his damage that grows with boons. No other heroes or systems changed.",
+  "game_wide": "No game-wide changes in this update.",
+  "heroes": [
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 697,
+   "output": 629
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_punkgoat"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.18,"new":0.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.18 to 0.17"}
+ {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.18,"new":0.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.18 to 0.17"},
+ {"id":"the-doorman-m-strherosortname","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_strHeroSortName","label":"Hero sort name","raw_label":true,"kind":"changed","layer":"internal","new":"#hero_doorman_sort","unit":"","text":"The Doorman: Hero sort name none to #hero_doorman_sort"}
  ]
 }

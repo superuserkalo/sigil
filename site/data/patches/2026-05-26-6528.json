@@ -1,0 +1,420 @@
+{
+ "schema": 2,
+ "id": "2026-05-26-6528",
+ "build": 6528,
+ "previous_build": 6524,
+ "date": "2026-05-26",
+ "time": "2026-05-27T00:03:58Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7382370a1a86dca7b74bc4a46ca704c67fb8ca70",
+  "previous_commit": "22cf34aba8bdac4027c9a6814100ba810303addd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/22cf34aba8bd...7382370a1a86"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_imbued_duration_extender": {
+   "name": "Superior Duration",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "superior-duration",
+   "icon": "/img/items/upgrade_imbued_duration_extender.webp"
+  },
+  "upgrade_patrons_blessing": {
+   "name": "Mystic Conduit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "mystic-conduit",
+   "icon": "/img/items/upgrade_patrons_blessing.webp"
+  },
+  "upgrade_tech_overflow": {
+   "name": "Spiritual Overflow",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spiritual-overflow",
+   "icon": "/img/items/upgrade_tech_overflow.webp"
+  },
+  "upgrade_tech_range": {
+   "name": "Greater Expansion",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "greater-expansion",
+   "icon": "/img/items/upgrade_tech_range.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 84,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 11,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 38,
+  "items": 4,
+  "values": 0,
+  "mechanic": 20,
+  "internal": 64,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "229611a919fd5b1fcd339545d0915c2edfbbdf5891ffd714a194cbd76de5b7d2",
+  "generated": "2026-12-11T04:31:44Z",
+  "count": 20
+ },
+ "changes": [
+ {"id":"abrams-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Abrams: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"apollo-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Apollo: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"bebop-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Bebop: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"billy-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Billy: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"calico-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Calico: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"celeste-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Celeste: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"drifter-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Drifter: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"dynamo-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Dynamo: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"graves-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Graves: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"grey-talon-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Grey Talon: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"haze-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Haze: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"holliday-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Holliday: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"infernus-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Infernus: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"ivy-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Ivy: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"kelvin-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Kelvin: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"lady-geist-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Lady Geist: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"lash-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Lash: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"mcginnis-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"McGinnis: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"mina-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Mina: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"mirage-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Mirage: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"mo-krill-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Mo & Krill: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"paige-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Paige: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"paradox-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Paradox: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"pocket-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Pocket: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"rem-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Rem: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"seven-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Seven: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"shiv-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Shiv: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"silver-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Silver: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"sinclair-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Sinclair: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"the-doorman-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"The Doorman: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"venator-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Venator: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"victor-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Victor: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"vindicta-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Vindicta: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"viscous-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Viscous: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"vyper-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Vyper: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"warden-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Warden: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"wraith-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Wraith: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"yamato-m-mapitemdraftbucketing-upgrade-grit","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Yamato: Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"greater-expansion-m-mapabilityproperties-techradiusmultiplier-m-eapplyfilter","group":"items","entity":"upgrade_tech_range","entity_name":"Greater Expansion","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRadiusMultiplier/m_eApplyFilter","label":"Ability properties: Tech radius multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Greater Expansion: Ability properties: Tech radius multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Greater Expansion tech radius apply filter (removed)"},
+ {"id":"greater-expansion-m-mapabilityproperties-techrangemultiplier-m-eapplyfilter","group":"items","entity":"upgrade_tech_range","entity_name":"Greater Expansion","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_mapAbilityProperties/TechRangeMultiplier/m_eApplyFilter","label":"Ability properties: Tech range multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Greater Expansion: Ability properties: Tech range multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Greater Expansion tech range apply filter (removed)"},
+ {"id":"mystic-conduit-m-mapabilityproperties-techradiusmultiplier-m-eapplyfilter","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_mapAbilityProperties/TechRadiusMultiplier/m_eApplyFilter","label":"Ability properties: Tech radius multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Mystic Conduit: Ability properties: Tech radius multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Mystic Conduit tech radius apply filter (removed)"},
+ {"id":"mystic-conduit-m-mapabilityproperties-techrangemultiplier-m-eapplyfilter","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_mapAbilityProperties/TechRangeMultiplier/m_eApplyFilter","label":"Ability properties: Tech range multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Mystic Conduit: Ability properties: Tech range multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Mystic Conduit tech range apply filter (removed)"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-bonusabilitydurationpercent-m-eapplyfilter","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusAbilityDurationPercent/m_eApplyFilter","label":"Ability properties: Bonus ability duration percent: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Spiritual Overflow: Ability properties: Bonus ability duration percent: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Spiritual Overflow bonus duration apply filter (removed)"},
+ {"id":"superior-duration-m-mapabilityproperties-bonusabilitydurationpercent-m-eapplyfilter","group":"items","entity":"upgrade_imbued_duration_extender","entity_name":"Superior Duration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_mapAbilityProperties/BonusAbilityDurationPercent/m_eApplyFilter","label":"Ability properties: Bonus ability duration percent: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Superior Duration: Ability properties: Bonus ability duration percent: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Superior Duration bonus duration apply filter (removed)"},
+ {"id":"boho-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Boho (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"bomber-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Bomber (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"cadence-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Cadence (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"casting-map-object-m-parrycheckmodifier","group":"general","entity":"misc-casting_powerup_pickup","entity_name":"Casting (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Casting (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Casting map object: nearby player parry check (added)"},
+ {"id":"change-team-map-object-m-parrycheckmodifier","group":"general","entity":"misc-change_team_powerup_pickup","entity_name":"Change Team (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Change Team (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Change Team map object: nearby player parry check (added)"},
+ {"id":"druid-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Druid (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"fathom-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Fathom (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"fortuna-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Fortuna (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"generic-person-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Generic Person (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"graf-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Graf (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"gun-map-object-m-parrycheckmodifier","group":"general","entity":"misc-gun_powerup_pickup","entity_name":"Gun (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Gun (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Gun map object: nearby player parry check (added)"},
+ {"id":"gunslinger-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Gunslinger (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Hero template (all heroes inherit it): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"hero_airheart (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"hero-testhero-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"hero_testhero (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"item-pickup-rejuv-npc-m-punchpickupmodifier-m-parrycheckmodifier","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_ParryCheckModifier","label":"New modifier: check nearby player parry (punch pickup modifier: parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Item pickup rejuv (NPC): New modifier: check nearby player parry (punch pickup modifier: parry check modifier)","ai_label":"Rejuv item pickup punch: nearby player parry check (added)"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-punchpickupmodifier-m-parrycheckmodifier","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_ParryCheckModifier","label":"New modifier: check nearby player parry (punch pickup modifier: parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Item pickup rejuv herotest (NPC): New modifier: check nearby player parry (punch pickup modifier: parry check modifier)","ai_label":"Rejuv item pickup punch (hero test): nearby player parry check (added)"},
+ {"id":"items-not-in-the-shop-timeless-emblem-m-mapabilityproperties-bonusabilitydurationpercent-m","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_timeless_emblem","section_name":"Timeless Emblem","stat":"struct:m_mapAbilityProperties/BonusAbilityDurationPercent/m_eApplyFilter","label":"Ability properties: Bonus ability duration percent: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Items not in the shop: Ability properties: Bonus ability duration percent: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Off-shop items and Timeless Emblem: duration filter (removed)"},
+ {"id":"items-not-in-the-shop-timeless-emblem-m-mapabilityproperties-techradiusmultiplier-m-eapply","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_timeless_emblem","section_name":"Timeless Emblem","stat":"struct:m_mapAbilityProperties/TechRadiusMultiplier/m_eApplyFilter","label":"Ability properties: Tech radius multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Items not in the shop: Ability properties: Tech radius multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Off-shop items and Timeless Emblem: tech radius filter (removed)"},
+ {"id":"items-not-in-the-shop-timeless-emblem-m-mapabilityproperties-techrangemultiplier-m-eapplyf","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_timeless_emblem","section_name":"Timeless Emblem","stat":"struct:m_mapAbilityProperties/TechRangeMultiplier/m_eApplyFilter","label":"Ability properties: Tech range multiplier: Apply filter","raw_label":true,"kind":"changed","layer":"mechanic","old":"EApplyFilter_OnlyIfNonImbued","unit":"","notes":"no_notes","text":"Items not in the shop: Ability properties: Tech range multiplier: Apply filter EApplyFilter_OnlyIfNonImbued to none","ai_label":"Off-shop items and Timeless Emblem: tech range filter (removed)"},
+ {"id":"kali-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Kali (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"movement-map-object-m-parrycheckmodifier","group":"general","entity":"misc-movement_powerup_pickup","entity_name":"Movement (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Movement (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Movement map object: nearby player parry check (added)"},
+ {"id":"neutral-sinners-sacrifice-npc-m-vecintrinsicmodifiers-modifier-check-nearby-player-parry","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_vecIntrinsicModifiers/[=modifier_check_nearby_player_parry]","label":"New modifier: check nearby player parry (intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): New modifier: check nearby player parry (intrinsic modifiers)","ai_label":"Neutral sinners sacrifice NPC: nearby player parry check (added)"},
+ {"id":"npc-neutral-sinners-sacrifice-hideout-npc-m-vecintrinsicmodifiers-modifier-check-nearby-pl","group":"general","entity":"npc_units-npc_neutral_sinners_sacrifice_hideout","entity_name":"Npc neutral sinners sacrifice hideout (NPC)","section":"base","section_name":"","stat":"struct:m_vecIntrinsicModifiers/[=modifier_check_nearby_player_parry]","label":"New modifier: check nearby player parry (intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc neutral sinners sacrifice hideout (NPC): New modifier: check nearby player parry (intrinsic modifiers)","ai_label":"Neutral sinners sacrifice hideout NPC: nearby player parry check (added)"},
+ {"id":"opera-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Opera (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"punchable-powerup-base-map-object-m-parrycheckmodifier","group":"general","entity":"misc-citadel_punchable_powerup_base","entity_name":"Punchable powerup base (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Punchable powerup base (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Punchable powerup base map object: nearby player parry check (added)"},
+ {"id":"raven-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Raven (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"refresh-map-object-m-parrycheckmodifier","group":"general","entity":"misc-refresh_powerup_pickup","entity_name":"Refresh (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Refresh (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Refresh map object: nearby player parry check (added)"},
+ {"id":"rutger-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Rutger (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"shield-guy-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Shield Guy (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"skyrunner-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Skyrunner (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"survival-map-object-m-parrycheckmodifier","group":"general","entity":"misc-survival_powerup_pickup","entity_name":"Survival (map object)","section":"base","section_name":"","stat":"struct:m_ParryCheckModifier","label":"New modifier: check nearby player parry (parry check modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Survival (map object): New modifier: check nearby player parry (parry check modifier)","ai_label":"Survival map object: nearby player parry check (added)"},
+ {"id":"swan-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Swan (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"targetdummy-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"TargetDummy (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"the-boss-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"The Boss (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"thumper-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Thumper (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"tokamak-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Tokamak (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"trapper-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Trapper (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"vandal-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Vandal (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"},
+ {"id":"wrecker-in-development-m-mapitemdraftbucketing-upgrade-grit","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_grit","label":"Item draft bucketing: Upgrade grit","raw_label":true,"kind":"changed","layer":"internal","new":"weight 1.0, bucket Normal","unit":"","text":"Wrecker (in development): Item draft bucketing: Upgrade grit none to weight 1.0, bucket Normal"}
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-10-02-6742",
+ "build": 6742,
+ "previous_build": 6739,
+ "date": "2026-10-02",
+ "time": "2026-10-02T22:39:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e180c06bed109fd30b6d77d763ae8e8fa9b8b7bc",
+  "previous_commit": "229b970759937a99de0dca7f5f7bf812fbd62cc6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/229b97075993...e180c06bed10"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_digger_entertunnel": {
+   "name": "Digging..."
+  },
+  "ability_ratking_entertunnel": {
+   "name": "Squeezing In..."
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6d3e6668b44581c8bd4b00478efc9c02d5044a49c0a9300bf653b25501ababf6",
+  "generated": "2026-12-11T04:31:06Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"other-abilities-digging-m-mapabilityproperties-abilitychanneltime-m-subclassscalefunction","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_digger_entertunnel","section_name":"Digging...","stat":"struct:m_mapAbilityProperties/AbilityChannelTime/m_subclassScaleFunction/m_bFunctionDisabled","label":"Ability properties: Ability channel time: M subclass scale function: Function disabled","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Other abilities: Ability properties: Ability channel time: M subclass scale function: Function disabled none to yes","ai_label":"Channel time scaling function disabled for subclass"},
+ {"id":"other-abilities-squeezing-in-m-mapabilityproperties-abilitychanneltime-m-subclassscalefunc","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_ratking_entertunnel","section_name":"Squeezing In...","stat":"struct:m_mapAbilityProperties/AbilityChannelTime/m_subclassScaleFunction/m_bFunctionDisabled","label":"Ability properties: Ability channel time: M subclass scale function: Function disabled","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Other abilities: Ability properties: Ability channel time: M subclass scale function: Function disabled none to yes","ai_label":"Channel time scaling function disabled for subclass"}
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "schema": 2,
+ "id": "2026-02-10-6280",
+ "build": 6280,
+ "previous_build": 6279,
+ "date": "2026-02-10",
+ "time": "2026-02-10T23:28:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8193724e7a6eef4fe4ab77a76ebe4ba3d2568276",
+  "previous_commit": "ee2a80cd97807e340b4ba7ea3dc61f56b0030b6b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ee2a80cd9780...8193724e7a6e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ee42e5beb1d883c81e576156596400fdce6c799c96575c4a1247b4007e4a48c2",
+  "generated": "2026-12-11T04:32:25Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"celeste-shining-wonder-m-mapabilityproperties-damage-m-subclassscalefunction-m-flstreetbra","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_mapAbilityProperties/Damage/m_subclassScaleFunction/m_flStreetBrawlStatScale","label":"Ability properties: Damage: M subclass scale function: Street brawl stat scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.44,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Ability properties: Damage: M subclass scale function: Street brawl stat scale 0.44 to none","ai_label":"Celeste damage stat scaling in Street Brawl (removed)"},
+ {"id":"celeste-shining-wonder-m-mapabilityproperties-damage-m-strstreetbrawlvalue","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_mapAbilityProperties/Damage/m_strStreetBrawlValue","label":"Ability properties: Damage: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Ability properties: Damage: Street brawl value 80 to none","ai_label":"Celeste base damage value in Street Brawl (removed)"},
+ {"id":"celeste-shining-wonder-m-vecabilityupgrades-1-m-vecpropertyupgrades-damage-m-strstreetbraw","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=Damage]/m_strStreetBrawlBonus","label":"Ability upgrades 2: Property upgrades: damage: Street brawl bonus","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Ability upgrades 2: Property upgrades: damage: Street brawl bonus 35 to none","ai_label":"Celeste second upgrade damage bonus in Street Brawl (removed)"}
+ ]
+}

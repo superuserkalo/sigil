@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-06-03-6542",
  "build": 6542,
  "previous_build": 6541,
@@ -11,8 +11,56 @@
   "previous_commit": "4cac0536588724addc77d7a43cfa57596b58f01d",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4cac05365887...58cbbc2429e0"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_fencer",
+   "hero_nano"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  }
+ },
  "counts": {
   "changes": 3,
   "buffs": 0,
@@ -23,11 +71,56 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 3,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3282ce2b7e287db72ad8752f46c1ead44ceef5fa14b785c5aad42ec582eb8768",
+  "generated": "2026-12-11T04:31:34Z",
+  "headline": "Apollo and Calico take melee vulnerability in place of melee resist, Apollo's far more than Calico's",
+  "summary": "This update only touches Apollo and Calico, and both changes are defensive: melee resist values flip from positive to negative on Riposte and Gloom Bombs. Read literally, both heroes take extra melee damage during those abilities, a clear nerf to Apollo's parry-and-punish fights and a minor one for Calico. The sign flip is large enough that it should be confirmed in the source files before being treated as intended.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Riposte melee resist flips from 22% to -22%, upgraded 30% to -30%: takes extra melee damage while active. Verify sign."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Gloom Bombs upgraded melee resist flips from 5% to -5%: a minor added melee vulnerability, rarely decisive."
+   }
+  ],
+  "tokens": {
+   "input": 777,
+   "output": 1376
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_fencer",
+   "hero_nano"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","old":22,"new":-22,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist 22% to -22%"},
- {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":30,"new":-30,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist (upgrade 2) 30% to -30%"},
- {"id":"calico-gloom-bombs-2-meleeresistreduction","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"kind":"changed","old":5,"new":-5,"unit":"%","notes":"no_notes","text":"Calico, Gloom Bombs: Melee Resist (upgrade 2) 5% to -5%"}
+ {"id":"apollo-riposte-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:MeleeResistReduction","label":"Melee Resist","kind":"changed","layer":"value","old":22,"new":-22,"unit":"%","notes":"no_notes","text":"Apollo, Riposte: Melee Resist 22% to -22%"},
+ {"id":"apollo-riposte-2-meleeresistreduction","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"new":-30,"old_display":"+30%","new_display":"-30%","unit":"%","notes":"no_notes","text":"Apollo, Riposte T2 upgrade: +30% Melee Resist to -30% Melee Resist"},
+ {"id":"calico-gloom-bombs-2-meleeresistreduction","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:MeleeResistReduction","label":"Melee Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":-5,"old_display":"+5%","new_display":"-5%","unit":"%","notes":"no_notes","text":"Calico, Gloom Bombs T2 upgrade: +5% Melee Resist to -5% Melee Resist"}
  ]
 }

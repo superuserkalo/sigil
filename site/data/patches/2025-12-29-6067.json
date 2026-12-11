@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "id": "2025-12-29-6067",
+ "build": 6067,
+ "previous_build": 6065,
+ "date": "2025-12-29",
+ "time": "2025-12-30T07:35:19Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f005c687a4359e2d74d29d903d3f8a6acf516629",
+  "previous_commit": "925b7de502b793ea8794b2c19741566187ad53b3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/925b7de502b7...f005c687a435"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  }
+ },
+ "abilities": {
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "63ab4a8c451a490cf3b3359c6fe2f4265881dacf9e9ae283fa90a5b08a1f98e5",
+  "generated": "2026-12-11T04:32:51Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"grey-talon-rain-of-arrows-m-mapabilityproperties-evasionpercent-m-eprovidedpropertytype","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_mapAbilityProperties/EvasionPercent/m_eProvidedPropertyType","label":"Ability properties: Evasion percent: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_VALUE_BULLET_EVASION","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Ability properties: Evasion percent: Provided property type none to MODIFIER_VALUE_BULLET_EVASION","ai_label":"Rain of Arrows evasion: provided property type"},
+ {"id":"grey-talon-rain-of-arrows-m-mapabilityproperties-evasionpercent-m-estatsusageflags","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_mapAbilityProperties/EvasionPercent/m_eStatsUsageFlags","label":"Ability properties: Evasion percent: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"ConditionallyApplied","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: Ability properties: Evasion percent: Stats usage flags none to ConditionallyApplied","ai_label":"Rain of Arrows evasion: stats usage flags"}
+ ]
+}

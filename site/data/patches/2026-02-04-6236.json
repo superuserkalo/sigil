@@ -1,70 +1,661 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-04-6236",
  "build": 6236,
- "previous_build": 6229,
+ "previous_build": 6232,
  "date": "2026-02-04",
  "time": "2026-02-05T04:44:16Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "d100b0266835cedd187c4958dd078f93e74aadfd",
-  "previous_commit": "c40c7c107dc6ac0d38ac911e4fa0531b41328024",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c40c7c107dc6...d100b0266835"
+  "previous_commit": "4a0dbf9d52931e260cabd7e1e3b2ec6748cdefb5",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4a0dbf9d5293...d100b0266835"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_necro"
+  ],
+  "nerfed": [
+   "hero_bebop",
+   "hero_werewolf"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_priest",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_warden",
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_crushing_fists": {
+   "name": "Crushing Fists",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crushing-fists",
+   "icon": "/img/items/upgrade_crushing_fists.webp"
+  },
+  "upgrade_express_shot": {
+   "name": "Express Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "express-shot",
+   "icon": "/img/items/upgrade_express_shot.webp"
+  },
+  "upgrade_fury_trance": {
+   "name": "Fury Trance",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "fury-trance",
+   "icon": "/img/items/upgrade_fury_trance.webp"
+  },
+  "upgrade_glass_cannon": {
+   "name": "Glass Cannon",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "glass-cannon",
+   "icon": "/img/items/upgrade_glass_cannon.webp"
+  },
+  "upgrade_improved_bullet_armor": {
+   "name": "Bullet Resilience",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "bullet-resilience",
+   "icon": "/img/items/upgrade_improved_bullet_armor.webp"
+  },
+  "upgrade_magic_burst": {
+   "name": "Mystic Burst",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "mystic-burst",
+   "icon": "/img/items/upgrade_magic_burst.webp"
+  },
+  "upgrade_magic_shock": {
+   "name": "Tankbuster",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "tankbuster",
+   "icon": "/img/items/upgrade_magic_shock.webp"
+  },
+  "upgrade_patrons_blessing": {
+   "name": "Mystic Conduit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "mystic-conduit",
+   "icon": "/img/items/upgrade_patrons_blessing.webp"
+  },
+  "upgrade_rechargingbullets": {
+   "name": "Recharging Rush",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "recharging-rush",
+   "icon": "/img/items/upgrade_rechargingbullets.webp"
+  },
+  "upgrade_reduce_debuff_duration": {
+   "name": "Dispel Magic",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "dispel-magic",
+   "icon": "/img/items/upgrade_reduce_debuff_duration.webp"
+  },
+  "upgrade_tech_bleed": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb"
+  },
+  "upgrade_tech_purge": {
+   "name": "Spirit Resilience",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "spirit-resilience",
+   "icon": "/img/items/upgrade_tech_purge.webp"
+  },
+  "upgrade_weapon_backstabber": {
+   "name": "Backstabber",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "backstabber",
+   "icon": "/img/items/upgrade_weapon_backstabber.webp"
+  }
+ },
+ "abilities": {
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_werewolf_frenzy": {
+   "name": "Go For The Throat",
+   "icon": "/img/abilities/ability_werewolf_frenzy.webp"
+  },
+  "ability_werewolf_kickflip": {
+   "name": "Boot Kick",
+   "hero": "hero_werewolf",
+   "slot": 2,
+   "icon": "/img/abilities/ability_werewolf_kickflip.webp"
+  },
+  "ability_werewolf_netshot": {
+   "name": "Entangling Bola",
+   "hero": "hero_werewolf",
+   "slot": 3,
+   "icon": "/img/abilities/ability_werewolf_netshot.webp"
+  },
+  "ability_werewolf_transformation": {
+   "name": "Lycan Curse",
+   "hero": "hero_werewolf",
+   "slot": 4,
+   "icon": "/img/abilities/ability_werewolf_transformation.webp"
+  },
+  "ability_werewolf_unloadgun": {
+   "name": "Slam Fire",
+   "hero": "hero_werewolf",
+   "slot": 1,
+   "icon": "/img/abilities/ability_werewolf_unloadgun.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "citadel_weapon_necro_set": {
+   "name": "Weapon",
+   "hero": "hero_necro",
+   "icon": "/img/abilities/citadel_weapon_necro_set.webp"
+  },
+  "citadel_weapon_werewolf_claws": {
+   "name": "Lycan Claws",
+   "icon": "/img/abilities/citadel_weapon_werewolf_claws.webp"
+  },
+  "citadel_weapon_werewolf_rifle": {
+   "name": "Weapon",
+   "hero": "hero_werewolf",
+   "icon": "/img/abilities/citadel_weapon_werewolf_rifle.webp"
+  }
+ },
  "counts": {
-  "changes": 40,
-  "buffs": 9,
-  "nerfs": 13,
-  "added": 0,
+  "changes": 132,
+  "buffs": 11,
+  "nerfs": 16,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 3,
-  "items": 5
+  "heroes": 27,
+  "items": 13,
+  "values": 45,
+  "mechanic": 68,
+  "internal": 19,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "090ca96a79bf295cfc969de4ca976285a6fa664c2daa8d92fdfe1721f29686c2",
+  "generated": "2026-12-11T04:32:37Z",
+  "headline": "Bebop and Silver nerfed, Graves buffed; Lycan Curse takes the biggest cut",
+  "summary": "This update is a net nerf for Bebop and Silver, with Silver's Lycan Curse taking the heaviest cut. Graves is the clear winner, gaining a much larger Borrowed Decree aura and a new slow for a slightly longer cooldown. McGinnis only has a Street Brawl-only value change.",
+  "game_wide": "Lifestrike Gauntlets' item draft weight drops from 2.2 to 1.8 across heroes, making that item less likely to be offered, while the item and proc tweaks are not tied to any one hero.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Sticky Bomb gets a longer fuse and duration, but a smaller radius, lower kill window and reduced spirit scaling. Net weaker bomb."
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only a Street Brawl ability duration value was added (8). No effect on standard matches."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 4574,
+   "output": 2580
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_necro",
+   "hero_priest",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_warden",
+   "hero_werewolf",
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b20c4ab1b6635cfc4b0130febdfdd802809a595b40709914599aa6b7bba66cd8",
+  "generated": "2026-12-11T04:32:42Z",
+  "count": 68
  },
  "changes": [
- {"id":"bebop-sticky-bomb-abilityduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":3,"new":3.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Duration 3s to 3.5s"},
- {"id":"bebop-sticky-bomb-fusetime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:FuseTime","label":"Fuse Time","kind":"changed","old":3,"new":3.5,"unit":"s","notes":"no_notes","text":"Bebop, Sticky Bomb: Fuse Time 3s to 3.5s"},
- {"id":"bebop-sticky-bomb-killcheckwindow","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:KillCheckWindow","label":"Kill check window","kind":"changed","old":12,"new":10,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Kill check window 12 to 10"},
- {"id":"bebop-sticky-bomb-radius","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Radius","label":"Radius","kind":"changed","old":12,"new":10,"unit":"m","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Radius 12m to 10m"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","old":0.002,"new":0.0015,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.002 to 0.0015"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","old":0.012,"new":0.01,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.012 to 0.01"},
- {"id":"bebop-exploding-uppercut-3-missinghpheal","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:3:MissingHPHeal","label":"Missing HP Heal","tier":3,"kind":"changed","old":20,"new":17,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Exploding Uppercut: Missing HP Heal (upgrade 3) 20% to 17%"},
- {"id":"graves-borrowed-decree-auraradius","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:AuraRadius","label":"Aura Radius","kind":"changed","old":5,"new":8,"unit":"m","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Aura Radius 5m to 8m"},
- {"id":"graves-borrowed-decree-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":110,"new":120,"unit":"s","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Cooldown 110s to 120s"},
- {"id":"graves-borrowed-decree-damageslowduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:DamageSlowDuration","label":"Damage slow duration","kind":"changed","new":0.5,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Damage slow duration none to 0.5"},
- {"id":"graves-borrowed-decree-damageslowpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:DamageSlowPercent","label":"Damage slow percent","kind":"changed","new":20,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Damage slow percent none to 20"},
- {"id":"graves-jar-of-dead-targetsearchinitialdelaymax","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialDelayMax","label":"Target search initial delay max","kind":"changed","new":0.2,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial delay max none to 0.2"},
- {"id":"graves-jar-of-dead-targetsearchinitialdelaymin","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialDelayMin","label":"Target search initial delay min","kind":"changed","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial delay min none to 0.15"},
- {"id":"graves-jar-of-dead-targetsearchinitialstagger","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialStagger","label":"Target search initial stagger","kind":"changed","new":0.125,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial stagger none to 0.125"},
- {"id":"graves-emaxmovespeed","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":6.6,"new":7,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Graves: Move speed 6.6m/s to 7m/s"},
- {"id":"graves-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","old":700,"new":629,"unit":"","notes":"no_notes","text":"Graves, Weapon: Falloff end range 700 to 629"},
- {"id":"silver-boot-kick-3-bonusdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"upgrade:3:BonusDamage","label":"Bonus Damage","tier":3,"kind":"changed","new":80,"unit":"","notes":"no_notes","text":"Silver, Boot Kick: Bonus Damage (upgrade 3) none to 80"},
- {"id":"silver-entangling-bola-3-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","new":-5,"unit":"s","notes":"no_notes","text":"Silver, Entangling Bola: Cooldown (upgrade 3) none to -5s"},
- {"id":"silver-lycan-curse-bonushealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":350,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Bonus Health 350 to 100"},
- {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":35,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Cooldown 22s to 35s"},
- {"id":"silver-lycan-curse-headshotresist","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:HeadshotResist","label":"Headshot resist","kind":"changed","old":-35,"new":-20,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Headshot resist -35 to -20"},
- {"id":"silver-lycan-curse-maxrage-elevelupboons","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"scale:MaxRage:ELevelUpBoons","label":"Max rage scaling with e level up boons","kind":"changed","old":7.5,"new":11,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Max rage scaling with e level up boons 7.5 to 11"},
- {"id":"silver-lycan-curse-bonusmovespeed","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","old":3,"new":2,"unit":"m","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Move Speed 3m to 2m"},
- {"id":"silver-slam-fire-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":22,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire: Cooldown 20s to 22s"},
- {"id":"silver-slam-fire-1-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-4,"unit":"s","notes":"no_notes","text":"Silver, Slam Fire: Cooldown (upgrade 1) -4s to none"},
- {"id":"silver-slam-fire-1-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:1:BaseAttackDamagePercent","label":"Weapon Damage","tier":1,"kind":"changed","new":15,"unit":"%","notes":"no_notes","text":"Silver, Slam Fire: Weapon Damage (upgrade 1) none to 15%"},
- {"id":"silver-slam-fire-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","new":-7,"unit":"s","notes":"no_notes","text":"Silver, Slam Fire: Cooldown (upgrade 2) none to -7s"},
- {"id":"silver-slam-fire-2-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:BaseAttackDamagePercent","label":"Weapon Damage","tier":2,"kind":"changed","old":30,"unit":"%","notes":"no_notes","text":"Silver, Slam Fire: Weapon Damage (upgrade 2) 30% to none"},
- {"id":"silver-slam-fire-3-bonuscurrenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:3:BonusCurrentHealthDamagePercentage","label":"Bonus Current Health as Damage","tier":3,"kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire: Bonus Current Health as Damage (upgrade 3) 10% to 8%"},
- {"id":"silver-ebasehealthregen","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2,"new":2.5,"unit":"/s","direction":"buff","notes":"no_notes","text":"Silver: Health regen 2/s to 2.5/s"},
- {"id":"silver-weapon-m-iclipsize","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Weapon: Ammo 5 to 6"},
- {"id":"silver-weapon-m-flshootmovespeedpercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flShootMoveSpeedPercent","label":"Move speed while shooting","kind":"changed","old":1,"new":0.75,"unit":"x","direction":"nerf","notes":"no_notes","text":"Silver, Weapon: Move speed while shooting 1x to 0.75x"},
- {"id":"silver-weapon-m-flcycletime","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","old":1,"new":0.9,"unit":"s","direction":"buff","notes":"no_notes","text":"Silver, Weapon: Time between shots 1s to 0.9s"},
- {"id":"bullet-resilience-bulletresistbelowthreshold","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BulletResistBelowThreshold","label":"Bullet resist below threshold","kind":"changed","old":30,"new":22,"unit":"","notes":"no_notes","text":"Bullet Resilience: Bullet resist below threshold 30 to 22"},
- {"id":"bullet-resilience-healththreshold","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:HealthThreshold","label":"Health threshold","kind":"changed","old":35,"new":40,"unit":"","notes":"no_notes","text":"Bullet Resilience: Health threshold 35 to 40"},
- {"id":"dispel-magic-techresist","group":"items","entity":"upgrade_reduce_debuff_duration","entity_name":"Dispel Magic","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":14,"new":16,"unit":"%","direction":"buff","notes":"no_notes","text":"Dispel Magic: Spirit Resist 14% to 16%"},
- {"id":"fury-trance-activebonusfirerate","group":"items","entity":"upgrade_fury_trance","entity_name":"Fury Trance","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:ActiveBonusFireRate","label":"Fire Rate","kind":"changed","old":35,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Fury Trance: Fire Rate 35% to 30%"},
- {"id":"mystic-reverb-imbueabilitylifesteal","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:ImbueAbilityLifesteal","label":"Imbued Lifesteal","kind":"changed","old":30,"new":27,"unit":"%","direction":"nerf","notes":"no_notes","text":"Mystic Reverb: Imbued Lifesteal 30% to 27%"},
- {"id":"spirit-resilience-healththreshold","group":"items","entity":"upgrade_tech_purge","entity_name":"Spirit Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:HealthThreshold","label":"Health threshold","kind":"changed","old":35,"new":40,"unit":"","notes":"no_notes","text":"Spirit Resilience: Health threshold 35 to 40"},
- {"id":"spirit-resilience-techresistbelowthreshold","group":"items","entity":"upgrade_tech_purge","entity_name":"Spirit Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechResistBelowThreshold","label":"Tech resist below threshold","kind":"changed","old":30,"new":22,"unit":"","notes":"no_notes","text":"Spirit Resilience: Tech resist below threshold 30 to 22"}
+ {"id":"bebop-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Bebop: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Bebop)"},
+ {"id":"bebop-sticky-bomb-abilityduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":3,"new":3.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Duration 3s to 3.5s"},
+ {"id":"bebop-sticky-bomb-fusetime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:FuseTime","label":"Fuse Time","kind":"changed","layer":"value","old":3,"new":3.5,"unit":"s","notes":"no_notes","text":"Bebop, Sticky Bomb: Fuse Time 3s to 3.5s"},
+ {"id":"bebop-sticky-bomb-killcheckwindow","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:KillCheckWindow","label":"Kill check window","kind":"changed","layer":"value","old":12,"new":10,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Kill check window 12 to 10"},
+ {"id":"bebop-sticky-bomb-radius","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":12,"new":10,"unit":"m","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Radius 12m to 10m"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","old":0.002,"new":0.0015,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.002 to 0.0015"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","old":0.012,"new":0.01,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.012 to 0.01"},
+ {"id":"bebop-exploding-uppercut-3-missinghpheal","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:3:MissingHPHeal","label":"Missing HP Heal","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":17,"old_display":"+20%","new_display":"+17%","unit":"%","direction":"nerf","notes":"no_notes","text":"Bebop, Exploding Uppercut T3 upgrade: +20% Missing HP Heal to +17% Missing HP Heal"},
+ {"id":"celeste-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Celeste: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Celeste)"},
+ {"id":"dynamo-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Dynamo: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Dynamo)"},
+ {"id":"graves-borrowed-decree-auraradius","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:AuraRadius","label":"Aura Radius","kind":"changed","layer":"value","old":5,"new":8,"unit":"m","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Aura Radius 5m to 8m"},
+ {"id":"graves-borrowed-decree-abilitycooldown","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":110,"new":120,"unit":"s","direction":"nerf","notes":"no_notes","text":"Graves, Borrowed Decree: Cooldown 110s to 120s"},
+ {"id":"graves-borrowed-decree-damageslowduration","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:DamageSlowDuration","label":"Damage slow duration","kind":"changed","layer":"value","new":0.5,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Damage slow duration none to 0.5"},
+ {"id":"graves-borrowed-decree-damageslowpercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:DamageSlowPercent","label":"Damage slow percent","kind":"changed","layer":"value","new":20,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Damage slow percent none to 20"},
+ {"id":"graves-jar-of-dead-targetsearchinitialdelaymax","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialDelayMax","label":"Target search initial delay max","kind":"changed","layer":"value","new":0.2,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial delay max none to 0.2"},
+ {"id":"graves-jar-of-dead-targetsearchinitialdelaymin","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialDelayMin","label":"Target search initial delay min","kind":"changed","layer":"value","new":0.15,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial delay min none to 0.15"},
+ {"id":"graves-jar-of-dead-targetsearchinitialstagger","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:TargetSearchInitialStagger","label":"Target search initial stagger","kind":"changed","layer":"value","new":0.125,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target search initial stagger none to 0.125"},
+ {"id":"graves-emaxmovespeed","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":6.6,"new":7,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Graves: Move speed 6.6m/s to 7m/s"},
+ {"id":"graves-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Graves: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Graves)"},
+ {"id":"graves-weapon-m-fldamagefalloffendrange","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffEndRange","label":"Falloff end range","kind":"changed","layer":"value","old":700,"new":629,"unit":"","notes":"no_notes","text":"Graves, Weapon: Falloff end range 700 to 629"},
+ {"id":"haze-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Haze: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Haze)"},
+ {"id":"holliday-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Holliday: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Holliday)"},
+ {"id":"infernus-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Infernus: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Infernus)"},
+ {"id":"ivy-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Ivy: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Ivy)"},
+ {"id":"kelvin-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Kelvin: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Kelvin)"},
+ {"id":"lady-geist-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Lady Geist: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Lady Geist)"},
+ {"id":"lash-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Lash: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Lash)"},
+ {"id":"mcginnis-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"McGinnis: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (McGinnis)"},
+ {"id":"mcginnis-heavy-barrage-m-mapabilityproperties-abilityduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"struct:m_mapAbilityProperties/AbilityDuration/m_strStreetBrawlValue","label":"Ability properties: Ability duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":8,"unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Ability properties: Ability duration: Street brawl value none to 8","ai_label":"Heavy Barrage duration in Street Brawl mode"},
+ {"id":"mirage-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Mirage: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Mirage)"},
+ {"id":"mo-krill-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Mo & Krill: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Mo & Krill)"},
+ {"id":"paige-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Paige: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Paige)"},
+ {"id":"paradox-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Paradox: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Paradox)"},
+ {"id":"pocket-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Pocket: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Pocket)"},
+ {"id":"rem-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Rem: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Rem)"},
+ {"id":"seven-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Seven: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Seven)"},
+ {"id":"shiv-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Shiv: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Shiv)"},
+ {"id":"silver-boot-kick-3-bonusdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"upgrade:3:BonusDamage","label":"Bonus Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":80,"new_display":"+80","unit":"","notes":"no_notes","text":"Silver, Boot Kick T3 upgrade now changes Bonus Damage by +80"},
+ {"id":"silver-boot-kick-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_kickflip","section_name":"Boot Kick","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusDamage]","label":"Ability upgrades 3: Property upgrades: bonus damage","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 80, property name BonusDamage","unit":"","notes":"no_notes","text":"Silver, Boot Kick: Ability upgrades 3: Property upgrades: bonus damage none to bonus 80, property name BonusDamage","ai_label":"Silver Boot Kick bonus damage upgrade"},
+ {"id":"silver-entangling-bola-3-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-5,"new_display":"-5s","unit":"s","notes":"no_notes","text":"Silver, Entangling Bola T3 upgrade now changes Cooldown by -5s"},
+ {"id":"silver-entangling-bola-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 3: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -5, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Silver, Entangling Bola: Ability upgrades 3: Property upgrades: ability cooldown none to bonus -5, property name AbilityCooldown","ai_label":"Silver Entangling Bola cooldown upgrade"},
+ {"id":"silver-entangling-bola-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-strabilityprop","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_strAbilityPropertyUpgradeRequired","label":"Ability tooltip details: Ability info sections 1: Ability property upgrade required","raw_label":true,"kind":"changed","layer":"internal","new":"","unit":"","text":"Silver, Entangling Bola: Ability tooltip details: Ability info sections 1: Ability property upgrade required none to "},
+ {"id":"silver-entangling-bola-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproper","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties","label":"Ability tooltip details: Ability info sections 1: Basic properties","raw_label":true,"kind":"changed","layer":"internal","new":"","unit":"","text":"Silver, Entangling Bola: Ability tooltip details: Ability info sections 1: Basic properties none to "},
+ {"id":"silver-lycan-curse-bonushealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":350,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Bonus Health 350 to 100"},
+ {"id":"silver-lycan-curse-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":22,"new":35,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Cooldown 22s to 35s"},
+ {"id":"silver-lycan-curse-headshotresist","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:HeadshotResist","label":"Headshot resist","kind":"changed","layer":"value","old":-35,"new":-20,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Headshot resist -35 to -20"},
+ {"id":"silver-lycan-curse-maxrage-elevelupboons","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"scale:MaxRage:ELevelUpBoons","label":"Max rage scaling with level up boons","kind":"changed","layer":"value","old":7.5,"new":11,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Lycan Curse: Max rage scaling with level up boons 7.5 to 11"},
+ {"id":"silver-lycan-curse-bonusmovespeed","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_transformation","section_name":"Lycan Curse","stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":3,"new":2,"unit":"m","direction":"nerf","notes":"no_notes","text":"Silver, Lycan Curse: Move Speed 3m to 2m"},
+ {"id":"silver-slam-fire-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":20,"new":22,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire: Cooldown 20s to 22s"},
+ {"id":"silver-slam-fire-1-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-4,"old_display":"-4s","unit":"s","notes":"no_notes","text":"Silver, Slam Fire T1 upgrade no longer changes Cooldown (was -4s)"},
+ {"id":"silver-slam-fire-1-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:1:BaseAttackDamagePercent","label":"Weapon Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":15,"new_display":"+15%","unit":"%","notes":"no_notes","text":"Silver, Slam Fire T1 upgrade now changes Weapon Damage by +15%"},
+ {"id":"silver-slam-fire-2-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-7,"new_display":"-7s","unit":"s","notes":"no_notes","text":"Silver, Slam Fire T2 upgrade now changes Cooldown by -7s"},
+ {"id":"silver-slam-fire-2-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:2:BaseAttackDamagePercent","label":"Weapon Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"old_display":"+30%","unit":"%","notes":"no_notes","text":"Silver, Slam Fire T2 upgrade no longer changes Weapon Damage (was +30%)"},
+ {"id":"silver-slam-fire-3-bonuscurrenthealthdamagepercentage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"upgrade:3:BonusCurrentHealthDamagePercentage","label":"Bonus Current Health as Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"new":8,"old_display":"+10%","new_display":"+8%","unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Slam Fire T3 upgrade: +10% Bonus Current Health as Damage to +8% Bonus Current Health as Damage"},
+ {"id":"silver-slam-fire-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -4, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Silver, Slam Fire: Ability upgrades 1: Property upgrades: ability cooldown bonus -4, property name AbilityCooldown to none","ai_label":"Slam Fire cooldown upgrade 1 (removed)"},
+ {"id":"silver-slam-fire-m-vecabilityupgrades-0-m-vecpropertyupgrades-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=BaseAttackDamagePercent]","label":"Ability upgrades 1: Property upgrades: base attack damage percent","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 15, property name BaseAttackDamagePercent","unit":"","notes":"no_notes","text":"Silver, Slam Fire: Ability upgrades 1: Property upgrades: base attack damage percent none to bonus 15, property name BaseAttackDamagePercent","ai_label":"Slam Fire base attack damage percent upgrade 1"},
+ {"id":"silver-slam-fire-m-vecabilityupgrades-1-m-vecpropertyupgrades-abilitycooldown","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 2: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -7, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Silver, Slam Fire: Ability upgrades 2: Property upgrades: ability cooldown none to bonus -7, property name AbilityCooldown","ai_label":"Slam Fire cooldown upgrade 2"},
+ {"id":"silver-slam-fire-m-vecabilityupgrades-1-m-vecpropertyupgrades-baseattackdamagepercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_unloadgun","section_name":"Slam Fire","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BaseAttackDamagePercent]","label":"Ability upgrades 2: Property upgrades: base attack damage percent","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 30, property name BaseAttackDamagePercent","unit":"","notes":"no_notes","text":"Silver, Slam Fire: Ability upgrades 2: Property upgrades: base attack damage percent bonus 30, property name BaseAttackDamagePercent to none","ai_label":"Slam Fire base attack damage percent upgrade 2 (removed)"},
+ {"id":"silver-ebasehealthregen","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2,"new":2.5,"unit":"/s","direction":"buff","notes":"no_notes","text":"Silver: Health regen 2/s to 2.5/s"},
+ {"id":"silver-weapon-m-iclipsize","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_iClipSize","label":"Ammo","kind":"changed","layer":"value","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Silver, Weapon: Ammo 5 to 6"},
+ {"id":"silver-weapon-m-flshootmovespeedpercent","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flShootMoveSpeedPercent","label":"Move speed while shooting","kind":"changed","layer":"value","old":100,"new":75,"unit":"%","direction":"nerf","notes":"no_notes","text":"Silver, Weapon: Move speed while shooting 100% to 75%"},
+ {"id":"silver-weapon-m-flcycletime","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","layer":"value","old":1,"new":0.9,"unit":"s","direction":"buff","notes":"no_notes","text":"Silver, Weapon: Time between shots 1s to 0.9s"},
+ {"id":"sinclair-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Sinclair: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Sinclair)"},
+ {"id":"the-doorman-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"The Doorman: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (The Doorman)"},
+ {"id":"venator-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Venator: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Venator)"},
+ {"id":"victor-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Victor: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Victor)"},
+ {"id":"warden-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Warden: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Warden)"},
+ {"id":"wraith-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","notes":"no_notes","text":"Wraith: Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Wraith)"},
+ {"id":"backstabber-m-autointrinsicmodifiers-modifier-backstabber-watcher-m-procnotificationmodifi","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_backstabber_watcher]/m_ProcNotificationModifier/m_nAttributes","label":"Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Backstabber: Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Backstabber proc notification purge protection (removed)"},
+ {"id":"backstabber-m-autointrinsicmodifiers-modifier-backstabber-watcher-m-procnotificationmodifi-3","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_backstabber_watcher]/m_ProcNotificationModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_weapon_backstabber","unit":"","text":"Backstabber: Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Hud message text #upgrade_weapon_backstabber to none"},
+ {"id":"backstabber-m-autointrinsicmodifiers-modifier-backstabber-watcher-m-procnotificationmodifi-2","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_backstabber_watcher]/m_ProcNotificationModifier/m_bIsHidden","label":"Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Backstabber: Auto intrinsic modifiers: backstabber watcher: Proc notification modifier: Is hidden yes to none"},
+ {"id":"bullet-resilience-bulletresistbelowthreshold","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:BulletResistBelowThreshold","label":"Bullet resist below threshold","kind":"changed","layer":"value","old":30,"new":22,"unit":"","notes":"no_notes","text":"Bullet Resilience: Bullet resist below threshold 30 to 22"},
+ {"id":"bullet-resilience-healththreshold","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:HealthThreshold","label":"Health threshold","kind":"changed","layer":"value","old":35,"new":40,"unit":"","notes":"no_notes","text":"Bullet Resilience: Health threshold 35 to 40"},
+ {"id":"crushing-fists-m-autointrinsicmodifiers-modifier-crushing-fists-watcher-m-stackingdebuffmo","group":"items","entity":"upgrade_crushing_fists","entity_name":"Crushing Fists","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_crushing_fists_watcher]/m_StackingDebuffModifier/m_ProcNotificationModifier/m_nAttributes","label":"Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Crushing Fists: Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Crushing Fists debuff proc notification purge protection (removed)"},
+ {"id":"crushing-fists-m-autointrinsicmodifiers-modifier-crushing-fists-watcher-m-stackingdebuffmo-2","group":"items","entity":"upgrade_crushing_fists","entity_name":"Crushing Fists","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_crushing_fists_watcher]/m_StackingDebuffModifier/m_ProcNotificationModifier/m_bIsHidden","label":"Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Crushing Fists: Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Is hidden yes to none"},
+ {"id":"crushing-fists-m-autointrinsicmodifiers-modifier-crushing-fists-watcher-m-stackingdebuffmo-3","group":"items","entity":"upgrade_crushing_fists","entity_name":"Crushing Fists","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_crushing_fists_watcher]/m_StackingDebuffModifier/m_ProcNotificationModifier/m_strParticleEffect","label":"Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","unit":"","text":"Crushing Fists: Auto intrinsic modifiers: crushing fists watcher: Stacking debuff modifier: Proc notification modifier: Particle effect resource_name: to none"},
+ {"id":"dispel-magic-techresist","group":"items","entity":"upgrade_reduce_debuff_duration","entity_name":"Dispel Magic","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":14,"new":16,"unit":"%","direction":"buff","notes":"no_notes","text":"Dispel Magic: Spirit Resist 14% to 16%"},
+ {"id":"express-shot-m-procnotificationmodifier-m-nattributes","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_ProcNotificationModifier/m_nAttributes","label":"Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Express Shot: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Express Shot proc notification purge protection (removed)"},
+ {"id":"express-shot-m-procnotificationmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_ProcNotificationModifier/m_strHudMessageText","label":"Proc notification modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_express_shot","unit":"","text":"Express Shot: Proc notification modifier: Hud message text #upgrade_express_shot to none"},
+ {"id":"express-shot-m-procnotificationmodifier-m-bishidden","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_ProcNotificationModifier/m_bIsHidden","label":"Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Express Shot: Proc notification modifier: Is hidden yes to none"},
+ {"id":"fury-trance-activebonusfirerate","group":"items","entity":"upgrade_fury_trance","entity_name":"Fury Trance","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:ActiveBonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":35,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Fury Trance: Fire Rate 35% to 30%"},
+ {"id":"glass-cannon-m-procnotificationmodifier-m-nattributes","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_ProcNotificationModifier/m_nAttributes","label":"Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Glass Cannon: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Glass Cannon proc notification purge protection (removed)"},
+ {"id":"glass-cannon-m-procnotificationmodifier-m-bishidden","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_ProcNotificationModifier/m_bIsHidden","label":"Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Glass Cannon: Proc notification modifier: Is hidden yes to none"},
+ {"id":"mystic-burst-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier","group":"items","entity":"upgrade_magic_burst","entity_name":"Mystic Burst","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_nAttributes","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Mystic Burst: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Mystic Burst proc notification purge protection (removed)"},
+ {"id":"mystic-burst-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier-3","group":"items","entity":"upgrade_magic_burst","entity_name":"Mystic Burst","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_magic_burst","unit":"","text":"Mystic Burst: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Hud message text #upgrade_magic_burst to none"},
+ {"id":"mystic-burst-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier-2","group":"items","entity":"upgrade_magic_burst","entity_name":"Mystic Burst","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_bIsHidden","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Mystic Burst: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Is hidden yes to none"},
+ {"id":"mystic-conduit-m-autointrinsicmodifiers-modifier-patrons-blessing-proc-watcher-m-damagetra","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_patrons_blessing_proc_watcher]/m_DamageTracker/m_ProcNotificationModifier/m_nAttributes","label":"Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Mystic Conduit: Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Mystic Conduit proc notification purge protection (removed)"},
+ {"id":"mystic-conduit-m-autointrinsicmodifiers-modifier-patrons-blessing-proc-watcher-m-damagetra-3","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_patrons_blessing_proc_watcher]/m_DamageTracker/m_ProcNotificationModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_patrons_blessing","unit":"","text":"Mystic Conduit: Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Hud message text #upgrade_patrons_blessing to none"},
+ {"id":"mystic-conduit-m-autointrinsicmodifiers-modifier-patrons-blessing-proc-watcher-m-damagetra-2","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_patrons_blessing_proc_watcher]/m_DamageTracker/m_ProcNotificationModifier/m_bIsHidden","label":"Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Mystic Conduit: Auto intrinsic modifiers: patrons blessing proc watcher: Damage tracker: Proc notification modifier: Is hidden yes to none"},
+ {"id":"mystic-reverb-imbueabilitylifesteal","group":"items","entity":"upgrade_tech_bleed","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:ImbueAbilityLifesteal","label":"Imbued Lifesteal","kind":"changed","layer":"value","old":30,"new":27,"unit":"%","direction":"nerf","notes":"no_notes","text":"Mystic Reverb: Imbued Lifesteal 30% to 27%"},
+ {"id":"recharging-rush-m-procnotificationmodifier","group":"items","entity":"upgrade_rechargingbullets","entity_name":"Recharging Rush","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_ProcNotificationModifier","label":"New modifier: notification (proc notification modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Recharging Rush: New modifier: notification (proc notification modifier)","ai_label":"Recharging Rush proc notification modifier (new)"},
+ {"id":"spirit-resilience-healththreshold","group":"items","entity":"upgrade_tech_purge","entity_name":"Spirit Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:HealthThreshold","label":"Health threshold","kind":"changed","layer":"value","old":35,"new":40,"unit":"","notes":"no_notes","text":"Spirit Resilience: Health threshold 35 to 40"},
+ {"id":"spirit-resilience-techresistbelowthreshold","group":"items","entity":"upgrade_tech_purge","entity_name":"Spirit Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechResistBelowThreshold","label":"Tech resist below threshold","kind":"changed","layer":"value","old":30,"new":22,"unit":"","notes":"no_notes","text":"Spirit Resilience: Tech resist below threshold 30 to 22"},
+ {"id":"tankbuster-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier-m","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_nAttributes","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Tankbuster: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Attributes MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to none","ai_label":"Tankbuster proc notification purge protection (removed)"},
+ {"id":"tankbuster-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier-m-3","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_magic_shock","unit":"","text":"Tankbuster: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Hud message text #upgrade_magic_shock to none"},
+ {"id":"tankbuster-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-procnotificationmodifier-m-2","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_ProcNotificationModifier/m_bIsHidden","label":"Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"unit":"","text":"Tankbuster: Auto intrinsic modifiers: tech burst proc: Proc notification modifier: Is hidden yes to none"},
+ {"id":"boho-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Boho (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Boho, in development)"},
+ {"id":"bomber-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Bomber (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Bomber, in development)"},
+ {"id":"cadence-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Cadence (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Cadence, in development)"},
+ {"id":"dropped-necro-pickup-map-object-m-flpickupradius-m-flbase","group":"general","entity":"misc-dropped_necro_pickup","entity_name":"Dropped necro pickup (map object)","section":"base","section_name":"","stat":"struct:m_flPickupRadius/m_flBase","label":"Pickup radius: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":400,"new":708,"unit":"","trend":"up","notes":"no_notes","text":"Dropped necro pickup (map object): Pickup radius: Base 400 to 708","ai_label":"Pickup radius of dropped necro pickup (map object)"},
+ {"id":"dropped-necro-pickup-map-object-m-outlinecolor-0","group":"general","entity":"misc-dropped_necro_pickup","entity_name":"Dropped necro pickup (map object)","section":"base","section_name":"","stat":"struct:m_OutlineColor/[0]","label":"Outline color 1","raw_label":true,"kind":"changed","layer":"internal","old":112,"new":193,"unit":"","trend":"up","text":"Dropped necro pickup (map object): Outline color 1 112 to 193"},
+ {"id":"dropped-necro-pickup-map-object-m-outlinecolor-1","group":"general","entity":"misc-dropped_necro_pickup","entity_name":"Dropped necro pickup (map object)","section":"base","section_name":"","stat":"struct:m_OutlineColor/[1]","label":"Outline color 2","raw_label":true,"kind":"changed","layer":"internal","old":248,"new":245,"unit":"","trend":"down","text":"Dropped necro pickup (map object): Outline color 2 248 to 245"},
+ {"id":"dropped-necro-pickup-map-object-m-outlinecolor-2","group":"general","entity":"misc-dropped_necro_pickup","entity_name":"Dropped necro pickup (map object)","section":"base","section_name":"","stat":"struct:m_OutlineColor/[2]","label":"Outline color 3","raw_label":true,"kind":"changed","layer":"internal","old":193,"new":81,"unit":"","trend":"down","text":"Dropped necro pickup (map object): Outline color 3 193 to 81"},
+ {"id":"druid-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Druid (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Druid, in development)"},
+ {"id":"fathom-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Fathom (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Fathom, in development)"},
+ {"id":"fortuna-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Fortuna (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Fortuna, in development)"},
+ {"id":"generic-person-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Generic Person (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Generic Person, in development)"},
+ {"id":"graf-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Graf (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Graf, in development)"},
+ {"id":"gunslinger-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Gunslinger (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Gunslinger, in development)"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Hero template (all heroes inherit it): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (hero template, all heroes inherit)"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"hero_airheart (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Airheart, in development)"},
+ {"id":"kali-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Kali (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Kali, in development)"},
+ {"id":"npc-familiar-helper-npc-m-boutlinewhenvisible","group":"general","entity":"npc_units-npc_familiar_helper","entity_name":"Npc familiar helper (NPC)","section":"base","section_name":"","stat":"struct:m_bOutlineWhenVisible","label":"Outline when visible","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Npc familiar helper (NPC): Outline when visible yes to no"},
+ {"id":"npc-necro-skele-npc-m-damageslowmodifier","group":"general","entity":"npc_units-npc_necro_skele","entity_name":"Npc necro skele (NPC)","section":"base","section_name":"","stat":"struct:m_DamageSlowModifier","label":"New modifier: damageslow (damage slow modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc necro skele (NPC): New modifier: damageslow (damage slow modifier)","ai_label":"Necro skeleton damage slow modifier (new)"},
+ {"id":"opera-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Opera (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Opera, in development)"},
+ {"id":"other-abilities-go-for-the-throat-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_werewolf_frenzy","section_name":"Go For The Throat","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":5,"new":6.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Other abilities: Cooldown 5s to 6.5s"},
+ {"id":"other-abilities-go-for-the-throat-missinghealthdamagepercentage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_werewolf_frenzy","section_name":"Go For The Throat","stat":"prop:MissingHealthDamagePercentage","label":"Missing health damage percentage","kind":"changed","layer":"value","old":8,"new":6,"unit":"%","direction":"nerf","notes":"no_notes","text":"Other abilities: Missing health damage percentage 8% to 6%"},
+ {"id":"other-abilities-go-for-the-throat-3-missinghealthdamagepercentage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_werewolf_frenzy","section_name":"Go For The Throat","stat":"upgrade:3:MissingHealthDamagePercentage","label":"Missing health damage percentage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":4,"old_display":"+5%","new_display":"+4%","unit":"%","direction":"nerf","notes":"no_notes","text":"Other abilities T3 upgrade: +5% Missing health damage percentage to +4% Missing health damage percentage"},
+ {"id":"other-abilities-lycan-claws-abilitycastrange","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_werewolf_claws","section_name":"Lycan Claws","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":5.5,"new":6,"unit":"m","direction":"buff","notes":"no_notes","text":"Other abilities: Cast Range 5.5m to 6m"},
+ {"id":"other-abilities-lycan-claws-m-flshootmovespeedpercent","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_werewolf_claws","section_name":"Lycan Claws","stat":"weapon:m_flShootMoveSpeedPercent","label":"Move speed while shooting","kind":"changed","layer":"value","old":75,"new":100,"unit":"%","direction":"buff","notes":"no_notes","text":"Other abilities: Move speed while shooting 75% to 100%"},
+ {"id":"raven-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Raven (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Raven, in development)"},
+ {"id":"rutger-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Rutger (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Rutger, in development)"},
+ {"id":"shield-guy-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Shield Guy (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Shield Guy, in development)"},
+ {"id":"skyrunner-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Skyrunner (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Skyrunner, in development)"},
+ {"id":"swan-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Swan (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Swan, in development)"},
+ {"id":"targetdummy-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"TargetDummy (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (TargetDummy, in development)"},
+ {"id":"the-boss-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"The Boss (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (The Boss, in development)"},
+ {"id":"thumper-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Thumper (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Thumper, in development)"},
+ {"id":"tokamak-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Tokamak (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Tokamak, in development)"},
+ {"id":"trapper-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Trapper (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Trapper, in development)"},
+ {"id":"vandal-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Vandal (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Vandal, in development)"},
+ {"id":"wrecker-in-development-m-mapitemdraftweights-upgrade-lifestrike-gauntlets","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights/upgrade_lifestrike_gauntlets","label":"Item draft weights: Upgrade lifestrike gauntlets","raw_label":true,"kind":"changed","layer":"mechanic","old":2.2,"new":1.8,"unit":"","trend":"down","notes":"no_notes","text":"Wrecker (in development): Item draft weights: Upgrade lifestrike gauntlets 2.2 to 1.8","ai_label":"Draft weight: Upgrade Lifestrike Gauntlets (Wrecker, in development)"}
  ]
 }

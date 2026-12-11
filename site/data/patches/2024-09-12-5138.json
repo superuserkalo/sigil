@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-12-5138",
  "build": 5138,
  "previous_build": 5136,
@@ -11,21 +11,139 @@
   "previous_commit": "3d4e51faa9e5e7afb45eaf4aa2d01466c0f0f709",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/3d4e51faa9e5...08f8dbe9b075"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_hornet"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "upgrade_headshot_booster": {
+   "name": "Headshot Booster",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "headshot-booster",
+   "icon": "/img/items/upgrade_headshot_booster.webp"
+  },
+  "upgrade_high_velocity_mag": {
+   "name": "High-Velocity Mag",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "high-velocity-mag",
+   "icon": "/img/items/upgrade_high_velocity_mag.webp"
+  },
+  "upgrade_long_range": {
+   "name": "Long Range",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "long-range",
+   "icon": "/img/items/upgrade_long_range.webp"
+  },
+  "upgrade_sharpshooter": {
+   "name": "Sharpshooter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "sharpshooter",
+   "icon": "/img/items/upgrade_sharpshooter.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hornet_sting": {
+   "name": "Crow Familiar",
+   "hero": "hero_hornet",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hornet_sting.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 10,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 3,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 4,
+  "values": 1,
+  "mechanic": 9,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "67c96539020945aea578c72d4b8ade3c084ec356ad0e7a0e603a8eb9f0058e26",
+  "generated": "2026-12-11T04:35:17Z",
+  "count": 9
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "e1b802a82fdd01f5010d191f8708fb38f2b764986063c01cbe6fda8635387a72",
+  "generated": "2026-12-11T04:35:20Z",
+  "headline": "Vindicta's Crow Familiar flips to -6% bullet resist reduction, and four weapon items shift bullet shield",
+  "summary": "The main hero change is Vindicta's Crow Familiar, where bullet resist reduction moves from 6% to -6%. That removes the enemy bullet resist debuff and makes it a penalty, so Vindicta's team loses ground in fights where the familiar is active. The weapon item edits rewire bullet shield regeneration: Long Range loses it, Sharpshooter gains it, and Headshot Booster and High-Velocity Mag lose one flag without a visible value change.",
+  "game_wide": "No game-wide changes; the item edits move bullet shield regeneration between weapon items, and their net effect cannot be judged from the numbers given.",
+  "heroes": [
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1268,
+   "output": 1510
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"vindicta-crow-familiar-bulletresistreduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:BulletResistReduction","label":"Bullet Resist Reduction","kind":"changed","old":6,"new":-6,"unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar: Bullet Resist Reduction 6% to -6%"}
+ {"id":"vindicta-crow-familiar-bulletresistreduction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:BulletResistReduction","label":"Bullet Resist Reduction","kind":"changed","layer":"value","old":6,"new":-6,"unit":"%","notes":"no_notes","text":"Vindicta, Crow Familiar: Bullet Resist Reduction 6% to -6%"},
+ {"id":"headshot-booster-m-mapabilityproperties-bulletshieldmaxhealth-m-usageflags","group":"items","entity":"upgrade_headshot_booster","entity_name":"Headshot Booster","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_mapAbilityProperties/BulletShieldMaxHealth/m_UsageFlags","label":"Ability properties: Bullet shield max health: Usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"APUsageFlag_ModifierIntrinsic","unit":"","notes":"no_notes","text":"Headshot Booster: Ability properties: Bullet shield max health: Usage flags APUsageFlag_ModifierIntrinsic to none","ai_label":"Headshot Booster bullet shield max health: intrinsic usage flag (removed)"},
+ {"id":"headshot-booster-m-autointrinsicmodifiers-modifier-regenerating-bullet-shield-m-vecautoreg","group":"items","entity":"upgrade_headshot_booster","entity_name":"Headshot Booster","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_regenerating_bullet_shield]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BulletShieldMaxHealth]","label":"Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name: BulletShieldMaxHealth","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Headshot Booster: Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name: BulletShieldMaxHealth","ai_label":"Headshot Booster: bullet shield max health linked to regen shield"},
+ {"id":"high-velocity-mag-m-mapabilityproperties-bulletshieldmaxhealth-m-usageflags","group":"items","entity":"upgrade_high_velocity_mag","entity_name":"High-Velocity Mag","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_mapAbilityProperties/BulletShieldMaxHealth/m_UsageFlags","label":"Ability properties: Bullet shield max health: Usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"APUsageFlag_ModifierIntrinsic","unit":"","notes":"no_notes","text":"High-Velocity Mag: Ability properties: Bullet shield max health: Usage flags APUsageFlag_ModifierIntrinsic to none","ai_label":"High-Velocity Mag bullet shield max health: intrinsic usage flag (removed)"},
+ {"id":"high-velocity-mag-m-autointrinsicmodifiers-modifier-regenerating-bullet-shield-m-vecautore","group":"items","entity":"upgrade_high_velocity_mag","entity_name":"High-Velocity Mag","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_regenerating_bullet_shield]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BulletShieldMaxHealth]","label":"Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name: BulletShieldMaxHealth","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"High-Velocity Mag: Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name: BulletShieldMaxHealth","ai_label":"High-Velocity Mag: bullet shield max health linked to regen shield"},
+ {"id":"long-range-m-mapabilityproperties-bulletshieldmaxhealth-m-usageflags","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_mapAbilityProperties/BulletShieldMaxHealth/m_UsageFlags","label":"Ability properties: Bullet shield max health: Usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"APUsageFlag_ModifierIntrinsic","unit":"","notes":"no_notes","text":"Long Range: Ability properties: Bullet shield max health: Usage flags APUsageFlag_ModifierIntrinsic to none","ai_label":"Long Range bullet shield max health: intrinsic usage flag (removed)"},
+ {"id":"long-range-m-autointrinsicmodifiers-modifier-regenerating-bullet-shield-m-vecautoregisterm","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_regenerating_bullet_shield]/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"BulletShieldMaxHealth","unit":"","notes":"no_notes","text":"Long Range: Auto intrinsic modifiers: regenerating bullet shield: Auto register modifier value from ability property name BulletShieldMaxHealth to none","ai_label":"Long Range: bullet shield max health link to regen shield (removed)"},
+ {"id":"sharpshooter-m-mapabilityproperties-bulletshieldmaxhealth-m-usageflags","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_mapAbilityProperties/BulletShieldMaxHealth/m_UsageFlags","label":"Ability properties: Bullet shield max health: Usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"APUsageFlag_ModifierIntrinsic","unit":"","notes":"no_notes","text":"Sharpshooter: Ability properties: Bullet shield max health: Usage flags APUsageFlag_ModifierIntrinsic to none","ai_label":"Sharpshooter bullet shield max health: intrinsic usage flag (removed)"},
+ {"id":"sharpshooter-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifierval","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BulletShieldMaxHealth]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BulletShieldMaxHealth","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Sharpshooter: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BulletShieldMaxHealth","ai_label":"Sharpshooter: bullet shield max health linked to intrinsic base"},
+ {"id":"sharpshooter-m-autointrinsicmodifiers-modifier-regenerating-bullet-shield","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_regenerating_bullet_shield]","label":"New modifier: regenerating bullet shield (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Sharpshooter: New modifier: regenerating bullet shield (auto intrinsic modifiers)","ai_label":"Sharpshooter: regenerating bullet shield intrinsic modifier"}
  ]
 }

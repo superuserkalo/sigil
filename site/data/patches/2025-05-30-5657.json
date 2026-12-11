@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-30-5657",
  "build": 5657,
  "previous_build": 5655,
@@ -11,23 +11,135 @@
   "previous_commit": "51289ba11c597e795defe5d3a5adcfc6351aff63",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/51289ba11c59...43dd438d75ab"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "ability_crackshot": {
+   "name": "Crackshot",
+   "hero": "hero_astro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_crackshot.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "mirage_teleport": {
+   "name": "Traveler",
+   "hero": "hero_mirage",
+   "slot": 4,
+   "icon": "/img/abilities/mirage_teleport.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 5,
   "buffs": 0,
   "nerfs": 3,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 3,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "000acfeac96acfbb96c379d9addcf179e5308b70c26e439fae8e68fe8cd3ec72",
+  "generated": "2026-12-11T04:40:44Z",
+  "headline": "Holliday and Mirage nerfed: Holliday's damage cut on two abilities, Mirage's Djinn's Mark window shortened",
+  "summary": "This update weakens three upgrade-two effects, with no changes to base stats. Holliday loses damage on both Crackshot and Powder Keg, and Mirage's Djinn's Mark multiplier lasts shorter. Every listed change reduces the strength of an upgraded ability.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Crackshot damage 85 to 60 (-29%) and Powder Keg explosion 100 to 80 (-20%) both hit her upgraded damage output hard."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Djinn's Mark multiplier duration 4s to 2.5s (-38%) shortens the window where his damage boost applies, cutting burst follow-up."
+   }
+  ],
+  "tokens": {
+   "input": 787,
+   "output": 850
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_mirage"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"holliday-crackshot-2-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":85,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Crackshot: Damage (upgrade 2) 85 to 60"},
- {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":100,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 100 to 80"},
- {"id":"mirage-djinn-s-mark-2-victimstackduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:2:VictimStackDuration","label":"Multiplier Duration","tier":2,"kind":"changed","old":4,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark: Multiplier Duration (upgrade 2) 4s to 2.5s"}
+ {"id":"holliday-crackshot-2-damage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":85,"new":60,"old_display":"+85","new_display":"+60","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Crackshot T2 upgrade: +85 Damage to +60 Damage"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":100,"new":80,"old_display":"+100","new_display":"+80","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg T2 upgrade: +100 Explosion Damage to +80 Explosion Damage"},
+ {"id":"mirage-djinn-s-mark-2-victimstackduration","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"upgrade:2:VictimStackDuration","label":"Multiplier Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"new":2.5,"old_display":"+4s","new_display":"+2.5s","unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Djinn's Mark T2 upgrade: +4s Multiplier Duration to +2.5s Multiplier Duration"},
+ {"id":"mirage-traveler-m-dummycameramodifier","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_DummyCameraModifier","label":"New modifier: non player camera (dummy camera modifier)","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Mirage, Traveler: New modifier: non player camera (dummy camera modifier)"},
+ {"id":"mirage-traveler-m-cameramodifier","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_CameraModifier","label":"Removed modifier: mirage traveler camera (camera modifier)","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mirage, Traveler: Removed modifier: mirage traveler camera (camera modifier)"}
  ]
 }

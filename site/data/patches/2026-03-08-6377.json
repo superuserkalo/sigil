@@ -1,20 +1,81 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-08-6377",
  "build": 6377,
- "previous_build": 6373,
+ "previous_build": 6374,
  "date": "2026-03-08",
  "time": "2026-03-09T02:59:35Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e92e5f3aa6aeeb92ace6934dcda9430d0b10d64a",
-  "previous_commit": "66e0d43e171797259cf0eb303da9c4da3f36fab5",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/66e0d43e1717...e92e5f3aa6ae"
+  "previous_commit": "b50830a04d8708bf116b7f4fe55a9e056d945190",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b50830a04d87...e92e5f3aa6ae"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_lash",
+   "hero_nano",
+   "hero_viscous"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "citadel_ability_lash_ultimate": {
+   "name": "Death Slam",
+   "hero": "hero_lash",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_lash_ultimate.webp"
+  },
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
+  "changes": 7,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -22,12 +83,78 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 3,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "608cba8e76e575a9f757a10d8a847b7732e8b90cc38fba0681019d184ffe0d45",
+  "generated": "2026-12-11T04:32:05Z",
+  "count": 4
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7149df9e468ed5b52721387780e6d9c1ac877d0774476038929d59a0c2d8dd4b",
+  "generated": "2026-12-11T04:32:09Z",
+  "headline": "Viscous Puddle Punch damage halved; Calico and Lash lose damage and distance on key abilities",
+  "summary": "This update is a set of nerfs with no buffs. Viscous's Puddle Punch base damage is halved from 60 to 30, the largest change in the patch. Calico loses the damage upgrade on Gloom Bombs, and Lash loses the throw distance on Death Slam.",
+  "game_wide": "The data contains no game-wide changes, so every effect here is specific to Viscous, Calico and Lash.",
+  "heroes": [
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Gloom Bombs loses its damage upgrade (15 bonus removed), trimming the ability's burst damage."
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Death Slam loses its throw distance (8.4 and 5.6 Street Brawl values) and the distance upgrade, shortening the slam's reach."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Puddle Punch base damage halved from 60 to 30, plus a -30 damage upgrade. This cuts his main damage source sharply."
+   }
+  ],
+  "tokens": {
+   "input": 967,
+   "output": 1829
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_viscous"
+  ],
+  "adjusted": [
+   "hero_lash",
+   "hero_nano"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"calico-gloom-bombs-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":15,"unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Damage (upgrade 2) 15 to none"},
- {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","new":-30,"unit":"","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) none to -30"},
- {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"kind":"changed","old":60,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) 60 to 30"}
+ {"id":"calico-gloom-bombs-2-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"old_display":"+15","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs T2 upgrade no longer changes Damage (was +15)"},
+ {"id":"calico-gloom-bombs-m-vecabilityupgrades-1-m-vecpropertyupgrades-damage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=Damage]","label":"Ability upgrades 2: Property upgrades: damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 15, property name Damage","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Ability upgrades 2: Property upgrades: damage bonus 15, property name Damage to none","ai_label":"Calico Gloom Bombs damage upgrade (removed)"},
+ {"id":"lash-death-slam-m-mapabilityproperties-throwdistance-m-strstreetbrawlvalue","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_mapAbilityProperties/ThrowDistance/m_strStreetBrawlValue","label":"Ability properties: Throw distance: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":8.4,"unit":"","notes":"no_notes","text":"Lash, Death Slam: Ability properties: Throw distance: Street brawl value 8.4 to none","ai_label":"Lash Death Slam throw distance street brawl value (removed)"},
+ {"id":"lash-death-slam-m-vecabilityupgrades-0-m-vecpropertyupgrades-throwdistance-m-strstreetbraw","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=ThrowDistance]/m_strStreetBrawlBonus","label":"Ability upgrades 1: Property upgrades: throw distance: Street brawl bonus","raw_label":true,"kind":"changed","layer":"mechanic","old":5.6,"unit":"","notes":"no_notes","text":"Lash, Death Slam: Ability upgrades 1: Property upgrades: throw distance: Street brawl bonus 5.6 to none","ai_label":"Lash Death Slam throw distance street brawl upgrade bonus (removed)"},
+ {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-30,"new_display":"-30","unit":"","notes":"no_notes","text":"Viscous, Puddle Punch T3 upgrade now changes Damage by -30"},
+ {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":30,"old_display":"+60","new_display":"+30","unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch T3 upgrade: +60 Damage to +30 Damage"},
+ {"id":"viscous-puddle-punch-m-vecabilityupgrades-2-m-vecpropertyupgrades-5","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[5]","label":"Ability upgrades 3: Property upgrades 6","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -30.0, property name Damage","unit":"","notes":"no_notes","text":"Viscous, Puddle Punch: Ability upgrades 3: Property upgrades 6 none to bonus -30.0, property name Damage","ai_label":"Viscous Puddle Punch damage upgrade (added)"}
  ]
 }

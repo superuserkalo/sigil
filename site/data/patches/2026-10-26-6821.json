@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2026-10-26-6821",
+ "build": 6821,
+ "previous_build": 6819,
+ "date": "2026-10-26",
+ "time": "2026-10-26T20:03:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d251cf9d9a796061c90f58724230b7e17b97121b",
+  "previous_commit": "17462b250a0ca80e7f80102f2c83cc3eecff5f12",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/17462b250a0c...d251cf9d9a79"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  }
+ },
+ "abilities": {
+  "ability_nurse_fear": {
+   "name": "Lurking Terrors",
+   "hero": "hero_nurse",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nurse_fear.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"nurse-harrow-lurking-terrors-m-debuffmodifier-m-strfearappliednpcsound","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"ability_nurse_fear","section_name":"Lurking Terrors","stat":"struct:m_DebuffModifier/m_strFearAppliedNPCSound","label":"Debuff modifier: Fear applied npc sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Nurse.Fear.Debuff.Start.NPC","unit":"","text":"Nurse Harrow, Lurking Terrors: Debuff modifier: Fear applied npc sound none to soundevent:Nurse.Fear.Debuff.Start.NPC"}
+ ]
+}

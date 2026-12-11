@@ -1,0 +1,72 @@
+{
+ "schema": 2,
+ "id": "2024-11-08-5352",
+ "build": 5352,
+ "previous_build": 5351,
+ "date": "2024-11-08",
+ "time": "2024-11-09T00:02:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4e491a76f7e48b59c1581f010ae37d23ae137aa9",
+  "previous_commit": "c8d88ad8a034f88fd803c7f68e91335c9d767f5d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c8d88ad8a034...4e491a76f7e4"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_trapper_webwall": {
+   "name": "Silktrap",
+   "slot": 2,
+   "icon": "/img/abilities/ability_trapper_webwall.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2e0317fab7517f8a4528b65da1e665f4beb63156393d8ad507014e2caa6aae71",
+  "generated": "2026-12-11T04:34:37Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"heroes-in-development-silktrap-m-projectileinfo-m-nbehaviors","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_projectileInfo/m_nBehaviors","label":"M projectile info: Behaviors","raw_label":true,"kind":"changed","layer":"mechanic","new":"PBF_DetonateOnLifetimeExpire","unit":"","notes":"no_notes","text":"Heroes in development: M projectile info: Behaviors none to PBF_DetonateOnLifetimeExpire","ai_label":"Silktrap projectile behaviors"}
+ ]
+}

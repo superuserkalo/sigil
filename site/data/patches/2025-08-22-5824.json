@@ -1,18 +1,46 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-22-5824",
  "build": 5824,
- "previous_build": 5818,
+ "previous_build": 5822,
  "date": "2025-08-22",
  "time": "2025-08-23T01:00:50Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "360a77ee3816c5257afaec68156b9feb33facc61",
-  "previous_commit": "76a4810547135f866c2e9ff7f8752210568b9834",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/76a481054713...360a77ee3816"
+  "previous_commit": "4c5911af0f3b75bd3bedf130e9259bb830fd28af",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4c5911af0f3b...360a77ee3816"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bookworm"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 1,
@@ -23,9 +51,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "843dc87f89359f13c3abf4e376eb4ccc36331323fda0170d7173b0db873692c3",
+  "generated": "2026-12-11T04:33:25Z",
+  "headline": "Paige gets a large sprint speed increase, from 2 to 4, making her much faster off the mark",
+  "summary": "This update changes one hero: Paige's base sprint speed goes from 2 to 4. No other heroes or game-wide values are touched, and Valve's notes add no further context. The change is a clear buff to her movement.",
+  "game_wide": "This update has no game-wide changes.",
+  "heroes": [
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 690,
+   "output": 565
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bookworm"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paige-esprintspeed","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2,"new":4,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Paige: Sprint speed 2m/s to 4m/s"}
+ {"id":"paige-esprintspeed","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":2,"new":4,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Paige: Sprint speed 2m/s to 4m/s"}
  ]
 }

@@ -1,0 +1,103 @@
+{
+ "schema": 2,
+ "id": "2024-11-24-5399",
+ "build": 5399,
+ "previous_build": 5398,
+ "date": "2024-11-24",
+ "time": "2024-11-25T04:14:36Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9547d0dd1c1331be6b5b35d3f336e8913f3f47ee",
+  "previous_commit": "796d71e0060a6d2789377010f9f8ff5b9774c3e3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/796d71e0060a...9547d0dd1c13"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_trapper_poisonjar": {
+   "name": "Bottled Phantasmicide",
+   "slot": 1,
+   "icon": "/img/abilities/ability_trapper_poisonjar.webp"
+  },
+  "ability_trapper_spidershield": {
+   "name": "Pest Barrier",
+   "slot": 3,
+   "icon": "/img/abilities/ability_trapper_spidershield.webp"
+  },
+  "ability_trapper_webwall": {
+   "name": "Silktrap",
+   "slot": 2,
+   "icon": "/img/abilities/ability_trapper_webwall.webp"
+  }
+ },
+ "counts": {
+  "changes": 22,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 3,
+  "removed": 3,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 10,
+  "mechanic": 5,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c34bd08a9a506afc0d6cf543b0d8a3f82d17c91bf4250bfbefcb7b906069902b",
+  "generated": "2026-12-11T04:34:29Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"heroes-in-development-bottled-phantasmicide-initialradius","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"prop:InitialRadius","label":"Initial Radius","kind":"changed","layer":"value","new":3,"unit":"m","notes":"no_notes","text":"Heroes in development: Initial Radius none to 3m"},
+ {"id":"heroes-in-development-bottled-phantasmicide-maxradius","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"prop:MaxRadius","label":"Max Radius","kind":"changed","layer":"value","old":7,"unit":"m","notes":"no_notes","text":"Heroes in development: Max Radius 7m to none"},
+ {"id":"heroes-in-development-bottled-phantasmicide-maxradius-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"scale:MaxRadius","label":"Max Radius spirit scaling","kind":"changed","layer":"value","old":1.3,"unit":"","notes":"no_notes","text":"Heroes in development: Max Radius spirit scaling 1.3 to none"},
+ {"id":"heroes-in-development-bottled-phantasmicide-radius","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":3,"unit":"m","notes":"no_notes","text":"Heroes in development: Radius 3m to none"},
+ {"id":"heroes-in-development-bottled-phantasmicide-radiuspersecond","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"prop:RadiusPerSecond","label":"Radius Growth","kind":"changed","layer":"value","new":0.25,"unit":"","notes":"no_notes","text":"Heroes in development: Radius Growth none to 0.25"},
+ {"id":"heroes-in-development-bottled-phantasmicide-m-abilitytooltipdetails-m-vecabilityinfosectio","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=InitialRadius]","label":"Ability tooltip details: Ability info sections 1: Basic properties: InitialRadius","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Basic properties: InitialRadius"},
+ {"id":"heroes-in-development-bottled-phantasmicide-m-abilitytooltipdetails-m-vecabilityinfosectio-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=MaxRadius]","label":"Ability tooltip details: Ability info sections 1: Basic properties: MaxRadius","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Basic properties: MaxRadius"},
+ {"id":"heroes-in-development-bottled-phantasmicide-m-abilitytooltipdetails-m-vecabilityinfosectio-4","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=Radius]","label":"Ability tooltip details: Ability info sections 1: Basic properties: Radius","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Basic properties: Radius"},
+ {"id":"heroes-in-development-bottled-phantasmicide-m-abilitytooltipdetails-m-vecabilityinfosectio-3","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=RadiusPerSecond]","label":"Ability tooltip details: Ability info sections 1: Basic properties: RadiusPerSecond","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Basic properties: RadiusPerSecond"},
+ {"id":"heroes-in-development-pest-barrier-m-buffmodifier-m-camerasequencecreated-m-vecdistanceope","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_spidershield","section_name":"Pest Barrier","stat":"struct:m_BuffModifier/m_cameraSequenceCreated/m_vecDistanceOperations/[0]/m_flSpringStrength","label":"Buff modifier: M camera sequence created: Distance operations 1: Spring strength","raw_label":true,"kind":"changed","layer":"internal","new":10,"unit":"","text":"Heroes in development: Buff modifier: M camera sequence created: Distance operations 1: Spring strength none to 10"},
+ {"id":"heroes-in-development-pest-barrier-m-buffmodifier-m-camerasequencecreated-m-vecdistanceope-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_spidershield","section_name":"Pest Barrier","stat":"struct:m_BuffModifier/m_cameraSequenceCreated/m_vecDistanceOperations/[0]/m_flSpringTarget","label":"Buff modifier: M camera sequence created: Distance operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":300,"new":200,"unit":"","text":"Heroes in development: Buff modifier: M camera sequence created: Distance operations 1: Spring target 300 to 200"},
+ {"id":"heroes-in-development-silktrap-walltowalldistance","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"prop:WallToWallDistance","label":"Max Web Distance","kind":"changed","layer":"value","old":100,"unit":"m","notes":"no_notes","text":"Heroes in development: Max Web Distance 100m to none"},
+ {"id":"heroes-in-development-silktrap-maxwalltowalldistance","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"prop:MaxWallToWallDistance","label":"Maximum Web Distance","kind":"changed","layer":"value","new":100,"unit":"m","notes":"no_notes","text":"Heroes in development: Maximum Web Distance none to 100m"},
+ {"id":"heroes-in-development-silktrap-minwalltowalldistance","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"prop:MinWallToWallDistance","label":"Minimum Web Distance","kind":"changed","layer":"value","new":3,"unit":"m","notes":"no_notes","text":"Heroes in development: Minimum Web Distance none to 3m"},
+ {"id":"heroes-in-development-silktrap-3-disarmduration","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"upgrade:3:DisarmDuration","label":"Disarm Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":4,"old_display":"+4s","unit":"s","notes":"no_notes","text":"Heroes in development T3 upgrade no longer changes Disarm Duration (was +4s)"},
+ {"id":"heroes-in-development-silktrap-3-silenceduration","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"upgrade:3:SilenceDuration","label":"Silence Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":2.5,"new_display":"+2.5s","unit":"s","notes":"no_notes","text":"Heroes in development T3 upgrade now changes Silence Duration by +2.5s"},
+ {"id":"heroes-in-development-silktrap-m-vecabilityupgrades-2-m-vecpropertyupgrades-disarmduration","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=DisarmDuration]","label":"Ability upgrades 3: Property upgrades: disarm duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 4, property name DisarmDuration","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 3: Property upgrades: disarm duration bonus 4, property name DisarmDuration to none","ai_label":"Silktrap disarm duration upgrade"},
+ {"id":"heroes-in-development-silktrap-m-vecabilityupgrades-2-m-vecpropertyupgrades-silenceduratio","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=SilenceDuration]","label":"Ability upgrades 3: Property upgrades: silence duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 2.5, property name SilenceDuration","unit":"","notes":"no_notes","text":"Heroes in development: Ability upgrades 3: Property upgrades: silence duration none to bonus 2.5, property name SilenceDuration","ai_label":"Silktrap silence duration upgrade"},
+ {"id":"heroes-in-development-silktrap-m-projectileinfo-m-nbehaviors","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_projectileInfo/m_nBehaviors","label":"M projectile info: Behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"PBF_DetonateOnLifetimeExpire","new":"PBF_DisableTouchOnHit | PBF_DetonateOnLifetimeExpire","unit":"","notes":"no_notes","text":"Heroes in development: M projectile info: Behaviors PBF_DetonateOnLifetimeExpire to PBF_DisableTouchOnHit | PBF_DetonateOnLifetimeExpire","ai_label":"Silktrap web projectile behavior flags"},
+ {"id":"heroes-in-development-silktrap-m-silencemodifier","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_SilenceModifier","label":"New modifier: webwall silence (silence modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: New modifier: webwall silence (silence modifier)","ai_label":"Silktrap webwall silence modifier (added)"},
+ {"id":"heroes-in-development-silktrap-m-disarmmodifier","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_DisarmModifier","label":"Removed modifier: web disarm modifier (disarm modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Heroes in development: Removed modifier: web disarm modifier (disarm modifier)","ai_label":"Silktrap web disarm modifier (removed)"},
+ {"id":"heroes-in-development-silktrap-m-abilitytooltipdetails","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_webwall","section_name":"Silktrap","stat":"struct:m_AbilityTooltipDetails/*","label":"Ability tooltip details: 6 values changed (2 added, 1 removed)","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":6,"text":"Heroes in development: Ability tooltip details: 6 values changed (2 added, 1 removed) none to none"}
+ ]
+}

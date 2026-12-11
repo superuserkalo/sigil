@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-06-6757",
  "build": 6757,
  "previous_build": 6753,
@@ -11,21 +11,204 @@
   "previous_commit": "8c7cf4e192c06837f7c5cb2ab52825ac8900d351",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8c7cf4e192c0...7148202fea07"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Mind the Birds!",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656397580",
+  "posted": "2026-10-06T20:59:54Z",
+  "gid": "1845383656397580"
+ },
+ "notes": {
+  "title": "Mind the Birds!",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656397580",
+  "posted": "2026-10-06T20:59:54Z",
+  "gid": "1845383656397580",
+  "lines": [
+   "It was a close contest, but today we find New York's notorious pigeon lady leaving her favorite perch in Central Park and joining the fight on the city streets.",
+   "Tourists in the park might not think much of ol' Baba sitting on her bench - sipping tea and talking to her birds - but the locals have always suspected that something more brews below the surface. In the heat of battle, Baba throws out her Threadsap, a chaotic spool of yarn that steals the very spirit of her enemies, granting her greater power. While her legs might not be what they used to, her trusty bench comes to life with a creak of metal, allowing her to run, jump, and kick with impressive vigor. Parkgoers know it's best to stay on Baba's good side, as at tea time you might find yourself splashed with one of Baba's Brews (some of them much sweeter than others), and when tea time is over - The Birds come out to play... \"They think they know magic? Oh I'll show 'em some magic.\"",
+   "Baba and her pigeons are available now! We'll see you back here on Friday at 2pm PDT to introduce our next hero.",
+   "Additionally, the end date for our first Ranked season has been pushed back to Thursday November 5th, 2026 at 2pm PDT, with the next season starting immediately after."
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [
+   "hero_baba"
+  ],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "upgrade_spirit_snatch": {
+   "name": "Spirit Snatch",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "spirit-snatch",
+   "icon": "/img/items/upgrade_spirit_snatch.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_melee": {
+   "name": "Melee"
+  },
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_bubbling_brew": {
+   "name": "Threadsap",
+   "hero": "hero_baba",
+   "slot": 1,
+   "icon": "/img/abilities/ability_baba_bubbling_brew.webp"
+  },
+  "ability_baba_hexing_brew": {
+   "name": "Baba's Brew",
+   "hero": "hero_baba",
+   "slot": 3,
+   "icon": "/img/abilities/ability_baba_hexing_brew.webp"
+  },
+  "ability_baba_hexing_brew_throw": {
+   "name": "ability_baba_hexing_brew_throw",
+   "icon": "/img/abilities/ability_baba_hexing_brew_throw.webp"
+  },
+  "ability_baba_ultimate_2": {
+   "name": "Feed The Birds",
+   "hero": "hero_baba",
+   "slot": 4,
+   "icon": "/img/abilities/ability_baba_ultimate_2.webp"
+  },
+  "ability_guided_arrow": {
+   "name": "Guided Owl",
+   "hero": "hero_orion",
+   "slot": 4,
+   "icon": "/img/abilities/ability_guided_arrow.webp"
+  },
+  "ability_melee_baba": {
+   "name": "Melee",
+   "hero": "hero_baba",
+   "icon": "/img/abilities/ability_melee_baba.webp"
+  },
+  "citadel_weapon_baba_set": {
+   "name": "Weapon",
+   "hero": "hero_baba",
+   "icon": "/img/abilities/citadel_weapon_baba_set.webp"
+  },
+  "cosmetic_ability_voting_poster": {
+   "name": "cosmetic_ability_voting_poster"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 15,
   "buffs": 0,
   "nerfs": 0,
-  "added": 1,
+  "added": 9,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 3,
+  "items": 1,
+  "values": 1,
+  "mechanic": 10,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5afa8332239ccae850523b454df8cd871a09021c10c39186a2a004c0e852b16d",
+  "generated": "2026-12-11T04:31:02Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d32652d6a3d422e17b0af1ea327a66d31db8e25427db995ef538c2f722fcdce4",
+  "generated": "2026-12-11T04:43:08Z",
+  "headline": "Baba the pigeon lady joins as a new hero; Nurse Harrow gets level-up tweaks while in development",
+  "summary": "Baba, a new hero built around Threadsap, a yarn-based ability that steals spirit, arrives this update with six new abilities. The data gives no before-and-after numbers for her, so her strength can't be measured yet and will need live play to judge. Nurse Harrow, still in development, has level-up changes that won't affect live matches.",
+  "game_wide": "The data contains no game-wide changes this update.",
+  "heroes": [
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown",
+    "why": "New hero with six new abilities and no baseline to compare against. Her real strength shows only in live matches."
+   }
+  ],
+  "tokens": {
+   "input": 1155,
+   "output": 1181
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [
+   "hero_baba"
+  ],
+  "removed": []
  },
  "changes": [
- {"id":"baba-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Baba: New hero"}
+ {"id":"baba-granny-long-legs-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: New ability"},
+ {"id":"baba-threadsap-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Threadsap: New ability"},
+ {"id":"baba-baba-s-brew-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Baba's Brew: New ability"},
+ {"id":"baba-feed-the-birds-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Feed The Birds: New ability"},
+ {"id":"baba-melee-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_melee_baba","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Melee: New ability"},
+ {"id":"baba-weapon-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"citadel_weapon_baba_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Weapon: New ability"},
+ {"id":"baba-added","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Baba: New hero"},
+ {"id":"grey-talon-guided-owl-m-autointrinsicmodifiers-modifier-guided-arrow-tech-power-boost-m-ve","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_guided_arrow_tech_power_boost]/m_vecAlwaysShowInStatModifierUI","label":"Auto intrinsic modifiers: guided arrow tech power boost: Always show in stat modifier ui","raw_label":true,"kind":"changed","layer":"internal","old":"MODIFIER_VALUE_TECH_POWER","unit":"","text":"Grey Talon, Guided Owl: Auto intrinsic modifiers: guided arrow tech power boost: Always show in stat modifier ui MODIFIER_VALUE_TECH_POWER to none"},
+ {"id":"rat-king-m-popularitems","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_PopularItems/*","label":"Popular items: 159 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":159,"text":"Rat King: Popular items: 159 values changed none to none"},
+ {"id":"spirit-snatch-m-autointrinsicmodifiers-modifier-spirit-snatch-m-vecalwaysshowinstatmodifie","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_spirit_snatch]/m_vecAlwaysShowInStatModifierUI","label":"Auto intrinsic modifiers: spirit snatch: Always show in stat modifier ui","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_VALUE_TECH_POWER, MODIFIER_VALUE_TECH_RESIST","unit":"","text":"Spirit Snatch: Auto intrinsic modifiers: spirit snatch: Always show in stat modifier ui none to MODIFIER_VALUE_TECH_POWER, MODIFIER_VALUE_TECH_RESIST"},
+ {"id":"all-heroes-cosmetic-ability-voting-poster-m-vecvotingposters","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"cosmetic_ability_voting_poster","section_name":"cosmetic_ability_voting_poster","stat":"struct:m_vecVotingPosters/*","label":"Voting posters: 6 values changed","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":6,"text":"All heroes, cosmetic_ability_voting_poster: Voting posters: 6 values changed none to none"},
+ {"id":"nurse-harrow-in-development-m-mapstandardlevelupupgrades-modifier-value-base-health-from-l","group":"general","entity":"hero_nurse","entity_name":"Nurse Harrow (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base health from level","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":31,"unit":"","trend":"up","notes":"no_notes","text":"Nurse Harrow (in development): Standard level up upgrades: Modifier value base health from level 30 to 31","ai_label":"Base health gained per level"},
+ {"id":"nurse-harrow-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage","group":"general","entity":"hero_nurse","entity_name":"Nurse Harrow (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":1.2,"new":1.58,"unit":"","trend":"up","notes":"no_notes","text":"Nurse Harrow (in development): Standard level up upgrades: Modifier value base melee damage from level 1.2 to 1.58","ai_label":"Base melee damage gained per level"},
+ {"id":"other-abilities-melee-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_baba_bench_melee","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-ability-baba-hexing-brew-throw-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_baba_hexing_brew_throw","section_name":"ability_baba_hexing_brew_throw","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
  ]
 }

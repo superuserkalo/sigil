@@ -1,0 +1,1667 @@
+{
+ "schema": 2,
+ "id": "2026-02-13-6295",
+ "build": 6295,
+ "previous_build": 6293,
+ "date": "2026-02-13",
+ "time": "2026-02-13T20:08:08Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "324771ed22517d7e92e7c061399454237dfb63ae",
+  "previous_commit": "d389bf3f1fe4c44a3fa4f86ac8fc42418a6a2ff0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d389bf3f1fe4...324771ed2251"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_magician",
+   "hero_priest",
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "upgrade_ability_power_shard": {
+   "name": "Echo Shard",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "echo-shard",
+   "icon": "/img/items/upgrade_ability_power_shard.webp"
+  },
+  "upgrade_ability_refresher": {
+   "name": "Refresher",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "refresher",
+   "icon": "/img/items/upgrade_ability_refresher.webp"
+  },
+  "upgrade_absorbing_armor": {
+   "name": "Witchmail",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "witchmail",
+   "icon": "/img/items/upgrade_absorbing_armor.webp"
+  },
+  "upgrade_acolytes_glove": {
+   "name": "Spirit Strike",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "spirit-strike",
+   "icon": "/img/items/upgrade_acolytes_glove.webp"
+  },
+  "upgrade_active_reload": {
+   "name": "Active Reload",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "active-reload",
+   "icon": "/img/items/upgrade_active_reload.webp"
+  },
+  "upgrade_aoe_root": {
+   "name": "Vortex Web",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "vortex-web",
+   "icon": "/img/items/upgrade_aoe_root.webp"
+  },
+  "upgrade_aprounds": {
+   "name": "Armor Piercing Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "armor-piercing-rounds",
+   "icon": "/img/items/upgrade_aprounds.webp"
+  },
+  "upgrade_arcane_extension": {
+   "name": "Duration Extender",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "duration-extender",
+   "icon": "/img/items/upgrade_arcane_extension.webp"
+  },
+  "upgrade_arcane_surge": {
+   "name": "Arcane Surge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "arcane-surge",
+   "icon": "/img/items/upgrade_arcane_surge.webp"
+  },
+  "upgrade_arctic_blast": {
+   "name": "Arctic Blast",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "arctic-blast",
+   "icon": "/img/items/upgrade_arctic_blast.webp"
+  },
+  "upgrade_banshee_slugs": {
+   "name": "Crippling Headshot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crippling-headshot",
+   "icon": "/img/items/upgrade_banshee_slugs.webp"
+  },
+  "upgrade_berserker": {
+   "name": "Berserker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "berserker",
+   "icon": "/img/items/upgrade_berserker.webp"
+  },
+  "upgrade_blitz_bullets": {
+   "name": "Swift Striker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "swift-striker",
+   "icon": "/img/items/upgrade_blitz_bullets.webp"
+  },
+  "upgrade_blood_tribute": {
+   "name": "Blood Tribute",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "blood-tribute",
+   "icon": "/img/items/upgrade_blood_tribute.webp"
+  },
+  "upgrade_boundless_spirit": {
+   "name": "Boundless Spirit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "boundless-spirit",
+   "icon": "/img/items/upgrade_boundless_spirit.webp"
+  },
+  "upgrade_boxing_glove": {
+   "name": "Lifestrike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "lifestrike",
+   "icon": "/img/items/upgrade_boxing_glove.webp"
+  },
+  "upgrade_bullet_armor_reduction_aura": {
+   "name": "Hunter's Aura",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "hunter-s-aura",
+   "icon": "/img/items/upgrade_bullet_armor_reduction_aura.webp"
+  },
+  "upgrade_bullet_resist_shredder": {
+   "name": "Bullet Resist Shredder",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "bullet-resist-shredder",
+   "icon": "/img/items/upgrade_bullet_resist_shredder.webp"
+  },
+  "upgrade_bulletshredimbue": {
+   "name": "Ballistic Enchantment",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "ballistic-enchantment",
+   "icon": "/img/items/upgrade_bulletshredimbue.webp"
+  },
+  "upgrade_burst_fire": {
+   "name": "Burst Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "burst-fire",
+   "icon": "/img/items/upgrade_burst_fire.webp"
+  },
+  "upgrade_capacitor": {
+   "name": "Capacitor",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "capacitor",
+   "icon": "/img/items/upgrade_capacitor.webp"
+  },
+  "upgrade_cardio_calibrator": {
+   "name": "Enduring Speed",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "enduring-speed",
+   "icon": "/img/items/upgrade_cardio_calibrator.webp"
+  },
+  "upgrade_celestial_guidance": {
+   "name": "Celestial Blessing",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "celestial-blessing",
+   "icon": "/img/items/upgrade_celestial_guidance.webp"
+  },
+  "upgrade_chain_lightning": {
+   "name": "Tesla Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "tesla-bullets",
+   "icon": "/img/items/upgrade_chain_lightning.webp"
+  },
+  "upgrade_cheat_death": {
+   "name": "Cheat Death",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "cheat-death",
+   "icon": "/img/items/upgrade_cheat_death.webp"
+  },
+  "upgrade_chonky": {
+   "name": "Fortitude",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "fortitude",
+   "icon": "/img/items/upgrade_chonky.webp"
+  },
+  "upgrade_clip_size": {
+   "name": "Extended Magazine",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "extended-magazine",
+   "icon": "/img/items/upgrade_clip_size.webp"
+  },
+  "upgrade_cloak_of_opportunity": {
+   "name": "Cloak of Opportunity",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "cloak-of-opportunity",
+   "icon": "/img/items/upgrade_cloak_of_opportunity.webp"
+  },
+  "upgrade_cloaking_device_active": {
+   "name": "Shadow Weave",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "shadow-weave",
+   "icon": "/img/items/upgrade_cloaking_device_active.webp"
+  },
+  "upgrade_close_quarter_combat": {
+   "name": "Point Blank",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "point-blank",
+   "icon": "/img/items/upgrade_close_quarter_combat.webp"
+  },
+  "upgrade_close_range": {
+   "name": "Close Quarters",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "close-quarters",
+   "icon": "/img/items/upgrade_close_range.webp"
+  },
+  "upgrade_cold_front": {
+   "name": "Cold Front",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "cold-front",
+   "icon": "/img/items/upgrade_cold_front.webp"
+  },
+  "upgrade_colossus": {
+   "name": "Colossus",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "colossus",
+   "icon": "/img/items/upgrade_colossus.webp"
+  },
+  "upgrade_containment": {
+   "name": "Slowing Hex",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "slowing-hex",
+   "icon": "/img/items/upgrade_containment.webp"
+  },
+  "upgrade_cooldown_reduction": {
+   "name": "Superior Cooldown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "superior-cooldown",
+   "icon": "/img/items/upgrade_cooldown_reduction.webp"
+  },
+  "upgrade_counterspell": {
+   "name": "Counterspell",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "counterspell",
+   "icon": "/img/items/upgrade_counterspell.webp"
+  },
+  "upgrade_crackshot": {
+   "name": "Mystic Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "mystic-shot",
+   "icon": "/img/items/upgrade_crackshot.webp"
+  },
+  "upgrade_critshot": {
+   "name": "Lucky Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "lucky-shot",
+   "icon": "/img/items/upgrade_critshot.webp"
+  },
+  "upgrade_crushing_fists": {
+   "name": "Crushing Fists",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crushing-fists",
+   "icon": "/img/items/upgrade_crushing_fists.webp"
+  },
+  "upgrade_damage_recycler": {
+   "name": "Leech",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "leech",
+   "icon": "/img/items/upgrade_damage_recycler.webp"
+  },
+  "upgrade_debuff_reducer": {
+   "name": "Debuff Reducer",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "debuff-reducer",
+   "icon": "/img/items/upgrade_debuff_reducer.webp"
+  },
+  "upgrade_deflecting_armor": {
+   "name": "Plated Armor",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "plated-armor",
+   "icon": "/img/items/upgrade_deflecting_armor.webp"
+  },
+  "upgrade_discord": {
+   "name": "Scourge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "scourge",
+   "icon": "/img/items/upgrade_discord.webp"
+  },
+  "upgrade_divine_barrier": {
+   "name": "Divine Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "divine-barrier",
+   "icon": "/img/items/upgrade_divine_barrier.webp"
+  },
+  "upgrade_diviners_kevlar": {
+   "name": "Diviner's Kevlar",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "diviner-s-kevlar",
+   "icon": "/img/items/upgrade_diviners_kevlar.webp"
+  },
+  "upgrade_dps_aura": {
+   "name": "Heroic Aura",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "heroic-aura",
+   "icon": "/img/items/upgrade_dps_aura.webp"
+  },
+  "upgrade_eldritch_shot": {
+   "name": "Haunting Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 5,
+   "slug": "haunting-shot",
+   "icon": "/img/items/upgrade_eldritch_shot.webp"
+  },
+  "upgrade_electric_slippers": {
+   "name": "Electric Slippers",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "electric-slippers",
+   "icon": "/img/items/upgrade_electric_slippers.webp"
+  },
+  "upgrade_enchanted_holsters": {
+   "name": "Spellslinger",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spellslinger",
+   "icon": "/img/items/upgrade_enchanted_holsters.webp"
+  },
+  "upgrade_endurance": {
+   "name": "Extra Regen",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "extra-regen",
+   "icon": "/img/items/upgrade_endurance.webp"
+  },
+  "upgrade_escalating_exposure": {
+   "name": "Escalating Exposure",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "escalating-exposure",
+   "icon": "/img/items/upgrade_escalating_exposure.webp"
+  },
+  "upgrade_eternal_gift": {
+   "name": "Eternal Gift",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "eternal-gift",
+   "icon": "/img/items/upgrade_eternal_gift.webp"
+  },
+  "upgrade_ethereal_bullets": {
+   "name": "Mercurial Magnum",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mercurial-magnum",
+   "icon": "/img/items/upgrade_ethereal_bullets.webp"
+  },
+  "upgrade_express_shot": {
+   "name": "Express Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "express-shot",
+   "icon": "/img/items/upgrade_express_shot.webp"
+  },
+  "upgrade_extra_charge": {
+   "name": "Extra Charge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "extra-charge",
+   "icon": "/img/items/upgrade_extra_charge.webp"
+  },
+  "upgrade_fervor": {
+   "name": "Frenzy",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "frenzy",
+   "icon": "/img/items/upgrade_fervor.webp"
+  },
+  "upgrade_fleetfoot_boots": {
+   "name": "Fleetfoot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "fleetfoot",
+   "icon": "/img/items/upgrade_fleetfoot_boots.webp"
+  },
+  "upgrade_focus_lens": {
+   "name": "Focus Lens",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "focus-lens",
+   "icon": "/img/items/upgrade_focus_lens.webp"
+  },
+  "upgrade_fury_trance": {
+   "name": "Fury Trance",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "fury-trance",
+   "icon": "/img/items/upgrade_fury_trance.webp"
+  },
+  "upgrade_glass_cannon": {
+   "name": "Glass Cannon",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "glass-cannon",
+   "icon": "/img/items/upgrade_glass_cannon.webp"
+  },
+  "upgrade_glitch": {
+   "name": "Cursed Relic",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "cursed-relic",
+   "icon": "/img/items/upgrade_glitch.webp"
+  },
+  "upgrade_greater_withering_whip": {
+   "name": "Disarming Hex",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "disarming-hex",
+   "icon": "/img/items/upgrade_greater_withering_whip.webp"
+  },
+  "upgrade_guardian_ward": {
+   "name": "Guardian Ward",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "guardian-ward",
+   "icon": "/img/items/upgrade_guardian_ward.webp"
+  },
+  "upgrade_headhunter": {
+   "name": "Headhunter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "headhunter",
+   "icon": "/img/items/upgrade_headhunter.webp"
+  },
+  "upgrade_headshot_booster": {
+   "name": "Headshot Booster",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "headshot-booster",
+   "icon": "/img/items/upgrade_headshot_booster.webp"
+  },
+  "upgrade_headshot_booster2": {
+   "name": "Weakening Headshot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "weakening-headshot",
+   "icon": "/img/items/upgrade_headshot_booster2.webp"
+  },
+  "upgrade_healbane": {
+   "name": "Healbane",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "healbane",
+   "icon": "/img/items/upgrade_healbane.webp"
+  },
+  "upgrade_healbuff": {
+   "name": "Healing Tempo",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "healing-tempo",
+   "icon": "/img/items/upgrade_healbuff.webp"
+  },
+  "upgrade_healing_booster": {
+   "name": "Healing Booster",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "healing-booster",
+   "icon": "/img/items/upgrade_healing_booster.webp"
+  },
+  "upgrade_health": {
+   "name": "Extra Health",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "extra-health",
+   "icon": "/img/items/upgrade_health.webp"
+  },
+  "upgrade_health_nova": {
+   "name": "Healing Nova",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "healing-nova",
+   "icon": "/img/items/upgrade_health_nova.webp"
+  },
+  "upgrade_health_stealing_magic": {
+   "name": "Spirit Lifesteal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "spirit-lifesteal",
+   "icon": "/img/items/upgrade_health_stealing_magic.webp"
+  },
+  "upgrade_health_stimpak": {
+   "name": "Healing Rite",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "healing-rite",
+   "icon": "/img/items/upgrade_health_stimpak.webp"
+  },
+  "upgrade_high_velocity_mag": {
+   "name": "High-Velocity Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "high-velocity-rounds",
+   "icon": "/img/items/upgrade_high_velocity_mag.webp"
+  },
+  "upgrade_hollow_point_rounds": {
+   "name": "Hollow Point",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "hollow-point",
+   "icon": "/img/items/upgrade_hollow_point_rounds.webp"
+  },
+  "upgrade_icarus_wings": {
+   "name": "Seraphim Wings",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "seraphim-wings",
+   "icon": "/img/items/upgrade_icarus_wings.webp"
+  },
+  "upgrade_imbued_duration_extender": {
+   "name": "Superior Duration",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "superior-duration",
+   "icon": "/img/items/upgrade_imbued_duration_extender.webp"
+  },
+  "upgrade_improved_bullet_armor": {
+   "name": "Bullet Resilience",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "bullet-resilience",
+   "icon": "/img/items/upgrade_improved_bullet_armor.webp"
+  },
+  "upgrade_improved_spirit": {
+   "name": "Extra Spirit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "extra-spirit",
+   "icon": "/img/items/upgrade_improved_spirit.webp"
+  },
+  "upgrade_improved_stamina": {
+   "name": "Extra Stamina",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "extra-stamina",
+   "icon": "/img/items/upgrade_improved_stamina.webp"
+  },
+  "upgrade_infinite_rounds": {
+   "name": "Infinite Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 5,
+   "slug": "infinite-rounds",
+   "icon": "/img/items/upgrade_infinite_rounds.webp"
+  },
+  "upgrade_infuser": {
+   "name": "Infuser",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "infuser",
+   "icon": "/img/items/upgrade_infuser.webp"
+  },
+  "upgrade_inhibitor": {
+   "name": "Inhibitor",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "inhibitor",
+   "icon": "/img/items/upgrade_inhibitor.webp"
+  },
+  "upgrade_intensifying_clip": {
+   "name": "Intensifying Magazine",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "intensifying-magazine",
+   "icon": "/img/items/upgrade_intensifying_clip.webp"
+  },
+  "upgrade_juggernaut": {
+   "name": "Juggernaut",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "juggernaut",
+   "icon": "/img/items/upgrade_juggernaut.webp"
+  },
+  "upgrade_kinetic_sash": {
+   "name": "Kinetic Dash",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "kinetic-dash",
+   "icon": "/img/items/upgrade_kinetic_sash.webp"
+  },
+  "upgrade_lifestrike_gauntlets": {
+   "name": "Melee Lifesteal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "melee-lifesteal",
+   "icon": "/img/items/upgrade_lifestrike_gauntlets.webp"
+  },
+  "upgrade_long_range": {
+   "name": "Long Range",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "long-range",
+   "icon": "/img/items/upgrade_long_range.webp"
+  },
+  "upgrade_magic_burst": {
+   "name": "Mystic Burst",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "mystic-burst",
+   "icon": "/img/items/upgrade_magic_burst.webp"
+  },
+  "upgrade_magic_carpet": {
+   "name": "Magic Carpet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "magic-carpet",
+   "icon": "/img/items/upgrade_magic_carpet.webp"
+  },
+  "upgrade_magic_reach": {
+   "name": "Mystic Expansion",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "mystic-expansion",
+   "icon": "/img/items/upgrade_magic_reach.webp"
+  },
+  "upgrade_magic_shield": {
+   "name": "Enchanter's Emblem",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "enchanter-s-emblem",
+   "icon": "/img/items/upgrade_magic_shield.webp"
+  },
+  "upgrade_magic_shock": {
+   "name": "Tankbuster",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "tankbuster",
+   "icon": "/img/items/upgrade_magic_shock.webp"
+  },
+  "upgrade_magic_slow": {
+   "name": "Mystic Slow",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "mystic-slow",
+   "icon": "/img/items/upgrade_magic_slow.webp"
+  },
+  "upgrade_magic_storm": {
+   "name": "Surge of Power",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "surge-of-power",
+   "icon": "/img/items/upgrade_magic_storm.webp"
+  },
+  "upgrade_magic_tempo": {
+   "name": "Compress Cooldown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "compress-cooldown",
+   "icon": "/img/items/upgrade_magic_tempo.webp"
+  },
+  "upgrade_magic_vulnerability": {
+   "name": "Mystic Vulnerability",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "mystic-vulnerability",
+   "icon": "/img/items/upgrade_magic_vulnerability.webp"
+  },
+  "upgrade_medic_bullets": {
+   "name": "Restorative Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "restorative-shot",
+   "icon": "/img/items/upgrade_medic_bullets.webp"
+  },
+  "upgrade_melee_charge": {
+   "name": "Melee Charge",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "melee-charge",
+   "icon": "/img/items/upgrade_melee_charge.webp"
+  },
+  "upgrade_melee_rebuttal": {
+   "name": "Rebuttal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "rebuttal",
+   "icon": "/img/items/upgrade_melee_rebuttal.webp"
+  },
+  "upgrade_metal_skin": {
+   "name": "Metal Skin",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "metal-skin",
+   "icon": "/img/items/upgrade_metal_skin.webp"
+  },
+  "upgrade_mystic_regeneration": {
+   "name": "Mystic Regeneration",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "mystic-regeneration",
+   "icon": "/img/items/upgrade_mystic_regeneration.webp"
+  },
+  "upgrade_mystic_reverb": {
+   "name": "Mystic Reverb",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mystic-reverb",
+   "icon": "/img/items/upgrade_mystic_reverb.webp"
+  },
+  "upgrade_mystical_piano": {
+   "name": "Mystical Piano",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "mystical-piano",
+   "icon": "/img/items/upgrade_mystical_piano.webp"
+  },
+  "upgrade_non_player_bonus": {
+   "name": "Monster Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "monster-rounds",
+   "icon": "/img/items/upgrade_non_player_bonus.webp"
+  },
+  "upgrade_non_player_bonus_sacrifice": {
+   "name": "Cultist Sacrifice",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "cultist-sacrifice",
+   "icon": "/img/items/upgrade_non_player_bonus_sacrifice.webp"
+  },
+  "upgrade_nullification_aura": {
+   "name": "Nullification Burst",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "nullification-burst",
+   "icon": "/img/items/upgrade_nullification_aura.webp"
+  },
+  "upgrade_omnicharge_pendant": {
+   "name": "Omnicharge Signet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "omnicharge-signet",
+   "icon": "/img/items/upgrade_omnicharge_pendant.webp"
+  },
+  "upgrade_patrons_blessing": {
+   "name": "Mystic Conduit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "mystic-conduit",
+   "icon": "/img/items/upgrade_patrons_blessing.webp"
+  },
+  "upgrade_phantom_strike": {
+   "name": "Phantom Strike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "phantom-strike",
+   "icon": "/img/items/upgrade_phantom_strike.webp"
+  },
+  "upgrade_prism_blast": {
+   "name": "Prism Blast",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "prism-blast",
+   "icon": "/img/items/upgrade_prism_blast.webp"
+  },
+  "upgrade_pristine_emblem": {
+   "name": "Opening Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "opening-rounds",
+   "icon": "/img/items/upgrade_pristine_emblem.webp"
+  },
+  "upgrade_proc_silence": {
+   "name": "Silencer",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "silencer",
+   "icon": "/img/items/upgrade_proc_silence.webp"
+  },
+  "upgrade_quick_silver": {
+   "name": "Quicksilver Reload",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "quicksilver-reload",
+   "icon": "/img/items/upgrade_quick_silver.webp"
+  },
+  "upgrade_rapid_recharge": {
+   "name": "Rapid Recharge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "rapid-recharge",
+   "icon": "/img/items/upgrade_rapid_recharge.webp"
+  },
+  "upgrade_rapid_rounds": {
+   "name": "Rapid Rounds",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "rapid-rounds",
+   "icon": "/img/items/upgrade_rapid_rounds.webp"
+  },
+  "upgrade_rechargingbullets": {
+   "name": "Recharging Rush",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "recharging-rush",
+   "icon": "/img/items/upgrade_rechargingbullets.webp"
+  },
+  "upgrade_reduce_debuff_duration": {
+   "name": "Dispel Magic",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "dispel-magic",
+   "icon": "/img/items/upgrade_reduce_debuff_duration.webp"
+  },
+  "upgrade_regenerating_bullet_shield": {
+   "name": "Battle Vest",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "battle-vest",
+   "icon": "/img/items/upgrade_regenerating_bullet_shield.webp"
+  },
+  "upgrade_reinforcing_casings": {
+   "name": "Escalating Resilience",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "escalating-resilience",
+   "icon": "/img/items/upgrade_reinforcing_casings.webp"
+  },
+  "upgrade_rescue_beam": {
+   "name": "Rescue Beam",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "rescue-beam",
+   "icon": "/img/items/upgrade_rescue_beam.webp"
+  },
+  "upgrade_resonant_healing": {
+   "name": "Radiant Regeneration",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "radiant-regeneration",
+   "icon": "/img/items/upgrade_resonant_healing.webp"
+  },
+  "upgrade_restorative_locket": {
+   "name": "Restorative Locket",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "restorative-locket",
+   "icon": "/img/items/upgrade_restorative_locket.webp"
+  },
+  "upgrade_return_fire": {
+   "name": "Return Fire",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "return-fire",
+   "icon": "/img/items/upgrade_return_fire.webp"
+  },
+  "upgrade_ricochet": {
+   "name": "Ricochet",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "ricochet",
+   "icon": "/img/items/upgrade_ricochet.webp"
+  },
+  "upgrade_rocket_booster": {
+   "name": "Majestic Leap",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "majestic-leap",
+   "icon": "/img/items/upgrade_rocket_booster.webp"
+  },
+  "upgrade_runed_gauntlets": {
+   "name": "Runed Gauntlets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 5,
+   "slug": "runed-gauntlets",
+   "icon": "/img/items/upgrade_runed_gauntlets.webp"
+  },
+  "upgrade_rupture": {
+   "name": "Decay",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "decay",
+   "icon": "/img/items/upgrade_rupture.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_shadow_strike": {
+   "name": "Shadow Strike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "shadow-strike",
+   "icon": "/img/items/upgrade_shadow_strike.webp"
+  },
+  "upgrade_sharpshooter": {
+   "name": "Sharpshooter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "sharpshooter",
+   "icon": "/img/items/upgrade_sharpshooter.webp"
+  },
+  "upgrade_shivas_bracelet": {
+   "name": "Frostbite Charm",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "frostbite-charm",
+   "icon": "/img/items/upgrade_shivas_bracelet.webp"
+  },
+  "upgrade_shrink_ray": {
+   "name": "Shrink Ray",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "shrink-ray",
+   "icon": "/img/items/upgrade_shrink_ray.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  },
+  "upgrade_slowing_bullets": {
+   "name": "Slowing Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "slowing-bullets",
+   "icon": "/img/items/upgrade_slowing_bullets.webp"
+  },
+  "upgrade_soaring_spirit": {
+   "name": "Improved Spirit",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "improved-spirit",
+   "icon": "/img/items/upgrade_soaring_spirit.webp"
+  },
+  "upgrade_spellbreaker": {
+   "name": "Spellbreaker",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "spellbreaker",
+   "icon": "/img/items/upgrade_spellbreaker.webp"
+  },
+  "upgrade_spellslinger_headshots": {
+   "name": "Spirit Rend",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "spirit-rend",
+   "icon": "/img/items/upgrade_spellslinger_headshots.webp"
+  },
+  "upgrade_spirit_bubble": {
+   "name": "Spirit Shielding",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "spirit-shielding",
+   "icon": "/img/items/upgrade_spirit_bubble.webp"
+  },
+  "upgrade_spirit_burn": {
+   "name": "Spirit Burn",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "spirit-burn",
+   "icon": "/img/items/upgrade_spirit_burn.webp"
+  },
+  "upgrade_spirit_sap": {
+   "name": "Spirit Sap",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "spirit-sap",
+   "icon": "/img/items/upgrade_spirit_sap.webp"
+  },
+  "upgrade_spirit_snatch": {
+   "name": "Spirit Snatch",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "spirit-snatch",
+   "icon": "/img/items/upgrade_spirit_snatch.webp"
+  },
+  "upgrade_split_shot": {
+   "name": "Split Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "split-shot",
+   "icon": "/img/items/upgrade_split_shot.webp"
+  },
+  "upgrade_sprint_booster": {
+   "name": "Sprint Boots",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "sprint-boots",
+   "icon": "/img/items/upgrade_sprint_booster.webp"
+  },
+  "upgrade_superior_stamina": {
+   "name": "Stamina Mastery",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "stamina-mastery",
+   "icon": "/img/items/upgrade_superior_stamina.webp"
+  },
+  "upgrade_suppressor": {
+   "name": "Suppressor",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "suppressor",
+   "icon": "/img/items/upgrade_suppressor.webp"
+  },
+  "upgrade_surging_power": {
+   "name": "Vampiric Burst",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "vampiric-burst",
+   "icon": "/img/items/upgrade_surging_power.webp"
+  },
+  "upgrade_target_stun": {
+   "name": "Knockdown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "knockdown",
+   "icon": "/img/items/upgrade_target_stun.webp"
+  },
+  "upgrade_targeted_silence": {
+   "name": "Silence Wave",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "silence-wave",
+   "icon": "/img/items/upgrade_targeted_silence.webp"
+  },
+  "upgrade_tech_damage_pulse": {
+   "name": "Torment Pulse",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "torment-pulse",
+   "icon": "/img/items/upgrade_tech_damage_pulse.webp"
+  },
+  "upgrade_tech_defense_shredders": {
+   "name": "Spirit Shredder Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "spirit-shredder-bullets",
+   "icon": "/img/items/upgrade_tech_defense_shredders.webp"
+  },
+  "upgrade_tech_overflow": {
+   "name": "Spiritual Overflow",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spiritual-overflow",
+   "icon": "/img/items/upgrade_tech_overflow.webp"
+  },
+  "upgrade_tech_purge": {
+   "name": "Spirit Resilience",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "spirit-resilience",
+   "icon": "/img/items/upgrade_tech_purge.webp"
+  },
+  "upgrade_tech_range": {
+   "name": "Greater Expansion",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "greater-expansion",
+   "icon": "/img/items/upgrade_tech_range.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  },
+  "upgrade_titan_round": {
+   "name": "Titanic Magazine",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "titanic-magazine",
+   "icon": "/img/items/upgrade_titan_round.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  },
+  "upgrade_transcendent_cooldown": {
+   "name": "Transcendent Cooldown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "transcendent-cooldown",
+   "icon": "/img/items/upgrade_transcendent_cooldown.webp"
+  },
+  "upgrade_trophy_collector": {
+   "name": "Trophy Collector",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "trophy-collector",
+   "icon": "/img/items/upgrade_trophy_collector.webp"
+  },
+  "upgrade_ultimate_burst": {
+   "name": "Lightning Scroll",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "lightning-scroll",
+   "icon": "/img/items/upgrade_ultimate_burst.webp"
+  },
+  "upgrade_unstable_concoction": {
+   "name": "Unstable Concoction",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "unstable-concoction",
+   "icon": "/img/items/upgrade_unstable_concoction.webp"
+  },
+  "upgrade_unstoppable": {
+   "name": "Unstoppable",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "unstoppable",
+   "icon": "/img/items/upgrade_unstoppable.webp"
+  },
+  "upgrade_vampire": {
+   "name": "Bullet Lifesteal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "bullet-lifesteal",
+   "icon": "/img/items/upgrade_vampire.webp"
+  },
+  "upgrade_veil_walker": {
+   "name": "Veil Walker",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "veil-walker",
+   "icon": "/img/items/upgrade_veil_walker.webp"
+  },
+  "upgrade_vex_barrier": {
+   "name": "Reactive Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "reactive-barrier",
+   "icon": "/img/items/upgrade_vex_barrier.webp"
+  },
+  "upgrade_warp_stone": {
+   "name": "Warp Stone",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "warp-stone",
+   "icon": "/img/items/upgrade_warp_stone.webp"
+  },
+  "upgrade_weapon_backstabber": {
+   "name": "Backstabber",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "backstabber",
+   "icon": "/img/items/upgrade_weapon_backstabber.webp"
+  },
+  "upgrade_weapon_shielding": {
+   "name": "Weapon Shielding",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "weapon-shielding",
+   "icon": "/img/items/upgrade_weapon_shielding.webp"
+  },
+  "upgrade_weighted_shots": {
+   "name": "Weighted Shots",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "weighted-shots",
+   "icon": "/img/items/upgrade_weighted_shots.webp"
+  },
+  "upgrade_withering_whip": {
+   "name": "Rusted Barrel",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "rusted-barrel",
+   "icon": "/img/items/upgrade_withering_whip.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_priest_beartrap": {
+   "name": "Hex-Lined Snap Trap",
+   "hero": "hero_priest",
+   "slot": 3,
+   "icon": "/img/abilities/ability_priest_beartrap.webp"
+  },
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  },
+  "cosmetic_item_snowball": {
+   "name": "Snowball"
+  },
+  "cosmetic_item_voting_poster": {
+   "name": "Place Poster"
+  }
+ },
+ "counts": {
+  "changes": 194,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 3,
+  "items": 170,
+  "values": 0,
+  "mechanic": 5,
+  "internal": 189,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4780c4e03419a360a158444b5f968871026167a3c51e7ccc0a2853942d0da841",
+  "generated": "2026-12-11T04:32:21Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"celeste-shining-wonder-m-flairdrag","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_flAirDrag","label":"Air drag","raw_label":true,"kind":"changed","layer":"mechanic","new":0.35,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Air drag none to 0.35","ai_label":"Celeste air drag"},
+ {"id":"celeste-shining-wonder-m-flairspeedmax","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_flAirSpeedMax","label":"Air speed max","raw_label":true,"kind":"changed","layer":"mechanic","new":20,"unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Air speed max none to 20","ai_label":"Celeste max air speed"},
+ {"id":"celeste-shining-wonder-m-fallspeedcurve","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_FallSpeedCurve","label":"Fall speed curve","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: Fall speed curve none to block of 4 values","ai_label":"Celeste fall speed curve"},
+ {"id":"sinclair-audience-participation-m-ultactivemodifier-m-nenabledstatemask","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltActiveModifier/m_nEnabledStateMask","label":"Ult active modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_NON_ULT_SIGNATURE_ABILITIES_DISABLED","unit":"","notes":"no_notes","text":"Sinclair, Audience Participation: Ult active modifier: Enabled state mask MODIFIER_STATE_NON_ULT_SIGNATURE_ABILITIES_DISABLED to none","ai_label":"Sinclair ult: non-ultimate signature abilities disabled state"},
+ {"id":"venator-hex-lined-snap-trap-m-projectileinfo-m-flphysicsradius","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_beartrap","section_name":"Hex-Lined Snap Trap","stat":"struct:m_projectileInfo/m_flPhysicsRadius","label":"M projectile info: Physics radius","raw_label":true,"kind":"changed","layer":"mechanic","old":1.5,"new":0.1,"unit":"","notes":"no_notes","text":"Venator, Hex-Lined Snap Trap: M projectile info: Physics radius 1.5 to 0.1","ai_label":"Venator Hex-Lined Snap Trap projectile physics radius"},
+ {"id":"active-reload-m-strshopiconsmall","group":"items","entity":"upgrade_active_reload","entity_name":"Active Reload","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/active_reload_sm.png","unit":"","text":"Active Reload: Shop icon small panorama:file://{images}/items/weapon/active_reload_sm.png to none"},
+ {"id":"alchemical-fire-m-strshopiconsmall","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Alchemical Fire: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"arcane-surge-m-strshopiconsmall","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/arcane_surge_sm.png","unit":"","text":"Arcane Surge: Shop icon small panorama:file://{images}/items/spirit/arcane_surge_sm.png to none"},
+ {"id":"arctic-blast-m-strshopiconsmall","group":"items","entity":"upgrade_arctic_blast","entity_name":"Arctic Blast","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/arctic_blast_sm.png","unit":"","text":"Arctic Blast: Shop icon small panorama:file://{images}/items/spirit/arctic_blast_sm.png to none"},
+ {"id":"armor-piercing-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_aprounds","entity_name":"Armor Piercing Rounds","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/armor_piercing_rounds_sm.png","unit":"","text":"Armor Piercing Rounds: Shop icon small panorama:file://{images}/items/weapon/armor_piercing_rounds_sm.png to none"},
+ {"id":"backstabber-m-strshopiconsmall","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/backstabber_sm.png","unit":"","text":"Backstabber: Shop icon small panorama:file://{images}/items/weapon/backstabber_sm.png to none"},
+ {"id":"ballistic-enchantment-m-strshopiconsmall","group":"items","entity":"upgrade_bulletshredimbue","entity_name":"Ballistic Enchantment","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_seal_sm.png","unit":"","text":"Ballistic Enchantment: Shop icon small panorama:file://{images}/items/weapon/alchemical_seal_sm.png to none"},
+ {"id":"battle-vest-m-strshopiconsmall","group":"items","entity":"upgrade_regenerating_bullet_shield","entity_name":"Battle Vest","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/battle_vest_sm.png","unit":"","text":"Battle Vest: Shop icon small panorama:file://{images}/items/vitality/battle_vest_sm.png to none"},
+ {"id":"berserker-m-strshopiconsmall","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/berserker_sm.png","unit":"","text":"Berserker: Shop icon small panorama:file://{images}/items/weapon/berserker_sm.png to none"},
+ {"id":"blood-tribute-m-strshopiconsmall","group":"items","entity":"upgrade_blood_tribute","entity_name":"Blood Tribute","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/blood_tribute_sm.png","unit":"","text":"Blood Tribute: Shop icon small panorama:file://{images}/items/weapon/blood_tribute_sm.png to none"},
+ {"id":"boundless-spirit-m-strshopiconsmall","group":"items","entity":"upgrade_boundless_spirit","entity_name":"Boundless Spirit","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/boundless_spirit_sm.png","unit":"","text":"Boundless Spirit: Shop icon small panorama:file://{images}/items/spirit/boundless_spirit_sm.png to none"},
+ {"id":"bullet-lifesteal-m-strshopiconsmall","group":"items","entity":"upgrade_vampire","entity_name":"Bullet Lifesteal","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/bullet_lifesteal_sm.png","unit":"","text":"Bullet Lifesteal: Shop icon small panorama:file://{images}/items/vitality/bullet_lifesteal_sm.png to none"},
+ {"id":"bullet-resilience-m-strshopiconsmall","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/bullet_resilience_sm.png","unit":"","text":"Bullet Resilience: Shop icon small panorama:file://{images}/items/vitality/bullet_resilience_sm.png to none"},
+ {"id":"bullet-resist-shredder-m-strshopiconsmall","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/bullet_resist_shredder_sm.png","unit":"","text":"Bullet Resist Shredder: Shop icon small panorama:file://{images}/items/spirit/bullet_resist_shredder_sm.png to none"},
+ {"id":"burst-fire-m-strshopiconsmall","group":"items","entity":"upgrade_burst_fire","entity_name":"Burst Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/burst_fire_sm.png","unit":"","text":"Burst Fire: Shop icon small panorama:file://{images}/items/weapon/burst_fire_sm.png to none"},
+ {"id":"capacitor-m-strshopiconsmall","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/capacitor_sm.png","unit":"","text":"Capacitor: Shop icon small panorama:file://{images}/items/weapon/capacitor_sm.png to none"},
+ {"id":"celestial-blessing-m-strshopiconsmall","group":"items","entity":"upgrade_celestial_guidance","entity_name":"Celestial Blessing","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/celestial_guidance.psd","unit":"","text":"Celestial Blessing: Shop icon small panorama:file://{images}/items/brawl/celestial_guidance.psd to none"},
+ {"id":"cheat-death-m-strshopiconsmall","group":"items","entity":"upgrade_cheat_death","entity_name":"Cheat Death","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/cheat_death_sm.png","unit":"","text":"Cheat Death: Shop icon small panorama:file://{images}/items/vitality/cheat_death_sm.png to none"},
+ {"id":"cloak-of-opportunity-m-strshopiconsmall","group":"items","entity":"upgrade_cloak_of_opportunity","entity_name":"Cloak of Opportunity","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/cloak_of_opportunity.psd","unit":"","text":"Cloak of Opportunity: Shop icon small panorama:file://{images}/items/brawl/cloak_of_opportunity.psd to none"},
+ {"id":"close-quarters-m-strshopiconsmall","group":"items","entity":"upgrade_close_range","entity_name":"Close Quarters","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/close_quarters_sm.png","unit":"","text":"Close Quarters: Shop icon small panorama:file://{images}/items/weapon/close_quarters_sm.png to none"},
+ {"id":"cold-front-m-strshopiconsmall","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/cold_front_sm.png","unit":"","text":"Cold Front: Shop icon small panorama:file://{images}/items/spirit/cold_front_sm.png to none"},
+ {"id":"colossus-m-strshopiconsmall","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/colossus_sm.png","unit":"","text":"Colossus: Shop icon small panorama:file://{images}/items/vitality/colossus_sm.png to none"},
+ {"id":"compress-cooldown-m-strshopiconsmall","group":"items","entity":"upgrade_magic_tempo","entity_name":"Compress Cooldown","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/improved_cooldown_sm.png","unit":"","text":"Compress Cooldown: Shop icon small panorama:file://{images}/items/spirit/improved_cooldown_sm.png to none"},
+ {"id":"counterspell-m-strshopiconsmall","group":"items","entity":"upgrade_counterspell","entity_name":"Counterspell","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/counterspell_sm.png","unit":"","text":"Counterspell: Shop icon small panorama:file://{images}/items/vitality/counterspell_sm.png to none"},
+ {"id":"crippling-headshot-m-strshopiconsmall","group":"items","entity":"upgrade_banshee_slugs","entity_name":"Crippling Headshot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/crippling_headshot_sm.png","unit":"","text":"Crippling Headshot: Shop icon small panorama:file://{images}/items/weapon/crippling_headshot_sm.png to none"},
+ {"id":"crushing-fists-m-strshopiconsmall","group":"items","entity":"upgrade_crushing_fists","entity_name":"Crushing Fists","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/crushing_fists_sm.png","unit":"","text":"Crushing Fists: Shop icon small panorama:file://{images}/items/weapon/crushing_fists_sm.png to none"},
+ {"id":"cultist-sacrifice-m-strshopiconsmall","group":"items","entity":"upgrade_non_player_bonus_sacrifice","entity_name":"Cultist Sacrifice","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/cultist_sacrifice_sm.png","unit":"","text":"Cultist Sacrifice: Shop icon small panorama:file://{images}/items/weapon/cultist_sacrifice_sm.png to none"},
+ {"id":"cursed-relic-m-strshopiconsmall","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/curse_sm.png","unit":"","text":"Cursed Relic: Shop icon small panorama:file://{images}/items/spirit/curse_sm.png to none"},
+ {"id":"debuff-reducer-m-strshopiconsmall","group":"items","entity":"upgrade_debuff_reducer","entity_name":"Debuff Reducer","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/debuff_reducer_sm.png","unit":"","text":"Debuff Reducer: Shop icon small panorama:file://{images}/items/vitality/debuff_reducer_sm.png to none"},
+ {"id":"decay-m-strshopiconsmall","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/decay_sm.png","unit":"","text":"Decay: Shop icon small panorama:file://{images}/items/spirit/decay_sm.png to none"},
+ {"id":"disarming-hex-m-strshopiconsmall","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/disarming_hex_sm.png","unit":"","text":"Disarming Hex: Shop icon small panorama:file://{images}/items/spirit/disarming_hex_sm.png to none"},
+ {"id":"dispel-magic-m-strshopiconsmall","group":"items","entity":"upgrade_reduce_debuff_duration","entity_name":"Dispel Magic","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/debuff_remover_sm.png","unit":"","text":"Dispel Magic: Shop icon small panorama:file://{images}/items/vitality/debuff_remover_sm.png to none"},
+ {"id":"divine-barrier-m-strshopiconsmall","group":"items","entity":"upgrade_divine_barrier","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/divine_barrier_sm.png","unit":"","text":"Divine Barrier: Shop icon small panorama:file://{images}/items/vitality/divine_barrier_sm.png to none"},
+ {"id":"diviner-s-kevlar-m-strshopiconsmall","group":"items","entity":"upgrade_diviners_kevlar","entity_name":"Diviner's Kevlar","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/diviners_kevlar_sm.png","unit":"","text":"Diviner's Kevlar: Shop icon small panorama:file://{images}/items/vitality/diviners_kevlar_sm.png to none"},
+ {"id":"duration-extender-m-strshopiconsmall","group":"items","entity":"upgrade_arcane_extension","entity_name":"Duration Extender","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/duration_extender_sm.png","unit":"","text":"Duration Extender: Shop icon small panorama:file://{images}/items/spirit/duration_extender_sm.png to none"},
+ {"id":"echo-shard-m-strshopiconsmall","group":"items","entity":"upgrade_ability_power_shard","entity_name":"Echo Shard","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/echo_shard_sm.png","unit":"","text":"Echo Shard: Shop icon small panorama:file://{images}/items/spirit/echo_shard_sm.png to none"},
+ {"id":"electric-slippers-m-strshopiconsmall","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/electric_slippers.psd","unit":"","text":"Electric Slippers: Shop icon small panorama:file://{images}/items/brawl/electric_slippers.psd to none"},
+ {"id":"enchanter-s-emblem-m-strshopiconsmall","group":"items","entity":"upgrade_magic_shield","entity_name":"Enchanter's Emblem","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/enchanters_emblem_sm.png","unit":"","text":"Enchanter's Emblem: Shop icon small panorama:file://{images}/items/vitality/enchanters_emblem_sm.png to none"},
+ {"id":"enduring-speed-m-strshopiconsmall","group":"items","entity":"upgrade_cardio_calibrator","entity_name":"Enduring Speed","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/enduring_speed_sm.png","unit":"","text":"Enduring Speed: Shop icon small panorama:file://{images}/items/vitality/enduring_speed_sm.png to none"},
+ {"id":"escalating-exposure-m-strshopiconsmall","group":"items","entity":"upgrade_escalating_exposure","entity_name":"Escalating Exposure","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/escalating_exposure_sm.png","unit":"","text":"Escalating Exposure: Shop icon small panorama:file://{images}/items/spirit/escalating_exposure_sm.png to none"},
+ {"id":"escalating-resilience-m-strshopiconsmall","group":"items","entity":"upgrade_reinforcing_casings","entity_name":"Escalating Resilience","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/escalating_resilience_sm.png","unit":"","text":"Escalating Resilience: Shop icon small panorama:file://{images}/items/weapon/escalating_resilience_sm.png to none"},
+ {"id":"eternal-gift-m-strshopiconsmall","group":"items","entity":"upgrade_eternal_gift","entity_name":"Eternal Gift","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/eternal_gift.psd","unit":"","text":"Eternal Gift: Shop icon small panorama:file://{images}/items/brawl/eternal_gift.psd to none"},
+ {"id":"ethereal-shift-m-strshopiconsmall","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/ethereal_shift_sm.png","unit":"","text":"Ethereal Shift: Shop icon small panorama:file://{images}/items/spirit/ethereal_shift_sm.png to none"},
+ {"id":"express-shot-m-strshopiconsmall","group":"items","entity":"upgrade_express_shot","entity_name":"Express Shot","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/express_shot_sm.png","unit":"","text":"Express Shot: Shop icon small panorama:file://{images}/items/weapon/express_shot_sm.png to none"},
+ {"id":"extended-magazine-m-strshopiconsmall","group":"items","entity":"upgrade_clip_size","entity_name":"Extended Magazine","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/basic_magazine_sm.png","unit":"","text":"Extended Magazine: Shop icon small panorama:file://{images}/items/weapon/basic_magazine_sm.png to none"},
+ {"id":"extra-charge-m-strshopiconsmall","group":"items","entity":"upgrade_extra_charge","entity_name":"Extra Charge","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/extra_charge_sm.png","unit":"","text":"Extra Charge: Shop icon small panorama:file://{images}/items/spirit/extra_charge_sm.png to none"},
+ {"id":"extra-health-m-strshopiconsmall","group":"items","entity":"upgrade_health","entity_name":"Extra Health","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/extra_health_sm.png","unit":"","text":"Extra Health: Shop icon small panorama:file://{images}/items/vitality/extra_health_sm.png to none"},
+ {"id":"extra-regen-m-strshopiconsmall","group":"items","entity":"upgrade_endurance","entity_name":"Extra Regen","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/extra_regen_sm.png","unit":"","text":"Extra Regen: Shop icon small panorama:file://{images}/items/vitality/extra_regen_sm.png to none"},
+ {"id":"extra-spirit-m-strshopiconsmall","group":"items","entity":"upgrade_improved_spirit","entity_name":"Extra Spirit","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/extra_spirit_sm.png","unit":"","text":"Extra Spirit: Shop icon small panorama:file://{images}/items/spirit/extra_spirit_sm.png to none"},
+ {"id":"extra-stamina-m-strshopiconsmall","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/extra_stamina_sm.png","unit":"","text":"Extra Stamina: Shop icon small panorama:file://{images}/items/vitality/extra_stamina_sm.png to none"},
+ {"id":"fleetfoot-m-strshopiconsmall","group":"items","entity":"upgrade_fleetfoot_boots","entity_name":"Fleetfoot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/fleetfoot_sm.png","unit":"","text":"Fleetfoot: Shop icon small panorama:file://{images}/items/weapon/fleetfoot_sm.png to none"},
+ {"id":"focus-lens-m-strshopiconsmall","group":"items","entity":"upgrade_focus_lens","entity_name":"Focus Lens","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/focus_lens_sm.png","unit":"","text":"Focus Lens: Shop icon small panorama:file://{images}/items/spirit/focus_lens_sm.png to none"},
+ {"id":"fortitude-m-strshopiconsmall","group":"items","entity":"upgrade_chonky","entity_name":"Fortitude","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/fortitude_sm.png","unit":"","text":"Fortitude: Shop icon small panorama:file://{images}/items/vitality/fortitude_sm.png to none"},
+ {"id":"frenzy-m-strshopiconsmall","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/frenzy_sm.png","unit":"","text":"Frenzy: Shop icon small panorama:file://{images}/items/weapon/frenzy_sm.png to none"},
+ {"id":"frostbite-charm-m-strshopiconsmall","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/frostbite.psd","unit":"","text":"Frostbite Charm: Shop icon small panorama:file://{images}/items/brawl/frostbite.psd to none"},
+ {"id":"fury-trance-m-strshopiconsmall","group":"items","entity":"upgrade_fury_trance","entity_name":"Fury Trance","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/fury_trance_sm.png","unit":"","text":"Fury Trance: Shop icon small panorama:file://{images}/items/vitality/fury_trance_sm.png to none"},
+ {"id":"glass-cannon-m-strshopiconsmall","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/glass_cannon_sm.png","unit":"","text":"Glass Cannon: Shop icon small panorama:file://{images}/items/weapon/glass_cannon_sm.png to none"},
+ {"id":"greater-expansion-m-strshopiconsmall","group":"items","entity":"upgrade_tech_range","entity_name":"Greater Expansion","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/greater_expansion_sm.png","unit":"","text":"Greater Expansion: Shop icon small panorama:file://{images}/items/spirit/greater_expansion_sm.png to none"},
+ {"id":"guardian-ward-m-strshopiconsmall","group":"items","entity":"upgrade_guardian_ward","entity_name":"Guardian Ward","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/guardian_ward_sm.png","unit":"","text":"Guardian Ward: Shop icon small panorama:file://{images}/items/vitality/guardian_ward_sm.png to none"},
+ {"id":"haunting-shot-m-strshopiconsmall","group":"items","entity":"upgrade_eldritch_shot","entity_name":"Haunting Shot","section":"weapon","section_name":"Weapon","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/eldritch_shot.psd","unit":"","text":"Haunting Shot: Shop icon small panorama:file://{images}/items/brawl/eldritch_shot.psd to none"},
+ {"id":"headhunter-m-strshopiconsmall","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/headhunter_sm.png","unit":"","text":"Headhunter: Shop icon small panorama:file://{images}/items/weapon/headhunter_sm.png to none"},
+ {"id":"headshot-booster-m-strshopiconsmall","group":"items","entity":"upgrade_headshot_booster","entity_name":"Headshot Booster","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/headshot_booster_sm.png","unit":"","text":"Headshot Booster: Shop icon small panorama:file://{images}/items/weapon/headshot_booster_sm.png to none"},
+ {"id":"healbane-m-strshopiconsmall","group":"items","entity":"upgrade_healbane","entity_name":"Healbane","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/healbane_sm.png","unit":"","text":"Healbane: Shop icon small panorama:file://{images}/items/vitality/healbane_sm.png to none"},
+ {"id":"healing-booster-m-strshopiconsmall","group":"items","entity":"upgrade_healing_booster","entity_name":"Healing Booster","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/healing_booster_sm.png","unit":"","text":"Healing Booster: Shop icon small panorama:file://{images}/items/vitality/healing_booster_sm.png to none"},
+ {"id":"healing-nova-m-strshopiconsmall","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/healing_nova_sm.png","unit":"","text":"Healing Nova: Shop icon small panorama:file://{images}/items/vitality/healing_nova_sm.png to none"},
+ {"id":"healing-rite-m-strshopiconsmall","group":"items","entity":"upgrade_health_stimpak","entity_name":"Healing Rite","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/healing_rite_sm.png","unit":"","text":"Healing Rite: Shop icon small panorama:file://{images}/items/vitality/healing_rite_sm.png to none"},
+ {"id":"healing-tempo-m-strshopiconsmall","group":"items","entity":"upgrade_healbuff","entity_name":"Healing Tempo","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/healing_tempo_sm.png","unit":"","text":"Healing Tempo: Shop icon small panorama:file://{images}/items/vitality/healing_tempo_sm.png to none"},
+ {"id":"heroic-aura-m-strshopiconsmall","group":"items","entity":"upgrade_dps_aura","entity_name":"Heroic Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/heroic_aura_sm.png","unit":"","text":"Heroic Aura: Shop icon small panorama:file://{images}/items/weapon/heroic_aura_sm.png to none"},
+ {"id":"high-velocity-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_high_velocity_mag","entity_name":"High-Velocity Rounds","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/high_velocity_rounds_sm.png","unit":"","text":"High-Velocity Rounds: Shop icon small panorama:file://{images}/items/weapon/high_velocity_rounds_sm.png to none"},
+ {"id":"hollow-point-m-strshopiconsmall","group":"items","entity":"upgrade_hollow_point_rounds","entity_name":"Hollow Point","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/hollow_point_sm.png","unit":"","text":"Hollow Point: Shop icon small panorama:file://{images}/items/weapon/hollow_point_sm.png to none"},
+ {"id":"hunter-s-aura-m-strshopiconsmall","group":"items","entity":"upgrade_bullet_armor_reduction_aura","entity_name":"Hunter's Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/hunters_aura_sm.png","unit":"","text":"Hunter's Aura: Shop icon small panorama:file://{images}/items/weapon/hunters_aura_sm.png to none"},
+ {"id":"improved-spirit-m-strshopiconsmall","group":"items","entity":"upgrade_soaring_spirit","entity_name":"Improved Spirit","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/improved_spirit_sm.png","unit":"","text":"Improved Spirit: Shop icon small panorama:file://{images}/items/spirit/improved_spirit_sm.png to none"},
+ {"id":"infinite-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_infinite_rounds","entity_name":"Infinite Rounds","section":"weapon","section_name":"Weapon","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/infinite_rounds.psd","unit":"","text":"Infinite Rounds: Shop icon small panorama:file://{images}/items/brawl/infinite_rounds.psd to none"},
+ {"id":"infuser-m-strshopiconsmall","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/infuser_sm.png","unit":"","text":"Infuser: Shop icon small panorama:file://{images}/items/vitality/infuser_sm.png to none"},
+ {"id":"inhibitor-m-strshopiconsmall","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/inhibitor_sm.png","unit":"","text":"Inhibitor: Shop icon small panorama:file://{images}/items/vitality/inhibitor_sm.png to none"},
+ {"id":"intensifying-magazine-m-strshopiconsmall","group":"items","entity":"upgrade_intensifying_clip","entity_name":"Intensifying Magazine","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/intensifying_magazine_sm.png","unit":"","text":"Intensifying Magazine: Shop icon small panorama:file://{images}/items/weapon/intensifying_magazine_sm.png to none"},
+ {"id":"juggernaut-m-strshopiconsmall","group":"items","entity":"upgrade_juggernaut","entity_name":"Juggernaut","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/juggernaut_sm.png","unit":"","text":"Juggernaut: Shop icon small panorama:file://{images}/items/vitality/juggernaut_sm.png to none"},
+ {"id":"kinetic-dash-m-strshopiconsmall","group":"items","entity":"upgrade_kinetic_sash","entity_name":"Kinetic Dash","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/kinetic_dash_sm.png","unit":"","text":"Kinetic Dash: Shop icon small panorama:file://{images}/items/weapon/kinetic_dash_sm.png to none"},
+ {"id":"knockdown-m-strshopiconsmall","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/knockdown_sm.png","unit":"","text":"Knockdown: Shop icon small panorama:file://{images}/items/spirit/knockdown_sm.png to none"},
+ {"id":"leech-m-strshopiconsmall","group":"items","entity":"upgrade_damage_recycler","entity_name":"Leech","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/leech_sm.png","unit":"","text":"Leech: Shop icon small panorama:file://{images}/items/vitality/leech_sm.png to none"},
+ {"id":"lifestrike-m-strshopiconsmall","group":"items","entity":"upgrade_boxing_glove","entity_name":"Lifestrike","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/lifestrike_sm.png","unit":"","text":"Lifestrike: Shop icon small panorama:file://{images}/items/vitality/lifestrike_sm.png to none"},
+ {"id":"lightning-scroll-m-strshopiconsmall","group":"items","entity":"upgrade_ultimate_burst","entity_name":"Lightning Scroll","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/lightning_scroll_sm.png","unit":"","text":"Lightning Scroll: Shop icon small panorama:file://{images}/items/spirit/lightning_scroll_sm.png to none"},
+ {"id":"long-range-m-strshopiconsmall","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/long_range_sm.png","unit":"","text":"Long Range: Shop icon small panorama:file://{images}/items/weapon/long_range_sm.png to none"},
+ {"id":"lucky-shot-m-strshopiconsmall","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/lucky_shot_sm.png","unit":"","text":"Lucky Shot: Shop icon small panorama:file://{images}/items/weapon/lucky_shot_sm.png to none"},
+ {"id":"magic-carpet-m-strshopiconsmall","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/magic_carpet_sm.png","unit":"","text":"Magic Carpet: Shop icon small panorama:file://{images}/items/spirit/magic_carpet_sm.png to none"},
+ {"id":"majestic-leap-m-strshopiconsmall","group":"items","entity":"upgrade_rocket_booster","entity_name":"Majestic Leap","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/majestic_leap_sm.png","unit":"","text":"Majestic Leap: Shop icon small panorama:file://{images}/items/vitality/majestic_leap_sm.png to none"},
+ {"id":"melee-charge-m-strshopiconsmall","group":"items","entity":"upgrade_melee_charge","entity_name":"Melee Charge","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/melee_charge_sm.png","unit":"","text":"Melee Charge: Shop icon small panorama:file://{images}/items/weapon/melee_charge_sm.png to none"},
+ {"id":"melee-lifesteal-m-strshopiconsmall","group":"items","entity":"upgrade_lifestrike_gauntlets","entity_name":"Melee Lifesteal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/melee_lifesteal_sm.png","unit":"","text":"Melee Lifesteal: Shop icon small panorama:file://{images}/items/vitality/melee_lifesteal_sm.png to none"},
+ {"id":"mercurial-magnum-m-strshopiconsmall","group":"items","entity":"upgrade_ethereal_bullets","entity_name":"Mercurial Magnum","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mercurial_magnum_sm.png","unit":"","text":"Mercurial Magnum: Shop icon small panorama:file://{images}/items/spirit/mercurial_magnum_sm.png to none"},
+ {"id":"metal-skin-m-strshopiconsmall","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/metal_skin_sm.png","unit":"","text":"Metal Skin: Shop icon small panorama:file://{images}/items/vitality/metal_skin_sm.png to none"},
+ {"id":"monster-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_non_player_bonus","entity_name":"Monster Rounds","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/monster_rounds_sm.png","unit":"","text":"Monster Rounds: Shop icon small panorama:file://{images}/items/weapon/monster_rounds_sm.png to none"},
+ {"id":"mystic-burst-m-strshopiconsmall","group":"items","entity":"upgrade_magic_burst","entity_name":"Mystic Burst","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_burst_sm.png","unit":"","text":"Mystic Burst: Shop icon small panorama:file://{images}/items/spirit/mystic_burst_sm.png to none"},
+ {"id":"mystic-conduit-m-strshopiconsmall","group":"items","entity":"upgrade_patrons_blessing","entity_name":"Mystic Conduit","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/patrons_blessing.psd","unit":"","text":"Mystic Conduit: Shop icon small panorama:file://{images}/items/brawl/patrons_blessing.psd to none"},
+ {"id":"mystic-expansion-m-strshopiconsmall","group":"items","entity":"upgrade_magic_reach","entity_name":"Mystic Expansion","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_reach_sm.png","unit":"","text":"Mystic Expansion: Shop icon small panorama:file://{images}/items/spirit/mystic_reach_sm.png to none"},
+ {"id":"mystic-regeneration-m-strshopiconsmall","group":"items","entity":"upgrade_mystic_regeneration","entity_name":"Mystic Regeneration","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_regen_sm.png","unit":"","text":"Mystic Regeneration: Shop icon small panorama:file://{images}/items/spirit/mystic_regen_sm.png to none"},
+ {"id":"mystic-reverb-m-strshopiconsmall","group":"items","entity":"upgrade_mystic_reverb","entity_name":"Mystic Reverb","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_reverb_sm.png","unit":"","text":"Mystic Reverb: Shop icon small panorama:file://{images}/items/spirit/mystic_reverb_sm.png to none"},
+ {"id":"mystic-shot-m-strshopiconsmall","group":"items","entity":"upgrade_crackshot","entity_name":"Mystic Shot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/mystic_shot_sm.png","unit":"","text":"Mystic Shot: Shop icon small panorama:file://{images}/items/weapon/mystic_shot_sm.png to none"},
+ {"id":"mystic-slow-m-strshopiconsmall","group":"items","entity":"upgrade_magic_slow","entity_name":"Mystic Slow","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_slow_sm.png","unit":"","text":"Mystic Slow: Shop icon small panorama:file://{images}/items/spirit/mystic_slow_sm.png to none"},
+ {"id":"mystic-vulnerability-m-strshopiconsmall","group":"items","entity":"upgrade_magic_vulnerability","entity_name":"Mystic Vulnerability","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/mystic_vulnerability_sm.png","unit":"","text":"Mystic Vulnerability: Shop icon small panorama:file://{images}/items/spirit/mystic_vulnerability_sm.png to none"},
+ {"id":"mystical-piano-m-strshopiconsmall","group":"items","entity":"upgrade_mystical_piano","entity_name":"Mystical Piano","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/mystical_piano.psd","unit":"","text":"Mystical Piano: Shop icon small panorama:file://{images}/items/brawl/mystical_piano.psd to none"},
+ {"id":"nullification-burst-m-strshopiconsmall","group":"items","entity":"upgrade_nullification_aura","entity_name":"Nullification Burst","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/nullification_aura.psd","unit":"","text":"Nullification Burst: Shop icon small panorama:file://{images}/items/brawl/nullification_aura.psd to none"},
+ {"id":"omnicharge-signet-m-strshopiconsmall","group":"items","entity":"upgrade_omnicharge_pendant","entity_name":"Omnicharge Signet","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/omnicharge_pendant.psd","unit":"","text":"Omnicharge Signet: Shop icon small panorama:file://{images}/items/brawl/omnicharge_pendant.psd to none"},
+ {"id":"opening-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_pristine_emblem","entity_name":"Opening Rounds","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/opening_rounds_sm.png","unit":"","text":"Opening Rounds: Shop icon small panorama:file://{images}/items/weapon/opening_rounds_sm.png to none"},
+ {"id":"phantom-strike-m-strshopiconsmall","group":"items","entity":"upgrade_phantom_strike","entity_name":"Phantom Strike","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/phantom_strike_sm.png","unit":"","text":"Phantom Strike: Shop icon small panorama:file://{images}/items/vitality/phantom_strike_sm.png to none"},
+ {"id":"plated-armor-m-strshopiconsmall","group":"items","entity":"upgrade_deflecting_armor","entity_name":"Plated Armor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/plated_armor_sm.png","unit":"","text":"Plated Armor: Shop icon small panorama:file://{images}/items/vitality/plated_armor_sm.png to none"},
+ {"id":"point-blank-m-strshopiconsmall","group":"items","entity":"upgrade_close_quarter_combat","entity_name":"Point Blank","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/point_blank_sm.png","unit":"","text":"Point Blank: Shop icon small panorama:file://{images}/items/weapon/point_blank_sm.png to none"},
+ {"id":"prism-blast-m-strshopiconsmall","group":"items","entity":"upgrade_prism_blast","entity_name":"Prism Blast","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/prism_blast.psd","unit":"","text":"Prism Blast: Shop icon small panorama:file://{images}/items/brawl/prism_blast.psd to none"},
+ {"id":"quicksilver-reload-m-strshopiconsmall","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/quicksilver_reload_sm.png","unit":"","text":"Quicksilver Reload: Shop icon small panorama:file://{images}/items/spirit/quicksilver_reload_sm.png to none"},
+ {"id":"radiant-regeneration-m-strshopiconsmall","group":"items","entity":"upgrade_resonant_healing","entity_name":"Radiant Regeneration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/radiant_regeneration_sm.png","unit":"","text":"Radiant Regeneration: Shop icon small panorama:file://{images}/items/spirit/radiant_regeneration_sm.png to none"},
+ {"id":"rapid-recharge-m-strshopiconsmall","group":"items","entity":"upgrade_rapid_recharge","entity_name":"Rapid Recharge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/rapid_recharge_sm.png","unit":"","text":"Rapid Recharge: Shop icon small panorama:file://{images}/items/spirit/rapid_recharge_sm.png to none"},
+ {"id":"rapid-rounds-m-strshopiconsmall","group":"items","entity":"upgrade_rapid_rounds","entity_name":"Rapid Rounds","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/rapid_rounds_sm.png","unit":"","text":"Rapid Rounds: Shop icon small panorama:file://{images}/items/weapon/rapid_rounds_sm.png to none"},
+ {"id":"reactive-barrier-m-strshopiconsmall","group":"items","entity":"upgrade_vex_barrier","entity_name":"Reactive Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/reactive_barrier_sm.png","unit":"","text":"Reactive Barrier: Shop icon small panorama:file://{images}/items/vitality/reactive_barrier_sm.png to none"},
+ {"id":"rebuttal-m-strshopiconsmall","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/rebuttal_sm.png","unit":"","text":"Rebuttal: Shop icon small panorama:file://{images}/items/vitality/rebuttal_sm.png to none"},
+ {"id":"recharging-rush-m-strshopiconsmall","group":"items","entity":"upgrade_rechargingbullets","entity_name":"Recharging Rush","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/recharging_rounds_sm.png","unit":"","text":"Recharging Rush: Shop icon small panorama:file://{images}/items/weapon/recharging_rounds_sm.png to none"},
+ {"id":"refresher-m-strshopiconsmall","group":"items","entity":"upgrade_ability_refresher","entity_name":"Refresher","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/refresher_sm.png","unit":"","text":"Refresher: Shop icon small panorama:file://{images}/items/spirit/refresher_sm.png to none"},
+ {"id":"rescue-beam-m-strshopiconsmall","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/rescue_beam_sm.png","unit":"","text":"Rescue Beam: Shop icon small panorama:file://{images}/items/vitality/rescue_beam_sm.png to none"},
+ {"id":"restorative-locket-m-strshopiconsmall","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/restorative_locket_sm.png","unit":"","text":"Restorative Locket: Shop icon small panorama:file://{images}/items/vitality/restorative_locket_sm.png to none"},
+ {"id":"restorative-shot-m-strshopiconsmall","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/restorative_shot_sm.png","unit":"","text":"Restorative Shot: Shop icon small panorama:file://{images}/items/weapon/restorative_shot_sm.png to none"},
+ {"id":"return-fire-m-strshopiconsmall","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/return_fire_sm.png","unit":"","text":"Return Fire: Shop icon small panorama:file://{images}/items/vitality/return_fire_sm.png to none"},
+ {"id":"ricochet-m-strshopiconsmall","group":"items","entity":"upgrade_ricochet","entity_name":"Ricochet","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/ricochet_sm.png","unit":"","text":"Ricochet: Shop icon small panorama:file://{images}/items/weapon/ricochet_sm.png to none"},
+ {"id":"runed-gauntlets-m-strshopiconsmall","group":"items","entity":"upgrade_runed_gauntlets","entity_name":"Runed Gauntlets","section":"weapon","section_name":"Weapon","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/runed_gauntlets.psd","unit":"","text":"Runed Gauntlets: Shop icon small panorama:file://{images}/items/brawl/runed_gauntlets.psd to none"},
+ {"id":"rusted-barrel-m-strshopiconsmall","group":"items","entity":"upgrade_withering_whip","entity_name":"Rusted Barrel","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/rusted_barrel_sm.png","unit":"","text":"Rusted Barrel: Shop icon small panorama:file://{images}/items/spirit/rusted_barrel_sm.png to none"},
+ {"id":"scourge-m-strshopiconsmall","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/scourge_sm.png","unit":"","text":"Scourge: Shop icon small panorama:file://{images}/items/spirit/scourge_sm.png to none"},
+ {"id":"seraphim-wings-m-strshopiconsmall","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/icarus_wings.psd","unit":"","text":"Seraphim Wings: Shop icon small panorama:file://{images}/items/brawl/icarus_wings.psd to none"},
+ {"id":"shadow-strike-m-strshopiconsmall","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/shadow_strike.psd","unit":"","text":"Shadow Strike: Shop icon small panorama:file://{images}/items/brawl/shadow_strike.psd to none"},
+ {"id":"shadow-weave-m-strshopiconsmall","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/shadow_weave_sm.png","unit":"","text":"Shadow Weave: Shop icon small panorama:file://{images}/items/weapon/shadow_weave_sm.png to none"},
+ {"id":"sharpshooter-m-strshopiconsmall","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/sharp_shooter_sm.png","unit":"","text":"Sharpshooter: Shop icon small panorama:file://{images}/items/weapon/sharp_shooter_sm.png to none"},
+ {"id":"shrink-ray-m-strshopiconsmall","group":"items","entity":"upgrade_shrink_ray","entity_name":"Shrink Ray","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/shrink_ray.psd","unit":"","text":"Shrink Ray: Shop icon small panorama:file://{images}/items/brawl/shrink_ray.psd to none"},
+ {"id":"silence-wave-m-strshopiconsmall","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/silence_glyph_sm.png","unit":"","text":"Silence Wave: Shop icon small panorama:file://{images}/items/spirit/silence_glyph_sm.png to none"},
+ {"id":"silencer-m-strshopiconsmall","group":"items","entity":"upgrade_proc_silence","entity_name":"Silencer","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/silencer_sm.png","unit":"","text":"Silencer: Shop icon small panorama:file://{images}/items/weapon/silencer_sm.png to none"},
+ {"id":"siphon-bullets-m-strshopiconsmall","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/siphon_bullets_sm.png","unit":"","text":"Siphon Bullets: Shop icon small panorama:file://{images}/items/vitality/siphon_bullets_sm.png to none"},
+ {"id":"slowing-bullets-m-strshopiconsmall","group":"items","entity":"upgrade_slowing_bullets","entity_name":"Slowing Bullets","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/slowing_bullets_sm.png","unit":"","text":"Slowing Bullets: Shop icon small panorama:file://{images}/items/weapon/slowing_bullets_sm.png to none"},
+ {"id":"slowing-hex-m-strshopiconsmall","group":"items","entity":"upgrade_containment","entity_name":"Slowing Hex","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/slowing_hex_sm.png","unit":"","text":"Slowing Hex: Shop icon small panorama:file://{images}/items/spirit/slowing_hex_sm.png to none"},
+ {"id":"spellbreaker-m-strshopiconsmall","group":"items","entity":"upgrade_spellbreaker","entity_name":"Spellbreaker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/spellbreaker_sm.png","unit":"","text":"Spellbreaker: Shop icon small panorama:file://{images}/items/vitality/spellbreaker_sm.png to none"},
+ {"id":"spellslinger-m-strshopiconsmall","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/spell_slinger_sm.png","unit":"","text":"Spellslinger: Shop icon small panorama:file://{images}/items/weapon/spell_slinger_sm.png to none"},
+ {"id":"spirit-burn-m-strshopiconsmall","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/spirit_burn_sm.png","unit":"","text":"Spirit Burn: Shop icon small panorama:file://{images}/items/spirit/spirit_burn_sm.png to none"},
+ {"id":"spirit-lifesteal-m-strshopiconsmall","group":"items","entity":"upgrade_health_stealing_magic","entity_name":"Spirit Lifesteal","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/spirit_lifesteal_sm.png","unit":"","text":"Spirit Lifesteal: Shop icon small panorama:file://{images}/items/vitality/spirit_lifesteal_sm.png to none"},
+ {"id":"spirit-rend-m-strshopiconsmall","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/spellslinger_headshots_sm.png","unit":"","text":"Spirit Rend: Shop icon small panorama:file://{images}/items/weapon/spellslinger_headshots_sm.png to none"},
+ {"id":"spirit-resilience-m-strshopiconsmall","group":"items","entity":"upgrade_tech_purge","entity_name":"Spirit Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/spirit_resilience_sm.png","unit":"","text":"Spirit Resilience: Shop icon small panorama:file://{images}/items/vitality/spirit_resilience_sm.png to none"},
+ {"id":"spirit-sap-m-strshopiconsmall","group":"items","entity":"upgrade_spirit_sap","entity_name":"Spirit Sap","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/spirit_sap_sm.png","unit":"","text":"Spirit Sap: Shop icon small panorama:file://{images}/items/spirit/spirit_sap_sm.png to none"},
+ {"id":"spirit-shielding-m-strshopiconsmall","group":"items","entity":"upgrade_spirit_bubble","entity_name":"Spirit Shielding","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/spirit_shielding_sm.png","unit":"","text":"Spirit Shielding: Shop icon small panorama:file://{images}/items/vitality/spirit_shielding_sm.png to none"},
+ {"id":"spirit-shredder-bullets-m-strshopiconsmall","group":"items","entity":"upgrade_tech_defense_shredders","entity_name":"Spirit Shredder Bullets","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/spirit_shredder_bullets_sm.png","unit":"","text":"Spirit Shredder Bullets: Shop icon small panorama:file://{images}/items/weapon/spirit_shredder_bullets_sm.png to none"},
+ {"id":"spirit-snatch-m-strshopiconsmall","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/spirit_snatch_sm.png","unit":"","text":"Spirit Snatch: Shop icon small panorama:file://{images}/items/spirit/spirit_snatch_sm.png to none"},
+ {"id":"spirit-strike-m-strshopiconsmall","group":"items","entity":"upgrade_acolytes_glove","entity_name":"Spirit Strike","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/spirit_strike_sm.png","unit":"","text":"Spirit Strike: Shop icon small panorama:file://{images}/items/spirit/spirit_strike_sm.png to none"},
+ {"id":"spiritual-overflow-m-strshopiconsmall","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/spiritual_overflow_sm.png","unit":"","text":"Spiritual Overflow: Shop icon small panorama:file://{images}/items/weapon/spiritual_overflow_sm.png to none"},
+ {"id":"split-shot-m-strshopiconsmall","group":"items","entity":"upgrade_split_shot","entity_name":"Split Shot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/split_shot_sm.png","unit":"","text":"Split Shot: Shop icon small panorama:file://{images}/items/weapon/split_shot_sm.png to none"},
+ {"id":"sprint-boots-m-strshopiconsmall","group":"items","entity":"upgrade_sprint_booster","entity_name":"Sprint Boots","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/sprint_boots_sm.png","unit":"","text":"Sprint Boots: Shop icon small panorama:file://{images}/items/vitality/sprint_boots_sm.png to none"},
+ {"id":"stamina-mastery-m-strshopiconsmall","group":"items","entity":"upgrade_superior_stamina","entity_name":"Stamina Mastery","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/stamina_mastery_sm.png","unit":"","text":"Stamina Mastery: Shop icon small panorama:file://{images}/items/vitality/stamina_mastery_sm.png to none"},
+ {"id":"superior-cooldown-m-strshopiconsmall","group":"items","entity":"upgrade_cooldown_reduction","entity_name":"Superior Cooldown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/superior_cooldown_sm.png","unit":"","text":"Superior Cooldown: Shop icon small panorama:file://{images}/items/spirit/superior_cooldown_sm.png to none"},
+ {"id":"superior-duration-m-strshopiconsmall","group":"items","entity":"upgrade_imbued_duration_extender","entity_name":"Superior Duration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/superior_duration_sm.png","unit":"","text":"Superior Duration: Shop icon small panorama:file://{images}/items/spirit/superior_duration_sm.png to none"},
+ {"id":"suppressor-m-strshopiconsmall","group":"items","entity":"upgrade_suppressor","entity_name":"Suppressor","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/suppressor_sm.png","unit":"","text":"Suppressor: Shop icon small panorama:file://{images}/items/spirit/suppressor_sm.png to none"},
+ {"id":"surge-of-power-m-strshopiconsmall","group":"items","entity":"upgrade_magic_storm","entity_name":"Surge of Power","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/surge_of_power_sm.png","unit":"","text":"Surge of Power: Shop icon small panorama:file://{images}/items/spirit/surge_of_power_sm.png to none"},
+ {"id":"swift-striker-m-strshopiconsmall","group":"items","entity":"upgrade_blitz_bullets","entity_name":"Swift Striker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/swift_striker_sm.png","unit":"","text":"Swift Striker: Shop icon small panorama:file://{images}/items/weapon/swift_striker_sm.png to none"},
+ {"id":"tankbuster-m-strshopiconsmall","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/tankbuster_sm.png","unit":"","text":"Tankbuster: Shop icon small panorama:file://{images}/items/spirit/tankbuster_sm.png to none"},
+ {"id":"tesla-bullets-m-strshopiconsmall","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/tesla_bullets_sm.png","unit":"","text":"Tesla Bullets: Shop icon small panorama:file://{images}/items/weapon/tesla_bullets_sm.png to none"},
+ {"id":"titanic-magazine-m-strshopiconsmall","group":"items","entity":"upgrade_titan_round","entity_name":"Titanic Magazine","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/titanic_magazine_sm.png","unit":"","text":"Titanic Magazine: Shop icon small panorama:file://{images}/items/weapon/titanic_magazine_sm.png to none"},
+ {"id":"torment-pulse-m-strshopiconsmall","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/torment_pulse_sm.png","unit":"","text":"Torment Pulse: Shop icon small panorama:file://{images}/items/spirit/torment_pulse_sm.png to none"},
+ {"id":"toxic-bullets-m-strshopiconsmall","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/toxic_bullets_sm.png","unit":"","text":"Toxic Bullets: Shop icon small panorama:file://{images}/items/weapon/toxic_bullets_sm.png to none"},
+ {"id":"transcendent-cooldown-m-strshopiconsmall","group":"items","entity":"upgrade_transcendent_cooldown","entity_name":"Transcendent Cooldown","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/transcendent_cooldown_sm.png","unit":"","text":"Transcendent Cooldown: Shop icon small panorama:file://{images}/items/spirit/transcendent_cooldown_sm.png to none"},
+ {"id":"trophy-collector-m-strshopiconsmall","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/trophy_collector_sm.png","unit":"","text":"Trophy Collector: Shop icon small panorama:file://{images}/items/vitality/trophy_collector_sm.png to none"},
+ {"id":"unstable-concoction-m-strshopiconsmall","group":"items","entity":"upgrade_unstable_concoction","entity_name":"Unstable Concoction","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/unstable_concoction.psd","unit":"","text":"Unstable Concoction: Shop icon small panorama:file://{images}/items/brawl/unstable_concoction.psd to none"},
+ {"id":"unstoppable-m-strshopiconsmall","group":"items","entity":"upgrade_unstoppable","entity_name":"Unstoppable","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/unstoppable_sm.png","unit":"","text":"Unstoppable: Shop icon small panorama:file://{images}/items/vitality/unstoppable_sm.png to none"},
+ {"id":"vampiric-burst-m-strshopiconsmall","group":"items","entity":"upgrade_surging_power","entity_name":"Vampiric Burst","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/vampiric_burst_sm.png","unit":"","text":"Vampiric Burst: Shop icon small panorama:file://{images}/items/vitality/vampiric_burst_sm.png to none"},
+ {"id":"veil-walker-m-strshopiconsmall","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/veil_walker_sm.png","unit":"","text":"Veil Walker: Shop icon small panorama:file://{images}/items/vitality/veil_walker_sm.png to none"},
+ {"id":"vortex-web-m-strshopiconsmall","group":"items","entity":"upgrade_aoe_root","entity_name":"Vortex Web","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/spirit/vortex_web_sm.png","unit":"","text":"Vortex Web: Shop icon small panorama:file://{images}/items/spirit/vortex_web_sm.png to none"},
+ {"id":"warp-stone-m-strshopiconsmall","group":"items","entity":"upgrade_warp_stone","entity_name":"Warp Stone","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/warp_stone_sm.png","unit":"","text":"Warp Stone: Shop icon small panorama:file://{images}/items/vitality/warp_stone_sm.png to none"},
+ {"id":"weakening-headshot-m-strshopiconsmall","group":"items","entity":"upgrade_headshot_booster2","entity_name":"Weakening Headshot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/weakening_headshot_sm.png","unit":"","text":"Weakening Headshot: Shop icon small panorama:file://{images}/items/weapon/weakening_headshot_sm.png to none"},
+ {"id":"weapon-shielding-m-strshopiconsmall","group":"items","entity":"upgrade_weapon_shielding","entity_name":"Weapon Shielding","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/weapon_shielding_sm.png","unit":"","text":"Weapon Shielding: Shop icon small panorama:file://{images}/items/vitality/weapon_shielding_sm.png to none"},
+ {"id":"weighted-shots-m-strshopiconsmall","group":"items","entity":"upgrade_weighted_shots","entity_name":"Weighted Shots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/weighted_shots_sm.png","unit":"","text":"Weighted Shots: Shop icon small panorama:file://{images}/items/weapon/weighted_shots_sm.png to none"},
+ {"id":"witchmail-m-strshopiconsmall","group":"items","entity":"upgrade_absorbing_armor","entity_name":"Witchmail","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/witchmail_sm.png","unit":"","text":"Witchmail: Shop icon small panorama:file://{images}/items/vitality/witchmail_sm.png to none"},
+ {"id":"all-heroes-place-poster-m-strshopiconsmall","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"cosmetic_item_voting_poster","section_name":"Place Poster","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/seasonal/voting_poster.psd","unit":"","text":"All heroes, Place Poster: Shop icon small panorama:file://{images}/items/seasonal/voting_poster.psd to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-01-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_01","section_name":"item_projectile_test_01","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-02-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_02","section_name":"item_projectile_test_02","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-03-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_03","section_name":"item_projectile_test_03","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-04-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_04","section_name":"item_projectile_test_04","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-05-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_05","section_name":"item_projectile_test_05","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-item-projectile-test-06-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"item_projectile_test_06","section_name":"item_projectile_test_06","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/alchemical_fire_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/alchemical_fire_sm.png to none"},
+ {"id":"items-not-in-the-shop-aerial-supremacy-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_aerial_supremacy","section_name":"Aerial Supremacy","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/aerial_mastery.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/aerial_mastery.psd to none"},
+ {"id":"items-not-in-the-shop-ancient-shield-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_ancient_shield","section_name":"Ancient Shield","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/ancient_shielding.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/ancient_shielding.psd to none"},
+ {"id":"items-not-in-the-shop-apex-combat-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_apex_combat","section_name":"Apex Combat","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/apex_combat.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/apex_combat.psd to none"},
+ {"id":"items-not-in-the-shop-bullet-armor-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_bullet_armor","section_name":"Bullet Armor","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/bullet_resilience_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/vitality/bullet_resilience_sm.png to none"},
+ {"id":"items-not-in-the-shop-haunting-scream-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_haunting_scream","section_name":"Haunting Scream","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/haunting_scream.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/haunting_scream.psd to none"},
+ {"id":"items-not-in-the-shop-toughness-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_health_2","section_name":"Toughness","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:","unit":"","text":"Items not in the shop: Shop icon small panorama: to none"},
+ {"id":"items-not-in-the-shop-endless-magazine-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_infinitemagazine","section_name":"Endless Magazine","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:","unit":"","text":"Items not in the shop: Shop icon small panorama: to none"},
+ {"id":"items-not-in-the-shop-shadow-step-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_shadow_step","section_name":"Shadow Step","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/shadow_step.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/shadow_step.psd to none"},
+ {"id":"items-not-in-the-shop-silencer-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_silencer","section_name":"Silencer","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/weapon/silencer_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/weapon/silencer_sm.png to none"},
+ {"id":"items-not-in-the-shop-spirit-armor-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_tech_armor","section_name":"Spirit Armor","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/vitality/spirit_resilience_sm.png","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/vitality/spirit_resilience_sm.png to none"},
+ {"id":"items-not-in-the-shop-timeless-emblem-m-strshopiconsmall","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_timeless_emblem","section_name":"Timeless Emblem","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/brawl/timeless_emblem.psd","unit":"","text":"Items not in the shop: Shop icon small panorama:file://{images}/items/brawl/timeless_emblem.psd to none"},
+ {"id":"other-abilities-snowball-m-strshopiconsmall","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"cosmetic_item_snowball","section_name":"Snowball","stat":"struct:m_strShopIconSmall","label":"Shop icon small","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/items/seasonal/2025_snowball.psd","unit":"","text":"Other abilities: Shop icon small panorama:file://{images}/items/seasonal/2025_snowball.psd to none"}
+ ]
+}

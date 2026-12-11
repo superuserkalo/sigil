@@ -1,37 +1,221 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-27-5852",
  "build": 5852,
- "previous_build": 5839,
+ "previous_build": 5842,
  "date": "2025-08-27",
  "time": "2025-08-27T21:02:35Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "cb41f56c521488d14109d7b6faf3b7fc88547942",
-  "previous_commit": "8aa28642f286c9740bb3e4def876f399efdd9dc2",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8aa28642f286...cb41f56c5214"
+  "previous_commit": "a26b05dd8c2b123b5b70dd9c1d69c48c987218ca",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a26b05dd8c2b...cb41f56c5214"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Drifter Emerges from the Shadows",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1809235871564856",
+  "posted": "2025-08-27T21:00:11Z",
+  "gid": "1809235871564856"
+ },
+ "notes": {
+  "title": "Drifter Emerges from the Shadows",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1809235871564856",
+  "posted": "2025-08-27T21:00:11Z",
+  "gid": "1809235871564856",
+  "lines": [
+   "Hero Spotlight: Drifter",
+   "Something ancient has arrived in New York... a nameless horror known only as the Drifter. Relentless as time, as certain as death, once Drifter sets his eyes on a victim there's nothing they can do to stop him. They can try to run, but his Bloodscent drives him forward, leading him to isolated prey. Even if they manage to escape it doesn't matter, as Stalker's Mark allows Drifter to appear right behind his enemies before lunging in for the kill with a vicious Rend. Soon Eternal Night comes, and a faint whistling in the breeze will be joined by a chorus of screams. - 'Everyone's got weaknesses, but mercy ain't one of mine.'",
+   "You'll be able to find the Drifter lurking right behind you in games starting today. We'll be back here on Friday at 2pm PDT for the conclusion of our hero update with the release of Victor. See you then!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_astro"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_drifter"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  }
+ },
+ "abilities": {
+  "ability_drifter_hunger": {
+   "name": "Bloodscent",
+   "hero": "hero_drifter",
+   "slot": 3,
+   "icon": "/img/abilities/ability_drifter_hunger.webp"
+  },
+  "ability_gravity_lasso": {
+   "name": "Spirit Lasso",
+   "hero": "hero_astro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_gravity_lasso.webp"
+  },
+  "ability_melee_drifter": {
+   "name": "Melee",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/ability_melee_drifter.webp"
+  },
+  "ability_vampirebat_batblink": {
+   "name": "Sanguine Retreat",
+   "hero": "hero_vampirebat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_vampirebat_batblink.webp"
+  },
+  "citadel_weapon_drifter_alt": {
+   "name": "citadel_weapon_drifter_alt",
+   "icon": "/img/abilities/citadel_weapon_drifter_alt.webp"
+  },
+  "citadel_weapon_drifter_set": {
+   "name": "Weapon",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/citadel_weapon_drifter_set.webp"
+  },
+  "drifter_blood_blast": {
+   "name": "Rend",
+   "hero": "hero_drifter",
+   "slot": 1,
+   "icon": "/img/abilities/drifter_blood_blast.webp"
+  },
+  "drifter_darkness": {
+   "name": "Eternal Night",
+   "hero": "hero_drifter",
+   "slot": 4,
+   "icon": "/img/abilities/drifter_darkness.webp"
+  },
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  },
+  "drifter_shadow_mark_teleport": {
+   "name": "Ambush",
+   "icon": "/img/abilities/drifter_shadow_mark_teleport.webp"
+  }
+ },
  "counts": {
-  "changes": 7,
+  "changes": 16,
   "buffs": 1,
   "nerfs": 0,
-  "added": 6,
+  "added": 9,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 7,
+  "mechanic": 5,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5143c01743d56913a6b3f47a18758afb93bbe2379f246a9f571c4e543aa70e95",
+  "generated": "2026-12-11T04:33:21Z",
+  "count": 3
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "85319bf5f3098cc7e3f3918d34803235566dd23cdc478a13196e5703b7c7c3e4",
+  "generated": "2026-12-11T04:40:40Z",
+  "headline": "Drifter joins as a new hero; Holliday's Spirit Lasso gains a stun modifier",
+  "summary": "This update adds Drifter, a new hero with a full new kit: Bloodscent, Eternal Night, Melee, Rend, Stalker's Mark and a weapon, plus a new shared Ambush ability. Drifter's only numeric value is max health going from 725 to 750, so his real strength will show only once players learn the kit. Holliday gets a new stun on Spirit Lasso targets, which is a clear gain for her, though the portal-passthrough change is unclear.",
+  "game_wide": "The input contains no GAME-WIDE changes, so this update's balance effects are limited to Drifter's new kit and the Holliday changes.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "A new stun on Spirit Lasso targets adds real disruption. The removed portal-passthrough rule is unclear and may offset some of it."
+   }
+  ],
+  "tokens": {
+   "input": 1103,
+   "output": 1177
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-bloodscent-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Bloodscent: New ability"},
- {"id":"drifter-melee-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_melee_drifter","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Melee: New ability"},
- {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":725,"new":750,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter: Max health 725 to 750"},
- {"id":"drifter-weapon-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Weapon: New ability"},
- {"id":"drifter-rend-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Rend: New ability"},
- {"id":"drifter-eternal-night-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Eternal Night: New ability"},
- {"id":"drifter-stalker-s-mark-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Drifter, Stalker's Mark: New ability"}
+ {"id":"drifter-bloodscent-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Bloodscent: New ability"},
+ {"id":"drifter-melee-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_melee_drifter","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Melee: New ability"},
+ {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":725,"new":750,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter: Max health 725 to 750"},
+ {"id":"drifter-m-bprereleaseonly","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Drifter: Prerelease only yes to no","ai_label":"Drifter prerelease-only access flag"},
+ {"id":"drifter-weapon-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Weapon: New ability"},
+ {"id":"drifter-rend-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Rend: New ability"},
+ {"id":"drifter-eternal-night-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Eternal Night: New ability"},
+ {"id":"drifter-stalker-s-mark-added","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Drifter, Stalker's Mark: New ability"},
+ {"id":"holliday-spirit-lasso-m-gravitylassotarget-m-stunmodifier","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_GravityLassoTarget/m_StunModifier","label":"New modifier: lasso stun (gravity lasso target: stun modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Holliday, Spirit Lasso: New modifier: lasso stun (gravity lasso target: stun modifier)","ai_label":"Holliday Spirit Lasso stun modifier on lassoed target"},
+ {"id":"holliday-spirit-lasso-m-weaponinfo-m-bdontpassthroughportals","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_WeaponInfo/m_bDontPassThroughPortals","label":"Weapon info: Dont pass through portals","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"unit":"","notes":"no_notes","text":"Holliday, Spirit Lasso: Weapon info: Dont pass through portals yes to none","ai_label":"Holliday Spirit Lasso portal pass-through restriction"},
+ {"id":"holliday-spirit-lasso-m-gravitylassotarget-m-linkeffect","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_GravityLassoTarget/m_LinkEffect","label":"Gravity lasso target: Link effect","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/astro/astro_lasso_rope.vpcf","unit":"","text":"Holliday, Spirit Lasso: Gravity lasso target: Link effect none to resource_name:particles/abilities/astro/astro_lasso_rope.vpcf"},
+ {"id":"holliday-spirit-lasso-m-targetwarningparticle","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"struct:m_TargetWarningParticle","label":"Target warning particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/astro/astro_lasso_rope_precast.vpcf","unit":"","text":"Holliday, Spirit Lasso: Target warning particle resource_name:particles/abilities/astro/astro_lasso_rope_precast.vpcf to none"},
+ {"id":"mina-sanguine-retreat-m-deploymentinfo-m-previewmodel","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"struct:m_deploymentInfo/m_previewModel","label":"M deployment info: M preview model","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/particle/sphere.vmdl","unit":"","text":"Mina, Sanguine Retreat: M deployment info: M preview model resource_name:models/particle/sphere.vmdl to none"},
+ {"id":"mina-sanguine-retreat-m-deploymentinfo-m-previewparticle","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batblink","section_name":"Sanguine Retreat","stat":"struct:m_deploymentInfo/m_previewParticle","label":"M deployment info: M preview particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/dynamo/dynamo_void_sphere_preview.vpcf","new":"resource_name:particles/abilities/vampirebat/vampirebat_blink_preview.vpcf","unit":"","text":"Mina, Sanguine Retreat: M deployment info: M preview particle resource_name:particles/abilities/dynamo/dynamo_void_sphere_preview.vpcf to resource_name:particles/abilities/vampirebat/vampirebat_blink_preview.vpcf"},
+ {"id":"other-abilities-citadel-weapon-drifter-alt-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_drifter_alt","section_name":"citadel_weapon_drifter_alt","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-ambush-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"drifter_shadow_mark_teleport","section_name":"Ambush","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
  ]
 }

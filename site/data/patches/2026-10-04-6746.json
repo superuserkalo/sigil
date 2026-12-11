@@ -1,0 +1,76 @@
+{
+ "schema": 2,
+ "id": "2026-10-04-6746",
+ "build": 6746,
+ "previous_build": 6745,
+ "date": "2026-10-04",
+ "time": "2026-10-04T16:50:45Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5c722c016fb21a4ef142e523785745093dd589a2",
+  "previous_commit": "64202c4fc575152aa680620cef54120c400f8e66",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/64202c4fc575...5c722c016fb2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 11,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 11,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "406281e1e0ef20d8ec536f161151aaf43e0d6cca297b0fd2fbb369058d5d33c6",
+  "generated": "2026-12-11T04:31:05Z",
+  "count": 11
+ },
+ "changes": [
+ {"id":"game-m-streetbrawl-m-icorruptitemround","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_iCorruptItemRound","label":"Street Brawl: Corrupt item round","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":0,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Corrupt item round 5 to 0","ai_label":"Street Brawl round when corrupt items start appearing"},
+ {"id":"trooper-base-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Trooper base (NPC): Acceleration 200 to 1000","ai_label":"Base trooper acceleration"},
+ {"id":"trooper-base-npc-m-flstrafespeed","group":"general","entity":"npc_units-trooper_base","entity_name":"Trooper base (NPC)","section":"base","section_name":"","stat":"struct:m_flStrafeSpeed","label":"Strafe speed","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Trooper base (NPC): Strafe speed 0 to 150","ai_label":"Base trooper strafe speed"},
+ {"id":"trooper-medic-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Trooper medic (NPC): Acceleration 200 to 1000","ai_label":"Medic trooper acceleration"},
+ {"id":"trooper-medic-npc-m-flstrafespeed","group":"general","entity":"npc_units-trooper_medic","entity_name":"Trooper medic (NPC)","section":"base","section_name":"","stat":"struct:m_flStrafeSpeed","label":"Strafe speed","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Trooper medic (NPC): Strafe speed 0 to 150","ai_label":"Medic trooper strafe speed"},
+ {"id":"trooper-melee-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Trooper melee (NPC): Acceleration 200 to 1000","ai_label":"Melee trooper acceleration"},
+ {"id":"trooper-melee-npc-m-flstrafespeed","group":"general","entity":"npc_units-trooper_melee","entity_name":"Trooper melee (NPC)","section":"base","section_name":"","stat":"struct:m_flStrafeSpeed","label":"Strafe speed","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Trooper melee (NPC): Strafe speed 0 to 150","ai_label":"Melee trooper strafe speed"},
+ {"id":"trooper-normal-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Trooper normal (NPC): Acceleration 200 to 1000","ai_label":"Normal trooper acceleration"},
+ {"id":"trooper-normal-npc-m-flstrafespeed","group":"general","entity":"npc_units-trooper_normal","entity_name":"Trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flStrafeSpeed","label":"Strafe speed","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Trooper normal (NPC): Strafe speed 0 to 150","ai_label":"Normal trooper strafe speed"},
+ {"id":"trooper-zipline-container-npc-m-flacceleration","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flAcceleration","label":"Acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":1000,"unit":"","trend":"up","notes":"no_notes","text":"Trooper zipline container (NPC): Acceleration 200 to 1000","ai_label":"Zipline container trooper acceleration"},
+ {"id":"trooper-zipline-container-npc-m-flstrafespeed","group":"general","entity":"npc_units-trooper_zipline_container","entity_name":"Trooper zipline container (NPC)","section":"base","section_name":"","stat":"struct:m_flStrafeSpeed","label":"Strafe speed","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":150,"unit":"","trend":"up","notes":"no_notes","text":"Trooper zipline container (NPC): Strafe speed 0 to 150","ai_label":"Zipline container trooper strafe speed"}
+ ]
+}

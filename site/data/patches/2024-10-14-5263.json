@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2024-10-14-5263",
+ "build": 5263,
+ "previous_build": 5261,
+ "date": "2024-10-14",
+ "time": "2024-10-15T01:52:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0a24792d900025683e5b79f5163a1c54176813d7",
+  "previous_commit": "52129847e56715494c2d285d55398c123bef5895",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/52129847e567...0a24792d9000"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_infuser": {
+   "name": "Infuser",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "infuser",
+   "icon": "/img/items/upgrade_infuser.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"infuser-m-buffmodifier-m-sstartsound","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_BuffModifier/m_sStartSound","label":"Buff modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Armor.Stimpack.Cast","unit":"","text":"Infuser: Buff modifier: Start sound soundevent:Mods.Armor.Stimpack.Cast to none"}
+ ]
+}

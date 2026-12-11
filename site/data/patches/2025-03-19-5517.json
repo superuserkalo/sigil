@@ -1,20 +1,236 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-03-19-5517",
  "build": 5517,
- "previous_build": 5515,
+ "previous_build": 5516,
  "date": "2025-03-19",
  "time": "2025-03-20T02:37:18Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "c45ab0e46e412198e6bc7ee603511092c7984161",
-  "previous_commit": "db58ae1b005083de0dd3c2ba01f63a5663ab9c34",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/db58ae1b0050...c45ab0e46e41"
+  "previous_commit": "88978a5d0f7d3ff480bb554f32cfbfa368d48485",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/88978a5d0f7d...c45ab0e46e41"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-base-esprintspeed",
+   "label": "Sprint speed",
+   "section_name": "Base stats",
+   "stat": "stat:ESprintSpeed",
+   "unit": "m/s",
+   "count": 26,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bebop",
+    "hero_chrono",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [],
+   "delta": 0.5,
+   "direction": "buff"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 26,
+  "changes": 43,
   "buffs": 26,
   "nerfs": 0,
   "added": 0,
@@ -23,34 +239,62 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 26,
-  "items": 0
+  "items": 0,
+  "values": 26,
+  "mechanic": 17,
+  "internal": 0,
+  "folded": 26
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "498508dc291632bfa4fddf6f533c22bbb020763d7029f4e8b04a9e7e96ed9802",
+  "generated": "2026-12-11T04:34:06Z",
+  "count": 17
  },
  "changes": [
- {"id":"abrams-esprintspeed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Abrams: Sprint speed 1m/s to 1.5m/s"},
- {"id":"bebop-esprintspeed","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":3.5,"new":4,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Bebop: Sprint speed 3.5m/s to 4m/s"},
- {"id":"calico-esprintspeed","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Calico: Sprint speed 1m/s to 1.5m/s"},
- {"id":"dynamo-esprintspeed","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Dynamo: Sprint speed 1m/s to 1.5m/s"},
- {"id":"grey-talon-esprintspeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Grey Talon: Sprint speed 1m/s to 1.5m/s"},
- {"id":"haze-esprintspeed","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Haze: Sprint speed 1m/s to 1.5m/s"},
- {"id":"holliday-esprintspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Holliday: Sprint speed 1m/s to 1.5m/s"},
- {"id":"infernus-esprintspeed","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Infernus: Sprint speed 1m/s to 1.5m/s"},
- {"id":"ivy-esprintspeed","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Ivy: Sprint speed 1m/s to 1.5m/s"},
- {"id":"kelvin-esprintspeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Kelvin: Sprint speed 1m/s to 1.5m/s"},
- {"id":"lady-geist-esprintspeed","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2,"new":2.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Lady Geist: Sprint speed 2m/s to 2.5m/s"},
- {"id":"lash-esprintspeed","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1.5,"new":2,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Lash: Sprint speed 1.5m/s to 2m/s"},
- {"id":"mcginnis-esprintspeed","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"McGinnis: Sprint speed 1m/s to 1.5m/s"},
- {"id":"mirage-esprintspeed","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Mirage: Sprint speed 1m/s to 1.5m/s"},
- {"id":"mo-krill-esprintspeed","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Mo & Krill: Sprint speed 1m/s to 1.5m/s"},
- {"id":"paradox-esprintspeed","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Paradox: Sprint speed 1m/s to 1.5m/s"},
- {"id":"pocket-esprintspeed","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Pocket: Sprint speed 1m/s to 1.5m/s"},
- {"id":"seven-esprintspeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Seven: Sprint speed 1m/s to 1.5m/s"},
- {"id":"shiv-esprintspeed","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Shiv: Sprint speed 1m/s to 1.5m/s"},
- {"id":"the-magnificent-sinclair-esprintspeed","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Sprint speed 1m/s to 1.5m/s"},
- {"id":"vindicta-esprintspeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Vindicta: Sprint speed 1m/s to 1.5m/s"},
- {"id":"viscous-esprintspeed","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Viscous: Sprint speed 1m/s to 1.5m/s"},
- {"id":"vyper-esprintspeed","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Vyper: Sprint speed 1m/s to 1.5m/s"},
- {"id":"warden-esprintspeed","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1.5,"new":2,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Warden: Sprint speed 1.5m/s to 2m/s"},
- {"id":"wraith-esprintspeed","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Wraith: Sprint speed 1m/s to 1.5m/s"},
- {"id":"yamato-esprintspeed","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":1,"new":1.5,"unit":"m/s","direction":"buff","notes":"no_notes","text":"Yamato: Sprint speed 1m/s to 1.5m/s"}
+ {"id":"abrams-esprintspeed","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Abrams: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"bebop-esprintspeed","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":3.5,"new":4,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Bebop: Sprint speed 3.5m/s to 4m/s"},
+ {"id":"calico-esprintspeed","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Calico: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"dynamo-esprintspeed","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Dynamo: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"grey-talon-esprintspeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Grey Talon: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"haze-esprintspeed","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Haze: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"holliday-esprintspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Holliday: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"infernus-esprintspeed","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Infernus: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"ivy-esprintspeed","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Ivy: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"kelvin-esprintspeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Kelvin: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"lady-geist-esprintspeed","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":2,"new":2.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Lady Geist: Sprint speed 2m/s to 2.5m/s"},
+ {"id":"lash-esprintspeed","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1.5,"new":2,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Lash: Sprint speed 1.5m/s to 2m/s"},
+ {"id":"mcginnis-esprintspeed","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"McGinnis: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"mirage-esprintspeed","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Mirage: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"mo-krill-esprintspeed","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Mo & Krill: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"paradox-esprintspeed","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Paradox: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"pocket-esprintspeed","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Pocket: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"seven-esprintspeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Seven: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"shiv-esprintspeed","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Shiv: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"the-magnificent-sinclair-esprintspeed","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"vindicta-esprintspeed","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Vindicta: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"viscous-esprintspeed","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Viscous: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"vyper-esprintspeed","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Vyper: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"warden-esprintspeed","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1.5,"new":2,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Warden: Sprint speed 1.5m/s to 2m/s"},
+ {"id":"wraith-esprintspeed","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Wraith: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"yamato-esprintspeed","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"m/s","direction":"buff","folded":true,"notes":"no_notes","text":"Yamato: Sprint speed 1m/s to 1.5m/s"},
+ {"id":"bomber-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"cadence-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"fathom-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"generic-person-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"kali-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"operative-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_operative","entity_name":"Operative (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Operative (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"rutger-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"the-boss-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"thumper-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"tokamak-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"trapper-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"vandal-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"},
+ {"id":"wrecker-in-development-m-mapstartingstats-esprintspeed","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/ESprintSpeed","label":"Starting stats: E sprint speed","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E sprint speed 1 to 1.5","ai_label":"Starting E sprint speed"}
  ]
 }

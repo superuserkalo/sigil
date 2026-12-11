@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-27-6880",
  "build": 6880,
  "previous_build": 6877,
@@ -11,8 +11,48 @@
   "previous_commit": "d2920730705cecb154a751dc6959787b98992580",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d2920730705c...38f122b60950"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_hexing_brew": {
+   "name": "Baba's Brew",
+   "hero": "hero_baba",
+   "slot": 3,
+   "icon": "/img/abilities/ability_baba_hexing_brew.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +63,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"baba-baba-s-brew-m-bitschannelenabledstatemask-modifier-state-disable-pings","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_DISABLE_PINGS","label":"State while channeling: disable pings","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Baba, Baba's Brew: State while channeling: disable pings on to off"}
+ {"id":"baba-baba-s-brew-m-bitschannelenabledstatemask-modifier-state-disable-pings","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_DISABLE_PINGS","label":"State while channeling: disable pings","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Baba, Baba's Brew: State while channeling: disable pings on to off"}
  ]
 }

@@ -1,58 +1,315 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-08-5721",
  "build": 5721,
- "previous_build": 5715,
+ "previous_build": 5716,
  "date": "2025-08-08",
  "time": "2025-08-08T19:09:06Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "2c5989681b6899a09575b204aaa1c10f2356ffe7",
-  "previous_commit": "7b17732268da3784925f699f4dca2c40bee59f43",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7b17732268da...2c5989681b68"
+  "previous_commit": "371349be87af4d9448a6bf7c1bd470e24a3c31a8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/371349be87af...2c5989681b68"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_viper"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "upgrade_trophy_collector": {
+   "name": "Trophy Collector",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "trophy-collector",
+   "icon": "/img/items/upgrade_trophy_collector.webp"
+  }
+ },
+ "abilities": {
+  "ability_viper_snakedash": {
+   "name": "Slither",
+   "hero": "hero_viper",
+   "slot": 3,
+   "icon": "/img/abilities/ability_viper_snakedash.webp"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_weapon_viper_set": {
+   "name": "Weapon",
+   "hero": "hero_viper",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  }
+ },
  "counts": {
-  "changes": 28,
+  "changes": 44,
   "buffs": 1,
-  "nerfs": 24,
+  "nerfs": 21,
   "added": 0,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 9,
-  "items": 0
+  "items": 1,
+  "values": 28,
+  "mechanic": 7,
+  "internal": 9,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "00ace5a1172d58bce8b88972518a24a8d5ba4cd7046ccec5d64fc7c3720519f3",
+  "generated": "2026-12-11T04:33:34Z",
+  "count": 7
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8d1c9c4d0811193fa5e825d4d84f7a7d10c1787ba53d2dd5e1e9340436058728",
+  "generated": "2026-12-11T04:40:52Z",
+  "headline": "Seven takes a large nerf, Shiv gets a big buff, Vyper is weakened, and seven heroes get shorter dashes",
+  "summary": "Seven loses health, regen and half its sprint speed, the largest change in this update. Shiv's Bloodletting comes back much stronger with a shorter cooldown and more deferred damage. Vyper loses headshot damage, slide distance and fire rate, and several heroes get slightly shorter dashes.",
+  "game_wide": "Rejuvenator rebirths arrive 60 seconds sooner but grant less fire rate and max health, and Trophy Collector loses its stacking bonus health, so late-game sustain shifts toward timing over stockpiling.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less reach for closing and escaping."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less reach for closing and escaping."
+   },
+   {
+    "id": "hero_dynamo",
+    "hero": "Dynamo",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less mobility in movement and escapes."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less mobility in movement and escapes."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less mobility in movement and escapes."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash cut from 0.74s to 0.7s and air dash from 0.51s to 0.49s. Slightly less reach for closing and escaping."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Max health 700 to 650, regen 1.5 to 1, sprint 2 to 1. Heavy losses to durability, sustain and mobility at once."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Headshot bonus 0.8 to 0.7, slide upgrade 25% to 20%, shot interval 0.063s to 0.07s. Less burst, weaker slide, slower fire."
+   }
+  ],
+  "tokens": {
+   "input": 1848,
+   "output": 3126
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_viper"
+  ],
+  "adjusted": [
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-eairdashduration","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Abrams: Air dash duration 0.51s to 0.49s"},
- {"id":"abrams-egrounddashduration","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Abrams: Dash duration 0.74s to 0.7s"},
- {"id":"bebop-eairdashduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop: Air dash duration 0.51s to 0.49s"},
- {"id":"bebop-egrounddashduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop: Dash duration 0.74s to 0.7s"},
- {"id":"dynamo-eairdashduration","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Dynamo: Air dash duration 0.51s to 0.49s"},
- {"id":"dynamo-egrounddashduration","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Dynamo: Dash duration 0.74s to 0.7s"},
- {"id":"kelvin-eairdashduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin: Air dash duration 0.51s to 0.49s"},
- {"id":"kelvin-egrounddashduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin: Dash duration 0.74s to 0.7s"},
- {"id":"mcginnis-eairdashduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"McGinnis: Air dash duration 0.51s to 0.49s"},
- {"id":"mcginnis-egrounddashduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"McGinnis: Dash duration 0.74s to 0.7s"},
- {"id":"mo-krill-eairdashduration","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Air dash duration 0.51s to 0.49s"},
- {"id":"mo-krill-egrounddashduration","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Dash duration 0.74s to 0.7s"},
- {"id":"seven-ebasehealthregen","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":1.5,"new":1,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Seven: Health regen 1.5/s to 1/s"},
- {"id":"seven-emaxhealth","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":700,"new":650,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven: Max health 700 to 650"},
- {"id":"seven-esprintspeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2,"new":1,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Seven: Sprint speed 2m/s to 1m/s"},
- {"id":"shiv-eairdashduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv: Air dash duration 0.51s to 0.49s"},
- {"id":"shiv-egrounddashduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv: Dash duration 0.74s to 0.7s"},
- {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":45,"new":25,"unit":"s","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 45s to 25s"},
- {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","old":20,"new":25,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 20% to 25%"},
- {"id":"shiv-bloodletting-damagepctdeferredmaxrage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferredMaxRage","label":"Incoming Damage Deferred","kind":"changed","old":14,"new":15,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 14% to 15%"},
- {"id":"shiv-bloodletting-1-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-25,"new":-10,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown (upgrade 1) -25s to -10s"},
- {"id":"shiv-bloodletting-2-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:2:DamagePctDeferred","label":"Incoming Damage Deferred","tier":2,"kind":"changed","old":6,"new":10,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred (upgrade 2) 6% to 10%"},
- {"id":"vyper-slither-1-slidescale","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:1:SlideScale","label":"Slide Distance","tier":1,"kind":"changed","old":25,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Vyper, Slither: Slide Distance (upgrade 1) 25% to 20%"},
- {"id":"vyper-ecritdamagebonusscale","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","old":0.8,"new":0.7,"unit":"x","direction":"nerf","notes":"no_notes","text":"Vyper: Headshot damage bonus 0.8x to 0.7x"},
- {"id":"vyper-weapon-m-flcycletime","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","old":0.063,"new":0.07,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Weapon: Time between shots 0.063s to 0.07s"},
- {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[0]","label":"Rejuv: rejuvinator rebirth duration 1","kind":"changed","old":300,"new":240,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 1 300 to 240"},
- {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[1]","label":"Rejuv: rejuvinator rebirth duration 2","kind":"changed","old":300,"new":240,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 2 300 to 240"},
- {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[2]","label":"Rejuv: rejuvinator rebirth duration 3","kind":"changed","old":300,"new":240,"unit":"","direction":"nerf","notes":"no_notes","text":"Game: Rejuv: rejuvinator rebirth duration 3 300 to 240"}
+ {"id":"abrams-eairdashduration","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Abrams: Air dash duration 0.51s to 0.49s"},
+ {"id":"abrams-egrounddashduration","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Abrams: Dash duration 0.74s to 0.7s"},
+ {"id":"bebop-eairdashduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop: Air dash duration 0.51s to 0.49s"},
+ {"id":"bebop-egrounddashduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Bebop: Dash duration 0.74s to 0.7s"},
+ {"id":"dynamo-eairdashduration","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Dynamo: Air dash duration 0.51s to 0.49s"},
+ {"id":"dynamo-egrounddashduration","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Dynamo: Dash duration 0.74s to 0.7s"},
+ {"id":"kelvin-eairdashduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin: Air dash duration 0.51s to 0.49s"},
+ {"id":"kelvin-egrounddashduration","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Kelvin: Dash duration 0.74s to 0.7s"},
+ {"id":"mcginnis-eairdashduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"McGinnis: Air dash duration 0.51s to 0.49s"},
+ {"id":"mcginnis-egrounddashduration","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"McGinnis: Dash duration 0.74s to 0.7s"},
+ {"id":"mo-krill-eairdashduration","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Air dash duration 0.51s to 0.49s"},
+ {"id":"mo-krill-egrounddashduration","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mo & Krill: Dash duration 0.74s to 0.7s"},
+ {"id":"seven-ebasehealthregen","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":1.5,"new":1,"unit":"/s","direction":"nerf","notes":"no_notes","text":"Seven: Health regen 1.5/s to 1/s"},
+ {"id":"seven-emaxhealth","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":700,"new":650,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven: Max health 700 to 650"},
+ {"id":"seven-esprintspeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":2,"new":1,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Seven: Sprint speed 2m/s to 1m/s"},
+ {"id":"shiv-eairdashduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.51,"new":0.49,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv: Air dash duration 0.51s to 0.49s"},
+ {"id":"shiv-egrounddashduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.74,"new":0.7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv: Dash duration 0.74s to 0.7s"},
+ {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":45,"new":25,"unit":"s","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 45s to 25s"},
+ {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","layer":"value","old":20,"new":25,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 20% to 25%"},
+ {"id":"shiv-bloodletting-damagepctdeferredmaxrage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferredMaxRage","label":"Incoming Damage Deferred","kind":"changed","layer":"value","old":14,"new":15,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 14% to 15%"},
+ {"id":"shiv-bloodletting-1-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-25,"new":-10,"old_display":"-25s","new_display":"-10s","unit":"s","direction":"nerf","notes":"no_notes","text":"Shiv, Bloodletting T1 upgrade: -25s Cooldown to -10s Cooldown"},
+ {"id":"shiv-bloodletting-2-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:2:DamagePctDeferred","label":"Incoming Damage Deferred","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"new":10,"old_display":"+6%","new_display":"+10%","unit":"%","notes":"no_notes","text":"Shiv, Bloodletting T2 upgrade: +6% Incoming Damage Deferred to +10% Incoming Damage Deferred"},
+ {"id":"vyper-slither-1-slidescale","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_snakedash","section_name":"Slither","stat":"upgrade:1:SlideScale","label":"Slide Distance","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":25,"new":20,"old_display":"+25%","new_display":"+20%","unit":"%","direction":"nerf","notes":"no_notes","text":"Vyper, Slither T1 upgrade: +25% Slide Distance to +20% Slide Distance"},
+ {"id":"vyper-ecritdamagebonusscale","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:ECritDamageBonusScale","label":"Headshot damage bonus","kind":"changed","layer":"value","old":0.8,"new":0.7,"unit":"x","direction":"nerf","notes":"no_notes","text":"Vyper: Headshot damage bonus 0.8x to 0.7x"},
+ {"id":"vyper-weapon-m-flcycletime","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flCycleTime","label":"Time between shots","kind":"changed","layer":"value","old":0.063,"new":0.07,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Weapon: Time between shots 0.063s to 0.07s"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonushealth-m-eprovidedpropertytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusHealth/m_eProvidedPropertyType","label":"Ability properties: Stacking bonus health: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_HEALTH_MAX","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking bonus health: Provided property type MODIFIER_VALUE_HEALTH_MAX to none","ai_label":"Trophy Collector stacking bonus health: provided property type (cleared)"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonussprintspeed-m-edisplaytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusSprintSpeed/m_eDisplayType","label":"Ability properties: Stacking bonus sprint speed: Display type","raw_label":true,"kind":"changed","layer":"internal","old":"ESprintSpeed","unit":"","text":"Trophy Collector: Ability properties: Stacking bonus sprint speed: Display type ESprintSpeed to none"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechradiusmultiplier-m-edisplaytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRadiusMultiplier/m_eDisplayType","label":"Ability properties: Stacking tech radius multiplier: Display type","raw_label":true,"kind":"changed","layer":"internal","old":"ETechRadius","unit":"","text":"Trophy Collector: Ability properties: Stacking tech radius multiplier: Display type ETechRadius to none"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechrangemultiplier-m-edisplaytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRangeMultiplier/m_eDisplayType","label":"Ability properties: Stacking tech range multiplier: Display type","raw_label":true,"kind":"changed","layer":"internal","old":"ETechRange","unit":"","text":"Trophy Collector: Ability properties: Stacking tech range multiplier: Display type ETechRange to none"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[0]","label":"Rejuvenator rebirth time, 1","kind":"changed","layer":"value","old":300,"new":240,"unit":"s","trend":"down","notes":"no_notes","text":"Game: Rejuvenator rebirth time, 1 300s to 240s"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[1]","label":"Rejuvenator rebirth time, 2","kind":"changed","layer":"value","old":300,"new":240,"unit":"s","trend":"down","notes":"no_notes","text":"Game: Rejuvenator rebirth time, 2 300s to 240s"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorrebirthduration-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorRebirthDuration[2]","label":"Rejuvenator rebirth time, 3","kind":"changed","layer":"value","old":300,"new":240,"unit":"s","trend":"down","notes":"no_notes","text":"Game: Rejuvenator rebirth time, 3 300s to 240s"},
+ {"id":"item-pickup-rejuv-npc-m-punchpickupmodifier-class","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/_class","label":"Punch pickup modifier: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"modifier_item_pickup_punchable","new":"modifier_item_punchable_rejuv","unit":"","notes":"no_notes","text":"Item pickup rejuv (NPC): Punch pickup modifier: Class modifier_item_pickup_punchable to modifier_item_punchable_rejuv","ai_label":"Rejuvenator pickup punch modifier class"},
+ {"id":"item-pickup-rejuv-npc-m-rebirthmodifier-m-vecscriptvalues-modifier-value-fire-rate-m-value","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_RebirthModifier/m_vecScriptValues/[=MODIFIER_VALUE_FIRE_RATE]/m_value","label":"Rebirth modifier: Script values: MODIFIER VALUE FIRE RATE: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Item pickup rejuv (NPC): Rebirth modifier: Script values: MODIFIER VALUE FIRE RATE: M value 20 to 15","ai_label":"Rejuvenator rebirth fire rate bonus"},
+ {"id":"item-pickup-rejuv-npc-m-rebirthmodifier-m-vecscriptvalues-modifier-value-health-max-percen","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_RebirthModifier/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX_PERCENT]/m_value","label":"Rebirth modifier: Script values: MODIFIER VALUE HEALTH MAX PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Item pickup rejuv (NPC): Rebirth modifier: Script values: MODIFIER VALUE HEALTH MAX PERCENT: M value 20 to 15","ai_label":"Rejuvenator rebirth max health percent bonus"},
+ {"id":"item-pickup-rejuv-npc-m-punchpickupmodifier-m-aoehealparticle","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_AoEHealParticle","label":"Punch pickup modifier: Ao e heal particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/upgrades/health_nova_cast.vpcf","unit":"","text":"Item pickup rejuv (NPC): Punch pickup modifier: Ao e heal particle none to resource_name:particles/upgrades/health_nova_cast.vpcf"},
+ {"id":"item-pickup-rejuv-npc-m-punchpickupmodifier-m-damagedparticle","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_DamagedParticle","label":"Punch pickup modifier: Damaged particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/environment/rejuv_damaged.vpcf","unit":"","text":"Item pickup rejuv (NPC): Punch pickup modifier: Damaged particle none to resource_name:particles/environment/rejuv_damaged.vpcf"},
+ {"id":"item-pickup-rejuv-npc-m-punchpickupmodifier-m-shitsound","group":"general","entity":"npc_units-citadel_item_pickup_rejuv","entity_name":"Item pickup rejuv (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_sHitSound","label":"Punch pickup modifier: Hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Pickup.Punch","unit":"","text":"Item pickup rejuv (NPC): Punch pickup modifier: Hit sound none to soundevent:Powerup.Pickup.Punch"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-punchpickupmodifier-class","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/_class","label":"Punch pickup modifier: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"modifier_item_pickup_punchable","new":"modifier_item_punchable_rejuv","unit":"","notes":"no_notes","text":"Item pickup rejuv herotest (NPC): Punch pickup modifier: Class modifier_item_pickup_punchable to modifier_item_punchable_rejuv","ai_label":"Rejuvenator pickup (hero test) punch modifier class"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-rebirthmodifier-m-vecscriptvalues-modifier-value-fire-rat","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_RebirthModifier/m_vecScriptValues/[=MODIFIER_VALUE_FIRE_RATE]/m_value","label":"Rebirth modifier: Script values: MODIFIER VALUE FIRE RATE: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Item pickup rejuv herotest (NPC): Rebirth modifier: Script values: MODIFIER VALUE FIRE RATE: M value 20 to 15","ai_label":"Rejuvenator rebirth fire rate bonus (hero test)"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-rebirthmodifier-m-vecscriptvalues-modifier-value-health-m","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_RebirthModifier/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX_PERCENT]/m_value","label":"Rebirth modifier: Script values: MODIFIER VALUE HEALTH MAX PERCENT: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Item pickup rejuv herotest (NPC): Rebirth modifier: Script values: MODIFIER VALUE HEALTH MAX PERCENT: M value 20 to 15","ai_label":"Rejuvenator rebirth max health percent bonus (hero test)"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-punchpickupmodifier-m-aoehealparticle","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_AoEHealParticle","label":"Punch pickup modifier: Ao e heal particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/upgrades/health_nova_cast.vpcf","unit":"","text":"Item pickup rejuv herotest (NPC): Punch pickup modifier: Ao e heal particle none to resource_name:particles/upgrades/health_nova_cast.vpcf"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-punchpickupmodifier-m-damagedparticle","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_DamagedParticle","label":"Punch pickup modifier: Damaged particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/environment/rejuv_damaged.vpcf","unit":"","text":"Item pickup rejuv herotest (NPC): Punch pickup modifier: Damaged particle none to resource_name:particles/environment/rejuv_damaged.vpcf"},
+ {"id":"item-pickup-rejuv-herotest-npc-m-punchpickupmodifier-m-shitsound","group":"general","entity":"npc_units-citadel_item_pickup_rejuv_herotest","entity_name":"Item pickup rejuv herotest (NPC)","section":"base","section_name":"","stat":"struct:m_PunchPickupModifier/m_sHitSound","label":"Punch pickup modifier: Hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Pickup.Punch","unit":"","text":"Item pickup rejuv herotest (NPC): Punch pickup modifier: Hit sound none to soundevent:Powerup.Pickup.Punch"}
  ]
 }

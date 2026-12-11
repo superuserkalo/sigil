@@ -1,0 +1,104 @@
+{
+ "schema": 2,
+ "id": "2025-05-28-5651",
+ "build": 5651,
+ "previous_build": 5650,
+ "date": "2025-05-28",
+ "time": "2025-05-28T18:59:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cd776f420b4fd33ab0353bdd6847d72179b097ee",
+  "previous_commit": "908110c0e09369d91510ed0f2bff104edacf319c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/908110c0e093...cd776f420b4f"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  }
+ },
+ "abilities": {
+  "ability_charged_shot": {
+   "name": "Charged Shot",
+   "hero": "hero_orion",
+   "slot": 1,
+   "icon": "/img/abilities/ability_charged_shot.webp"
+  },
+  "citadel_weapon_haze_set": {
+   "name": "Weapon",
+   "hero": "hero_haze",
+   "icon": "/img/abilities/citadel_weapon_haze_set.webp"
+  },
+  "citadel_weapon_hornet_set": {
+   "name": "Weapon",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_weapon_hornet_set.webp"
+  },
+  "citadel_weapon_kelvin_set": {
+   "name": "Weapon",
+   "hero": "hero_kelvin",
+   "icon": "/img/abilities/citadel_weapon_kelvin_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 4,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"grey-talon-charged-shot-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Grey Talon, Charged Shot: Weapon info: Enable tracer recycling no to none"},
+ {"id":"haze-weapon-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"citadel_weapon_haze_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Haze, Weapon: Weapon info: Enable tracer recycling no to none"},
+ {"id":"kelvin-weapon-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"citadel_weapon_kelvin_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Kelvin, Weapon: Weapon info: Enable tracer recycling no to none"},
+ {"id":"vindicta-weapon-m-weaponinfo-m-benabletracerrecycling","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_bEnableTracerRecycling","label":"Weapon info: Enable tracer recycling","raw_label":true,"kind":"changed","layer":"internal","old":false,"unit":"","text":"Vindicta, Weapon: Weapon info: Enable tracer recycling no to none"}
+ ]
+}

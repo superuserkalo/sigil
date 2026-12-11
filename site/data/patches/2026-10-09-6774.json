@@ -1,0 +1,72 @@
+{
+ "schema": 2,
+ "id": "2026-10-09-6774",
+ "build": 6774,
+ "previous_build": 6769,
+ "date": "2026-10-09",
+ "time": "2026-10-09T23:29:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2d87734ca5663301b9cc293131f64d80cee73d38",
+  "previous_commit": "9a617c88fca0e50d2338892f8e7e7d8859e8b3ab",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9a617c88fca0...2d87734ca566"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  }
+ },
+ "abilities": {
+  "citadel_weapon_baba_set": {
+   "name": "Weapon",
+   "hero": "hero_baba",
+   "icon": "/img/abilities/citadel_weapon_baba_set.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"baba-weapon-m-mapweaponinfos-primary-m-strbulletwhizsound","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"citadel_weapon_baba_set","section_name":"Weapon","stat":"struct:m_mapWeaponInfos/primary/m_strBulletWhizSound","label":"Weapon infos: Primary: Bullet whiz sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:McGinnis.Wpn.BulletWhizby","new":"soundevent:Baba.Wpn.Whizby","unit":"","text":"Baba, Weapon: Weapon infos: Primary: Bullet whiz sound soundevent:McGinnis.Wpn.BulletWhizby to soundevent:Baba.Wpn.Whizby"}
+ ]
+}

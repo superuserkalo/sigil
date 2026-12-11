@@ -1,0 +1,371 @@
+{
+ "schema": 2,
+ "id": "2026-10-01-6728",
+ "build": 6728,
+ "previous_build": 6726,
+ "date": "2026-10-01",
+ "time": "2026-10-01T16:59:53Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "573a4129fe62dd63f75a0f8090a971a5d25c8588",
+  "previous_commit": "cc57a5a4117382375d0c1189873474ce4b901260",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cc57a5a41173...573a4129fe62"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 72,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 68,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 38,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 68,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "46ae3f4220396d0a5484e0146735408327845e6821eb4db75e9d8f3078652e93",
+  "generated": "2026-12-11T04:31:07Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"abrams-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Abrams: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"apollo-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Apollo: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"bebop-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Bebop: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"billy-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Billy: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"calico-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Calico: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"celeste-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Celeste: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"drifter-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Drifter: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"dynamo-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Dynamo: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"graves-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Graves: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"grey-talon-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestea","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Grey Talon: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"haze-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Haze: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"holliday-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Holliday: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"infernus-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Infernus: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"ivy-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffect","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Ivy: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"kelvin-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Kelvin: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"lady-geist-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestea","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Lady Geist: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"lash-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Lash: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mcginnis-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"McGinnis: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mina-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Mina: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mirage-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Mirage: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"mo-krill-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Mo & Krill: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"paige-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Paige: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"paradox-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Paradox: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"pocket-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Pocket: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"rem-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffect","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Rem: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"seven-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Seven: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"shiv-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffec","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Shiv: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"silver-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Silver: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"sinclair-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Sinclair: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"the-doorman-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifeste","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"The Doorman: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"venator-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Venator: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"victor-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Victor: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vindicta-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifesteale","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Vindicta: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"viscous-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealef","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Viscous: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vyper-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeffe","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Vyper: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"warden-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Warden: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"wraith-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Wraith: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"yamato-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiritlifestealeff","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Yamato: Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"alt-npc-boss-tier2-npc-m-flrangeringalpha","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_flRangeRingAlpha","label":"Range ring alpha","raw_label":true,"kind":"changed","layer":"mechanic","old":0.8,"new":0.6,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Range ring alpha 0.8 to 0.6","ai_label":"Alt tier 2 boss range ring opacity"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-flrangeringalpha","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flRangeRingAlpha","label":"Range ring alpha","raw_label":true,"kind":"changed","layer":"mechanic","old":0.8,"new":0.6,"unit":"","trend":"down","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Range ring alpha 0.8 to 0.6","ai_label":"Alt tier 2 weak boss range ring opacity"},
+ {"id":"baba-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_baba","entity_name":"Baba (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Baba (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"boho-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Boho (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"bomber-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Bomber (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"cadence-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Cadence (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"deadman-danny-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-e","group":"general","entity":"hero_deadpack","entity_name":"Deadman Danny (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Deadman Danny (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"druid-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Druid (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"fathom-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Fathom (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"fortuna-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Fortuna (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"generic-person-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Generic Person (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"graf-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Graf (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"gunslinger-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eher","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Gunslinger (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"hero-template-all-heroes-inherit-it-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplay","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Hero template (all heroes inherit it): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"hero-testhero-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-e","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"hero_testhero (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"kali-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Kali (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"npc-boss-tier2-npc-m-flrangeringalpha","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_flRangeRingAlpha","label":"Range ring alpha","raw_label":true,"kind":"changed","layer":"mechanic","old":0.8,"new":0.6,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier2 (NPC): Range ring alpha 0.8 to 0.6","ai_label":"Tier 2 boss range ring opacity"},
+ {"id":"npc-boss-tier2-weak-npc-m-flrangeringalpha","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flRangeRingAlpha","label":"Range ring alpha","raw_label":true,"kind":"changed","layer":"mechanic","old":0.8,"new":0.6,"unit":"","trend":"down","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Range ring alpha 0.8 to 0.6","ai_label":"Tier 2 weak boss range ring opacity"},
+ {"id":"nurse-harrow-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eh","group":"general","entity":"hero_nurse","entity_name":"Nurse Harrow (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Nurse Harrow (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"opera-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Opera (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"rat-king-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eheros","group":"general","entity":"hero_ratking","entity_name":"Rat King (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Rat King (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"raven-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospir","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Raven (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"rutger-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Rutger (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"shield-guy-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eher","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Shield Guy (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"skyrunner-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-ehero","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Skyrunner (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"solomon-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_chessmaster","entity_name":"Solomon (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Solomon (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"swan-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospiri","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Swan (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"targetdummy-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-ehe","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"TargetDummy (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"the-boss-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eheros","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"The Boss (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"thumper-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Thumper (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"trapper-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Trapper (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"vandal-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Vandal (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"violet-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherospi","group":"general","entity":"hero_artist","entity_name":"Violet (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Violet (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"},
+ {"id":"wrecker-in-development-m-shopstatdisplay-m-evitalitystatsdisplay-m-vecdisplaystats-eherosp","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_ShopStatDisplay/m_eVitalityStatsDisplay/m_vecDisplayStats/[=EHeroSpiritLifestealEffectiveness]","label":"Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Wrecker (in development): Shop stat display: Vitality stats display: Display stats: EHeroSpiritLifestealEffectiveness"}
+ ]
+}

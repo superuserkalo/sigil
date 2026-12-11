@@ -1,18 +1,46 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-05-5121",
  "build": 5121,
- "previous_build": 5119,
+ "previous_build": 5120,
  "date": "2024-09-05",
  "time": "2024-09-05T21:03:00Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "3a3409f6957cce9edd55b59cbeb4811138ba234d",
-  "previous_commit": "cb63b3565b76b96f036490fd11a0b08758bec2de",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cb63b3565b76...3a3409f6957c"
+  "previous_commit": "b9ac258f45c55bd8feadf47045e79196b38b4f85",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b9ac258f45c5...3a3409f6957c"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_magic_carpet": {
+   "name": "Magic Carpet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "magic-carpet",
+   "icon": "/img/items/upgrade_magic_carpet.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 2,
   "buffs": 0,
@@ -23,10 +51,14 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"magic-carpet-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Magic Carpet: Interrupted by: immobilized off to on"},
- {"id":"magic-carpet-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Magic Carpet: Interrupted by: stunned off to on"}
+ {"id":"magic-carpet-m-bitsinterruptingstates-modifier-state-immobilized","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IMMOBILIZED","label":"Interrupted by: immobilized","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Magic Carpet: Interrupted by: immobilized off to on"},
+ {"id":"magic-carpet-m-bitsinterruptingstates-modifier-state-stunned","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Magic Carpet: Interrupted by: stunned off to on"}
  ]
 }

@@ -1,0 +1,386 @@
+{
+ "schema": 2,
+ "id": "2026-11-24-6868",
+ "build": 6868,
+ "previous_build": 6866,
+ "date": "2026-11-24",
+ "time": "2026-11-24T23:43:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e835dad025d2d4ec7ef126aa13863d1df25d726d",
+  "previous_commit": "dca492d664e77bdef97eeb80bbcbf0b749df651a",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dca492d664e7...e835dad025d2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 68,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 44,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 68,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"abrams-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Abrams: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"apollo-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Apollo: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"baba-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Baba: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"bebop-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Bebop: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"billy-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Billy: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"calico-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Calico: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"celeste-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Celeste: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"deadman-danny-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Deadman Danny: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"drifter-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Drifter: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"dynamo-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Dynamo: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"graves-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Graves: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"grey-talon-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Grey Talon: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"haze-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Haze: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"holliday-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Holliday: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"infernus-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Infernus: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"ivy-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Ivy: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"kelvin-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Kelvin: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"lady-geist-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Lady Geist: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"lash-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Lash: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"mcginnis-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"McGinnis: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"mina-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Mina: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"mirage-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Mirage: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"mo-krill-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Mo & Krill: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"nurse-harrow-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Nurse Harrow: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"paige-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Paige: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"paradox-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Paradox: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"pocket-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Pocket: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"rat-king-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Rat King: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"rem-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Rem: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"seven-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Seven: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"shiv-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Shiv: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"silver-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Silver: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"sinclair-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Sinclair: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"solomon-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Solomon: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"the-doorman-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"The Doorman: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"venator-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Venator: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"victor-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Victor: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"vindicta-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Vindicta: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"violet-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Violet: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"viscous-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Viscous: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"vyper-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Vyper: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"warden-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Warden: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"wraith-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Wraith: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"yamato-m-mapitemdraftbucketing-upgrade-goose-egg","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Yamato: Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"boho-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Boho (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"bomber-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Bomber (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"cadence-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Cadence (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"druid-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Druid (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"fathom-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Fathom (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"fortuna-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Fortuna (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"generic-person-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Generic Person (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"graf-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Graf (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"gunslinger-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Gunslinger (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Hero template (all heroes inherit it): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"hero-testhero-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"hero_testhero (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"kali-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Kali (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"opera-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Opera (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"raven-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Raven (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"rutger-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Rutger (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"shield-guy-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Shield Guy (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"skyrunner-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Skyrunner (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"swan-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Swan (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"targetdummy-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"TargetDummy (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"the-boss-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"The Boss (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"thumper-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Thumper (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"trapper-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Trapper (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"vandal-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Vandal (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"},
+ {"id":"wrecker-in-development-m-mapitemdraftbucketing-upgrade-goose-egg","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_goose_egg","label":"Item draft bucketing: Upgrade goose egg","raw_label":true,"kind":"changed","layer":"internal","new":"weight 0.0","unit":"","text":"Wrecker (in development): Item draft bucketing: Upgrade goose egg none to weight 0.0"}
+ ]
+}

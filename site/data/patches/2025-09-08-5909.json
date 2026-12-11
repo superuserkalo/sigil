@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-09-08-5909",
  "build": 5909,
  "previous_build": 5908,
@@ -11,10 +11,70 @@
   "previous_commit": "813b14029c7c9c89ff1931ecdd9e904c86f9b877",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/813b14029c7c...995499562bcf"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bookworm"
+  ],
+  "adjusted": [
+   "hero_vampirebat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_vampirebat_batswarm": {
+   "name": "Nox Nostra",
+   "hero": "hero_vampirebat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_vampirebat_batswarm.webp"
+  },
+  "ability_vampirebat_steallife": {
+   "name": "Rake",
+   "hero": "hero_vampirebat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_vampirebat_steallife.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 8,
   "buffs": 0,
   "nerfs": 1,
   "added": 0,
@@ -22,10 +82,70 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 6,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "00ca5c9f09a336bd309c161f68952a38aef3b61cad0435215688da15c092b683",
+  "generated": "2026-12-11T04:33:11Z",
+  "count": 6
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2d94d6572b7ad484a195ade755312de71c194d9541cd07c3d6f6cf6ef037a532",
+  "generated": "2026-12-11T04:38:23Z",
+  "headline": "Paige's Conjure Dragon bullets and traces shrink by half, making its shots harder to land",
+  "summary": "This update changes Paige's Conjure Dragon, shrinking its bullet and trace radii by about half, which makes its attacks harder to land. Mina's Nox Nostra has three values added with no old and new figures, and her Rake gets a casting hook, so the balance effect of her changes can't be judged from this data. No game-wide changes apply this update.",
+  "game_wide": "No game-wide changes apply to this update.",
+  "heroes": [
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Nox Nostra gets three new values with no old or new figures, and Rake only gains a casting action, so the real effect is unclear."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet radius halves from 5 to 2.5 and trace radius drops from 5 to 2.3, so the dragon's shots will miss targets they used to hit."
+   }
+  ],
+  "tokens": {
+   "input": 834,
+   "output": 847
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bookworm"
+  ],
+  "adjusted": [
+   "hero_vampirebat"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paige-conjure-dragon-m-flbulletradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":5,"new":2.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige, Conjure Dragon: Bullet radius 5 to 2.5"}
+ {"id":"mina-nox-nostra-m-strag2castcompletedaction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_strAG2CastCompletedAction","label":"Ag2 cast completed action","raw_label":true,"kind":"changed","layer":"mechanic","new":"vampirebat_batswarm_complete","unit":"","notes":"no_notes","text":"Mina, Nox Nostra: Ag2 cast completed action none to vampirebat_batswarm_complete","ai_label":"Mina Batswarm cast completed action"},
+ {"id":"mina-nox-nostra-m-strag2castingaction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_strAG2CastingAction","label":"Ag2 casting action","raw_label":true,"kind":"changed","layer":"mechanic","new":"vampirebat_batswarm_casting","unit":"","notes":"no_notes","text":"Mina, Nox Nostra: Ag2 casting action none to vampirebat_batswarm_casting","ai_label":"Mina Batswarm casting action"},
+ {"id":"mina-nox-nostra-m-strag2channelingaction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_strAG2ChannelingAction","label":"Ag2 channeling action","raw_label":true,"kind":"changed","layer":"mechanic","new":"vampirebat_batswarm_channel","unit":"","notes":"no_notes","text":"Mina, Nox Nostra: Ag2 channeling action none to vampirebat_batswarm_channel","ai_label":"Mina Batswarm channeling action"},
+ {"id":"mina-rake-m-strag2castingaction","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"struct:m_strAG2CastingAction","label":"Ag2 casting action","raw_label":true,"kind":"changed","layer":"mechanic","new":"vampirebat_rake","unit":"","notes":"no_notes","text":"Mina, Rake: Ag2 casting action none to vampirebat_rake","ai_label":"Mina Rake casting action"},
+ {"id":"mina-m-sag2variationname","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:animgraphs/animgraph2/hero/hero.vnmgraph+vampirebat.vnmgraph","unit":"","text":"Mina: Ag2 variation name none to resource_name:animgraphs/animgraph2/hero/hero.vnmgraph+vampirebat.vnmgraph"},
+ {"id":"paige-conjure-dragon-m-flbulletradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":5,"new":2.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige, Conjure Dragon: Bullet radius 5 to 2.5"},
+ {"id":"paige-conjure-dragon-m-fltraceradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_flTraceRadius","label":"Trace radius","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":2.3,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Trace radius 5 to 2.3","ai_label":"Paige Conjure Dragon trace radius"},
+ {"id":"paige-conjure-dragon-m-weaponinfo-m-flbulletradiusvsworld","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_WeaponInfo/m_flBulletRadiusVsWorld","label":"Weapon info: Bullet radius vs world","raw_label":true,"kind":"changed","layer":"mechanic","old":5,"new":2.5,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Weapon info: Bullet radius vs world 5 to 2.5","ai_label":"Paige Conjure Dragon bullet radius vs world"}
  ]
 }

@@ -1,0 +1,86 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5568",
+ "build": 5568,
+ "previous_build": 5564,
+ "date": "2025-05-08",
+ "time": "2025-05-08T23:18:31Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "99b80e8221e930a13690a2387ff754440183791c",
+  "previous_commit": "d0755fab09406ab05a5f2fcc84908ecc7bd8d63d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d0755fab0940...99b80e8221e9"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "upgrade_clip_size": {
+   "name": "Extended Magazine",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "extended-magazine",
+   "icon": "/img/items/upgrade_clip_size.webp"
+  }
+ },
+ "abilities": {
+  "ability_charged_shot": {
+   "name": "Charged Shot",
+   "hero": "hero_orion",
+   "slot": 1,
+   "icon": "/img/abilities/ability_charged_shot.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f01d0b5ea10292ddf985d42b48b4a70f596e0c350c9dfdcb9f14916774827843",
+  "generated": "2026-12-11T04:33:58Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"grey-talon-charged-shot-m-nabilitytargettypes","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_GOLD_ORBS | CITADEL_UNIT_TARGET_ABILLITY_TRIGGER","new":"CITADEL_UNIT_TARGET_MINION_FRIENDLY | CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_GOLD_ORBS | CITADEL_UNIT_TARGET_ABILLITY_TRIGGER","unit":"","notes":"no_notes","text":"Grey Talon, Charged Shot: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_GOLD_ORBS | CITADEL_UNIT_TARGET_ABILLITY_TRIGGER to CITADEL_UNIT_TARGET_MINION_FRIENDLY | CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_GOLD_ORBS | CITADEL_UNIT_TARGET_ABILLITY_TRIGGER","ai_label":"Grey Talon Charged Shot valid target types"},
+ {"id":"extended-magazine-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifi","group":"items","entity":"upgrade_clip_size","entity_name":"Extended Magazine","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BaseAttackDamagePercent]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BaseAttackDamagePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Extended Magazine: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BaseAttackDamagePercent","ai_label":"Extended Magazine intrinsic base attack damage percent"}
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-30-6890",
  "build": 6890,
  "previous_build": 6889,
@@ -11,34 +11,79 @@
   "previous_commit": "580cde9aec07ccddd1ae63366ba5e836b0e1d153",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/580cde9aec07...cc5743b69870"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 11-30-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852999375",
   "posted": "2026-11-30T15:23:43Z",
   "gid": "1850460852999375"
  },
+ "notes": {
+  "title": "Minor Update - 11-30-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1850460852999375",
+  "posted": "2026-11-30T15:23:43Z",
+  "gid": "1850460852999375",
+  "lines": [
+   "Mid-Boss: Rejuvenator crystal drop time no longer depends on the net worth lead of the team that killed the Mid-Boss",
+   "Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s",
+   "Unstable Rift: The trailing team no longer gains resists"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
  "counts": {
-  "changes": 9,
+  "changes": 3,
   "buffs": 0,
-  "nerfs": 1,
+  "nerfs": 0,
   "added": 0,
-  "removed": 0,
-  "in_notes": 3,
+  "removed": 2,
+  "in_notes": 2,
   "not_in_notes": 0,
-  "unmatched": 6,
+  "unmatched": 1,
   "heroes": 0,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6592c03097f5442eab72baf7a2b2b0c462c5396bfb155e6bfe29822f13c74215",
+  "generated": "2026-12-11T04:30:43Z",
+  "count": 2
  },
  "changes": [
- {"id":"game-m-rejuvparams-m-flrejuvinatordropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDuration","label":"Rejuv: rejuvinator drop duration","kind":"changed","old":7.5,"new":6.5,"unit":"","direction":"nerf","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop duration 7.5 to 6.5"},
- {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationleading","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationLeading","label":"Rejuv: rejuvinator drop duration leading","kind":"changed","old":9,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop duration leading 9 to none"},
- {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationtrailing","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationTrailing","label":"Rejuv: rejuvinator drop duration trailing","kind":"changed","old":6,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop duration trailing 6 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-0-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[0].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 1","kind":"changed","old":6,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 1 6 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-1-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[1].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 2","kind":"changed","old":6.5,"unit":"","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop stingers drop duration 2 6.5 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-2-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[2].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 3","kind":"changed","old":7,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 3 7 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-3-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[3].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 4","kind":"changed","old":7.5,"unit":"","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","text":"Game: Rejuv: rejuvinator drop stingers drop duration 4 7.5 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-4-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[4].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 5","kind":"changed","old":8,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 5 8 to none"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-5-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[5].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 6","kind":"changed","old":9,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 6 9 to none"}
+ {"id":"game-m-rejuvparams-m-flrejuvinatordropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDuration","label":"Rejuvenator drop time","kind":"changed","layer":"value","old":7.5,"new":6.5,"unit":"s","trend":"down","notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","note_index":1,"text":"Game: Rejuvenator drop time 7.5s to 6.5s"},
+ {"id":"game-m-rejuvparams-removed","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"cluster:m_RejuvParams:removed","label":"Rejuvenator: 8 values removed","ai_label":"Rejuvenator crystal drop time by net worth lead (removed)","raw_label":true,"kind":"removed","layer":"value","unit":"","count":8,"children":[{"id":"game-m-rejuvparams-m-flrejuvinatordropdurationleading","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationLeading","label":"Rejuvenator drop time when the killing team is ahead","old":9,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-flrejuvinatordropdurationtrailing","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationTrailing","label":"Rejuvenator drop time when the killing team is behind","old":6,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-0-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[0].m_flDropDuration","label":"Rejuvenator drop time, step 1","old":6,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-1-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[1].m_flDropDuration","label":"Rejuvenator drop time, step 2","old":6.5,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-2-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[2].m_flDropDuration","label":"Rejuvenator drop time, step 3","old":7,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-3-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[3].m_flDropDuration","label":"Rejuvenator drop time, step 4","old":7.5,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-4-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[4].m_flDropDuration","label":"Rejuvenator drop time, step 5","old":8,"new":null,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-5-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[5].m_flDropDuration","label":"Rejuvenator drop time, step 6","old":9,"new":null,"unit":"s"}],"notes":"in_notes","note":"Mid-Boss: Rejuvenator crystal drop time no longer depends on the net worth lead of the team that killed the Mid-Boss","note_index":0,"text":"Game: Rejuvenator: 8 values removed"},
+ {"id":"koth-cashin-map-object-m-comebackauramodifier","group":"general","entity":"misc-citadel_koth_cashin","entity_name":"Koth cashin (map object)","section":"base","section_name":"","stat":"struct:m_ComebackAuraModifier","label":"Removed modifier: aura idol cashin comeback (comeback aura modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"unmatched","text":"Koth cashin (map object): Removed modifier: aura idol cashin comeback (comeback aura modifier)"}
  ]
 }

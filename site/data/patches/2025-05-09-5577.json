@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-09-5577",
  "build": 5577,
  "previous_build": 5576,
@@ -11,22 +11,197 @@
   "previous_commit": "759736c29e7dd56f2136e66f1c9c3f54a8b02045",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/759736c29e7d...23e7956a9d1b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_chrono",
+   "hero_lash",
+   "hero_mirage"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "upgrade_capacitor": {
+   "name": "Capacitor",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "capacitor",
+   "icon": "/img/items/upgrade_capacitor.webp"
+  },
+  "upgrade_cold_front": {
+   "name": "Cold Front",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "cold-front",
+   "icon": "/img/items/upgrade_cold_front.webp"
+  },
+  "upgrade_magic_slow": {
+   "name": "Mystic Slow",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "mystic-slow",
+   "icon": "/img/items/upgrade_magic_slow.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  },
+  "upgrade_ultimate_burst": {
+   "name": "Lightning Scroll",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "lightning-scroll",
+   "icon": "/img/items/upgrade_ultimate_burst.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_swap": {
+   "name": "Paradoxical Swap",
+   "hero": "hero_chrono",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_chrono_swap.webp"
+  },
+  "citadel_ability_lash_ultimate": {
+   "name": "Death Slam",
+   "hero": "hero_lash",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_lash_ultimate.webp"
+  },
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 13,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 1
+  "heroes": 3,
+  "items": 5,
+  "values": 2,
+  "mechanic": 7,
+  "internal": 4,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5a80372de57d4e540311d9b71deca0e9ce2aab0488e313d1350ad1a2a3328f93",
+  "generated": "2026-12-11T04:33:58Z",
+  "count": 7
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8291bdb79db6235fb00c61114ba7349f01afe7fc7c39bdfcf78c8c5d9ead4a94",
+  "generated": "2026-12-11T04:34:03Z",
+  "headline": "Hero CC durations are no longer reducible on three abilities; spirit item slow code is reworked",
+  "summary": "The only hero-level changes are a flag on three crowd-control effects: Lash's Death Slam grapple, Mirage's Tornado lift and Paradox's Swap bubble movement are now marked as not reducible. That should make these hard disables hold their full length against duration-reduction effects, though the data does not show what the flag controls. The spirit items Cold Front, Lightning Scroll and Mystic Slow were reworked to apply their slow through the movement slow property, with the same 60% value on Cold Front.",
+  "game_wide": "No game-wide value changes are listed, and the spirit item edits look like internal refactors that leave slow strength unchanged, so the practical effect is the three hero crowd-control durations.",
+  "heroes": [
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1112,
+   "output": 1737
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_chrono",
+   "hero_lash",
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"cold-front-slowpercent","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","old":60,"unit":"%","notes":"no_notes","text":"Cold Front: Move Speed 60% to none"},
- {"id":"cold-front-movementspeedslow","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:MovementSpeedSlow","label":"Movement Slow","kind":"changed","new":60,"unit":"%","notes":"no_notes","text":"Cold Front: Movement Slow none to 60%"}
+ {"id":"lash-death-slam-m-grappleenemymodifier-m-bdurationreducible","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_GrappleEnemyModifier/m_bDurationReducible","label":"Grapple enemy modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Lash, Death Slam: Grapple enemy modifier: Duration reducible none to no","ai_label":"Lash Death Slam enemy grapple: duration reducible"},
+ {"id":"mirage-tornado-m-tornadoaura-m-modifierprovidedbyaura-m-liftmodifier-m-bdurationreducible","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"struct:m_TornadoAura/m_modifierProvidedByAura/m_LiftModifier/m_bDurationReducible","label":"Tornado aura: M modifier provided by aura: Lift modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Mirage, Tornado: Tornado aura: M modifier provided by aura: Lift modifier: Duration reducible none to no","ai_label":"Mirage Tornado lift on enemies: duration reducible"},
+ {"id":"paradox-paradoxical-swap-m-bubblemovemodifier-m-bdurationreducible","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_swap","section_name":"Paradoxical Swap","stat":"struct:m_BubbleMoveModifier/m_bDurationReducible","label":"Bubble move modifier: Duration reducible","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Paradox, Paradoxical Swap: Bubble move modifier: Duration reducible none to no","ai_label":"Paradox Paradoxical Swap bubble move: duration reducible"},
+ {"id":"alchemical-fire-m-aoemodifier-m-sstartsound","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AOEModifier/m_sStartSound","label":"Aoe modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Thermal.Detonator.Explode","unit":"","text":"Alchemical Fire: Aoe modifier: Start sound none to soundevent:Mods.Weapon.Thermal.Detonator.Explode"},
+ {"id":"alchemical-fire-m-weaponinfo-m-strbulletimpactsound","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_WeaponInfo/m_strBulletImpactSound","label":"Weapon info: Bullet impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Weapon.Thermal.Detonator.Explode","unit":"","text":"Alchemical Fire: Weapon info: Bullet impact sound soundevent:Mods.Weapon.Thermal.Detonator.Explode to none"},
+ {"id":"capacitor-m-victimsound","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_VictimSound","label":"Victim sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Weapon.Capacitor.Proc","unit":"","text":"Capacitor: Victim sound soundevent:Mods.Weapon.Capacitor.Proc to none"},
+ {"id":"cold-front-slowpercent","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","layer":"value","old":60,"unit":"%","notes":"no_notes","text":"Cold Front: Move Speed 60% to none"},
+ {"id":"cold-front-movementspeedslow","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:MovementSpeedSlow","label":"Movement Slow","kind":"changed","layer":"value","new":60,"unit":"%","notes":"no_notes","text":"Cold Front: Movement Slow none to 60%"},
+ {"id":"cold-front-m-aoemodifier-m-targetmodifier-m-vecautoregistermodifiervaluefromabilitypropert","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AOEModifier/m_TargetModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=MovementSpeedSlow]","label":"Aoe modifier: Target modifier: Auto register modifier value from ability property name: MovementSpeedSlow","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Cold Front: Aoe modifier: Target modifier: Auto register modifier value from ability property name: MovementSpeedSlow","ai_label":"Cold Front target slow: auto-registered movement slow value"},
+ {"id":"cold-front-m-aoemodifier-m-targetmodifier-m-vecautoregistermodifiervaluefromabilitypropert-2","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AOEModifier/m_TargetModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=SlowPercent]","label":"Aoe modifier: Target modifier: Auto register modifier value from ability property name: SlowPercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Cold Front: Aoe modifier: Target modifier: Auto register modifier value from ability property name: SlowPercent","ai_label":"Cold Front target slow: auto-registered slow percent value"},
+ {"id":"cold-front-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilitypropert","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[1]/m_strImportantProperty","label":"Tooltip section info 2: Section attributes 1: Important ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"SlowPercent","new":"MovementSpeedSlow","unit":"","text":"Cold Front: Tooltip section info 2: Section attributes 1: Important ability properties 2: Important property SlowPercent to MovementSpeedSlow"},
+ {"id":"lightning-scroll-m-autointrinsicmodifiers-modifier-tech-resist-debuff-proc-m-debuffmodifie","group":"items","entity":"upgrade_ultimate_burst","entity_name":"Lightning Scroll","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_resist_debuff_proc]/m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Auto intrinsic modifiers: tech resist debuff proc: Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"MovementSpeedSlow","unit":"","notes":"no_notes","text":"Lightning Scroll: Auto intrinsic modifiers: tech resist debuff proc: Debuff modifier: Auto register modifier value from ability property name none to MovementSpeedSlow","ai_label":"Lightning Scroll spirit debuff proc: auto-registered movement slow"},
+ {"id":"mystic-slow-m-autointrinsicmodifiers-modifier-tech-resist-debuff-proc-m-debuffmodifier-m-v","group":"items","entity":"upgrade_magic_slow","entity_name":"Mystic Slow","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_resist_debuff_proc]/m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Auto intrinsic modifiers: tech resist debuff proc: Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"MovementSpeedSlow","unit":"","notes":"no_notes","text":"Mystic Slow: Auto intrinsic modifiers: tech resist debuff proc: Debuff modifier: Auto register modifier value from ability property name none to MovementSpeedSlow","ai_label":"Mystic Slow spirit debuff proc: auto-registered movement slow"}
  ]
 }

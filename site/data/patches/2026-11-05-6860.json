@@ -1,0 +1,121 @@
+{
+ "schema": 2,
+ "id": "2026-11-05-6860",
+ "build": 6860,
+ "previous_build": 6858,
+ "date": "2026-11-05",
+ "time": "2026-11-06T00:52:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "3cfcaf9ed882f2d85cc5d915315f754790b8ffb7",
+  "previous_commit": "01cd7477fc56cf05164e622a1ce63d1861797065",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/01cd7477fc56...3cfcaf9ed882"
+ },
+ "kind": "files-only",
+ "official_notes": {
+  "title": "Ranked - Beta Season 2",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1848664643342973",
+  "posted": "2026-11-05T19:58:14Z",
+  "gid": "1848664643342973"
+ },
+ "notes": {
+  "title": "Ranked - Beta Season 2",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1848664643342973",
+  "posted": "2026-11-05T19:58:14Z",
+  "gid": "1848664643342973",
+  "lines": [
+   "Today marks the end of our first Ranked Beta Season. Players who participated in Beta Season 1 will receive their commemorative Hideout plaque of their highest achieved rank once the new season rolls over.",
+   "Beta Season 2 begins now, and will end on Thursday March 11th 2027, lasting four months.",
+   "Seasonal Rank Reset",
+   "Ranked players will see their rank soft reset at the start of this new season, and can begin their climb through Beta Season 2. This soft reset is significantly smaller than the previous one. On average, players can expect to see their rank decrease by around 1 badge as part of the soft reset. We will also be using the players' winrate in the previous season to make further adjustments of 1-2 subranks to help place players in the correct relative spots. Existing Ranked players will not have to complete calibration again at the start of this season, players who did not participate in Ranked last season will need to calibrate as usual.",
+   "Global Rank Redistribution",
+   "After monitoring the Ranked playerbase throughout this first season, and accommodating for the recent influx of new players in the game, we will be running a global redistribution at the start of this new season. This means that some players may see their rank actually increase rather than decrease at the start of the new season despite the soft reset.",
+   "To summarize, both of these rank adjustments are being made as a two-step operation. The first is taking everyone's existing ranks and redistributing the curve as described above. Second is taking the new post-redistribution numbers and applying the soft reset of ranks by about -1 badge on average. The final result of this is going to be different for everyone, some may gain ranks despite the soft reset and others may get moved down slightly more.",
+   "Rule changes to Ranked for Beta Season 2",
+   "We are making a few changes to the way the Ranked system works for Beta Season 2 based on how things played out in Beta Season 1, as well as all of the useful feedback we've heard from the community.",
+   "Rank Loss Protection (Shields):",
+   "Players within the Phantom, Ascendant, and Eternus ranks will no longer have any rank loss protection shields (previously 5 on full ranks and 2 on subranks).",
+   "For all other players, we have reduced the number of rank loss protection shields. For full rank boundary, the shield count is reduced from 5 to 3 (i.e. if you are at Mystic I with 0 rank points, you will now maintain the Mystic badge for only 3 losses before dropping to Sentinel instead of 5). For subranks (i.e. Mystic III → Mystic II), the shield count is reduced from 2 to 1.",
+   "Rank Points:",
+   "Per Match: The points for a game has been increased from 300 to 350.",
+   "Ranking Up: The points required to reach a new badge from a final subrank have been decreased from 2000 to 1500. The points between subranks remain unchanged at 1000.",
+   "Hero Bans:",
+   "We have increased the number of hero bans per match in Ranked from 3 to 4.",
+   "Initial Placements:",
+   "The highest players can be placed in the new season will be Ascendant I, with some potential for up to Ascendant III based on performance in the previous season (up from Oracle VI max last season).",
+   "Hero Unlocking Requirements:",
+   "We still feel strongly that it is very important that players in Ranked have deep knowledge and confidence piloting a hero they are using for the sake of all players involved, however we also recognize that there is room for improvement in how we measure this. Unlocking a hero in Ranked now uses a point system, rather than only progressing based on wins. Unlocking a hero now requires 35 points, you will gain 2 points for a win and 1 point for a loss. With the previous 15 win system (assuming 50% WR), it would have required an equivalent of 45 points (15 wins = 30 points, 15 losses = 15 points, 30+15=45).",
+   "Ranked Leaderboards:",
+   "We've reworked the backend to how leaderboards work to fix numerous bugs.",
+   "[/*]",
+   "Each Ranked season now has its own leaderboard.",
+   "[/*]",
+   "To show up on a leaderboard, you must play at least 50 Ranked matches in that season within the last 30 days. Ranking is based on your current badge progress.",
+   "[/*]",
+   "To show up on a hero-specific leaderboard, you must play at least 15 Ranked matches with that hero within the last 30 days. Ranking is based on your current badge progress and your recent win/loss performance on that hero.",
+   "[/*]",
+   "Beta Season 2 begins today, we'll see you there!"
+  ],
+  "checked": false
+ },
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_forge"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_fissure_wall": {
+   "name": "Spectral Wall",
+   "hero": "hero_forge",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_fissure_wall.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bf1a33533e122baac375587b2376f836a159a2223852c53016424d0bcf2e849f",
+  "generated": "2026-12-11T04:30:45Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"mcginnis-spectral-wall-m-flwallbacktracedistance","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_fissure_wall","section_name":"Spectral Wall","stat":"struct:m_flWallBackTraceDistance","label":"Wall back trace distance","raw_label":true,"kind":"changed","layer":"mechanic","new":600,"unit":"","notes":"no_notes","text":"McGinnis, Spectral Wall: Wall back trace distance none to 600","ai_label":"Spectral Wall back trace distance"}
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2025-02-25-5497",
+ "build": 5497,
+ "previous_build": 5496,
+ "date": "2025-02-25",
+ "time": "2025-02-25T22:43:25Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "07b63d18f279e4d2dd1eacc7b2d70cf03da40f9d",
+  "previous_commit": "4e1ddc369c6014d66e47ffc453c165aba7cc0a55",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4e1ddc369c60...07b63d18f279"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"viscous-goo-ball-m-hudpanel-m-vecbuttonhints-0-m-nbutton1","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_HUDPanel/m_vecButtonHints/[0]/m_nButton1","label":"Hud panel: Button hints 1: Button1","raw_label":true,"kind":"changed","layer":"internal","old":"IN_FORWARD","new":"IN_ATTACK","unit":"","text":"Viscous, Goo Ball: Hud panel: Button hints 1: Button1 IN_FORWARD to IN_ATTACK"}
+ ]
+}

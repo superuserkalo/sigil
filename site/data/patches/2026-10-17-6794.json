@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-10-17-6794",
+ "build": 6794,
+ "previous_build": 6793,
+ "date": "2026-10-17",
+ "time": "2026-10-17T21:32:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "df1192043fd269aee7edf4dffdfb4cfc03d05f64",
+  "previous_commit": "0ba033e3eea00d658d63e03719295cf5039e8057",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0ba033e3eea0...df1192043fd2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "397867be30891728284fd6d3a0b20d58f6fcf17dfb0a8e44a7953dc4d8d5b2f2",
+  "generated": "2026-12-11T04:30:50Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"game-m-streetbrawl-m-vecbuytime-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_vecBuyTime/[4]","label":"Street Brawl: Buy time 5","raw_label":true,"kind":"changed","layer":"mechanic","old":65,"new":50,"unit":"","trend":"down","notes":"no_notes","text":"Game: Street Brawl: Buy time 5 65 to 50","ai_label":"Street Brawl buy time, round 5"}
+ ]
+}

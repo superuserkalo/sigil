@@ -1,0 +1,74 @@
+{
+ "schema": 2,
+ "id": "2025-08-21-5810",
+ "build": 5810,
+ "previous_build": 5806,
+ "date": "2025-08-21",
+ "time": "2025-08-22T00:28:36Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2a04631960faae821bdf2ca6570cd21dc9d49865",
+  "previous_commit": "e56078150268a6ccbd80b831c85734d66ff590c4",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e56078150268...2a04631960fa"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a45efc0756f0e340fa832d59931c41e8bee41faf85327c52b1e44b7613667ccf",
+  "generated": "2026-12-11T04:33:24Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"the-doorman-m-shopstatdisplay-m-eweaponstatsdisplay-m-eweaponattributes","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_eWeaponAttributes","label":"Shop stat display: Weapon stats display: Weapon attributes","raw_label":true,"kind":"changed","layer":"internal","old":"EWeaponAttribute_RapidFire | EWeaponAttribute_LongRange","new":"EWeaponAttribute_HeavyHitter | EWeaponAttribute_MediumRange","unit":"","text":"The Doorman: Shop stat display: Weapon stats display: Weapon attributes EWeaponAttribute_RapidFire | EWeaponAttribute_LongRange to EWeaponAttribute_HeavyHitter | EWeaponAttribute_MediumRange"},
+ {"id":"hideout-ball-npc-m-flplayerlightmeleechipangle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flPlayerLightMeleeChipAngle","label":"Player light melee chip angle","raw_label":true,"kind":"changed","layer":"mechanic","old":85,"new":60,"unit":"","trend":"down","notes":"no_notes","text":"Hideout ball (NPC): Player light melee chip angle 85 to 60","ai_label":"Hideout ball light melee chip angle"}
+ ]
+}

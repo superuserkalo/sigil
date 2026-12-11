@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-01-27-5477",
  "build": 5477,
  "previous_build": 5475,
@@ -11,91 +11,798 @@
   "previous_commit": "eaf3b3ca6b4c741b2a74058b90cf7f426cff0467",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eaf3b3ca6b4c...aebbca5e0d1b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_chrono",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_mirage",
+   "hero_orion",
+   "hero_tengu",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_astro",
+   "hero_hornet",
+   "hero_nano"
+  ],
+  "adjusted": [
+   "hero_kelvin",
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "upgrade_ammo_scavenger": {
+   "name": "Ammo Scavenger",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "ammo-scavenger",
+   "icon": "/img/items/upgrade_ammo_scavenger.webp"
+  },
+  "upgrade_berserker": {
+   "name": "Berserker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "berserker",
+   "icon": "/img/items/upgrade_berserker.webp"
+  },
+  "upgrade_blitz_bullets": {
+   "name": "Swift Striker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "swift-striker",
+   "icon": "/img/items/upgrade_blitz_bullets.webp"
+  },
+  "upgrade_dps_aura": {
+   "name": "Heroic Aura",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "heroic-aura",
+   "icon": "/img/items/upgrade_dps_aura.webp"
+  },
+  "upgrade_fervor": {
+   "name": "Frenzy",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "frenzy",
+   "icon": "/img/items/upgrade_fervor.webp"
+  },
+  "upgrade_spellslinger_headshots": {
+   "name": "Spellslinger Headshots",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "spellslinger-headshots",
+   "icon": "/img/items/upgrade_spellslinger_headshots.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  },
+  "upgrade_vampire": {
+   "name": "Bullet Lifesteal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "bullet-lifesteal",
+   "icon": "/img/items/upgrade_vampire.webp"
+  }
+ },
+ "abilities": {
+  "ability_blood_bomb": {
+   "name": "Essence Bomb",
+   "hero": "hero_ghost",
+   "slot": 1,
+   "icon": "/img/abilities/ability_blood_bomb.webp"
+  },
+  "ability_bounce_pad": {
+   "name": "Bounce Pad",
+   "hero": "hero_astro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bounce_pad.webp"
+  },
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "ability_charged_shot": {
+   "name": "Charged Shot",
+   "hero": "hero_orion",
+   "slot": 1,
+   "icon": "/img/abilities/ability_charged_shot.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_gravity_lasso": {
+   "name": "Spirit Lasso",
+   "hero": "hero_astro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_gravity_lasso.webp"
+  },
+  "ability_icebeam": {
+   "name": "Arctic Beam",
+   "hero": "hero_kelvin",
+   "slot": 3,
+   "icon": "/img/abilities/ability_icebeam.webp"
+  },
+  "ability_immobilize_trap": {
+   "name": "Spirit Snare",
+   "hero": "hero_orion",
+   "slot": 3,
+   "icon": "/img/abilities/ability_immobilize_trap.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  },
+  "ability_power_surge": {
+   "name": "Power Surge",
+   "hero": "hero_gigawatt",
+   "slot": 3,
+   "icon": "/img/abilities/ability_power_surge.webp"
+  },
+  "ability_trapper_poisonjar": {
+   "name": "Bottled Phantasmicide",
+   "slot": 1,
+   "icon": "/img/abilities/ability_trapper_poisonjar.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "hero": "hero_viper",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  },
+  "ability_viper_venom": {
+   "name": "Lethal Venom",
+   "hero": "hero_viper",
+   "slot": 2,
+   "icon": "/img/abilities/ability_viper_venom.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_bebop_laser_beam": {
+   "name": "Hyper Beam",
+   "hero": "hero_bebop",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bebop_laser_beam.webp"
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+   "name": "Pulse Grenade",
+   "hero": "hero_chrono",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_chrono_pulse_grenade.webp"
+  },
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  },
+  "citadel_ability_hornet_sting": {
+   "name": "Crow Familiar",
+   "hero": "hero_hornet",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hornet_sting.webp"
+  },
+  "citadel_ability_kali_spinning_blade": {
+   "name": "citadel_ability_kali_spinning_blade",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_kali_spinning_blade.webp"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  },
+  "citadel_ability_passive_beefy": {
+   "name": "Infernal Resilience",
+   "hero": "hero_atlas",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_passive_beefy.webp"
+  },
+  "citadel_ability_rocket_barrage": {
+   "name": "Heavy Barrage",
+   "hero": "hero_forge",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_rocket_barrage.webp"
+  },
+  "citadel_ability_self_vacuum": {
+   "name": "Singularity",
+   "hero": "hero_dynamo",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_self_vacuum.webp"
+  },
+  "citadel_ability_stomp": {
+   "name": "Kinetic Pulse",
+   "hero": "hero_dynamo",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_stomp.webp"
+  },
+  "citadel_ability_storm_cloud": {
+   "name": "Storm Cloud",
+   "hero": "hero_gigawatt",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_storm_cloud.webp"
+  },
+  "citadel_ability_tengu_urn": {
+   "name": "Kudzu Bomb",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "citadel_weapon_hornet_set": {
+   "name": "Weapon",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_weapon_hornet_set.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  },
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  },
+  "rutger_rocket": {
+   "name": "rutger_rocket",
+   "slot": 1,
+   "icon": "/img/abilities/rutger_rocket.webp"
+  },
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  },
+  "viscous_goo_grenade": {
+   "name": "Splatter",
+   "hero": "hero_viscous",
+   "slot": 1,
+   "icon": "/img/abilities/viscous_goo_grenade.webp"
+  },
+  "yakuza_setting_sun": {
+   "name": "yakuza_setting_sun",
+   "slot": 4,
+   "icon": "/img/abilities/yakuza_setting_sun.webp"
+  }
+ },
  "counts": {
-  "changes": 71,
+  "changes": 115,
   "buffs": 12,
-  "nerfs": 16,
-  "added": 0,
-  "removed": 0,
+  "nerfs": 17,
+  "added": 8,
+  "removed": 4,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 19,
-  "items": 8
+  "items": 8,
+  "values": 73,
+  "mechanic": 25,
+  "internal": 17,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a148866f91fa393752666c8924979c39e88cad76a46d7a0c9d14acddb8f4b79b",
+  "generated": "2026-12-11T04:34:19Z",
+  "count": 23
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "60e93b58ae1778a8e39199b63fd8f146a0fdcfc3cad9eb1be154283a5520e42b",
+  "generated": "2026-12-11T04:38:58Z",
+  "headline": "Holliday and Vindicta take the clearest nerfs; Seven, Dynamo and Haze gain the most; objective damage rises",
+  "summary": "Several heroes lose their boss damage reduction, which makes their abilities hit Guardians, Walkers and other objectives harder. Holliday, Vindicta and Calico take the most meaningful nerfs to core damage and mobility, while Seven, Dynamo and Haze gain the most from the update. Items mostly lose a little value, with Berserker and Frenzy the exception.",
+  "game_wide": "Most of the game-wide effect is objective pushing: many abilities drop their boss damage reduction, while several items lose a few percent of sustain or damage.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Infernal Resilience regeneration rises from 11% to 12%, a small sustain gain in extended fights."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Ava's move speed falls from 75% to 65% and its buff lasts 15s instead of 20s. Return to Shadows cooldown rises from 80s to 90s."
+   },
+   {
+    "id": "hero_dynamo",
+    "hero": "Dynamo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Bullet Dance evasion upgrade rises from 40% to 60% and channel move speed from 2 to 3, making the channel far more mobile."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Kudzu Bomb drops its boss damage percent from 50 to null, improving its value against objectives."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Arctic Beam gains a max ground dash reduction of -20. The direction for play is unclear from the data alone."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Essence Bomb drops its boss damage percent from 25 to null, a small gain against objectives."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Heavy Barrage drops its boss damage percent from 50 to null, improving its objective pushing."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Tornado drops its boss damage percent from 50 to null, improving its value against objectives."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Pulse Grenade drops its boss damage percent from 50 to null, a small gain against objectives."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "THE MAGNIFICENT SINCLAIR",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Bullet damage per boon rises from 0.324 to 0.36. Lethal Venom gains a heal amp penalty, which may partly offset the gain."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Last Stand drops its boss damage percent from 60 to null, improving its value against objectives."
+   }
+  ],
+  "tokens": {
+   "input": 3756,
+   "output": 3971
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_atlas",
+   "hero_dynamo",
+   "hero_haze",
+   "hero_orion",
+   "hero_viper"
+  ],
+  "nerfed": [
+   "hero_hornet"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_bebop",
+   "hero_chrono",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_tengu",
+   "hero_viscous",
+   "hero_warden"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-infernal-resilience-regenincomingdamagepercent","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_passive_beefy","section_name":"Infernal Resilience","stat":"prop:RegenIncomingDamagePercent","label":"Damage regenerated","kind":"changed","old":11,"new":12,"unit":"%","direction":"buff","notes":"no_notes","text":"Abrams, Infernal Resilience: Damage regenerated 11% to 12%"},
- {"id":"bebop-hyper-beam-bossdamagepercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":20,"unit":"","notes":"no_notes","text":"Bebop, Hyper Beam: Boss damage percent 20 to none"},
- {"id":"calico-ava-buffduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:BuffDuration","label":"Buff Duration","kind":"changed","old":20,"new":15,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Ava: Buff Duration 20s to 15s"},
- {"id":"calico-ava-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":50,"new":45,"unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Ava: Cooldown 50s to 45s"},
- {"id":"calico-ava-enemydamagespeedpenalty","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:EnemyDamageSpeedPenalty","label":"Enemy damage speed penalty","kind":"changed","new":50,"unit":"","notes":"no_notes","text":"Calico, Ava: Enemy damage speed penalty none to 50"},
- {"id":"calico-ava-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","old":75,"new":65,"unit":"%","direction":"nerf","notes":"no_notes","text":"Calico, Ava: Move Speed bonus 75% to 65%"},
- {"id":"calico-ava-speedlostduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:SpeedLostDuration","label":"Speed lost duration","kind":"changed","new":1.5,"unit":"","notes":"no_notes","text":"Calico, Ava: Speed lost duration none to 1.5"},
- {"id":"calico-ava-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"kind":"changed","old":35,"new":45,"unit":"%","direction":"buff","notes":"no_notes","text":"Calico, Ava: Move Speed bonus (upgrade 2) 35% to 45%"},
- {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":80,"new":90,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 80s to 90s"},
- {"id":"dynamo-kinetic-pulse-damage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.4,"new":1.8,"unit":"","direction":"buff","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Damage spirit scaling 1.4 to 1.8"},
- {"id":"dynamo-kinetic-pulse-3-abilitycharges","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Charges (upgrade 3) none to 1"},
- {"id":"grey-talon-charged-shot-bossdamagepercent","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":25,"unit":"","notes":"no_notes","text":"Grey Talon, Charged Shot: Boss damage percent 25 to none"},
- {"id":"grey-talon-spirit-snare-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":37,"new":34,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare: Cooldown 37s to 34s"},
- {"id":"grey-talon-spirit-snare-2-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:TetherDuration","label":"Tether Duration","tier":2,"kind":"changed","old":0.5,"new":0.75,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare: Tether Duration (upgrade 2) 0.5s to 0.75s"},
- {"id":"haze-bullet-dance-3-evasionpercent","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:3:EvasionPercent","label":"Bullet Evasion","tier":3,"kind":"changed","old":40,"new":60,"unit":"%","notes":"no_notes","text":"Haze, Bullet Dance: Bullet Evasion (upgrade 3) 40% to 60%"},
- {"id":"haze-bullet-dance-3-channelmovespeed","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:3:ChannelMoveSpeed","label":"Channel move speed","tier":3,"kind":"changed","old":2,"new":3,"unit":"","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance: Channel move speed (upgrade 3) 2 to 3"},
- {"id":"holliday-bounce-pad-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"scale:StompDamage","label":"Stomp Damage spirit scaling","kind":"changed","old":0.91728,"new":0.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling 0.9173 to 0.4"},
- {"id":"holliday-powder-keg-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","old":400,"new":340,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Toss speed 400 to 340"},
- {"id":"holliday-spirit-lasso-bouncepadextendduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:BouncePadExtendDuration","label":"Bounce pad extend duration","kind":"changed","old":0,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Spirit Lasso: Bounce pad extend duration 0 to 1.5"},
- {"id":"holliday-spirit-lasso-abilityduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":2.5,"new":2.25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Spirit Lasso: Duration 2.5s to 2.25s"},
- {"id":"ivy-kudzu-bomb-bossdamagepercent","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Ivy, Kudzu Bomb: Boss damage percent 50 to none"},
- {"id":"kelvin-arctic-beam-maxgrounddashreductionpercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MaxGroundDashReductionPercent","label":"Max ground dash reduction percent","kind":"changed","new":-20,"unit":"","notes":"no_notes","text":"Kelvin, Arctic Beam: Max ground dash reduction percent none to -20"},
- {"id":"lady-geist-essence-bomb-bossdamagepercent","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_blood_bomb","section_name":"Essence Bomb","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":25,"unit":"","notes":"no_notes","text":"Lady Geist, Essence Bomb: Boss damage percent 25 to none"},
- {"id":"mcginnis-heavy-barrage-bossdamagepercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Boss damage percent 50 to none"},
- {"id":"mirage-tornado-bossdamagepercent","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Mirage, Tornado: Boss damage percent 50 to none"},
- {"id":"paradox-pulse-grenade-bossdamagepercent","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Paradox, Pulse Grenade: Boss damage percent 50 to none"},
- {"id":"seven-power-surge-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Seven, Power Surge: Boss damage percent 50 to none"},
- {"id":"seven-lightning-ball-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Seven, Lightning Ball: Boss damage percent 50 to none"},
- {"id":"seven-storm-cloud-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":25,"unit":"","notes":"no_notes","text":"Seven, Storm Cloud: Boss damage percent 25 to none"},
- {"id":"seven-storm-cloud-lightningstrikedelay","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeDelay","label":"Lightning strike delay","kind":"changed","old":2,"new":0.25,"unit":"","notes":"no_notes","text":"Seven, Storm Cloud: Lightning strike delay 2 to 0.25"},
- {"id":"the-magnificent-sinclair-spectral-assistant-m-abilitybehaviorsbits-citadel-ability-behavio","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS","label":"Behaviour flag: always preview radius","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Behaviour flag: always preview radius off to on"},
- {"id":"the-magnificent-sinclair-audience-participation-copycooldownpercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyCooldownPercentage","label":"Copied Cooldown","kind":"changed","old":100,"new":50,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copied Cooldown 100% to 50%"},
- {"id":"the-magnificent-sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":10,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy Duration 10s to 20s"},
- {"id":"the-magnificent-sinclair-vexing-bolt-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneDamage","label":"Assistant Damage","kind":"changed","old":80,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage 80 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-clonedamagepercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneDamagePercentage","label":"Assistant Damage","kind":"changed","new":50,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage none to 50%"},
- {"id":"the-magnificent-sinclair-vexing-bolt-clonedamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:CloneDamage","label":"Assistant Damage spirit scaling","kind":"changed","old":0.8,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage spirit scaling 0.8 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-m-abilitybehaviorsbits-citadel-ability-behavior-targe","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TARGET_THROUGH_WALLS","label":"Behaviour flag: target through walls","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Behaviour flag: target through walls off to on"},
- {"id":"the-magnificent-sinclair-vexing-bolt-cloneboltdelay","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneBoltDelay","label":"Clone bolt delay","kind":"changed","new":0.1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Clone bolt delay none to 0.1"},
- {"id":"the-magnificent-sinclair-vexing-bolt-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Damage","label":"Damage","kind":"changed","old":110,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage 110 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-damage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.2,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage spirit scaling 1.2 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-debuffduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":5,"new":0,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Debuff Duration 5s to 0s"},
- {"id":"the-magnificent-sinclair-vexing-bolt-firerateslow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:FireRateSlow","label":"Fire Rate Slow","kind":"changed","old":15,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Fire Rate Slow 15% to 0%"},
- {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamage","label":"Max Damage","kind":"changed","new":150,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage none to 150"},
- {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:MaxDamage","label":"Max Damage spirit scaling","kind":"changed","new":2,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage spirit scaling none to 2"},
- {"id":"the-magnificent-sinclair-vexing-bolt-mindamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MinDamage","label":"Minimum Damage","kind":"changed","new":75,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage none to 75"},
- {"id":"the-magnificent-sinclair-vexing-bolt-mindamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:MinDamage","label":"Minimum Damage spirit scaling","kind":"changed","new":1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage spirit scaling none to 1"},
- {"id":"the-magnificent-sinclair-vexing-bolt-maxdamagetime","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamageTime","label":"Time for Max Damage","kind":"changed","new":2,"unit":"s","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Time for Max Damage none to 2s"},
- {"id":"the-magnificent-sinclair-vexing-bolt-2-debuffduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"kind":"changed","new":5,"unit":"s","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Debuff Duration (upgrade 2) none to 5s"},
- {"id":"the-magnificent-sinclair-vexing-bolt-2-firerateslow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:FireRateSlow","label":"Fire Rate Slow","tier":2,"kind":"changed","new":25,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Fire Rate Slow (upgrade 2) none to 25%"},
- {"id":"the-magnificent-sinclair-vexing-bolt-2-techarmordamagereduction","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"kind":"changed","old":-10,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Tech armor damage reduction (upgrade 2) -10% to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage","label":"Assistant Damage","tier":3,"kind":"changed","old":140,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage (upgrade 3) 140 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamagepercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamagePercentage","label":"Assistant Damage","tier":3,"kind":"changed","new":50,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage (upgrade 3) none to 50%"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage-eaddtoscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage:EAddToScale","label":"Assistant Damage spirit scaling","tier":3,"kind":"changed","old":0.4,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage spirit scaling (upgrade 3) 0.4 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","old":110,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage (upgrade 3) 110 to none"},
- {"id":"the-magnificent-sinclair-vexing-bolt-3-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:MaxDamage","label":"Max Damage","tier":3,"kind":"changed","new":150,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage (upgrade 3) none to 150"},
- {"id":"the-magnificent-sinclair-ecritdamagereceivedscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"stat:ECritDamageReceivedScale","label":"Headshot damage taken","kind":"changed","old":0.65,"new":1,"unit":"x","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Headshot damage taken 0.65x to 1x"},
- {"id":"vindicta-assassinate-2-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"upgrade:2:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","tier":2,"kind":"changed","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage (upgrade 2) 120 to 110"},
- {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":11.7,"new":11.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 11.7 to 11.4"},
- {"id":"viscous-goo-ball-bossdamagepercent","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Viscous, Goo Ball: Boss damage percent 50 to none"},
- {"id":"viscous-splatter-bossdamagepercent","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":50,"unit":"","notes":"no_notes","text":"Viscous, Splatter: Boss damage percent 50 to none"},
- {"id":"vyper-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.324,"new":0.36,"unit":"","direction":"buff","notes":"no_notes","text":"Vyper: Bullet damage per boon 0.324 to 0.36"},
- {"id":"warden-last-stand-bossdamagepercent","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","old":60,"unit":"","notes":"no_notes","text":"Warden, Last Stand: Boss damage percent 60 to none"},
- {"id":"alchemical-fire-dps","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DPS","label":"DPS","kind":"changed","old":50,"new":45,"unit":"","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: DPS 50 to 45"},
- {"id":"ammo-scavenger-bonusclipsizepercent","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusClipSizePercent","label":"Ammo","kind":"changed","old":15,"new":10,"unit":"%","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Ammo 15% to 10%"},
- {"id":"berserker-damagetostack","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DamageToStack","label":"Damage taken to Stack","kind":"changed","old":100,"new":120,"unit":"","notes":"no_notes","text":"Berserker: Damage taken to Stack 100 to 120"},
- {"id":"bullet-lifesteal-bulletlifestealpercent","group":"items","entity":"upgrade_vampire","entity_name":"Bullet Lifesteal","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletLifestealPercent","label":"Bullet Lifesteal","kind":"changed","old":26,"new":24,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bullet Lifesteal: Bullet Lifesteal 26% to 24%"},
- {"id":"frenzy-damagetostack","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:DamageToStack","label":"Damage taken to Stack","kind":"changed","old":100,"new":120,"unit":"","notes":"no_notes","text":"Frenzy: Damage taken to Stack 100 to 120"},
- {"id":"heroic-aura-bulletlifestealpercent","group":"items","entity":"upgrade_dps_aura","entity_name":"Heroic Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BulletLifestealPercent","label":"Bullet Lifesteal","kind":"changed","old":18,"new":16,"unit":"%","direction":"nerf","notes":"no_notes","text":"Heroic Aura: Bullet Lifesteal 18% to 16%"},
- {"id":"spellslinger-headshots-maxstacks","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","old":12,"new":10,"unit":"","direction":"nerf","notes":"no_notes","text":"Spellslinger Headshots: Max Stacks 12 to 10"},
- {"id":"spellslinger-headshots-bonusampperheadshot","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusAmpPerHeadshot","label":"Spirit Amp Per Headshot","kind":"changed","old":4,"new":6,"unit":"%","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Spirit Amp Per Headshot 4% to 6%"},
- {"id":"swift-striker-bonusfirerate","group":"items","entity":"upgrade_blitz_bullets","entity_name":"Swift Striker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":22,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Swift Striker: Fire Rate 22% to 20%"}
+ {"id":"abrams-infernal-resilience-regenincomingdamagepercent","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_passive_beefy","section_name":"Infernal Resilience","stat":"prop:RegenIncomingDamagePercent","label":"Damage regenerated","kind":"changed","layer":"value","old":11,"new":12,"unit":"%","direction":"buff","notes":"no_notes","text":"Abrams, Infernal Resilience: Damage regenerated 11% to 12%"},
+ {"id":"bebop-hyper-beam-bossdamagepercent","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":20,"unit":"","notes":"no_notes","text":"Bebop, Hyper Beam: Boss damage percent 20 to none"},
+ {"id":"bebop-exploding-uppercut-m-fltossduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"struct:m_flTossDuration","label":"Toss duration","raw_label":true,"kind":"changed","layer":"mechanic","new":0.3,"unit":"","notes":"no_notes","text":"Bebop, Exploding Uppercut: Toss duration none to 0.3","ai_label":"Bebop Exploding Uppercut toss duration"},
+ {"id":"calico-ava-buffduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:BuffDuration","label":"Buff Duration","kind":"changed","layer":"value","old":20,"new":15,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Ava: Buff Duration 20s to 15s"},
+ {"id":"calico-ava-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":50,"new":45,"unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Ava: Cooldown 50s to 45s"},
+ {"id":"calico-ava-enemydamagespeedpenalty","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:EnemyDamageSpeedPenalty","label":"Enemy damage speed penalty","kind":"changed","layer":"value","new":50,"unit":"","notes":"no_notes","text":"Calico, Ava: Enemy damage speed penalty none to 50"},
+ {"id":"calico-ava-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","layer":"value","old":75,"new":65,"unit":"%","direction":"nerf","notes":"no_notes","text":"Calico, Ava: Move Speed bonus 75% to 65%"},
+ {"id":"calico-ava-speedlostduration","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"prop:SpeedLostDuration","label":"Speed lost duration","kind":"changed","layer":"value","new":1.5,"unit":"","notes":"no_notes","text":"Calico, Ava: Speed lost duration none to 1.5"},
+ {"id":"calico-ava-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":35,"new":45,"old_display":"+35%","new_display":"+45%","unit":"%","direction":"buff","notes":"no_notes","text":"Calico, Ava T2 upgrade: +35% Move Speed bonus to +45% Move Speed bonus"},
+ {"id":"calico-ava-m-mapabilityproperties-movespeedbonuspct-m-eprovidedpropertytype","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_mapAbilityProperties/MoveSpeedBonusPct/m_eProvidedPropertyType","label":"Ability properties: Move speed bonus pct: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_MOVEMENT_SPEED_MAX_PERCENT","unit":"","notes":"no_notes","text":"Calico, Ava: Ability properties: Move speed bonus pct: Provided property type MODIFIER_VALUE_MOVEMENT_SPEED_MAX_PERCENT to none","ai_label":"Calico Ava move speed bonus property type"},
+ {"id":"calico-ava-m-buffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname-movespeedb","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=MoveSpeedBonusPct]","label":"Buff modifier: Auto register modifier value from ability property name: MoveSpeedBonusPct","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Calico, Ava: Buff modifier: Auto register modifier value from ability property name: MoveSpeedBonusPct","ai_label":"Calico Ava buff auto-registers move speed bonus value"},
+ {"id":"calico-ava-m-strmeow","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_strMeow","label":"Meow","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Nano.Ava.Meow","unit":"","text":"Calico, Ava: Meow none to soundevent:Nano.Ava.Meow"},
+ {"id":"calico-gloom-bombs-m-projectileinfo-m-hittargetsound","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_projectileInfo/m_HitTargetSound","label":"M projectile info: Hit target sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Nano.GloomBomb.Impact_Player","unit":"","text":"Calico, Gloom Bombs: M projectile info: Hit target sound none to soundevent:Nano.GloomBomb.Impact_Player"},
+ {"id":"calico-gloom-bombs-m-projectileinfo-m-loopingsound","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_projectileInfo/m_LoopingSound","label":"M projectile info: Looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Nano.GloomBomb.Projectile.Lp","new":"soundevent:Nano.GloomBomb.Projectile.Timer","unit":"","text":"Calico, Gloom Bombs: M projectile info: Looping sound soundevent:Nano.GloomBomb.Projectile.Lp to soundevent:Nano.GloomBomb.Projectile.Timer"},
+ {"id":"calico-gloom-bombs-m-projectileinfo-m-warningsound","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"struct:m_projectileInfo/m_WarningSound","label":"M projectile info: Warning sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Nano.GloomBomb.Impact_World","unit":"","text":"Calico, Gloom Bombs: M projectile info: Warning sound none to soundevent:Nano.GloomBomb.Impact_World"},
+ {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":80,"new":90,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 80s to 90s"},
+ {"id":"dynamo-singularity-m-flbossdamagescale","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_flBossDamageScale","label":"Boss damage scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"unit":"","notes":"no_notes","text":"Dynamo, Singularity: Boss damage scale 0.5 to none","ai_label":"Dynamo Singularity boss damage scale"},
+ {"id":"dynamo-kinetic-pulse-damage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.4,"new":1.8,"unit":"","direction":"buff","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Damage spirit scaling 1.4 to 1.8"},
+ {"id":"dynamo-kinetic-pulse-3-abilitycharges","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1","unit":"","notes":"no_notes","text":"Dynamo, Kinetic Pulse T3 upgrade now changes Charges by +1"},
+ {"id":"dynamo-kinetic-pulse-m-vecabilityupgrades-2-m-vecpropertyupgrades-abilitycharges","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=AbilityCharges]","label":"Ability upgrades 3: Property upgrades: ability charges","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name AbilityCharges","unit":"","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Ability upgrades 3: Property upgrades: ability charges none to bonus 1, property name AbilityCharges","ai_label":"Dynamo Kinetic Pulse upgrade 3 ability charges bonus"},
+ {"id":"grey-talon-charged-shot-bossdamagepercent","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":25,"unit":"","notes":"no_notes","text":"Grey Talon, Charged Shot: Boss damage percent 25 to none"},
+ {"id":"grey-talon-spirit-snare-abilitycooldown","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":37,"new":34,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare: Cooldown 37s to 34s"},
+ {"id":"grey-talon-spirit-snare-2-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:TetherDuration","label":"Tether Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.5,"new":0.75,"old_display":"+0.5s","new_display":"+0.75s","unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare T2 upgrade: +0.5s Tether Duration to +0.75s Tether Duration"},
+ {"id":"haze-bullet-dance-3-evasionpercent","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:3:EvasionPercent","label":"Bullet Evasion","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"new":60,"old_display":"+40%","new_display":"+60%","unit":"%","notes":"no_notes","text":"Haze, Bullet Dance T3 upgrade: +40% Bullet Evasion to +60% Bullet Evasion"},
+ {"id":"haze-bullet-dance-3-channelmovespeed","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"upgrade:3:ChannelMoveSpeed","label":"Channel move speed","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":3,"old_display":"+2","new_display":"+3","unit":"","direction":"buff","notes":"no_notes","text":"Haze, Bullet Dance T3 upgrade: +2 Channel move speed to +3 Channel move speed"},
+ {"id":"holliday-bounce-pad-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"scale:StompDamage","label":"Stomp Damage spirit scaling","kind":"changed","layer":"value","old":0.91728,"new":0.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage spirit scaling 0.9173 to 0.4"},
+ {"id":"holliday-bounce-pad-m-bouncemodifier-m-sstartsound","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"struct:m_BounceModifier/m_sStartSound","label":"Bounce modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Astro.A2.BouncePad.Launch.Buffed","unit":"","text":"Holliday, Bounce Pad: Bounce modifier: Start sound none to soundevent:Astro.A2.BouncePad.Launch.Buffed"},
+ {"id":"holliday-powder-keg-tossspeed","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TossSpeed","label":"Toss speed","kind":"changed","layer":"value","old":400,"new":340,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Toss speed 400 to 340"},
+ {"id":"holliday-spirit-lasso-bouncepadextendduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:BouncePadExtendDuration","label":"Bounce pad extend duration","kind":"changed","layer":"value","old":0,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Spirit Lasso: Bounce pad extend duration 0 to 1.5"},
+ {"id":"holliday-spirit-lasso-abilityduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_gravity_lasso","section_name":"Spirit Lasso","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":2.5,"new":2.25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Spirit Lasso: Duration 2.5s to 2.25s"},
+ {"id":"ivy-kudzu-bomb-bossdamagepercent","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Kudzu Bomb","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Ivy, Kudzu Bomb: Boss damage percent 50 to none"},
+ {"id":"kelvin-arctic-beam-maxgrounddashreductionpercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MaxGroundDashReductionPercent","label":"Max ground dash reduction percent","kind":"changed","layer":"value","new":-20,"unit":"","notes":"no_notes","text":"Kelvin, Arctic Beam: Max ground dash reduction percent none to -20"},
+ {"id":"lady-geist-essence-bomb-bossdamagepercent","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_blood_bomb","section_name":"Essence Bomb","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":25,"unit":"","notes":"no_notes","text":"Lady Geist, Essence Bomb: Boss damage percent 25 to none"},
+ {"id":"mcginnis-heavy-barrage-bossdamagepercent","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_rocket_barrage","section_name":"Heavy Barrage","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"McGinnis, Heavy Barrage: Boss damage percent 50 to none"},
+ {"id":"mirage-tornado-bossdamagepercent","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Mirage, Tornado: Boss damage percent 50 to none"},
+ {"id":"paradox-pulse-grenade-bossdamagepercent","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_pulse_grenade","section_name":"Pulse Grenade","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Paradox, Pulse Grenade: Boss damage percent 50 to none"},
+ {"id":"seven-power-surge-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Seven, Power Surge: Boss damage percent 50 to none"},
+ {"id":"seven-lightning-ball-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Seven, Lightning Ball: Boss damage percent 50 to none"},
+ {"id":"seven-storm-cloud-bossdamagepercent","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":25,"unit":"","notes":"no_notes","text":"Seven, Storm Cloud: Boss damage percent 25 to none"},
+ {"id":"seven-storm-cloud-lightningstrikedelay","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:LightningStrikeDelay","label":"Lightning strike delay","kind":"changed","layer":"value","old":2,"new":0.25,"unit":"","notes":"no_notes","text":"Seven, Storm Cloud: Lightning strike delay 2 to 0.25"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-abilitybehaviorsbits-citadel-ability-behavio","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALWAYS_PREVIEW_RADIUS","label":"Behaviour flag: always preview radius","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Behaviour flag: always preview radius off to on"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-deploymentinfo-m-flgroundcheckheightoffset","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_deploymentInfo/m_flGroundCheckHeightOffset","label":"M deployment info: Ground check height offset","raw_label":true,"kind":"changed","layer":"mechanic","old":200,"new":2000,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: M deployment info: Ground check height offset 200 to 2000","ai_label":"Sinclair Spectral Assistant deployment ground check height"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-abilitytooltipdetails-m-vecabilityinfosectio","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"TotalSwaps","new":"AbilityDuration","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property TotalSwaps to AbilityDuration"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-abilitytooltipdetails-m-vecabilityinfosectio-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=AbilityDuration]","label":"Ability tooltip details: Ability info sections 1: Basic properties: AbilityDuration","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Ability tooltip details: Ability info sections 1: Basic properties: AbilityDuration"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-abilitytooltipdetails-m-vecabilityinfosectio-3","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=LeashRadius]","label":"Ability tooltip details: Ability info sections 1: Basic properties: LeashRadius","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Ability tooltip details: Ability info sections 1: Basic properties: LeashRadius"},
+ {"id":"the-magnificent-sinclair-audience-participation-copycooldownpercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyCooldownPercentage","label":"Copied Cooldown","kind":"changed","layer":"value","old":100,"new":50,"unit":"%","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copied Cooldown 100% to 50%"},
+ {"id":"the-magnificent-sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","layer":"value","old":10,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy Duration 10s to 20s"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneDamage","label":"Assistant Damage","kind":"changed","layer":"value","old":80,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage 80 to none"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-clonedamagepercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneDamagePercentage","label":"Assistant Damage","kind":"changed","layer":"value","new":50,"unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage none to 50%"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-clonedamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:CloneDamage","label":"Assistant Damage spirit scaling","kind":"changed","layer":"value","old":0.8,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Assistant Damage spirit scaling 0.8 to none"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-cloneboltdelay","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:CloneBoltDelay","label":"Clone bolt delay","kind":"changed","layer":"value","new":0.1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Clone bolt delay none to 0.1"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":110,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage 110 to none"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-damage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.2,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Damage spirit scaling 1.2 to none"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-debuffduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":5,"new":0,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Debuff Duration 5s to 0s"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-firerateslow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:FireRateSlow","label":"Fire Rate Slow","kind":"changed","layer":"value","old":15,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Fire Rate Slow 15% to 0%"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamage","label":"Max Damage","kind":"changed","layer":"value","new":150,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage none to 150"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-maxdamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:MaxDamage","label":"Max Damage spirit scaling","kind":"changed","layer":"value","new":2,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Max Damage spirit scaling none to 2"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-mindamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MinDamage","label":"Minimum Damage","kind":"changed","layer":"value","new":75,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage none to 75"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-mindamage-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"scale:MinDamage","label":"Minimum Damage spirit scaling","kind":"changed","layer":"value","new":1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Minimum Damage spirit scaling none to 1"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-maxdamagetime","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:MaxDamageTime","label":"Time for Max Damage","kind":"changed","layer":"value","new":2,"unit":"s","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Time for Max Damage none to 2s"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-2-debuffduration","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":5,"new_display":"+5s","unit":"s","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T2 upgrade now changes Debuff Duration by +5s"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-2-firerateslow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:FireRateSlow","label":"Fire Rate Slow","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":25,"new_display":"+25%","unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T2 upgrade now changes Fire Rate Slow by +25%"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-2-techarmordamagereduction","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:2:TechArmorDamageReduction","label":"Tech armor damage reduction","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"old_display":"-10%","unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T2 upgrade no longer changes Tech armor damage reduction (was -10%)"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage","label":"Assistant Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":140,"old_display":"+140","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade no longer changes Assistant Damage (was +140)"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamagepercentage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamagePercentage","label":"Assistant Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":50,"new_display":"+50%","unit":"%","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade now changes Assistant Damage by +50%"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-clonedamage-eaddtoscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:CloneDamage:EAddToScale","label":"Assistant Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.4,"old_display":"+0.4","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade no longer changes Assistant Damage spirit scaling (was +0.4)"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-damage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:Damage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":110,"old_display":"+110","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade no longer changes Damage (was +110)"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-3-maxdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"upgrade:3:MaxDamage","label":"Max Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":150,"new_display":"+150","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt T3 upgrade now changes Max Damage by +150"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-vecabilityupgrades-1-m-vecpropertyupgrades-debuffdu","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=DebuffDuration]","label":"Ability upgrades 2: Property upgrades: debuff duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 5, property name DebuffDuration","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability upgrades 2: Property upgrades: debuff duration none to bonus 5, property name DebuffDuration","ai_label":"Vexing Bolt upgrade 2 debuff duration bonus"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-vecabilityupgrades-1-m-vecpropertyupgrades-firerate","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=FireRateSlow]","label":"Ability upgrades 2: Property upgrades: fire rate slow","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 25, property name FireRateSlow","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability upgrades 2: Property upgrades: fire rate slow none to bonus 25, property name FireRateSlow","ai_label":"Vexing Bolt upgrade 2 fire rate slow bonus"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-vecabilityupgrades-1-m-vecpropertyupgrades-techarmo","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=TechArmorDamageReduction]","label":"Ability upgrades 2: Property upgrades: tech armor damage reduction","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -10, property name TechArmorDamageReduction","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability upgrades 2: Property upgrades: tech armor damage reduction bonus -10, property name TechArmorDamageReduction to none","ai_label":"Vexing Bolt upgrade 2 tech armor damage reduction"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-vecabilityupgrades-2-m-vecpropertyupgrades-2","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[2]","label":"Ability upgrades 3: Property upgrades 3","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 140, property name CloneDamage","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability upgrades 3: Property upgrades 3 bonus 140, property name CloneDamage to none","ai_label":"Vexing Bolt upgrade 3 clone damage bonus"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-abilitybehaviorsbits-citadel-ability-behavior-targe","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_TARGET_THROUGH_WALLS","label":"Behaviour flag: target through walls","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Behaviour flag: target through walls off to on"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-mapabilityproperties-abilitycastrange-m-bishidden","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_mapAbilityProperties/AbilityCastRange/m_bIsHidden","label":"Ability properties: Ability cast range: Is hidden","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability properties: Ability cast range: Is hidden none to yes"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-mapabilityproperties-radius-m-strcssclass","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_mapAbilityProperties/Radius/m_strCSSClass","label":"Ability properties: Radius: Css class","raw_label":true,"kind":"changed","layer":"internal","new":"distance","unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability properties: Radius: Css class none to distance"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-abilitytooltipdetails","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_AbilityTooltipDetails/*","label":"Ability tooltip details: 6 values changed (1 added, 2 removed)","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":6,"text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Ability tooltip details: 6 values changed (1 added, 2 removed) none to none"},
+ {"id":"the-magnificent-sinclair-ecritdamagereceivedscale","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"stat:ECritDamageReceivedScale","label":"Headshot damage taken","kind":"changed","layer":"value","old":0.65,"new":1,"unit":"x","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Headshot damage taken 0.65x to 1x"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-szbullettraveltracerparticle","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_szBulletTravelTracerParticle","label":"Weapon info: Bullet travel tracer particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/magician/magician_tracer.vpcf","new":"resource_name:particles/weapon_fx/magician/magician_tracer_wand.vpcf","unit":"","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Bullet travel tracer particle resource_name:particles/weapon_fx/magician/magician_tracer.vpcf to resource_name:particles/weapon_fx/magician/magician_tracer_wand.vpcf"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-szmuzzleflasheffectname","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_szMuzzleFlashEffectName","label":"Weapon info: Muzzle flash effect name","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/magician/magician_muzzle_flash.vpcf","new":"resource_name:particles/weapon_fx/magician/magician_muzzle_flash_wand.vpcf","unit":"","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Muzzle flash effect name resource_name:particles/weapon_fx/magician/magician_muzzle_flash.vpcf to resource_name:particles/weapon_fx/magician/magician_muzzle_flash_wand.vpcf"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-strweaponimpacteffect","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_strWeaponImpactEffect","label":"Weapon info: Weapon impact effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/magician/magician_tracer_impact.vpcf","new":"resource_name:particles/weapon_fx/magician/magician_wand_impact.vpcf","unit":"","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Weapon impact effect resource_name:particles/weapon_fx/magician/magician_tracer_impact.vpcf to resource_name:particles/weapon_fx/magician/magician_wand_impact.vpcf"},
+ {"id":"vindicta-assassinate-2-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"upgrade:2:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":120,"new":110,"old_display":"+120","new_display":"+110","unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate T2 upgrade: +120 Max Bonus Damage to +110 Max Bonus Damage"},
+ {"id":"vindicta-crow-familiar-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":4750,"new":4250,"unit":"","notes":"no_notes","text":"Vindicta, Crow Familiar: Weapon info: Bullet speed curve: Domain maxs 2 4750 to 4250","ai_label":"Crow Familiar bullet speed curve domain max"},
+ {"id":"vindicta-crow-familiar-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":4750,"new":4250,"unit":"","notes":"no_notes","text":"Vindicta, Crow Familiar: Weapon info: Bullet speed curve: M spline 1: Y 4750 to 4250","ai_label":"Crow Familiar bullet speed curve point 1 speed"},
+ {"id":"vindicta-crow-familiar-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":4750,"new":4250,"unit":"","notes":"no_notes","text":"Vindicta, Crow Familiar: Weapon info: Bullet speed curve: M spline 2: Y 4750 to 4250","ai_label":"Crow Familiar bullet speed curve point 2 speed"},
+ {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":11.7,"new":11.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 11.7 to 11.4"},
+ {"id":"viscous-goo-ball-bossdamagepercent","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Viscous, Goo Ball: Boss damage percent 50 to none"},
+ {"id":"viscous-goo-ball-m-flturnratio","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_flTurnRatio","label":"Turn ratio","raw_label":true,"kind":"changed","layer":"mechanic","old":100,"new":90,"unit":"","notes":"no_notes","text":"Viscous, Goo Ball: Turn ratio 100 to 90","ai_label":"Viscous Goo Ball turn ratio"},
+ {"id":"viscous-splatter-bossdamagepercent","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_grenade","section_name":"Splatter","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Viscous, Splatter: Boss damage percent 50 to none"},
+ {"id":"vyper-petrifying-bola-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpropert","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=PetrifyDamageBreakThreshold]","label":"Ability tooltip details: Ability info sections 1: Basic properties: PetrifyDamageBreakThreshold","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Vyper, Petrifying Bola: Ability tooltip details: Ability info sections 1: Basic properties: PetrifyDamageBreakThreshold"},
+ {"id":"vyper-lethal-venom-m-venommodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"struct:m_VenomModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Venom modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"HealAmpReceivePenaltyPercent, HealAmpRegenPenaltyPercent","unit":"","notes":"no_notes","text":"Vyper, Lethal Venom: Venom modifier: Auto register modifier value from ability property name none to HealAmpReceivePenaltyPercent, HealAmpRegenPenaltyPercent","ai_label":"Vyper Lethal Venom auto-registers heal amp penalty values"},
+ {"id":"vyper-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.324,"new":0.36,"unit":"","direction":"buff","notes":"no_notes","text":"Vyper: Bullet damage per boon 0.324 to 0.36"},
+ {"id":"warden-last-stand-bossdamagepercent","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":60,"unit":"","notes":"no_notes","text":"Warden, Last Stand: Boss damage percent 60 to none"},
+ {"id":"alchemical-fire-dps","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DPS","label":"DPS","kind":"changed","layer":"value","old":50,"new":45,"unit":"","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: DPS 50 to 45"},
+ {"id":"ammo-scavenger-bonusclipsizepercent","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusClipSizePercent","label":"Ammo","kind":"changed","layer":"value","old":15,"new":10,"unit":"%","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Ammo 15% to 10%"},
+ {"id":"berserker-damagetostack","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DamageToStack","label":"Damage taken to Stack","kind":"changed","layer":"value","old":100,"new":120,"unit":"","notes":"no_notes","text":"Berserker: Damage taken to Stack 100 to 120"},
+ {"id":"bullet-lifesteal-bulletlifestealpercent","group":"items","entity":"upgrade_vampire","entity_name":"Bullet Lifesteal","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletLifestealPercent","label":"Bullet Lifesteal","kind":"changed","layer":"value","old":26,"new":24,"unit":"%","direction":"nerf","notes":"no_notes","text":"Bullet Lifesteal: Bullet Lifesteal 26% to 24%"},
+ {"id":"frenzy-damagetostack","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:DamageToStack","label":"Damage taken to Stack","kind":"changed","layer":"value","old":100,"new":120,"unit":"","notes":"no_notes","text":"Frenzy: Damage taken to Stack 100 to 120"},
+ {"id":"heroic-aura-bulletlifestealpercent","group":"items","entity":"upgrade_dps_aura","entity_name":"Heroic Aura","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BulletLifestealPercent","label":"Bullet Lifesteal","kind":"changed","layer":"value","old":18,"new":16,"unit":"%","direction":"nerf","notes":"no_notes","text":"Heroic Aura: Bullet Lifesteal 18% to 16%"},
+ {"id":"spellslinger-headshots-maxstacks","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","layer":"value","old":12,"new":10,"unit":"","direction":"nerf","notes":"no_notes","text":"Spellslinger Headshots: Max Stacks 12 to 10"},
+ {"id":"spellslinger-headshots-bonusampperheadshot","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusAmpPerHeadshot","label":"Spirit Amp Per Headshot","kind":"changed","layer":"value","old":4,"new":6,"unit":"%","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Spirit Amp Per Headshot 4% to 6%"},
+ {"id":"swift-striker-bonusfirerate","group":"items","entity":"upgrade_blitz_bullets","entity_name":"Swift Striker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":22,"new":20,"unit":"%","direction":"nerf","notes":"no_notes","text":"Swift Striker: Fire Rate 22% to 20%"},
+ {"id":"alt-npc-boss-tier2-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"Alt NPC boss tier 2 ranged armor bonus modifier"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"Alt NPC boss tier 2 weak ranged armor bonus modifier"},
+ {"id":"alt-npc-boss-tier3-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-alt_npc_boss_tier3","entity_name":"Alt npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier3 (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"Alt NPC boss tier 3 ranged armor bonus modifier"},
+ {"id":"bounce-pad-npc-m-strcasterbouncesound","group":"general","entity":"npc_units-citadel_bounce_pad","entity_name":"Bounce pad (NPC)","section":"base","section_name":"","stat":"struct:m_strCasterBounceSound","label":"Caster bounce sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Astro.A2.BouncePad.Launch","new":"soundevent:Astro.A2.BouncePad.Launch.Basic","unit":"","text":"Bounce pad (NPC): Caster bounce sound soundevent:Astro.A2.BouncePad.Launch to soundevent:Astro.A2.BouncePad.Launch.Basic"},
+ {"id":"bounce-pad-npc-m-strotherherobouncesound","group":"general","entity":"npc_units-citadel_bounce_pad","entity_name":"Bounce pad (NPC)","section":"base","section_name":"","stat":"struct:m_strOtherHeroBounceSound","label":"Other hero bounce sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Astro.A2.BouncePad.Launch","new":"soundevent:Astro.A2.BouncePad.Launch.Basic","unit":"","text":"Bounce pad (NPC): Other hero bounce sound soundevent:Astro.A2.BouncePad.Launch to soundevent:Astro.A2.BouncePad.Launch.Basic"},
+ {"id":"destroyable-building-npc-m-backdoorprotectionmodifier","group":"general","entity":"npc_units-destroyable_building","entity_name":"Destroyable building (NPC)","section":"base","section_name":"","stat":"struct:m_BackdoorProtectionModifier","label":"New modifier: backdoor protection (backdoor protection modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Destroyable building (NPC): New modifier: backdoor protection (backdoor protection modifier)","ai_label":"Destroyable building backdoor protection modifier"},
+ {"id":"destroyable-building-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-destroyable_building","entity_name":"Destroyable building (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Destroyable building (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"Destroyable building ranged armor bonus modifier"},
+ {"id":"heroes-in-development-bottled-phantasmicide-bossdamagepercent","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_trapper_poisonjar","section_name":"Bottled Phantasmicide","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Heroes in development: Boss damage percent 50 to none"},
+ {"id":"heroes-in-development-citadel-ability-kali-spinning-blade-bossdamagepercent","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_kali_spinning_blade","section_name":"citadel_ability_kali_spinning_blade","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":50,"unit":"","notes":"no_notes","text":"Heroes in development: Boss damage percent 50 to none"},
+ {"id":"heroes-in-development-rutger-rocket-bossdamagepercent","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"rutger_rocket","section_name":"rutger_rocket","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":100,"unit":"","notes":"no_notes","text":"Heroes in development: Boss damage percent 100 to none"},
+ {"id":"heroes-in-development-yakuza-setting-sun-bossdamagepercent","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"yakuza_setting_sun","section_name":"yakuza_setting_sun","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","old":25,"unit":"","notes":"no_notes","text":"Heroes in development: Boss damage percent 25 to none"},
+ {"id":"npc-boss-tier2-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"NPC boss tier 2 ranged armor bonus modifier"},
+ {"id":"npc-boss-tier2-weak-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier2 weak (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"NPC boss tier 2 weak ranged armor bonus modifier"},
+ {"id":"npc-boss-tier3-npc-m-rangedarmormodifier","group":"general","entity":"npc_units-npc_boss_tier3","entity_name":"Npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_RangedArmorModifier","label":"New modifier: ranged armor bonus (ranged armor modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier3 (NPC): New modifier: ranged armor bonus (ranged armor modifier)","ai_label":"NPC boss tier 3 ranged armor bonus modifier"}
  ]
 }

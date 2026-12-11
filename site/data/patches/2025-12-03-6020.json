@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2025-12-03-6020",
+ "build": 6020,
+ "previous_build": 6018,
+ "date": "2025-12-03",
+ "time": "2025-12-04T03:00:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ec99de1ce995c43b0d9578db26e2eef512fa9f24",
+  "previous_commit": "5e83f95916d4a7fbdeeb02c697c644fdea09ad32",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5e83f95916d4...ec99de1ce995"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "efd16a5b696fc9b77cff934cc4f6c139beb7f3c60360c4b4b0791db8f3b16f8d",
+  "generated": "2026-12-11T04:32:57Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"combat-status-bullet-hit-modifier-m-nattributes","group":"general","entity":"modifiers-modifier_combat_status_bullet_hit","entity_name":"Combat status bullet hit (modifier)","section":"base","section_name":"","stat":"struct:m_nAttributes","label":"Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","unit":"","notes":"no_notes","text":"Combat status bullet hit (modifier): Attributes none to MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","ai_label":"Combat status bullet hit effect attributes"}
+ ]
+}

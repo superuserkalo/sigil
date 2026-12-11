@@ -1,0 +1,878 @@
+{
+ "schema": 2,
+ "id": "2026-01-20-6104",
+ "build": 6104,
+ "previous_build": 6094,
+ "date": "2026-01-20",
+ "time": "2026-01-20T22:03:48Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6c33409403e2600b14471e35c93edbbec0589339",
+  "previous_commit": "b8bde0803e32f8fc66cea2a6a39283594804f0ff",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b8bde0803e32...6c33409403e2"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "drifter_darkness": {
+   "name": "Eternal Night",
+   "hero": "hero_drifter",
+   "slot": 4,
+   "icon": "/img/abilities/drifter_darkness.webp"
+  }
+ },
+ "counts": {
+  "changes": 239,
+  "buffs": 0,
+  "nerfs": 2,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 32,
+  "items": 0,
+  "values": 2,
+  "mechanic": 178,
+  "internal": 59,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "260e8e7e154a7c7ef5177874429917ba47a9f97cab288752c9f34ec6f247ee4c",
+  "generated": "2026-12-11T04:32:52Z",
+  "count": 80
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "fa3d672f76055387325572e9d28d513ca522925d46210f8c1506247778ab8704",
+  "generated": "2026-12-11T04:40:35Z",
+  "headline": "Jungle neutrals cut about 30% in gold, health and spawns; hero changes are unreadable",
+  "summary": "This update is mainly a jungle economy cut: neutral gold, health and spawn timers all drop about 30%. Hero entries show removed base stat values and collision height changes with no replacement numbers, so per-hero impact cannot be judged from the notes. The one clear non-hero number change is Golden Idol's bullet and spirit resist falling from 50% to 30%.",
+  "game_wide": "Neutral camps and troopers give about 30% less gold, have about 30% less health and spawn roughly 30% less often, which slows jungle farm and reduces the gold and time heroes get from it.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Ava gains a tiny-character state flag and base stats lose values; the data does not state the effect on targeting or hits."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_dynamo",
+    "hero": "Dynamo",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Only base stat values removed, with no replacement shown, so the real effect cannot be read from the notes."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Collision height changed from 80 to null, a hitbox change with no clear net direction from the data."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Base stat values removed and collision height 80 to null; no readable net direction from the notes."
+   }
+  ],
+  "tokens": {
+   "input": 2417,
+   "output": 4408
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "changes": [
+ {"id":"abrams-m-flcollisionheight","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Abrams: Collision height 80 to none"},
+ {"id":"abrams-m-flcollisionradius","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Abrams: Collision radius 20 to none"},
+ {"id":"abrams-m-flstepheight","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Abrams: Step height 32 to none"},
+ {"id":"abrams-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Abrams: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"bebop-m-flcollisionheight","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Bebop: Collision height 80 to none"},
+ {"id":"bebop-m-flcollisionradius","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Bebop: Collision radius 20 to none"},
+ {"id":"bebop-m-flstepheight","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Bebop: Step height 32 to none"},
+ {"id":"bebop-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Bebop: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"billy-m-flcollisionheight","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Billy: Collision height 80 to none"},
+ {"id":"billy-m-flcollisionradius","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Billy: Collision radius 20 to none"},
+ {"id":"billy-m-flstepheight","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Billy: Step height 32 to none"},
+ {"id":"billy-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Billy: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"calico-ava-m-buffmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_BuffModifier/m_nEnabledStateMask","label":"Buff modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_IS_TINY_CHARACTER","unit":"","notes":"no_notes","text":"Calico, Ava: Buff modifier: Enabled state mask none to MODIFIER_STATE_IS_TINY_CHARACTER","ai_label":"Buff modifier: tiny character state flag (enabled)"},
+ {"id":"calico-m-flcollisionheight","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Calico: Collision height 80 to none"},
+ {"id":"calico-m-flcollisionradius","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Calico: Collision radius 20 to none"},
+ {"id":"calico-m-flstepheight","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Calico: Step height 32 to none"},
+ {"id":"calico-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Calico: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"drifter-m-flcollisionheight","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Drifter: Collision height 80 to none"},
+ {"id":"drifter-m-flcollisionradius","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Drifter: Collision radius 20 to none"},
+ {"id":"drifter-m-flstepheight","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Drifter: Step height 32 to none"},
+ {"id":"drifter-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Drifter: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"drifter-eternal-night-m-targetmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_darkness","section_name":"Eternal Night","stat":"struct:m_TargetModifier/m_sAmbientLoopingSound","label":"Target modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Drifter.Terror.Victim.Active.Holiday","new":"soundevent:Drifter.Terror.Victim.Active","unit":"","text":"Drifter, Eternal Night: Target modifier: Ambient looping sound soundevent:Drifter.Terror.Victim.Active.Holiday to soundevent:Drifter.Terror.Victim.Active"},
+ {"id":"dynamo-m-flcollisionheight","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Dynamo: Collision height 80 to none"},
+ {"id":"dynamo-m-flcollisionradius","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Dynamo: Collision radius 20 to none"},
+ {"id":"dynamo-m-flstepheight","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Dynamo: Step height 32 to none"},
+ {"id":"dynamo-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Dynamo: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"grey-talon-m-flcollisionheight","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Grey Talon: Collision height 80 to none"},
+ {"id":"grey-talon-m-flcollisionradius","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Grey Talon: Collision radius 20 to none"},
+ {"id":"grey-talon-m-flstepheight","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Grey Talon: Step height 32 to none"},
+ {"id":"grey-talon-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Grey Talon: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"haze-m-flcollisionheight","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Haze: Collision height 80 to none"},
+ {"id":"haze-m-flcollisionradius","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Haze: Collision radius 20 to none"},
+ {"id":"haze-m-flstepheight","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Haze: Step height 32 to none"},
+ {"id":"haze-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Haze: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"holliday-m-flcollisionheight","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Holliday: Collision height 80 to none"},
+ {"id":"holliday-m-flcollisionradius","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Holliday: Collision radius 20 to none"},
+ {"id":"holliday-m-flstepheight","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Holliday: Step height 32 to none"},
+ {"id":"holliday-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Holliday: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"infernus-m-flcollisionheight","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Infernus: Collision height 80 to none"},
+ {"id":"infernus-m-flcollisionradius","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Infernus: Collision radius 20 to none"},
+ {"id":"infernus-m-flstepheight","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Infernus: Step height 32 to none"},
+ {"id":"infernus-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Infernus: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"ivy-m-flcollisionheight","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Ivy: Collision height 80 to none"},
+ {"id":"ivy-m-flcollisionradius","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Ivy: Collision radius 20 to none"},
+ {"id":"ivy-m-flstepheight","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Ivy: Step height 32 to none"},
+ {"id":"ivy-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Ivy: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"kelvin-m-flcollisionheight","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Kelvin: Collision height 80 to none"},
+ {"id":"kelvin-m-flcollisionradius","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Kelvin: Collision radius 20 to none"},
+ {"id":"kelvin-m-flstepheight","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Kelvin: Step height 32 to none"},
+ {"id":"kelvin-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Kelvin: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"lady-geist-m-flcollisionheight","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Lady Geist: Collision height 80 to none"},
+ {"id":"lady-geist-m-flcollisionradius","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Lady Geist: Collision radius 20 to none"},
+ {"id":"lady-geist-m-flstepheight","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Lady Geist: Step height 32 to none"},
+ {"id":"lady-geist-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Lady Geist: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"lash-m-flcollisionheight","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Lash: Collision height 80 to none"},
+ {"id":"lash-m-flcollisionradius","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Lash: Collision radius 20 to none"},
+ {"id":"lash-m-flstepheight","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Lash: Step height 32 to none"},
+ {"id":"lash-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Lash: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"mcginnis-m-flcollisionheight","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"McGinnis: Collision height 80 to none"},
+ {"id":"mcginnis-m-flcollisionradius","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"McGinnis: Collision radius 20 to none"},
+ {"id":"mcginnis-m-flstepheight","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"McGinnis: Step height 32 to none"},
+ {"id":"mcginnis-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"McGinnis: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"mina-m-flcollisionheight","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Mina: Collision height 80 to none"},
+ {"id":"mina-m-flcollisionradius","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Mina: Collision radius 20 to none"},
+ {"id":"mina-m-flstepheight","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Mina: Step height 32 to none"},
+ {"id":"mina-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Mina: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"mirage-m-flcollisionheight","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Mirage: Collision height 80 to none"},
+ {"id":"mirage-m-flcollisionradius","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Mirage: Collision radius 20 to none"},
+ {"id":"mirage-m-flstepheight","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Mirage: Step height 32 to none"},
+ {"id":"mirage-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Mirage: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"mo-krill-m-flcollisionheight","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Mo & Krill: Collision height 80 to none"},
+ {"id":"mo-krill-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Mo & Krill: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"paige-m-flcollisionheight","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Paige: Collision height 80 to none"},
+ {"id":"paige-m-flcollisionradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Paige: Collision radius 20 to none"},
+ {"id":"paige-m-flstepheight","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Paige: Step height 32 to none"},
+ {"id":"paige-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Paige: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"paradox-m-flcollisionheight","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Paradox: Collision height 80 to none"},
+ {"id":"paradox-m-flcollisionradius","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Paradox: Collision radius 20 to none"},
+ {"id":"paradox-m-flstepheight","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Paradox: Step height 32 to none"},
+ {"id":"paradox-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Paradox: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"pocket-m-flcollisionheight","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Pocket: Collision height 80 to none"},
+ {"id":"pocket-m-flcollisionradius","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Pocket: Collision radius 20 to none"},
+ {"id":"pocket-m-flstepheight","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Pocket: Step height 32 to none"},
+ {"id":"pocket-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Pocket: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"seven-m-flcollisionheight","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Seven: Collision height 80 to none"},
+ {"id":"seven-m-flcollisionradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Seven: Collision radius 20 to none"},
+ {"id":"seven-m-flstepheight","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Seven: Step height 32 to none"},
+ {"id":"seven-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Seven: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"shiv-m-flcollisionheight","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Shiv: Collision height 80 to none"},
+ {"id":"shiv-m-flcollisionradius","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Shiv: Collision radius 20 to none"},
+ {"id":"shiv-m-flstepheight","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Shiv: Step height 32 to none"},
+ {"id":"shiv-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Shiv: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"sinclair-m-flcollisionheight","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Sinclair: Collision height 80 to none"},
+ {"id":"sinclair-m-flcollisionradius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Sinclair: Collision radius 20 to none"},
+ {"id":"sinclair-m-flstepheight","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Sinclair: Step height 32 to none"},
+ {"id":"sinclair-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Sinclair: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"the-doorman-m-flcollisionheight","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"The Doorman: Collision height 80 to none"},
+ {"id":"the-doorman-m-flcollisionradius","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"The Doorman: Collision radius 20 to none"},
+ {"id":"the-doorman-m-flstepheight","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"The Doorman: Step height 32 to none"},
+ {"id":"the-doorman-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"The Doorman: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"victor-m-flcollisionheight","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Victor: Collision height 80 to none"},
+ {"id":"victor-m-flcollisionradius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Victor: Collision radius 20 to none"},
+ {"id":"victor-m-flstepheight","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Victor: Step height 32 to none"},
+ {"id":"victor-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Victor: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"vindicta-m-flcollisionheight","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Vindicta: Collision height 80 to none"},
+ {"id":"vindicta-m-flcollisionradius","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Vindicta: Collision radius 20 to none"},
+ {"id":"vindicta-m-flstepheight","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Vindicta: Step height 32 to none"},
+ {"id":"vindicta-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Vindicta: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"viscous-m-flcollisionheight","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Viscous: Collision height 80 to none"},
+ {"id":"viscous-m-flcollisionradius","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Viscous: Collision radius 20 to none"},
+ {"id":"viscous-m-flstepheight","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Viscous: Step height 32 to none"},
+ {"id":"viscous-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Viscous: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"vyper-m-flcollisionheight","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Vyper: Collision height 80 to none"},
+ {"id":"vyper-m-flcollisionradius","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Vyper: Collision radius 20 to none"},
+ {"id":"vyper-m-flstepheight","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Vyper: Step height 32 to none"},
+ {"id":"vyper-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Vyper: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"warden-m-flcollisionheight","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Warden: Collision height 80 to none"},
+ {"id":"warden-m-flcollisionradius","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Warden: Collision radius 20 to none"},
+ {"id":"warden-m-flstepheight","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Warden: Step height 32 to none"},
+ {"id":"warden-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Warden: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"wraith-m-flcollisionheight","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Wraith: Collision height 80 to none"},
+ {"id":"wraith-m-flcollisionradius","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Wraith: Collision radius 20 to none"},
+ {"id":"wraith-m-flstepheight","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Wraith: Step height 32 to none"},
+ {"id":"wraith-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Wraith: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"yamato-m-flcollisionheight","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Yamato: Collision height 80 to none"},
+ {"id":"yamato-m-flcollisionradius","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Yamato: Collision radius 20 to none"},
+ {"id":"yamato-m-flstepheight","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Yamato: Step height 32 to none"},
+ {"id":"yamato-m-mapboundabilities-eslot-cosmetic-1","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Yamato: Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"boho-in-development-m-flcollisionheight","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Boho (in development): Collision height 80 to none"},
+ {"id":"boho-in-development-m-flcollisionradius","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Boho (in development): Collision radius 20 to none"},
+ {"id":"boho-in-development-m-flstepheight","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Boho (in development): Step height 32 to none"},
+ {"id":"boho-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Boho (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"bomber-in-development-m-flcollisionheight","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Bomber (in development): Collision height 80 to none"},
+ {"id":"bomber-in-development-m-flcollisionradius","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Bomber (in development): Collision radius 20 to none"},
+ {"id":"bomber-in-development-m-flstepheight","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Bomber (in development): Step height 32 to none"},
+ {"id":"bomber-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Bomber (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"cadence-in-development-m-flcollisionheight","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Cadence (in development): Collision height 80 to none"},
+ {"id":"cadence-in-development-m-flcollisionradius","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Cadence (in development): Collision radius 20 to none"},
+ {"id":"cadence-in-development-m-flstepheight","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Cadence (in development): Step height 32 to none"},
+ {"id":"cadence-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Cadence (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"druid-in-development-m-flcollisionheight","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Druid (in development): Collision height 80 to none"},
+ {"id":"druid-in-development-m-flcollisionradius","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Druid (in development): Collision radius 20 to none"},
+ {"id":"druid-in-development-m-flstepheight","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Druid (in development): Step height 32 to none"},
+ {"id":"druid-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Druid (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"fathom-in-development-m-flcollisionheight","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Fathom (in development): Collision height 80 to none"},
+ {"id":"fathom-in-development-m-flcollisionradius","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Fathom (in development): Collision radius 20 to none"},
+ {"id":"fathom-in-development-m-flstepheight","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Fathom (in development): Step height 32 to none"},
+ {"id":"fathom-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Fathom (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"fortuna-in-development-m-flcollisionheight","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Fortuna (in development): Collision height 80 to none"},
+ {"id":"fortuna-in-development-m-flcollisionradius","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Fortuna (in development): Collision radius 20 to none"},
+ {"id":"fortuna-in-development-m-flstepheight","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Fortuna (in development): Step height 32 to none"},
+ {"id":"fortuna-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Fortuna (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"generic-person-in-development-m-flcollisionheight","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Generic Person (in development): Collision height 80 to none"},
+ {"id":"generic-person-in-development-m-flcollisionradius","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Generic Person (in development): Collision radius 20 to none"},
+ {"id":"generic-person-in-development-m-flstepheight","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Generic Person (in development): Step height 32 to none"},
+ {"id":"generic-person-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Generic Person (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"graf-in-development-m-flcollisionheight","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Graf (in development): Collision height 80 to none"},
+ {"id":"graf-in-development-m-flcollisionradius","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Graf (in development): Collision radius 20 to none"},
+ {"id":"graf-in-development-m-flstepheight","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Graf (in development): Step height 32 to none"},
+ {"id":"graf-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Graf (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"gunslinger-in-development-m-flcollisionheight","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Gunslinger (in development): Collision height 80 to none"},
+ {"id":"gunslinger-in-development-m-flcollisionradius","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Gunslinger (in development): Collision radius 20 to none"},
+ {"id":"gunslinger-in-development-m-flstepheight","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Gunslinger (in development): Step height 32 to none"},
+ {"id":"gunslinger-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Gunslinger (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-flcollisionheight","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Collision height 80 to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-flcollisionradius","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Collision radius 20 to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-flstepheight","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Step height 32 to none"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Hero template (all heroes inherit it): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"hideout-ball-npc-m-ambientparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_AmbientParticle","label":"Ambient particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf","new":"resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf","unit":"","text":"Hideout ball (NPC): Ambient particle resource_name:particles/hideout/hideout_sandbox_ball_fx_winter.vpcf to resource_name:particles/hideout/hideout_sandbox_ball_fx.vpcf"},
+ {"id":"hideout-ball-npc-m-hmodel","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_hModel","label":"Model","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/hideout/hideout_tree_ornament_ball.vmdl","new":"resource_name:models/hideout/hideout_sandbox_ball.vmdl","unit":"","text":"Hideout ball (NPC): Model resource_name:models/hideout/hideout_tree_ornament_ball.vmdl to resource_name:models/hideout/hideout_sandbox_ball.vmdl"},
+ {"id":"idol-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-nenabledstatema","group":"general","entity":"modifiers-modifier_idol_pickup_aura","entity_name":"Idol pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_nEnabledStateMask","label":"M modifier provided by aura: Pickup timer modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_TELEPORTER_DISABLED","new":"MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_PARRY_DISABLED","unit":"","notes":"no_notes","text":"Idol pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Enabled state mask MODIFIER_STATE_TELEPORTER_DISABLED to MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_PARRY_DISABLED"},
+ {"id":"kali-in-development-m-flcollisionheight","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Kali (in development): Collision height 80 to none"},
+ {"id":"kali-in-development-m-flcollisionradius","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Kali (in development): Collision radius 20 to none"},
+ {"id":"kali-in-development-m-flstepheight","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Kali (in development): Step height 32 to none"},
+ {"id":"kali-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Kali (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"neutral-base-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":127,"new":89,"unit":"","trend":"down","notes":"no_notes","text":"Neutral base (NPC): Gold reward 127 to 89"},
+ {"id":"neutral-camp-medium-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_medium","entity_name":"Neutral camp medium (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":420,"new":290,"unit":"","trend":"down","notes":"no_notes","text":"Neutral camp medium (map object): Spawn interval in seconds 420 to 290"},
+ {"id":"neutral-camp-strong-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_strong","entity_name":"Neutral camp strong (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":480,"new":335,"unit":"","trend":"down","notes":"no_notes","text":"Neutral camp strong (map object): Spawn interval in seconds 480 to 335"},
+ {"id":"neutral-camp-weak-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_weak","entity_name":"Neutral camp weak (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","raw_label":true,"kind":"changed","layer":"mechanic","old":120,"new":85,"unit":"","trend":"down","notes":"no_notes","text":"Neutral camp weak (map object): Spawn interval in seconds 120 to 85"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":97,"new":68,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper normal (NPC): Gold reward 97 to 68"},
+ {"id":"neutral-trooper-normal-npc-m-nmaxhealth","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":460,"new":322,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper normal (NPC): Max health 460 to 322"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":259,"new":181,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper strong (NPC): Gold reward 259 to 181"},
+ {"id":"neutral-trooper-strong-npc-m-nmaxhealth","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":1619,"new":1133,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper strong (NPC): Max health 1619 to 1133"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":59,"new":41,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper weak (NPC): Gold reward 59 to 41"},
+ {"id":"neutral-trooper-weak-npc-m-nmaxhealth","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_nMaxHealth","label":"Max health","raw_label":true,"kind":"changed","layer":"mechanic","old":184,"new":129,"unit":"","trend":"down","notes":"no_notes","text":"Neutral trooper weak (NPC): Max health 184 to 129"},
+ {"id":"other-abilities-ability-golden-idol-bulletresist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":50,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Other abilities: Bullet Resist 50% to 30%"},
+ {"id":"other-abilities-ability-golden-idol-techresist","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":50,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Other abilities: Spirit Resist 50% to 30%"},
+ {"id":"raven-in-development-m-flcollisionheight","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Raven (in development): Collision height 80 to none"},
+ {"id":"raven-in-development-m-flcollisionradius","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Raven (in development): Collision radius 20 to none"},
+ {"id":"raven-in-development-m-flstepheight","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Raven (in development): Step height 32 to none"},
+ {"id":"raven-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Raven (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"rutger-in-development-m-flcollisionheight","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Rutger (in development): Collision height 80 to none"},
+ {"id":"rutger-in-development-m-flcollisionradius","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Rutger (in development): Collision radius 20 to none"},
+ {"id":"rutger-in-development-m-flstepheight","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Rutger (in development): Step height 32 to none"},
+ {"id":"rutger-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Rutger (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"shield-guy-in-development-m-flcollisionheight","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Shield Guy (in development): Collision height 80 to none"},
+ {"id":"shield-guy-in-development-m-flcollisionradius","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Shield Guy (in development): Collision radius 20 to none"},
+ {"id":"shield-guy-in-development-m-flstepheight","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Shield Guy (in development): Step height 32 to none"},
+ {"id":"shield-guy-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Shield Guy (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"skyrunner-in-development-m-flcollisionheight","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Skyrunner (in development): Collision height 80 to none"},
+ {"id":"skyrunner-in-development-m-flcollisionradius","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Skyrunner (in development): Collision radius 20 to none"},
+ {"id":"skyrunner-in-development-m-flstepheight","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Skyrunner (in development): Step height 32 to none"},
+ {"id":"skyrunner-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Skyrunner (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"swan-in-development-m-flcollisionheight","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Swan (in development): Collision height 80 to none"},
+ {"id":"swan-in-development-m-flcollisionradius","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Swan (in development): Collision radius 20 to none"},
+ {"id":"swan-in-development-m-flstepheight","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Swan (in development): Step height 32 to none"},
+ {"id":"swan-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Swan (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"targetdummy-in-development-m-flcollisionheight","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Collision height 80 to none"},
+ {"id":"targetdummy-in-development-m-flcollisionradius","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Collision radius 20 to none"},
+ {"id":"targetdummy-in-development-m-flstepheight","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"TargetDummy (in development): Step height 32 to none"},
+ {"id":"targetdummy-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"TargetDummy (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"the-boss-in-development-m-flcollisionheight","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"The Boss (in development): Collision height 80 to none"},
+ {"id":"the-boss-in-development-m-flcollisionradius","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"The Boss (in development): Collision radius 20 to none"},
+ {"id":"the-boss-in-development-m-flstepheight","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"The Boss (in development): Step height 32 to none"},
+ {"id":"the-boss-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"The Boss (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"thumper-in-development-m-flcollisionheight","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Thumper (in development): Collision height 80 to none"},
+ {"id":"thumper-in-development-m-flcollisionradius","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Thumper (in development): Collision radius 20 to none"},
+ {"id":"thumper-in-development-m-flstepheight","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Thumper (in development): Step height 32 to none"},
+ {"id":"thumper-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Thumper (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"tokamak-in-development-m-flcollisionheight","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Tokamak (in development): Collision height 80 to none"},
+ {"id":"tokamak-in-development-m-flcollisionradius","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Tokamak (in development): Collision radius 20 to none"},
+ {"id":"tokamak-in-development-m-flstepheight","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Tokamak (in development): Step height 32 to none"},
+ {"id":"tokamak-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Tokamak (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"trapper-in-development-m-flcollisionheight","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Trapper (in development): Collision height 80 to none"},
+ {"id":"trapper-in-development-m-flcollisionradius","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Trapper (in development): Collision radius 20 to none"},
+ {"id":"trapper-in-development-m-flstepheight","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Trapper (in development): Step height 32 to none"},
+ {"id":"trapper-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Trapper (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"vandal-in-development-m-flcollisionheight","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Vandal (in development): Collision height 80 to none"},
+ {"id":"vandal-in-development-m-flcollisionradius","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Vandal (in development): Collision radius 20 to none"},
+ {"id":"vandal-in-development-m-flstepheight","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Vandal (in development): Step height 32 to none"},
+ {"id":"vandal-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Vandal (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"venator-in-development-m-flcollisionheight","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Venator (in development): Collision height 80 to none"},
+ {"id":"venator-in-development-m-flcollisionradius","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Venator (in development): Collision radius 20 to none"},
+ {"id":"venator-in-development-m-flstepheight","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Venator (in development): Step height 32 to none"},
+ {"id":"venator-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Venator (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"},
+ {"id":"wrecker-in-development-m-flcollisionheight","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionHeight","label":"Collision height","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"unit":"","notes":"no_notes","text":"Wrecker (in development): Collision height 80 to none"},
+ {"id":"wrecker-in-development-m-flcollisionradius","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_flCollisionRadius","label":"Collision radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"unit":"","notes":"no_notes","text":"Wrecker (in development): Collision radius 20 to none"},
+ {"id":"wrecker-in-development-m-flstepheight","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_flStepHeight","label":"Step height","raw_label":true,"kind":"changed","layer":"mechanic","old":32,"unit":"","notes":"no_notes","text":"Wrecker (in development): Step height 32 to none"},
+ {"id":"wrecker-in-development-m-mapboundabilities-eslot-cosmetic-1","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapBoundAbilities/ESlot_Cosmetic_1","label":"Bound abilities: E slot cosmetic 1","raw_label":true,"kind":"changed","layer":"internal","old":"cosmetic_item_snowball","unit":"","text":"Wrecker (in development): Bound abilities: E slot cosmetic 1 cosmetic_item_snowball to none"}
+ ]
+}

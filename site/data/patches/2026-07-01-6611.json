@@ -1,18 +1,67 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-07-01-6611",
  "build": 6611,
- "previous_build": 6606,
+ "previous_build": 6609,
  "date": "2026-07-01",
  "time": "2026-07-01T19:17:30Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "6f125403f39c5aeca37b73d86fd55c3117a717fa",
-  "previous_commit": "606d869f7a3da365d1e5b256bb7e348c4e4e9dfd",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/606d869f7a3d...6f125403f39c"
+  "previous_commit": "2d4d325b23d85a0f70f1bd5e966f86366ed7c7a7",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2d4d325b23d8...6f125403f39c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [
+   "hero_viper"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  }
+ },
+ "abilities": {
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "hero": "hero_viper",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  }
+ },
  "counts": {
   "changes": 3,
   "buffs": 1,
@@ -23,11 +72,56 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 3,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "56ee8dd11cf5f06fbb10e86fed81a80bd052b3e74d2db9d0267ffa180fcfa6da",
+  "generated": "2026-12-11T04:31:24Z",
+  "headline": "Apollo gets a longer Riposte dash; Vyper's Petrifying Bola comes back less often",
+  "summary": "This update buffs Apollo's Riposte by extending its dash range, giving him more reach to close or escape fights. It nerfs Vyper's Petrifying Bola through a longer base cooldown and a weaker cooldown reduction from its second upgrade. No Valve notes were included, so the changes are read only from the data lines.",
+  "game_wide": "No game-wide changes were listed in this update, so the effects are limited to Apollo and Vyper.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Riposte dash range rises from 20m to 35m, a large gain in reach that lets him engage or disengage from farther out."
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 769,
+   "output": 805
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_fencer"
+  ],
+  "nerfed": [
+   "hero_viper"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-riposte-dashrange","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:DashRange","label":"Dash Range","kind":"changed","old":20,"new":35,"unit":"m","direction":"buff","notes":"no_notes","text":"Apollo, Riposte: Dash Range 20m to 35m"},
- {"id":"vyper-petrifying-bola-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":105,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown 90s to 105s"},
- {"id":"vyper-petrifying-bola-2-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-25,"new":-20,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown (upgrade 2) -25s to -20s"}
+ {"id":"apollo-riposte-dashrange","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"prop:DashRange","label":"Dash Range","kind":"changed","layer":"value","old":20,"new":35,"unit":"m","direction":"buff","notes":"no_notes","text":"Apollo, Riposte: Dash Range 20m to 35m"},
+ {"id":"vyper-petrifying-bola-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":90,"new":105,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown 90s to 105s"},
+ {"id":"vyper-petrifying-bola-2-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-25,"new":-20,"old_display":"-25s","new_display":"-20s","unit":"s","direction":"nerf","notes":"no_notes","text":"Vyper, Petrifying Bola T2 upgrade: -25s Cooldown to -20s Cooldown"}
  ]
 }

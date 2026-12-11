@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2026-06-09-6563",
+ "build": 6563,
+ "previous_build": 6561,
+ "date": "2026-06-09",
+ "time": "2026-06-09T20:50:22Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e02ab965c86a39e44abf51b5fec65ee1d7c356aa",
+  "previous_commit": "1e91d1f145ae18b99f3ebbb9601cce27ee4afa1d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1e91d1f145ae...e02ab965c86a"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "59a7623aca6e30c34983d62e8f44bf29105ebd4cd63037dedbdda49ffd790184",
+  "generated": "2026-12-11T04:31:26Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"pause-unpause-modifier-entry","group":"general","entity":"modifiers-modifier_pause_unpause","entity_name":"Pause unpause (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Pause unpause (modifier): New entry"}
+ ]
+}

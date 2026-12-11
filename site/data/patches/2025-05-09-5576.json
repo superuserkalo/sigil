@@ -1,32 +1,111 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-09-5576",
  "build": 5576,
- "previous_build": 5573,
+ "previous_build": 5574,
  "date": "2025-05-09",
  "time": "2025-05-09T21:29:10Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "759736c29e7dd56f2136e66f1c9c3f54a8b02045",
-  "previous_commit": "a9a0c570160dff9e678ff37c920d0b034ec8f5a0",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a9a0c570160d...759736c29e7d"
+  "previous_commit": "8e0fe11ec8cc580a4a21c35403a2336b60b22ef8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8e0fe11ec8cc...759736c29e7d"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_gigawatt"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "upgrade_capacitor": {
+   "name": "Capacitor",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "capacitor",
+   "icon": "/img/items/upgrade_capacitor.webp"
+  },
+  "upgrade_ethereal_bullets": {
+   "name": "Mercurial Magnum",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "mercurial-magnum",
+   "icon": "/img/items/upgrade_ethereal_bullets.webp"
+  },
+  "upgrade_quick_silver": {
+   "name": "Quicksilver Reload",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "quicksilver-reload",
+   "icon": "/img/items/upgrade_quick_silver.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_jump": {
+   "name": "Jump"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 8,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 2
+  "heroes": 1,
+  "items": 3,
+  "values": 0,
+  "mechanic": 6,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "95125274b5850da946a6e651c30f697589057d601cb38526c14436ecfd7f72be",
+  "generated": "2026-12-11T04:33:57Z",
+  "count": 4
  },
  "changes": [
- {"id":"mercurial-magnum-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_ethereal_bullets","entity_name":"Mercurial Magnum","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mercurial Magnum: Behaviour flag: do not allow spam proc on to off"},
- {"id":"quicksilver-reload-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Quicksilver Reload: Behaviour flag: do not allow spam proc on to off"}
+ {"id":"seven-lightning-ball-m-slowmodifier","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"struct:m_SlowModifier","label":"New modifier: gigagwatt lightningball slow (slow modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Seven, Lightning Ball: New modifier: gigagwatt lightningball slow (slow modifier)","ai_label":"Lightning Ball slow modifier"},
+ {"id":"seven-lightning-ball-m-zapmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname-s","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"struct:m_ZapModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=SlowPercent]","label":"Zap modifier: Auto register modifier value from ability property name: SlowPercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Seven, Lightning Ball: Zap modifier: Auto register modifier value from ability property name: SlowPercent","ai_label":"Zap modifier slow percent value"},
+ {"id":"seven-lightning-ball-m-zapmodifier-m-edebufftype","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"struct:m_ZapModifier/m_eDebuffType","label":"Zap modifier: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Seven, Lightning Ball: Zap modifier: Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Zap modifier debuff type"},
+ {"id":"seven-lightning-ball-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproper","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[2]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3","raw_label":true,"kind":"changed","layer":"internal","new":"important property SlowPercent","unit":"","text":"Seven, Lightning Ball: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 3 none to important property SlowPercent"},
+ {"id":"capacitor-m-nabilitytargettypes","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_MINION_ENEMY","unit":"","notes":"no_notes","text":"Capacitor: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY to CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_MINION_ENEMY","ai_label":"Capacitor ability valid target types"},
+ {"id":"mercurial-magnum-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_ethereal_bullets","entity_name":"Mercurial Magnum","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Mercurial Magnum: Behaviour flag: do not allow spam proc on to off"},
+ {"id":"quicksilver-reload-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Quicksilver Reload: Behaviour flag: do not allow spam proc on to off"},
+ {"id":"all-heroes-jump-m-cornerboostexecutedsound","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_CornerBoostExecutedSound","label":"Corner boost executed sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Player.CornerBoostWallJump","unit":"","text":"All heroes, Jump: Corner boost executed sound none to soundevent:Player.CornerBoostWallJump"}
  ]
 }

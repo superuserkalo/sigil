@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-25-5309",
  "build": 5309,
  "previous_build": 5308,
@@ -11,21 +11,119 @@
   "previous_commit": "6b5558a6793df190502c8577908bb9c5f5831e55",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6b5558a6793d...a6e655dcb920"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  }
+ },
+ "abilities": {
+  "ability_chomp_cast_dash": {
+   "name": "ability_chomp_cast_dash"
+  },
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "fathom_reefdweller_harpoon": {
+   "name": "Reefdweller Harpoon",
+   "slot": 4
+  },
+  "slork_chomp": {
+   "name": "slork_chomp"
+  },
+  "slork_last_breath": {
+   "name": "slork_last_breath"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 10,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
-  "removed": 0,
+  "removed": 3,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 4,
+  "mechanic": 4,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a4d23d19a52d0bedf72bc1274c2433819c6e9c8476b4ba66768a9f5684e0b75f",
+  "generated": "2026-12-11T04:34:47Z",
+  "headline": "Grey Talon gets Rain of Arrows alt-cast; the only live-hero change, with no numbers attached",
+  "summary": "This update's only change to a live hero is Grey Talon's Rain of Arrows, which now allows alternate casting. The data gives no values for that change, so its real impact on the ability's power can't be judged from these notes. The other entries remove a Reefdweller Harpoon value block from a hero in development and drop three retired abilities, none of which affects current matches.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Rain of Arrows alt-cast is enabled, adding a casting option. No numbers shown, so the net effect on strength is unclear."
+   }
+  ],
+  "tokens": {
+   "input": 791,
+   "output": 864
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"grey-talon-rain-of-arrows-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Rain of Arrows: Behaviour flag: allow alt cast off to on"}
+ {"id":"grey-talon-rain-of-arrows-m-abilitybehaviorsbits-citadel-ability-behavior-allow-alt-cast","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ALLOW_ALT_CAST","label":"Behaviour flag: allow alt cast","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Grey Talon, Rain of Arrows: Behaviour flag: allow alt cast off to on"},
+ {"id":"heroes-in-development-reefdweller-harpoon-distancetomaxtime","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"prop:DistanceToMaxTime","label":"Distance to max time","kind":"changed","layer":"value","old":30,"unit":"","notes":"no_notes","text":"Heroes in development: Distance to max time 30 to none"},
+ {"id":"heroes-in-development-reefdweller-harpoon-minswaptime","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"prop:MinSwapTime","label":"Min swap time","kind":"changed","layer":"value","old":0.5,"unit":"","notes":"no_notes","text":"Heroes in development: Min swap time 0.5 to none"},
+ {"id":"heroes-in-development-reefdweller-harpoon-swaptotaldamage","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"scale:SwapTotalDamage","label":"Swap Damage spirit scaling","kind":"changed","layer":"value","old":0.6552,"unit":"","notes":"no_notes","text":"Heroes in development: Swap Damage spirit scaling 0.6552 to none"},
+ {"id":"heroes-in-development-reefdweller-harpoon-swaptime","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"prop:SwapTime","label":"Swap time","kind":"changed","layer":"value","old":1.5,"unit":"","notes":"no_notes","text":"Heroes in development: Swap time 1.5 to none"},
+ {"id":"heroes-in-development-reefdweller-harpoon-m-abilitytooltipdetails-m-vecabilityinfosections","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1","raw_label":true,"kind":"changed","layer":"internal","old":"important property SwapTotalDamage","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1 important property SwapTotalDamage to none"},
+ {"id":"heroes-in-development-reefdweller-harpoon-m-abilitytooltipdetails-m-vecabilityinfosections-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_reefdweller_harpoon","section_name":"Reefdweller Harpoon","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2","raw_label":true,"kind":"changed","layer":"internal","old":"important property SpellLifesteal","unit":"","text":"Heroes in development: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2 important property SpellLifesteal to none"},
+ {"id":"other-abilities-ability-chomp-cast-dash-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chomp_cast_dash","section_name":"ability_chomp_cast_dash","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-slork-chomp-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"slork_chomp","section_name":"slork_chomp","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-slork-last-breath-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"slork_last_breath","section_name":"slork_last_breath","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"}
  ]
 }

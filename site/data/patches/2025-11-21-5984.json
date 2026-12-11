@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-11-21-5984",
  "build": 5984,
  "previous_build": 5983,
@@ -11,8 +11,36 @@
   "previous_commit": "a780d464f623e1da54af1639e34eff0e8f791623",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a780d464f623...3bbd5e3b579c"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_critshot": {
+   "name": "Lucky Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "lucky-shot",
+   "icon": "/img/items/upgrade_critshot.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"lucky-shot-critdamagepercent","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:CritDamagePercent","label":"Bonus Weapon Damage","kind":"changed","old":120,"new":110,"unit":"%","direction":"nerf","notes":"no_notes","text":"Lucky Shot: Bonus Weapon Damage 120% to 110%"}
+ {"id":"lucky-shot-critdamagepercent","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:CritDamagePercent","label":"Bonus Weapon Damage","kind":"changed","layer":"value","old":120,"new":110,"unit":"%","direction":"nerf","notes":"no_notes","text":"Lucky Shot: Bonus Weapon Damage 120% to 110%"}
  ]
 }

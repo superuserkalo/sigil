@@ -1,18 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-15-6307",
  "build": 6307,
- "previous_build": 6304,
+ "previous_build": 6306,
  "date": "2026-02-15",
  "time": "2026-02-15T17:02:24Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "8f0e21bca8349fcb05dcac453a7ecade274f3d4b",
-  "previous_commit": "4649f30783755539f0dde8321201ca471fe5ea84",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4649f3078375...8f0e21bca834"
+  "previous_commit": "c25a23a468c6ba04b35a3f04e58a0aba5f50bd64",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c25a23a468c6...8f0e21bca834"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_priest"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  }
+ },
+ "abilities": {
+  "ability_priest_knockback": {
+   "name": "Gutshot",
+   "hero": "hero_priest",
+   "slot": 2,
+   "icon": "/img/abilities/ability_priest_knockback.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 1,
@@ -23,9 +58,44 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "16b406958f86a8033719852349e3412fb0bef50d0729e60e9ff6e51a34055d83",
+  "generated": "2026-12-11T04:37:55Z",
+  "headline": "Venator: Gutshot wall stun range raised from 6.5m to 7m",
+  "summary": "This update makes one change: Venator's Gutshot wall stun reaches 7m instead of 6.5m. Nothing else in this data touches Venator or any other hero.",
+  "game_wide": "No game-wide changes are listed, so the patch affects only Venator's Gutshot wall stun.",
+  "heroes": [
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 695,
+   "output": 634
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_priest"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"venator-gutshot-wallstundistance","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"prop:WallStunDistance","label":"Wall Stun Range","kind":"changed","old":6.5,"new":7,"unit":"m","direction":"buff","notes":"no_notes","text":"Venator, Gutshot: Wall Stun Range 6.5m to 7m"}
+ {"id":"venator-gutshot-wallstundistance","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"prop:WallStunDistance","label":"Wall Stun Range","kind":"changed","layer":"value","old":6.5,"new":7,"unit":"m","direction":"buff","notes":"no_notes","text":"Venator, Gutshot: Wall Stun Range 6.5m to 7m"}
  ]
 }

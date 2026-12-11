@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "id": "2024-09-02-5119",
+ "build": 5119,
+ "previous_build": 5118,
+ "date": "2024-09-02",
+ "time": "2024-09-02T22:02:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cb63b3565b76b96f036490fd11a0b08758bec2de",
+  "previous_commit": "a172a84254dcea98856689aa4b3af3f5bdd811bb",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a172a84254dc...cb63b3565b76"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bcacd69f55cf025ca43e794069f8788c9cbbef424bd5bcab17d5d44ebd02f0dd",
+  "generated": "2026-12-11T04:35:17Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"ivy-air-drop-m-flyingmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_FlyingModifier/m_nEnabledStateMask","label":"Flying modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_AIM_FORWARD_WITH_PITCH | MODIFIER_STATE_CHARGING | MODIFIER_STATE_SLOW_IMMUNE | MODIFIER_STATE_DASH_DISABLED | MODIFIER_STATE_DAMAGE_MOVEMENT_...","new":"MODIFIER_STATE_AIM_FORWARD_WITH_PITCH | MODIFIER_STATE_CHARGING | MODIFIER_STATE_DASH_DISABLED | MODIFIER_STATE_DAMAGE_MOVEMENT_PENALTY_IMMUNE | MODIFIER_STA...","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Flying modifier: Enabled state mask MODIFIER_STATE_AIM_FORWARD_WITH_PITCH | MODIFIER_STATE_CHARGING | MODIFIER_STATE_SLOW_IMMUNE | MODIFIER_STATE_DASH_DISABLED | MODIFIER_STATE_DAMAGE_MOVEMENT_... to MODIFIER_STATE_AIM_FORWARD_WITH_PITCH | MODIFIER_STATE_CHARGING | MODIFIER_STATE_DASH_DISABLED | MODIFIER_STATE_DAMAGE_MOVEMENT_PENALTY_IMMUNE | MODIFIER_STA...","ai_label":"Ivy Air Drop flight: enabled control states"}
+ ]
+}

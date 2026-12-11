@@ -1,40 +1,193 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-13-5599",
  "build": 5599,
- "previous_build": 5591,
+ "previous_build": 5593,
  "date": "2025-05-13",
  "time": "2025-05-13T23:20:26Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "a0a87b346f8d0961233e78ad2a0c1f11c2c950b6",
-  "previous_commit": "2349f67b22a1f29ea3045573d76c7bdf26e88022",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2349f67b22a1...a0a87b346f8d"
+  "previous_commit": "251e72d180470b02ef07e029c23bb2775b49d97c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/251e72d18047...a0a87b346f8d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_ghost",
+   "hero_haze",
+   "hero_inferno"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "upgrade_rupture": {
+   "name": "Decay",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "decay",
+   "icon": "/img/items/upgrade_rupture.webp"
+  }
+ },
+ "abilities": {
+  "ability_flame_dash": {
+   "name": "Flame Dash",
+   "hero": "hero_inferno",
+   "slot": 2,
+   "icon": "/img/abilities/ability_flame_dash.webp"
+  },
+  "ability_life_drain": {
+   "name": "Life Drain",
+   "hero": "hero_ghost",
+   "slot": 2,
+   "icon": "/img/abilities/ability_life_drain.webp"
+  },
+  "ability_smoke_bomb": {
+   "name": "Smoke Bomb",
+   "hero": "hero_haze",
+   "slot": 2,
+   "icon": "/img/abilities/ability_smoke_bomb.webp"
+  },
+  "citadel_ability_jump": {
+   "name": "Jump"
+  }
+ },
  "counts": {
-  "changes": 10,
-  "buffs": 7,
+  "changes": 20,
+  "buffs": 3,
   "nerfs": 0,
-  "added": 0,
+  "added": 4,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 3,
-  "items": 0
+  "items": 1,
+  "values": 10,
+  "mechanic": 9,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "aa24fac82b9f3c6f17fb942a75e23aad088f38f37a55eb897a33739307c9447d",
+  "generated": "2026-12-11T04:33:55Z",
+  "headline": "Haze, Infernus and Lady Geist get a small spirit scaling buff; Rejuvenator and barracks changes shift objectives",
+  "summary": "Three heroes gain a modest late-game boost through spirit scaling on one ability each. The bigger story is the objective side: Rejuvenator lasts longer, respawns faster and spawns tougher troopers, and enemy troopers near barracks take less damage.",
+  "game_wide": "Rejuvenator now lasts longer and makes players respawn faster, with tougher allied troopers, which makes late objective fights more forgiving to the team that takes it, while new barracks protection reduces damage from enemy troopers near barracks.",
+  "heroes": [
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Smoke Bomb upgrade 3 spirit scaling rises from 0.93 to 1 (+8%). Slightly more damage from spirit investment in the late game."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Flame Dash upgrade 3 spirit scaling rises from 0.93 to 1 (+8%). Dash damage gains a little more from spirit items once built."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Life Drain upgrade 3 spirit scaling rises from 0.93 to 1 (+8%). Sustain and damage from the drain grow a bit with spirit build-up."
+   }
+  ],
+  "tokens": {
+   "input": 1547,
+   "output": 1040
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_ghost",
+   "hero_haze",
+   "hero_inferno"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "67dfd680b820925fb22d7bf733bfa9a1ed334fa7d66ef8bb874eb67fc9a3f896",
+  "generated": "2026-12-11T04:33:55Z",
+  "count": 9
  },
  "changes": [
- {"id":"haze-smoke-bomb-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Haze, Smoke Bomb: Charges spirit scaling (upgrade 3) 0.93 to 1"},
- {"id":"infernus-flame-dash-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash: Charges spirit scaling (upgrade 3) 0.93 to 1"},
- {"id":"lady-geist-life-drain-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"kind":"changed","old":0.93,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Lady Geist, Life Drain: Charges spirit scaling (upgrade 3) 0.93 to 1"},
- {"id":"game-m-rejuvparams-m-playerrespawnmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[0]","label":"Rejuv: player respawn mult 1","kind":"changed","old":0.6,"new":0.5,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 1 0.6 to 0.5"},
- {"id":"game-m-rejuvparams-m-playerrespawnmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[1]","label":"Rejuv: player respawn mult 2","kind":"changed","old":0.5,"new":0.4,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 2 0.5 to 0.4"},
- {"id":"game-m-rejuvparams-m-playerrespawnmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[2]","label":"Rejuv: player respawn mult 3","kind":"changed","old":0.4,"new":0.3,"unit":"","notes":"no_notes","text":"Game: Rejuv: player respawn mult 3 0.4 to 0.3"},
- {"id":"game-m-rejuvparams-m-flrejuvinatorbuffduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorBuffDuration","label":"Rejuv: rejuvinator buff duration","kind":"changed","old":180,"new":240,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: rejuvinator buff duration 180 to 240"},
- {"id":"game-m-rejuvparams-m-trooperhealthmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[0]","label":"Rejuv: trooper health mult 1","kind":"changed","old":1.7,"new":2.2,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 1 1.7 to 2.2"},
- {"id":"game-m-rejuvparams-m-trooperhealthmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[1]","label":"Rejuv: trooper health mult 2","kind":"changed","old":2.2,"new":2.5,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 2 2.2 to 2.5"},
- {"id":"game-m-rejuvparams-m-trooperhealthmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[2]","label":"Rejuv: trooper health mult 3","kind":"changed","old":2.5,"new":2.8,"unit":"","direction":"buff","notes":"no_notes","text":"Game: Rejuv: trooper health mult 3 2.5 to 2.8"}
+ {"id":"haze-smoke-bomb-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.93,"new":1,"old_display":"+0.93","new_display":"+1","unit":"","direction":"buff","notes":"no_notes","text":"Haze, Smoke Bomb T3 upgrade: +0.93 Charges spirit scaling to +1 Charges spirit scaling"},
+ {"id":"infernus-flame-dash-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.93,"new":1,"old_display":"+0.93","new_display":"+1","unit":"","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash T3 upgrade: +0.93 Charges spirit scaling to +1 Charges spirit scaling"},
+ {"id":"lady-geist-life-drain-3-abilitycharges-eaddtoscale","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_life_drain","section_name":"Life Drain","stat":"upgrade:3:AbilityCharges:EAddToScale","label":"Charges spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.93,"new":1,"old_display":"+0.93","new_display":"+1","unit":"","direction":"buff","notes":"no_notes","text":"Lady Geist, Life Drain T3 upgrade: +0.93 Charges spirit scaling to +1 Charges spirit scaling"},
+ {"id":"decay-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilityproperties-2","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[2]","label":"Tooltip section info 2: Section attributes 1: Important ability properties 3","raw_label":true,"kind":"changed","layer":"internal","new":"important property AbilityCastRange","unit":"","text":"Decay: Tooltip section info 2: Section attributes 1: Important ability properties 3 none to important property AbilityCastRange"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed","label":"Wall jump lateral speed falloff vs along speed","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 4 values","unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed none to block of 4 values","ai_label":"Wall jump sideways speed falloff by forward speed (added)"},
+ {"id":"alt-npc-boss-tier3-npc-m-flenemytrooperprotectionrange","group":"general","entity":"npc_units-alt_npc_boss_tier3","entity_name":"Alt npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_flEnemyTrooperProtectionRange","label":"Enemy trooper protection range","raw_label":true,"kind":"changed","layer":"mechanic","new":1575,"unit":"","notes":"no_notes","text":"Alt npc boss tier3 (NPC): Enemy trooper protection range none to 1575","ai_label":"Enemy trooper protection range (added)"},
+ {"id":"alt-npc-boss-tier3-npc-m-enemytrooperdamagereduction","group":"general","entity":"npc_units-alt_npc_boss_tier3","entity_name":"Alt npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction","label":"New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Alt npc boss tier3 (NPC): New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","ai_label":"Barracks enemy trooper damage reduction modifier (added)"},
+ {"id":"destroyable-building-npc-m-flenemytrooperprotectionrange","group":"general","entity":"npc_units-destroyable_building","entity_name":"Destroyable building (NPC)","section":"base","section_name":"","stat":"struct:m_flEnemyTrooperProtectionRange","label":"Enemy trooper protection range","raw_label":true,"kind":"changed","layer":"mechanic","new":1575,"unit":"","notes":"no_notes","text":"Destroyable building (NPC): Enemy trooper protection range none to 1575","ai_label":"Enemy trooper protection range (added)"},
+ {"id":"destroyable-building-npc-m-enemytrooperdamagereduction","group":"general","entity":"npc_units-destroyable_building","entity_name":"Destroyable building (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction","label":"New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Destroyable building (NPC): New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","ai_label":"Barracks enemy trooper damage reduction modifier (added)"},
+ {"id":"game-m-rejuvparams-m-flrejuvinatorbuffduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorBuffDuration","label":"Rejuvenator buff duration","kind":"changed","layer":"value","old":180,"new":240,"unit":"s","trend":"up","notes":"no_notes","text":"Game: Rejuvenator buff duration 180s to 240s"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[0]","label":"Rejuvenator: player respawn time multiplier, 1","kind":"changed","layer":"value","old":0.6,"new":0.5,"unit":"x","trend":"down","notes":"no_notes","text":"Game: Rejuvenator: player respawn time multiplier, 1 0.6x to 0.5x"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[1]","label":"Rejuvenator: player respawn time multiplier, 2","kind":"changed","layer":"value","old":0.5,"new":0.4,"unit":"x","trend":"down","notes":"no_notes","text":"Game: Rejuvenator: player respawn time multiplier, 2 0.5x to 0.4x"},
+ {"id":"game-m-rejuvparams-m-playerrespawnmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_PlayerRespawnMult[2]","label":"Rejuvenator: player respawn time multiplier, 3","kind":"changed","layer":"value","old":0.4,"new":0.3,"unit":"x","trend":"down","notes":"no_notes","text":"Game: Rejuvenator: player respawn time multiplier, 3 0.4x to 0.3x"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-0","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[0]","label":"Rejuvenator: trooper health multiplier, 1","kind":"changed","layer":"value","old":1.7,"new":2.2,"unit":"x","trend":"up","notes":"no_notes","text":"Game: Rejuvenator: trooper health multiplier, 1 1.7x to 2.2x"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-1","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[1]","label":"Rejuvenator: trooper health multiplier, 2","kind":"changed","layer":"value","old":2.2,"new":2.5,"unit":"x","trend":"up","notes":"no_notes","text":"Game: Rejuvenator: trooper health multiplier, 2 2.2x to 2.5x"},
+ {"id":"game-m-rejuvparams-m-trooperhealthmult-2","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_TrooperHealthMult[2]","label":"Rejuvenator: trooper health multiplier, 3","kind":"changed","layer":"value","old":2.5,"new":2.8,"unit":"x","trend":"up","notes":"no_notes","text":"Game: Rejuvenator: trooper health multiplier, 3 2.5x to 2.8x"},
+ {"id":"npc-barrack-boss-npc-m-flenemytrooperprotectionrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flEnemyTrooperProtectionRange","label":"Enemy trooper protection range","raw_label":true,"kind":"changed","layer":"mechanic","new":1575,"unit":"","notes":"no_notes","text":"Npc barrack boss (NPC): Enemy trooper protection range none to 1575","ai_label":"Enemy trooper protection range (added)"},
+ {"id":"npc-barrack-boss-npc-m-enemytrooperdamagereduction","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction","label":"New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc barrack boss (NPC): New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","ai_label":"Barracks enemy trooper damage reduction modifier (added)"},
+ {"id":"npc-boss-tier3-npc-m-flenemytrooperprotectionrange","group":"general","entity":"npc_units-npc_boss_tier3","entity_name":"Npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_flEnemyTrooperProtectionRange","label":"Enemy trooper protection range","raw_label":true,"kind":"changed","layer":"mechanic","new":1575,"unit":"","notes":"no_notes","text":"Npc boss tier3 (NPC): Enemy trooper protection range none to 1575","ai_label":"Enemy trooper protection range (added)"},
+ {"id":"npc-boss-tier3-npc-m-enemytrooperdamagereduction","group":"general","entity":"npc_units-npc_boss_tier3","entity_name":"Npc boss tier3 (NPC)","section":"base","section_name":"","stat":"struct:m_EnemyTrooperDamageReduction","label":"New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc boss tier3 (NPC): New modifier: barracks enemy trooper protection (enemy trooper damage reduction)","ai_label":"Barracks enemy trooper damage reduction modifier (added)"}
  ]
 }

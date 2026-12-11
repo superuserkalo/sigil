@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-04-28-6460",
  "build": 6460,
  "previous_build": 6455,
@@ -11,10 +11,67 @@
   "previous_commit": "e709a0c54cf7779f66af58687ac921eaa3f47c9e",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e709a0c54cf7...83777b25c519"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_aoe_root": {
+   "name": "Vortex Web",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "vortex-web",
+   "icon": "/img/items/upgrade_aoe_root.webp"
+  },
+  "upgrade_goose_egg": {
+   "name": "Golden Goose Egg",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "golden-goose-egg",
+   "icon": "/img/items/upgrade_goose_egg.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_spirit_snatch": {
+   "name": "Spirit Snatch",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "spirit-snatch",
+   "icon": "/img/items/upgrade_spirit_snatch.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 3,
+  "changes": 5,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,11 +80,24 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 2
+  "items": 4,
+  "values": 2,
+  "mechanic": 2,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "70ca1f08c435a24d9d3ee7124ceb8e504ccc21c82245528a1567921a729ea4fe",
+  "generated": "2026-12-11T04:31:44Z",
+  "count": 1
  },
  "changes": [
- {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"},
- {"id":"spirit-snatch-lightmeleereduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeReduction","label":"Light melee reduction","kind":"changed","new":30,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee reduction none to 30"},
- {"id":"spirit-snatch-lightmeleescale","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeScale","label":"Light melee scale","kind":"changed","old":70,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee scale 70 to none"}
+ {"id":"ethereal-shift-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ethereal Shift: Behaviour flag: channelled on to off"},
+ {"id":"golden-goose-egg-m-bdisabledforbots","group":"items","entity":"upgrade_goose_egg","entity_name":"Golden Goose Egg","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_bDisabledForBots","label":"Disabled for bots","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Golden Goose Egg: Disabled for bots none to yes"},
+ {"id":"spirit-snatch-lightmeleereduction","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeReduction","label":"Light melee reduction","kind":"changed","layer":"value","new":30,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee reduction none to 30"},
+ {"id":"spirit-snatch-lightmeleescale","group":"items","entity":"upgrade_spirit_snatch","entity_name":"Spirit Snatch","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:LightMeleeScale","label":"Light melee scale","kind":"changed","layer":"value","old":70,"unit":"","notes":"no_notes","text":"Spirit Snatch: Light melee scale 70 to none"},
+ {"id":"vortex-web-m-fltargetingconeangle","group":"items","entity":"upgrade_aoe_root","entity_name":"Vortex Web","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_flTargetingConeAngle","label":"Targeting cone angle","raw_label":true,"kind":"changed","layer":"mechanic","new":45,"unit":"","notes":"no_notes","text":"Vortex Web: Targeting cone angle none to 45","ai_label":"Vortex Web targeting cone angle"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-06-12-6580",
  "build": 6580,
  "previous_build": 6573,
@@ -11,21 +11,67 @@
   "previous_commit": "4b57de25b4a842fb4d5f69ed2f293cf55ce4b79b",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4b57de25b4a8...fcaafd57db49"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_improved_bullet_armor": {
+   "name": "Bullet Resilience",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "bullet-resilience",
+   "icon": "/img/items/upgrade_improved_bullet_armor.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "58209266719de7556eaaaee6d7d871a6555437785a056dbc34b5dec59e214689",
+  "generated": "2026-12-11T04:31:25Z",
+  "count": 1
  },
  "changes": [
- {"id":"bullet-resilience-outofcombathealthregen","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","new":3,"unit":"","notes":"no_notes","text":"Bullet Resilience: Out of Combat Regen none to 3"}
+ {"id":"bullet-resilience-outofcombathealthregen","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","layer":"value","new":3,"unit":"","notes":"no_notes","text":"Bullet Resilience: Out of Combat Regen none to 3"},
+ {"id":"bullet-resilience-m-autointrinsicmodifiers-modifier-intrinsic-base","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]","label":"New modifier: intrinsic base (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bullet Resilience: New modifier: intrinsic base (auto intrinsic modifiers)"},
+ {"id":"bullet-resilience-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilitypropertie","group":"items","entity":"upgrade_improved_bullet_armor","entity_name":"Bullet Resilience","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties","label":"Tooltip section info 1: Section attributes 1: Ability properties","raw_label":true,"kind":"changed","layer":"internal","new":"OutOfCombatHealthRegen","unit":"","text":"Bullet Resilience: Tooltip section info 1: Section attributes 1: Ability properties none to OutOfCombatHealthRegen"}
  ]
 }

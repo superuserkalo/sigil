@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2025-12-15-6038",
+ "build": 6038,
+ "previous_build": 6037,
+ "date": "2025-12-15",
+ "time": "2025-12-16T00:14:45Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "39b01d038c84abb5707cb8ef576e5e35802c52b5",
+  "previous_commit": "b065cc0e48546cf97e063eda845db798b89b8293",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b065cc0e4854...39b01d038c84"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_doorman"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "acf376c3b718bac8c7eca04936601e86c2469b0345b1072a63242dfc488a15e6",
+  "generated": "2026-12-11T04:32:57Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"the-doorman-hotel-guest-m-hotelmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"struct:m_HotelModifier/m_nEnabledStateMask","label":"Hotel modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_INVALID_TELEPORT_TARGET","new":"MODIFIER_STATE_INVALID_TELEPORT_TARGET | MODIFIER_STATE_IGNORE_OUT_OF_PLAY_AREA_CHECK","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: Hotel modifier: Enabled state mask MODIFIER_STATE_INVALID_TELEPORT_TARGET to MODIFIER_STATE_INVALID_TELEPORT_TARGET | MODIFIER_STATE_IGNORE_OUT_OF_PLAY_AREA_CHECK"}
+ ]
+}

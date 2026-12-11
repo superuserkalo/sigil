@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "id": "2025-06-16-5664",
+ "build": 5664,
+ "previous_build": 5663,
+ "date": "2025-06-16",
+ "time": "2025-06-16T19:32:01Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "4ac1e7f23f075b48275e1722686edce90b2d0e08",
+  "previous_commit": "90cf252ea091eedbed16f8d01ecae2cb6f416004",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/90cf252ea091...4ac1e7f23f07"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hook": {
+   "name": "Grapple Arm",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ab6e782b5c43bac7707d45c7c159287b7ba94953020bd3975cdaa3bcef392b1e",
+  "generated": "2026-12-11T04:33:37Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-flfailsafedurationmult","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_flFailSafeDurationMult","label":"Target modifier: Fail safe duration mult","raw_label":true,"kind":"changed","layer":"mechanic","new":2,"unit":"","notes":"no_notes","text":"Bebop, Grapple Arm: Target modifier: Fail safe duration mult none to 2","ai_label":"Bebop Grapple Arm fail safe duration multiplier on targets"},
+ {"id":"bebop-grapple-arm-m-targetmodifier-m-flfailsafemintime","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_TargetModifier/m_flFailSafeMinTime","label":"Target modifier: Fail safe min time","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Bebop, Grapple Arm: Target modifier: Fail safe min time none to 1","ai_label":"Bebop Grapple Arm fail safe minimum time on targets"}
+ ]
+}

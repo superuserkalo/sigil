@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-01-26-6181",
+ "build": 6181,
+ "previous_build": 6178,
+ "date": "2026-01-26",
+ "time": "2026-01-27T05:12:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c236f885a069132c728d49ebd6b419dc6a41ea99",
+  "previous_commit": "ca120412f095498ff34d0574ea85d6b2eb519673",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ca120412f095...c236f885a069"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"rem-tag-along-m-attachhealmodifier-m-strscreenparticleeffect","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_AttachHealModifier/m_strScreenParticleEffect","label":"Attach heal modifier: Screen particle effect","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/familiar/familiar_tagalong_host_screen.vpcf","unit":"","text":"Rem, Tag Along: Attach heal modifier: Screen particle effect none to resource_name:particles/abilities/familiar/familiar_tagalong_host_screen.vpcf"},
+ {"id":"rem-tag-along-m-attachedmodifier-m-hostmodifier-m-strscreenparticleeffect","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_AttachedModifier/m_HostModifier/m_strScreenParticleEffect","label":"Attached modifier: Host modifier: Screen particle effect","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Rem, Tag Along: Attached modifier: Host modifier: Screen particle effect none to resource_name:"}
+ ]
+}

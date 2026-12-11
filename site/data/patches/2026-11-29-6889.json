@@ -1,141 +1,989 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-11-29-6889",
  "build": 6889,
- "previous_build": 6882,
+ "previous_build": 6883,
  "date": "2026-11-29",
  "time": "2026-11-30T02:06:01Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "580cde9aec07ccddd1ae63366ba5e836b0e1d153",
-  "previous_commit": "09f9017193cc65084ef86aff45b7b3458fb2db0c",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/09f9017193cc...580cde9aec07"
+  "previous_commit": "2a1c8eab9ccf60b13a602cce3b1299b4880cc586",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a1c8eab9ccf...580cde9aec07"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 11-29-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852997301",
   "posted": "2026-11-30T02:04:28Z",
   "gid": "1850460852997301"
  },
+ "notes": {
+  "title": "Minor Update - 11-29-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1850460852997301",
+  "posted": "2026-11-30T02:04:28Z",
+  "gid": "1850460852997301",
+  "lines": [
+   "Points required to unlock a hero for Ranked reduced from 35 to 30",
+   "Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)",
+   "Base health increased by 25",
+   "Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)",
+   "Objectives nearby bounty split share increased from 25% to 40% (for example a solo player killing a walker gets a bigger share of the bounty now)",
+   "Troopers now deal increased damage to objectives after 10m, ramping from +0% at 10m to +25% at 30m (does not apply to the Patron)",
+   "Haunts bounty growth per minute increased from 1.08% to 1.5% (~9.5% more souls per haunt when killed at 30 min)",
+   "Medium Haunts bounty increased from 71 to 85",
+   "Medium Haunts bounty respawn time reduced from 290s to 280s",
+   "Hard Haunts bounty respawn time reduced from 335s to 320s",
+   "Crates: Respawn time reduced from 180s to 165s",
+   "Haunted Souls secure rate increased by 7%",
+   "Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.",
+   "Note: The different audio tracks authored are 6s, 6.5s, 7s, 7.5s, 8s and 9s. The timer and audio used is based on the closest value to one of those. The timer will always round to one of these values to suit the audio, keeping audio and the time it hits the ground in sync.",
+   "Mid-Boss: The HUD health bar now has a marker showing the health at which your team will trigger the roar.",
+   "Apollo: Riposte - Reduced horizontal distance of the knockback (airtime unchanged)",
+   "Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)",
+   "Baba: Feed The Birds - Can now melee while casting this",
+   "Kelvin: Move speed reduced from 6.7m to 6.5m",
+   "Kelvin: Arctic Beam - DPS now also scales up to max after 2.5s (ramps up from 25% to 100% DPS at 2.5s)",
+   "Kelvin: Arctic Beam - Move Speed slow and Fire Rate slow now start at 25% of their full value on first hit and ramp up to 100% over 2.5s of beam contact (previously they were bugged and starting out much higher than tooltip described, especially before getting the T1)",
+   "Warden: Stamina cooldown increased from 4.5s to 5.25s",
+   "Warden: Last Stand - Range reduced from 12m to 11m",
+   "Warden: Last Stand - DPS reduced from 70 to 65",
+   "Warden: Last Stand - Hero Lifesteal reduced from 90% to 70%",
+   "Warden: Last Stand - T2 now also provides +20% Hero Lifesteal",
+   "Warden: Last Stand - T2 DPS reduced from +50 to +40",
+   "Wraith: Card Trick - T3 now also increases card generation rate by 8%"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_artist",
+   "hero_baba",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chessmaster",
+   "hero_chrono",
+   "hero_deadpack",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_forge",
+   "hero_frank",
+   "hero_gigawatt",
+   "hero_inferno",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_nurse",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_vampirebat",
+   "hero_viscous",
+   "hero_werewolf",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "nerfed": [
+   "hero_fencer",
+   "hero_kelvin",
+   "hero_warden"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-base-emaxhealth",
+   "label": "Max health",
+   "section_name": "Base stats",
+   "stat": "stat:EMaxHealth",
+   "unit": "",
+   "count": 44,
+   "heroes": [
+    "hero_artist",
+    "hero_astro",
+    "hero_atlas",
+    "hero_baba",
+    "hero_bebop",
+    "hero_bookworm",
+    "hero_chessmaster",
+    "hero_chrono",
+    "hero_deadpack",
+    "hero_doorman",
+    "hero_drifter",
+    "hero_dynamo",
+    "hero_familiar",
+    "hero_fencer",
+    "hero_forge",
+    "hero_frank",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_necro",
+    "hero_nurse",
+    "hero_orion",
+    "hero_priest",
+    "hero_punkgoat",
+    "hero_ratking",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_unicorn",
+    "hero_vampirebat",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_werewolf",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [],
+   "delta": 25,
+   "direction": "buff"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_artist": {
+   "name": "Violet",
+   "group": "heroes",
+   "slug": "violet",
+   "icon": "/img/heroes/violet.webp"
+  },
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_nurse": {
+   "name": "Nurse Harrow",
+   "group": "heroes",
+   "slug": "nurse-harrow",
+   "icon": "/img/heroes/nurse-harrow.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_ultimate_2": {
+   "name": "Feed The Birds",
+   "hero": "hero_baba",
+   "slot": 4,
+   "icon": "/img/abilities/ability_baba_ultimate_2.webp"
+  },
+  "ability_deadpack_primary_weapon_charge": {
+   "name": "Weapon",
+   "hero": "hero_deadpack",
+   "icon": "/img/abilities/ability_deadpack_primary_weapon_charge.webp"
+  },
+  "ability_familiar_primary_weapon_bubblegun": {
+   "name": "Weapon",
+   "hero": "hero_familiar",
+   "icon": "/img/abilities/ability_familiar_primary_weapon_bubblegun.webp"
+  },
+  "ability_fencer_riposte": {
+   "name": "Riposte",
+   "hero": "hero_fencer",
+   "slot": 2,
+   "icon": "/img/abilities/ability_fencer_riposte.webp"
+  },
+  "ability_icebeam": {
+   "name": "Arctic Beam",
+   "hero": "hero_kelvin",
+   "slot": 3,
+   "icon": "/img/abilities/ability_icebeam.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_weapon_archer_set": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/citadel_weapon_archer_set.webp"
+  },
+  "citadel_weapon_artist_set": {
+   "name": "Weapon",
+   "hero": "hero_artist",
+   "icon": "/img/abilities/citadel_weapon_artist_set.webp"
+  },
+  "citadel_weapon_baba_set": {
+   "name": "Weapon",
+   "hero": "hero_baba",
+   "icon": "/img/abilities/citadel_weapon_baba_set.webp"
+  },
+  "citadel_weapon_bebop_set": {
+   "name": "Weapon",
+   "hero": "hero_bebop",
+   "icon": "/img/abilities/citadel_weapon_bebop_set.webp"
+  },
+  "citadel_weapon_bookworm_set2": {
+   "name": "Weapon",
+   "hero": "hero_bookworm",
+   "icon": "/img/abilities/citadel_weapon_bookworm_set2.webp"
+  },
+  "citadel_weapon_chessmaster_shotgun": {
+   "name": "Weapon",
+   "hero": "hero_chessmaster",
+   "icon": "/img/abilities/citadel_weapon_chessmaster_shotgun.webp"
+  },
+  "citadel_weapon_chrono_set": {
+   "name": "Weapon",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_weapon_chrono_set.webp"
+  },
+  "citadel_weapon_digger_set": {
+   "name": "Weapon",
+   "hero": "hero_krill",
+   "icon": "/img/abilities/citadel_weapon_digger_set.webp"
+  },
+  "citadel_weapon_doorman_set": {
+   "name": "Weapon",
+   "hero": "hero_doorman",
+   "icon": "/img/abilities/citadel_weapon_doorman_set.webp"
+  },
+  "citadel_weapon_drifter_set": {
+   "name": "Weapon",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/citadel_weapon_drifter_set.webp"
+  },
+  "citadel_weapon_engineer_set": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_weapon_engineer_set.webp"
+  },
+  "citadel_weapon_fencer_set": {
+   "name": "Weapon",
+   "hero": "hero_fencer",
+   "icon": "/img/abilities/citadel_weapon_fencer_set.webp"
+  },
+  "citadel_weapon_frank_set2": {
+   "name": "Weapon",
+   "hero": "hero_frank",
+   "icon": "/img/abilities/citadel_weapon_frank_set2.webp"
+  },
+  "citadel_weapon_gigawatt_set": {
+   "name": "Weapon",
+   "hero": "hero_gigawatt",
+   "icon": "/img/abilities/citadel_weapon_gigawatt_set.webp"
+  },
+  "citadel_weapon_inferno_set": {
+   "name": "Weapon",
+   "hero": "hero_inferno",
+   "icon": "/img/abilities/citadel_weapon_inferno_set.webp"
+  },
+  "citadel_weapon_lash_set": {
+   "name": "Weapon",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/citadel_weapon_lash_set.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  },
+  "citadel_weapon_mirage_set": {
+   "name": "Weapon",
+   "hero": "hero_mirage",
+   "icon": "/img/abilities/citadel_weapon_mirage_set.webp"
+  },
+  "citadel_weapon_nano_set": {
+   "name": "Weapon",
+   "hero": "hero_nano",
+   "icon": "/img/abilities/citadel_weapon_nano_set.webp"
+  },
+  "citadel_weapon_necro_set": {
+   "name": "Weapon",
+   "hero": "hero_necro",
+   "icon": "/img/abilities/citadel_weapon_necro_set.webp"
+  },
+  "citadel_weapon_nurse_set": {
+   "name": "Weapon",
+   "hero": "hero_nurse",
+   "icon": "/img/abilities/citadel_weapon_nurse_set.webp"
+  },
+  "citadel_weapon_punkgoat_set": {
+   "name": "Weapon",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/citadel_weapon_punkgoat_set.webp"
+  },
+  "citadel_weapon_shiv_alt": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_alt.webp"
+  },
+  "citadel_weapon_shiv_set": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_set.webp"
+  },
+  "citadel_weapon_sumo_set": {
+   "name": "Weapon",
+   "hero": "hero_dynamo",
+   "icon": "/img/abilities/citadel_weapon_sumo_set.webp"
+  },
+  "citadel_weapon_synth_set": {
+   "name": "Weapon",
+   "hero": "hero_synth",
+   "icon": "/img/abilities/citadel_weapon_synth_set.webp"
+  },
+  "citadel_weapon_tengu_set": {
+   "name": "Weapon",
+   "hero": "hero_tengu",
+   "icon": "/img/abilities/citadel_weapon_tengu_set.webp"
+  },
+  "citadel_weapon_unicorn_set": {
+   "name": "Weapon",
+   "hero": "hero_unicorn",
+   "icon": "/img/abilities/citadel_weapon_unicorn_set.webp"
+  },
+  "citadel_weapon_vampirebat_set": {
+   "name": "Weapon",
+   "hero": "hero_vampirebat",
+   "icon": "/img/abilities/citadel_weapon_vampirebat_set.webp"
+  },
+  "citadel_weapon_viscous_set": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/citadel_weapon_viscous_set.webp"
+  },
+  "citadel_weapon_viscous_set_2": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/citadel_weapon_viscous_set_2.webp"
+  },
+  "citadel_weapon_werewolf_rifle": {
+   "name": "Weapon",
+   "hero": "hero_werewolf",
+   "icon": "/img/abilities/citadel_weapon_werewolf_rifle.webp"
+  },
+  "citadel_weapon_yamato_alt": {
+   "name": "Weapon",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/citadel_weapon_yamato_alt.webp"
+  },
+  "citadel_weapon_yamato_set": {
+   "name": "Weapon",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/citadel_weapon_yamato_set.webp"
+  }
+ },
  "counts": {
-  "changes": 106,
-  "buffs": 79,
-  "nerfs": 5,
-  "added": 0,
+  "changes": 189,
+  "buffs": 82,
+  "nerfs": 6,
+  "added": 2,
   "removed": 0,
-  "in_notes": 103,
+  "in_notes": 101,
   "not_in_notes": 0,
-  "unmatched": 3,
+  "unmatched": 86,
   "heroes": 44,
-  "items": 0
+  "items": 0,
+  "values": 98,
+  "mechanic": 89,
+  "internal": 2,
+  "folded": 44
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4e4d05aa9a589093558eb2313b42c7bf35398a247c0fac563d6465896ec585b5",
+  "generated": "2026-12-11T04:30:52Z",
+  "headline": "Mid-game economy and objective changes plus a few heroes reworked; Warden and Kelvin take the heaviest nerfs",
+  "summary": "Most heroes gain 4% base gun damage and 25 base health, while neutral camps, Haunts, crates and the mid-boss shift toward more souls and earlier objective fights. Warden and Kelvin lose real power in their core kit, Apollo's Riposte is shorter, and Baba and Wraith gain clear upgrades.",
+  "game_wide": "Most heroes get 4% more gun damage and 25 more health, while neutral and objective souls rise and crates and camps respawn faster, so early fights and farm tempo speed up.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 8109,
+   "output": 2294
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_artist",
+   "hero_baba",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chessmaster",
+   "hero_chrono",
+   "hero_deadpack",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_gigawatt",
+   "hero_inferno",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_nurse",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_vampirebat",
+   "hero_viscous",
+   "hero_werewolf",
+   "hero_yamato"
+  ],
+  "nerfed": [
+   "hero_kelvin",
+   "hero_warden"
+  ],
+  "adjusted": [
+   "hero_wraith"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c433d7ef02ba1ae14ac1f676e6c30a7d634d0681e2cbebb2c746ae1d9417fcf7",
+  "generated": "2026-12-11T04:31:01Z",
+  "count": 80
  },
  "changes": [
- {"id":"abrams-emaxhealth","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":735,"new":760,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Abrams: Max health 735 to 760"},
- {"id":"apollo-emaxhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":705,"new":730,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Apollo: Max health 705 to 730"},
- {"id":"apollo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"citadel_weapon_fencer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":18.5,"new":19.24,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Apollo, Weapon: Bullet damage 18.5 to 19.24"},
- {"id":"baba-granny-long-legs-meleespiritdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:MeleeSpiritDamage","label":"Light Melee Spirit Damage","kind":"changed","old":0,"new":26,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)","text":"Baba, Granny Long Legs: Light Melee Spirit Damage 0 to 26"},
- {"id":"baba-granny-long-legs-meleespiritdamage-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"scale:MeleeSpiritDamage","label":"Light Melee Spirit Damage spirit scaling","kind":"changed","old":0,"new":0.32,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)","text":"Baba, Granny Long Legs: Light Melee Spirit Damage spirit scaling 0 to 0.32"},
- {"id":"baba-feed-the-birds-m-bitschannelenabledstatemask-modifier-state-allow-melee-when-channeli","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_ALLOW_MELEE_WHEN_CHANNELING","label":"State while channeling: allow melee when channeling","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note":"Baba: Feed The Birds - Can now melee while casting this","text":"Baba, Feed The Birds: State while channeling: allow melee when channeling off to on"},
- {"id":"baba-feed-the-birds-m-bitschannelenabledstatemask-modifier-state-melee-disabled","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_MELEE_DISABLED","label":"State while channeling: melee disabled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"in_notes","note":"Baba: Feed The Birds - Can now melee while casting this","text":"Baba, Feed The Birds: State while channeling: melee disabled on to off"},
- {"id":"baba-emaxhealth","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Baba: Max health 715 to 740"},
- {"id":"baba-weapon-m-flbulletdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"citadel_weapon_baba_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":8.8,"new":9.15,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)","text":"Baba, Weapon: Bullet damage 8.8 to 9.15"},
- {"id":"bebop-emaxhealth","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":805,"new":830,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Bebop: Max health 805 to 830"},
- {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.98,"new":5.18,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Bebop, Weapon: Bullet damage 4.98 to 5.18"},
- {"id":"billy-emaxhealth","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":750,"new":775,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Billy: Max health 750 to 775"},
- {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.3,"new":6.55,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Billy, Weapon: Bullet damage 6.3 to 6.55"},
- {"id":"calico-emaxhealth","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Calico: Max health 670 to 695"},
- {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":1.84,"new":1.91,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Calico, Weapon: Bullet damage 1.84 to 1.91"},
- {"id":"celeste-emaxhealth","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":630,"new":655,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Celeste: Max health 630 to 655"},
- {"id":"celeste-weapon-m-flbulletdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":18,"new":18.72,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Celeste, Weapon: Bullet damage 18 to 18.72"},
- {"id":"deadman-danny-weapon-m-flbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":15,"new":15.6,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Deadman Danny, Weapon: Bullet damage 15 to 15.6"},
- {"id":"deadman-danny-emaxhealth","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Deadman Danny: Max health 670 to 695"},
- {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":690,"new":715,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Drifter: Max health 690 to 715"},
- {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":20.1,"new":20.9,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Drifter, Weapon: Bullet damage 20.1 to 20.9"},
- {"id":"dynamo-emaxhealth","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":805,"new":830,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Dynamo: Max health 805 to 830"},
- {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":12.6,"new":13.1,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Dynamo, Weapon: Bullet damage 12.6 to 13.1"},
- {"id":"graves-emaxhealth","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Graves: Max health 670 to 695"},
- {"id":"graves-weapon-m-flbulletdamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":3.6,"new":3.74,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Graves, Weapon: Bullet damage 3.6 to 3.74"},
- {"id":"grey-talon-emaxhealth","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Grey Talon: Max health 715 to 740"},
- {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":23.51,"new":24.45,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Grey Talon, Weapon: Bullet damage 23.51 to 24.45"},
- {"id":"haze-emaxhealth","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Haze: Max health 670 to 695"},
- {"id":"holliday-emaxhealth","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Holliday: Max health 715 to 740"},
- {"id":"infernus-emaxhealth","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":760,"new":785,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Infernus: Max health 760 to 785"},
- {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.5,"new":5.72,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Infernus, Weapon: Bullet damage 5.5 to 5.72"},
- {"id":"ivy-emaxhealth","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":690,"new":715,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Ivy: Max health 690 to 715"},
- {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.45,"new":4.63,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Ivy, Weapon: Bullet damage 4.45 to 4.63"},
- {"id":"kelvin-arctic-beam-mineffectivenesspercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MinEffectivenessPercent","label":"Min effectiveness percent","kind":"changed","new":25,"unit":"","notes":"in_notes","note":"Kelvin: Arctic Beam - DPS now also scales up to max after 2.5s (ramps up from 25% to 100% DPS at 2.5s)","text":"Kelvin, Arctic Beam: Min effectiveness percent none to 25"},
- {"id":"kelvin-arctic-beam-minslowpercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MinSlowPercent","label":"Min slow percent","kind":"changed","old":24,"unit":"","notes":"in_notes","note":"Kelvin: Arctic Beam - Move Speed slow and Fire Rate slow now start at 25% of their full value on first hit and ramp up to 100% over 2.5s of beam contact (previously they were bugged and starting out much higher than tooltip described, especially before getting the T1)","text":"Kelvin, Arctic Beam: Min slow percent 24 to none"},
- {"id":"kelvin-emaxhealth","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":805,"new":830,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Kelvin: Max health 805 to 830"},
- {"id":"kelvin-emaxmovespeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":6.7,"new":6.5,"unit":"m/s","direction":"nerf","notes":"in_notes","note":"Kelvin: Move speed reduced from 6.7m to 6.5m","text":"Kelvin: Move speed 6.7m/s to 6.5m/s"},
- {"id":"lady-geist-emaxhealth","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":805,"new":830,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Lady Geist: Max health 805 to 830"},
- {"id":"lash-emaxhealth","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Lash: Max health 715 to 740"},
- {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":8.46,"new":8.8,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Lash, Weapon: Bullet damage 8.46 to 8.8"},
- {"id":"mcginnis-emaxhealth","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"McGinnis: Max health 715 to 740"},
- {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.08,"new":6.32,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"McGinnis, Weapon: Bullet damage 6.08 to 6.32"},
- {"id":"mina-emaxhealth","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":605,"new":630,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Mina: Max health 605 to 630"},
- {"id":"mina-weapon-m-flbulletdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"citadel_weapon_vampirebat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.31,"new":7.6,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Mina, Weapon: Bullet damage 7.31 to 7.6"},
- {"id":"mirage-emaxhealth","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Mirage: Max health 670 to 695"},
- {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":14.8,"new":15.39,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Mirage, Weapon: Bullet damage 14.8 to 15.39"},
- {"id":"mo-krill-emaxhealth","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":855,"new":880,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Mo & Krill: Max health 855 to 880"},
- {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":2.82,"new":2.93,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Mo & Krill, Weapon: Bullet damage 2.82 to 2.93"},
- {"id":"nurse-harrow-emaxhealth","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Nurse Harrow: Max health 670 to 695"},
- {"id":"nurse-harrow-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"citadel_weapon_nurse_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":14.442,"new":15.02,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Nurse Harrow, Weapon: Bullet damage 14.442 to 15.02"},
- {"id":"paige-emaxhealth","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":625,"new":650,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Paige: Max health 625 to 650"},
- {"id":"paige-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"citadel_weapon_bookworm_set2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":32,"new":33.28,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Paige, Weapon: Bullet damage 32 to 33.28"},
- {"id":"paradox-emaxhealth","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Paradox: Max health 670 to 695"},
- {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.8,"new":7.07,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Paradox, Weapon: Bullet damage 6.8 to 7.07"},
- {"id":"pocket-emaxhealth","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Pocket: Max health 715 to 740"},
- {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.28,"new":4.45,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Pocket, Weapon: Bullet damage 4.28 to 4.45"},
- {"id":"rat-king-emaxhealth","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":735,"new":760,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Rat King: Max health 735 to 760"},
- {"id":"rem-weapon-m-flbulletdamage","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_primary_weapon_bubblegun","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":16,"new":16.64,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Rem, Weapon: Bullet damage 16 to 16.64"},
- {"id":"rem-emaxhealth","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":625,"new":650,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Rem: Max health 625 to 650"},
- {"id":"seven-emaxhealth","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Seven: Max health 670 to 695"},
- {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":10.8,"new":11.23,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Seven, Weapon: Bullet damage 10.8 to 11.23"},
- {"id":"shiv-emaxhealth","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":760,"new":785,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Shiv: Max health 760 to 785"},
- {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.8,"new":4.99,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Shiv, Weapon: Bullet damage 4.8 to 4.99"},
- {"id":"silver-emaxhealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":760,"new":785,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Silver: Max health 760 to 785"},
- {"id":"silver-weapon-m-flbulletdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.1,"new":5.3,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Silver, Weapon: Bullet damage 5.1 to 5.3"},
- {"id":"sinclair-emaxhealth","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Sinclair: Max health 670 to 695"},
- {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":16.5,"new":17.16,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Sinclair, Weapon: Bullet damage 16.5 to 17.16"},
- {"id":"solomon-emaxhealth","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Solomon: Max health 715 to 740"},
- {"id":"solomon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"citadel_weapon_chessmaster_shotgun","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":25,"new":26,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Solomon, Weapon: Bullet damage 25 to 26"},
- {"id":"the-doorman-emaxhealth","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":690,"new":715,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"The Doorman: Max health 690 to 715"},
- {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":24,"new":24.96,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"The Doorman, Weapon: Bullet damage 24 to 24.96"},
- {"id":"venator-emaxhealth","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":750,"new":775,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Venator: Max health 750 to 775"},
- {"id":"victor-emaxhealth","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":735,"new":760,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Victor: Max health 735 to 760"},
- {"id":"victor-weapon-m-flbulletdamage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"citadel_weapon_frank_set2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":12,"new":12.48,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Victor, Weapon: Bullet damage 12 to 12.48"},
- {"id":"vindicta-emaxhealth","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":690,"new":715,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Vindicta: Max health 690 to 715"},
- {"id":"violet-emaxhealth","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":650,"new":675,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Violet: Max health 650 to 675"},
- {"id":"violet-weapon-m-flbulletdamage","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"citadel_weapon_artist_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":30,"new":31.2,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Violet, Weapon: Bullet damage 30 to 31.2"},
- {"id":"viscous-emaxhealth","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Viscous: Max health 715 to 740"},
- {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":10.34,"new":10.75,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Viscous, Weapon: Bullet damage 10.34 to 10.75"},
- {"id":"vyper-emaxhealth","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":715,"new":740,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Vyper: Max health 715 to 740"},
- {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:PulseDPS","label":"DPS","kind":"changed","old":70,"new":65,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - DPS reduced from 70 to 65","text":"Warden, Last Stand: DPS 70 to 65"},
- {"id":"warden-last-stand-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:HealthStealPctHero","label":"Hero Lifesteal","kind":"changed","old":90,"new":70,"unit":"%","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - DPS reduced from 70 to 65","text":"Warden, Last Stand: Hero Lifesteal 90% to 70%"},
- {"id":"warden-last-stand-radius","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:Radius","label":"Radius","kind":"changed","old":12,"new":11,"unit":"m","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - Range reduced from 12m to 11m","text":"Warden, Last Stand: Radius 12m to 11m"},
- {"id":"warden-last-stand-2-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:PulseDPS","label":"DPS","tier":2,"kind":"changed","old":50,"new":40,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - DPS reduced from 70 to 65","text":"Warden, Last Stand: DPS (upgrade 2) 50 to 40"},
- {"id":"warden-last-stand-2-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:HealthStealPctHero","label":"Hero Lifesteal","tier":2,"kind":"changed","new":20,"unit":"%","notes":"in_notes","note":"Warden: Last Stand - Hero Lifesteal reduced from 90% to 70%","text":"Warden, Last Stand: Hero Lifesteal (upgrade 2) none to 20%"},
- {"id":"warden-emaxhealth","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":740,"new":765,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Warden: Max health 740 to 765"},
- {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.222222,"new":0.190476,"unit":"/s","notes":"in_notes","note":"Warden: Stamina cooldown increased from 4.5s to 5.25s","text":"Warden: Stamina regen 0.2222/s to 0.1905/s"},
- {"id":"wraith-emaxhealth","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Wraith: Max health 670 to 695"},
- {"id":"wraith-card-trick-3-cardresourcegenpctscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:CardResourceGenPctScale","label":"Card Summon Rate","tier":3,"kind":"changed","new":8,"unit":"%","notes":"in_notes","note":"Wraith: Card Trick - T3 now also increases card generation rate by 8%","text":"Wraith, Card Trick: Card Summon Rate (upgrade 3) none to 8%"},
- {"id":"yamato-emaxhealth","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":670,"new":695,"unit":"","direction":"buff","notes":"in_notes","note":"Base health increased by 25","text":"Yamato: Max health 670 to 695"},
- {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.31,"new":5.52,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","text":"Yamato, Weapon: Bullet damage 5.31 to 5.52"},
- {"id":"game-m-breakablespawntimedesc-0-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[0].m_flRespawnInterval","label":"Breakable crates, wave 1: respawn interval","kind":"changed","old":180,"new":165,"unit":"","notes":"in_notes","note":"Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)","text":"Game: Breakable crates, wave 1: respawn interval 180 to 165"},
- {"id":"game-m-breakablespawntimedesc-2-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[2].m_flRespawnInterval","label":"Breakable crates, wave 3: respawn interval","kind":"changed","old":180,"new":165,"unit":"","notes":"in_notes","note":"Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)","text":"Game: Breakable crates, wave 3: respawn interval 180 to 165"},
- {"id":"game-m-breakablespawntimedesc-3-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[3].m_flRespawnInterval","label":"Breakable crates, wave 4: respawn interval","kind":"changed","old":180,"new":165,"unit":"","notes":"in_notes","note":"Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)","text":"Game: Breakable crates, wave 4: respawn interval 180 to 165"},
- {"id":"game-m-objectiveparams-m-nearplayersplitpct","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_NearPlayerSplitPct","label":"Objective: near player split pct","kind":"changed","old":25,"new":40,"unit":"","notes":"in_notes","note":"Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)","text":"Game: Objective: near player split pct 25 to 40"},
- {"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusendtime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusEndTime","label":"Objective: trooper objective damage bonus end time","kind":"changed","new":1800,"unit":"","notes":"in_notes","note":"Troopers now deal increased damage to objectives after 10m, ramping from +0% at 10m to +25% at 30m (does not apply to the Patron)","text":"Game: Objective: trooper objective damage bonus end time none to 1800"},
- {"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusmaxpct","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusMaxPct","label":"Objective: trooper objective damage bonus max pct","kind":"changed","new":25,"unit":"","notes":"in_notes","note":"Objectives nearby bounty split share increased from 25% to 40% (for example a solo player killing a walker gets a bigger share of the bounty now)","text":"Game: Objective: trooper objective damage bonus max pct none to 25"},
- {"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusstarttime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusStartTime","label":"Objective: trooper objective damage bonus start time","kind":"changed","new":600,"unit":"","notes":"in_notes","note":"Troopers now deal increased damage to objectives after 10m, ramping from +0% at 10m to +25% at 30m (does not apply to the Patron)","text":"Game: Objective: trooper objective damage bonus start time none to 600"},
- {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationleading","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationLeading","label":"Rejuv: rejuvinator drop duration leading","kind":"changed","new":9,"unit":"","notes":"in_notes","note":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","text":"Game: Rejuv: rejuvinator drop duration leading none to 9"},
- {"id":"game-m-rejuvparams-m-flrejuvinatordropdurationtrailing","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationTrailing","label":"Rejuv: rejuvinator drop duration trailing","kind":"changed","new":6,"unit":"","notes":"in_notes","note":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","text":"Game: Rejuv: rejuvinator drop duration trailing none to 6"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-0-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[0].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 1","kind":"changed","new":6,"unit":"","notes":"in_notes","note":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","text":"Game: Rejuv: rejuvinator drop stingers drop duration 1 none to 6"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-1-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[1].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 2","kind":"changed","new":6.5,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 2 none to 6.5"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-2-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[2].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 3","kind":"changed","new":7,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 3 none to 7"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-3-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[3].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 4","kind":"changed","new":7.5,"unit":"","notes":"in_notes","note":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","text":"Game: Rejuv: rejuvinator drop stingers drop duration 4 none to 7.5"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-4-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[4].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 5","kind":"changed","new":8,"unit":"","notes":"unmatched","text":"Game: Rejuv: rejuvinator drop stingers drop duration 5 none to 8"},
- {"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-5-m-fldropduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[5].m_flDropDuration","label":"Rejuv: rejuvinator drop stingers drop duration 6","kind":"changed","new":9,"unit":"","notes":"in_notes","note":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","text":"Game: Rejuv: rejuvinator drop stingers drop duration 6 none to 9"}
+ {"id":"abrams-emaxhealth","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":735,"new":760,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note":"Base health increased by 25","note_index":2,"text":"Abrams: Max health 735 to 760"},
+ {"id":"apollo-riposte-m-flpommelknockbackspeed","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"ability_fencer_riposte","section_name":"Riposte","stat":"struct:m_flPommelKnockBackSpeed","label":"Pommel knock back speed","ai_label":"Apollo Riposte knockback horizontal distance","raw_label":true,"kind":"changed","layer":"mechanic","old":250,"new":150,"unit":"","notes":"unmatched","text":"Apollo, Riposte: Pommel knock back speed 250 to 150"},
+ {"id":"apollo-emaxhealth","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":705,"new":730,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Apollo: Max health 705 to 730"},
+ {"id":"apollo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"citadel_weapon_fencer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":18.5,"new":19.24,"unit":"","direction":"buff","notes":"in_notes","note":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","note_index":1,"text":"Apollo, Weapon: Bullet damage 18.5 to 19.24"},
+ {"id":"baba-granny-long-legs-meleespiritdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:MeleeSpiritDamage","label":"Light Melee Spirit Damage","kind":"changed","layer":"value","old":0,"new":26,"unit":"","direction":"buff","notes":"in_notes","note":"Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)","note_index":16,"text":"Baba, Granny Long Legs: Light Melee Spirit Damage 0 to 26"},
+ {"id":"baba-granny-long-legs-meleespiritdamage-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"scale:MeleeSpiritDamage","label":"Light Melee Spirit Damage spirit scaling","kind":"changed","layer":"value","old":0,"new":0.32,"unit":"","direction":"buff","notes":"in_notes","note_ref":"baba-granny-long-legs-meleespiritdamage","text":"Baba, Granny Long Legs: Light Melee Spirit Damage spirit scaling 0 to 0.32"},
+ {"id":"baba-feed-the-birds-m-bitschannelenabledstatemask-modifier-state-allow-melee-when-channeli","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_ALLOW_MELEE_WHEN_CHANNELING","label":"State while channeling: allow melee when channeling","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"in_notes","note":"Baba: Feed The Birds - Can now melee while casting this","note_index":17,"text":"Baba, Feed The Birds: State while channeling: allow melee when channeling off to on"},
+ {"id":"baba-feed-the-birds-m-bitschannelenabledstatemask-modifier-state-melee-disabled","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"flag:m_bitsChannelEnabledStateMask:MODIFIER_STATE_MELEE_DISABLED","label":"State while channeling: melee disabled","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"in_notes","note_ref":"baba-feed-the-birds-m-bitschannelenabledstatemask-modifier-state-allow-melee-when-channeli","text":"Baba, Feed The Birds: State while channeling: melee disabled on to off"},
+ {"id":"baba-emaxhealth","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Baba: Max health 715 to 740"},
+ {"id":"baba-weapon-m-flbulletdamage","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"citadel_weapon_baba_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":8.8,"new":9.15,"unit":"","direction":"buff","notes":"in_notes","note_ref":"baba-granny-long-legs-meleespiritdamage","text":"Baba, Weapon: Bullet damage 8.8 to 9.15"},
+ {"id":"bebop-emaxhealth","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":805,"new":830,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Bebop: Max health 805 to 830"},
+ {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.98,"new":5.18,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Bebop, Weapon: Bullet damage 4.98 to 5.18"},
+ {"id":"billy-emaxhealth","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":750,"new":775,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Billy: Max health 750 to 775"},
+ {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.3,"new":6.55,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Billy, Weapon: Bullet damage 6.3 to 6.55"},
+ {"id":"calico-emaxhealth","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Calico: Max health 670 to 695"},
+ {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":1.84,"new":1.91,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Calico, Weapon: Bullet damage 1.84 to 1.91"},
+ {"id":"celeste-emaxhealth","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":630,"new":655,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Celeste: Max health 630 to 655"},
+ {"id":"celeste-weapon-m-flbulletdamage","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":18,"new":18.72,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Celeste, Weapon: Bullet damage 18 to 18.72"},
+ {"id":"deadman-danny-weapon-m-flbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":15,"new":15.6,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Deadman Danny, Weapon: Bullet damage 15 to 15.6"},
+ {"id":"deadman-danny-weapon-m-mapweaponinfos-primary-m-flchargedbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_mapWeaponInfos/primary/m_flChargedBulletDamage","label":"Weapon infos: Primary: Charged bullet damage","ai_label":"Deadman Danny charged bullet damage","raw_label":true,"kind":"changed","layer":"mechanic","old":48,"new":49.92,"unit":"","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Deadman Danny, Weapon: Weapon infos: Primary: Charged bullet damage 48 to 49.92"},
+ {"id":"deadman-danny-emaxhealth","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Deadman Danny: Max health 670 to 695"},
+ {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":690,"new":715,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Drifter: Max health 690 to 715"},
+ {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":20.1,"new":20.9,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Drifter, Weapon: Bullet damage 20.1 to 20.9"},
+ {"id":"dynamo-emaxhealth","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":805,"new":830,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Dynamo: Max health 805 to 830"},
+ {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12.6,"new":13.1,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Dynamo, Weapon: Bullet damage 12.6 to 13.1"},
+ {"id":"graves-emaxhealth","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Graves: Max health 670 to 695"},
+ {"id":"graves-weapon-m-flbulletdamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"citadel_weapon_necro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":3.6,"new":3.74,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Graves, Weapon: Bullet damage 3.6 to 3.74"},
+ {"id":"grey-talon-emaxhealth","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Grey Talon: Max health 715 to 740"},
+ {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":23.51,"new":24.45,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Grey Talon, Weapon: Bullet damage 23.51 to 24.45"},
+ {"id":"haze-emaxhealth","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Haze: Max health 670 to 695"},
+ {"id":"holliday-emaxhealth","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Holliday: Max health 715 to 740"},
+ {"id":"infernus-emaxhealth","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":760,"new":785,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Infernus: Max health 760 to 785"},
+ {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.5,"new":5.72,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Infernus, Weapon: Bullet damage 5.5 to 5.72"},
+ {"id":"ivy-emaxhealth","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":690,"new":715,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Ivy: Max health 690 to 715"},
+ {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.45,"new":4.63,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Ivy, Weapon: Bullet damage 4.45 to 4.63"},
+ {"id":"kelvin-arctic-beam-mineffectivenesspercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MinEffectivenessPercent","label":"Min effectiveness percent","kind":"changed","layer":"value","new":25,"unit":"","notes":"in_notes","note":"Kelvin: Arctic Beam - Move Speed slow and Fire Rate slow now start at 25% of their full value on first hit and ramp up to 100% over 2.5s of beam contact (previously they were bugged and starting out much higher than tooltip described, especially before getting the T1)","note_index":20,"text":"Kelvin, Arctic Beam: Min effectiveness percent none to 25"},
+ {"id":"kelvin-arctic-beam-minslowpercent","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"prop:MinSlowPercent","label":"Min slow percent","kind":"changed","layer":"value","old":24,"unit":"","notes":"in_notes","note_ref":"kelvin-arctic-beam-mineffectivenesspercent","text":"Kelvin, Arctic Beam: Min slow percent 24 to none"},
+ {"id":"kelvin-emaxhealth","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":805,"new":830,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Kelvin: Max health 805 to 830"},
+ {"id":"kelvin-emaxmovespeed","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":6.7,"new":6.5,"unit":"m/s","direction":"nerf","notes":"in_notes","note":"Kelvin: Move speed reduced from 6.7m to 6.5m","note_index":18,"text":"Kelvin: Move speed 6.7m/s to 6.5m/s"},
+ {"id":"lady-geist-emaxhealth","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":805,"new":830,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Lady Geist: Max health 805 to 830"},
+ {"id":"lash-emaxhealth","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Lash: Max health 715 to 740"},
+ {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":8.46,"new":8.8,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Lash, Weapon: Bullet damage 8.46 to 8.8"},
+ {"id":"mcginnis-emaxhealth","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"McGinnis: Max health 715 to 740"},
+ {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.08,"new":6.32,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"McGinnis, Weapon: Bullet damage 6.08 to 6.32"},
+ {"id":"mina-emaxhealth","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":605,"new":630,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Mina: Max health 605 to 630"},
+ {"id":"mina-weapon-m-flbulletdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"citadel_weapon_vampirebat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.31,"new":7.6,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Mina, Weapon: Bullet damage 7.31 to 7.6"},
+ {"id":"mirage-emaxhealth","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Mirage: Max health 670 to 695"},
+ {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":14.8,"new":15.39,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Mirage, Weapon: Bullet damage 14.8 to 15.39"},
+ {"id":"mo-krill-emaxhealth","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":855,"new":880,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Mo & Krill: Max health 855 to 880"},
+ {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":2.82,"new":2.93,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Mo & Krill, Weapon: Bullet damage 2.82 to 2.93"},
+ {"id":"nurse-harrow-emaxhealth","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Nurse Harrow: Max health 670 to 695"},
+ {"id":"nurse-harrow-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nurse","entity_name":"Nurse Harrow","section":"citadel_weapon_nurse_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":14.442,"new":15.02,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Nurse Harrow, Weapon: Bullet damage 14.442 to 15.02"},
+ {"id":"paige-emaxhealth","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":625,"new":650,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Paige: Max health 625 to 650"},
+ {"id":"paige-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"citadel_weapon_bookworm_set2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":32,"new":33.28,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Paige, Weapon: Bullet damage 32 to 33.28"},
+ {"id":"paradox-emaxhealth","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Paradox: Max health 670 to 695"},
+ {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.8,"new":7.07,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Paradox, Weapon: Bullet damage 6.8 to 7.07"},
+ {"id":"pocket-emaxhealth","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Pocket: Max health 715 to 740"},
+ {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.28,"new":4.45,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Pocket, Weapon: Bullet damage 4.28 to 4.45"},
+ {"id":"rat-king-emaxhealth","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":735,"new":760,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Rat King: Max health 735 to 760"},
+ {"id":"rem-weapon-m-flbulletdamage","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_primary_weapon_bubblegun","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":16,"new":16.64,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Rem, Weapon: Bullet damage 16 to 16.64"},
+ {"id":"rem-emaxhealth","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":625,"new":650,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Rem: Max health 625 to 650"},
+ {"id":"seven-emaxhealth","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Seven: Max health 670 to 695"},
+ {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":10.8,"new":11.23,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Seven, Weapon: Bullet damage 10.8 to 11.23"},
+ {"id":"shiv-emaxhealth","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":760,"new":785,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Shiv: Max health 760 to 785"},
+ {"id":"shiv-weapon-m-flbulletdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_alt","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.53,"new":4.71,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Shiv, Weapon: Bullet damage 4.53 to 4.71"},
+ {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.8,"new":4.99,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Shiv, Weapon: Bullet damage 4.8 to 4.99"},
+ {"id":"silver-emaxhealth","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":760,"new":785,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Silver: Max health 760 to 785"},
+ {"id":"silver-weapon-m-flbulletdamage","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"citadel_weapon_werewolf_rifle","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.1,"new":5.3,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Silver, Weapon: Bullet damage 5.1 to 5.3"},
+ {"id":"sinclair-emaxhealth","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Sinclair: Max health 670 to 695"},
+ {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":16.5,"new":17.16,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Sinclair, Weapon: Bullet damage 16.5 to 17.16"},
+ {"id":"solomon-emaxhealth","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Solomon: Max health 715 to 740"},
+ {"id":"solomon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"citadel_weapon_chessmaster_shotgun","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":25,"new":26,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Solomon, Weapon: Bullet damage 25 to 26"},
+ {"id":"the-doorman-emaxhealth","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":690,"new":715,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"The Doorman: Max health 690 to 715"},
+ {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":24,"new":24.96,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"The Doorman, Weapon: Bullet damage 24 to 24.96"},
+ {"id":"venator-emaxhealth","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":750,"new":775,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Venator: Max health 750 to 775"},
+ {"id":"victor-emaxhealth","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":735,"new":760,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Victor: Max health 735 to 760"},
+ {"id":"victor-weapon-m-flbulletdamage","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"citadel_weapon_frank_set2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12,"new":12.48,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Victor, Weapon: Bullet damage 12 to 12.48"},
+ {"id":"vindicta-emaxhealth","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":690,"new":715,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Vindicta: Max health 690 to 715"},
+ {"id":"violet-emaxhealth","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":650,"new":675,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Violet: Max health 650 to 675"},
+ {"id":"violet-weapon-m-flbulletdamage","group":"heroes","entity":"hero_artist","entity_name":"Violet","section":"citadel_weapon_artist_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":30,"new":31.2,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Violet, Weapon: Bullet damage 30 to 31.2"},
+ {"id":"viscous-emaxhealth","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Viscous: Max health 715 to 740"},
+ {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":10.34,"new":10.75,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Viscous, Weapon: Bullet damage 10.34 to 10.75"},
+ {"id":"viscous-weapon-m-flbulletdamage-2","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set_2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":42,"new":43.68,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Viscous, Weapon: Bullet damage 42 to 43.68"},
+ {"id":"vyper-emaxhealth","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":715,"new":740,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Vyper: Max health 715 to 740"},
+ {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:PulseDPS","label":"DPS","kind":"changed","layer":"value","old":70,"new":65,"unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - DPS reduced from 70 to 65","note_index":23,"text":"Warden, Last Stand: DPS 70 to 65"},
+ {"id":"warden-last-stand-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:HealthStealPctHero","label":"Hero Lifesteal","kind":"changed","layer":"value","old":90,"new":70,"unit":"%","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - Hero Lifesteal reduced from 90% to 70%","note_index":24,"text":"Warden, Last Stand: Hero Lifesteal 90% to 70%"},
+ {"id":"warden-last-stand-radius","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":12,"new":11,"unit":"m","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - Range reduced from 12m to 11m","note_index":22,"text":"Warden, Last Stand: Radius 12m to 11m"},
+ {"id":"warden-last-stand-2-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:PulseDPS","label":"DPS","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"new":40,"old_display":"+50","new_display":"+40","unit":"","direction":"nerf","notes":"in_notes","note":"Warden: Last Stand - T2 now also provides +20% Hero Lifesteal","note_index":25,"text":"Warden, Last Stand T2 upgrade: +50 DPS to +40 DPS"},
+ {"id":"warden-last-stand-2-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"upgrade:2:HealthStealPctHero","label":"Hero Lifesteal","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":20,"new_display":"+20%","unit":"%","notes":"in_notes","note_ref":"warden-last-stand-2-pulsedps","text":"Warden, Last Stand T2 upgrade now changes Hero Lifesteal by +20%"},
+ {"id":"warden-last-stand-m-vecabilityupgrades-1-m-vecpropertyupgrades-healthstealpcthero","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=HealthStealPctHero]","label":"Ability upgrades 2: Property upgrades: health steal pct hero","ai_label":"Warden Last Stand tier 2 hero lifesteal bonus","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 20, property name HealthStealPctHero","unit":"","notes":"in_notes","note_ref":"warden-last-stand-2-pulsedps","text":"Warden, Last Stand: Ability upgrades 2: Property upgrades: health steal pct hero none to bonus 20, property name HealthStealPctHero"},
+ {"id":"warden-emaxhealth","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":740,"new":765,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Warden: Max health 740 to 765"},
+ {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.5,"new":5.25,"unit":"s","direction":"nerf","notes":"in_notes","note":"Warden: Stamina cooldown increased from 4.5s to 5.25s","note_index":21,"text":"Warden: Stamina cooldown 4.5s to 5.25s"},
+ {"id":"wraith-emaxhealth","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Wraith: Max health 670 to 695"},
+ {"id":"wraith-card-trick-3-cardresourcegenpctscale","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"upgrade:3:CardResourceGenPctScale","label":"Card Summon Rate","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":8,"new_display":"+8%","unit":"%","notes":"in_notes","note":"Wraith: Card Trick - T3 now also increases card generation rate by 8%","note_index":27,"text":"Wraith, Card Trick T3 upgrade now changes Card Summon Rate by +8%"},
+ {"id":"wraith-card-trick-m-vecabilityupgrades-2-m-vecpropertyupgrades-6","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[6]","label":"Ability upgrades 3: Property upgrades 7","ai_label":"Wraith Card Trick tier 3 upgrade (club slow percent)","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 12, property name ClubSlowPercent","unit":"","notes":"unmatched","text":"Wraith, Card Trick: Ability upgrades 3: Property upgrades 7 none to bonus 12, property name ClubSlowPercent"},
+ {"id":"yamato-emaxhealth","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":670,"new":695,"unit":"","direction":"buff","folded":true,"notes":"in_notes","note_ref":"abrams-emaxhealth","text":"Yamato: Max health 670 to 695"},
+ {"id":"yamato-weapon-m-flbulletdamage-2","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_alt","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":50,"new":52,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Yamato, Weapon: Bullet damage 50 to 52"},
+ {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.31,"new":5.52,"unit":"","direction":"buff","notes":"in_notes","note_ref":"apollo-weapon-m-flbulletdamage","text":"Yamato, Weapon: Bullet damage 5.31 to 5.52"},
+ {"id":"bomber-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Bomber base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Bomber (in development): Starting stats: E max health 715 to 740"},
+ {"id":"druid-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Druid base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Druid (in development): Starting stats: E max health 715 to 740"},
+ {"id":"fathom-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Fathom base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Fathom (in development): Starting stats: E max health 715 to 740"},
+ {"id":"game-m-breakablespawntimedesc-0-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[0].m_flRespawnInterval","label":"Breakable crates, group 1: respawn time","kind":"changed","layer":"value","old":180,"new":165,"unit":"s","trend":"down","notes":"in_notes","note":"Crates: Respawn time reduced from 180s to 165s","note_index":10,"text":"Game: Breakable crates, group 1: respawn time 180s to 165s"},
+ {"id":"game-m-breakablespawntimedesc-2-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[2].m_flRespawnInterval","label":"Breakable crates, group 3: respawn time","kind":"changed","layer":"value","old":180,"new":165,"unit":"s","trend":"down","notes":"in_notes","note_ref":"game-m-breakablespawntimedesc-0-m-flrespawninterval","text":"Game: Breakable crates, group 3: respawn time 180s to 165s"},
+ {"id":"game-m-breakablespawntimedesc-3-m-flrespawninterval","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_BreakableSpawnTimeDesc[3].m_flRespawnInterval","label":"Breakable crates, group 4: respawn time","kind":"changed","layer":"value","old":180,"new":165,"unit":"s","trend":"down","notes":"in_notes","note_ref":"game-m-breakablespawntimedesc-0-m-flrespawninterval","text":"Game: Breakable crates, group 4: respawn time 180s to 165s"},
+ {"id":"game-m-objectiveparams-m-nearplayersplitpct","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_ObjectiveParams.m_NearPlayerSplitPct","label":"Objective souls shared with nearby players","kind":"changed","layer":"value","old":25,"new":40,"unit":"%","trend":"up","notes":"in_notes","note":"Objectives nearby bounty split share increased from 25% to 40% (for example a solo player killing a walker gets a bigger share of the bounty now)","note_index":4,"text":"Game: Objective souls shared with nearby players 25% to 40%"},
+ {"id":"game-m-objectiveparams-added","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"cluster:m_ObjectiveParams:added","label":"Objectives: 3 values added","ai_label":"Trooper bonus damage to objectives over time (added)","raw_label":true,"kind":"added","layer":"value","unit":"","count":3,"children":[{"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusendtime","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusEndTime","label":"Trooper bonus damage to objectives is full at (match time)","old":null,"new":1800,"unit":"s"},{"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusmaxpct","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusMaxPct","label":"Trooper bonus damage to objectives, maximum","old":null,"new":25,"unit":"%"},{"id":"game-m-objectiveparams-m-fltrooperobjectivedamagebonusstarttime","stat":"general:m_ObjectiveParams.m_flTrooperObjectiveDamageBonusStartTime","label":"Trooper bonus damage to objectives starts at (match time)","old":null,"new":600,"unit":"s"}],"notes":"in_notes","note":"Troopers now deal increased damage to objectives after 10m, ramping from +0% at 10m to +25% at 30m (does not apply to the Patron)","note_index":5,"text":"Game: Objectives: 3 values added"},
+ {"id":"game-m-rejuvparams-added","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"cluster:m_RejuvParams:added","label":"Rejuvenator: 8 values added","ai_label":"Rejuvenator crystal drop time by net worth lead (added)","raw_label":true,"kind":"added","layer":"value","unit":"","count":8,"children":[{"id":"game-m-rejuvparams-m-flrejuvinatordropdurationleading","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationLeading","label":"Rejuvenator drop time when the killing team is ahead","old":null,"new":9,"unit":"s"},{"id":"game-m-rejuvparams-m-flrejuvinatordropdurationtrailing","stat":"general:m_RejuvParams.m_flRejuvinatorDropDurationTrailing","label":"Rejuvenator drop time when the killing team is behind","old":null,"new":6,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-0-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[0].m_flDropDuration","label":"Rejuvenator drop time, step 1","old":null,"new":6,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-1-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[1].m_flDropDuration","label":"Rejuvenator drop time, step 2","old":null,"new":6.5,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-2-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[2].m_flDropDuration","label":"Rejuvenator drop time, step 3","old":null,"new":7,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-3-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[3].m_flDropDuration","label":"Rejuvenator drop time, step 4","old":null,"new":7.5,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-4-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[4].m_flDropDuration","label":"Rejuvenator drop time, step 5","old":null,"new":8,"unit":"s"},{"id":"game-m-rejuvparams-m-vecrejuvinatordropstingers-5-m-fldropduration","stat":"general:m_RejuvParams.m_vecRejuvinatorDropStingers[5].m_flDropDuration","label":"Rejuvenator drop time, step 6","old":null,"new":9,"unit":"s"}],"notes":"unmatched","text":"Game: Rejuvenator: 8 values added"},
+ {"id":"generic-person-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Generic Person base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Generic Person (in development): Starting stats: E max health 715 to 740"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Gunslinger base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Gunslinger (in development): Starting stats: E max health 715 to 740"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Hero template base health (all heroes)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Hero template (all heroes inherit it): Starting stats: E max health 715 to 740"},
+ {"id":"kali-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Kali base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Kali (in development): Starting stats: E max health 715 to 740"},
+ {"id":"neutral-barrel-01-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_barrel_01_normal","entity_name":"Neutral barrel 01 normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral barrel 01 normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 01 normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-barrel-01-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_01_normal","entity_name":"Neutral barrel 01 normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 01 normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 01 normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-barrel-01-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_01_strong","entity_name":"Neutral barrel 01 strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 01 strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 01 strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-barrel-01-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_01_weak","entity_name":"Neutral barrel 01 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 01 weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 01 weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-barrel-02-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_barrel_02_normal","entity_name":"Neutral barrel 02 normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral barrel 02 normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 02 normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-barrel-02-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_02_normal","entity_name":"Neutral barrel 02 normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 02 normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 02 normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-barrel-02-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_02_strong","entity_name":"Neutral barrel 02 strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 02 strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 02 strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-barrel-02-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_barrel_02_weak","entity_name":"Neutral barrel 02 weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral barrel 02 weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral barrel 02 weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-base-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral base bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral base (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-camp-medium-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_medium","entity_name":"Neutral camp medium (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","ai_label":"Medium Haunts bounty respawn time","raw_label":true,"kind":"changed","layer":"mechanic","old":290,"new":280,"unit":"","trend":"down","notes":"unmatched","text":"Neutral camp medium (map object): Spawn interval in seconds 290 to 280"},
+ {"id":"neutral-camp-strong-map-object-m-ispawnintervalinseconds","group":"general","entity":"misc-neutral_camp_strong","entity_name":"Neutral camp strong (map object)","section":"base","section_name":"","stat":"struct:m_iSpawnIntervalInSeconds","label":"Spawn interval in seconds","ai_label":"Hard Haunts bounty respawn time","raw_label":true,"kind":"changed","layer":"mechanic","old":335,"new":320,"unit":"","trend":"down","notes":"unmatched","text":"Neutral camp strong (map object): Spawn interval in seconds 335 to 320"},
+ {"id":"neutral-dock-creature-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_dock_creature_normal","entity_name":"Neutral dock creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral dock creature normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral dock creature normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-dock-creature-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_dock_creature_normal","entity_name":"Neutral dock creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral dock creature normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral dock creature normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-dock-creature-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_dock_creature_strong","entity_name":"Neutral dock creature strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral dock creature strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral dock creature strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-dock-creature-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_dock_creature_weak","entity_name":"Neutral dock creature weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral dock creature weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral dock creature weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-drain-creature-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_drain_creature_normal","entity_name":"Neutral drain creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral drain creature normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral drain creature normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-drain-creature-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_drain_creature_normal","entity_name":"Neutral drain creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral drain creature normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral drain creature normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-drain-creature-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_drain_creature_strong","entity_name":"Neutral drain creature strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral drain creature strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral drain creature strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-drain-creature-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_drain_creature_weak","entity_name":"Neutral drain creature weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral drain creature weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral drain creature weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-lantern-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_lantern_normal","entity_name":"Neutral lantern normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral lantern normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral lantern normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-lantern-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_lantern_normal","entity_name":"Neutral lantern normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral lantern normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral lantern normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-lantern-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_lantern_strong","entity_name":"Neutral lantern strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral lantern strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral lantern strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-lantern-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_lantern_weak","entity_name":"Neutral lantern weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral lantern weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral lantern weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-library-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_library_normal","entity_name":"Neutral library normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral library normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral library normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-library-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_library_normal","entity_name":"Neutral library normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral library normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral library normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-library-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_library_strong","entity_name":"Neutral library strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral library strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral library strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-library-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_library_weak","entity_name":"Neutral library weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral library weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral library weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-mushroom-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_mushroom_normal","entity_name":"Neutral mushroom normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral mushroom normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral mushroom normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-mushroom-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_mushroom_normal","entity_name":"Neutral mushroom normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral mushroom normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral mushroom normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-mushroom-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_mushroom_strong","entity_name":"Neutral mushroom strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral mushroom strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral mushroom strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-mushroom-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_mushroom_weak","entity_name":"Neutral mushroom weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral mushroom weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral mushroom weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-park-watcher-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_park_watcher_normal","entity_name":"Neutral park watcher normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral park watcher normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral park watcher normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-park-watcher-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_park_watcher_normal","entity_name":"Neutral park watcher normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral park watcher normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral park watcher normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-park-watcher-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_park_watcher_strong","entity_name":"Neutral park watcher strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral park watcher strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral park watcher strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-park-watcher-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_park_watcher_weak","entity_name":"Neutral park watcher weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral park watcher weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral park watcher weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-plant-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_plant_normal","entity_name":"Neutral plant normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral plant normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral plant normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-plant-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_plant_normal","entity_name":"Neutral plant normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral plant normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral plant normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-plant-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_plant_strong","entity_name":"Neutral plant strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral plant strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral plant strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-plant-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_plant_weak","entity_name":"Neutral plant weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral plant weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral plant weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-rooftop-pigeon-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_rooftop_pigeon_normal","entity_name":"Neutral rooftop pigeon normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral rooftop pigeon normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral rooftop pigeon normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-rooftop-pigeon-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_rooftop_pigeon_normal","entity_name":"Neutral rooftop pigeon normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral rooftop pigeon normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral rooftop pigeon normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-rooftop-pigeon-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_rooftop_pigeon_strong","entity_name":"Neutral rooftop pigeon strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral rooftop pigeon strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral rooftop pigeon strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-rooftop-pigeon-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_rooftop_pigeon_weak","entity_name":"Neutral rooftop pigeon weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral rooftop pigeon weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral rooftop pigeon weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral sinners sacrifice bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral sinners sacrifice (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-specimen-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_specimen_normal","entity_name":"Neutral specimen normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral specimen normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral specimen normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-specimen-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_specimen_normal","entity_name":"Neutral specimen normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral specimen normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral specimen normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-specimen-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_specimen_strong","entity_name":"Neutral specimen strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral specimen strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral specimen strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-specimen-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_specimen_weak","entity_name":"Neutral specimen weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral specimen weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral specimen weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-street-trash-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_street_trash_normal","entity_name":"Neutral street trash normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral street trash normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral street trash normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-street-trash-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_street_trash_normal","entity_name":"Neutral street trash normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral street trash normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral street trash normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-street-trash-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_street_trash_strong","entity_name":"Neutral street trash strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral street trash strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral street trash strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-street-trash-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_street_trash_weak","entity_name":"Neutral street trash weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral street trash weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral street trash weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-theater-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_theater_normal","entity_name":"Neutral theater normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral theater normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral theater normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-theater-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_theater_normal","entity_name":"Neutral theater normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral theater normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral theater normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-theater-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_theater_strong","entity_name":"Neutral theater strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral theater strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral theater strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-theater-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_theater_weak","entity_name":"Neutral theater weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral theater weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral theater weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral trooper normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral trooper normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral trooper normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral trooper normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral trooper strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral trooper strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral trooper weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral trooper weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-underground-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_underground_normal","entity_name":"Neutral underground normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","ai_label":"Neutral underground normal gold bounty","raw_label":true,"kind":"changed","layer":"mechanic","old":71,"new":85,"unit":"","trend":"up","notes":"unmatched","text":"Neutral underground normal (NPC): Gold reward 71 to 85"},
+ {"id":"neutral-underground-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_underground_normal","entity_name":"Neutral underground normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral underground normal bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral underground normal (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-underground-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_underground_strong","entity_name":"Neutral underground strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral underground strong bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral underground strong (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"neutral-underground-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_underground_weak","entity_name":"Neutral underground weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Neutral underground weak bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Neutral underground weak (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"npc-neutral-sinners-sacrifice-hideout-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-npc_neutral_sinners_sacrifice_hideout","entity_name":"Npc neutral sinners sacrifice hideout (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","ai_label":"Sinners sacrifice hideout bounty growth per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":1.08,"new":1.5,"unit":"","trend":"up","notes":"unmatched","text":"Npc neutral sinners sacrifice hideout (NPC): Gold reward bonus percent per minute 1.08 to 1.5"},
+ {"id":"npc-super-neutral-npc-m-fllowhealthsoundhealthfractionleading","group":"general","entity":"npc_units-npc_super_neutral","entity_name":"Npc super neutral (NPC)","section":"base","section_name":"","stat":"struct:m_flLowHealthSoundHealthFractionLeading","label":"Low health sound health fraction leading","raw_label":true,"kind":"changed","layer":"internal","new":0.6,"unit":"","text":"Npc super neutral (NPC): Low health sound health fraction leading none to 0.6"},
+ {"id":"npc-super-neutral-npc-m-fllowhealthsoundhealthfractiontrailing","group":"general","entity":"npc_units-npc_super_neutral","entity_name":"Npc super neutral (NPC)","section":"base","section_name":"","stat":"struct:m_flLowHealthSoundHealthFractionTrailing","label":"Low health sound health fraction trailing","raw_label":true,"kind":"changed","layer":"internal","new":0.1,"unit":"","text":"Npc super neutral (NPC): Low health sound health fraction trailing none to 0.1"},
+ {"id":"opera-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Opera base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Opera (in development): Starting stats: E max health 715 to 740"},
+ {"id":"raven-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","ai_label":"Raven base health (in development)","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Raven (in development): Starting stats: E max health 715 to 740"},
+ {"id":"rutger-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Rutger (in development): Starting stats: E max health 715 to 740"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Shield Guy (in development): Starting stats: E max health 715 to 740"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Skyrunner (in development): Starting stats: E max health 715 to 740"},
+ {"id":"swan-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Swan (in development): Starting stats: E max health 715 to 740"},
+ {"id":"the-boss-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"The Boss (in development): Starting stats: E max health 715 to 740"},
+ {"id":"thumper-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Thumper (in development): Starting stats: E max health 715 to 740"},
+ {"id":"trapper-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Trapper (in development): Starting stats: E max health 715 to 740"},
+ {"id":"vandal-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Vandal (in development): Starting stats: E max health 715 to 740"},
+ {"id":"wrecker-in-development-m-mapstartingstats-emaxhealth","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EMaxHealth","label":"Starting stats: E max health","raw_label":true,"kind":"changed","layer":"mechanic","old":715,"new":740,"unit":"","trend":"up","notes":"unmatched","text":"Wrecker (in development): Starting stats: E max health 715 to 740"}
  ]
 }

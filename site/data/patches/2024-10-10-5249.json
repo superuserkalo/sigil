@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-10-5249",
  "build": 5249,
  "previous_build": 5247,
@@ -11,21 +11,132 @@
   "previous_commit": "5b54eece5c41b378d015bc4406790e43553bf63a",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5b54eece5c41...a97235e1ff2f"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_hornet"
+  ],
+  "nerfed": [
+   "hero_haze"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 6,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 0,
+  "values": 1,
+  "mechanic": 2,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8af02e40cf50de4719bd308a4b6f5be3c6318d472bf4338993104248099b24b2",
+  "generated": "2026-12-11T04:34:57Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "65311cf1b04d56147700d5830fb12a117187e8855796120c378c8bbc18e916ea",
+  "generated": "2026-12-11T04:35:00Z",
+  "headline": "Haze loses all bullet evasion from Bullet Dance; Vindicta's Flight gets much tighter air control",
+  "summary": "This update is small and touches two heroes. Haze's Bullet Dance loses all of its bullet evasion, which removes a key survival tool during her ultimate window. Vindicta's Flight gets far more air acceleration and extra air drag, so she can change direction faster and stop with less drift.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "unknown",
+    "why": "Bullet Evasion drops from 25% to 0%, so Bullet Dance no longer protects her from incoming bullets while active."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Air acceleration rises from 0.5 to 2.5 and air drag from 1 to 1.5, giving much more control and less overshoot while flying."
+   }
+  ],
+  "tokens": {
+   "input": 768,
+   "output": 816
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_haze",
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"haze-bullet-dance-evasionpercent","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:EvasionPercent","label":"Bullet Evasion","kind":"changed","old":25,"new":0,"unit":"%","notes":"no_notes","text":"Haze, Bullet Dance: Bullet Evasion 25% to 0%"}
+ {"id":"haze-bullet-dance-evasionpercent","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"prop:EvasionPercent","label":"Bullet Evasion","kind":"changed","layer":"value","old":25,"new":0,"unit":"%","notes":"no_notes","text":"Haze, Bullet Dance: Bullet Evasion 25% to 0%"},
+ {"id":"haze-bullet-dance-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilitypropertie","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[1]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"EvasionPercent","new":"WeaponDamageBonus","unit":"","text":"Haze, Bullet Dance: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 2: Important property EvasionPercent to WeaponDamageBonus"},
+ {"id":"haze-bullet-dance-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=EvasionPercent]","label":"Ability tooltip details: Ability info sections 1: Basic properties: EvasionPercent","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Haze, Bullet Dance: Ability tooltip details: Ability info sections 1: Basic properties: EvasionPercent"},
+ {"id":"haze-bullet-dance-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties-2","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=WeaponDamageBonus]","label":"Ability tooltip details: Ability info sections 1: Basic properties: WeaponDamageBonus","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Haze, Bullet Dance: Ability tooltip details: Ability info sections 1: Basic properties: WeaponDamageBonus"},
+ {"id":"vindicta-flight-m-flairacceleration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_flAirAcceleration","label":"Air acceleration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":2.5,"unit":"","notes":"no_notes","text":"Vindicta, Flight: Air acceleration 0.5 to 2.5","ai_label":"Vindicta Flight air acceleration"},
+ {"id":"vindicta-flight-m-flairdrag","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"struct:m_flAirDrag","label":"Air drag","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":1.5,"unit":"","notes":"no_notes","text":"Vindicta, Flight: Air drag 1 to 1.5","ai_label":"Vindicta Flight air drag"}
  ]
 }

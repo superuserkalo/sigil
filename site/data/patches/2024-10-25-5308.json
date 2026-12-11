@@ -1,0 +1,89 @@
+{
+ "schema": 2,
+ "id": "2024-10-25-5308",
+ "build": 5308,
+ "previous_build": 5307,
+ "date": "2024-10-25",
+ "time": "2024-10-25T22:40:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6b5558a6793df190502c8577908bb9c5f5831e55",
+  "previous_commit": "4a85698e709731a3ac120e9d967300549cd0ceb3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4a85698e7097...6b5558a6793d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  },
+  "fathom_scalding_spray": {
+   "name": "Scalding Spray",
+   "slot": 1
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f49f3768b077de2e2174e9ab7fb8698825f39c7d2d99d80335fc979296220a90",
+  "generated": "2026-12-11T04:34:44Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"vindicta-assassinate-m-scopefov-1","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_ScopeFoV/[1]","label":"Scope fo v 2","raw_label":true,"kind":"changed","layer":"mechanic","old":10,"unit":"","notes":"no_notes","text":"Vindicta, Assassinate: Scope fo v 2 10 to none","ai_label":"Vindicta Assassinate scope field of view, second value (removed)"},
+ {"id":"vindicta-assassinate-m-hudpanel-m-vecbuttonhints","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_HUDPanel/m_vecButtonHints","label":"Hud panel: Button hints","raw_label":true,"kind":"changed","layer":"internal","old":"list of 1","unit":"","text":"Vindicta, Assassinate: Hud panel: Button hints list of 1 to none"},
+ {"id":"heroes-in-development-scalding-spray-m-auramodifier-m-buffmodifier-m-strparticleeffect","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_scalding_spray","section_name":"Scalding Spray","stat":"struct:m_AuraModifier/m_BuffModifier/m_strParticleEffect","label":"Aura modifier: Buff modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/lash/lash_pull_weapon_buff.vpcf","new":"resource_name:particles/abilities/fathom/fathom_scalding_spray_weapon_buff.vpcf","unit":"","text":"Heroes in development: Aura modifier: Buff modifier: Particle effect resource_name:particles/abilities/lash/lash_pull_weapon_buff.vpcf to resource_name:particles/abilities/fathom/fathom_scalding_spray_weapon_buff.vpcf"},
+ {"id":"heroes-in-development-scalding-spray-m-auramodifier-m-modifierprovidedbyaura-m-drainpartic","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"fathom_scalding_spray","section_name":"Scalding Spray","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_DrainParticle","label":"Aura modifier: M modifier provided by aura: Drain particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/abrams/abrams_siphon_life_debuff.vpcf","new":"resource_name:","unit":"","text":"Heroes in development: Aura modifier: M modifier provided by aura: Drain particle resource_name:particles/abilities/abrams/abrams_siphon_life_debuff.vpcf to resource_name:"}
+ ]
+}

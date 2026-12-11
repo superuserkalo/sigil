@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-30-6827",
  "build": 6827,
  "previous_build": 6826,
@@ -11,8 +11,36 @@
   "previous_commit": "fd21313e755aaac0a1625e0851b8d5c3f03ff46d",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fd21313e755a...319b4b8a190e"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_health_nova": {
+   "name": "Healing Nova",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "healing-nova",
+   "icon": "/img/items/upgrade_health_nova.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"healing-nova-totalhealthregen","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:TotalHealthRegen","label":"Total HP Regen spirit scaling","kind":"changed","old":1.2,"new":1.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Healing Nova: Total HP Regen spirit scaling 1.2 to 1.1"}
+ {"id":"healing-nova-totalhealthregen","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:TotalHealthRegen","label":"Total HP Regen spirit scaling","kind":"changed","layer":"value","old":1.2,"new":1.1,"unit":"","direction":"nerf","notes":"no_notes","text":"Healing Nova: Total HP Regen spirit scaling 1.2 to 1.1"}
  ]
 }

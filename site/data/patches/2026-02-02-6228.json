@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-02-6228",
  "build": 6228,
  "previous_build": 6226,
@@ -11,42 +11,273 @@
   "previous_commit": "248a2a50e1ca30f92cf8bae5cb245d9efc162a8c",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/248a2a50e1ca...cfcffb488467"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bebop",
+   "hero_familiar"
+  ],
+  "nerfed": [
+   "hero_necro",
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_ability01": {
+   "name": "Naptime",
+   "hero": "hero_familiar",
+   "slot": 4,
+   "icon": "/img/abilities/ability_familiar_ability01.webp"
+  },
+  "ability_familiar_ability02": {
+   "name": "Pillow Toss",
+   "hero": "hero_familiar",
+   "slot": 1,
+   "icon": "/img/abilities/ability_familiar_ability02.webp"
+  },
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  },
+  "ability_familiar_helpinghands": {
+   "name": "Lil Helpers",
+   "hero": "hero_familiar",
+   "slot": 3,
+   "icon": "/img/abilities/ability_familiar_helpinghands.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_necro_hauntingskull": {
+   "name": "Jar of Dead",
+   "hero": "hero_necro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_necro_hauntingskull.webp"
+  },
+  "ability_werewolf_netshot": {
+   "name": "Entangling Bola",
+   "hero": "hero_werewolf",
+   "slot": 3,
+   "icon": "/img/abilities/ability_werewolf_netshot.webp"
+  },
+  "citadel_ability_nikuman": {
+   "name": "Rejuvenating Aurora",
+   "hero": "hero_dynamo",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_nikuman.webp"
+  },
+  "citadel_ability_self_vacuum": {
+   "name": "Singularity",
+   "hero": "hero_dynamo",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_self_vacuum.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_ability_void_sphere": {
+   "name": "Quantum Entanglement",
+   "hero": "hero_dynamo",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_void_sphere.webp"
+  }
+ },
  "counts": {
-  "changes": 22,
+  "changes": 38,
   "buffs": 6,
   "nerfs": 11,
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 4,
-  "items": 0
+  "heroes": 6,
+  "items": 0,
+  "values": 22,
+  "mechanic": 10,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7da5219453c8b7cfb28121775de51d0ed70f8b5bd499589c4bae07e40795672d",
+  "generated": "2026-12-11T04:32:32Z",
+  "count": 10
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "fc11caf00db4d517c05be96c2427c620bd9869d92abf26365ce810be1b67b2e6",
+  "generated": "2026-12-11T04:38:07Z",
+  "headline": "Rem and Bebop get buffs, Shiv takes a broad nerf, and Graves's Jar of Dead loses damage",
+  "summary": "Rem gets the clearest buffs, with stronger pets, a shorter Naptime cooldown, more Pillow Toss reduction and a larger Tag Along. Shiv's Serrated Knives lose damage across bleed and impact, and his health per boon drops. Bebop's Sticky Bomb trades lower spirit scaling for a bigger upgrade 3 fire rate bonus and longer slow, and Graves's Jar of Dead hits for less, though it kills faster.",
+  "game_wide": "No game-wide changes are listed in this update, so every change is hero-specific.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Jar of Dead damage falls from 20 to 16 with spirit scaling 0.3 to 0.25, partly offset by a faster kill time of 0.25 to 0.2."
+   },
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Pet speed, Naptime cooldown, Pillow Toss reduction and Tag Along all rise together, so most of his kit gets stronger at once."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 2175,
+   "output": 1377
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_familiar"
+  ],
+  "nerfed": [
+   "hero_necro",
+   "hero_shiv"
+  ],
+  "adjusted": [
+   "hero_bebop"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","old":0.0025,"new":0.002,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.0025 to 0.002"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","old":0.015,"new":0.012,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.015 to 0.012"},
- {"id":"bebop-sticky-bomb-3-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"kind":"changed","new":20,"unit":"%","notes":"no_notes","text":"Bebop, Sticky Bomb: Fire Rate (upgrade 3) none to 20%"},
- {"id":"bebop-sticky-bomb-3-movementspeedbonusduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:MovementSpeedBonusDuration","label":"Move Speed Duration","tier":3,"kind":"changed","old":3,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb: Move Speed Duration (upgrade 3) 3s to 5s"},
- {"id":"graves-borrowed-decree-3-currenthealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:CurrentHealthDamagePercentage","label":"Current Health as Damage","tier":3,"kind":"changed","new":5,"unit":"%","notes":"no_notes","text":"Graves, Borrowed Decree: Current Health as Damage (upgrade 3) none to 5%"},
- {"id":"graves-borrowed-decree-3-maxhealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:MaxHealthDamagePercentage","label":"Max health damage percentage","tier":3,"kind":"changed","old":5,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Max health damage percentage (upgrade 3) 5 to none"},
- {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","old":20,"new":16,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Damage 20 to 16"},
- {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.3,"new":0.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Damage spirit scaling 0.3 to 0.25"},
- {"id":"graves-jar-of-dead-killtime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:KillTime","label":"Kill time","kind":"changed","old":0.25,"new":0.2,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Kill time 0.25 to 0.2"},
- {"id":"rem-naptime-3-abilitycooldown","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-40,"new":-55,"unit":"s","direction":"buff","notes":"no_notes","text":"Rem, Naptime: Cooldown (upgrade 3) -40s to -55s"},
- {"id":"rem-pillow-toss-cdreduceonpillowhit","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"prop:CDReduceOnPillowHit","label":"CD reduce on pillow hit","kind":"changed","old":4,"new":5,"unit":"s","notes":"no_notes","text":"Rem, Pillow Toss: CD reduce on pillow hit 4s to 5s"},
- {"id":"rem-tag-along-2-bonusbarrieramppercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusBarrierAmpPercent","label":"Barrier Effectiveness","tier":2,"kind":"changed","old":20,"new":25,"unit":"%","direction":"buff","notes":"no_notes","text":"Rem, Tag Along: Barrier Effectiveness (upgrade 2) 20% to 25%"},
- {"id":"rem-tag-along-2-bonusitemdurationpercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusItemDurationPercent","label":"Bonus item duration percent","tier":2,"kind":"changed","old":20,"new":25,"unit":"%","direction":"buff","notes":"no_notes","text":"Rem, Tag Along: Bonus item duration percent (upgrade 2) 20% to 25%"},
- {"id":"rem-tag-along-2-bonusitemrangepercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusItemRangePercent","label":"Bonus item range percent","tier":2,"kind":"changed","old":20,"new":25,"unit":"","direction":"buff","notes":"no_notes","text":"Rem, Tag Along: Bonus item range percent (upgrade 2) 20 to 25"},
- {"id":"rem-lil-helpers-2-bonusmovespeed","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"upgrade:2:BonusMoveSpeed","label":"Move Speed","tier":2,"kind":"changed","old":1,"new":1.5,"unit":"m","direction":"buff","notes":"no_notes","text":"Rem, Lil Helpers: Move Speed (upgrade 2) 1m to 1.5m"},
- {"id":"shiv-modifier-value-base-health-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":48,"new":45,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv: Health per boon 48 to 45"},
- {"id":"shiv-serrated-knives-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:BleedDPSPerStack","label":"Bleed DPS Per Knife","kind":"changed","old":4.6,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife 4.6 to 4"},
- {"id":"shiv-serrated-knives-bleeddpsperstack-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:BleedDPSPerStack","label":"Bleed DPS Per Knife spirit scaling","kind":"changed","old":0.1488,"new":0.13,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling 0.1488 to 0.13"},
- {"id":"shiv-serrated-knives-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","old":32,"new":28,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Impact Damage 32 to 28"},
- {"id":"shiv-serrated-knives-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","old":0.25,"new":0.22,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Impact Damage spirit scaling 0.25 to 0.22"},
- {"id":"shiv-serrated-knives-3-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack","label":"Bleed DPS Per Knife","tier":3,"kind":"changed","old":6.3,"new":5.5,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife (upgrade 3) 6.3 to 5.5"},
- {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Impact Damage","tier":3,"kind":"changed","old":36,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Impact Damage (upgrade 3) 36 to 30"}
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerHit","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","old":0.0025,"new":0.002,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.0025 to 0.002"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"scale:BonusDamagePctPerPlayerKilled","label":"Sticky Bomb Damage spirit scaling","kind":"changed","layer":"value","old":0.015,"new":0.012,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Sticky Bomb Damage spirit scaling 0.015 to 0.012"},
+ {"id":"bebop-sticky-bomb-3-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":20,"new_display":"+20%","unit":"%","notes":"no_notes","text":"Bebop, Sticky Bomb T3 upgrade now changes Fire Rate by +20%"},
+ {"id":"bebop-sticky-bomb-3-movementspeedbonusduration","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"upgrade:3:MovementSpeedBonusDuration","label":"Move Speed Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":5,"old_display":"+3s","new_display":"+5s","unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Sticky Bomb T3 upgrade: +3s Move Speed Duration to +5s Move Speed Duration"},
+ {"id":"bebop-sticky-bomb-m-nabilitytargettypes","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_TROOPER_FRIENDLY | CITADEL_UNIT_TARGET_HERO_FRIENDLY","new":"CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_TROOPER_FRIENDLY | CITADEL_UNIT_TARGET_HERO_FRIENDLY | CITADEL_UNIT_TARGET_MINION_FRIENDLY","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_TROOPER_FRIENDLY | CITADEL_UNIT_TARGET_HERO_FRIENDLY to CITADEL_UNIT_TARGET_ALL_ENEMY | CITADEL_UNIT_TARGET_TROOPER_FRIENDLY | CITADEL_UNIT_TARGET_HERO_FRIENDLY | CITADEL_UNIT_TARGET_MINION_FRIENDLY","ai_label":"Sticky Bomb valid target types"},
+ {"id":"bebop-sticky-bomb-m-vecabilityupgrades-2-m-vecpropertyupgrades-bonusfirerate","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BonusFireRate]","label":"Ability upgrades 3: Property upgrades: bonus fire rate","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 20, property name BonusFireRate","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Ability upgrades 3: Property upgrades: bonus fire rate none to bonus 20, property name BonusFireRate","ai_label":"Sticky Bomb level 3 bonus fire rate upgrade"},
+ {"id":"bebop-sticky-bomb-m-selfbuffmodifier-m-vecautoregistermodifiervaluefromabilitypropertyname","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_SelfBuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusFireRate]","label":"Self buff modifier: Auto register modifier value from ability property name: BonusFireRate","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Self buff modifier: Auto register modifier value from ability property name: BonusFireRate","ai_label":"Sticky Bomb self buff: linked fire rate modifier"},
+ {"id":"dynamo-rejuvenating-aurora-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_nikuman","section_name":"Rejuvenating Aurora","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/citadel_ability_nikuman.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss","unit":"","text":"Dynamo, Rejuvenating Aurora: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/citadel_ability_nikuman.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss"},
+ {"id":"dynamo-singularity-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/citadel_ability_self_vacuum.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss","unit":"","text":"Dynamo, Singularity: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/citadel_ability_self_vacuum.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss"},
+ {"id":"dynamo-singularity-m-hudsharedstyle","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/citadel_ability_self_vacuum.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss","unit":"","text":"Dynamo, Singularity: Hud shared style resource_name:panorama/styles/ability_hud_elements/citadel_ability_self_vacuum.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss"},
+ {"id":"dynamo-quantum-entanglement-m-bubblemodifier-m-strsmalliconcssclass","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_void_sphere","section_name":"Quantum Entanglement","stat":"struct:m_BubbleModifier/m_strSmallIconCssClass","label":"Bubble modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"dynamo2","unit":"","text":"Dynamo, Quantum Entanglement: Bubble modifier: Small icon css class none to dynamo2"},
+ {"id":"graves-borrowed-decree-3-currenthealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:CurrentHealthDamagePercentage","label":"Current Health as Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":5,"new_display":"+5%","unit":"%","notes":"no_notes","text":"Graves, Borrowed Decree T3 upgrade now changes Current Health as Damage by +5%"},
+ {"id":"graves-borrowed-decree-3-maxhealthdamagepercentage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"upgrade:3:MaxHealthDamagePercentage","label":"Max health damage percentage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"old_display":"+5","unit":"","notes":"no_notes","text":"Graves, Borrowed Decree T3 upgrade no longer changes Max health damage percentage (was +5)"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-2-m-vecpropertyupgrades-currenthealthdamageper","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=CurrentHealthDamagePercentage]","label":"Ability upgrades 3: Property upgrades: current health damage percentage","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 5, property name CurrentHealthDamagePercentage, street brawl bonus 3.5","unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability upgrades 3: Property upgrades: current health damage percentage none to bonus 5, property name CurrentHealthDamagePercentage, street brawl bonus 3.5","ai_label":"Borrowed Decree level 3 current health damage upgrade"},
+ {"id":"graves-borrowed-decree-m-vecabilityupgrades-2-m-vecpropertyupgrades-maxhealthdamagepercent","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=MaxHealthDamagePercentage]","label":"Ability upgrades 3: Property upgrades: max health damage percentage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 5, property name MaxHealthDamagePercentage, street brawl bonus 3.5","unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability upgrades 3: Property upgrades: max health damage percentage bonus 5, property name MaxHealthDamagePercentage, street brawl bonus 3.5 to none","ai_label":"Borrowed Decree level 3 max health damage upgrade (removed)"},
+ {"id":"graves-jar-of-dead-damage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":20,"new":16,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Damage 20 to 16"},
+ {"id":"graves-jar-of-dead-damage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.3,"new":0.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Graves, Jar of Dead: Damage spirit scaling 0.3 to 0.25"},
+ {"id":"graves-jar-of-dead-killtime","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"prop:KillTime","label":"Kill time","kind":"changed","layer":"value","old":0.25,"new":0.2,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Kill time 0.25 to 0.2"},
+ {"id":"graves-jar-of-dead-m-flcurlnoisemaxfrequency","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flCurlNoiseMaxFrequency","label":"Curl noise max frequency","raw_label":true,"kind":"changed","layer":"mechanic","old":0.01,"new":0.005,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Curl noise max frequency 0.01 to 0.005","ai_label":"Jar of Dead curl noise max frequency"},
+ {"id":"graves-jar-of-dead-m-flcurlnoiseminfrequency","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flCurlNoiseMinFrequency","label":"Curl noise min frequency","raw_label":true,"kind":"changed","layer":"mechanic","old":0.005,"new":0.0025,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Curl noise min frequency 0.005 to 0.0025","ai_label":"Jar of Dead curl noise min frequency"},
+ {"id":"graves-jar-of-dead-m-fltargethitrecoilrandomness","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flTargetHitRecoilRandomness","label":"Target hit recoil randomness","raw_label":true,"kind":"changed","layer":"mechanic","new":0.25,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target hit recoil randomness none to 0.25","ai_label":"Jar of Dead target hit recoil randomness"},
+ {"id":"graves-jar-of-dead-m-fltargethitrecoilratio","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flTargetHitRecoilRatio","label":"Target hit recoil ratio","raw_label":true,"kind":"changed","layer":"mechanic","old":0.15,"new":0.05,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target hit recoil ratio 0.15 to 0.05","ai_label":"Jar of Dead target hit recoil ratio"},
+ {"id":"graves-jar-of-dead-m-fltargethitupvelocity","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_hauntingskull","section_name":"Jar of Dead","stat":"struct:m_flTargetHitUpVelocity","label":"Target hit up velocity","raw_label":true,"kind":"changed","layer":"mechanic","old":80,"new":40,"unit":"","notes":"no_notes","text":"Graves, Jar of Dead: Target hit up velocity 80 to 40","ai_label":"Jar of Dead target hit upward velocity"},
+ {"id":"rem-naptime-3-abilitycooldown","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability01","section_name":"Naptime","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-40,"new":-55,"old_display":"-40s","new_display":"-55s","unit":"s","direction":"buff","notes":"no_notes","text":"Rem, Naptime T3 upgrade: -40s Cooldown to -55s Cooldown"},
+ {"id":"rem-pillow-toss-cdreduceonpillowhit","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_ability02","section_name":"Pillow Toss","stat":"prop:CDReduceOnPillowHit","label":"CD reduce on pillow hit","kind":"changed","layer":"value","old":4,"new":5,"unit":"s","notes":"no_notes","text":"Rem, Pillow Toss: CD reduce on pillow hit 4s to 5s"},
+ {"id":"rem-tag-along-2-bonusbarrieramppercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusBarrierAmpPercent","label":"Barrier Effectiveness","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":25,"old_display":"+20%","new_display":"+25%","unit":"%","direction":"buff","notes":"no_notes","text":"Rem, Tag Along T2 upgrade: +20% Barrier Effectiveness to +25% Barrier Effectiveness"},
+ {"id":"rem-tag-along-2-bonusitemdurationpercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusItemDurationPercent","label":"Bonus item duration percent","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":25,"old_display":"+20%","new_display":"+25%","unit":"%","direction":"buff","notes":"no_notes","text":"Rem, Tag Along T2 upgrade: +20% Bonus item duration percent to +25% Bonus item duration percent"},
+ {"id":"rem-tag-along-2-bonusitemrangepercent","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"upgrade:2:BonusItemRangePercent","label":"Bonus item range percent","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":25,"old_display":"+20","new_display":"+25","unit":"","direction":"buff","notes":"no_notes","text":"Rem, Tag Along T2 upgrade: +20 Bonus item range percent to +25 Bonus item range percent"},
+ {"id":"rem-lil-helpers-2-bonusmovespeed","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"upgrade:2:BonusMoveSpeed","label":"Move Speed","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"new":1.5,"old_display":"+1m","new_display":"+1.5m","unit":"m","direction":"buff","notes":"no_notes","text":"Rem, Lil Helpers T2 upgrade: +1m Move Speed to +1.5m Move Speed"},
+ {"id":"shiv-modifier-value-base-health-from-level","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":48,"new":45,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv: Health per boon 48 to 45"},
+ {"id":"shiv-serrated-knives-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:BleedDPSPerStack","label":"Bleed DPS Per Knife","kind":"changed","layer":"value","old":4.6,"new":4,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife 4.6 to 4"},
+ {"id":"shiv-serrated-knives-bleeddpsperstack-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:BleedDPSPerStack","label":"Bleed DPS Per Knife spirit scaling","kind":"changed","layer":"value","old":0.1488,"new":0.13,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife spirit scaling 0.1488 to 0.13"},
+ {"id":"shiv-serrated-knives-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"prop:ImpactDamage","label":"Impact Damage","kind":"changed","layer":"value","old":32,"new":28,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Impact Damage 32 to 28"},
+ {"id":"shiv-serrated-knives-impactdamage-2","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"scale:ImpactDamage","label":"Impact Damage spirit scaling","kind":"changed","layer":"value","old":0.25,"new":0.22,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives: Impact Damage spirit scaling 0.25 to 0.22"},
+ {"id":"shiv-serrated-knives-3-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack","label":"Bleed DPS Per Knife","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6.3,"new":5.5,"old_display":"+6.3","new_display":"+5.5","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives T3 upgrade: +6.3 Bleed DPS Per Knife to +5.5 Bleed DPS Per Knife"},
+ {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Impact Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":36,"new":30,"old_display":"+36","new_display":"+30","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Serrated Knives T3 upgrade: +36 Impact Damage to +30 Impact Damage"},
+ {"id":"silver-entangling-bola-m-debuffmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"struct:m_DebuffModifier/m_sAmbientLoopingSound","label":"Debuff modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Werewolf.Netshot.Debuff.Lp","unit":"","text":"Silver, Entangling Bola: Debuff modifier: Ambient looping sound none to soundevent:Werewolf.Netshot.Debuff.Lp"},
+ {"id":"silver-entangling-bola-m-debuffmodifier-m-sexpiredsound","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"ability_werewolf_netshot","section_name":"Entangling Bola","stat":"struct:m_DebuffModifier/m_sExpiredSound","label":"Debuff modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Werewolf.Netshot.Debuff.Expire","unit":"","text":"Silver, Entangling Bola: Debuff modifier: Expired sound none to soundevent:Werewolf.Netshot.Debuff.Expire"}
  ]
 }

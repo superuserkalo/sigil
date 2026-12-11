@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-10-5250",
  "build": 5250,
  "previous_build": 5249,
@@ -11,10 +11,53 @@
   "previous_commit": "a97235e1ff2f85ae9a714f332dee9329175f3d8a",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a97235e1ff2f...db55e4322747"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_viscous"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "upgrade_ammo_scavenger": {
+   "name": "Ammo Scavenger",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "ammo-scavenger",
+   "icon": "/img/items/upgrade_ammo_scavenger.webp"
+  }
+ },
+ "abilities": {
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +66,47 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "798b79fefe6794a297de671999342eb01d1bced0a67d557ce264db1d6ff82ff9",
+  "generated": "2026-12-11T04:34:58Z",
+  "headline": "Viscous gets a longer Goo Ball stun, 0.5s to 0.7s, in a single-hero update",
+  "summary": "This update changes one hero, Viscous, and only one number: Goo Ball's stun goes from 0.5s to 0.7s. Viscous is the only hero affected, and no other heroes or systems were changed.",
+  "game_wide": "No game-wide changes were included in this update.",
+  "heroes": [
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Goo Ball stun rises from 0.5s to 0.7s (+40%), giving Viscous a longer lockdown window to set up follow-up damage and secure kills."
+   }
+  ],
+  "tokens": {
+   "input": 697,
+   "output": 529
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_viscous"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"viscous-goo-ball-stunduration","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","old":0.5,"new":0.7,"unit":"s","direction":"buff","notes":"no_notes","text":"Viscous, Goo Ball: Stun Duration 0.5s to 0.7s"}
+ {"id":"viscous-goo-ball-stunduration","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","layer":"value","old":0.5,"new":0.7,"unit":"s","direction":"buff","notes":"no_notes","text":"Viscous, Goo Ball: Stun Duration 0.5s to 0.7s"},
+ {"id":"ammo-scavenger-m-ammosound","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_AmmoSound","label":"Ammo sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Tech.AmmoScavenger.Proc_Ammo","unit":"","text":"Ammo Scavenger: Ammo sound none to soundevent:Mods.Tech.AmmoScavenger.Proc_Ammo"},
+ {"id":"ammo-scavenger-m-stacksound","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"struct:m_StackSound","label":"Stack sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Tech.AmmoScavenger.Proc","new":"soundevent:Mods.Tech.AmmoScavenger.Proc_Spirit","unit":"","text":"Ammo Scavenger: Stack sound soundevent:Mods.Tech.AmmoScavenger.Proc to soundevent:Mods.Tech.AmmoScavenger.Proc_Spirit"}
  ]
 }

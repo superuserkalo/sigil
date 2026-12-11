@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-25-5835",
  "build": 5835,
  "previous_build": 5831,
@@ -11,21 +11,92 @@
   "previous_commit": "f7eb08443153f1e6a4a9838765db3af8fe90a9f4",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f7eb08443153...e58749f7b4d5"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_aoemagic": {
+   "name": "Captivating Read",
+   "hero": "hero_bookworm",
+   "slot": 3,
+   "icon": "/img/abilities/ability_bookworm_aoemagic.webp"
+  },
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 15,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 7,
+  "internal": 8,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "43bcd70ea93fcc273682ccfab05c5ba9ef1575b60695efc2b5abd3947509debc",
+  "generated": "2026-12-11T04:33:23Z",
+  "count": 6
  },
  "changes": [
- {"id":"paige-conjure-dragon-m-abilitybehaviorsbits-citadel-ability-behavior-projectile-pass-throu","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_PROJECTILE_PASS_THROUGH_WORLD","label":"Behaviour flag: projectile pass through world","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Paige, Conjure Dragon: Behaviour flag: projectile pass through world on to off"}
+ {"id":"paige-captivating-read-m-flsearchdowndistance","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"struct:m_flSearchDownDistance","label":"Search down distance","raw_label":true,"kind":"changed","layer":"internal","new":2000,"unit":"","text":"Paige, Captivating Read: Search down distance none to 2000"},
+ {"id":"paige-captivating-read-m-flsearchupdistance","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"struct:m_flSearchUpDistance","label":"Search up distance","raw_label":true,"kind":"changed","layer":"internal","new":100,"unit":"","text":"Paige, Captivating Read: Search up distance none to 100"},
+ {"id":"paige-conjure-dragon-m-abilitybehaviorsbits-citadel-ability-behavior-projectile-pass-throu","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_PROJECTILE_PASS_THROUGH_WORLD","label":"Behaviour flag: projectile pass through world","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Paige, Conjure Dragon: Behaviour flag: projectile pass through world on to off"},
+ {"id":"paige-conjure-dragon-flforwardtraceradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flForwardTraceRadius","label":"Forward trace radius","raw_label":true,"kind":"changed","layer":"mechanic","new":15,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Forward trace radius none to 15"},
+ {"id":"paige-conjure-dragon-m-projectileinfo-m-flphysicsradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_projectileInfo/m_flPhysicsRadius","label":"M projectile info: Physics radius","raw_label":true,"kind":"changed","layer":"mechanic","new":1.5,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: M projectile info: Physics radius none to 1.5","ai_label":"Ability M projectile physics radius"},
+ {"id":"paige-conjure-dragon-m-projectileinfo-m-fltriggerradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_projectileInfo/m_flTriggerRadius","label":"M projectile info: Trigger radius","raw_label":true,"kind":"changed","layer":"mechanic","new":1.5,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: M projectile info: Trigger radius none to 1.5","ai_label":"Ability M projectile trigger radius"},
+ {"id":"paige-conjure-dragon-flspawnverticaloffset","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flSpawnVerticalOffset","label":"Spawn vertical offset","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":20,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Spawn vertical offset 0 to 20","ai_label":"Dragon spawn vertical offset"},
+ {"id":"paige-conjure-dragon-fltrackingdegreespersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flTrackingDegreesPerSecond","label":"Tracking degrees per second","raw_label":true,"kind":"changed","layer":"mechanic","old":150,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Tracking degrees per second 150 to none","ai_label":"Dragon tracking turn rate (removed)"},
+ {"id":"paige-conjure-dragon-fltrackingspringconstant","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flTrackingSpringConstant","label":"Tracking spring constant","raw_label":true,"kind":"changed","layer":"mechanic","old":3,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Tracking spring constant 3 to none","ai_label":"Dragon tracking spring constant (removed)"},
+ {"id":"paige-conjure-dragon-m-mapabilityproperties-groundflameduration-m-strloctokenoverride","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_mapAbilityProperties/GroundFlameDuration/m_strLocTokenOverride","label":"Ability properties: Ground flame duration: Loc token override","raw_label":true,"kind":"changed","layer":"internal","old":"DebuffDuration","unit":"","text":"Paige, Conjure Dragon: Ability properties: Ground flame duration: Loc token override DebuffDuration to none"},
+ {"id":"paige-conjure-dragon-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperti","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=DragonTravelRange]","label":"Ability tooltip details: Ability info sections 1: Basic properties: DragonTravelRange","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Paige, Conjure Dragon: Ability tooltip details: Ability info sections 1: Basic properties: DragonTravelRange"},
+ {"id":"paige-conjure-dragon-m-abilitytooltipdetails-m-vecadditionalheaderproperties-dragontravelr","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_AbilityTooltipDetails/m_vecAdditionalHeaderProperties/[=DragonTravelRange]","label":"Ability tooltip details: Additional header properties: DragonTravelRange","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Paige, Conjure Dragon: Ability tooltip details: Additional header properties: DragonTravelRange"},
+ {"id":"paige-conjure-dragon-fldottochangeforwarddirectionbasedonimpactnormal","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flDotToChangeForwardDirectionBasedOnImpactNormal","label":"Dot to change forward direction based on impact normal","raw_label":true,"kind":"changed","layer":"internal","new":0.5,"unit":"","text":"Paige, Conjure Dragon: Dot to change forward direction based on impact normal none to 0.5"},
+ {"id":"paige-conjure-dragon-flnavmeshsearchrange","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flNavMeshSearchRange","label":"Nav mesh search range","raw_label":true,"kind":"changed","layer":"internal","old":100,"unit":"","text":"Paige, Conjure Dragon: Nav mesh search range 100 to none"},
+ {"id":"paige-conjure-dragon-bshouldchangeforwarddirectionbasedonimpactnormal","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:bShouldChangeForwardDirectionBasedOnImpactNormal","label":"Should change forward direction based on impact normal","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Paige, Conjure Dragon: Should change forward direction based on impact normal none to yes"}
  ]
 }

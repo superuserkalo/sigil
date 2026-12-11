@@ -1,0 +1,59 @@
+{
+ "schema": 2,
+ "id": "2026-01-20-6106",
+ "build": 6106,
+ "previous_build": 6104,
+ "date": "2026-01-20",
+ "time": "2026-01-20T22:44:27Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "65fa05a67fd462c02792e572845cce512673f9f0",
+  "previous_commit": "6c33409403e2600b14471e35c93edbbec0589339",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6c33409403e2...65fa05a67fd4"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"other-abilities-ability-golden-idol-dropofftimer","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"prop:DropOffTimer","label":"Drop off timer","kind":"changed","layer":"value","old":2,"new":0.1,"unit":"","notes":"no_notes","text":"Other abilities: Drop off timer 2 to 0.1"}
+ ]
+}

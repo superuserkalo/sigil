@@ -1,0 +1,87 @@
+{
+ "schema": 2,
+ "id": "2025-06-19-5675",
+ "build": 5675,
+ "previous_build": 5674,
+ "date": "2025-06-19",
+ "time": "2025-06-19T22:47:38Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c244101d897069b3bc6736e5b472dd0767c31478",
+  "previous_commit": "d90cb37be1d1856de32a0d5abebc287b8b6d756e",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d90cb37be1d1...c244101d8970"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_nano"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_melee_nano_catform": {
+   "name": "ability_melee_nano_catform"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "ability_nano_catform_pounce": {
+   "name": "ability_nano_catform_pounce"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 2,
+  "removed": 2,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b347647f082070316c192f7e9f7fefba805eb7e370abd546f04ea6880af1f438",
+  "generated": "2026-12-11T04:33:36Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"calico-ava-m-vecdependentabilities-ability-melee-nano-catform","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_vecDependentAbilities/[=ability_melee_nano_catform]","label":"Dependent abilities: ability_melee_nano_catform","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Calico, Ava: Dependent abilities: ability_melee_nano_catform","ai_label":"Calico cat form melee ability linked to this ability"},
+ {"id":"calico-ava-m-vecdependentabilities-ability-nano-catform-pounce","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_vecDependentAbilities/[=ability_nano_catform_pounce]","label":"Dependent abilities: ability_nano_catform_pounce","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Calico, Ava: Dependent abilities: ability_nano_catform_pounce","ai_label":"Calico cat form pounce ability linked to this ability"},
+ {"id":"calico-ava-m-strcatformmeleeswing","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_strCatFormMeleeSwing","label":"Cat form melee swing","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Calico.Melee.Swing","unit":"","text":"Calico, Ava: Cat form melee swing soundevent:Calico.Melee.Swing to none"},
+ {"id":"other-abilities-ability-melee-nano-catform-removed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_melee_nano_catform","section_name":"ability_melee_nano_catform","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: Ability removed"},
+ {"id":"other-abilities-ability-nano-catform-pounce-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_nano_catform_pounce","section_name":"ability_nano_catform_pounce","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
+ ]
+}

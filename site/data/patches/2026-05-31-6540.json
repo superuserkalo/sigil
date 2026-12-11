@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-05-31-6540",
  "build": 6540,
  "previous_build": 6539,
@@ -11,10 +11,45 @@
   "previous_commit": "229a74a272417ba9aa25e96bfdaf85f89667f201",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/229a74a27241...58313b9e0eb1"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_necro"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  }
+ },
+ "abilities": {
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 4,
   "buffs": 2,
   "nerfs": 0,
   "added": 0,
@@ -23,10 +58,54 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a0b45b0775e0d2d1e4f0502a36d0155dcb927e218ce0a41d9aff498097dfc6e8",
+  "generated": "2026-12-11T04:31:34Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c57d52df2c59babd5fa066612212d27b411f73b9684bcda2a990ceec688c04ac",
+  "generated": "2026-12-11T04:40:02Z",
+  "headline": "Graves: Borrowed Decree melee damage and spirit scaling raised; a clear buff",
+  "summary": "This update changes one hero, Graves, and every change is a buff to his Borrowed Decree ability. The main lane and standard match damage rises from 34 to 40, and its spirit scaling from 0.42 to 0.5. Street Brawl summon melee values also go up, from 24 to 28 and from 0.29 to 0.35.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 857,
+   "output": 742
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_necro"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"graves-borrowed-decree-summonmeleedamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonMeleeDamage","label":"Melee Damage","kind":"changed","old":34,"new":40,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage 34 to 40"},
- {"id":"graves-borrowed-decree-summonmeleedamage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonMeleeDamage","label":"Melee Damage spirit scaling","kind":"changed","old":0.42,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage spirit scaling 0.42 to 0.5"}
+ {"id":"graves-borrowed-decree-summonmeleedamage","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"prop:SummonMeleeDamage","label":"Melee Damage","kind":"changed","layer":"value","old":34,"new":40,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage 34 to 40"},
+ {"id":"graves-borrowed-decree-summonmeleedamage-2","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"scale:SummonMeleeDamage","label":"Melee Damage spirit scaling","kind":"changed","layer":"value","old":0.42,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"Graves, Borrowed Decree: Melee Damage spirit scaling 0.42 to 0.5"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonmeleedamage-m-subclassscalefunction-m","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonMeleeDamage/m_subclassScaleFunction/m_flStreetBrawlStatScale","label":"Ability properties: Summon melee damage: M subclass scale function: Street brawl stat scale","raw_label":true,"kind":"changed","layer":"mechanic","old":0.29,"new":0.35,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability properties: Summon melee damage: M subclass scale function: Street brawl stat scale 0.29 to 0.35","ai_label":"Graves summon melee damage stat scaling in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonmeleedamage-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonMeleeDamage/m_strStreetBrawlValue","label":"Ability properties: Summon melee damage: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":24,"new":28,"unit":"","notes":"no_notes","text":"Graves, Borrowed Decree: Ability properties: Summon melee damage: Street brawl value 24 to 28","ai_label":"Graves summon melee damage base value in Street Brawl"}
  ]
 }

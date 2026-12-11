@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-29-5103",
  "build": 5103,
  "previous_build": 5102,
@@ -11,10 +11,73 @@
   "previous_commit": "789281816b72b97a165b94bc924eed0db4e6bdd9",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/789281816b72...b776aa99cb8b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [
+   "hero_bebop"
+  ],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "ability_power_jump": {
+   "name": "Rain of Arrows",
+   "hero": "hero_orion",
+   "slot": 2,
+   "icon": "/img/abilities/ability_power_jump.webp"
+  },
+  "citadel_ability_hook": {
+   "name": "Hook",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 1,
   "nerfs": 1,
   "added": 0,
@@ -22,11 +85,75 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "08c28ec56a508368b271c87982a594dc04d90f84372a2e835ce076afb7e21ec7",
+  "generated": "2026-12-11T04:35:19Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "aad0d2dafbd5656bc0f0c8849c75e325a8376c55b347737c03db1fa0bd22bc9c",
+  "generated": "2026-12-11T04:35:23Z",
+  "headline": "Shiv gets a large Killing Blow buff; Bebop's friendly hook range is cut; Grey Talon is unchanged",
+  "summary": "This update is small. Shiv's Killing Blow cooldown on upgrade 3 drops from 50 to 0.5, which makes that upgrade available almost constantly. Bebop's friendly hook ignore range falls from 8 to 3, so allies will catch his hook at closer range than before. Grey Talon's Rain of Arrows entry shows identical before and after values, so no real change is visible.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Friendly hook ignore range drops from 8 to 3, so allies near his hook line are caught more often and team hooks get messier."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Rain of Arrows air modifier mask reads the same before and after, so the data shows no actual change to play."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Killing Blow upgrade 3 cooldown goes from 50 to 0.5, so the upgrade becomes nearly always ready and a major power gain."
+   }
+  ],
+  "tokens": {
+   "input": 868,
+   "output": 1254
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_shiv"
+  ],
+  "nerfed": [
+   "hero_bebop"
+  ],
+  "adjusted": [
+   "hero_orion"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-hook-friendlyhookignorerange","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"prop:FriendlyHookIgnoreRange","label":"Friendly hook ignore range","kind":"changed","old":8,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hook: Friendly hook ignore range 8 to 3"},
- {"id":"shiv-killing-blow-3-shortcooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:ShortCooldown","label":"Short cooldown","tier":3,"kind":"changed","old":50,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Killing Blow: Short cooldown (upgrade 3) 50 to 0.5"}
+ {"id":"bebop-hook-friendlyhookignorerange","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Hook","stat":"prop:FriendlyHookIgnoreRange","label":"Friendly hook ignore range","kind":"changed","layer":"value","old":8,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Hook: Friendly hook ignore range 8 to 3"},
+ {"id":"grey-talon-rain-of-arrows-m-inairmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_power_jump","section_name":"Rain of Arrows","stat":"struct:m_InAirModifier/m_nEnabledStateMask","label":"In air modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_ADDITIONAL_AIR_MOVES","new":"MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","unit":"","notes":"no_notes","text":"Grey Talon, Rain of Arrows: In air modifier: Enabled state mask MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_ADDITIONAL_AIR_MOVES to MODIFIER_STATE_JUMP_DISABLED | MODIFIER_STATE_DISABLE_AIR_SPREAD_PENALTY | MODIFIER_STATE_UNLIMITED_AIR_DASHES","ai_label":"Grey Talon Rain of Arrows airborne status flags"},
+ {"id":"shiv-killing-blow-3-shortcooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:3:ShortCooldown","label":"Short cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"new":0.5,"old_display":"+50","new_display":"+0.5","unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Killing Blow T3 upgrade: +50 Short cooldown to +0.5 Short cooldown"}
  ]
 }

@@ -1,55 +1,294 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-12-21-5448",
  "build": 5448,
- "previous_build": 5443,
+ "previous_build": 5445,
  "date": "2024-12-21",
  "time": "2024-12-21T09:57:32Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "45d1a02cbebc7ea9a8be965082cd060f2236196a",
-  "previous_commit": "b62b3714eef574972d09d58c2f8180f758bc79dd",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b62b3714eef5...45d1a02cbebc"
+  "previous_commit": "b75f91b47cc324a90c9635f1bc861057dfcb9586",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b75f91b47cc3...45d1a02cbebc"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_hornet",
+   "hero_mirage",
+   "hero_warden",
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_inferno"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_arcane_surge": {
+   "name": "Arcane Surge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "arcane-surge",
+   "icon": "/img/items/upgrade_arcane_surge.webp"
+  },
+  "upgrade_medic_bullets": {
+   "name": "Restorative Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "restorative-shot",
+   "icon": "/img/items/upgrade_medic_bullets.webp"
+  },
+  "upgrade_spellslinger_headshots": {
+   "name": "Spellslinger Headshots",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "spellslinger-headshots",
+   "icon": "/img/items/upgrade_spellslinger_headshots.webp"
+  },
+  "upgrade_target_stun": {
+   "name": "Knockdown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "knockdown",
+   "icon": "/img/items/upgrade_target_stun.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  },
+  "upgrade_veil_walker": {
+   "name": "Veil Walker",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "veil-walker",
+   "icon": "/img/items/upgrade_veil_walker.webp"
+  }
+ },
+ "abilities": {
+  "ability_flame_dash": {
+   "name": "Flame Dash",
+   "hero": "hero_inferno",
+   "slot": 2,
+   "icon": "/img/abilities/ability_flame_dash.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  },
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 25,
+  "changes": 36,
   "buffs": 10,
   "nerfs": 9,
-  "added": 0,
-  "removed": 0,
+  "added": 3,
+  "removed": 4,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 5,
-  "items": 5
+  "items": 6,
+  "values": 25,
+  "mechanic": 4,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "873622f35fe0f0fe3a20c1835845bf37e04a5db332c9964c716fb39b4003c70f",
+  "generated": "2026-12-11T04:34:22Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ac2c4e213b536863d7071a785d338b4ab8ffd951959069e756020d5d0c8bb83b",
+  "generated": "2026-12-11T04:34:35Z",
+  "headline": "Vindicta's Assassinate cut, Yamato and Warden trimmed, Veil Walker buffed; Infernus mixed",
+  "summary": "The clearest hero change is Vindicta's Assassinate, which drops from 120 to 100 damage and max bonus damage, cutting her main burst. Warden and Yamato also lose a little, while Infernus's changes net out unclear. Items carry most of the rest: Veil Walker gets a large buff and moves to tier 4, Knockdown trades stun length for longer bonus duration, and Alchemical Fire and Restorative Shot lose damage and gain cooldown.",
+  "game_wide": "The tier 4 item cost falls from 6200 to 6000, making late-game items slightly cheaper and nudging late purchases toward stronger builds.",
+  "heroes": [
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "buff"
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Assassinate damage and max bonus damage both drop from 120 to 100, cutting her main burst by about 17%."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 1770,
+   "output": 3434
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_inferno",
+   "hero_mirage"
+  ],
+  "nerfed": [
+   "hero_hornet",
+   "hero_warden"
+  ],
+  "adjusted": [
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"infernus-flame-dash-dashtime","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:DashTime","label":"Dash Time","kind":"changed","old":3,"unit":"s","notes":"no_notes","text":"Infernus, Flame Dash: Dash Time 3s to none"},
- {"id":"infernus-flame-dash-abilityduration","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":0,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash: Duration 0s to 3s"},
- {"id":"infernus-flame-dash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"kind":"changed","old":15,"new":18,"unit":"s","notes":"no_notes","text":"Infernus, Flame Dash: Charge Delay (upgrade 3) 15s to 18s"},
- {"id":"mirage-fire-scarabs-2-bulletarmorreduction","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:2:BulletArmorReduction","label":"Bullet Resist","tier":2,"kind":"changed","old":-10,"new":-8,"unit":"%","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs: Bullet Resist (upgrade 2) -10% to -8%"},
- {"id":"vindicta-assassinate-damage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:Damage","label":"Damage","kind":"changed","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Damage 120 to 100"},
- {"id":"vindicta-assassinate-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","kind":"changed","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage 120 to 100"},
- {"id":"warden-last-stand-bossdamagepercent","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","new":60,"unit":"","notes":"no_notes","text":"Warden, Last Stand: Boss damage percent none to 60"},
- {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.942857,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Bullet damage per boon 0.9429 to 0.9"},
- {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":45,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 45% to 40%"},
- {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":45,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 45% to 40%"},
- {"id":"yamato-shadow-transformation-3-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:3:BulletResist","label":"Bullet Resist","tier":3,"kind":"changed","old":15,"new":20,"unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist (upgrade 3) 15% to 20%"},
- {"id":"yamato-shadow-transformation-3-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:3:TechResist","label":"Spirit Resist","tier":3,"kind":"changed","old":15,"new":20,"unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist (upgrade 3) 15% to 20%"},
- {"id":"alchemical-fire-dps","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DPS","label":"DPS","kind":"changed","old":55,"new":50,"unit":"","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: DPS 55 to 50"},
- {"id":"knockdown-maxbonusduration","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:MaxBonusDuration","label":"Max bonus duration","kind":"changed","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Knockdown: Max bonus duration 1 to 1.5"},
- {"id":"knockdown-stunduration","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","old":0.75,"new":0.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Knockdown: Stun Duration 0.75s to 0.5s"},
- {"id":"restorative-shot-abilitycooldown","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":6,"new":7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Cooldown 6s to 7s"},
- {"id":"spellslinger-headshots-abilitycooldown","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":1.5,"new":0,"unit":"s","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Cooldown 1.5s to 0s"},
- {"id":"spellslinger-headshots-proccooldown","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcCooldown","label":"Max Frequency","kind":"changed","new":1.5,"unit":"s","notes":"no_notes","text":"Spellslinger Headshots: Max Frequency none to 1.5s"},
- {"id":"spellslinger-headshots-bonusampperheadshot","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusAmpPerHeadshot","label":"Spirit Amp Per Headshot","kind":"changed","old":3,"new":4,"unit":"%","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Spirit Amp Per Headshot 3% to 4%"},
- {"id":"veil-walker-bulletshieldmaxhealth","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:BulletShieldMaxHealth","label":"Bullet Shield Health","kind":"changed","old":250,"new":300,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Bullet Shield Health 250 to 300"},
- {"id":"veil-walker-invisduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:InvisDuration","label":"Invisibility Duration","kind":"changed","old":5,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Veil Walker: Invisibility Duration 5s to 7s"},
- {"id":"veil-walker-revealondamageduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:RevealOnDamageDuration","label":"Reveal on damage duration","kind":"changed","old":1,"new":0.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Veil Walker: Reveal on damage duration 1 to 0.25"},
- {"id":"veil-walker-techshieldmaxhealth","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","old":250,"new":300,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Spirit Shield Health 250 to 300"},
- {"id":"veil-walker-m-iitemtier","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","old":3,"new":4,"unit":"","notes":"no_notes","text":"Veil Walker: Tier 3 to 4"},
- {"id":"game-m-nitempricepertier-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_nItemPricePerTier[4]","label":"Item cost, tier 4","kind":"changed","old":6200,"new":6000,"unit":"","notes":"no_notes","text":"Game: Item cost, tier 4 6200 to 6000"}
+ {"id":"infernus-flame-dash-dashtime","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:DashTime","label":"Dash Time","kind":"changed","layer":"value","old":3,"unit":"s","notes":"no_notes","text":"Infernus, Flame Dash: Dash Time 3s to none"},
+ {"id":"infernus-flame-dash-abilityduration","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":0,"new":3,"unit":"s","direction":"buff","notes":"no_notes","text":"Infernus, Flame Dash: Duration 0s to 3s"},
+ {"id":"infernus-flame-dash-3-abilitycooldownbetweencharge","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:3:AbilityCooldownBetweenCharge","label":"Charge Delay","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"new":18,"old_display":"+15s","new_display":"+18s","unit":"s","notes":"no_notes","text":"Infernus, Flame Dash T3 upgrade: +15s Charge Delay to +18s Charge Delay"},
+ {"id":"infernus-flame-dash-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicpropertie","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=DashTime]","label":"Ability tooltip details: Ability info sections 1: Basic properties: DashTime","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Infernus, Flame Dash: Ability tooltip details: Ability info sections 1: Basic properties: DashTime"},
+ {"id":"mirage-fire-scarabs-2-bulletarmorreduction","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:2:BulletArmorReduction","label":"Bullet Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"new":-8,"old_display":"-10%","new_display":"-8%","unit":"%","direction":"buff","notes":"no_notes","text":"Mirage, Fire Scarabs T2 upgrade: -10% Bullet Resist to -8% Bullet Resist"},
+ {"id":"vindicta-assassinate-damage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Damage 120 to 100"},
+ {"id":"vindicta-assassinate-lowhealthenemydamagebonus","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:LowHealthEnemyDamageBonus","label":"Max Bonus Damage","kind":"changed","layer":"value","old":120,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Assassinate: Max Bonus Damage 120 to 100"},
+ {"id":"warden-last-stand-bossdamagepercent","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"prop:BossDamagePercent","label":"Boss damage percent","kind":"changed","layer":"value","new":60,"unit":"","notes":"no_notes","text":"Warden, Last Stand: Boss damage percent none to 60"},
+ {"id":"warden-last-stand-m-autocastdelaymodifier","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_AutoCastDelayModifier","label":"New modifier: warden riot protocol cast delay (auto cast delay modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Warden, Last Stand: New modifier: warden riot protocol cast delay (auto cast delay modifier)","ai_label":"Warden Riot Protocol auto-cast delay modifier (added)"},
+ {"id":"warden-last-stand-m-castdelaymodifier","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"struct:m_CastDelayModifier","label":"Removed modifier: warden riot protocol cast delay (cast delay modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Warden, Last Stand: Removed modifier: warden riot protocol cast delay (cast delay modifier)","ai_label":"Warden Riot Protocol cast delay modifier (removed)"},
+ {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.942857,"new":0.9,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Bullet damage per boon 0.9429 to 0.9"},
+ {"id":"yamato-shadow-transformation-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":45,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Bullet Resist 45% to 40%"},
+ {"id":"yamato-shadow-transformation-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":45,"new":40,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Spirit Resist 45% to 40%"},
+ {"id":"yamato-shadow-transformation-3-bulletresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:3:BulletResist","label":"Bullet Resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"new":20,"old_display":"+15%","new_display":"+20%","unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation T3 upgrade: +15% Bullet Resist to +20% Bullet Resist"},
+ {"id":"yamato-shadow-transformation-3-techresist","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:3:TechResist","label":"Spirit Resist","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"new":20,"old_display":"+15%","new_display":"+20%","unit":"%","direction":"buff","notes":"no_notes","text":"Yamato, Shadow Transformation T3 upgrade: +15% Spirit Resist to +20% Spirit Resist"},
+ {"id":"alchemical-fire-dps","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:DPS","label":"DPS","kind":"changed","layer":"value","old":55,"new":50,"unit":"","direction":"nerf","notes":"no_notes","text":"Alchemical Fire: DPS 55 to 50"},
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-abilitywatchermodifier-m-slo","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_AbilityWatcherModifier/m_sLocalizationName","label":"Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_arcane_surge_ability_watcher","new":"modifier_arcane_surge_ability","unit":"","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Localization name modifier_arcane_surge_ability_watcher to modifier_arcane_surge_ability"},
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-weaponbuffmodifier-m-slocali","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_WeaponBuffModifier/m_sLocalizationName","label":"Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_arcane_surge_weapon_buff","new":"modifier_arcane_surge_triggered","unit":"","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Localization name modifier_arcane_surge_weapon_buff to modifier_arcane_surge_triggered"},
+ {"id":"knockdown-maxbonusduration","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:MaxBonusDuration","label":"Max bonus duration","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Knockdown: Max bonus duration 1 to 1.5"},
+ {"id":"knockdown-stunduration","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:StunDuration","label":"Stun Duration","kind":"changed","layer":"value","old":0.75,"new":0.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Knockdown: Stun Duration 0.75s to 0.5s"},
+ {"id":"restorative-shot-abilitycooldown","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":6,"new":7,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Cooldown 6s to 7s"},
+ {"id":"spellslinger-headshots-abilitycooldown","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.5,"new":0,"unit":"s","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Cooldown 1.5s to 0s"},
+ {"id":"spellslinger-headshots-proccooldown","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:ProcCooldown","label":"Max Frequency","kind":"changed","layer":"value","new":1.5,"unit":"s","notes":"no_notes","text":"Spellslinger Headshots: Max Frequency none to 1.5s"},
+ {"id":"spellslinger-headshots-bonusampperheadshot","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusAmpPerHeadshot","label":"Spirit Amp Per Headshot","kind":"changed","layer":"value","old":3,"new":4,"unit":"%","direction":"buff","notes":"no_notes","text":"Spellslinger Headshots: Spirit Amp Per Headshot 3% to 4%"},
+ {"id":"spellslinger-headshots-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityprop","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=AbilityCooldown]","label":"Tooltip section info 2: Section attributes 1: Ability properties: AbilityCooldown","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Spellslinger Headshots: Tooltip section info 2: Section attributes 1: Ability properties: AbilityCooldown"},
+ {"id":"spellslinger-headshots-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityprop-2","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=ProcCooldown]","label":"Tooltip section info 2: Section attributes 1: Ability properties: ProcCooldown","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Spellslinger Headshots: Tooltip section info 2: Section attributes 1: Ability properties: ProcCooldown"},
+ {"id":"spellslinger-headshots-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantab","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[1]/m_strImportantProperty","label":"Tooltip section info 2: Section attributes 1: Important ability properties 2: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"BonusAmpPerHeadshot","new":"AbilityLifestealPercentHero","unit":"","text":"Spellslinger Headshots: Tooltip section info 2: Section attributes 1: Important ability properties 2: Important property BonusAmpPerHeadshot to AbilityLifestealPercentHero"},
+ {"id":"spellslinger-headshots-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantab-2","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spellslinger Headshots","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[2]/m_strImportantProperty","label":"Tooltip section info 2: Section attributes 1: Important ability properties 3: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"AbilityLifestealPercentHero","new":"BonusAmpPerHeadshot","unit":"","text":"Spellslinger Headshots: Tooltip section info 2: Section attributes 1: Important ability properties 3: Important property AbilityLifestealPercentHero to BonusAmpPerHeadshot"},
+ {"id":"veil-walker-bulletshieldmaxhealth","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:BulletShieldMaxHealth","label":"Bullet Shield Health","kind":"changed","layer":"value","old":250,"new":300,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Bullet Shield Health 250 to 300"},
+ {"id":"veil-walker-invisduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:InvisDuration","label":"Invisibility Duration","kind":"changed","layer":"value","old":5,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Veil Walker: Invisibility Duration 5s to 7s"},
+ {"id":"veil-walker-revealondamageduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:RevealOnDamageDuration","label":"Reveal on damage duration","kind":"changed","layer":"value","old":1,"new":0.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Veil Walker: Reveal on damage duration 1 to 0.25"},
+ {"id":"veil-walker-techshieldmaxhealth","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","layer":"value","old":250,"new":300,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Spirit Shield Health 250 to 300"},
+ {"id":"veil-walker-m-iitemtier","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","layer":"value","old":3,"new":4,"unit":"","notes":"no_notes","text":"Veil Walker: Tier 3 to 4"},
+ {"id":"veil-walker-multibase-armor-upgrade-t3","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:_multibase/[=armor_upgrade_t3]","label":"Multibase: armor_upgrade_t3","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Veil Walker: Multibase: armor_upgrade_t3"},
+ {"id":"veil-walker-multibase-armor-upgrade-t4","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:_multibase/[=armor_upgrade_t4]","label":"Multibase: armor_upgrade_t4","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Veil Walker: Multibase: armor_upgrade_t4"},
+ {"id":"game-m-nitempricepertier-4","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"general:m_nItemPricePerTier[4]","label":"Item cost, tier 4","kind":"changed","layer":"value","old":6200,"new":6000,"unit":"","trend":"down","notes":"no_notes","text":"Game: Item cost, tier 4 6200 to 6000"}
  ]
 }

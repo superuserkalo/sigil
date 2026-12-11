@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "id": "2024-11-23-5396",
+ "build": 5396,
+ "previous_build": 5395,
+ "date": "2024-11-23",
+ "time": "2024-11-23T22:13:02Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "bdadab3bff536755713aa5670e6f2d1d28d33ddd",
+  "previous_commit": "5e39cac35b1deb247809965ebc92bab4159128db",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5e39cac35b1d...bdadab3bff53"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_arcane_surge": {
+   "name": "Arcane Surge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "arcane-surge",
+   "icon": "/img/items/upgrade_arcane_surge.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "273bb158a72aeb358eee3d605fd37b3f6185a5aa7dd69ab81d2b01b34386e62d",
+  "generated": "2026-12-11T04:34:29Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-weaponbuffmodifier-class","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_WeaponBuffModifier/_class","label":"Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"modifier_arcane_surge_weapon_buff","new":"modifier_kinetic_sash_triggered","unit":"","notes":"no_notes","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Class modifier_arcane_surge_weapon_buff to modifier_kinetic_sash_triggered","ai_label":"Arcane Surge's weapon buff effect type (Spirit)"},
+ {"id":"arcane-surge-m-strabilityimage","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_strAbilityImage","label":"Ability image","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/upgrades/mods_weapon/kinetic_sash.psd","new":"panorama:file://{images}/upgrades/mods_tech/arcane_surge.psd","unit":"","text":"Arcane Surge: Ability image panorama:file://{images}/upgrades/mods_weapon/kinetic_sash.psd to panorama:file://{images}/upgrades/mods_tech/arcane_surge.psd"},
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-abilitywatchermodifier-m-str","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_AbilityWatcherModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"#modifier_arcane_surge_ability","unit":"","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Hud message text none to #modifier_arcane_surge_ability"},
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-weaponbuffmodifier-m-strhudm","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_WeaponBuffModifier/m_strHudMessageText","label":"Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_arcane_surge","new":"#modifier_arcane_surge_triggered","unit":"","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Weapon buff modifier: Hud message text #upgrade_arcane_surge to #modifier_arcane_surge_triggered"}
+ ]
+}

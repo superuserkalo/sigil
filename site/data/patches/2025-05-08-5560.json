@@ -1,0 +1,64 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5560",
+ "build": 5560,
+ "previous_build": 5559,
+ "date": "2025-05-08",
+ "time": "2025-05-08T21:21:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ab179b40480b7a4ded7407d7f42efa6dc68bea22",
+  "previous_commit": "d885b17eb8c2df0bf82316db5f148b29a081c051",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d885b17eb8c2...ab179b40480b"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_weapon_backstabber": {
+   "name": "Assassin's Edge",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "assassin-s-edge",
+   "icon": "/img/items/upgrade_weapon_backstabber.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"assassin-s-edge-m-autointrinsicmodifiers-modifier-backstabber-watcher-m-debuffmodifier-m-s","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Assassin's Edge","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_backstabber_watcher]/m_DebuffModifier/m_sStartSound","label":"Auto intrinsic modifiers: backstabber watcher: Debuff modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Weapon.Backstabber.Proc","new":"soundevent:","unit":"","text":"Assassin's Edge: Auto intrinsic modifiers: backstabber watcher: Debuff modifier: Start sound soundevent:Mods.Weapon.Backstabber.Proc to soundevent:"},
+ {"id":"assassin-s-edge-m-autointrinsicmodifiers-modifier-backstabber-watcher-m-strhitconfirmsound","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Assassin's Edge","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_backstabber_watcher]/m_strHitConfirmSound","label":"Auto intrinsic modifiers: backstabber watcher: Hit confirm sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Backstabber.Proc","unit":"","text":"Assassin's Edge: Auto intrinsic modifiers: backstabber watcher: Hit confirm sound none to soundevent:Mods.Weapon.Backstabber.Proc"}
+ ]
+}

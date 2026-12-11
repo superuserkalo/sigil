@@ -1,0 +1,75 @@
+{
+ "schema": 2,
+ "id": "2024-10-31-5317",
+ "build": 5317,
+ "previous_build": 5316,
+ "date": "2024-10-31",
+ "time": "2024-10-31T19:49:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "989d80a2285f151d564593e75819f100707b1191",
+  "previous_commit": "50b5c5c57f9d71e95bef6a277870d04ad387ead1",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/50b5c5c57f9d...989d80a2285f"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 5,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 5,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4ff888edf6936e5a0c7bb6945422f195a2b05a79ab5ec93eecc46a5ce3c42d3b",
+  "generated": "2026-12-11T04:34:42Z",
+  "count": 5
+ },
+ "changes": [
+ {"id":"breakable-prop-pumpkin01-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_pumpkin01","entity_name":"Breakable prop pumpkin01 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop pumpkin01 (map object): New entry","ai_label":"Breakable pumpkin map prop 01"},
+ {"id":"breakable-prop-pumpkin02-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_pumpkin02","entity_name":"Breakable prop pumpkin02 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop pumpkin02 (map object): New entry","ai_label":"Breakable pumpkin map prop 02"},
+ {"id":"breakable-prop-pumpkin03-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_pumpkin03","entity_name":"Breakable prop pumpkin03 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop pumpkin03 (map object): New entry","ai_label":"Breakable pumpkin map prop 03"},
+ {"id":"breakable-prop-pumpkin04-map-object-entry","group":"general","entity":"misc-citadel_breakable_prop_pumpkin04","entity_name":"Breakable prop pumpkin04 (map object)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Breakable prop pumpkin04 (map object): New entry","ai_label":"Breakable pumpkin map prop 04"},
+ {"id":"casting-map-object-m-sambientloopingsound","group":"general","entity":"misc-casting_powerup_pickup","entity_name":"Casting (map object)","section":"base","section_name":"","stat":"struct:m_sAmbientLoopingSound","label":"Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:amb.Powerup.Spirit_Lp","unit":"","text":"Casting (map object): Ambient looping sound none to soundevent:amb.Powerup.Spirit_Lp"},
+ {"id":"casting-map-object-m-sambientsound","group":"general","entity":"misc-casting_powerup_pickup","entity_name":"Casting (map object)","section":"base","section_name":"","stat":"struct:m_sAmbientSound","label":"Ambient sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Casting_Lp","unit":"","text":"Casting (map object): Ambient sound none to soundevent:Powerup.Casting_Lp"},
+ {"id":"gun-map-object-m-sambientsound","group":"general","entity":"misc-gun_powerup_pickup","entity_name":"Gun (map object)","section":"base","section_name":"","stat":"struct:m_sAmbientSound","label":"Ambient sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Gun_Lp","unit":"","text":"Gun (map object): Ambient sound none to soundevent:Powerup.Gun_Lp"},
+ {"id":"halloween-mask-modifier-entry","group":"general","entity":"modifiers-modifier_citadel_halloween_mask","entity_name":"Halloween mask (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Halloween mask (modifier): New entry","ai_label":"Halloween mask modifier"},
+ {"id":"movement-map-object-m-sambientsound","group":"general","entity":"misc-movement_powerup_pickup","entity_name":"Movement (map object)","section":"base","section_name":"","stat":"struct:m_sAmbientSound","label":"Ambient sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Movement_Lp","unit":"","text":"Movement (map object): Ambient sound none to soundevent:Powerup.Movement_Lp"},
+ {"id":"survival-map-object-m-sambientsound","group":"general","entity":"misc-survival_powerup_pickup","entity_name":"Survival (map object)","section":"base","section_name":"","stat":"struct:m_sAmbientSound","label":"Ambient sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Powerup.Survival_Lp","unit":"","text":"Survival (map object): Ambient sound none to soundevent:Powerup.Survival_Lp"}
+ ]
+}

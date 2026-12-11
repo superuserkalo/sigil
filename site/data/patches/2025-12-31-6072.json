@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2025-12-31-6072",
+ "build": 6072,
+ "previous_build": 6071,
+ "date": "2025-12-31",
+ "time": "2025-12-31T15:24:07Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "f34d203300ef8d344169a65ca0b5ae52473cbd72",
+  "previous_commit": "fc9b360ac08ce4ea30e7c133a11234e8281cd122",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fc9b360ac08c...f34d203300ef"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9073984d58f4ab396a0668c3ef51a42198dc561e114c0d16a426e1355a5b8be8",
+  "generated": "2026-12-11T04:32:49Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"sinclair-vexing-bolt-m-nabilitytargettypes","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_HERO_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY","unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Ability target types CITADEL_UNIT_TARGET_HERO_ENEMY to CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_ALL_ENEMY","ai_label":"Sinclair Vexing Bolt valid target types"}
+ ]
+}

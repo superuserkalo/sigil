@@ -1,0 +1,91 @@
+{
+ "schema": 2,
+ "id": "2025-05-28-5652",
+ "build": 5652,
+ "previous_build": 5651,
+ "date": "2025-05-28",
+ "time": "2025-05-28T22:17:47Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "6fa850fe788166885a73c2b1d382d2a73776088d",
+  "previous_commit": "cd776f420b4fd33ab0353bdd6847d72179b097ee",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cd776f420b4f...6fa850fe7881"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_self_vacuum": {
+   "name": "Singularity",
+   "hero": "hero_dynamo",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_self_vacuum.webp"
+  },
+  "mirage_teleport": {
+   "name": "Traveler",
+   "hero": "hero_mirage",
+   "slot": 4,
+   "icon": "/img/abilities/mirage_teleport.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "44ca9e49b2a9418ee120eaa8fba9f6d0a62b6cf925b78a192bddda5f29f6f8aa",
+  "generated": "2026-12-11T04:33:39Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"dynamo-singularity-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecabilityproperti","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecAbilityPropertiesBlock/[0]/m_vecAbilityProperties/[0]/m_strImportantProperty","label":"Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"DPS","new":"StatusEffectStun","unit":"","text":"Dynamo, Singularity: Ability tooltip details: Ability info sections 1: Ability properties block 1: Ability properties 1: Important property DPS to StatusEffectStun"},
+ {"id":"mirage-traveler-m-teleportmodifier","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_TeleportModifier","label":"Removed modifier: test (teleport modifier)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Mirage, Traveler: Removed modifier: test (teleport modifier)"},
+ {"id":"mirage-traveler-m-cameramodifier","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_CameraModifier","label":"New modifier: mirage traveler camera (camera modifier)","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Mirage, Traveler: New modifier: mirage traveler camera (camera modifier)"}
+ ]
+}

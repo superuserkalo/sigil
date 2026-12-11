@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2026-02-09-6277",
+ "build": 6277,
+ "previous_build": 6274,
+ "date": "2026-02-09",
+ "time": "2026-02-10T01:20:32Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a8ef9828922e8d34cf1c9c87209e3749329525c8",
+  "previous_commit": "88e8a5c90f78e91c7c84a8bdb5d500e08ee09cb2",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/88e8a5c90f78...a8ef9828922e"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"celeste-shining-wonder-m-orbwatchermodifier-m-trackingparams-m-flmintrackingtimebeforeimpa","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"struct:m_OrbWatcherModifier/m_TrackingParams/m_flMinTrackingTimeBeforeImpact","label":"Orb watcher modifier: Tracking params: Min tracking time before impact","raw_label":true,"kind":"changed","layer":"internal","new":0.2,"unit":"","text":"Celeste, Shining Wonder: Orb watcher modifier: Tracking params: Min tracking time before impact none to 0.2"}
+ ]
+}

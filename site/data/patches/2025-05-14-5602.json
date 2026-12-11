@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-05-14-5602",
  "build": 5602,
  "previous_build": 5599,
@@ -11,22 +11,185 @@
   "previous_commit": "a0a87b346f8d0961233e78ad2a0c1f11c2c950b6",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a0a87b346f8d...104cabd61e4d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bebop",
+   "hero_forge"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "upgrade_arcane_surge": {
+   "name": "Arcane Surge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "arcane-surge",
+   "icon": "/img/items/upgrade_arcane_surge.webp"
+  },
+  "upgrade_cardio_calibrator": {
+   "name": "Enduring Speed",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "enduring-speed",
+   "icon": "/img/items/upgrade_cardio_calibrator.webp"
+  },
+  "upgrade_trophy_collector": {
+   "name": "Trophy Collector",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "trophy-collector",
+   "icon": "/img/items/upgrade_trophy_collector.webp"
+  },
+  "upgrade_ultimate_burst": {
+   "name": "Lightning Scroll",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "lightning-scroll",
+   "icon": "/img/items/upgrade_ultimate_burst.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hook": {
+   "name": "Grapple Arm",
+   "hero": "hero_bebop",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hook.webp"
+  },
+  "citadel_ability_jump": {
+   "name": "Jump"
+  },
+  "citadel_ability_mobile_resupply": {
+   "name": "Medicinal Specter",
+   "hero": "hero_forge",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_mobile_resupply.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 26,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 2,
+  "items": 4,
+  "values": 2,
+  "mechanic": 22,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7a4079e2f04549db79cd7395079bdc36e7c51b6f4ebe526204539d82ae05bc29",
+  "generated": "2026-12-11T04:33:54Z",
+  "count": 22
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0b5b55b51a534ff18a94bb1299ff64d23aafc500d86d5e2495a9283282a0808a",
+  "generated": "2026-12-11T04:40:49Z",
+  "headline": "McGinnis gets a faster heal tick but loses regen scaling; Bebop's Grapple Arm restriction stops scaling",
+  "summary": "This update mainly changes how two heroes sustain and control. McGinnis's Medicinal Specter heals on a 0.1s interval but loses its max-health regen pulse and external regen link. Bebop's Grapple Arm restriction duration no longer scales. Item changes to Arcane Surge, Enduring Speed, Lightning Scroll and Trophy Collector and the game-wide wall jump curve also ship.",
+  "game_wide": "Wall jumps keep more lateral speed early and fall off differently along the jump arc, so wall-jump routes and chases shift for every hero.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Grapple Arm restriction duration no longer scales with its stat, so the hook's lockdown stays flat and loses value in late fights."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1625,
+   "output": 1510
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_forge"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mcginnis-medicinal-specter-healinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:HealInterval","label":"Heal Interval","kind":"changed","new":0.1,"unit":"s","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Interval none to 0.1s"},
- {"id":"mcginnis-medicinal-specter-maxhealthregenpctinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:MaxHealthRegenPctInterval","label":"Max health regen pct interval","kind":"changed","old":0.5,"unit":"","notes":"no_notes","text":"McGinnis, Medicinal Specter: Max health regen pct interval 0.5 to none"}
+ {"id":"bebop-grapple-arm-m-mapabilityproperties-restrictionduration-m-subclassscalefunction-class","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_mapAbilityProperties/RestrictionDuration/m_subclassScaleFunction/_class","label":"Ability properties: Restriction duration: M subclass scale function: Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"scale_function_single_stat","unit":"","notes":"no_notes","text":"Bebop, Grapple Arm: Ability properties: Restriction duration: M subclass scale function: Class scale_function_single_stat to none","ai_label":"Grapple Arm restriction duration scaling function class"},
+ {"id":"bebop-grapple-arm-m-mapabilityproperties-restrictionduration-m-subclassscalefunction-m-bfu","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_hook","section_name":"Grapple Arm","stat":"struct:m_mapAbilityProperties/RestrictionDuration/m_subclassScaleFunction/m_bFunctionDisabled","label":"Ability properties: Restriction duration: M subclass scale function: Function disabled","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Bebop, Grapple Arm: Ability properties: Restriction duration: M subclass scale function: Function disabled none to yes","ai_label":"Grapple Arm restriction duration scaling function toggle"},
+ {"id":"mcginnis-medicinal-specter-healinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:HealInterval","label":"Heal Interval","kind":"changed","layer":"value","new":0.1,"unit":"s","notes":"no_notes","text":"McGinnis, Medicinal Specter: Heal Interval none to 0.1s"},
+ {"id":"mcginnis-medicinal-specter-maxhealthregenpctinterval","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"prop:MaxHealthRegenPctInterval","label":"Max health regen pct interval","kind":"changed","layer":"value","old":0.5,"unit":"","notes":"no_notes","text":"McGinnis, Medicinal Specter: Max health regen pct interval 0.5 to none"},
+ {"id":"mcginnis-medicinal-specter-m-mapabilityproperties-externalbonushealthregen-m-eprovidedprop","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_mobile_resupply","section_name":"Medicinal Specter","stat":"struct:m_mapAbilityProperties/ExternalBonusHealthRegen/m_eProvidedPropertyType","label":"Ability properties: External bonus health regen: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_EXTERNAL_HEALTH_REGEN_PER_SECOND","unit":"","notes":"no_notes","text":"McGinnis, Medicinal Specter: Ability properties: External bonus health regen: Provided property type MODIFIER_VALUE_EXTERNAL_HEALTH_REGEN_PER_SECOND to none","ai_label":"Medicinal Specter external bonus health regen property type"},
+ {"id":"arcane-surge-m-autointrinsicmodifiers-modifier-arcane-surge-m-abilitywatchermodifier-m-nat","group":"items","entity":"upgrade_arcane_surge","entity_name":"Arcane Surge","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_arcane_surge]/m_AbilityWatcherModifier/m_nAttributes","label":"Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Arcane Surge: Auto intrinsic modifiers: arcane surge: Ability watcher modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Arcane Surge intrinsic watcher modifier attributes"},
+ {"id":"enduring-speed-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifierv","group":"items","entity":"upgrade_cardio_calibrator","entity_name":"Enduring Speed","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=SlowResistancePercent]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: SlowResistancePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Enduring Speed: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: SlowResistancePercent","ai_label":"Enduring Speed intrinsic slow resistance percent link"},
+ {"id":"lightning-scroll-m-vecdisabledonheroes","group":"items","entity":"upgrade_ultimate_burst","entity_name":"Lightning Scroll","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecDisabledOnHeroes","label":"Disabled on heroes","raw_label":true,"kind":"changed","layer":"mechanic","new":"hero_kelvin, hero_yamato, hero_mirage","unit":"","notes":"no_notes","text":"Lightning Scroll: Disabled on heroes none to hero_kelvin, hero_yamato, hero_mirage","ai_label":"Lightning Scroll heroes where it is disabled"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonushealth-m-eprovidedpropertytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusHealth/m_eProvidedPropertyType","label":"Ability properties: Stacking bonus health: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_VALUE_HEALTH_MAX","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking bonus health: Provided property type none to MODIFIER_VALUE_HEALTH_MAX","ai_label":"Trophy Collector stacking bonus health property type"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonushealth-m-estatsusageflags","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusHealth/m_eStatsUsageFlags","label":"Ability properties: Stacking bonus health: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking bonus health: Stats usage flags  to none","ai_label":"Trophy Collector stacking bonus health stats usage flags"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonussprintspeed-m-eprovidedpropertytype","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusSprintSpeed/m_eProvidedPropertyType","label":"Ability properties: Stacking bonus sprint speed: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_SPRINT_SPEED_BONUS","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking bonus sprint speed: Provided property type MODIFIER_VALUE_SPRINT_SPEED_BONUS to none","ai_label":"Trophy Collector stacking bonus sprint speed property type"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingbonussprintspeed-m-estatsusageflags","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingBonusSprintSpeed/m_eStatsUsageFlags","label":"Ability properties: Stacking bonus sprint speed: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking bonus sprint speed: Stats usage flags  to none","ai_label":"Trophy Collector stacking bonus sprint speed stats usage flags"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechradiusmultiplier-m-eprovidedpropertyty","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRadiusMultiplier/m_eProvidedPropertyType","label":"Ability properties: Stacking tech radius multiplier: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_TECH_RADIUS_PERCENT","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking tech radius multiplier: Provided property type MODIFIER_VALUE_TECH_RADIUS_PERCENT to none","ai_label":"Trophy Collector stacking tech radius multiplier property type"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechradiusmultiplier-m-estatsusageflags","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRadiusMultiplier/m_eStatsUsageFlags","label":"Ability properties: Stacking tech radius multiplier: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking tech radius multiplier: Stats usage flags  to none","ai_label":"Trophy Collector stacking tech radius multiplier stats usage flags"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechrangemultiplier-m-eprovidedpropertytyp","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRangeMultiplier/m_eProvidedPropertyType","label":"Ability properties: Stacking tech range multiplier: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_VALUE_TECH_RANGE_PERCENT","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking tech range multiplier: Provided property type MODIFIER_VALUE_TECH_RANGE_PERCENT to none","ai_label":"Trophy Collector stacking tech range multiplier property type"},
+ {"id":"trophy-collector-m-mapabilityproperties-stackingtechrangemultiplier-m-estatsusageflags","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_mapAbilityProperties/StackingTechRangeMultiplier/m_eStatsUsageFlags","label":"Ability properties: Stacking tech range multiplier: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","unit":"","notes":"no_notes","text":"Trophy Collector: Ability properties: Stacking tech range multiplier: Stats usage flags  to none","ai_label":"Trophy Collector stacking tech range multiplier stats usage flags"},
+ {"id":"trophy-collector-class","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:_class","label":"Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"citadel_item","new":"upgrade_trophy_collector","unit":"","notes":"no_notes","text":"Trophy Collector: Class citadel_item to upgrade_trophy_collector","ai_label":"Trophy Collector item class type"},
+ {"id":"trophy-collector-m-goldmodifier","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_GoldModifier","label":"New modifier: trophy collector passive gold (gold modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Trophy Collector: New modifier: trophy collector passive gold (gold modifier)","ai_label":"Trophy Collector passive gold modifier (added)"},
+ {"id":"trophy-collector-m-autointrinsicmodifiers-modifier-trophy-collector","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_trophy_collector]","label":"Removed modifier: trophy collector (auto intrinsic modifiers)","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Trophy Collector: Removed modifier: trophy collector (auto intrinsic modifiers)","ai_label":"Trophy Collector auto intrinsic modifier (removed)"},
+ {"id":"trophy-collector-m-earnedparticle","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_EarnedParticle","label":"Earned particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/upgrades/trophy_collector_earned.vpcf","unit":"","text":"Trophy Collector: Earned particle none to resource_name:particles/upgrades/trophy_collector_earned.vpcf"},
+ {"id":"trophy-collector-m-strearnedsound","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_strEarnedSound","label":"Earned sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Armor.Trophy.Collector.Proc","unit":"","text":"Trophy Collector: Earned sound none to soundevent:Mods.Armor.Trophy.Collector.Proc"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed-m-spline-0-m-flslopeincoming","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed/m_spline/[0]/m_flSlopeIncoming","label":"Wall jump lateral speed falloff vs along speed: M spline 1: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":-0.003333,"new":-0.005929,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed: M spline 1: Slope incoming -0.0033 to -0.0059","ai_label":"All heroes wall jump lateral speed falloff curve, first point incoming slope"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed-m-spline-0-m-flslopeoutgoing","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed/m_spline/[0]/m_flSlopeOutgoing","label":"Wall jump lateral speed falloff vs along speed: M spline 1: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":-0.003333,"new":-0.000483,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed: M spline 1: Slope outgoing -0.0033 to -0.0005","ai_label":"All heroes wall jump lateral speed falloff curve, first point outgoing slope"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed-m-spline-0-x","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed/m_spline/[0]/x","label":"Wall jump lateral speed falloff vs along speed: M spline 1: X","raw_label":true,"kind":"changed","layer":"mechanic","old":0,"new":250,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed: M spline 1: X 0 to 250","ai_label":"All heroes wall jump lateral speed falloff curve, first point x position"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed-m-spline-1-x","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed/m_spline/[1]/x","label":"Wall jump lateral speed falloff vs along speed: M spline 2: X","raw_label":true,"kind":"changed","layer":"mechanic","old":300.066376,"new":550,"unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed: M spline 2: X 300.0664 to 550","ai_label":"All heroes wall jump lateral speed falloff curve, second point x position"},
+ {"id":"all-heroes-jump-m-walljumplateralspeedfalloffvsalongspeed-m-tangents-0-m-noutgoingtangent","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_jump","section_name":"Jump","stat":"struct:m_WallJumpLateralSpeedFalloffVsAlongSpeed/m_tangents/[0]/m_nOutgoingTangent","label":"Wall jump lateral speed falloff vs along speed: M tangents 1: Outgoing tangent","raw_label":true,"kind":"changed","layer":"mechanic","old":"CURVE_TANGENT_SPLINE","new":"CURVE_TANGENT_FREE","unit":"","notes":"no_notes","text":"All heroes, Jump: Wall jump lateral speed falloff vs along speed: M tangents 1: Outgoing tangent CURVE_TANGENT_SPLINE to CURVE_TANGENT_FREE","ai_label":"All heroes wall jump lateral speed falloff curve, first tangent outgoing type"}
  ]
 }

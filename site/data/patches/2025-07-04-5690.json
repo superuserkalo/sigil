@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2025-07-04-5690",
+ "build": 5690,
+ "previous_build": 5689,
+ "date": "2025-07-04",
+ "time": "2025-07-04T21:19:13Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0296ae0b93190aa5117d64a5d52e9d1d919b0733",
+  "previous_commit": "0a30b0c4065c29f1a1255383a5f5c36fb0c4fcef",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0a30b0c4065c...0296ae0b9319"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  }
+ },
+ "abilities": {
+  "synth_plasma_flux": {
+   "name": "Flying Cloak",
+   "hero": "hero_synth",
+   "slot": 2,
+   "icon": "/img/abilities/synth_plasma_flux.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "84c1ef55b3454465dcf088d457b89ec393ce8d7284b2c5716a41cb978977437b",
+  "generated": "2026-12-11T04:33:34Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"pocket-flying-cloak-m-projectileinfo-m-flphysicsradius","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_plasma_flux","section_name":"Flying Cloak","stat":"struct:m_projectileInfo/m_flPhysicsRadius","label":"M projectile info: Physics radius","raw_label":true,"kind":"changed","layer":"mechanic","old":8,"new":20,"unit":"","notes":"no_notes","text":"Pocket, Flying Cloak: M projectile info: Physics radius 8 to 20","ai_label":"Pocket's Flying Cloak projectile collision radius"}
+ ]
+}

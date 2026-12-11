@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-22-5090",
  "build": 5090,
  "previous_build": 5089,
@@ -11,29 +11,173 @@
   "previous_commit": "9d37dac65e3e842ffdeaf2840adf8cdaa35b4c93",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9d37dac65e3e...bf3b2ce7ddb0"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_tengu"
+  ],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_return_fire": {
+   "name": "Return Fire",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "return-fire",
+   "icon": "/img/items/upgrade_return_fire.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  },
+  "upgrade_targeted_silence": {
+   "name": "Silence Glyph",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "silence-glyph",
+   "icon": "/img/items/upgrade_targeted_silence.webp"
+  },
+  "upgrade_vex_barrier": {
+   "name": "Reactive Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "reactive-barrier",
+   "icon": "/img/items/upgrade_vex_barrier.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_melee_parry": {
+   "name": "Parry"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_ability_tengu_airlift": {
+   "name": "Air Drop",
+   "hero": "hero_tengu",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_tengu_airlift.webp"
+  }
+ },
  "counts": {
-  "changes": 9,
+  "changes": 14,
   "buffs": 0,
   "nerfs": 7,
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 4
+  "heroes": 2,
+  "items": 4,
+  "values": 9,
+  "mechanic": 5,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "480608e9a79ece7e574c4049f1a7c627413c7881a714ccb5778fe0cfdef834b0",
+  "generated": "2026-12-11T04:35:23Z",
+  "count": 5
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f1736723d42dee9561f98cfbe5c57e1ede51be428405152200c70ae0682bd0b3",
+  "generated": "2026-12-11T04:35:26Z",
+  "headline": "Shiv nerfed slightly, Ivy's Air Drop buffed, Vitality and Spirit items weakened, Silence Glyph hit hardest",
+  "summary": "Shiv takes a small nerf as Bloodletting defers less incoming damage, and Ivy gains a small buff because Air Drop now also stops the grabbed enemy from meleeing. The item changes are mostly nerfs: Silence Glyph loses roughly a third of its damage, cast range and sprint slow, while Reactive Barrier's cooldown and Return Fire's reflected damage also drop.",
+  "game_wide": "Parry gains new boss-victim calm and no-melee modifiers, so enemies hit by a boss parry get a 2.25 second calm window and 7 seconds without melee, which limits how often a parry can be used to counter-punish a boss fight.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1245,
+   "output": 1275
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_shiv",
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","old":40,"new":35,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 40% to 35%"},
- {"id":"reactive-barrier-abilitycooldown","group":"items","entity":"upgrade_vex_barrier","entity_name":"Reactive Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":20,"new":30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Reactive Barrier: Cooldown 20s to 30s"},
- {"id":"return-fire-bulletdamagereflectedpct","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletDamageReflectedPct","label":"Bullet Damage Returned","kind":"changed","old":80,"new":70,"unit":"%","direction":"nerf","notes":"no_notes","text":"Return Fire: Bullet Damage Returned 80% to 70%"},
- {"id":"silence-glyph-abilitycastrange","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":40,"new":25,"unit":"m","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Cast Range 40m to 25m"},
- {"id":"silence-glyph-damage","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:Damage","label":"Damage","kind":"changed","old":150,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage 150 to 100"},
- {"id":"silence-glyph-damage-2","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage spirit scaling 1.5 to 1"},
- {"id":"silence-glyph-techshieldmaxhealth","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","old":225,"new":200,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Spirit Shield Health 225 to 200"},
- {"id":"silence-glyph-bonussprintspeed","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Sprint Speed 2 to 1"},
- {"id":"siphon-bullets-stacklostperdeath","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:StackLostPerDeath","label":"Stack lost per death","kind":"changed","new":2,"unit":"","notes":"no_notes","text":"Siphon Bullets: Stack lost per death none to 2"}
+ {"id":"ivy-air-drop-m-grabmodifier-m-nenabledstatemask","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_airlift","section_name":"Air Drop","stat":"struct:m_GrabModifier/m_nEnabledStateMask","label":"Grab modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_SHOOTING_DISABLED","new":"MODIFIER_STATE_SHOOTING_DISABLED | MODIFIER_STATE_MELEE_DISABLED | MODIFIER_STATE_SILENCED","unit":"","notes":"no_notes","text":"Ivy, Air Drop: Grab modifier: Enabled state mask MODIFIER_STATE_SHOOTING_DISABLED to MODIFIER_STATE_SHOOTING_DISABLED | MODIFIER_STATE_MELEE_DISABLED | MODIFIER_STATE_SILENCED","ai_label":"Ivy Air Drop: states disabled during grab (shooting and melee)"},
+ {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","layer":"value","old":40,"new":35,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 40% to 35%"},
+ {"id":"reactive-barrier-abilitycooldown","group":"items","entity":"upgrade_vex_barrier","entity_name":"Reactive Barrier","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":20,"new":30,"unit":"s","direction":"nerf","notes":"no_notes","text":"Reactive Barrier: Cooldown 20s to 30s"},
+ {"id":"return-fire-bulletdamagereflectedpct","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletDamageReflectedPct","label":"Bullet Damage Returned","kind":"changed","layer":"value","old":80,"new":70,"unit":"%","direction":"nerf","notes":"no_notes","text":"Return Fire: Bullet Damage Returned 80% to 70%"},
+ {"id":"silence-glyph-abilitycastrange","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":40,"new":25,"unit":"m","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Cast Range 40m to 25m"},
+ {"id":"silence-glyph-damage","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":150,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage 150 to 100"},
+ {"id":"silence-glyph-damage-2","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":1.5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Damage spirit scaling 1.5 to 1"},
+ {"id":"silence-glyph-techshieldmaxhealth","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechShieldMaxHealth","label":"Spirit Shield Health","kind":"changed","layer":"value","old":225,"new":200,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Spirit Shield Health 225 to 200"},
+ {"id":"silence-glyph-bonussprintspeed","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Glyph","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","layer":"value","old":2,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Glyph: Sprint Speed 2 to 1"},
+ {"id":"siphon-bullets-stacklostperdeath","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:StackLostPerDeath","label":"Stack lost per death","kind":"changed","layer":"value","new":2,"unit":"","notes":"no_notes","text":"Siphon Bullets: Stack lost per death none to 2"},
+ {"id":"all-heroes-parry-m-flbossvictimcalmtime","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_flBossVictimCalmTime","label":"Boss victim calm time","raw_label":true,"kind":"changed","layer":"mechanic","new":2.25,"unit":"","notes":"no_notes","text":"All heroes, Parry: Boss victim calm time none to 2.25","ai_label":"Parry: boss victim calm time"},
+ {"id":"all-heroes-parry-m-flbossvictimnomeleetime","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_flBossVictimNoMeleeTime","label":"Boss victim no melee time","raw_label":true,"kind":"changed","layer":"mechanic","new":7,"unit":"","notes":"no_notes","text":"All heroes, Parry: Boss victim no melee time none to 7","ai_label":"Parry: boss victim no melee time"},
+ {"id":"all-heroes-parry-m-parrybossvictimcalmmodifier","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_ParryBossVictimCalmModifier","label":"New modifier: boss victim calm (parry boss victim calm modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"All heroes, Parry: New modifier: boss victim calm (parry boss victim calm modifier)","ai_label":"Parry: new boss victim calm modifier (added)"},
+ {"id":"all-heroes-parry-m-parrybossvictimnomeleemodifier","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_parry","section_name":"Parry","stat":"struct:m_ParryBossVictimNoMeleeModifier","label":"New modifier: boss victim no melee (parry boss victim no melee modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"All heroes, Parry: New modifier: boss victim no melee (parry boss victim no melee modifier)","ai_label":"Parry: new boss victim no melee modifier (added)"}
  ]
 }

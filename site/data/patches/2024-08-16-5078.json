@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-08-16-5078",
  "build": 5078,
  "previous_build": 5077,
@@ -11,10 +11,46 @@
   "previous_commit": "eedbafee24715f491ce5a138f6ba7ee7821e64dd",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/eedbafee2471...b1e64064443e"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_magic_carpet": {
+   "name": "Magic Carpet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "magic-carpet",
+   "icon": "/img/items/upgrade_magic_carpet.webp"
+  },
+  "upgrade_metal_skin": {
+   "name": "Metal Skin",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "metal-skin",
+   "icon": "/img/items/upgrade_metal_skin.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
-  "changes": 1,
+  "changes": 2,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +59,21 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 2,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0a180de86ac2dd3f4f45b810c5e476759f924adae59d0473715aee44cb54b560",
+  "generated": "2026-12-11T04:35:25Z",
+  "count": 1
  },
  "changes": [
- {"id":"magic-carpet-abilitycastdelay","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","old":0.2,"new":0,"unit":"s","notes":"no_notes","text":"Magic Carpet: Cast Delay 0.2s to 0s"}
+ {"id":"magic-carpet-abilitycastdelay","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:AbilityCastDelay","label":"Cast Delay","kind":"changed","layer":"value","old":0.2,"new":0,"unit":"s","notes":"no_notes","text":"Magic Carpet: Cast Delay 0.2s to 0s"},
+ {"id":"metal-skin-m-nabilitybehaviors","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_nAbilityBehaviors","label":"Ability behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_DODGING | CITADEL_ABILITY_BEHAVIO...","new":"CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_DODGING","unit":"","notes":"no_notes","text":"Metal Skin: Ability behaviors CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_DODGING | CITADEL_ABILITY_BEHAVIO... to CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE | CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_DODGING","ai_label":"Ability cast behavior flags (targeting type)"}
  ]
 }

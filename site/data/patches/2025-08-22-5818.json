@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-22-5818",
  "build": 5818,
  "previous_build": 5810,
@@ -11,33 +11,720 @@
   "previous_commit": "2a04631960faae821bdf2ca6570cd21dc9d49865",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2a04631960fa...76a481054713"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "The Doorman, at your Service",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1808601382489176",
+  "posted": "2025-08-22T21:00:03Z",
+  "gid": "1808601382489176"
+ },
+ "notes": {
+  "title": "The Doorman, at your Service",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1808601382489176",
+  "posted": "2025-08-22T21:00:03Z",
+  "gid": "1808601382489176",
+  "lines": [
+   "Hero Spotlight: The Doorman",
+   "He's proper, he's polite, but the humble Doorman of The Baroness Hotel is more than meets the eye. A brisk ring of his Call Bell leaves nearby enemies disoriented, and his high-speed Luggage Cart knocks them right off their feet. Do you find yourself getting lost easily in the streets of Manhattan? Don't worry, The Doorman is here to provide a shortcut with his Doorway whenever the need arises. And only the most special of enemies get to experience the trip of a lifetime to The Baroness Hotel. - Please, stay as long as you'd like.",
+   "You can check out The Doorman in game now. Keep your votes coming over the weekend as our next hero will be released on Monday August 25th at 2pm PST."
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bookworm",
+   "hero_doorman",
+   "hero_drifter"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_chrono",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "ability_doorman_doorway": {
+   "name": "Doorway",
+   "hero": "hero_doorman",
+   "slot": 2,
+   "icon": "/img/abilities/ability_doorman_doorway.webp"
+  },
+  "ability_doorman_doorway_close": {
+   "name": "Close Doors",
+   "icon": "/img/abilities/ability_doorman_doorway_close.webp"
+  },
+  "ability_doorman_hotel": {
+   "name": "Hotel Guest",
+   "hero": "hero_doorman",
+   "slot": 4,
+   "icon": "/img/abilities/ability_doorman_hotel.webp"
+  },
+  "ability_doorman_luggage_cart": {
+   "name": "Luggage Cart",
+   "hero": "hero_doorman",
+   "slot": 3,
+   "icon": "/img/abilities/ability_doorman_luggage_cart.webp"
+  },
+  "ability_melee_archer": {
+   "name": "Melee",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/ability_melee_archer.webp"
+  },
+  "ability_melee_astro": {
+   "name": "Melee",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/ability_melee_astro.webp"
+  },
+  "ability_melee_boho": {
+   "name": "ability_melee_boho",
+   "icon": "/img/abilities/ability_melee_boho.webp"
+  },
+  "ability_melee_bomber": {
+   "name": "ability_melee_bomber",
+   "icon": "/img/abilities/ability_melee_bomber.webp"
+  },
+  "ability_melee_butcher": {
+   "name": "ability_melee_butcher",
+   "icon": "/img/abilities/ability_melee_butcher.webp"
+  },
+  "ability_melee_digger": {
+   "name": "Melee",
+   "hero": "hero_krill",
+   "icon": "/img/abilities/ability_melee_digger.webp"
+  },
+  "ability_melee_doorman": {
+   "name": "Melee",
+   "hero": "hero_doorman",
+   "icon": "/img/abilities/ability_melee_doorman.webp"
+  },
+  "ability_melee_druid": {
+   "name": "ability_melee_druid",
+   "icon": "/img/abilities/ability_melee_druid.webp"
+  },
+  "ability_melee_fortuna": {
+   "name": "ability_melee_fortuna",
+   "icon": "/img/abilities/ability_melee_fortuna.webp"
+  },
+  "ability_melee_ghost": {
+   "name": "Melee",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/ability_melee_ghost.webp"
+  },
+  "ability_melee_graf": {
+   "name": "ability_melee_graf",
+   "icon": "/img/abilities/ability_melee_graf.webp"
+  },
+  "ability_melee_haze": {
+   "name": "Melee",
+   "hero": "hero_haze",
+   "icon": "/img/abilities/ability_melee_haze.webp"
+  },
+  "ability_melee_inferno": {
+   "name": "Melee",
+   "hero": "hero_inferno",
+   "icon": "/img/abilities/ability_melee_inferno.webp"
+  },
+  "ability_melee_kelvin": {
+   "name": "Melee",
+   "hero": "hero_kelvin",
+   "icon": "/img/abilities/ability_melee_kelvin.webp"
+  },
+  "ability_melee_lash": {
+   "name": "Melee",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/ability_melee_lash.webp"
+  },
+  "ability_melee_magician": {
+   "name": "Melee",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/ability_melee_magician.webp"
+  },
+  "ability_melee_nano": {
+   "name": "Melee",
+   "hero": "hero_nano",
+   "icon": "/img/abilities/ability_melee_nano.webp"
+  },
+  "ability_melee_priest": {
+   "name": "ability_melee_priest",
+   "icon": "/img/abilities/ability_melee_priest.webp"
+  },
+  "ability_melee_punkgoat": {
+   "name": "Melee",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/ability_melee_punkgoat.webp"
+  },
+  "ability_melee_shieldguy": {
+   "name": "ability_melee_shieldguy",
+   "icon": "/img/abilities/ability_melee_shieldguy.webp"
+  },
+  "ability_melee_skyrunner": {
+   "name": "ability_melee_skyrunner",
+   "icon": "/img/abilities/ability_melee_skyrunner.webp"
+  },
+  "ability_melee_swan": {
+   "name": "ability_melee_swan",
+   "icon": "/img/abilities/ability_melee_swan.webp"
+  },
+  "ability_melee_trapper": {
+   "name": "ability_melee_trapper",
+   "icon": "/img/abilities/ability_melee_trapper.webp"
+  },
+  "ability_melee_vampirebat": {
+   "name": "Melee",
+   "hero": "hero_vampirebat",
+   "icon": "/img/abilities/ability_melee_vampirebat.webp"
+  },
+  "ability_melee_vandal": {
+   "name": "ability_melee_vandal",
+   "icon": "/img/abilities/ability_melee_vandal.webp"
+  },
+  "ability_melee_viper": {
+   "name": "Melee",
+   "hero": "hero_viper",
+   "icon": "/img/abilities/ability_melee_viper.webp"
+  },
+  "ability_melee_viscous": {
+   "name": "Melee",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/ability_melee_viscous.webp"
+  },
+  "ability_melee_wrecker": {
+   "name": "Melee",
+   "icon": "/img/abilities/ability_melee_wrecker.webp"
+  },
+  "ability_melee_yamato": {
+   "name": "Melee",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/ability_melee_yamato.webp"
+  },
+  "citadel_ability_melee_architect": {
+   "name": "citadel_ability_melee_architect",
+   "icon": "/img/abilities/citadel_ability_melee_architect.webp"
+  },
+  "citadel_ability_melee_bebop": {
+   "name": "Melee",
+   "hero": "hero_bebop",
+   "icon": "/img/abilities/citadel_ability_melee_bebop.webp"
+  },
+  "citadel_ability_melee_bull": {
+   "name": "Melee",
+   "hero": "hero_atlas",
+   "icon": "/img/abilities/citadel_ability_melee_bull.webp"
+  },
+  "citadel_ability_melee_butcher": {
+   "name": "citadel_ability_melee_butcher",
+   "icon": "/img/abilities/citadel_ability_melee_butcher.webp"
+  },
+  "citadel_ability_melee_cadence": {
+   "name": "citadel_ability_melee_cadence",
+   "icon": "/img/abilities/citadel_ability_melee_cadence.webp"
+  },
+  "citadel_ability_melee_chrono": {
+   "name": "Melee",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_ability_melee_chrono.webp"
+  },
+  "citadel_ability_melee_engineer": {
+   "name": "Melee",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_ability_melee_engineer.webp"
+  },
+  "citadel_ability_melee_genericperson": {
+   "name": "Melee",
+   "icon": "/img/abilities/citadel_ability_melee_genericperson.webp"
+  },
+  "citadel_ability_melee_gigawatt": {
+   "name": "Melee",
+   "hero": "hero_gigawatt",
+   "icon": "/img/abilities/citadel_ability_melee_gigawatt.webp"
+  },
+  "citadel_ability_melee_gunslinger": {
+   "name": "citadel_ability_melee_gunslinger",
+   "icon": "/img/abilities/citadel_ability_melee_gunslinger.webp"
+  },
+  "citadel_ability_melee_hornet": {
+   "name": "Melee",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_ability_melee_hornet.webp"
+  },
+  "citadel_ability_melee_kali": {
+   "name": "Melee",
+   "icon": "/img/abilities/citadel_ability_melee_kali.webp"
+  },
+  "citadel_ability_melee_shiv": {
+   "name": "Melee",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_ability_melee_shiv.webp"
+  },
+  "citadel_ability_melee_sumo": {
+   "name": "Melee",
+   "hero": "hero_dynamo",
+   "icon": "/img/abilities/citadel_ability_melee_sumo.webp"
+  },
+  "citadel_ability_melee_targetdummy": {
+   "name": "citadel_ability_melee_targetdummy"
+  },
+  "citadel_ability_melee_tengu": {
+   "name": "Melee",
+   "hero": "hero_tengu",
+   "icon": "/img/abilities/citadel_ability_melee_tengu.webp"
+  },
+  "citadel_ability_melee_thumper": {
+   "name": "citadel_ability_melee_thumper",
+   "icon": "/img/abilities/citadel_ability_melee_thumper.webp"
+  },
+  "citadel_ability_melee_tokamak": {
+   "name": "Melee"
+  },
+  "citadel_ability_melee_warden": {
+   "name": "Melee",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_ability_melee_warden.webp"
+  },
+  "citadel_ability_melee_wraith": {
+   "name": "Melee",
+   "hero": "hero_wraith",
+   "icon": "/img/abilities/citadel_ability_melee_wraith.webp"
+  },
+  "citadel_ability_melee_yakuza": {
+   "name": "citadel_ability_melee_yakuza",
+   "icon": "/img/abilities/citadel_ability_melee_yakuza.webp"
+  },
+  "citadel_hold_melee": {
+   "name": "citadel_hold_melee"
+  },
+  "citadel_weapon_doorman_alt": {
+   "name": "citadel_weapon_doorman_alt",
+   "icon": "/img/abilities/citadel_weapon_doorman_alt.webp"
+  },
+  "citadel_weapon_doorman_set": {
+   "name": "Weapon",
+   "hero": "hero_doorman",
+   "icon": "/img/abilities/citadel_weapon_doorman_set.webp"
+  },
+  "melee_base": {
+   "name": "melee_base"
+  }
+ },
  "counts": {
-  "changes": 13,
+  "changes": 87,
   "buffs": 1,
   "nerfs": 6,
-  "added": 6,
+  "added": 8,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 3,
-  "items": 0
+  "heroes": 29,
+  "items": 0,
+  "values": 13,
+  "mechanic": 68,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9beb43041ea8bbf89b847edac94165b9de03746f47be205e864c53c9493afb05",
+  "generated": "2026-12-11T04:33:31Z",
+  "count": 66
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d275aa552e2e5f348cbe7ff274d2bbf4a1d82c7e6112597c6690d1a6a3e0f822",
+  "generated": "2026-12-11T04:40:41Z",
+  "headline": "Paige takes a clear nerf to melee scaling; Drifter sees a small gun cut; Doorman launches with shorter dashes",
+  "summary": "Paige is the main balance change: her light melee and melee boon scaling drop sharply, while heavy melee rises slightly but loses much of its spirit scaling. Drifter gets a minor reduction to bullet damage per boon. The Doorman arrives as a new hero, and his dash and air dash are both shortened by about 9%, which makes his mobility less forgiving in play.",
+  "game_wide": "Most of the game-wide entries reclassify melee abilities from Weapon to Melee type across many heroes, with no stated stat change, so their in-match effect depends on how other systems key off that type. The Hideout ball NPC juggle tuning is not a hero change.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage per boon 0.716 to 0.693 (-3%) trims his gun scaling a little. Gun-focused builds feel it most."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed",
+    "why": "Light melee 50 to 42 and melee per boon 1.58 to 1.2 cut her core damage. Heavy melee 116 to 125 only partly offsets it."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Dash 0.68s to 0.62s and air dash 0.47s to 0.43s both drop about 9%. Escape and repositioning are slightly shorter than first set."
+   }
+  ],
+  "tokens": {
+   "input": 3585,
+   "output": 1341
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_doorman",
+   "hero_drifter"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_dynamo",
+   "hero_forge",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_tengu",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.716,"new":0.693,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.716 to 0.693"},
- {"id":"paige-eheavymeleedamage-2","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EHeavyMeleeDamage","label":"Heavy melee damage","kind":"changed","old":116,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Paige: Heavy melee damage 116 to 125"},
- {"id":"paige-eheavymeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"scaling:EHeavyMeleeDamage","label":"Heavy melee damage spirit scaling","kind":"changed","old":1,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Heavy melee damage spirit scaling 1 to 0.7"},
- {"id":"paige-elightmeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","old":50,"new":42,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Light melee damage 50 to 42"},
- {"id":"paige-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","old":1.58,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Melee damage per boon 1.58 to 1.2"},
- {"id":"the-doorman-call-bell-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Call Bell: New ability"},
- {"id":"the-doorman-doorway-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Doorway: New ability"},
- {"id":"the-doorman-hotel-guest-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: New ability"},
- {"id":"the-doorman-luggage-cart-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: New ability"},
- {"id":"the-doorman-melee-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_melee_doorman","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Melee: New ability"},
- {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.47,"new":0.43,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Air dash duration 0.47s to 0.43s"},
- {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.68,"new":0.62,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Dash duration 0.68s to 0.62s"},
- {"id":"the-doorman-weapon-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"The Doorman, Weapon: New ability"}
+ {"id":"abrams-melee-m-eabilitytype","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_melee_bull","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Abrams, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Abrams melee ability type"},
+ {"id":"bebop-melee-m-eabilitytype","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_melee_bebop","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Bebop, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Bebop melee ability type"},
+ {"id":"billy-melee-m-eabilitytype","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_melee_punkgoat","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Billy, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Billy melee ability type"},
+ {"id":"calico-melee-m-eabilitytype","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_melee_nano","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Calico, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Calico melee ability type"},
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.716,"new":0.693,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.716 to 0.693"},
+ {"id":"dynamo-melee-m-eabilitytype","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_melee_sumo","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Dynamo, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Dynamo melee ability type"},
+ {"id":"grey-talon-melee-m-eabilitytype","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_melee_archer","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Grey Talon, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Grey Talon melee ability type"},
+ {"id":"haze-melee-m-eabilitytype","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_melee_haze","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Haze, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Haze melee ability type"},
+ {"id":"holliday-melee-m-eabilitytype","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_melee_astro","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Holliday, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Holliday melee ability type"},
+ {"id":"infernus-melee-m-eabilitytype","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_melee_inferno","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Infernus, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Infernus melee ability type"},
+ {"id":"ivy-melee-m-eabilitytype","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_melee_tengu","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Ivy, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Ivy melee ability type"},
+ {"id":"kelvin-melee-m-eabilitytype","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_melee_kelvin","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Kelvin, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Kelvin melee ability type"},
+ {"id":"lady-geist-melee-m-eabilitytype","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"ability_melee_ghost","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Lady Geist, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Lady Geist melee ability type"},
+ {"id":"lash-melee-m-eabilitytype","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"ability_melee_lash","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Lash, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Lash melee ability type"},
+ {"id":"mcginnis-melee-m-eabilitytype","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_melee_engineer","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"McGinnis, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"McGinnis melee ability type"},
+ {"id":"mina-melee-m-eabilitytype","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_melee_vampirebat","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Mina, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Mina melee ability type"},
+ {"id":"mo-krill-melee-m-eabilitytype","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_melee_digger","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Mo & Krill, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Mo & Krill melee ability type"},
+ {"id":"paige-eheavymeleedamage-2","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EHeavyMeleeDamage","label":"Heavy melee damage","kind":"changed","layer":"value","old":116,"new":125,"unit":"","direction":"buff","notes":"no_notes","text":"Paige: Heavy melee damage 116 to 125"},
+ {"id":"paige-eheavymeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"scaling:EHeavyMeleeDamage","label":"Heavy melee damage spirit scaling","kind":"changed","layer":"value","old":1,"new":0.7,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Heavy melee damage spirit scaling 1 to 0.7"},
+ {"id":"paige-elightmeleedamage","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:ELightMeleeDamage","label":"Light melee damage","kind":"changed","layer":"value","old":50,"new":42,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Light melee damage 50 to 42"},
+ {"id":"paige-modifier-value-base-melee-damage-from-level","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Melee damage per boon","kind":"changed","layer":"value","old":1.58,"new":1.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Paige: Melee damage per boon 1.58 to 1.2"},
+ {"id":"paradox-melee-m-eabilitytype","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_melee_chrono","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Paradox, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Paradox melee ability type"},
+ {"id":"seven-melee-m-eabilitytype","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_melee_gigawatt","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Seven, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Seven melee ability type"},
+ {"id":"shiv-melee-m-eabilitytype","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_melee_shiv","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Shiv, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Shiv melee ability type"},
+ {"id":"sinclair-melee-m-eabilitytype","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_melee_magician","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Sinclair, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Sinclair melee ability type"},
+ {"id":"the-doorman-call-bell-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Call Bell: New ability"},
+ {"id":"the-doorman-doorway-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Doorway: New ability"},
+ {"id":"the-doorman-hotel-guest-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_hotel","section_name":"Hotel Guest","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Hotel Guest: New ability"},
+ {"id":"the-doorman-luggage-cart-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_luggage_cart","section_name":"Luggage Cart","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Luggage Cart: New ability"},
+ {"id":"the-doorman-melee-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_melee_doorman","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Melee: New ability"},
+ {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.47,"new":0.43,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Air dash duration 0.47s to 0.43s"},
+ {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.68,"new":0.62,"unit":"s","direction":"nerf","notes":"no_notes","text":"The Doorman: Dash duration 0.68s to 0.62s"},
+ {"id":"the-doorman-m-bprereleaseonly","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"The Doorman: Prerelease only yes to no","ai_label":"The Doorman prerelease-only flag"},
+ {"id":"the-doorman-m-maprecommendedupgradehints-upgrade-magic-burst","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapRecommendedUpgradeHints/upgrade_magic_burst","label":"Recommended upgrade hints: Upgrade magic burst","raw_label":true,"kind":"changed","layer":"internal","old":"imbue target citadel_ability_hornet_sting","unit":"","text":"The Doorman: Recommended upgrade hints: Upgrade magic burst imbue target citadel_ability_hornet_sting to none"},
+ {"id":"the-doorman-m-maprecommendedupgradehints-upgrade-quick-silver","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapRecommendedUpgradeHints/upgrade_quick_silver","label":"Recommended upgrade hints: Upgrade quick silver","raw_label":true,"kind":"changed","layer":"internal","old":"imbue target citadel_ability_hornet_sting","unit":"","text":"The Doorman: Recommended upgrade hints: Upgrade quick silver imbue target citadel_ability_hornet_sting to none"},
+ {"id":"the-doorman-m-recommendedupgrades","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_RecommendedUpgrades/*","label":"Recommended upgrades: 18 values changed (18 removed)","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":18,"text":"The Doorman: Recommended upgrades: 18 values changed (18 removed) none to none"},
+ {"id":"the-doorman-weapon-added","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"The Doorman, Weapon: New ability"},
+ {"id":"vindicta-melee-m-eabilitytype","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_melee_hornet","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Vindicta, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Vindicta melee ability type"},
+ {"id":"viscous-melee-m-eabilitytype","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"ability_melee_viscous","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Viscous, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Viscous melee ability type"},
+ {"id":"vyper-melee-m-eabilitytype","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_melee_viper","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Vyper, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Vyper melee ability type"},
+ {"id":"warden-melee-m-eabilitytype","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_ability_melee_warden","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Warden, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Warden melee ability type"},
+ {"id":"wraith-melee-m-eabilitytype","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_melee_wraith","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Wraith, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Wraith melee ability type"},
+ {"id":"yamato-melee-m-eabilitytype","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"ability_melee_yamato","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Yamato, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Yamato melee ability type"},
+ {"id":"all-heroes-melee-m-eabilitytype","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_melee_genericperson","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"All heroes, Melee: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Melee ability type shared by all heroes"},
+ {"id":"heroes-in-development-ability-melee-boho-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_boho","section_name":"ability_melee_boho","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (boho)"},
+ {"id":"heroes-in-development-ability-melee-bomber-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_bomber","section_name":"ability_melee_bomber","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (bomber)"},
+ {"id":"heroes-in-development-ability-melee-druid-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_druid","section_name":"ability_melee_druid","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (druid)"},
+ {"id":"heroes-in-development-ability-melee-fortuna-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_fortuna","section_name":"ability_melee_fortuna","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (fortuna)"},
+ {"id":"heroes-in-development-ability-melee-graf-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_graf","section_name":"ability_melee_graf","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (graf)"},
+ {"id":"heroes-in-development-ability-melee-priest-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_priest","section_name":"ability_melee_priest","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (priest)"},
+ {"id":"heroes-in-development-ability-melee-shieldguy-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_shieldguy","section_name":"ability_melee_shieldguy","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (shieldguy)"},
+ {"id":"heroes-in-development-ability-melee-skyrunner-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_skyrunner","section_name":"ability_melee_skyrunner","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (skyrunner)"},
+ {"id":"heroes-in-development-ability-melee-swan-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_swan","section_name":"ability_melee_swan","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (swan)"},
+ {"id":"heroes-in-development-ability-melee-trapper-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_trapper","section_name":"ability_melee_trapper","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (trapper)"},
+ {"id":"heroes-in-development-ability-melee-vandal-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_vandal","section_name":"ability_melee_vandal","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (vandal)"},
+ {"id":"heroes-in-development-melee-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"ability_melee_wrecker","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (unnamed)"},
+ {"id":"heroes-in-development-citadel-ability-melee-cadence-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_cadence","section_name":"citadel_ability_melee_cadence","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (cadence)"},
+ {"id":"heroes-in-development-citadel-ability-melee-gunslinger-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_gunslinger","section_name":"citadel_ability_melee_gunslinger","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (gunslinger)"},
+ {"id":"heroes-in-development-melee-m-eabilitytype-2","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_kali","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (unnamed)"},
+ {"id":"heroes-in-development-citadel-ability-melee-targetdummy-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_targetdummy","section_name":"citadel_ability_melee_targetdummy","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (target dummy)"},
+ {"id":"heroes-in-development-citadel-ability-melee-thumper-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_thumper","section_name":"citadel_ability_melee_thumper","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (thumper)"},
+ {"id":"heroes-in-development-melee-m-eabilitytype-3","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_tokamak","section_name":"Melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (unnamed)"},
+ {"id":"heroes-in-development-citadel-ability-melee-yakuza-m-eabilitytype","group":"general","entity":"in_development","entity_name":"Heroes in development","section":"citadel_ability_melee_yakuza","section_name":"citadel_ability_melee_yakuza","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Heroes in development: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"In-development hero melee ability type (yakuza)"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-vdomainmaxs-0","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_vDomainMaxs/[0]","label":"Consecutive juggles vs randomness: Domain maxs 1","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: Domain maxs 1 30 to 15","ai_label":"Hideout ball juggle randomness: domain max 1"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-vdomainmaxs-1","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_vDomainMaxs/[1]","label":"Consecutive juggles vs randomness: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":150,"new":225,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: Domain maxs 2 150 to 225","ai_label":"Hideout ball juggle randomness: domain max 2"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-1-m-flslopeincoming","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[1]/m_flSlopeIncoming","label":"Consecutive juggles vs randomness: M spline 2: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":10.26312,"new":45.28001,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 2: Slope incoming 10.2631 to 45.28","ai_label":"Hideout ball juggle randomness: curve point 2 slope incoming"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-1-m-flslopeoutgoing","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[1]/m_flSlopeOutgoing","label":"Consecutive juggles vs randomness: M spline 2: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":10.26312,"new":45.28001,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 2: Slope outgoing 10.2631 to 45.28","ai_label":"Hideout ball juggle randomness: curve point 2 slope outgoing"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-1-x","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[1]/x","label":"Consecutive juggles vs randomness: M spline 2: X","raw_label":true,"kind":"changed","layer":"mechanic","old":3.318312,"new":1.659156,"unit":"","trend":"down","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 2: X 3.3183 to 1.6592","ai_label":"Hideout ball juggle randomness: curve point 2 X"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-2-m-flslopeincoming","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[2]/m_flSlopeIncoming","label":"Consecutive juggles vs randomness: M spline 3: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":5.621833,"new":16.865499,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 3: Slope incoming 5.6218 to 16.8655","ai_label":"Hideout ball juggle randomness: curve point 3 slope incoming"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-2-m-flslopeoutgoing","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[2]/m_flSlopeOutgoing","label":"Consecutive juggles vs randomness: M spline 3: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":5.621833,"new":16.865499,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 3: Slope outgoing 5.6218 to 16.8655","ai_label":"Hideout ball juggle randomness: curve point 3 slope outgoing"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-2-x","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[2]/x","label":"Consecutive juggles vs randomness: M spline 3: X","raw_label":true,"kind":"changed","layer":"mechanic","old":6.963016,"new":2.556732,"unit":"","trend":"down","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 3: X 6.963 to 2.5567","ai_label":"Hideout ball juggle randomness: curve point 3 X"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-2-y","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[2]/y","label":"Consecutive juggles vs randomness: M spline 3: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":71.462265,"new":115.768867,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 3: Y 71.4623 to 115.7689","ai_label":"Hideout ball juggle randomness: curve point 3 Y"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-3-m-flslopeincoming","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[3]/m_flSlopeIncoming","label":"Consecutive juggles vs randomness: M spline 4: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":3.409202,"new":8.778332,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 4: Slope incoming 3.4092 to 8.7783","ai_label":"Hideout ball juggle randomness: curve point 4 slope incoming"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-3-m-flslopeoutgoing","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[3]/m_flSlopeOutgoing","label":"Consecutive juggles vs randomness: M spline 4: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":3.409202,"new":8.778332,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 4: Slope outgoing 3.4092 to 8.7783","ai_label":"Hideout ball juggle randomness: curve point 4 slope outgoing"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-3-x","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[3]/x","label":"Consecutive juggles vs randomness: M spline 4: X","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 4: X 30 to 15","ai_label":"Hideout ball juggle randomness: curve point 4 X"},
+ {"id":"hideout-ball-npc-m-consecutivejugglesvsrandomness-m-spline-3-y","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ConsecutiveJugglesVsRandomness/m_spline/[3]/y","label":"Consecutive juggles vs randomness: M spline 4: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":150,"new":225,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Consecutive juggles vs randomness: M spline 4: Y 150 to 225","ai_label":"Hideout ball juggle randomness: curve point 4 Y"},
+ {"id":"hideout-ball-npc-fl-maxextragravityscale","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:fl_MaxExtraGravityScale","label":"Fl max extra gravity scale","raw_label":true,"kind":"changed","layer":"mechanic","new":0.9,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Fl max extra gravity scale none to 0.9","ai_label":"Hideout ball max extra gravity scale"},
+ {"id":"hideout-ball-npc-m-ballapexparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_BallApexParticle","label":"Ball apex particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/disarm_projectile_impact_flash.vpcf","unit":"","text":"Hideout ball (NPC): Ball apex particle none to resource_name:particles/abilities/disarm_projectile_impact_flash.vpcf"},
+ {"id":"hideout-ball-npc-m-personalbestparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_PersonalBestParticle","label":"Personal best particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Hideout ball (NPC): Personal best particle none to resource_name:"},
+ {"id":"hideout-ball-npc-m-sessionbestparticle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_SessionBestParticle","label":"Session best particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Hideout ball (NPC): Session best particle none to resource_name:"},
+ {"id":"other-abilities-close-doors-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_doorman_doorway_close","section_name":"Close Doors","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-ability-melee-butcher-m-eabilitytype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_melee_butcher","section_name":"ability_melee_butcher","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Other abilities: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Butcher melee ability type"},
+ {"id":"other-abilities-citadel-ability-melee-architect-m-eabilitytype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_architect","section_name":"citadel_ability_melee_architect","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Other abilities: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Architect melee ability type"},
+ {"id":"other-abilities-citadel-ability-melee-butcher-m-eabilitytype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_melee_butcher","section_name":"citadel_ability_melee_butcher","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Other abilities: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Butcher (citadel) melee ability type"},
+ {"id":"other-abilities-citadel-hold-melee-m-eabilitytype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_hold_melee","section_name":"citadel_hold_melee","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Other abilities: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Hold melee ability type"},
+ {"id":"other-abilities-citadel-weapon-doorman-alt-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_doorman_alt","section_name":"citadel_weapon_doorman_alt","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-melee-base-m-eabilitytype","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"melee_base","section_name":"melee_base","stat":"struct:m_eAbilityType","label":"Ability type","raw_label":true,"kind":"changed","layer":"mechanic","old":"EAbilityType_Weapon","new":"EAbilityType_Melee","unit":"","notes":"no_notes","text":"Other abilities: Ability type EAbilityType_Weapon to EAbilityType_Melee","ai_label":"Base melee ability type"}
  ]
 }

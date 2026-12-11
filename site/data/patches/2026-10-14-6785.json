@@ -1,61 +1,259 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-14-6785",
  "build": 6785,
- "previous_build": 6779,
+ "previous_build": 6782,
  "date": "2026-10-14",
  "time": "2026-10-15T03:14:32Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "c9e648071661aaaa794507bb304cf52679eb2a10",
-  "previous_commit": "0c38f9d31c4905e0fe1a292afe91aa3d01044baf",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0c38f9d31c49...c9e648071661"
+  "previous_commit": "a9e0c695d49df9b15651b8e5b02f41847e8b428d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a9e0c695d49d...c9e648071661"
  },
+ "kind": "data",
  "official_notes": {
   "title": "Minor Update - 10-14-2026",
   "url": "https://store.steampowered.com/news/app/1422450/view/1846651706676198",
   "posted": "2026-10-15T03:11:58Z",
   "gid": "1846651706676198"
  },
+ "notes": {
+  "title": "Minor Update - 10-14-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846651706676198",
+  "posted": "2026-10-15T03:11:58Z",
+  "gid": "1846651706676198",
+  "lines": [
+   "Radiant Regeneration: Spirit scaling reduced from 0.04 to 0.035",
+   "Baba: Spirit Resistance scaling reduced from 0.12 to 0.1",
+   "Baba: Now has -7% Base Bullet Resistance",
+   "Baba: Threadsap - Spirit reduction on enemies now ends when Baba dies",
+   "Baba: Threadsap - Cooldown increased from 26s to 28s",
+   "Baba: Granny Long Legs - Cooldown increased from 30s to 32s",
+   "Baba: Granny Long Legs - Repeat light melees while airborne now have diminishing forward momentum",
+   "Baba: Granny Long Legs - Light melee upward launch reduced (looking up no longer lifts her as high)",
+   "Baba: Granny Long Legs - Heavy melee ground pound no longer gains horizontal speed when landing on slopes",
+   "Baba: Baba's Brew - Barrier scaling reduced from 1.2 to 0.7",
+   "Baba: Baba's Brew - Barrier reduced from 100 to 90",
+   "Baba: Baba's Brew - Cooldown increased from 25s to 27s (moved to T2)",
+   "Street Brawl: Baba Threadsap duration lasts 35% less",
+   "Deadman Danny: Health regen increased from 2.5 to 3.25",
+   "Deadman Danny: Base health increased from 680 to 730",
+   "Deadman Danny: Gun - Base bullet damage for uncharged shots from 12 to 15 and charged shots from 44 to 48",
+   "Deadman Danny: Chimera Mk1 - Cooldown boon scaling increased from -0.25 to -0.45",
+   "Deadman Danny: Chimera Mk1 - Heal on hit spirit scaling increased from 1 to 2",
+   "Deadman Danny: Chimera Mk1 weapon scaling increased from 1.15 to 1.4",
+   "Deadman Danny: Strix Salvo - Cooldown from 30s to 25s",
+   "Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1",
+   "Deadman Danny: Strix Salvo - T2 increased from \"+20 damage / +35 mark damage\" to \"+30 damage / +45 mark damage\"",
+   "Deadman Danny: Strix Salvo - T3 increased from +0.2 spirit scaling to +0.35",
+   "Deadman Danny: Close the Deal - 1AP increased from +50 to +90",
+   "Deadman Danny: Chimera Mk1 - Slow effectiveness in air reduced by 15%",
+   "Deadman Danny: Rocket Jumping - Self damage from 6.5% max HP to 5% and is now spirit damage",
+   "Deadman Danny: Close The Deal - Bonus damage to under half health targets increased from +50% to +75%"
+  ],
+  "checked": true
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_deadpack"
+  ],
+  "nerfed": [
+   "hero_baba"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "upgrade_resonant_healing": {
+   "name": "Radiant Regeneration",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "radiant-regeneration",
+   "icon": "/img/items/upgrade_resonant_healing.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_melee": {
+   "name": "Melee"
+  },
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_bubbling_brew": {
+   "name": "Threadsap",
+   "hero": "hero_baba",
+   "slot": 1,
+   "icon": "/img/abilities/ability_baba_bubbling_brew.webp"
+  },
+  "ability_baba_hexing_brew": {
+   "name": "Baba's Brew",
+   "hero": "hero_baba",
+   "slot": 3,
+   "icon": "/img/abilities/ability_baba_hexing_brew.webp"
+  },
+  "ability_deadpack_chargeblast": {
+   "name": "Strix Salvo",
+   "hero": "hero_deadpack",
+   "slot": 1,
+   "icon": "/img/abilities/ability_deadpack_chargeblast.webp"
+  },
+  "ability_deadpack_primary_weapon_charge": {
+   "name": "Weapon",
+   "hero": "hero_deadpack",
+   "icon": "/img/abilities/ability_deadpack_primary_weapon_charge.webp"
+  },
+  "ability_deadpack_rocketeer": {
+   "name": "Chimera Mk1",
+   "hero": "hero_deadpack",
+   "slot": 2,
+   "icon": "/img/abilities/ability_deadpack_rocketeer.webp"
+  },
+  "ability_deadpack_ultimate": {
+   "name": "Close The Deal",
+   "hero": "hero_deadpack",
+   "slot": 4,
+   "icon": "/img/abilities/ability_deadpack_ultimate.webp"
+  }
+ },
  "counts": {
-  "changes": 26,
+  "changes": 44,
   "buffs": 14,
   "nerfs": 7,
   "added": 0,
   "removed": 0,
-  "in_notes": 26,
+  "in_notes": 31,
   "not_in_notes": 0,
-  "unmatched": 0,
+  "unmatched": 13,
   "heroes": 2,
-  "items": 1
+  "items": 1,
+  "values": 26,
+  "mechanic": 18,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "47cc94cc3ae57b520a9594bc61bb7e7fdfc67cfcf5059714a2bfa0f4fa389957",
+  "generated": "2026-12-11T04:30:57Z",
+  "headline": "Baba takes a broad nerf across her kit; Deadman Danny gets a large buff to health, guns and Strix Salvo",
+  "summary": "Baba loses durability and tempo: longer cooldowns on Threadsap and Granny Long Legs, a smaller Baba's Brew barrier with a slower cooldown, weaker spirit resistance scaling and a bullet resistance penalty. Deadman Danny gets more health and regen, higher gun damage, a faster Strix Salvo and a stronger Close The Deal, with a few offsets such as weaker air slow on Chimera. Net effect: Baba is pushed down and Danny is pushed up.",
+  "game_wide": "The only game-wide line is a small cut to Radiant Regeneration's spirit scaling, which slightly reduces sustain for spirit-heavy builds that rely on it.",
+  "heroes": [
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_deadpack",
+    "hero": "Deadman Danny",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 3578,
+   "output": 1265
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_deadpack"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1ea0beb87889db3ff0767286623c5f25d4b476fcf29c8f819aecb4dc920bf5f9",
+  "generated": "2026-12-11T04:30:59Z",
+  "count": 18
  },
  "changes": [
- {"id":"baba-granny-long-legs-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":32,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Granny Long Legs - Cooldown increased from 30s to 32s","text":"Baba, Granny Long Legs: Cooldown 30s to 32s"},
- {"id":"baba-threadsap-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":28,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Threadsap - Cooldown increased from 26s to 28s","text":"Baba, Threadsap: Cooldown 26s to 28s"},
- {"id":"baba-baba-s-brew-combatbarrier","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:CombatBarrier","label":"Barrier","kind":"changed","old":100,"new":90,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Barrier scaling reduced from 1.2 to 0.7","text":"Baba, Baba's Brew: Barrier 100 to 90"},
- {"id":"baba-baba-s-brew-combatbarrier-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","old":1.2,"new":0.7,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Barrier scaling reduced from 1.2 to 0.7","text":"Baba, Baba's Brew: Barrier spirit scaling 1.2 to 0.7"},
- {"id":"baba-baba-s-brew-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":25,"new":27,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Cooldown increased from 25s to 27s (moved to T2)","text":"Baba, Baba's Brew: Cooldown 25s to 27s"},
- {"id":"baba-baba-s-brew-2-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-12,"new":-14,"unit":"s","direction":"buff","notes":"in_notes","note":"Baba: Baba's Brew - Cooldown increased from 25s to 27s (moved to T2)","text":"Baba, Baba's Brew: Cooldown (upgrade 2) -12s to -14s"},
- {"id":"baba-ebulletarmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EBulletArmorDamageReduction","label":"Bullet resist","kind":"changed","new":-7,"unit":"%","notes":"in_notes","note":"Baba: Spirit Resistance scaling reduced from 0.12 to 0.1","text":"Baba: Bullet resist none to -7%"},
- {"id":"baba-etecharmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"scaling:ETechArmorDamageReduction","label":"Spirit resist spirit scaling","kind":"changed","old":0.12,"new":0.1,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Spirit Resistance scaling reduced from 0.12 to 0.1","text":"Baba: Spirit resist spirit scaling 0.12 to 0.1"},
- {"id":"deadman-danny-strix-salvo-abilitycooldown","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":30,"new":25,"unit":"s","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Cooldown from 30s to 25s","text":"Deadman Danny, Strix Salvo: Cooldown 30s to 25s"},
- {"id":"deadman-danny-strix-salvo-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:CoatedDamage","label":"Marked Damage spirit scaling","kind":"changed","old":0.9,"new":1.1,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1","text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling 0.9 to 1.1"},
- {"id":"deadman-danny-strix-salvo-2-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":20,"new":30,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Cooldown from 30s to 25s","text":"Deadman Danny, Strix Salvo: Damage (upgrade 2) 20 to 30"},
- {"id":"deadman-danny-strix-salvo-2-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:2:CoatedDamage","label":"Marked Damage","tier":2,"kind":"changed","old":35,"new":45,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1","text":"Deadman Danny, Strix Salvo: Marked Damage (upgrade 2) 35 to 45"},
- {"id":"deadman-danny-strix-salvo-3-damage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"kind":"changed","old":0.225,"new":0.35,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1","text":"Deadman Danny, Strix Salvo: Damage spirit scaling (upgrade 3) 0.225 to 0.35"},
- {"id":"deadman-danny-strix-salvo-3-coateddamage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:CoatedDamage:EAddToScale","label":"Marked Damage spirit scaling","tier":3,"kind":"changed","old":0.2,"new":0.35,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1","text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling (upgrade 3) 0.2 to 0.35"},
- {"id":"deadman-danny-weapon-m-flbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":12,"new":15,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Gun - Base bullet damage for uncharged shots from 12 to 15 and charged shots from 44 to 48","text":"Deadman Danny, Weapon: Bullet damage 12 to 15"},
- {"id":"deadman-danny-chimera-mk1-abilitycooldown-elevelupboons","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"scale:AbilityCooldown:ELevelUpBoons","label":"Cooldown scaling with e level up boons","kind":"changed","old":-0.25,"new":-0.45,"unit":"","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Cooldown boon scaling increased from -0.25 to -0.45","text":"Deadman Danny, Chimera Mk1: Cooldown scaling with e level up boons -0.25 to -0.45"},
- {"id":"deadman-danny-chimera-mk1-explosionbulletdamage-ebaseweapondamageincrease","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"scale:ExplosionBulletDamage:EBaseWeaponDamageIncrease","label":"Explosion Damage scaling with e base weapon damage increase","kind":"changed","old":1.15,"new":1.4,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Cooldown boon scaling increased from -0.25 to -0.45","text":"Deadman Danny, Chimera Mk1: Explosion Damage scaling with e base weapon damage increase 1.15 to 1.4"},
- {"id":"deadman-danny-chimera-mk1-heatgainrateslowpercenteffectiveness","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"prop:HeatGainRateSlowPercentEffectiveness","label":"Heat gain rate slow percent effectiveness","kind":"changed","old":75,"unit":"","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Slow effectiveness in air reduced by 15%","text":"Deadman Danny, Chimera Mk1: Heat gain rate slow percent effectiveness 75 to none"},
- {"id":"deadman-danny-chimera-mk1-maxhealthselfdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"prop:MaxHealthSelfDamagePercent","label":"Self Damage","kind":"changed","old":12,"new":10,"unit":"","notes":"in_notes","note":"Deadman Danny: Gun - Base bullet damage for uncharged shots from 12 to 15 and charged shots from 44 to 48","text":"Deadman Danny, Chimera Mk1: Self Damage 12 to 10"},
- {"id":"deadman-danny-chimera-mk1-2-healonhit-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit:EAddToScale","label":"Heal On Hit spirit scaling","tier":2,"kind":"changed","old":1,"new":2,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Cooldown boon scaling increased from -0.25 to -0.45","text":"Deadman Danny, Chimera Mk1: Heal On Hit spirit scaling (upgrade 2) 1 to 2"},
- {"id":"deadman-danny-chimera-mk1-3-overheatlockoutdurationreductiononplayerhitpercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:3:OverheatLockoutDurationReductionOnPlayerHitPercent","label":"Overheat lockout duration reduction on player hit percent","tier":3,"kind":"changed","old":40,"new":50,"unit":"","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Heal on hit spirit scaling increased from 1 to 2","text":"Deadman Danny, Chimera Mk1: Overheat lockout duration reduction on player hit percent (upgrade 3) 40 to 50"},
- {"id":"deadman-danny-close-the-deal-bonusdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","old":50,"new":75,"unit":"%","direction":"buff","notes":"in_notes","note":"Deadman Danny: Close The Deal - Bonus damage to under half health targets increased from +50% to +75%","text":"Deadman Danny, Close The Deal: Bonus Damage 50% to 75%"},
- {"id":"deadman-danny-close-the-deal-1-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":50,"new":90,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Close the Deal - 1AP increased from +50 to +90","text":"Deadman Danny, Close The Deal: Damage (upgrade 1) 50 to 90"},
- {"id":"deadman-danny-ebasehealthregen","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","old":2.5,"new":3.25,"unit":"/s","direction":"buff","notes":"in_notes","note":"Deadman Danny: Health regen increased from 2.5 to 3.25","text":"Deadman Danny: Health regen 2.5/s to 3.25/s"},
- {"id":"deadman-danny-emaxhealth","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":680,"new":730,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Health regen increased from 2.5 to 3.25","text":"Deadman Danny: Max health 680 to 730"},
- {"id":"radiant-regeneration-regeneration","group":"items","entity":"upgrade_resonant_healing","entity_name":"Radiant Regeneration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:Regeneration","label":"Regeneration spirit scaling","kind":"changed","old":0.04,"new":0.035,"unit":"","direction":"nerf","notes":"in_notes","note":"Radiant Regeneration: Spirit scaling reduced from 0.04 to 0.035","text":"Radiant Regeneration: Regeneration spirit scaling 0.04 to 0.035"}
+ {"id":"baba-granny-long-legs-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":32,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Granny Long Legs - Cooldown increased from 30s to 32s","note_index":5,"text":"Baba, Granny Long Legs: Cooldown 30s to 32s"},
+ {"id":"baba-threadsap-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":26,"new":28,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Threadsap - Cooldown increased from 26s to 28s","note_index":4,"text":"Baba, Threadsap: Cooldown 26s to 28s"},
+ {"id":"baba-threadsap-m-mapabilityproperties-debuffduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"struct:m_mapAbilityProperties/DebuffDuration/m_strStreetBrawlValue","label":"Ability properties: Debuff duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":14,"unit":"","notes":"in_notes","note":"Street Brawl: Baba Threadsap duration lasts 35% less","note_index":12,"text":"Baba, Threadsap: Ability properties: Debuff duration: Street brawl value none to 14","ai_label":"Threadsap debuff duration in Street Brawl"},
+ {"id":"baba-threadsap-m-vecabilityupgrades-1-m-vecpropertyupgrades-debuffduration-m-strstreetbraw","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=DebuffDuration]/m_strStreetBrawlBonus","label":"Ability upgrades 2: Property upgrades: debuff duration: Street brawl bonus","raw_label":true,"kind":"changed","layer":"mechanic","new":5,"unit":"","notes":"in_notes","note_ref":"baba-threadsap-m-mapabilityproperties-debuffduration-m-strstreetbrawlvalue","text":"Baba, Threadsap: Ability upgrades 2: Property upgrades: debuff duration: Street brawl bonus none to 5","ai_label":"Threadsap debuff duration Street Brawl upgrade bonus"},
+ {"id":"baba-baba-s-brew-combatbarrier","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:CombatBarrier","label":"Barrier","kind":"changed","layer":"value","old":100,"new":90,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Barrier reduced from 100 to 90","note_index":10,"text":"Baba, Baba's Brew: Barrier 100 to 90"},
+ {"id":"baba-baba-s-brew-combatbarrier-2","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","layer":"value","old":1.2,"new":0.7,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Barrier scaling reduced from 1.2 to 0.7","note_index":9,"text":"Baba, Baba's Brew: Barrier spirit scaling 1.2 to 0.7"},
+ {"id":"baba-baba-s-brew-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":25,"new":27,"unit":"s","direction":"nerf","notes":"in_notes","note":"Baba: Baba's Brew - Cooldown increased from 25s to 27s (moved to T2)","note_index":11,"text":"Baba, Baba's Brew: Cooldown 25s to 27s"},
+ {"id":"baba-baba-s-brew-2-abilitycooldown","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-12,"new":-14,"old_display":"-12s","new_display":"-14s","unit":"s","direction":"buff","notes":"unmatched","text":"Baba, Baba's Brew T2 upgrade: -12s Cooldown to -14s Cooldown"},
+ {"id":"baba-ebulletarmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"stat:EBulletArmorDamageReduction","label":"Bullet resist","kind":"changed","layer":"value","new":-7,"unit":"%","notes":"in_notes","note":"Baba: Now has -7% Base Bullet Resistance","note_index":2,"text":"Baba: Bullet resist none to -7%"},
+ {"id":"baba-etecharmordamagereduction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"base","section_name":"Base stats","stat":"scaling:ETechArmorDamageReduction","label":"Spirit resist spirit scaling","kind":"changed","layer":"value","old":0.12,"new":0.1,"unit":"","direction":"nerf","notes":"in_notes","note":"Baba: Spirit Resistance scaling reduced from 0.12 to 0.1","note_index":1,"text":"Baba: Spirit resist spirit scaling 0.12 to 0.1"},
+ {"id":"deadman-danny-strix-salvo-abilitycooldown","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":25,"unit":"s","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Cooldown from 30s to 25s","note_index":19,"text":"Deadman Danny, Strix Salvo: Cooldown 30s to 25s"},
+ {"id":"deadman-danny-strix-salvo-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"scale:CoatedDamage","label":"Marked Damage spirit scaling","kind":"changed","layer":"value","old":0.9,"new":1.1,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - Damage spirit scaling from 0.9 to 1.1","note_index":20,"text":"Deadman Danny, Strix Salvo: Marked Damage spirit scaling 0.9 to 1.1"},
+ {"id":"deadman-danny-strix-salvo-2-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":30,"old_display":"+20","new_display":"+30","unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Strix Salvo - T2 increased from \"+20 damage / +35 mark damage\" to \"+30 damage / +45 mark damage\"","note_index":21,"text":"Deadman Danny, Strix Salvo T2 upgrade: +20 Damage to +30 Damage"},
+ {"id":"deadman-danny-strix-salvo-2-coateddamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:2:CoatedDamage","label":"Marked Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":35,"new":45,"old_display":"+35","new_display":"+45","unit":"","direction":"buff","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-2-damage","text":"Deadman Danny, Strix Salvo T2 upgrade: +35 Marked Damage to +45 Marked Damage"},
+ {"id":"deadman-danny-strix-salvo-3-damage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:Damage:EAddToScale","label":"Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.225,"new":0.35,"old_display":"+0.225","new_display":"+0.35","unit":"","direction":"buff","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-2-damage","text":"Deadman Danny, Strix Salvo T3 upgrade: +0.225 Damage spirit scaling to +0.35 Damage spirit scaling"},
+ {"id":"deadman-danny-strix-salvo-3-coateddamage-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"upgrade:3:CoatedDamage:EAddToScale","label":"Marked Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.2,"new":0.35,"old_display":"+0.2","new_display":"+0.35","unit":"","direction":"buff","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-2-damage","text":"Deadman Danny, Strix Salvo T3 upgrade: +0.2 Marked Damage spirit scaling to +0.35 Marked Damage spirit scaling"},
+ {"id":"deadman-danny-strix-salvo-m-fltrackedprojectilespeed","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"struct:m_flTrackedProjectileSpeed","label":"Tracked projectile speed","raw_label":true,"kind":"changed","layer":"mechanic","old":6000,"new":7000,"unit":"","notes":"unmatched","text":"Deadman Danny, Strix Salvo: Tracked projectile speed 6000 to 7000","ai_label":"Strix Salvo projectile speed"},
+ {"id":"deadman-danny-weapon-m-flbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12,"new":15,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Gun - Base bullet damage for uncharged shots from 12 to 15 and charged shots from 44 to 48","note_index":15,"text":"Deadman Danny, Weapon: Bullet damage 12 to 15"},
+ {"id":"deadman-danny-weapon-m-flrocketjumpforceupbias","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_flRocketJumpForceUpBias","label":"Rocket jump force up bias","raw_label":true,"kind":"changed","layer":"mechanic","old":23,"new":18,"unit":"","notes":"in_notes","note":"Deadman Danny: Rocket Jumping - Self damage from 6.5% max HP to 5% and is now spirit damage","note_index":25,"text":"Deadman Danny, Weapon: Rocket jump force up bias 23 to 18","ai_label":"Rocket Jump upward force bias"},
+ {"id":"deadman-danny-weapon-m-flrocketjumpforcewallmultiplier","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_flRocketJumpForceWallMultiplier","label":"Rocket jump force wall multiplier","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":0.65,"unit":"","notes":"in_notes","note_ref":"deadman-danny-weapon-m-flrocketjumpforceupbias","text":"Deadman Danny, Weapon: Rocket jump force wall multiplier 0.5 to 0.65","ai_label":"Rocket Jump force multiplier when jumping off walls"},
+ {"id":"deadman-danny-weapon-m-flrocketjumpselfdamagemaxhealthpercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_flRocketJumpSelfDamageMaxHealthPercent","label":"Rocket jump self damage max health percent","raw_label":true,"kind":"changed","layer":"mechanic","old":6.5,"new":5,"unit":"","notes":"in_notes","note_ref":"deadman-danny-strix-salvo-2-damage","text":"Deadman Danny, Weapon: Rocket jump self damage max health percent 6.5 to 5","ai_label":"Rocket Jumping self damage as percent of max health"},
+ {"id":"deadman-danny-weapon-m-mapweaponinfos-primary-m-flchargedbulletdamage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"struct:m_mapWeaponInfos/primary/m_flChargedBulletDamage","label":"Weapon infos: Primary: Charged bullet damage","raw_label":true,"kind":"changed","layer":"mechanic","old":44,"new":48,"unit":"","notes":"in_notes","note_ref":"deadman-danny-weapon-m-flbulletdamage","text":"Deadman Danny, Weapon: Weapon infos: Primary: Charged bullet damage 44 to 48","ai_label":"Gun charged shot base bullet damage"},
+ {"id":"deadman-danny-chimera-mk1-abilitycooldown-elevelupboons","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"scale:AbilityCooldown:ELevelUpBoons","label":"Cooldown scaling with level up boons","kind":"changed","layer":"value","old":-0.25,"new":-0.45,"unit":"","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Cooldown boon scaling increased from -0.25 to -0.45","note_index":16,"text":"Deadman Danny, Chimera Mk1: Cooldown scaling with level up boons -0.25 to -0.45"},
+ {"id":"deadman-danny-chimera-mk1-explosionbulletdamage-ebaseweapondamageincrease","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"scale:ExplosionBulletDamage:EBaseWeaponDamageIncrease","label":"Explosion Damage scaling with base weapon damage increase","kind":"changed","layer":"value","old":1.15,"new":1.4,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 weapon scaling increased from 1.15 to 1.4","note_index":18,"text":"Deadman Danny, Chimera Mk1: Explosion Damage scaling with base weapon damage increase 1.15 to 1.4"},
+ {"id":"deadman-danny-chimera-mk1-heatgainrateslowpercenteffectiveness","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"prop:HeatGainRateSlowPercentEffectiveness","label":"Heat gain rate slow percent effectiveness","kind":"changed","layer":"value","old":75,"unit":"","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Slow effectiveness in air reduced by 15%","note_index":24,"text":"Deadman Danny, Chimera Mk1: Heat gain rate slow percent effectiveness 75 to none"},
+ {"id":"deadman-danny-chimera-mk1-maxhealthselfdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"prop:MaxHealthSelfDamagePercent","label":"Self Damage","kind":"changed","layer":"value","old":12,"new":10,"unit":"","notes":"unmatched","text":"Deadman Danny, Chimera Mk1: Self Damage 12 to 10"},
+ {"id":"deadman-danny-chimera-mk1-2-healonhit-eaddtoscale","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:2:HealOnHit:EAddToScale","label":"Heal On Hit spirit scaling","tier":2,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":1,"new":2,"old_display":"+1","new_display":"+2","unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Chimera Mk1 - Heal on hit spirit scaling increased from 1 to 2","note_index":17,"text":"Deadman Danny, Chimera Mk1 T2 upgrade: +1 Heal On Hit spirit scaling to +2 Heal On Hit spirit scaling"},
+ {"id":"deadman-danny-chimera-mk1-3-overheatlockoutdurationreductiononplayerhitpercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"upgrade:3:OverheatLockoutDurationReductionOnPlayerHitPercent","label":"Overheat lockout duration reduction on player hit percent","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"new":50,"old_display":"+40","new_display":"+50","unit":"","notes":"unmatched","text":"Deadman Danny, Chimera Mk1 T3 upgrade: +40 Overheat lockout duration reduction on player hit percent to +50 Overheat lockout duration reduction on player hit percent"},
+ {"id":"deadman-danny-chimera-mk1-m-flsloweffectivenesslateral","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"struct:m_flSlowEffectivenessLateral","label":"Slow effectiveness lateral","raw_label":true,"kind":"changed","layer":"mechanic","old":1,"new":0.7,"unit":"","notes":"in_notes","note_ref":"deadman-danny-chimera-mk1-heatgainrateslowpercenteffectiveness","text":"Deadman Danny, Chimera Mk1: Slow effectiveness lateral 1 to 0.7","ai_label":"Chimera Mk1 slow effectiveness, lateral movement"},
+ {"id":"deadman-danny-chimera-mk1-m-flsloweffectivenessvertical","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"struct:m_flSlowEffectivenessVertical","label":"Slow effectiveness vertical","raw_label":true,"kind":"changed","layer":"mechanic","old":0.5,"new":0.35,"unit":"","notes":"in_notes","note_ref":"deadman-danny-chimera-mk1-heatgainrateslowpercenteffectiveness","text":"Deadman Danny, Chimera Mk1: Slow effectiveness vertical 0.5 to 0.35","ai_label":"Chimera Mk1 slow effectiveness, vertical movement"},
+ {"id":"deadman-danny-close-the-deal-bonusdamagepercent","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","layer":"value","old":50,"new":75,"unit":"%","direction":"buff","notes":"in_notes","note":"Deadman Danny: Close The Deal - Bonus damage to under half health targets increased from +50% to +75%","note_index":26,"text":"Deadman Danny, Close The Deal: Bonus Damage 50% to 75%"},
+ {"id":"deadman-danny-close-the-deal-1-damage","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":50,"new":90,"old_display":"+50","new_display":"+90","unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Close the Deal - 1AP increased from +50 to +90","note_index":23,"text":"Deadman Danny, Close The Deal T1 upgrade: +50 Damage to +90 Damage"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-vdomainmaxs-0","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_vDomainMaxs/[0]","label":"Apex speed by distance: Domain maxs 1","raw_label":true,"kind":"changed","layer":"mechanic","old":280,"new":160,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: Domain maxs 1 280 to 160","ai_label":"Close The Deal flight speed curve, distance limit"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-0-y","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[0]/y","label":"Apex speed by distance: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":0.1,"new":0.3,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 1: Y 0.1 to 0.3","ai_label":"Close The Deal flight speed curve, point 1 value"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-1-m-flslopeincoming","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[1]/m_flSlopeIncoming","label":"Apex speed by distance: M spline 2: Slope incoming","raw_label":true,"kind":"changed","layer":"mechanic","old":0.002375,"new":0,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 2: Slope incoming 0.0024 to 0","ai_label":"Close The Deal flight speed curve, point 2 incoming slope"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-1-m-flslopeoutgoing","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[1]/m_flSlopeOutgoing","label":"Apex speed by distance: M spline 2: Slope outgoing","raw_label":true,"kind":"changed","layer":"mechanic","old":0.002375,"new":0,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 2: Slope outgoing 0.0024 to 0","ai_label":"Close The Deal flight speed curve, point 2 outgoing slope"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-1-x","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[1]/x","label":"Apex speed by distance: M spline 2: X","raw_label":true,"kind":"changed","layer":"mechanic","old":19.67339,"new":10,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 2: X 19.6734 to 10","ai_label":"Close The Deal flight speed curve, point 2 distance"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-1-y","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[1]/y","label":"Apex speed by distance: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":0.1,"new":0.3,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 2: Y 0.1 to 0.3","ai_label":"Close The Deal flight speed curve, point 2 value"},
+ {"id":"deadman-danny-close-the-deal-m-flapexspeedbydistance-m-spline-2-x","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flApexSpeedByDistance/m_spline/[2]/x","label":"Apex speed by distance: M spline 3: X","raw_label":true,"kind":"changed","layer":"mechanic","old":280,"new":160,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Apex speed by distance: M spline 3: X 280 to 160","ai_label":"Close The Deal flight speed curve, point 3 distance"},
+ {"id":"deadman-danny-close-the-deal-m-flmaxpossibleflyheight","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"struct:m_flMaxPossibleFlyHeight","label":"Max possible fly height","raw_label":true,"kind":"changed","layer":"mechanic","new":1800,"unit":"","notes":"unmatched","text":"Deadman Danny, Close The Deal: Max possible fly height none to 1800","ai_label":"Close The Deal maximum flight height"},
+ {"id":"deadman-danny-ebasehealthregen","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EBaseHealthRegen","label":"Health regen","kind":"changed","layer":"value","old":2.5,"new":3.25,"unit":"/s","direction":"buff","notes":"in_notes","note":"Deadman Danny: Health regen increased from 2.5 to 3.25","note_index":13,"text":"Deadman Danny: Health regen 2.5/s to 3.25/s"},
+ {"id":"deadman-danny-emaxhealth","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":680,"new":730,"unit":"","direction":"buff","notes":"in_notes","note":"Deadman Danny: Base health increased from 680 to 730","note_index":14,"text":"Deadman Danny: Max health 680 to 730"},
+ {"id":"radiant-regeneration-regeneration","group":"items","entity":"upgrade_resonant_healing","entity_name":"Radiant Regeneration","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:Regeneration","label":"Regeneration spirit scaling","kind":"changed","layer":"value","old":0.04,"new":0.035,"unit":"","direction":"nerf","notes":"in_notes","note":"Radiant Regeneration: Spirit scaling reduced from 0.04 to 0.035","note_index":0,"text":"Radiant Regeneration: Regeneration spirit scaling 0.04 to 0.035"},
+ {"id":"other-abilities-melee-m-mapattacks-ebababenchmeleeattack-light-m-flattackimpulsemaxupward","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_baba_bench_melee","section_name":"Melee","stat":"struct:m_mapAttacks/EBabaBenchMeleeAttack_Light/m_flAttackImpulseMaxUpward","label":"Attacks: E baba bench melee attack light: Attack impulse max upward","raw_label":true,"kind":"changed","layer":"mechanic","new":150,"unit":"","notes":"unmatched","text":"Other abilities: Attacks: E baba bench melee attack light: Attack impulse max upward none to 150","ai_label":"Baba light melee maximum upward launch"}
  ]
 }

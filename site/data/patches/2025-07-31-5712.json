@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-07-31-5712",
+ "build": 5712,
+ "previous_build": 5711,
+ "date": "2025-07-31",
+ "time": "2025-07-31T17:16:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1aac1d6e2e19b418d087fba2cfb1b370adc62ad5",
+  "previous_commit": "1a6363c7f82ed48e1cb901472f8ed755ad619299",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1a6363c7f82e...1aac1d6e2e19"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_magic_shock": {
+   "name": "Tankbuster",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "tankbuster",
+   "icon": "/img/items/upgrade_magic_shock.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "69b8c87afd4432905a70178b1887afdebe246c0427899c7621c75cf5d70feff3",
+  "generated": "2026-12-11T04:33:33Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"tankbuster-m-autointrinsicmodifiers-modifier-tech-burst-proc-m-bignoreresists","group":"items","entity":"upgrade_magic_shock","entity_name":"Tankbuster","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_burst_proc]/m_bIgnoreResists","label":"Auto intrinsic modifiers: tech burst proc: Ignore resists","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Tankbuster: Auto intrinsic modifiers: tech burst proc: Ignore resists none to yes","ai_label":"Tankbuster burst proc ignores resistances"}
+ ]
+}

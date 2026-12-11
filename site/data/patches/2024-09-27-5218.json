@@ -1,0 +1,67 @@
+{
+ "schema": 2,
+ "id": "2024-09-27-5218",
+ "build": 5218,
+ "previous_build": 5216,
+ "date": "2024-09-27",
+ "time": "2024-09-27T23:50:22Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "da362f8927c7b97f4f6b6f9df980338f96a1104f",
+  "previous_commit": "72a21b7bdc174d2515f0024b616dda31e514a796",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/72a21b7bdc17...da362f8927c7"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"mirage-m-strdeathsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_strDeathSound","label":"Death sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Player.DeathFemale","new":"soundevent:Mirage.Death","unit":"","text":"Mirage: Death sound soundevent:Player.DeathFemale to soundevent:Mirage.Death"},
+ {"id":"small-gold-pickup-map-object-m-snamelocstring","group":"general","entity":"misc-small_gold_pickup","entity_name":"Small gold pickup (map object)","section":"base","section_name":"","stat":"struct:m_sNameLocString","label":"Name loc string","raw_label":true,"kind":"changed","layer":"internal","old":"small_gold_pickup_label","new":"small_gold_pickup_label:p","unit":"","text":"Small gold pickup (map object): Name loc string small_gold_pickup_label to small_gold_pickup_label:p"}
+ ]
+}

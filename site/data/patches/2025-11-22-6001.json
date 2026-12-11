@@ -1,94 +1,794 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-11-22-6001",
  "build": 6001,
- "previous_build": 5994,
+ "previous_build": 5999,
  "date": "2025-11-22",
  "time": "2025-11-23T05:46:20Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "a9a7507cb62f6f74d88631d772dc5947aed3277f",
-  "previous_commit": "b3269b03538c8024be266dab0bd7e094fbdbf4fc",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b3269b03538c...a9a7507cb62f"
+  "previous_commit": "6464f57a4d050dd827b5d4166730202fafbdfe5d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/6464f57a4d05...a9a7507cb62f"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_atlas",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_ghost",
+   "hero_hornet",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_tengu",
+   "hero_warden",
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [
+  {
+   "id": "global-weapon-m-flbulletdamage",
+   "label": "Bullet damage",
+   "section_name": "Weapon",
+   "stat": "weapon:m_flBulletDamage",
+   "unit": "",
+   "count": 16,
+   "heroes": [
+    "hero_astro",
+    "hero_bebop",
+    "hero_chrono",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_inferno",
+    "hero_krill",
+    "hero_lash",
+    "hero_shiv",
+    "hero_synth",
+    "hero_vampirebat",
+    "hero_viper",
+    "hero_viscous",
+    "hero_wraith"
+   ],
+   "except": [
+    "hero_atlas",
+    "hero_bookworm",
+    "hero_doorman",
+    "hero_drifter",
+    "hero_frank",
+    "hero_ghost",
+    "hero_hornet",
+    "hero_kelvin",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_punkgoat",
+    "hero_tengu",
+    "hero_warden",
+    "hero_yamato"
+   ],
+   "delta_pct": -5.1,
+   "direction": "nerf"
+  },
+  {
+   "id": "global-base-estaminaregenpersecond",
+   "label": "Stamina cooldown",
+   "section_name": "Base stats",
+   "stat": "stat:EStaminaRegenPerSecond",
+   "unit": "s",
+   "count": 32,
+   "heroes": [
+    "hero_astro",
+    "hero_atlas",
+    "hero_bebop",
+    "hero_bookworm",
+    "hero_chrono",
+    "hero_doorman",
+    "hero_drifter",
+    "hero_dynamo",
+    "hero_forge",
+    "hero_frank",
+    "hero_ghost",
+    "hero_gigawatt",
+    "hero_haze",
+    "hero_hornet",
+    "hero_inferno",
+    "hero_kelvin",
+    "hero_krill",
+    "hero_lash",
+    "hero_magician",
+    "hero_mirage",
+    "hero_nano",
+    "hero_orion",
+    "hero_punkgoat",
+    "hero_shiv",
+    "hero_synth",
+    "hero_tengu",
+    "hero_vampirebat",
+    "hero_viper",
+    "hero_viscous",
+    "hero_warden",
+    "hero_wraith",
+    "hero_yamato"
+   ],
+   "except": [],
+   "delta_pct": -5,
+   "direction": "buff"
+  }
+ ],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "citadel_weapon_archer_set": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/citadel_weapon_archer_set.webp"
+  },
+  "citadel_weapon_astro_set": {
+   "name": "Weapon",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/citadel_weapon_astro_set.webp"
+  },
+  "citadel_weapon_bebop_set": {
+   "name": "Weapon",
+   "hero": "hero_bebop",
+   "icon": "/img/abilities/citadel_weapon_bebop_set.webp"
+  },
+  "citadel_weapon_bookworm_set": {
+   "name": "citadel_weapon_bookworm_set",
+   "icon": "/img/abilities/citadel_weapon_bookworm_set.webp"
+  },
+  "citadel_weapon_bull_set": {
+   "name": "Weapon",
+   "hero": "hero_atlas",
+   "icon": "/img/abilities/citadel_weapon_bull_set.webp"
+  },
+  "citadel_weapon_chrono_set": {
+   "name": "Weapon",
+   "hero": "hero_chrono",
+   "icon": "/img/abilities/citadel_weapon_chrono_set.webp"
+  },
+  "citadel_weapon_digger_set": {
+   "name": "Weapon",
+   "hero": "hero_krill",
+   "icon": "/img/abilities/citadel_weapon_digger_set.webp"
+  },
+  "citadel_weapon_doorman_set": {
+   "name": "Weapon",
+   "hero": "hero_doorman",
+   "icon": "/img/abilities/citadel_weapon_doorman_set.webp"
+  },
+  "citadel_weapon_drifter_set": {
+   "name": "Weapon",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/citadel_weapon_drifter_set.webp"
+  },
+  "citadel_weapon_engineer_set": {
+   "name": "Weapon",
+   "hero": "hero_forge",
+   "icon": "/img/abilities/citadel_weapon_engineer_set.webp"
+  },
+  "citadel_weapon_frank_set": {
+   "name": "citadel_weapon_frank_set"
+  },
+  "citadel_weapon_ghost_set": {
+   "name": "Weapon",
+   "hero": "hero_ghost",
+   "icon": "/img/abilities/citadel_weapon_ghost_set.webp"
+  },
+  "citadel_weapon_gigawatt_set": {
+   "name": "Weapon",
+   "hero": "hero_gigawatt",
+   "icon": "/img/abilities/citadel_weapon_gigawatt_set.webp"
+  },
+  "citadel_weapon_haze_set": {
+   "name": "Weapon",
+   "hero": "hero_haze",
+   "icon": "/img/abilities/citadel_weapon_haze_set.webp"
+  },
+  "citadel_weapon_hornet_set": {
+   "name": "Weapon",
+   "hero": "hero_hornet",
+   "icon": "/img/abilities/citadel_weapon_hornet_set.webp"
+  },
+  "citadel_weapon_inferno_set": {
+   "name": "Weapon",
+   "hero": "hero_inferno",
+   "icon": "/img/abilities/citadel_weapon_inferno_set.webp"
+  },
+  "citadel_weapon_kelvin_set": {
+   "name": "Weapon",
+   "hero": "hero_kelvin",
+   "icon": "/img/abilities/citadel_weapon_kelvin_set.webp"
+  },
+  "citadel_weapon_lash_set": {
+   "name": "Weapon",
+   "hero": "hero_lash",
+   "icon": "/img/abilities/citadel_weapon_lash_set.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  },
+  "citadel_weapon_mirage_set": {
+   "name": "Weapon",
+   "hero": "hero_mirage",
+   "icon": "/img/abilities/citadel_weapon_mirage_set.webp"
+  },
+  "citadel_weapon_nano_set": {
+   "name": "Weapon",
+   "hero": "hero_nano",
+   "icon": "/img/abilities/citadel_weapon_nano_set.webp"
+  },
+  "citadel_weapon_punkgoat_set": {
+   "name": "Weapon",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/citadel_weapon_punkgoat_set.webp"
+  },
+  "citadel_weapon_shiv_set": {
+   "name": "Weapon",
+   "hero": "hero_shiv",
+   "icon": "/img/abilities/citadel_weapon_shiv_set.webp"
+  },
+  "citadel_weapon_sumo_set": {
+   "name": "Weapon",
+   "hero": "hero_dynamo",
+   "icon": "/img/abilities/citadel_weapon_sumo_set.webp"
+  },
+  "citadel_weapon_synth_set": {
+   "name": "Weapon",
+   "hero": "hero_synth",
+   "icon": "/img/abilities/citadel_weapon_synth_set.webp"
+  },
+  "citadel_weapon_tengu_set": {
+   "name": "Weapon",
+   "hero": "hero_tengu",
+   "icon": "/img/abilities/citadel_weapon_tengu_set.webp"
+  },
+  "citadel_weapon_vampirebat_set": {
+   "name": "Weapon",
+   "hero": "hero_vampirebat",
+   "icon": "/img/abilities/citadel_weapon_vampirebat_set.webp"
+  },
+  "citadel_weapon_viper_set": {
+   "name": "Weapon",
+   "hero": "hero_viper",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  },
+  "citadel_weapon_viscous_set": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/citadel_weapon_viscous_set.webp"
+  },
+  "citadel_weapon_warden_set": {
+   "name": "Weapon",
+   "hero": "hero_warden",
+   "icon": "/img/abilities/citadel_weapon_warden_set.webp"
+  },
+  "citadel_weapon_wraith_set": {
+   "name": "Weapon",
+   "hero": "hero_wraith",
+   "icon": "/img/abilities/citadel_weapon_wraith_set.webp"
+  },
+  "citadel_weapon_yamato_set": {
+   "name": "Weapon",
+   "hero": "hero_yamato",
+   "icon": "/img/abilities/citadel_weapon_yamato_set.webp"
+  }
+ },
  "counts": {
-  "changes": 64,
-  "buffs": 0,
-  "nerfs": 32,
+  "changes": 106,
+  "buffs": 32,
+  "nerfs": 34,
   "added": 0,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 32,
-  "items": 0
+  "items": 0,
+  "values": 66,
+  "mechanic": 39,
+  "internal": 1,
+  "folded": 48
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9ed91e80fdce7fdd6c5b7355e2f5dfcba4068b231fc7a43afdb06cc81417baa5",
+  "generated": "2026-12-11T04:33:07Z",
+  "count": 39
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6c27f54c78a0a28818f82cdaeb5a0b3bffdeefeba1a655e46892add47aa71856",
+  "generated": "2026-12-11T04:40:40Z",
+  "headline": "Bullet damage cut 5% across 16 heroes; Drifter and Warden take heavier nerfs",
+  "summary": "Gun-based heroes take a broad 5% bullet damage cut, and nearly every hero with changes here is nerfed. Drifter loses 10% max health and Warden loses 11% bullet damage per boon, the two heaviest changes. The stamina cooldown trim is the only buff in the update, and it applies to 32 heroes.",
+  "game_wide": "Gun damage drops about 5% on most gun-focused heroes, slowing their trades, while the 5% shorter stamina cooldown gives a small sprint uptime gain across 32 heroes.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 4.07 to 3.86 (-5%). Small gun cut on a tank; most of his pressure comes from abilities."
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 7.15 to 6.79 (-5%). Minor trim to a close-range gunner, so his trade speed slips slightly."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 2.2 to 2.09 (-5%). Small drop on a low base gun value, so the practical effect is minor."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Max health 750 to 675 (-10%) and bullet damage 23.43 to 22.25 (-5%). Less health and less gun damage in every fight."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 24.75 to 23.51 (-5%). Lower per-shot damage hurts her burst windows where the gun finishes kills."
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 4.84 to 4.59 (-5%). Small per-shot trim; her output leans more on ability damage."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 19.58 to 18.6 (-5%). Reduced per-shot damage slows his gun trades in short fights."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 23.1 to 21.94 (-5%). Her gun-led trades lose a little reach and finishing power."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 16.06 to 15.25 (-5%). Small trim to his gun, which matters less than his ability damage."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 18.7 to 17.76 (-5%). Lower gun damage cuts into his burst window when shots land."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 30.8 to 29.26 (-5%). His high per-shot number drops, so kill speed on gun builds slows a bit."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Bullet damage 12.98 to 12.33 (-5%). Her long-range shots lose a little per hit, reducing the punish at distance."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Bullet damage per boon 0.528 to 0.47 (-11%) and bullet damage 18.26 to 17.34 (-5%). Two gun cuts weaken his boon-scaling damage."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage 5.59 to 5.31 (-5%). Small gun trim; her damage is mostly ability-driven."
+   }
+  ],
+  "tokens": {
+   "input": 3326,
+   "output": 3658
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_atlas",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_ghost",
+   "hero_hornet",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_tengu",
+   "hero_warden",
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Abrams: Stamina regen 0.19/s to 0.2/s"},
- {"id":"abrams-weapon-m-flbulletdamage","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_weapon_bull_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.07,"new":3.86,"unit":"","direction":"nerf","notes":"no_notes","text":"Abrams, Weapon: Bullet damage 4.07 to 3.86"},
- {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Bebop: Stamina regen 0.19/s to 0.2/s"},
- {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.247,"new":4.98,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Weapon: Bullet damage 5.247 to 4.98"},
- {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Billy: Stamina regen 0.19/s to 0.2/s"},
- {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.15,"new":6.79,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Weapon: Bullet damage 7.15 to 6.79"},
- {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Calico: Stamina regen 0.19/s to 0.2/s"},
- {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":2.2,"new":2.09,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Bullet damage 2.2 to 2.09"},
- {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":750,"new":675,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Max health 750 to 675"},
- {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Drifter: Stamina regen 0.19/s to 0.2/s"},
- {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":23.43,"new":22.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullet damage 23.43 to 22.25"},
- {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Dynamo: Stamina regen 0.19/s to 0.2/s"},
- {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":12.87,"new":12.22,"unit":"","direction":"nerf","notes":"no_notes","text":"Dynamo, Weapon: Bullet damage 12.87 to 12.22"},
- {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Grey Talon: Stamina regen 0.19/s to 0.2/s"},
- {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":24.75,"new":23.51,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 24.75 to 23.51"},
- {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Haze: Stamina regen 0.19/s to 0.2/s"},
- {"id":"haze-weapon-m-flbulletdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"citadel_weapon_haze_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.544,"new":5.26,"unit":"","direction":"nerf","notes":"no_notes","text":"Haze, Weapon: Bullet damage 5.544 to 5.26"},
- {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Holliday: Stamina regen 0.19/s to 0.2/s"},
- {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":19.8,"new":18.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 19.8 to 18.8"},
- {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Infernus: Stamina regen 0.19/s to 0.2/s"},
- {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.534,"new":6.2,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Weapon: Bullet damage 6.534 to 6.2"},
- {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Ivy: Stamina regen 0.19/s to 0.2/s"},
- {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.84,"new":4.59,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Weapon: Bullet damage 4.84 to 4.59"},
- {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.15827,"new":0.1666,"unit":"/s","notes":"no_notes","text":"Kelvin: Stamina regen 0.1583/s to 0.1666/s"},
- {"id":"kelvin-weapon-m-flbulletdamage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"citadel_weapon_kelvin_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":19.58,"new":18.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Weapon: Bullet damage 19.58 to 18.6"},
- {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Lady Geist: Stamina regen 0.19/s to 0.2/s"},
- {"id":"lady-geist-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":23.1,"new":21.94,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Weapon: Bullet damage 23.1 to 21.94"},
- {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Lash: Stamina regen 0.19/s to 0.2/s"},
- {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":8.91,"new":8.46,"unit":"","direction":"nerf","notes":"no_notes","text":"Lash, Weapon: Bullet damage 8.91 to 8.46"},
- {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"McGinnis: Stamina regen 0.19/s to 0.2/s"},
- {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.078,"new":6.72,"unit":"","direction":"nerf","notes":"no_notes","text":"McGinnis, Weapon: Bullet damage 7.078 to 6.72"},
- {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.2375,"new":0.25,"unit":"/s","notes":"no_notes","text":"Mina: Stamina regen 0.2375/s to 0.25/s"},
- {"id":"mina-weapon-m-flbulletdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"citadel_weapon_vampirebat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":7.7,"new":7.31,"unit":"","direction":"nerf","notes":"no_notes","text":"Mina, Weapon: Bullet damage 7.7 to 7.31"},
- {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Mirage: Stamina regen 0.19/s to 0.2/s"},
- {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":16.06,"new":15.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Weapon: Bullet damage 16.06 to 15.25"},
- {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Mo & Krill: Stamina regen 0.19/s to 0.2/s"},
- {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":2.97,"new":2.82,"unit":"","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Weapon: Bullet damage 2.97 to 2.82"},
- {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Paige: Stamina regen 0.19/s to 0.2/s"},
- {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Paradox: Stamina regen 0.19/s to 0.2/s"},
- {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.765,"new":6.42,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Weapon: Bullet damage 6.765 to 6.42"},
- {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Pocket: Stamina regen 0.19/s to 0.2/s"},
- {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":4.51,"new":4.28,"unit":"","direction":"nerf","notes":"no_notes","text":"Pocket, Weapon: Bullet damage 4.51 to 4.28"},
- {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Seven: Stamina regen 0.19/s to 0.2/s"},
- {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":11.385,"new":10.81,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Weapon: Bullet damage 11.385 to 10.81"},
- {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Shiv: Stamina regen 0.19/s to 0.2/s"},
- {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.06,"new":4.8,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Weapon: Bullet damage 5.06 to 4.8"},
- {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Sinclair: Stamina regen 0.19/s to 0.2/s"},
- {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":18.7,"new":17.76,"unit":"","direction":"nerf","notes":"no_notes","text":"Sinclair, Weapon: Bullet damage 18.7 to 17.76"},
- {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"The Doorman: Stamina regen 0.19/s to 0.2/s"},
- {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":30.8,"new":29.26,"unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Weapon: Bullet damage 30.8 to 29.26"},
- {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Victor: Stamina regen 0.19/s to 0.2/s"},
- {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Vindicta: Stamina regen 0.19/s to 0.2/s"},
- {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":12.98,"new":12.33,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 12.98 to 12.33"},
- {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Viscous: Stamina regen 0.19/s to 0.2/s"},
- {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":10.89,"new":10.34,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Weapon: Bullet damage 10.89 to 10.34"},
- {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Vyper: Stamina regen 0.19/s to 0.2/s"},
- {"id":"vyper-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":6.93,"new":6.58,"unit":"","direction":"nerf","notes":"no_notes","text":"Vyper, Weapon: Bullet damage 6.93 to 6.58"},
- {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.528,"new":0.47,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Bullet damage per boon 0.528 to 0.47"},
- {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Warden: Stamina regen 0.19/s to 0.2/s"},
- {"id":"warden-weapon-m-flbulletdamage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":18.26,"new":17.34,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Weapon: Bullet damage 18.26 to 17.34"},
- {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Wraith: Stamina regen 0.19/s to 0.2/s"},
- {"id":"wraith-weapon-m-flbulletdamage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_weapon_wraith_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.94,"new":5.64,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Weapon: Bullet damage 5.94 to 5.64"},
- {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina regen","kind":"changed","old":0.19,"new":0.2,"unit":"/s","notes":"no_notes","text":"Yamato: Stamina regen 0.19/s to 0.2/s"},
- {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":5.59,"new":5.31,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Weapon: Bullet damage 5.59 to 5.31"}
+ {"id":"abrams-estaminaregenpersecond","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Abrams: Stamina cooldown 5.263s to 5s"},
+ {"id":"abrams-weapon-m-flbulletdamage","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_weapon_bull_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.07,"new":3.86,"unit":"","direction":"nerf","notes":"no_notes","text":"Abrams, Weapon: Bullet damage 4.07 to 3.86"},
+ {"id":"bebop-estaminaregenpersecond","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Bebop: Stamina cooldown 5.263s to 5s"},
+ {"id":"bebop-weapon-m-flbulletdamage","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_weapon_bebop_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.247,"new":4.98,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Bebop, Weapon: Bullet damage 5.247 to 4.98"},
+ {"id":"billy-estaminaregenpersecond","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Billy: Stamina cooldown 5.263s to 5s"},
+ {"id":"billy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.15,"new":6.79,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy, Weapon: Bullet damage 7.15 to 6.79"},
+ {"id":"calico-ava-m-buffmodifier-m-camerasequencecreated-m-vechorizoffsetoperations-0-m-flspringt","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_BuffModifier/m_cameraSequenceCreated/m_vecHorizOffsetOperations/[0]/m_flSpringTarget","label":"Buff modifier: M camera sequence created: Horiz offset operations 1: Spring target","raw_label":true,"kind":"changed","layer":"internal","old":25,"new":-25,"unit":"","text":"Calico, Ava: Buff modifier: M camera sequence created: Horiz offset operations 1: Spring target 25 to -25"},
+ {"id":"calico-estaminaregenpersecond","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Calico: Stamina cooldown 5.263s to 5s"},
+ {"id":"calico-weapon-m-flbulletdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"citadel_weapon_nano_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":2.2,"new":2.09,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Weapon: Bullet damage 2.2 to 2.09"},
+ {"id":"drifter-emaxhealth","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":750,"new":675,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Max health 750 to 675"},
+ {"id":"drifter-estaminaregenpersecond","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Drifter: Stamina cooldown 5.263s to 5s"},
+ {"id":"drifter-weapon-m-flbulletdamage","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":23.43,"new":22.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullet damage 23.43 to 22.25"},
+ {"id":"dynamo-estaminaregenpersecond","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Dynamo: Stamina cooldown 5.263s to 5s"},
+ {"id":"dynamo-weapon-m-flbulletdamage","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_weapon_sumo_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12.87,"new":12.22,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Dynamo, Weapon: Bullet damage 12.87 to 12.22"},
+ {"id":"grey-talon-estaminaregenpersecond","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Grey Talon: Stamina cooldown 5.263s to 5s"},
+ {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":24.75,"new":23.51,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 24.75 to 23.51"},
+ {"id":"haze-estaminaregenpersecond","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Haze: Stamina cooldown 5.263s to 5s"},
+ {"id":"haze-weapon-m-flbulletdamage","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"citadel_weapon_haze_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.544,"new":5.26,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Haze, Weapon: Bullet damage 5.544 to 5.26"},
+ {"id":"holliday-estaminaregenpersecond","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Holliday: Stamina cooldown 5.263s to 5s"},
+ {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":19.8,"new":18.8,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Holliday, Weapon: Bullet damage 19.8 to 18.8"},
+ {"id":"infernus-estaminaregenpersecond","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Infernus: Stamina cooldown 5.263s to 5s"},
+ {"id":"infernus-weapon-m-flbulletdamage","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"citadel_weapon_inferno_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.534,"new":6.2,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Infernus, Weapon: Bullet damage 6.534 to 6.2"},
+ {"id":"ivy-estaminaregenpersecond","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Ivy: Stamina cooldown 5.263s to 5s"},
+ {"id":"ivy-weapon-m-flbulletdamage","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_weapon_tengu_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.84,"new":4.59,"unit":"","direction":"nerf","notes":"no_notes","text":"Ivy, Weapon: Bullet damage 4.84 to 4.59"},
+ {"id":"kelvin-estaminaregenpersecond","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":6.318,"new":6.002,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Kelvin: Stamina cooldown 6.318s to 6.002s"},
+ {"id":"kelvin-weapon-m-flbulletdamage","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"citadel_weapon_kelvin_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":19.58,"new":18.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Kelvin, Weapon: Bullet damage 19.58 to 18.6"},
+ {"id":"lady-geist-estaminaregenpersecond","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lady Geist: Stamina cooldown 5.263s to 5s"},
+ {"id":"lady-geist-weapon-m-flbulletdamage","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"citadel_weapon_ghost_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":23.1,"new":21.94,"unit":"","direction":"nerf","notes":"no_notes","text":"Lady Geist, Weapon: Bullet damage 23.1 to 21.94"},
+ {"id":"lash-estaminaregenpersecond","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Lash: Stamina cooldown 5.263s to 5s"},
+ {"id":"lash-weapon-m-flbulletdamage","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_weapon_lash_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":8.91,"new":8.46,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Lash, Weapon: Bullet damage 8.91 to 8.46"},
+ {"id":"mcginnis-estaminaregenpersecond","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"McGinnis: Stamina cooldown 5.263s to 5s"},
+ {"id":"mcginnis-weapon-m-flbulletdamage","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_weapon_engineer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.078,"new":6.72,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"McGinnis, Weapon: Bullet damage 7.078 to 6.72"},
+ {"id":"mina-estaminaregenpersecond","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":4.211,"new":4,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mina: Stamina cooldown 4.211s to 4s"},
+ {"id":"mina-weapon-m-flbulletdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"citadel_weapon_vampirebat_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":7.7,"new":7.31,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mina, Weapon: Bullet damage 7.7 to 7.31"},
+ {"id":"mirage-estaminaregenpersecond","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mirage: Stamina cooldown 5.263s to 5s"},
+ {"id":"mirage-weapon-m-flbulletdamage","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"citadel_weapon_mirage_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":16.06,"new":15.25,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage, Weapon: Bullet damage 16.06 to 15.25"},
+ {"id":"mo-krill-estaminaregenpersecond","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Mo & Krill: Stamina cooldown 5.263s to 5s"},
+ {"id":"mo-krill-weapon-m-flbulletdamage","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"citadel_weapon_digger_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":2.97,"new":2.82,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Mo & Krill, Weapon: Bullet damage 2.97 to 2.82"},
+ {"id":"paige-estaminaregenpersecond","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paige: Stamina cooldown 5.263s to 5s"},
+ {"id":"paradox-estaminaregenpersecond","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Paradox: Stamina cooldown 5.263s to 5s"},
+ {"id":"paradox-weapon-m-flbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_weapon_chrono_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.765,"new":6.42,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Paradox, Weapon: Bullet damage 6.765 to 6.42"},
+ {"id":"pocket-estaminaregenpersecond","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Pocket: Stamina cooldown 5.263s to 5s"},
+ {"id":"pocket-weapon-m-flbulletdamage","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"citadel_weapon_synth_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":4.51,"new":4.28,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Pocket, Weapon: Bullet damage 4.51 to 4.28"},
+ {"id":"seven-estaminaregenpersecond","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Seven: Stamina cooldown 5.263s to 5s"},
+ {"id":"seven-weapon-m-flbulletdamage","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_weapon_gigawatt_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":11.385,"new":10.81,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Seven, Weapon: Bullet damage 11.385 to 10.81"},
+ {"id":"shiv-estaminaregenpersecond","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Shiv: Stamina cooldown 5.263s to 5s"},
+ {"id":"shiv-weapon-m-flbulletdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_weapon_shiv_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.06,"new":4.8,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Shiv, Weapon: Bullet damage 5.06 to 4.8"},
+ {"id":"sinclair-estaminaregenpersecond","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Sinclair: Stamina cooldown 5.263s to 5s"},
+ {"id":"sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":18.7,"new":17.76,"unit":"","direction":"nerf","notes":"no_notes","text":"Sinclair, Weapon: Bullet damage 18.7 to 17.76"},
+ {"id":"the-doorman-estaminaregenpersecond","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"The Doorman: Stamina cooldown 5.263s to 5s"},
+ {"id":"the-doorman-weapon-m-flbulletdamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"citadel_weapon_doorman_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":30.8,"new":29.26,"unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Weapon: Bullet damage 30.8 to 29.26"},
+ {"id":"victor-estaminaregenpersecond","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Victor: Stamina cooldown 5.263s to 5s"},
+ {"id":"vindicta-estaminaregenpersecond","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vindicta: Stamina cooldown 5.263s to 5s"},
+ {"id":"vindicta-weapon-m-flbulletdamage","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_weapon_hornet_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12.98,"new":12.33,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Weapon: Bullet damage 12.98 to 12.33"},
+ {"id":"viscous-estaminaregenpersecond","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Viscous: Stamina cooldown 5.263s to 5s"},
+ {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":10.89,"new":10.34,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Viscous, Weapon: Bullet damage 10.89 to 10.34"},
+ {"id":"vyper-estaminaregenpersecond","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Vyper: Stamina cooldown 5.263s to 5s"},
+ {"id":"vyper-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":6.93,"new":6.58,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Vyper, Weapon: Bullet damage 6.93 to 6.58"},
+ {"id":"warden-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.528,"new":0.47,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden: Bullet damage per boon 0.528 to 0.47"},
+ {"id":"warden-estaminaregenpersecond","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Warden: Stamina cooldown 5.263s to 5s"},
+ {"id":"warden-weapon-m-flbulletdamage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"citadel_weapon_warden_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":18.26,"new":17.34,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Weapon: Bullet damage 18.26 to 17.34"},
+ {"id":"wraith-estaminaregenpersecond","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Wraith: Stamina cooldown 5.263s to 5s"},
+ {"id":"wraith-weapon-m-flbulletdamage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_weapon_wraith_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.94,"new":5.64,"unit":"","direction":"nerf","folded":true,"notes":"no_notes","text":"Wraith, Weapon: Bullet damage 5.94 to 5.64"},
+ {"id":"yamato-estaminaregenpersecond","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"stat:EStaminaRegenPerSecond","label":"Stamina cooldown","kind":"changed","layer":"value","old":5.263,"new":5,"unit":"s","direction":"buff","folded":true,"notes":"no_notes","text":"Yamato: Stamina cooldown 5.263s to 5s"},
+ {"id":"yamato-weapon-m-flbulletdamage","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_weapon_yamato_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":5.59,"new":5.31,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato, Weapon: Bullet damage 5.59 to 5.31"},
+ {"id":"alt-npc-boss-tier2-npc-m-nearbyenemyresist-m-flresistvalues-5","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[5]","label":"Nearby enemy resist: Resist values 6","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Nearby enemy resist: Resist values 6 35 to 40","ai_label":"Tier 2 boss nearby enemy resist, entry 6"},
+ {"id":"alt-npc-boss-tier2-npc-m-nearbyenemyresist-m-flresistvalues-6","group":"general","entity":"npc_units-alt_npc_boss_tier2","entity_name":"Alt npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[6]","label":"Nearby enemy resist: Resist values 7","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 (NPC): Nearby enemy resist: Resist values 7 40 to 50","ai_label":"Tier 2 boss nearby enemy resist, entry 7"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-nearbyenemyresist-m-flresistvalues-5","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[5]","label":"Nearby enemy resist: Resist values 6","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Nearby enemy resist: Resist values 6 35 to 40","ai_label":"Weak tier 2 boss nearby enemy resist, entry 6"},
+ {"id":"alt-npc-boss-tier2-weak-npc-m-nearbyenemyresist-m-flresistvalues-6","group":"general","entity":"npc_units-alt_npc_boss_tier2_weak","entity_name":"Alt npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[6]","label":"Nearby enemy resist: Resist values 7","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier2 weak (NPC): Nearby enemy resist: Resist values 7 40 to 50","ai_label":"Weak tier 2 boss nearby enemy resist, entry 7"},
+ {"id":"boho-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Boho (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Boho starting E stamina regen per second"},
+ {"id":"bomber-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Bomber starting E stamina regen per second"},
+ {"id":"cadence-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Cadence starting E stamina regen per second"},
+ {"id":"druid-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Druid (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Druid starting E stamina regen per second"},
+ {"id":"fathom-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Fathom starting E stamina regen per second"},
+ {"id":"fortuna-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Fortuna (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Fortuna starting E stamina regen per second"},
+ {"id":"generic-person-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Generic Person starting E stamina regen per second"},
+ {"id":"graf-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Graf (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Graf starting E stamina regen per second"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Gunslinger starting E stamina regen per second"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Hero template starting E stamina regen per second"},
+ {"id":"kali-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Kali starting E stamina regen per second"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":10,"new":8,"unit":"","trend":"down","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Missing pct regen: Base 10 to 8","ai_label":"Amber medic health pickup missing-health regen base"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-flmissingpctregen-m-flbase","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_flMissingPctRegen/m_flBase","label":"Missing pct regen: Base","raw_label":true,"kind":"changed","layer":"mechanic","old":10,"new":8,"unit":"","trend":"down","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Missing pct regen: Base 10 to 8","ai_label":"Sapphire medic health pickup missing-health regen base"},
+ {"id":"neutral-base-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":121,"new":127,"unit":"","trend":"up","notes":"no_notes","text":"Neutral base (NPC): Gold reward 121 to 127","ai_label":"Neutral base gold reward"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":164,"new":172,"unit":"","trend":"up","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward 164 to 172","ai_label":"Neutral sinners sacrifice gold reward"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":92,"new":97,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper normal (NPC): Gold reward 92 to 97","ai_label":"Normal neutral trooper gold reward"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":247,"new":259,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper strong (NPC): Gold reward 247 to 259","ai_label":"Strong neutral trooper gold reward"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldreward","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldReward","label":"Gold reward","raw_label":true,"kind":"changed","layer":"mechanic","old":56,"new":59,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper weak (NPC): Gold reward 56 to 59","ai_label":"Weak neutral trooper gold reward"},
+ {"id":"npc-boss-tier2-npc-m-nearbyenemyresist-m-flresistvalues-5","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[5]","label":"Nearby enemy resist: Resist values 6","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 (NPC): Nearby enemy resist: Resist values 6 35 to 40","ai_label":"Tier 2 boss nearby enemy resist, entry 6"},
+ {"id":"npc-boss-tier2-npc-m-nearbyenemyresist-m-flresistvalues-6","group":"general","entity":"npc_units-npc_boss_tier2","entity_name":"Npc boss tier2 (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[6]","label":"Nearby enemy resist: Resist values 7","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 (NPC): Nearby enemy resist: Resist values 7 40 to 50","ai_label":"Tier 2 boss nearby enemy resist, entry 7"},
+ {"id":"npc-boss-tier2-weak-npc-m-nearbyenemyresist-m-flresistvalues-5","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[5]","label":"Nearby enemy resist: Resist values 6","raw_label":true,"kind":"changed","layer":"mechanic","old":35,"new":40,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Nearby enemy resist: Resist values 6 35 to 40","ai_label":"Weak tier 2 boss nearby enemy resist, entry 6"},
+ {"id":"npc-boss-tier2-weak-npc-m-nearbyenemyresist-m-flresistvalues-6","group":"general","entity":"npc_units-npc_boss_tier2_weak","entity_name":"Npc boss tier2 weak (NPC)","section":"base","section_name":"","stat":"struct:m_NearbyEnemyResist/m_flResistValues/[6]","label":"Nearby enemy resist: Resist values 7","raw_label":true,"kind":"changed","layer":"mechanic","old":40,"new":50,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier2 weak (NPC): Nearby enemy resist: Resist values 7 40 to 50","ai_label":"Weak tier 2 boss nearby enemy resist, entry 7"},
+ {"id":"other-abilities-citadel-weapon-bookworm-set-m-flbulletdamage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_bookworm_set","section_name":"citadel_weapon_bookworm_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":12,"new":11.4,"unit":"","direction":"nerf","notes":"no_notes","text":"Other abilities: Bullet damage 12 to 11.4"},
+ {"id":"other-abilities-citadel-weapon-frank-set-m-flbulletdamage","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_frank_set","section_name":"citadel_weapon_frank_set","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":28.6,"new":27.17,"unit":"","direction":"nerf","notes":"no_notes","text":"Other abilities: Bullet damage 28.6 to 27.17"},
+ {"id":"raven-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Raven (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Raven starting E stamina regen per second"},
+ {"id":"rutger-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Rutger starting E stamina regen per second"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Shield Guy starting E stamina regen per second"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Skyrunner (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Skyrunner starting E stamina regen per second"},
+ {"id":"swan-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Swan (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Swan starting E stamina regen per second"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"TargetDummy starting E stamina regen per second"},
+ {"id":"the-boss-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"The Boss starting E stamina regen per second"},
+ {"id":"thumper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Thumper starting E stamina regen per second"},
+ {"id":"tokamak-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Tokamak starting E stamina regen per second"},
+ {"id":"trapper-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Trapper starting E stamina regen per second"},
+ {"id":"vandal-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Vandal starting E stamina regen per second"},
+ {"id":"venator-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_priest","entity_name":"Venator (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Venator (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Venator starting E stamina regen per second"},
+ {"id":"wrecker-in-development-m-mapstartingstats-estaminaregenpersecond","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EStaminaRegenPerSecond","label":"Starting stats: E stamina regen per second","raw_label":true,"kind":"changed","layer":"mechanic","old":0.19,"new":0.2,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E stamina regen per second 0.19 to 0.2","ai_label":"Wrecker starting E stamina regen per second"}
  ]
 }

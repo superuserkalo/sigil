@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-17-5169",
  "build": 5169,
  "previous_build": 5165,
@@ -11,24 +11,204 @@
   "previous_commit": "b20b5e74067ee171216be5a5b2a064c40b7e4c3c",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b20b5e74067e...b8908ead123a"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_wraith"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_chain_lightning": {
+   "name": "Tesla Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "tesla-bullets",
+   "icon": "/img/items/upgrade_chain_lightning.webp"
+  },
+  "upgrade_rocket_boots": {
+   "name": "Majestic Leap - Disabled",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "majestic-leap-disabled",
+   "icon": "/img/items/upgrade_rocket_boots.webp"
+  },
+  "upgrade_tech_damage_pulse": {
+   "name": "Torment Pulse",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "torment-pulse",
+   "icon": "/img/items/upgrade_tech_damage_pulse.webp"
+  }
+ },
+ "abilities": {
+  "ability_charged_shot": {
+   "name": "Charged Shot",
+   "hero": "hero_orion",
+   "slot": 1,
+   "icon": "/img/abilities/ability_charged_shot.webp"
+  },
+  "ability_medic_trooper_heal": {
+   "name": "ability_medic_trooper_heal"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_ability_chain_lightning": {
+   "name": "citadel_ability_chain_lightning",
+   "icon": "/img/abilities/citadel_ability_chain_lightning.webp"
+  },
+  "citadel_ability_climb_rope": {
+   "name": "citadel_ability_climb_rope"
+  },
+  "citadel_ability_fissure_wall_cancel": {
+   "name": "citadel_ability_fissure_wall_cancel",
+   "icon": "/img/abilities/citadel_ability_fissure_wall_cancel.webp"
+  },
+  "citadel_ability_tier2boss_laser_beam": {
+   "name": "Laser",
+   "icon": "/img/abilities/citadel_ability_tier2boss_laser_beam.webp"
+  },
+  "citadel_ability_tier2boss_rocket_barrage": {
+   "name": "Rocket Barrage",
+   "icon": "/img/abilities/citadel_ability_tier2boss_rocket_barrage.webp"
+  },
+  "citadel_ability_tier2boss_stomp": {
+   "name": "Stomp",
+   "icon": "/img/abilities/citadel_ability_tier2boss_stomp.webp"
+  },
+  "citadel_ability_trooper_zip_line": {
+   "name": "citadel_ability_trooper_zip_line"
+  },
+  "citadel_ability_zip_line": {
+   "name": "Hyperline"
+  },
+  "citadel_ability_zipline_boost": {
+   "name": "citadel_ability_zipline_boost",
+   "icon": "/img/abilities/citadel_ability_zipline_boost.webp"
+  },
+  "super_neutral_charge": {
+   "name": "Mid Boss Charge"
+  },
+  "super_neutral_shield": {
+   "name": "super_neutral_shield"
+  },
+  "trooper_grenade": {
+   "name": "trooper_grenade"
+  },
+  "trooper_neutral_grenade": {
+   "name": "Stun Grenade"
+  }
+ },
  "counts": {
-  "changes": 4,
-  "buffs": 4,
+  "changes": 24,
+  "buffs": 18,
   "nerfs": 0,
   "added": 0,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 3
+  "heroes": 2,
+  "items": 3,
+  "values": 22,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "76537f5e6e9c0d1fdf38ff1b86d7b5f3e6962f8f1027611d4816f99b72e46502",
+  "generated": "2026-12-11T04:35:14Z",
+  "headline": "Cooldown trims across the board; Wraith's Card Trick is the only hero-specific change",
+  "summary": "This update is mostly a set of cooldown reductions. Traversal (climb rope, zipline boost) and many shared abilities and items get shorter timers, which mainly speeds up movement and ability uptime. Wraith is the only hero with a hero-specific change, and it is a buff to Card Trick.",
+  "game_wide": "Shorter cooldowns on rope climbing, zipline, and many shared abilities and items mean more frequent movement and faster ability uptime for every hero, with the biggest effect on mobility and repeated abilities.",
+  "heroes": [
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Card Trick cooldown drops from 0.75s to 0.5s, a 33% cut, so she can use this ability far more often in fights."
+   }
+  ],
+  "tokens": {
+   "input": 1586,
+   "output": 916
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_wraith"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"wraith-card-trick-abilitycooldown","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.75,"new":0.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Wraith, Card Trick: Cooldown 0.75s to 0.5s"},
- {"id":"majestic-leap-disabled-interuptcooldown","group":"items","entity":"upgrade_rocket_boots","entity_name":"Majestic Leap - Disabled","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:InteruptCooldown","label":"Interupt cooldown","kind":"changed","old":4.25,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Majestic Leap - Disabled: Interupt cooldown 4.25 to 4"},
- {"id":"tesla-bullets-abilitycooldown","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":0.65,"new":0.4,"unit":"s","direction":"buff","notes":"no_notes","text":"Tesla Bullets: Cooldown 0.65s to 0.4s"},
- {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":1.75,"new":1.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Torment Pulse: Cooldown 1.75s to 1.5s"}
+ {"id":"grey-talon-charged-shot-m-camerasequencecaststart-m-npriority","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"struct:m_cameraSequenceCastStart/m_nPriority","label":"M camera sequence cast start: Priority","raw_label":true,"kind":"changed","layer":"internal","new":100,"unit":"","text":"Grey Talon, Charged Shot: M camera sequence cast start: Priority none to 100"},
+ {"id":"grey-talon-charged-shot-m-camerasequencechannelstart-m-npriority","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_charged_shot","section_name":"Charged Shot","stat":"struct:m_cameraSequenceChannelStart/m_nPriority","label":"M camera sequence channel start: Priority","raw_label":true,"kind":"changed","layer":"internal","new":100,"unit":"","text":"Grey Talon, Charged Shot: M camera sequence channel start: Priority none to 100"},
+ {"id":"wraith-card-trick-abilitycooldown","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.75,"new":0.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Wraith, Card Trick: Cooldown 0.75s to 0.5s"},
+ {"id":"majestic-leap-disabled-interuptcooldown","group":"items","entity":"upgrade_rocket_boots","entity_name":"Majestic Leap - Disabled","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:InteruptCooldown","label":"Interupt cooldown","kind":"changed","layer":"value","old":4.25,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Majestic Leap - Disabled: Interupt cooldown 4.25 to 4"},
+ {"id":"tesla-bullets-abilitycooldown","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.65,"new":0.4,"unit":"s","direction":"buff","notes":"no_notes","text":"Tesla Bullets: Cooldown 0.65s to 0.4s"},
+ {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.75,"new":1.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Torment Pulse: Cooldown 1.75s to 1.5s"},
+ {"id":"all-heroes-citadel-ability-climb-rope-abilitycooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_climb_rope","section_name":"citadel_ability_climb_rope","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.35,"new":0.1,"unit":"s","direction":"buff","notes":"no_notes","text":"All heroes, citadel_ability_climb_rope: Cooldown 0.35s to 0.1s"},
+ {"id":"all-heroes-hyperline-damagecooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"prop:DamageCooldown","label":"Damage cooldown","kind":"changed","layer":"value","old":3.25,"new":3,"unit":"","notes":"no_notes","text":"All heroes, Hyperline: Damage cooldown 3.25 to 3"},
+ {"id":"all-heroes-hyperline-zipmasterydamagecooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"prop:ZipMasteryDamageCooldown","label":"Zip mastery damage cooldown","kind":"changed","layer":"value","old":3.25,"new":3,"unit":"","notes":"no_notes","text":"All heroes, Hyperline: Zip mastery damage cooldown 3.25 to 3"},
+ {"id":"all-heroes-citadel-ability-zipline-boost-abilitycooldown","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zipline_boost","section_name":"citadel_ability_zipline_boost","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":360,"new":340,"unit":"s","direction":"buff","notes":"no_notes","text":"All heroes, citadel_ability_zipline_boost: Cooldown 360s to 340s"},
+ {"id":"items-not-in-the-shop-upgrade-double-jump-interuptcooldown","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_double_jump","section_name":"upgrade_double_jump","stat":"prop:InteruptCooldown","label":"Interupt cooldown","kind":"changed","layer":"value","old":4.25,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Items not in the shop: Interupt cooldown 4.25 to 4"},
+ {"id":"other-abilities-ability-medic-trooper-heal-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_medic_trooper_heal","section_name":"ability_medic_trooper_heal","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":6.25,"new":6,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 6.25s to 6s"},
+ {"id":"other-abilities-citadel-ability-chain-lightning-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_chain_lightning","section_name":"citadel_ability_chain_lightning","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":0.75,"new":0.5,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 0.75s to 0.5s"},
+ {"id":"other-abilities-citadel-ability-fissure-wall-cancel-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_fissure_wall_cancel","section_name":"citadel_ability_fissure_wall_cancel","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 1.25s to 1s"},
+ {"id":"other-abilities-laser-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_laser_beam","section_name":"Laser","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 1.25s to 1s"},
+ {"id":"other-abilities-rocket-barrage-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_rocket_barrage","section_name":"Rocket Barrage","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":10.5,"new":10,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 10.5s to 10s"},
+ {"id":"other-abilities-stomp-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_stomp","section_name":"Stomp","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":6.25,"new":6,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 6.25s to 6s"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 1.25s to 1s"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-damagecooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"prop:DamageCooldown","label":"Damage cooldown","kind":"changed","layer":"value","old":3.25,"new":3,"unit":"","notes":"no_notes","text":"Other abilities: Damage cooldown 3.25 to 3"},
+ {"id":"other-abilities-citadel-ability-trooper-zip-line-zipmasterydamagecooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_trooper_zip_line","section_name":"citadel_ability_trooper_zip_line","stat":"prop:ZipMasteryDamageCooldown","label":"Zip mastery damage cooldown","kind":"changed","layer":"value","old":3.25,"new":3,"unit":"","notes":"no_notes","text":"Other abilities: Zip mastery damage cooldown 3.25 to 3"},
+ {"id":"other-abilities-mid-boss-charge-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"super_neutral_charge","section_name":"Mid Boss Charge","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":10.5,"new":10,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 10.5s to 10s"},
+ {"id":"other-abilities-super-neutral-shield-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"super_neutral_shield","section_name":"super_neutral_shield","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.25,"new":1,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 1.25s to 1s"},
+ {"id":"other-abilities-trooper-grenade-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"trooper_grenade","section_name":"trooper_grenade","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":4.25,"new":4,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 4.25s to 4s"},
+ {"id":"other-abilities-stun-grenade-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"trooper_neutral_grenade","section_name":"Stun Grenade","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":42,"new":40,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 42s to 40s"}
  ]
 }

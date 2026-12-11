@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-21-5378",
  "build": 5378,
  "previous_build": 5375,
@@ -11,10 +11,61 @@
   "previous_commit": "c04099743c3b0cd9fad8c33fdfb579ea449c0ed4",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c04099743c3b...2a0691e27de1"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "upgrade_critshot": {
+   "name": "Lucky Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "lucky-shot",
+   "icon": "/img/items/upgrade_critshot.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 3,
   "buffs": 1,
   "nerfs": 1,
   "added": 0,
@@ -23,10 +74,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 1
+  "items": 2,
+  "values": 2,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8277e98f04948d70fd3fcf93ed3767d05eb285431d6ebb1f10f672167c73aefd",
+  "generated": "2026-12-11T04:34:33Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c7b902d22a10d441ca4d9aceea74440307d98d8aed63ee12e6ca30a7ee2c9319",
+  "generated": "2026-12-11T04:34:35Z",
+  "headline": "Lucky Shot weapon damage bonus raised 10% to 110%; Shiv full-rage bonus cut 10% to 8%",
+  "summary": "This update changes only three items and no heroes: Lucky Shot's bonus weapon damage goes from 10% to 110%, a large buff to that weapon item. Shiv's Killing Blow full-rage damage bonus drops from 10% to 8%, a small nerf, and Ethereal Shift gains a tech power property with no stated value, so its effect cannot be judged from this data.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [],
+  "tokens": {
+   "input": 816,
+   "output": 727
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"shiv-killing-blow-2-buffdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:2:BuffDamage","label":"Full Rage Damage Bonus","tier":2,"kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow: Full Rage Damage Bonus (upgrade 2) 10% to 8%"},
- {"id":"lucky-shot-critdamagepercent","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:CritDamagePercent","label":"Bonus Weapon Damage","kind":"changed","old":10,"new":110,"unit":"%","direction":"buff","notes":"no_notes","text":"Lucky Shot: Bonus Weapon Damage 10% to 110%"}
+ {"id":"shiv-killing-blow-2-buffdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"upgrade:2:BuffDamage","label":"Full Rage Damage Bonus","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"new":8,"old_display":"+10%","new_display":"+8%","unit":"%","direction":"nerf","notes":"no_notes","text":"Shiv, Killing Blow T2 upgrade: +10% Full Rage Damage Bonus to +8% Full Rage Damage Bonus"},
+ {"id":"ethereal-shift-m-mapabilityproperties-bonustechpower-m-eprovidedpropertytype","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_mapAbilityProperties/BonusTechPower/m_eProvidedPropertyType","label":"Ability properties: Bonus tech power: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_VALUE_TECH_POWER","unit":"","notes":"no_notes","text":"Ethereal Shift: Ability properties: Bonus tech power: Provided property type none to MODIFIER_VALUE_TECH_POWER","ai_label":"Ethereal Shift spirit bonus tech power: provided property type"},
+ {"id":"lucky-shot-critdamagepercent","group":"items","entity":"upgrade_critshot","entity_name":"Lucky Shot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:CritDamagePercent","label":"Bonus Weapon Damage","kind":"changed","layer":"value","old":10,"new":110,"unit":"%","direction":"buff","notes":"no_notes","text":"Lucky Shot: Bonus Weapon Damage 10% to 110%"}
  ]
 }

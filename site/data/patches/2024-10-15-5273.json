@@ -1,33 +1,164 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-10-15-5273",
  "build": 5273,
- "previous_build": 5265,
+ "previous_build": 5272,
  "date": "2024-10-15",
  "time": "2024-10-16T00:08:11Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "36c2ec8c4d9b73533bd9edf21b54caad8fdad886",
-  "previous_commit": "a0d0be72c59f258eece450a886b6ee7fb580833f",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/a0d0be72c59f...36c2ec8c4d9b"
+  "previous_commit": "d853a6434552e0d4a2566ca4f56e7fe272442088",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d853a6434552...36c2ec8c4d9b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_gigawatt",
+   "hero_shiv"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  }
+ },
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  },
+  "citadel_ability_lightning_ball": {
+   "name": "Lightning Ball",
+   "hero": "hero_gigawatt",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_lightning_ball.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  }
+ },
  "counts": {
-  "changes": 3,
-  "buffs": 0,
-  "nerfs": 1,
-  "added": 0,
+  "changes": 14,
+  "buffs": 1,
+  "nerfs": 2,
+  "added": 1,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 5,
+  "mechanic": 8,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "1a916f2338bcf680cc0cd166d96bf3d8eaf890f436265a4622d7eefd64bc6294",
+  "generated": "2026-12-11T04:34:54Z",
+  "count": 8
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5e25094e661c5718f1fee70fdada24cfaeb65a20b8bb2a35a8a66b643247181d",
+  "generated": "2026-12-11T04:34:55Z",
+  "headline": "Seven's Lightning Ball upgrade is halved and Shiv's Killing Blow decays faster, both nerfs",
+  "summary": "This patch only trims two heroes, and both changes weaken them. Seven's third Lightning Ball upgrade loses half its radius, and Shiv's Killing Blow rage starts draining sooner and drains faster. The larger set of changes touches the Golden Idol objective, boss invulnerability range and the level 3 pickup timer, not heroes.",
+  "game_wide": "No game-wide stat changes this update. The shared changes are to the Golden Idol objective, boss invulnerability range and the level 3 pickup timer, which move objectives and pickups rather than hero power.",
+  "heroes": [
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Lightning Ball upgrade 3 radius drops from 2m to 1m, so the ability now hits a much smaller area for the same cost."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Killing Blow drain delay falls from 12 to 10 and drain rate rises from 0.25 to 0.3, so the rage bonus fades sooner and faster."
+   }
+  ],
+  "tokens": {
+   "input": 1299,
+   "output": 1133
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_gigawatt"
+  ],
+  "adjusted": [
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"kind":"changed","old":2,"new":1,"unit":"m","direction":"nerf","notes":"no_notes","text":"Seven, Lightning Ball: Radius (upgrade 3) 2m to 1m"},
- {"id":"shiv-killing-blow-ragedraindelayduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainDelayDuration","label":"Rage drain delay duration","kind":"changed","old":12,"new":10,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain delay duration 12 to 10"},
- {"id":"shiv-killing-blow-ragedrainrate","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainRate","label":"Rage drain rate","kind":"changed","old":0.25,"new":0.3,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain rate 0.25 to 0.3"}
+ {"id":"seven-lightning-ball-3-shockradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_lightning_ball","section_name":"Lightning Ball","stat":"upgrade:3:ShockRadius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":1,"old_display":"+2m","new_display":"+1m","unit":"m","direction":"nerf","notes":"no_notes","text":"Seven, Lightning Ball T3 upgrade: +2m Radius to +1m Radius"},
+ {"id":"shiv-killing-blow-ragedraindelayduration","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainDelayDuration","label":"Rage drain delay duration","kind":"changed","layer":"value","old":12,"new":10,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain delay duration 12 to 10"},
+ {"id":"shiv-killing-blow-ragedrainrate","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"prop:RageDrainRate","label":"Rage drain rate","kind":"changed","layer":"value","old":0.25,"new":0.3,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Rage drain rate 0.25 to 0.3"},
+ {"id":"alt-npc-boss-tier1-npc-m-flinvulrange","group":"general","entity":"npc_units-alt_npc_boss_tier1","entity_name":"Alt npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flInvulRange","label":"Invul range","raw_label":true,"kind":"changed","layer":"mechanic","old":748.031,"new":787.402,"unit":"","trend":"up","notes":"no_notes","text":"Alt npc boss tier1 (NPC): Invul range 748.031 to 787.402","ai_label":"Tier 1 alt boss invulnerability range"},
+ {"id":"breakable-item-container-map-object-m-imatchtimeminsforlevel3pickups","group":"general","entity":"misc-citadel_breakable_item_container","entity_name":"Breakable item container (map object)","section":"base","section_name":"","stat":"struct:m_iMatchTimeMinsForLevel3Pickups","label":"Match time mins for level3 pickups","raw_label":true,"kind":"changed","layer":"mechanic","old":25,"new":30,"unit":"","trend":"up","notes":"no_notes","text":"Breakable item container (map object): Match time mins for level3 pickups 25 to 30","ai_label":"Match minute threshold for level 3 pickups"},
+ {"id":"breakable-prop-drop-powerups-map-object-m-imatchtimeminsforlevel3pickups","group":"general","entity":"misc-citadel_breakable_prop_drop_powerups","entity_name":"Breakable prop drop powerups (map object)","section":"base","section_name":"","stat":"struct:m_iMatchTimeMinsForLevel3Pickups","label":"Match time mins for level3 pickups","raw_label":true,"kind":"changed","layer":"mechanic","old":25,"new":30,"unit":"","trend":"up","notes":"no_notes","text":"Breakable prop drop powerups (map object): Match time mins for level3 pickups 25 to 30","ai_label":"Match minute threshold for level 3 pickups (breakable props)"},
+ {"id":"npc-barrack-boss-npc-m-flinvulrange","group":"general","entity":"npc_units-npc_barrack_boss","entity_name":"Npc barrack boss (NPC)","section":"base","section_name":"","stat":"struct:m_flInvulRange","label":"Invul range","raw_label":true,"kind":"changed","layer":"mechanic","old":748.031,"new":787.402,"unit":"","trend":"up","notes":"no_notes","text":"Npc barrack boss (NPC): Invul range 748.031 to 787.402","ai_label":"Barrack boss invulnerability range"},
+ {"id":"npc-boss-tier1-npc-m-flinvulrange","group":"general","entity":"npc_units-npc_boss_tier1","entity_name":"Npc boss tier1 (NPC)","section":"base","section_name":"","stat":"struct:m_flInvulRange","label":"Invul range","raw_label":true,"kind":"changed","layer":"mechanic","old":748.031,"new":787.402,"unit":"","trend":"up","notes":"no_notes","text":"Npc boss tier1 (NPC): Invul range 748.031 to 787.402","ai_label":"Tier 1 boss invulnerability range"},
+ {"id":"other-abilities-ability-golden-idol-bonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","layer":"value","old":3,"new":2,"unit":"","direction":"nerf","notes":"no_notes","text":"Other abilities: Sprint Speed 3 to 2"},
+ {"id":"other-abilities-ability-golden-idol-trailingteambonussprintspeed","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"prop:TrailingTeamBonusSprintSpeed","label":"Trailing team bonus sprint speed","kind":"changed","layer":"value","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Other abilities: Trailing team bonus sprint speed 5 to 6"},
+ {"id":"other-abilities-ability-golden-idol-m-holdingidolmodifier-m-nenabledstatemask","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_HoldingIdolModifier/m_nEnabledStateMask","label":"Holding idol modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_VISIBLE_TO_ENEMY | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIE...","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","unit":"","notes":"no_notes","text":"Other abilities: Holding idol modifier: Enabled state mask MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_VISIBLE_TO_ENEMY | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIE... to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","ai_label":"Golden idol holder modifier enabled states"},
+ {"id":"other-abilities-ability-golden-idol-m-revealedholdingidolmodifier","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_RevealedHoldingIdolModifier","label":"New modifier: revealed modifier citadel holding golden idol (revealed holding idol modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New modifier: revealed modifier citadel holding golden idol (revealed holding idol modifier)","ai_label":"Revealed golden idol holder modifier (added)"},
+ {"id":"other-abilities-ability-golden-idol-m-flrevealtime","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_flRevealTime","label":"Reveal time","raw_label":true,"kind":"changed","layer":"mechanic","new":20,"unit":"","notes":"no_notes","text":"Other abilities: Reveal time none to 20","ai_label":"Golden idol reveal time (added)"},
+ {"id":"other-abilities-ability-golden-idol-m-holdingidolmodifier-m-strparticlestatuseffect","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_HoldingIdolModifier/m_strParticleStatusEffect","label":"Holding idol modifier: Particle status effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","unit":"","text":"Other abilities: Holding idol modifier: Particle status effect resource_name: to none"}
  ]
 }

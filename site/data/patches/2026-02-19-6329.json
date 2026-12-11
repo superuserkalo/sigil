@@ -1,0 +1,1068 @@
+{
+ "schema": 2,
+ "id": "2026-02-19-6329",
+ "build": 6329,
+ "previous_build": 6325,
+ "date": "2026-02-19",
+ "time": "2026-02-19T19:23:33Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "64e3a98529271b23ac6d11156aad1e929cec818e",
+  "previous_commit": "4e819215bbf7e095efbb8be4d61fda5117144ce8",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4e819215bbf7...64e3a9852927"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_orion",
+   "hero_priest",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_werewolf",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_ability_refresher": {
+   "name": "Refresher",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "refresher",
+   "icon": "/img/items/upgrade_ability_refresher.webp"
+  },
+  "upgrade_cloaking_device_active": {
+   "name": "Shadow Weave",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "shadow-weave",
+   "icon": "/img/items/upgrade_cloaking_device_active.webp"
+  },
+  "upgrade_colossus": {
+   "name": "Colossus",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "colossus",
+   "icon": "/img/items/upgrade_colossus.webp"
+  },
+  "upgrade_discord": {
+   "name": "Scourge",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "scourge",
+   "icon": "/img/items/upgrade_discord.webp"
+  },
+  "upgrade_enchanted_holsters": {
+   "name": "Spellslinger",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spellslinger",
+   "icon": "/img/items/upgrade_enchanted_holsters.webp"
+  },
+  "upgrade_fury_trance": {
+   "name": "Fury Trance",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "fury-trance",
+   "icon": "/img/items/upgrade_fury_trance.webp"
+  },
+  "upgrade_infuser": {
+   "name": "Infuser",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "infuser",
+   "icon": "/img/items/upgrade_infuser.webp"
+  },
+  "upgrade_magic_carpet": {
+   "name": "Magic Carpet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "magic-carpet",
+   "icon": "/img/items/upgrade_magic_carpet.webp"
+  },
+  "upgrade_magic_shield": {
+   "name": "Enchanter's Emblem",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "enchanter-s-emblem",
+   "icon": "/img/items/upgrade_magic_shield.webp"
+  },
+  "upgrade_rescue_beam": {
+   "name": "Rescue Beam",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "rescue-beam",
+   "icon": "/img/items/upgrade_rescue_beam.webp"
+  },
+  "upgrade_self_bubble": {
+   "name": "Ethereal Shift",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "ethereal-shift",
+   "icon": "/img/items/upgrade_self_bubble.webp"
+  },
+  "upgrade_tech_overflow": {
+   "name": "Spiritual Overflow",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spiritual-overflow",
+   "icon": "/img/items/upgrade_tech_overflow.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "ability_burrow": {
+   "name": "Burrow",
+   "hero": "hero_krill",
+   "slot": 2,
+   "icon": "/img/abilities/ability_burrow.webp"
+  },
+  "ability_familiar_alt_weapon": {
+   "name": "ability_familiar_alt_weapon",
+   "icon": "/img/abilities/ability_familiar_alt_weapon.webp"
+  },
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  },
+  "ability_familiar_helpinghands": {
+   "name": "Lil Helpers",
+   "hero": "hero_familiar",
+   "slot": 3,
+   "icon": "/img/abilities/ability_familiar_helpinghands.webp"
+  },
+  "ability_familiar_primary_weapon_bubblegun": {
+   "name": "Weapon",
+   "hero": "hero_familiar",
+   "icon": "/img/abilities/ability_familiar_primary_weapon_bubblegun.webp"
+  },
+  "ability_ice_dome": {
+   "name": "Frozen Shelter",
+   "hero": "hero_kelvin",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ice_dome.webp"
+  },
+  "ability_icebeam": {
+   "name": "Arctic Beam",
+   "hero": "hero_kelvin",
+   "slot": 3,
+   "icon": "/img/abilities/ability_icebeam.webp"
+  },
+  "ability_icepath": {
+   "name": "Ice Path",
+   "hero": "hero_kelvin",
+   "slot": 2,
+   "icon": "/img/abilities/ability_icepath.webp"
+  },
+  "ability_smoke_bomb": {
+   "name": "Smoke Bomb",
+   "hero": "hero_haze",
+   "slot": 2,
+   "icon": "/img/abilities/ability_smoke_bomb.webp"
+  },
+  "ability_throw_sand": {
+   "name": "Sand Blast",
+   "hero": "hero_krill",
+   "slot": 3,
+   "icon": "/img/abilities/ability_throw_sand.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "citadel_ability_void_sphere": {
+   "name": "Quantum Entanglement",
+   "hero": "hero_dynamo",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_void_sphere.webp"
+  }
+ },
+ "counts": {
+  "changes": 188,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 38,
+  "items": 12,
+  "values": 1,
+  "mechanic": 70,
+  "internal": 117,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "9a0e47e80e5991d38a6e6a8d56d92f0032ec1bb1dba5226db6cc625215cf0eb3",
+  "generated": "2026-12-11T04:32:21Z",
+  "count": 71
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7e5cc2cb7e7434d78c79ce2f6b03bbd17dd837b81d40e1cc9b73720516411d27",
+  "generated": "2026-12-11T04:32:24Z",
+  "headline": "Data cleanup: item draft weights cleared on heroes and Street Brawl; no hero stat values changed",
+  "summary": "This update changes no hero numbers in play. Its hero-specific entries clear each hero's item draft weight block to null, and Street Brawl's item draft buckets are reworked. Three items get stats usage flag changes that do not alter their values.",
+  "game_wide": "Item draft weights are cleared across the hero roster and Street Brawl gets a new item tier to draft bucket mapping, which may change which items come up in drafting but not how any hero or item performs once picked.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_dynamo",
+    "hero": "Dynamo",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_haze",
+    "hero": "Haze",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_ghost",
+    "hero": "Lady Geist",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_lash",
+    "hero": "Lash",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_synth",
+    "hero": "Pocket",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_priest",
+    "hero": "Venator",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Item draft weight block cleared to null. No stat value changed, so combat numbers are the same."
+   }
+  ],
+  "tokens": {
+   "input": 2249,
+   "output": 3634
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_astro",
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_dynamo",
+   "hero_familiar",
+   "hero_fencer",
+   "hero_forge",
+   "hero_frank",
+   "hero_ghost",
+   "hero_gigawatt",
+   "hero_haze",
+   "hero_hornet",
+   "hero_inferno",
+   "hero_kelvin",
+   "hero_krill",
+   "hero_lash",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_necro",
+   "hero_orion",
+   "hero_priest",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_synth",
+   "hero_tengu",
+   "hero_unicorn",
+   "hero_vampirebat",
+   "hero_viper",
+   "hero_viscous",
+   "hero_warden",
+   "hero_werewolf",
+   "hero_wraith",
+   "hero_yamato"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "changes": [
+ {"id":"abrams-m-mapitemdraftweights","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Abrams: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"abrams-m-mapitemdraftbucketing","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Abrams: Item draft bucketing none to block of 176 values"},
+ {"id":"apollo-m-mapitemdraftweights","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Apollo: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"apollo-m-mapitemdraftbucketing","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Apollo: Item draft bucketing none to block of 176 values"},
+ {"id":"bebop-m-mapitemdraftweights","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Bebop: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"bebop-m-mapitemdraftbucketing","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Bebop: Item draft bucketing none to block of 176 values"},
+ {"id":"billy-m-mapitemdraftweights","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Billy: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"billy-m-mapitemdraftbucketing","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Billy: Item draft bucketing none to block of 176 values"},
+ {"id":"calico-m-mapitemdraftweights","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Calico: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"calico-m-mapitemdraftbucketing","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Calico: Item draft bucketing none to block of 176 values"},
+ {"id":"celeste-m-mapitemdraftweights","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Celeste: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"celeste-m-mapitemdraftbucketing","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Celeste: Item draft bucketing none to block of 176 values"},
+ {"id":"drifter-m-mapitemdraftweights","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Drifter: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"drifter-m-mapitemdraftbucketing","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Drifter: Item draft bucketing none to block of 176 values"},
+ {"id":"dynamo-m-mapitemdraftweights","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Dynamo: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"dynamo-m-mapitemdraftbucketing","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Dynamo: Item draft bucketing none to block of 176 values"},
+ {"id":"dynamo-quantum-entanglement-m-bubblemodifier-m-slocalizationname","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_void_sphere","section_name":"Quantum Entanglement","stat":"struct:m_BubbleModifier/m_sLocalizationName","label":"Bubble modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_void_sphere","new":"MODIFIER_STATE_INVULNERABLE","unit":"","text":"Dynamo, Quantum Entanglement: Bubble modifier: Localization name modifier_void_sphere to MODIFIER_STATE_INVULNERABLE"},
+ {"id":"dynamo-quantum-entanglement-m-hudsharedstyle","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_void_sphere","section_name":"Quantum Entanglement","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss","unit":"","text":"Dynamo, Quantum Entanglement: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_dynamo.vcss"},
+ {"id":"graves-m-mapitemdraftweights","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Graves: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"graves-m-mapitemdraftbucketing","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Graves: Item draft bucketing none to block of 176 values"},
+ {"id":"grey-talon-m-mapitemdraftweights","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Grey Talon: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"grey-talon-m-mapitemdraftbucketing","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Grey Talon: Item draft bucketing none to block of 176 values"},
+ {"id":"haze-bullet-dance-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_bullet_flurry.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_haze.vcss","unit":"","text":"Haze, Bullet Dance: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/ability_bullet_flurry.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_haze.vcss"},
+ {"id":"haze-smoke-bomb-m-hudsharedstyle","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_smoke_bomb.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_haze.vcss","unit":"","text":"Haze, Smoke Bomb: Hud shared style resource_name:panorama/styles/ability_hud_elements/ability_smoke_bomb.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_haze.vcss"},
+ {"id":"haze-smoke-bomb-m-invismodifier-m-strcssclass","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"struct:m_InvisModifier/m_strCSSClass","label":"Invis modifier: Css class","raw_label":true,"kind":"changed","layer":"internal","new":"ability_smoke_bomb","unit":"","text":"Haze, Smoke Bomb: Invis modifier: Css class none to ability_smoke_bomb"},
+ {"id":"haze-smoke-bomb-m-invismodifier-m-strsmalliconcssclass","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_smoke_bomb","section_name":"Smoke Bomb","stat":"struct:m_InvisModifier/m_strSmallIconCssClass","label":"Invis modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"ability_smoke_bomb","unit":"","text":"Haze, Smoke Bomb: Invis modifier: Small icon css class none to ability_smoke_bomb"},
+ {"id":"haze-m-mapitemdraftweights","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Haze: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"haze-m-mapitemdraftbucketing","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Haze: Item draft bucketing none to block of 176 values"},
+ {"id":"holliday-m-mapitemdraftweights","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Holliday: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"holliday-m-mapitemdraftbucketing","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Holliday: Item draft bucketing none to block of 176 values"},
+ {"id":"infernus-m-mapitemdraftweights","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Infernus: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"infernus-m-mapitemdraftbucketing","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Infernus: Item draft bucketing none to block of 176 values"},
+ {"id":"ivy-m-mapitemdraftweights","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Ivy: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"ivy-m-mapitemdraftbucketing","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Ivy: Item draft bucketing none to block of 176 values"},
+ {"id":"kelvin-frozen-shelter-m-hudsharedstyle","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss","unit":"","text":"Kelvin, Frozen Shelter: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss"},
+ {"id":"kelvin-frozen-shelter-m-icedomemodifier-m-friendlyauramodifier-m-modifierprovidedbyaura-m","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_dome","section_name":"Frozen Shelter","stat":"struct:m_IceDomeModifier/m_FriendlyAuraModifier/m_modifierProvidedByAura/m_strSmallIconCssClass","label":"Ice dome modifier: Friendly aura modifier: M modifier provided by aura: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"ability_ice_dome","unit":"","text":"Kelvin, Frozen Shelter: Ice dome modifier: Friendly aura modifier: M modifier provided by aura: Small icon css class none to ability_ice_dome"},
+ {"id":"kelvin-arctic-beam-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icebeam","section_name":"Arctic Beam","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_icebeam.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss","unit":"","text":"Kelvin, Arctic Beam: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/ability_icebeam.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss"},
+ {"id":"kelvin-ice-path-m-hudpanel-m-vechudelements-0-m-style","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_icepath","section_name":"Ice Path","stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_icepath.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss","unit":"","text":"Kelvin, Ice Path: Hud panel: Hud elements 1: Style resource_name:panorama/styles/ability_hud_elements/ability_icepath.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_kelvin.vcss"},
+ {"id":"kelvin-m-mapitemdraftweights","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Kelvin: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"kelvin-m-mapitemdraftbucketing","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Kelvin: Item draft bucketing none to block of 176 values"},
+ {"id":"lady-geist-m-mapitemdraftweights","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Lady Geist: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"lady-geist-m-mapitemdraftbucketing","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Lady Geist: Item draft bucketing none to block of 176 values"},
+ {"id":"lash-m-mapitemdraftweights","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Lash: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"lash-m-mapitemdraftbucketing","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Lash: Item draft bucketing none to block of 176 values"},
+ {"id":"mcginnis-m-mapitemdraftweights","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"McGinnis: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"mcginnis-m-mapitemdraftbucketing","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"McGinnis: Item draft bucketing none to block of 176 values"},
+ {"id":"mina-m-mapitemdraftweights","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Mina: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"mina-m-mapitemdraftbucketing","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Mina: Item draft bucketing none to block of 176 values"},
+ {"id":"mirage-m-mapitemdraftweights","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Mirage: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"mirage-m-mapitemdraftbucketing","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Mirage: Item draft bucketing none to block of 176 values"},
+ {"id":"mo-krill-burrow-m-hudpanel-m-vechudelements-1-m-style","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_burrow","section_name":"Burrow","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Style","label":"Hud panel: Hud elements 2: Style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_burrow.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss","unit":"","text":"Mo & Krill, Burrow: Hud panel: Hud elements 2: Style resource_name:panorama/styles/ability_hud_elements/ability_burrow.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss"},
+ {"id":"mo-krill-sand-blast-m-hudsharedstyle","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_throw_sand","section_name":"Sand Blast","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_throw_sand.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss","unit":"","text":"Mo & Krill, Sand Blast: Hud shared style resource_name:panorama/styles/ability_hud_elements/ability_throw_sand.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss"},
+ {"id":"mo-krill-combo-m-hudsharedstyle","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:panorama/styles/ability_hud_elements/ability_ult_combo.vcss","new":"resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss","unit":"","text":"Mo & Krill, Combo: Hud shared style resource_name:panorama/styles/ability_hud_elements/ability_ult_combo.vcss to resource_name:panorama/styles/ability_hud_elements/abilities_mokrill.vcss"},
+ {"id":"mo-krill-m-mapitemdraftweights","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Mo & Krill: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"mo-krill-m-mapitemdraftbucketing","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Mo & Krill: Item draft bucketing none to block of 176 values"},
+ {"id":"paige-m-mapitemdraftweights","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Paige: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"paige-m-mapitemdraftbucketing","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Paige: Item draft bucketing none to block of 176 values"},
+ {"id":"paradox-m-mapitemdraftweights","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Paradox: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"paradox-m-mapitemdraftbucketing","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Paradox: Item draft bucketing none to block of 176 values"},
+ {"id":"pocket-m-mapitemdraftweights","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Pocket: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"pocket-m-mapitemdraftbucketing","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Pocket: Item draft bucketing none to block of 176 values"},
+ {"id":"rem-tag-along-m-attachhealmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_AttachHealModifier/m_eHudDisplayLocation","label":"Attach heal modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Rem, Tag Along: Attach heal modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"rem-tag-along-m-attachhealmodifier-m-strhudmessagetext","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_AttachHealModifier/m_strHudMessageText","label":"Attach heal modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"#ability_familiar_attach","unit":"","text":"Rem, Tag Along: Attach heal modifier: Hud message text none to #ability_familiar_attach"},
+ {"id":"rem-lil-helpers-m-infestmodifier-m-edrawoverheadstatus","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"struct:m_InfestModifier/m_eDrawOverheadStatus","label":"Infest modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","old":"OVERHEAD_DRAW_FOR_EVERYONE","new":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Rem, Lil Helpers: Infest modifier: Draw overhead status OVERHEAD_DRAW_FOR_EVERYONE to OVERHEAD_DRAW_FOR_CASTER_ONLY"},
+ {"id":"rem-lil-helpers-m-infestmodifier-m-ehuddisplaylocation","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"struct:m_InfestModifier/m_eHudDisplayLocation","label":"Infest modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Rem, Lil Helpers: Infest modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"rem-lil-helpers-m-infestmodifier-m-emodifierdisplaylocaiton","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_helpinghands","section_name":"Lil Helpers","stat":"struct:m_InfestModifier/m_eModifierDisplayLocaiton","label":"Infest modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Rem, Lil Helpers: Infest modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"rem-weapon-m-weaponinfo-m-strbulletimpactsound","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_primary_weapon_bubblegun","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_strBulletImpactSound","label":"Weapon info: Bullet impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Familiar.Wpn.Impact","unit":"","text":"Rem, Weapon: Weapon info: Bullet impact sound soundevent: to soundevent:Familiar.Wpn.Impact"},
+ {"id":"rem-m-mapitemdraftweights","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Rem: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"rem-m-mapitemdraftbucketing","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Rem: Item draft bucketing none to block of 176 values"},
+ {"id":"seven-m-mapitemdraftweights","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Seven: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"seven-m-mapitemdraftbucketing","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Seven: Item draft bucketing none to block of 176 values"},
+ {"id":"shiv-m-mapitemdraftweights","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Shiv: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"shiv-m-mapitemdraftbucketing","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Shiv: Item draft bucketing none to block of 176 values"},
+ {"id":"silver-m-mapitemdraftweights","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Silver: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"silver-m-mapitemdraftbucketing","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Silver: Item draft bucketing none to block of 176 values"},
+ {"id":"sinclair-m-mapitemdraftweights","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Sinclair: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"sinclair-m-mapitemdraftbucketing","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Sinclair: Item draft bucketing none to block of 176 values"},
+ {"id":"the-doorman-m-mapitemdraftweights","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"The Doorman: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"the-doorman-m-mapitemdraftbucketing","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"The Doorman: Item draft bucketing none to block of 176 values"},
+ {"id":"venator-m-mapitemdraftweights","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Venator: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"venator-m-mapitemdraftbucketing","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Venator: Item draft bucketing none to block of 176 values"},
+ {"id":"victor-m-mapitemdraftweights","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Victor: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"victor-m-mapitemdraftbucketing","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Victor: Item draft bucketing none to block of 176 values"},
+ {"id":"vindicta-m-mapitemdraftweights","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Vindicta: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"vindicta-m-mapitemdraftbucketing","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Vindicta: Item draft bucketing none to block of 176 values"},
+ {"id":"viscous-m-mapitemdraftweights","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Viscous: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"viscous-m-mapitemdraftbucketing","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Viscous: Item draft bucketing none to block of 176 values"},
+ {"id":"vyper-m-mapitemdraftweights","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Vyper: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"vyper-m-mapitemdraftbucketing","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Vyper: Item draft bucketing none to block of 176 values"},
+ {"id":"warden-m-mapitemdraftweights","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Warden: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"warden-m-mapitemdraftbucketing","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Warden: Item draft bucketing none to block of 176 values"},
+ {"id":"wraith-m-mapitemdraftweights","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Wraith: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"wraith-m-mapitemdraftbucketing","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Wraith: Item draft bucketing none to block of 176 values"},
+ {"id":"yamato-m-mapitemdraftweights","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Yamato: Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"yamato-m-mapitemdraftbucketing","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Yamato: Item draft bucketing none to block of 176 values"},
+ {"id":"colossus-m-buffmodifier-m-auramodifier-m-strhinttext","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_AuraModifier/m_strHintText","label":"Buff modifier: Aura modifier: Hint text","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_colossus_active","unit":"","text":"Colossus: Buff modifier: Aura modifier: Hint text none to modifier_colossus_active"},
+ {"id":"colossus-m-buffmodifier-m-auramodifier-m-ehuddisplaylocation","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_AuraModifier/m_eHudDisplayLocation","label":"Buff modifier: Aura modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Colossus: Buff modifier: Aura modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"colossus-m-buffmodifier-m-auramodifier-m-strhudmessagetext","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_AuraModifier/m_strHudMessageText","label":"Buff modifier: Aura modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"#modifier_colossus_active","unit":"","text":"Colossus: Buff modifier: Aura modifier: Hud message text none to #modifier_colossus_active"},
+ {"id":"colossus-m-buffmodifier-m-auramodifier-m-emodifierdisplaylocaiton","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_AuraModifier/m_eModifierDisplayLocaiton","label":"Buff modifier: Aura modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Colossus: Buff modifier: Aura modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"enchanter-s-emblem-m-mapabilityproperties-cooldownreduction-m-estatsusageflags","group":"items","entity":"upgrade_magic_shield","entity_name":"Enchanter's Emblem","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_mapAbilityProperties/CooldownReduction/m_eStatsUsageFlags","label":"Ability properties: Cooldown reduction: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Enchanter's Emblem: Ability properties: Cooldown reduction: Stats usage flags ConditionallyApplied to IntrinsicallyProvidedInAbility","ai_label":"Enchanter's Emblem, Vitality: cooldown reduction stats usage flags"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-buffmodifier-m-bforcehidehudpanel","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_BuffModifier/m_bForceHideHUDPanel","label":"Bubble modifier: Buff modifier: Force hide hud panel","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Ethereal Shift: Bubble modifier: Buff modifier: Force hide hud panel none to yes"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-buffmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_BuffModifier/m_strHudMessageText","label":"Bubble modifier: Buff modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#shifting_veil_bonus","unit":"","text":"Ethereal Shift: Bubble modifier: Buff modifier: Hud message text #shifting_veil_bonus to none"},
+ {"id":"ethereal-shift-m-bubblemodifier-m-slocalizationname","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_BubbleModifier/m_sLocalizationName","label":"Bubble modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_citadel_bubble","new":"ShiftingVeil_channel_desc","unit":"","text":"Ethereal Shift: Bubble modifier: Localization name modifier_citadel_bubble to ShiftingVeil_channel_desc"},
+ {"id":"ethereal-shift-m-hudpanel","group":"items","entity":"upgrade_self_bubble","entity_name":"Ethereal Shift","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Ethereal Shift: Hud panel none to block of 1 value"},
+ {"id":"fury-trance-m-buffmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_fury_trance","entity_name":"Fury Trance","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_BuffModifier/m_strHudMessageText","label":"Buff modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#upgrade_fury_trance","new":"","unit":"","text":"Fury Trance: Buff modifier: Hud message text #upgrade_fury_trance to "},
+ {"id":"infuser-m-buffmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_strHudMessageText","label":"Buff modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"","new":"#modifier_infuser","unit":"","text":"Infuser: Buff modifier: Hud message text  to #modifier_infuser"},
+ {"id":"infuser-m-buffmodifier-m-bishidden","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_bIsHidden","label":"Buff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Infuser: Buff modifier: Is hidden yes to no"},
+ {"id":"magic-carpet-m-flyingcarpetmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_FlyingCarpetModifier/m_strHudMessageText","label":"Flying carpet modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#modifier_magiccarpet","unit":"","text":"Magic Carpet: Flying carpet modifier: Hud message text #modifier_magiccarpet to none"},
+ {"id":"magic-carpet-m-flyingcarpetmodifier-m-layout","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_FlyingCarpetModifier/m_Layout","label":"Flying carpet modifier: Layout","raw_label":true,"kind":"changed","layer":"internal","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Magic Carpet: Flying carpet modifier: Layout none to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"magic-carpet-m-flyingcarpetmodifier-m-slocalizationname","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_FlyingCarpetModifier/m_sLocalizationName","label":"Flying carpet modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_magiccarpet","new":"upgrade_magic_carpet","unit":"","text":"Magic Carpet: Flying carpet modifier: Localization name modifier_magiccarpet to upgrade_magic_carpet"},
+ {"id":"magic-carpet-m-flyingcarpetmodifier-m-strsmalliconcssclass","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_FlyingCarpetModifier/m_strSmallIconCssClass","label":"Flying carpet modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","old":"magiccarpet","new":"upgrade_magic_carpet","unit":"","text":"Magic Carpet: Flying carpet modifier: Small icon css class magiccarpet to upgrade_magic_carpet"},
+ {"id":"magic-carpet-m-flyingcarpetmodifier-m-style","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_FlyingCarpetModifier/m_Style","label":"Flying carpet modifier: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Magic Carpet: Flying carpet modifier: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"magic-carpet-m-hudsharedstyle","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Magic Carpet: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"magic-carpet-m-strsmalliconcssclass","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_strSmallIconCssClass","label":"Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"upgrade_magic_carpet","unit":"","text":"Magic Carpet: Small icon css class none to upgrade_magic_carpet"},
+ {"id":"magic-carpet-m-summonflyingcarpetmodifier-m-layout","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_SummonFlyingCarpetModifier/m_Layout","label":"Summon flying carpet modifier: Layout","raw_label":true,"kind":"changed","layer":"internal","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Magic Carpet: Summon flying carpet modifier: Layout none to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"magic-carpet-m-summonflyingcarpetmodifier-m-slocalizationname","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_SummonFlyingCarpetModifier/m_sLocalizationName","label":"Summon flying carpet modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_summon_magiccarpet","new":"MagicCarpetSummoning_channel","unit":"","text":"Magic Carpet: Summon flying carpet modifier: Localization name modifier_summon_magiccarpet to MagicCarpetSummoning_channel"},
+ {"id":"magic-carpet-m-summonflyingcarpetmodifier-m-strsmalliconcssclass","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_SummonFlyingCarpetModifier/m_strSmallIconCssClass","label":"Summon flying carpet modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"summon_magic_carpet","unit":"","text":"Magic Carpet: Summon flying carpet modifier: Small icon css class none to summon_magic_carpet"},
+ {"id":"magic-carpet-m-summonflyingcarpetmodifier-m-style","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_SummonFlyingCarpetModifier/m_Style","label":"Summon flying carpet modifier: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Magic Carpet: Summon flying carpet modifier: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"refresher-m-hudpanel","group":"items","entity":"upgrade_ability_refresher","entity_name":"Refresher","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_HUDPanel","label":"Hud panel","raw_label":true,"kind":"changed","layer":"internal","new":"block of 1 value","unit":"","text":"Refresher: Hud panel none to block of 1 value"},
+ {"id":"rescue-beam-m-hudpanel-m-vechudelements-0-m-layout","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Layout","label":"Hud panel: Hud elements 1: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Rescue Beam: Hud panel: Hud elements 1: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"rescue-beam-m-hudpanel-m-vechudelements-0-m-breverseprogress","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_bReverseProgress","label":"Hud panel: Hud elements 1: Reverse progress","raw_label":true,"kind":"changed","layer":"internal","new":true,"unit":"","text":"Rescue Beam: Hud panel: Hud elements 1: Reverse progress none to yes"},
+ {"id":"rescue-beam-m-hudpanel-m-vechudelements-0-m-style","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_HUDPanel/m_vecHUDElements/[0]/m_Style","label":"Hud panel: Hud elements 1: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Rescue Beam: Hud panel: Hud elements 1: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"scourge-m-targetmodifier-m-ehuddisplaylocation","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_TargetModifier/m_eHudDisplayLocation","label":"Target modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Scourge: Target modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"scourge-m-targetmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_discord","entity_name":"Scourge","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_TargetModifier/m_strHudMessageText","label":"Target modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"#upgrade_discord","unit":"","text":"Scourge: Target modifier: Hud message text none to #upgrade_discord"},
+ {"id":"shadow-weave-m-ambushmodifier-m-strhudmessagetext","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AmbushModifier/m_strHudMessageText","label":"Ambush modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","old":"#modifier_cloaking_device_active_ambush","unit":"","text":"Shadow Weave: Ambush modifier: Hud message text #modifier_cloaking_device_active_ambush to none"},
+ {"id":"shadow-weave-m-hudsharedstyle","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_HudSharedStyle","label":"Hud shared style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss","unit":"","text":"Shadow Weave: Hud shared style none to resource_name:panorama/styles/ability_hud_elements/abilities_items.vcss"},
+ {"id":"shadow-weave-m-invismodifier-m-slocalizationname","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_InvisModifier/m_sLocalizationName","label":"Invis modifier: Localization name","raw_label":true,"kind":"changed","layer":"internal","old":"modifier_cloaking_device_active_stealth","new":"upgrade_cloaking_device_active","unit":"","text":"Shadow Weave: Invis modifier: Localization name modifier_cloaking_device_active_stealth to upgrade_cloaking_device_active"},
+ {"id":"shadow-weave-m-invismodifier-m-strsmalliconcssclass","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_InvisModifier/m_strSmallIconCssClass","label":"Invis modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","new":"upgrade_cloaking_device","unit":"","text":"Shadow Weave: Invis modifier: Small icon css class none to upgrade_cloaking_device"},
+ {"id":"spellslinger-m-mapabilityproperties-bonusfirerate-m-estatsusageflags","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusFireRate/m_eStatsUsageFlags","label":"Ability properties: Bonus fire rate: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Spellslinger: Ability properties: Bonus fire rate: Stats usage flags ConditionallyApplied to IntrinsicallyProvidedInAbility","ai_label":"Spellslinger, Weapon: bonus fire rate stats usage flags"},
+ {"id":"spellslinger-m-mapabilityproperties-reloadspeedmultipler-m-estatsusageflags","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/ReloadSpeedMultipler/m_eStatsUsageFlags","label":"Ability properties: Reload speed multipler: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Spellslinger: Ability properties: Reload speed multipler: Stats usage flags ConditionallyApplied to IntrinsicallyProvidedInAbility","ai_label":"Spellslinger, Weapon: reload speed multiplier stats usage flags"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-bonusfirerate-m-estatsusageflags","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusFireRate/m_eStatsUsageFlags","label":"Ability properties: Bonus fire rate: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Spiritual Overflow: Ability properties: Bonus fire rate: Stats usage flags ConditionallyApplied to IntrinsicallyProvidedInAbility","ai_label":"Spiritual Overflow, Weapon: bonus fire rate stats usage flags"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-bonusspirit-m-estatsusageflags","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/BonusSpirit/m_eStatsUsageFlags","label":"Ability properties: Bonus spirit: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"ConditionallyApplied","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Spiritual Overflow: Ability properties: Bonus spirit: Stats usage flags ConditionallyApplied to IntrinsicallyProvidedInAbility","ai_label":"Spiritual Overflow, Weapon: bonus spirit stats usage flags"},
+ {"id":"spiritual-overflow-m-mapabilityproperties-cooldownreduction-m-estatsusageflags","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_mapAbilityProperties/CooldownReduction/m_eStatsUsageFlags","label":"Ability properties: Cooldown reduction: Stats usage flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","new":"IntrinsicallyProvidedInAbility","unit":"","notes":"no_notes","text":"Spiritual Overflow: Ability properties: Cooldown reduction: Stats usage flags  to IntrinsicallyProvidedInAbility","ai_label":"Spiritual Overflow, Weapon: cooldown reduction stats usage flags"},
+ {"id":"spiritual-overflow-m-autointrinsicmodifiers-modifier-tech-overflow-proc-watcher-m-procmodi","group":"items","entity":"upgrade_tech_overflow","entity_name":"Spiritual Overflow","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_overflow_proc_watcher]/m_ProcModifier/m_vecAlwaysShowInStatModifierUI","label":"Auto intrinsic modifiers: tech overflow proc watcher: Proc modifier: Always show in stat modifier ui","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_VALUE_FIRE_RATE, MODIFIER_VALUE_TECH_POWER, MODIFIER_VALUE_COOLDOWN_REDUCTION_PERCENTAGE","unit":"","text":"Spiritual Overflow: Auto intrinsic modifiers: tech overflow proc watcher: Proc modifier: Always show in stat modifier ui none to MODIFIER_VALUE_FIRE_RATE, MODIFIER_VALUE_TECH_POWER, MODIFIER_VALUE_COOLDOWN_REDUCTION_PERCENTAGE"},
+ {"id":"boho-in-development-m-mapitemdraftweights","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Boho (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"boho-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Boho (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"bomber-in-development-m-mapitemdraftweights","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Bomber (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"bomber-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Bomber (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"cadence-in-development-m-mapitemdraftweights","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Cadence (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"cadence-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Cadence (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"druid-in-development-m-mapitemdraftweights","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Druid (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"druid-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Druid (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"fathom-in-development-m-mapitemdraftweights","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Fathom (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"fathom-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Fathom (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"fortuna-in-development-m-mapitemdraftweights","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Fortuna (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"fortuna-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Fortuna (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"game-m-streetbrawl-removed","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"cluster:m_StreetBrawl:removed","label":"Street Brawl: 16 values removed","raw_label":true,"kind":"removed","layer":"value","unit":"","count":16,"children":[{"id":"game-m-streetbrawl-m-strtrooperovertimemodifier","stat":"struct:m_StreetBrawl/m_strTrooperOvertimeModifier","label":"Street Brawl: Trooper overtime modifier","old":"modifier_streetbrawl_trooper_overtime","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-0-m-vecitemdraftrounds-0-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[0]/m_vecItemDraftRounds/[0]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 1: Item draft rounds 1: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-0-m-vecitemdraftrounds-1-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[0]/m_vecItemDraftRounds/[1]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 1: Item draft rounds 2: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-0-m-vecitemdraftrounds-2-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[0]/m_vecItemDraftRounds/[2]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 1: Item draft rounds 3: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-1-m-vecitemdraftrounds-0-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[1]/m_vecItemDraftRounds/[0]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 2: Item draft rounds 1: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-1-m-vecitemdraftrounds-1-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[1]/m_vecItemDraftRounds/[1]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 2: Item draft rounds 2: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-1-m-vecitemdraftrounds-2-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[1]/m_vecItemDraftRounds/[2]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 2: Item draft rounds 3: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-2-m-vecitemdraftrounds-0-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[2]/m_vecItemDraftRounds/[0]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 3: Item draft rounds 1: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-2-m-vecitemdraftrounds-1-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[2]/m_vecItemDraftRounds/[1]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 3: Item draft rounds 2: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-2-m-vecitemdraftrounds-2-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[2]/m_vecItemDraftRounds/[2]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 3: Item draft rounds 3: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-3-m-vecitemdraftrounds-0-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[3]/m_vecItemDraftRounds/[0]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 4: Item draft rounds 1: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-3-m-vecitemdraftrounds-1-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[3]/m_vecItemDraftRounds/[1]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 4: Item draft rounds 2: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-3-m-vecitemdraftrounds-2-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[3]/m_vecItemDraftRounds/[2]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 4: Item draft rounds 3: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-4-m-vecitemdraftrounds-0-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[4]/m_vecItemDraftRounds/[0]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 5: Item draft rounds 1: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-4-m-vecitemdraftrounds-1-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[4]/m_vecItemDraftRounds/[1]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 5: Item draft rounds 2: Draft params","old":"loot table all_items","new":null,"unit":""},{"id":"game-m-streetbrawl-m-vecitemdraftroundspergameround-4-m-vecitemdraftrounds-2-m-draftparams","stat":"struct:m_StreetBrawl/m_vecItemDraftRoundsPerGameRound/[4]/m_vecItemDraftRounds/[2]/m_DraftParams","label":"Street Brawl: Item draft rounds per game round 5: Item draft rounds 3: Draft params","old":"loot table all_items","new":null,"unit":""}],"notes":"no_notes","text":"Game: Street Brawl: 16 values removed","ai_label":"Street Brawl: trooper overtime and item draft round settings (removed)"},
+ {"id":"game-m-streetbrawl-m-mapitemtiertoitemdraftbuckets","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_mapItemTierToItemDraftBuckets","label":"Street Brawl: Item tier to item draft buckets","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 5 values","unit":"","notes":"no_notes","text":"Game: Street Brawl: Item tier to item draft buckets none to block of 5 values","ai_label":"Street Brawl: item tier to item draft buckets (added)"},
+ {"id":"generic-person-in-development-m-mapitemdraftweights","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Generic Person (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"generic-person-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Generic Person (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"graf-in-development-m-mapitemdraftweights","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Graf (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"graf-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Graf (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"gunslinger-in-development-m-mapitemdraftweights","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Gunslinger (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"gunslinger-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Gunslinger (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftweights","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Hero template (all heroes inherit it): Item draft weights block of 176 values to none","ai_label":"Hero template item draft weights (inherited by all heroes)"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftbucketing","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Hero template (all heroes inherit it): Item draft bucketing none to block of 176 values"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftweights","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"hero_airheart (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"hero_airheart (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"kali-in-development-m-mapitemdraftweights","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Kali (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"kali-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Kali (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"opera-in-development-m-mapitemdraftweights","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Opera (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"opera-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Opera (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"other-abilities-ability-familiar-alt-weapon-m-straddpendingbulletsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_familiar_alt_weapon","section_name":"ability_familiar_alt_weapon","stat":"struct:m_strAddPendingBulletSound","label":"Add pending bullet sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Familiar.Wpn.Alt.Windup","new":"soundevent:","unit":"","text":"Other abilities: Add pending bullet sound soundevent:Familiar.Wpn.Alt.Windup to soundevent:"},
+ {"id":"other-abilities-ability-familiar-alt-weapon-m-strfirependingbulletsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_familiar_alt_weapon","section_name":"ability_familiar_alt_weapon","stat":"struct:m_strFirePendingBulletSound","label":"Fire pending bullet sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Familiar.Wpn.Alt.Fire","new":"soundevent:","unit":"","text":"Other abilities: Fire pending bullet sound soundevent:Familiar.Wpn.Alt.Fire to soundevent:"},
+ {"id":"raven-in-development-m-mapitemdraftweights","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Raven (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"raven-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Raven (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"rutger-in-development-m-mapitemdraftweights","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Rutger (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"rutger-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Rutger (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"shield-guy-in-development-m-mapitemdraftweights","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Shield Guy (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"shield-guy-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Shield Guy (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"skyrunner-in-development-m-mapitemdraftweights","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Skyrunner (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"skyrunner-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Skyrunner (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"swan-in-development-m-mapitemdraftweights","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Swan (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"swan-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Swan (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"targetdummy-in-development-m-mapitemdraftweights","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"TargetDummy (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"targetdummy-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"TargetDummy (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"the-boss-in-development-m-mapitemdraftweights","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"The Boss (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"the-boss-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"The Boss (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"thumper-in-development-m-mapitemdraftweights","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Thumper (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"thumper-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Thumper (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"tokamak-in-development-m-mapitemdraftweights","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Tokamak (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"tokamak-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Tokamak (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"trapper-in-development-m-mapitemdraftweights","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Trapper (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"trapper-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Trapper (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"vandal-in-development-m-mapitemdraftweights","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Vandal (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"vandal-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Vandal (in development): Item draft bucketing none to block of 176 values"},
+ {"id":"wrecker-in-development-m-mapitemdraftweights","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftWeights","label":"Item draft weights","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 176 values","unit":"","notes":"no_notes","text":"Wrecker (in development): Item draft weights block of 176 values to none","ai_label":"Hero item draft weights"},
+ {"id":"wrecker-in-development-m-mapitemdraftbucketing","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing","label":"Item draft bucketing","raw_label":true,"kind":"changed","layer":"internal","new":"block of 176 values","unit":"","text":"Wrecker (in development): Item draft bucketing none to block of 176 values"}
+ ]
+}

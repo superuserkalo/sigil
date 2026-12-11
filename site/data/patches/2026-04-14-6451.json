@@ -1,0 +1,102 @@
+{
+ "schema": 2,
+ "id": "2026-04-14-6451",
+ "build": 6451,
+ "previous_build": 6448,
+ "date": "2026-04-14",
+ "time": "2026-04-15T00:17:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c91d0c92a8732e8ba7678e1121f5cace16f0a0a5",
+  "previous_commit": "1e1dec51ae5af1c5e46d124b7bc3b0c358e19db6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1e1dec51ae5a...c91d0c92a873"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "upgrade_toxic_bullets": {
+   "name": "Toxic Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "toxic-bullets",
+   "icon": "/img/items/upgrade_toxic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_tengu_urn": {
+   "name": "Entangling Thorns",
+   "hero": "hero_tengu",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_tengu_urn.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
+ "counts": {
+  "changes": 8,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 1,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "aa986fca8f8b45c8c0c8b79b479b6c4650d0a0c6c9cdfbea28186d77b3301436",
+  "generated": "2026-12-11T04:31:45Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-sambientloopingsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_sAmbientLoopingSound","label":"Aura modifier: M modifier provided by aura: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup","new":"soundevent:","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Ambient looping sound soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup to soundevent:"},
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-strentanglebuildupsound","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_strEntangleBuildupSound","label":"Aura modifier: M modifier provided by aura: Entangle buildup sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Entangle buildup sound none to soundevent:Ivy.Kudzu.Bomb.Immobilize.Buildup"},
+ {"id":"ivy-entangling-thorns-m-auramodifier-m-modifierprovidedbyaura-m-entanglemodifier-m-sambien","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_urn","section_name":"Entangling Thorns","stat":"struct:m_AuraModifier/m_modifierProvidedByAura/m_EntangleModifier/m_sAmbientLoopingSound","label":"Aura modifier: M modifier provided by aura: Entangle modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Ivy, Entangling Thorns: Aura modifier: M modifier provided by aura: Entangle modifier: Ambient looping sound none to soundevent:"},
+ {"id":"mirage-fire-scarabs-m-statstolendebuffmodifier-m-sexpiredsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_StatStolenDebuffModifier/m_sExpiredSound","label":"Stat stolen debuff modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mirage.A1.Beetles.Debuff.Expire","unit":"","text":"Mirage, Fire Scarabs: Stat stolen debuff modifier: Expired sound none to soundevent:Mirage.A1.Beetles.Debuff.Expire"},
+ {"id":"toxic-bullets-m-autointrinsicmodifiers-modifier-item-bleeding-bullets-active-m-bleedmodifi","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_item_bleeding_bullets_active]/m_BleedModifier/m_nAttributes","label":"Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Toxic Bullets: Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Toxic Bullets bleed effect attributes"},
+ {"id":"toxic-bullets-m-autointrinsicmodifiers-modifier-item-bleeding-bullets-active-m-buildupmodi","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_item_bleeding_bullets_active]/m_BuildUpModifier/m_nAttributes","label":"Auto intrinsic modifiers: item bleeding bullets active: Build up modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_ATTRIBUTE_MULTIPLE","unit":"","notes":"no_notes","text":"Toxic Bullets: Auto intrinsic modifiers: item bleeding bullets active: Build up modifier: Attributes none to MODIFIER_ATTRIBUTE_MULTIPLE","ai_label":"Toxic Bullets bleed build-up attributes"},
+ {"id":"toxic-bullets-m-autointrinsicmodifiers-modifier-item-bleeding-bullets-active-m-bleedmodifi-2","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_item_bleeding_bullets_active]/m_BleedModifier/m_eDrawOverheadStatus","label":"Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","old":"OVERHEAD_DRAW_FOR_EVERYONE","new":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Toxic Bullets: Auto intrinsic modifiers: item bleeding bullets active: Bleed modifier: Draw overhead status OVERHEAD_DRAW_FOR_EVERYONE to OVERHEAD_DRAW_FOR_CASTER_ONLY"},
+ {"id":"toxic-bullets-m-autointrinsicmodifiers-modifier-item-bleeding-bullets-active-m-buildupmodi-2","group":"items","entity":"upgrade_toxic_bullets","entity_name":"Toxic Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_item_bleeding_bullets_active]/m_BuildUpModifier/m_eDrawOverheadStatus","label":"Auto intrinsic modifiers: item bleeding bullets active: Build up modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","new":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Toxic Bullets: Auto intrinsic modifiers: item bleeding bullets active: Build up modifier: Draw overhead status none to OVERHEAD_DRAW_FOR_CASTER_ONLY"}
+ ]
+}

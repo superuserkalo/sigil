@@ -1,0 +1,111 @@
+{
+ "schema": 2,
+ "id": "2026-03-11-6387",
+ "build": 6387,
+ "previous_build": 6385,
+ "date": "2026-03-11",
+ "time": "2026-03-12T01:12:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "d3661483d94afe29a3dc8caccd144470ee791714",
+  "previous_commit": "94b384e835b391f13df655cd4acade1d9a1dff60",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/94b384e835b3...d3661483d94a"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_priest"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "upgrade_spellslinger_headshots": {
+   "name": "Spirit Rend",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "spirit-rend",
+   "icon": "/img/items/upgrade_spellslinger_headshots.webp"
+  }
+ },
+ "abilities": {
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "ability_priest_knockback": {
+   "name": "Gutshot",
+   "hero": "hero_priest",
+   "slot": 2,
+   "icon": "/img/abilities/ability_priest_knockback.webp"
+  }
+ },
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 1,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 7,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "75e0b8b5ea3efecc216f119f79947e0daa54900010f45eac728ac36836b8102e",
+  "generated": "2026-12-11T04:32:00Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"the-doorman-call-bell-m-impactparticle","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"struct:m_ImpactParticle","label":"Impact particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/doorman/doorman_bell_impact.vpcf","unit":"","text":"The Doorman, Call Bell: Impact particle resource_name: to resource_name:particles/abilities/doorman/doorman_bell_impact.vpcf"},
+ {"id":"the-doorman-call-bell-m-impactsound","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"struct:m_ImpactSound","label":"Impact sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Doorman.CallBell.Impact","unit":"","text":"The Doorman, Call Bell: Impact sound soundevent: to soundevent:Doorman.CallBell.Impact"},
+ {"id":"venator-gutshot-m-flmintraveltime","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"ability_priest_knockback","section_name":"Gutshot","stat":"struct:m_flMinTravelTime","label":"Min travel time","raw_label":true,"kind":"changed","layer":"mechanic","old":0.15,"new":0.05,"unit":"","notes":"no_notes","text":"Venator, Gutshot: Min travel time 0.15 to 0.05","ai_label":"Venator Gutshot minimum projectile travel time"},
+ {"id":"spirit-rend-m-autointrinsicmodifiers-modifier-tech-defense-shredders-proc-m-techdebuffmodi","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_defense_shredders_proc]/m_TechDebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=MagicResistReduction]","label":"Auto intrinsic modifiers: tech defense shredders proc: Tech debuff modifier: Auto register modifier value from ability property name: MagicResistReduction","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Spirit Rend: Auto intrinsic modifiers: tech defense shredders proc: Tech debuff modifier: Auto register modifier value from ability property name: MagicResistReduction","ai_label":"Spirit Rend shredder debuff: magic resist reduction"},
+ {"id":"spirit-rend-m-autointrinsicmodifiers-modifier-tech-defense-shredders-proc-m-techdebuffmodi-2","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_tech_defense_shredders_proc]/m_TechDebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechArmorDamageReduction]","label":"Auto intrinsic modifiers: tech defense shredders proc: Tech debuff modifier: Auto register modifier value from ability property name: TechArmorDamageReduction","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Spirit Rend: Auto intrinsic modifiers: tech defense shredders proc: Tech debuff modifier: Auto register modifier value from ability property name: TechArmorDamageReduction","ai_label":"Spirit Rend shredder debuff: tech armor damage reduction"},
+ {"id":"spirit-rend-m-headshotdebuffmodifier-m-edrawoverheadstatus","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_HeadshotDebuffModifier/m_eDrawOverheadStatus","label":"Headshot debuff modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","new":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Spirit Rend: Headshot debuff modifier: Draw overhead status none to OVERHEAD_DRAW_FOR_CASTER_ONLY"},
+ {"id":"spirit-rend-m-headshotdebuffmodifier-m-ehuddisplaylocation","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_HeadshotDebuffModifier/m_eHudDisplayLocation","label":"Headshot debuff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Spirit Rend: Headshot debuff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"spirit-rend-m-headshotdebuffmodifier-m-bishidden","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_HeadshotDebuffModifier/m_bIsHidden","label":"Headshot debuff modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Spirit Rend: Headshot debuff modifier: Is hidden yes to no"},
+ {"id":"spirit-rend-m-headshotdebuffmodifier-m-emodifierdisplaylocaiton","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_HeadshotDebuffModifier/m_eModifierDisplayLocaiton","label":"Headshot debuff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Spirit Rend: Headshot debuff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"spirit-rend-m-headshotdebuffmodifier-m-strsmalliconcssclass","group":"items","entity":"upgrade_spellslinger_headshots","entity_name":"Spirit Rend","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_HeadshotDebuffModifier/m_strSmallIconCssClass","label":"Headshot debuff modifier: Small icon css class","raw_label":true,"kind":"changed","layer":"internal","old":"tech_armor_reduction","unit":"","text":"Spirit Rend: Headshot debuff modifier: Small icon css class tech_armor_reduction to none"}
+ ]
+}

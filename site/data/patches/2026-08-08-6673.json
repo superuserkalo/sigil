@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2026-08-08-6673",
+ "build": 6673,
+ "previous_build": 6672,
+ "date": "2026-08-08",
+ "time": "2026-08-09T00:19:20Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "0f32ac2411aa8e6832eb233b1db2d68800974714",
+  "previous_commit": "ecc28355222befeed1df0ead47ce900a9743efa4",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ecc28355222b...0f32ac2411aa"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hornet_chain": {
+   "name": "Stake",
+   "hero": "hero_hornet",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_hornet_chain.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 1,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"vindicta-stake-m-chainmodifier-m-linkeffect","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"struct:m_ChainModifier/m_LinkEffect","label":"Chain modifier: Link effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/hornet/hornet_chain_tether.vpcf","unit":"","text":"Vindicta, Stake: Chain modifier: Link effect resource_name:particles/abilities/hornet/hornet_chain_tether.vpcf to none"}
+ ]
+}

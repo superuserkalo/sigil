@@ -1,20 +1,127 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-01-5318",
  "build": 5318,
- "previous_build": 5315,
+ "previous_build": 5317,
  "date": "2024-11-01",
  "time": "2024-11-01T23:13:51Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "50993faef79d2e2db5e17aba884d8286fb7d5854",
-  "previous_commit": "0e8a8359c4711ee90fd4e916e260e67c9f7ee3ed",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0e8a8359c471...50993faef79d"
+  "previous_commit": "989d80a2285f151d564593e75819f100707b1191",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/989d80a2285f...50993faef79d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_mirage",
+   "hero_orion"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "upgrade_magic_shock": {
+   "name": "Improved Burst",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "improved-burst",
+   "icon": "/img/items/upgrade_magic_shock.webp"
+  },
+  "upgrade_metal_skin": {
+   "name": "Metal Skin",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "metal-skin",
+   "icon": "/img/items/upgrade_metal_skin.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_time_wall": {
+   "name": "Time Wall",
+   "hero": "hero_chrono",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_chrono_time_wall.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "citadel_weapon_archer_set": {
+   "name": "Weapon",
+   "hero": "hero_orion",
+   "icon": "/img/abilities/citadel_weapon_archer_set.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 2,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 10,
+  "changes": 11,
   "buffs": 1,
   "nerfs": 7,
   "added": 0,
@@ -23,18 +130,89 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 4,
-  "items": 3
+  "items": 3,
+  "values": 10,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "8cb618371b8e38550a0def436388f6d5635f1792592e05eb46127005198e3c48",
+  "generated": "2026-12-11T04:34:42Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f17da08a6235dd0ce552bf25f82d56bc13e9e442d514bbaad22254a6eb1e9fa4",
+  "generated": "2026-12-11T04:41:10Z",
+  "headline": "Nerfs for Grey Talon, Mirage, Bebop and Paradox; item changes are mostly downward",
+  "summary": "This update weakens most of the heroes it touches. Grey Talon loses gun damage and mobility, Mirage gets slower Fire Scarabs and less health per boon, and Bebop trades per-hit Sticky Bomb damage for a bonus that only pays on kills. Items shift too: Metal Skin cooldown goes from 21s to 28s, Improved Burst minimum damage goes from 200 to 175, and Siphon Bullets stacks are effectively uncapped (99 to 9999), though its permanent health loss moves from -45 to -55 and the net effect of that is unclear.",
+  "game_wide": "There are no game-wide changes in this update.",
+  "heroes": [
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Sticky Bomb per-hit bonus falls from 5 to 1; the new 5 per kill only pays on kills, so fights deal less damage."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Bullet damage 30.25 to 27 and spirit move speed scaling 0.032 to 0.025 cut both his gun damage and his mobility."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Fire Scarabs cooldown 32s to 40s and health per boon 41 to 37 weaken his summons and sustain."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Time Wall upgrade 3 debuff duration drops from 3s to 2.5s, shortening the window on a late upgrade."
+   }
+  ],
+  "tokens": {
+   "input": 1116,
+   "output": 2054
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_bebop",
+   "hero_chrono",
+   "hero_mirage",
+   "hero_orion"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","old":5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 5 to 1"},
- {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerKilled","label":"Bonus damage pct per player killed","kind":"changed","new":5,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player killed none to 5"},
- {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","old":0.032,"new":0.025,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.032 to 0.025"},
- {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":30.25,"new":27,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 30.25 to 27"},
- {"id":"mirage-modifier-value-base-health-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":41,"new":37,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Health per boon 41 to 37"},
- {"id":"mirage-fire-scarabs-launchwindowcooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:LaunchWindowCooldown","label":"Cooldown","kind":"changed","old":32,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 32s to 40s"},
- {"id":"paradox-time-wall-3-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":3,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Time Wall: Debuff Duration (upgrade 3) 3s to 2.5s"},
- {"id":"improved-burst-minimumdamage","group":"items","entity":"upgrade_magic_shock","entity_name":"Improved Burst","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:MinimumDamage","label":"Minimum damage","kind":"changed","old":200,"new":175,"unit":"","notes":"no_notes","text":"Improved Burst: Minimum damage 200 to 175"},
- {"id":"metal-skin-abilitycooldown","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":21,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Metal Skin: Cooldown 21s to 28s"},
- {"id":"siphon-bullets-maxstacks","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","old":99,"new":9999,"unit":"","direction":"buff","notes":"no_notes","text":"Siphon Bullets: Max Stacks 99 to 9999"}
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerhit","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerHit","label":"Bonus damage pct per player hit","kind":"changed","layer":"value","old":5,"new":1,"unit":"","direction":"nerf","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player hit 5 to 1"},
+ {"id":"bebop-sticky-bomb-bonusdamagepctperplayerkilled","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"prop:BonusDamagePctPerPlayerKilled","label":"Bonus damage pct per player killed","kind":"changed","layer":"value","new":5,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Bonus damage pct per player killed none to 5"},
+ {"id":"grey-talon-emaxmovespeed","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EMaxMoveSpeed","label":"Move speed spirit scaling","kind":"changed","layer":"value","old":0.032,"new":0.025,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon: Move speed spirit scaling 0.032 to 0.025"},
+ {"id":"grey-talon-weapon-m-flbulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"citadel_weapon_archer_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":30.25,"new":27,"unit":"","direction":"nerf","notes":"no_notes","text":"Grey Talon, Weapon: Bullet damage 30.25 to 27"},
+ {"id":"mirage-modifier-value-base-health-from-level","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":41,"new":37,"unit":"","direction":"nerf","notes":"no_notes","text":"Mirage: Health per boon 41 to 37"},
+ {"id":"mirage-fire-scarabs-launchwindowcooldown","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"prop:LaunchWindowCooldown","label":"Cooldown","kind":"changed","layer":"value","old":32,"new":40,"unit":"s","direction":"nerf","notes":"no_notes","text":"Mirage, Fire Scarabs: Cooldown 32s to 40s"},
+ {"id":"paradox-time-wall-3-debuffduration","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_time_wall","section_name":"Time Wall","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":2.5,"old_display":"+3s","new_display":"+2.5s","unit":"s","direction":"nerf","notes":"no_notes","text":"Paradox, Time Wall T3 upgrade: +3s Debuff Duration to +2.5s Debuff Duration"},
+ {"id":"improved-burst-minimumdamage","group":"items","entity":"upgrade_magic_shock","entity_name":"Improved Burst","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:MinimumDamage","label":"Minimum damage","kind":"changed","layer":"value","old":200,"new":175,"unit":"","notes":"no_notes","text":"Improved Burst: Minimum damage 200 to 175"},
+ {"id":"metal-skin-abilitycooldown","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":21,"new":28,"unit":"s","direction":"nerf","notes":"no_notes","text":"Metal Skin: Cooldown 21s to 28s"},
+ {"id":"siphon-bullets-maxstacks","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","layer":"value","old":99,"new":9999,"unit":"","direction":"buff","notes":"no_notes","text":"Siphon Bullets: Max Stacks 99 to 9999"},
+ {"id":"siphon-bullets-m-permanenthealthloss-m-vecscriptvalues-modifier-value-health-max-m-value","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_PermanentHealthLoss/m_vecScriptValues/[=MODIFIER_VALUE_HEALTH_MAX]/m_value","label":"Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value","raw_label":true,"kind":"changed","layer":"mechanic","old":-45,"new":-55,"unit":"","notes":"no_notes","text":"Siphon Bullets: Permanent health loss: Script values: MODIFIER VALUE HEALTH MAX: M value -45 to -55","ai_label":"Siphon Bullets (Vitality): permanent max health loss"}
  ]
 }

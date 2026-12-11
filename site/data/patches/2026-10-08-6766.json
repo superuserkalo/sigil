@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "id": "2026-10-08-6766",
+ "build": 6766,
+ "previous_build": 6765,
+ "date": "2026-10-08",
+ "time": "2026-10-08T23:06:08Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "8d6e36ad340799bb17a8655dd5f180ab8084c6a8",
+  "previous_commit": "d8e74a10e98fdabd1d657e09ad4269198b836bc5",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d8e74a10e98f...8d6e36ad3407"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bf9966404139fb88837c68cc3e5ed5475598584e8aaac717550d2bdf06288b33",
+  "generated": "2026-12-11T04:30:59Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"baba-granny-long-legs-m-weaponoffsetcrouch","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"struct:m_WeaponOffsetCrouch","label":"Weapon offset crouch","raw_label":true,"kind":"changed","layer":"mechanic","new":"25, -20, 60","unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: Weapon offset crouch none to 25, -20, 60","ai_label":"Weapon position offset while crouching"},
+ {"id":"baba-granny-long-legs-m-weaponoffsetstand","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"struct:m_WeaponOffsetStand","label":"Weapon offset stand","raw_label":true,"kind":"changed","layer":"mechanic","new":"25, -20, 140","unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: Weapon offset stand none to 25, -20, 140","ai_label":"Weapon position offset while standing"}
+ ]
+}

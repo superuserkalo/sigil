@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-01-28-6195",
+ "build": 6195,
+ "previous_build": 6192,
+ "date": "2026-01-28",
+ "time": "2026-01-29T05:09:37Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "3c33b271f6ab49115df3a3e577aa85c8a859e031",
+  "previous_commit": "1c4924081c7da2f92cf221e99aa5d0648bd85f02",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1c4924081c7d...3c33b271f6ab"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6c6717a92895d3988f6d63091a13d4b26e9c6f2993c8e3ea066e74cf4aad194d",
+  "generated": "2026-12-11T04:32:38Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"game-m-streetbrawl-m-strtroopermodifier","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_strTrooperModifier","label":"Street Brawl: Trooper modifier","raw_label":true,"kind":"changed","layer":"mechanic","new":"modifier_streetbrawl_trooper","unit":"","notes":"no_notes","text":"Game: Street Brawl: Trooper modifier none to modifier_streetbrawl_trooper","ai_label":"Street Brawl trooper modifier name"},
+ {"id":"game-m-streetbrawl-m-strtrooperovertimemodifier","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_strTrooperOvertimeModifier","label":"Street Brawl: Trooper overtime modifier","raw_label":true,"kind":"changed","layer":"mechanic","new":"modifier_streetbrawl_trooper_overtime","unit":"","notes":"no_notes","text":"Game: Street Brawl: Trooper overtime modifier none to modifier_streetbrawl_trooper_overtime","ai_label":"Street Brawl trooper overtime modifier name"},
+ {"id":"game-m-enemyobjectivesandziplinecolor","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_enemyObjectivesAndZiplineColor","label":"M enemy objectives and zipline color","raw_label":true,"kind":"changed","layer":"internal","old":"220, 76, 47, None","unit":"","text":"Game: M enemy objectives and zipline color 220, 76, 47, None to none"},
+ {"id":"streetbrawl-trooper-modifier-entry","group":"general","entity":"modifiers-modifier_streetbrawl_trooper","entity_name":"Streetbrawl trooper (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Streetbrawl trooper (modifier): New entry","ai_label":"Street Brawl trooper modifier entry (new)"}
+ ]
+}

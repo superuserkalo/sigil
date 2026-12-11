@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-06-6759",
  "build": 6759,
  "previous_build": 6757,
@@ -11,10 +11,62 @@
   "previous_commit": "7148202fea070a8cceb1523ee3ca7fc35095f710",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7148202fea07...bde801584553"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_baba_hexing_brew": {
+   "name": "Baba's Brew",
+   "hero": "hero_baba",
+   "slot": 3,
+   "icon": "/img/abilities/ability_baba_hexing_brew.webp"
+  },
+  "ability_baba_ultimate_2": {
+   "name": "Feed The Birds",
+   "hero": "hero_baba",
+   "slot": 4,
+   "icon": "/img/abilities/ability_baba_ultimate_2.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 3,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -23,9 +75,53 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 1,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4264023363ba3c2d99e0cc534cad495e262023e144ea8b45b8d483edef048ce9",
+  "generated": "2026-12-11T04:31:01Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "755cc32a2a93effa655e0c0f2bb54f6a95db7a2f3937c94b940230d5ffa5c57e",
+  "generated": "2026-12-11T04:37:34Z",
+  "headline": "Baba: two small, hard-to-read tweaks to a melee grace window and a barrier removal rule",
+  "summary": "This update changes only two Baba lines, both minor. The melee grace window on Granny Long Legs is removed and Baba's Brew barrier now removes its modifier when destroyed. Neither change shifts Baba's core damage, durability, or pacing on its own, so the net effect on her play is small and hard to pin down from the data alone.",
+  "game_wide": "No game-wide changes apply in this update.",
+  "heroes": [
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 767,
+   "output": 868
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"baba-granny-long-legs-heavymeleeendgracetime","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:HeavyMeleeEndGraceTime","label":"Heavy melee end grace time","kind":"changed","old":0.6,"unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: Heavy melee end grace time 0.6 to none"}
+ {"id":"baba-granny-long-legs-heavymeleeendgracetime","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"prop:HeavyMeleeEndGraceTime","label":"Heavy melee end grace time","kind":"changed","layer":"value","old":0.6,"unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: Heavy melee end grace time 0.6 to none"},
+ {"id":"baba-baba-s-brew-m-barriermodifier-m-barrierbehavior","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_hexing_brew","section_name":"Baba's Brew","stat":"struct:m_BarrierModifier/m_BarrierBehavior","label":"Barrier modifier: Barrier behavior","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_BARRIER_BEHAVIOR_REMOVE_ON_DESTROY","unit":"","notes":"no_notes","text":"Baba, Baba's Brew: Barrier modifier: Barrier behavior none to MODIFIER_BARRIER_BEHAVIOR_REMOVE_ON_DESTROY","ai_label":"Baba's Brew barrier behavior modifier"},
+ {"id":"baba-feed-the-birds-m-stremptyreleasesound","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_ultimate_2","section_name":"Feed The Birds","stat":"struct:m_strEmptyReleaseSound","label":"Empty release sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","new":"soundevent:Baba.Ult.Failed.Release","unit":"","text":"Baba, Feed The Birds: Empty release sound soundevent: to soundevent:Baba.Ult.Failed.Release"}
  ]
 }

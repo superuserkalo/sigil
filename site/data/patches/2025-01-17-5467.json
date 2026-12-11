@@ -1,0 +1,84 @@
+{
+ "schema": 2,
+ "id": "2025-01-17-5467",
+ "build": 5467,
+ "previous_build": 5462,
+ "date": "2025-01-17",
+ "time": "2025-01-17T23:55:25Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b733fa4f83d8fa23fb3c68109c0612ba7e8fb63f",
+  "previous_commit": "410fef9a7da2fce53418de6d2e79cf4cf2ae6c02",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/410fef9a7da2...b733fa4f83d8"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_animalcurse": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalcurse.webp"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 5,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"calico-ava-m-buffmodifier-m-modelchange","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_BuffModifier/m_ModelChange","label":"Buff modifier: Model change","raw_label":true,"kind":"changed","layer":"internal","new":"model name resource_name:models/abilities/nano_catform_model.vmdl, priority 1","unit":"","text":"Calico, Ava: Buff modifier: Model change none to model name resource_name:models/abilities/nano_catform_model.vmdl, priority 1"},
+ {"id":"calico-ava-m-buffmodifier-m-flmodelscale","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_BuffModifier/m_flModelScale","label":"Buff modifier: Model scale","raw_label":true,"kind":"changed","layer":"internal","new":1,"unit":"","text":"Calico, Ava: Buff modifier: Model scale none to 1"},
+ {"id":"calico-ava-m-catmodel","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_CatModel","label":"Cat model","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/abilities/nano_catform_model.vmdl","unit":"","text":"Calico, Ava: Cat model resource_name:models/abilities/nano_catform_model.vmdl to none"},
+ {"id":"calico-ava-m-flmodelscale","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"struct:m_flModelScale","label":"Model scale","raw_label":true,"kind":"changed","layer":"internal","old":1,"unit":"","text":"Calico, Ava: Model scale 1 to none"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-cursemodifier-m-cursedmodel","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_CursedModel","label":"Curse modifier: Cursed model","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:models/abilities/rabbit/rabbit.vmdl","new":"model name resource_name:models/abilities/rabbit/rabbit.vmdl, priority 2","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Curse modifier: Cursed model resource_name:models/abilities/rabbit/rabbit.vmdl to model name resource_name:models/abilities/rabbit/rabbit.vmdl, priority 2"}
+ ]
+}

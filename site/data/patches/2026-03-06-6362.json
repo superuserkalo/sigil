@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "id": "2026-03-06-6362",
+ "build": 6362,
+ "previous_build": 6359,
+ "date": "2026-03-06",
+ "time": "2026-03-06T22:39:36Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "30c58e4f445de47fec5c19ce1122de8df29461e7",
+  "previous_commit": "d207eaedbfcc3f88401e51a9b5db52469a06b500",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d207eaedbfcc...30c58e4f445d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  }
+ },
+ "abilities": {
+  "mirage_teleport": {
+   "name": "Traveler",
+   "hero": "hero_mirage",
+   "slot": 4,
+   "icon": "/img/abilities/mirage_teleport.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f88a7a3722690e51be4269c2e854712e81cb55d90e7579742f0affa92c0bf05b",
+  "generated": "2026-12-11T04:32:08Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"mirage-traveler-m-mapabilityproperties-abilitycooldown-m-strstreetbrawlvalue","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_teleport","section_name":"Traveler","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_strStreetBrawlValue","label":"Ability properties: Ability cooldown: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":60,"new":95,"unit":"","notes":"no_notes","text":"Mirage, Traveler: Ability properties: Ability cooldown: Street brawl value 60 to 95","ai_label":"Mirage Traveler cooldown in Street Brawl"}
+ ]
+}

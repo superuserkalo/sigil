@@ -1,20 +1,180 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-02-11-5491",
  "build": 5491,
- "previous_build": 5488,
+ "previous_build": 5490,
  "date": "2025-02-11",
  "time": "2025-02-12T00:25:37Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "e1cf1b5c6fc6db5c941e7b4f4f1d5f9ccb717b36",
-  "previous_commit": "fe4be09d047654524d8f886d259383957274f94a",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fe4be09d0476...e1cf1b5c6fc6"
+  "previous_commit": "24023acf6bcbf30e3a927938cf09bfba4f80dc03",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/24023acf6bcb...e1cf1b5c6fc6"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_magician",
+   "hero_nano",
+   "hero_wraith"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_magician": {
+   "name": "THE MAGNIFICENT SINCLAIR",
+   "group": "heroes",
+   "slug": "the-magnificent-sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "upgrade_ammo_scavenger": {
+   "name": "Ammo Scavenger",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "ammo-scavenger",
+   "icon": "/img/items/upgrade_ammo_scavenger.webp"
+  },
+  "upgrade_improved_stamina": {
+   "name": "Extra Stamina",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "extra-stamina",
+   "icon": "/img/items/upgrade_improved_stamina.webp"
+  },
+  "upgrade_medic_bullets": {
+   "name": "Restorative Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "restorative-shot",
+   "icon": "/img/items/upgrade_medic_bullets.webp"
+  }
+ },
+ "abilities": {
+  "ability_bounce_pad": {
+   "name": "Bounce Pad",
+   "hero": "hero_astro",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bounce_pad.webp"
+  },
+  "ability_magician_animalcurse": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/ability_magician_animalcurse.webp"
+  },
+  "ability_magician_animalhexarea": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalhexarea.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_cloneturret_trigger": {
+   "name": "Spectral Assistant",
+   "icon": "/img/abilities/ability_magician_cloneturret_trigger.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_magician_shadowclone": {
+   "name": "The Great Homonculus!",
+   "icon": "/img/abilities/ability_magician_shadowclone.webp"
+  },
+  "ability_nano_dash": {
+   "name": "Leaping Slash",
+   "hero": "hero_nano",
+   "slot": 2,
+   "icon": "/img/abilities/ability_nano_dash.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  },
+  "citadel_ability_card_toss": {
+   "name": "Card Trick",
+   "hero": "hero_wraith",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_card_toss.webp"
+  },
+  "citadel_ability_magewalk": {
+   "name": "Misdirection",
+   "icon": "/img/abilities/citadel_ability_magewalk.webp"
+  },
+  "citadel_ability_psychic_lift": {
+   "name": "Telekinesis",
+   "hero": "hero_wraith",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_psychic_lift.webp"
+  },
+  "citadel_weapon_magician_set": {
+   "name": "Weapon",
+   "hero": "hero_magician",
+   "icon": "/img/abilities/citadel_weapon_magician_set.webp"
+  }
+ },
  "counts": {
-  "changes": 18,
+  "changes": 80,
   "buffs": 2,
   "nerfs": 12,
   "added": 1,
@@ -23,26 +183,155 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 4,
-  "items": 3
+  "items": 3,
+  "values": 18,
+  "mechanic": 10,
+  "internal": 52,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6e487c329700a9261758622963f5289e12c391617a9e8da7518eb00e61c36cf5",
+  "generated": "2026-12-11T04:34:13Z",
+  "count": 10
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f219cf39250b2f9746b843e9843f31c2a35a52339171b9acd7f8849cf549ad80",
+  "generated": "2026-12-11T04:38:50Z",
+  "headline": "Calico, Holliday, Wraith and Sinclair nerfed; Sinclair's copy ability gets more range and faster reuse",
+  "summary": "This update is almost entirely downward for the heroes it touches. Calico loses damage, a longer cooldown and much less move speed on Return to Shadows, and Wraith and Holliday each lose damage on key abilities. Sinclair gets a bigger cast range and a shorter copy cooldown on Audience Participation, but that is offset by a shorter copy duration, a halved targeting cone and lower weapon damage. Item changes also cut Ammo Scavenger, Extra Stamina and Restorative Shot.",
+  "game_wide": "No game-wide changes were listed in this update, so the impact is limited to the specific heroes and items above.",
+  "heroes": [
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf"
+   },
+   {
+    "id": "hero_magician",
+    "hero": "THE MAGNIFICENT SINCLAIR",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_wraith",
+    "hero": "Wraith",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 2024,
+   "output": 1528
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_astro",
+   "hero_nano",
+   "hero_wraith"
+  ],
+  "adjusted": [
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"calico-leaping-slash-2-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"kind":"changed","old":75,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Leaping Slash: Damage (upgrade 2) 75 to 60"},
- {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 90s to 100s"},
- {"id":"calico-return-to-shadows-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","old":50,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Move Speed bonus 50% to 30%"},
- {"id":"calico-return-to-shadows-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"kind":"changed","new":20,"unit":"%","notes":"no_notes","text":"Calico, Return to Shadows: Move Speed bonus (upgrade 2) none to 20%"},
- {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"kind":"changed","old":100,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad: Stomp Damage (upgrade 2) 100 to 80"},
- {"id":"the-magnificent-sinclair-rabbit-hex-removed","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"entity:removed","label":"Ability removed","kind":"removed","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Ability removed"},
- {"id":"the-magnificent-sinclair-rabbit-hex-added","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: New ability"},
- {"id":"the-magnificent-sinclair-audience-participation-abilitycastrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":10,"new":20,"unit":"m","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Cast Range 10m to 20m"},
- {"id":"the-magnificent-sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":20,"new":10,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy Duration 20s to 10s"},
- {"id":"the-magnificent-sinclair-audience-participation-copyinternalcooldown","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyInternalCooldown","label":"Copy internal cooldown","kind":"changed","old":1,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy internal cooldown 1 to 0.5"},
- {"id":"the-magnificent-sinclair-audience-participation-swapbackdelay","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:SwapBackDelay","label":"Swap back delay","kind":"changed","old":0.1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Swap back delay 0.1 to none"},
- {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":27,"new":23,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 27 to 23"},
- {"id":"wraith-card-trick-radius","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:Radius","label":"Radius","kind":"changed","old":5,"new":4,"unit":"m","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Radius 5m to 4m"},
- {"id":"wraith-telekinesis-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:Damage","label":"Damage","kind":"changed","old":175,"new":140,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Telekinesis: Damage 175 to 140"},
- {"id":"ammo-scavenger-bonushealth","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","old":40,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Bonus Health 40 to 0"},
- {"id":"ammo-scavenger-maxstacks","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","old":20,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Max Stacks 20 to 18"},
- {"id":"extra-stamina-bonusfirerate","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","old":4,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Extra Stamina: Fire Rate 4% to 0%"},
- {"id":"restorative-shot-baseattackdamagepercent","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","old":3,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Weapon Damage 3% to 0%"}
+ {"id":"calico-leaping-slash-2-impactdamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"upgrade:2:ImpactDamage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":75,"new":60,"old_display":"+75","new_display":"+60","unit":"","direction":"nerf","notes":"no_notes","text":"Calico, Leaping Slash T2 upgrade: +75 Damage to +60 Damage"},
+ {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":90,"new":100,"unit":"s","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 90s to 100s"},
+ {"id":"calico-return-to-shadows-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:MoveSpeedBonusPct","label":"Move Speed bonus","kind":"changed","layer":"value","old":50,"new":30,"unit":"%","direction":"nerf","notes":"no_notes","text":"Calico, Return to Shadows: Move Speed bonus 50% to 30%"},
+ {"id":"calico-return-to-shadows-2-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"upgrade:2:MoveSpeedBonusPct","label":"Move Speed bonus","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":20,"new_display":"+20%","unit":"%","notes":"no_notes","text":"Calico, Return to Shadows T2 upgrade now changes Move Speed bonus by +20%"},
+ {"id":"calico-return-to-shadows-m-vecabilityupgrades-1-m-vecpropertyupgrades-movespeedbonuspct","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=MoveSpeedBonusPct]","label":"Ability upgrades 2: Property upgrades: move speed bonus pct","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 20, property name MoveSpeedBonusPct","unit":"","notes":"no_notes","text":"Calico, Return to Shadows: Ability upgrades 2: Property upgrades: move speed bonus pct none to bonus 20, property name MoveSpeedBonusPct","ai_label":"Calico ability upgrade: move speed bonus"},
+ {"id":"holliday-bounce-pad-2-stompdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_bounce_pad","section_name":"Bounce Pad","stat":"upgrade:2:StompDamage","label":"Stomp Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":100,"new":80,"old_display":"+100","new_display":"+80","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Bounce Pad T2 upgrade: +100 Stomp Damage to +80 Stomp Damage"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-removed","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"entity:removed","label":"Ability removed","kind":"removed","layer":"value","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Ability removed"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-strcastdelaysound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Cast delay sound none to soundevent:Magician.AnimalCurse.Cast"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-strcastsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Wraith.RapidFire.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Cast sound soundevent:Wraith.RapidFire.Cast to none"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-cursemodifier-m-sambientloopingsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_sAmbientLoopingSound","label":"Curse modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Transform_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Curse modifier: Ambient looping sound none to soundevent:Magician.AnimalCurse.Transform_Lp"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-cursemodifier-m-sexpiredsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_sExpiredSound","label":"Curse modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Curse.Expire","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Curse modifier: Expired sound none to soundevent:Magician.AnimalCurse.Curse.Expire"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-cursemodifier-m-footstepoverride","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_FootstepOverride","label":"Curse modifier: Footstep override","raw_label":true,"kind":"changed","layer":"internal","new":"footstep priority 1, footstep sound soundevent:Nano.Ava.Footstep","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Curse modifier: Footstep override none to footstep priority 1, footstep sound soundevent:Nano.Ava.Footstep"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-cursemodifier-m-sstartsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_CurseModifier/m_sStartSound","label":"Curse modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Transform","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Curse modifier: Start sound none to soundevent:Magician.AnimalCurse.Transform"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-projectileinfo-m-hitsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_projectileInfo/m_HitSound","label":"M projectile info: Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Cast.Bloop","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: M projectile info: Hit sound soundevent:Viscous.GooBall.Cast.Bloop to none"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-projectileinfo-m-loopingsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_projectileInfo/m_LoopingSound","label":"M projectile info: Looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Proj_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: M projectile info: Looping sound none to soundevent:Magician.AnimalCurse.Proj_Lp"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-projectilehitconfirm","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_ProjectileHitConfirm","label":"Projectile hit confirm","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Cast.Impact","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Projectile hit confirm none to soundevent:Magician.AnimalCurse.Cast.Impact"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-strselectedloopsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_strSelectedLoopSound","label":"Selected loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Select_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Selected loop sound none to soundevent:Magician.AnimalCurse.Select_Lp"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-strselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Select","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Selected sound none to soundevent:Magician.AnimalCurse.Select"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-m-strunselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalcurse","section_name":"Rabbit Hex","stat":"struct:m_strUnselectedSound","label":"Unselected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.AnimalCurse.Deselect","unit":"","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: Unselected sound none to soundevent:Magician.AnimalCurse.Deselect"},
+ {"id":"the-magnificent-sinclair-rabbit-hex-added","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Rabbit Hex: New ability"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":3400,"new":13400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Weapon info: Bullet speed curve: Domain maxs 2 3400 to 13400","ai_label":"Spectral Assistant bullet speed curve: domain max 2"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3400,"new":13400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Weapon info: Bullet speed curve: M spline 1: Y 3400 to 13400","ai_label":"Spectral Assistant bullet speed curve: first spline point"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3400,"new":13400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Weapon info: Bullet speed curve: M spline 2: Y 3400 to 13400","ai_label":"Spectral Assistant bullet speed curve: second spline point"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-buffmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_BuffModifier/m_sAmbientLoopingSound","label":"Buff modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Buff modifier: Ambient looping sound none to soundevent:"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-buffmodifier-m-sexpiredsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_BuffModifier/m_sExpiredSound","label":"Buff modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Expire","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Buff modifier: Expired sound none to soundevent:Magician.SpectralAssist.Expire"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strcastdelaysound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Cast delay sound none to soundevent:Magician.SpectralAssist.Cast"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strcastsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.A2.Quantum.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Cast sound soundevent:Dynamo.A2.Quantum.Cast to none"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strchannelloopsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strChannelLoopSound","label":"Channel loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Channel loop sound none to soundevent:"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strchannelsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strChannelSound","label":"Channel sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Channel sound none to soundevent:"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-previewparticle","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_previewParticle","label":"M preview particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/magician/magician_clone_preview.vpcf","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: M preview particle resource_name: to resource_name:particles/abilities/magician/magician_clone_preview.vpcf"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strselectedloopsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strSelectedLoopSound","label":"Selected loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Cast.Select_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Selected loop sound none to soundevent:Magician.SpectralAssist.Cast.Select_Lp"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.A2.Quantum.Select","new":"soundevent:Magician.SpectralAssist.Cast.Select","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Selected sound soundevent:Dynamo.A2.Quantum.Select to soundevent:Magician.SpectralAssist.Cast.Select"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strswapclonesound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strSwapCloneSound","label":"Swap clone sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Clone.Start","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Swap clone sound none to soundevent:Magician.SpectralAssist.Clone.Start"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strswapsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strSwapSound","label":"Swap sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Swap","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Swap sound none to soundevent:Magician.SpectralAssist.Swap"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strturretloopendsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strTurretLoopEndSound","label":"Turret loop end sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Clone_Expire","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Turret loop end sound none to soundevent:Magician.SpectralAssist.Clone_Expire"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strturretloopsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strTurretLoopSound","label":"Turret loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Active_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Turret loop sound none to soundevent:Magician.SpectralAssist.Active_Lp"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strturretloopstartsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strTurretLoopStartSound","label":"Turret loop start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Clone.Start","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Turret loop start sound none to soundevent:Magician.SpectralAssist.Clone.Start"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-turretmodel","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_TurretModel","label":"Turret model","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:models/abilities/magician_cloneturret_model.vmdl","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Turret model none to resource_name:models/abilities/magician_cloneturret_model.vmdl"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strturretshootsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strTurretShootSound","label":"Turret shoot sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Clone.Shoot","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Turret shoot sound none to soundevent:Magician.SpectralAssist.Clone.Shoot"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-strunselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_strUnselectedSound","label":"Unselected sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.A2.Quantum.Deselect","new":"soundevent:Magician.SpectralAssist.Cast.Deselect","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Unselected sound soundevent:Dynamo.A2.Quantum.Deselect to soundevent:Magician.SpectralAssist.Cast.Deselect"},
+ {"id":"the-magnificent-sinclair-spectral-assistant-m-weaponinfo-m-strshootsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"struct:m_WeaponInfo/m_strShootSound","label":"Weapon info: Shoot sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.SpectralAssist.Clone.Shoot","unit":"","text":"THE MAGNIFICENT SINCLAIR, Spectral Assistant: Weapon info: Shoot sound none to soundevent:Magician.SpectralAssist.Clone.Shoot"},
+ {"id":"the-magnificent-sinclair-audience-participation-abilitycastrange","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":10,"new":20,"unit":"m","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Cast Range 10m to 20m"},
+ {"id":"the-magnificent-sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","layer":"value","old":20,"new":10,"unit":"s","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy Duration 20s to 10s"},
+ {"id":"the-magnificent-sinclair-audience-participation-copyinternalcooldown","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopyInternalCooldown","label":"Copy internal cooldown","kind":"changed","layer":"value","old":1,"new":0.5,"unit":"","direction":"buff","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Copy internal cooldown 1 to 0.5"},
+ {"id":"the-magnificent-sinclair-audience-participation-swapbackdelay","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:SwapBackDelay","label":"Swap back delay","kind":"changed","layer":"value","old":0.1,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Swap back delay 0.1 to none"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-fltargetingconeangle","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_flTargetingConeAngle","label":"Targeting cone angle","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":15,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Targeting cone angle 30 to 15","ai_label":"Audience Participation targeting cone angle"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-strcastdelaysound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_strCastDelaySound","label":"Cast delay sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Cast delay sound none to soundevent:Magician.CopyUlt.Cast"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-strcastsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Wraith.RapidFire.Cast","new":"soundevent:","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Cast sound soundevent:Wraith.RapidFire.Cast to soundevent:"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-projectileinfo-m-hitsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_projectileInfo/m_HitSound","label":"M projectile info: Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Viscous.GooBall.Cast.Bloop","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: M projectile info: Hit sound soundevent:Viscous.GooBall.Cast.Bloop to none"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-strselectedloopsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_strSelectedLoopSound","label":"Selected loop sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Select_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Selected loop sound none to soundevent:Magician.CopyUlt.Select_Lp"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-strselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_strSelectedSound","label":"Selected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Select","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Selected sound none to soundevent:Magician.CopyUlt.Select"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-ultactivemodifier-m-sstartsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltActiveModifier/m_sStartSound","label":"Ult active modifier: Start sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Copied.Activate","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Ult active modifier: Start sound none to soundevent:Magician.CopyUlt.Copied.Activate"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-ultcopiedmodifier-m-sambientloopingsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltCopiedModifier/m_sAmbientLoopingSound","label":"Ult copied modifier: Ambient looping sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Copied_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Ult copied modifier: Ambient looping sound none to soundevent:Magician.CopyUlt.Copied_Lp"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-ultcopiedmodifier-m-sexpiredsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltCopiedModifier/m_sExpiredSound","label":"Ult copied modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Copied.Expire","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Ult copied modifier: Expired sound none to soundevent:Magician.CopyUlt.Copied.Expire"},
+ {"id":"the-magnificent-sinclair-audience-participation-m-ultcopiedmodifier-m-strhudmessagetext","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_UltCopiedModifier/m_strHudMessageText","label":"Ult copied modifier: Hud message text","raw_label":true,"kind":"changed","layer":"internal","new":"","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Ult copied modifier: Hud message text none to "},
+ {"id":"the-magnificent-sinclair-audience-participation-m-strunselectedsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"struct:m_strUnselectedSound","label":"Unselected sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Magician.CopyUlt.Deselect","unit":"","text":"THE MAGNIFICENT SINCLAIR, Audience Participation: Unselected sound none to soundevent:Magician.CopyUlt.Deselect"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-strcastsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Synth.Barrage.Fire","new":"soundevent:Magician.VexingBolt.Cast","unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Cast sound soundevent:Synth.Barrage.Fire to soundevent:Magician.VexingBolt.Cast"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-projectileinfo-m-hitsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_projectileInfo/m_HitSound","label":"M projectile info: Hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Tokamak.Dying.Star.Impact","new":"soundevent:Magician.VexingBolt.Impact","unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: M projectile info: Hit sound soundevent:Tokamak.Dying.Star.Impact to soundevent:Magician.VexingBolt.Impact"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-projectileinfo-m-loopingsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_projectileInfo/m_LoopingSound","label":"M projectile info: Looping sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Ability.Tokamak.HotShot.Loop","new":"soundevent:Magician.VexingBolt.Projectile_Lp","unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: M projectile info: Looping sound soundevent:Ability.Tokamak.HotShot.Loop to soundevent:Magician.VexingBolt.Projectile_Lp"},
+ {"id":"the-magnificent-sinclair-vexing-bolt-m-strredirect","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_strRedirect","label":"Redirect","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Tokamak.Dying.Star.Cast.Boing","new":"soundevent:Magician.VexingBolt.Redirect","unit":"","text":"THE MAGNIFICENT SINCLAIR, Vexing Bolt: Redirect soundevent:Tokamak.Dying.Star.Cast.Boing to soundevent:Magician.VexingBolt.Redirect"},
+ {"id":"the-magnificent-sinclair-m-mapwipabilities","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_mapWIPAbilities","label":"Wip abilities","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 0 values","unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR: Wip abilities block of 0 values to none"},
+ {"id":"the-magnificent-sinclair-m-strdeathsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_strDeathSound","label":"Death sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Gigawatt.Death","new":"soundevent:Magician.Death","unit":"","text":"THE MAGNIFICENT SINCLAIR: Death sound soundevent:Gigawatt.Death to soundevent:Magician.Death"},
+ {"id":"the-magnificent-sinclair-m-strfootstepsoundeventdefault","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_strFootstepSoundEventDefault","label":"Footstep sound event default","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Gigawatt.Footstep.Multi","new":"soundevent:Hero.Default.Footstep","unit":"","text":"THE MAGNIFICENT SINCLAIR: Footstep sound event default soundevent:Gigawatt.Footstep.Multi to soundevent:Hero.Default.Footstep"},
+ {"id":"the-magnificent-sinclair-m-hgamesoundeventscript","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_hGameSoundEventScript","label":"Game sound event script","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:soundevents/hero/gigawatt.vsndevts","new":"resource_name:soundevents/hero/magician.vsndevts","unit":"","text":"THE MAGNIFICENT SINCLAIR: Game sound event script resource_name:soundevents/hero/gigawatt.vsndevts to resource_name:soundevents/hero/magician.vsndevts"},
+ {"id":"the-magnificent-sinclair-m-shopstatdisplay-m-eweaponstatsdisplay-m-strweaponimage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_strWeaponImage","label":"Shop stat display: Weapon stats display: Weapon image","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/heroes/guns/gigawatt_gun.psd","new":"panorama:file://{images}/heroes/guns/magician_wand.psd","unit":"","text":"THE MAGNIFICENT SINCLAIR: Shop stat display: Weapon stats display: Weapon image panorama:file://{images}/heroes/guns/gigawatt_gun.psd to panorama:file://{images}/heroes/guns/magician_wand.psd"},
+ {"id":"the-magnificent-sinclair-m-shopstatdisplay-m-eweaponstatsdisplay-m-strweaponnamelocstring","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"base","section_name":"Base stats","stat":"struct:m_ShopStatDisplay/m_eWeaponStatsDisplay/m_strWeaponNameLocString","label":"Shop stat display: Weapon stats display: Weapon name loc string","raw_label":true,"kind":"changed","layer":"internal","new":"Magic Wand","unit":"","text":"THE MAGNIFICENT SINCLAIR: Shop stat display: Weapon stats display: Weapon name loc string none to Magic Wand"},
+ {"id":"the-magnificent-sinclair-weapon-m-flbulletdamage","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":27,"new":23,"unit":"","direction":"nerf","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Bullet damage 27 to 23"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-bulletspeedcurve-m-vdomainmaxs-1","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_vDomainMaxs/[1]","label":"Weapon info: Bullet speed curve: Domain maxs 2","raw_label":true,"kind":"changed","layer":"mechanic","old":3400,"new":13400,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Bullet speed curve: Domain maxs 2 3400 to 13400","ai_label":"Sinclair weapon bullet speed curve: domain max 2"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-0-y","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[0]/y","label":"Weapon info: Bullet speed curve: M spline 1: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3399.999756,"new":13399.998047,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Bullet speed curve: M spline 1: Y 3399.9998 to 13399.998","ai_label":"Sinclair weapon bullet speed curve: first spline point"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-bulletspeedcurve-m-spline-1-y","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_BulletSpeedCurve/m_spline/[1]/y","label":"Weapon info: Bullet speed curve: M spline 2: Y","raw_label":true,"kind":"changed","layer":"mechanic","old":3399.999756,"new":13399.998047,"unit":"","notes":"no_notes","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Bullet speed curve: M spline 2: Y 3399.9998 to 13399.998","ai_label":"Sinclair weapon bullet speed curve: second spline point"},
+ {"id":"the-magnificent-sinclair-weapon-m-weaponinfo-m-strshootsound","group":"heroes","entity":"hero_magician","entity_name":"THE MAGNIFICENT SINCLAIR","section":"citadel_weapon_magician_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_strShootSound","label":"Weapon info: Shoot sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Wraith.PsychicDagger.Fire","new":"soundevent:Magician.Wpn.Fire","unit":"","text":"THE MAGNIFICENT SINCLAIR, Weapon: Weapon info: Shoot sound soundevent:Wraith.PsychicDagger.Fire to soundevent:Magician.Wpn.Fire"},
+ {"id":"wraith-card-trick-radius","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_card_toss","section_name":"Card Trick","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":5,"new":4,"unit":"m","direction":"nerf","notes":"no_notes","text":"Wraith, Card Trick: Radius 5m to 4m"},
+ {"id":"wraith-telekinesis-damage","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"citadel_ability_psychic_lift","section_name":"Telekinesis","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":175,"new":140,"unit":"","direction":"nerf","notes":"no_notes","text":"Wraith, Telekinesis: Damage 175 to 140"},
+ {"id":"ammo-scavenger-bonushealth","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BonusHealth","label":"Bonus Health","kind":"changed","layer":"value","old":40,"new":0,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Bonus Health 40 to 0"},
+ {"id":"ammo-scavenger-maxstacks","group":"items","entity":"upgrade_ammo_scavenger","entity_name":"Ammo Scavenger","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:MaxStacks","label":"Max Stacks","kind":"changed","layer":"value","old":20,"new":18,"unit":"","direction":"nerf","notes":"no_notes","text":"Ammo Scavenger: Max Stacks 20 to 18"},
+ {"id":"extra-stamina-bonusfirerate","group":"items","entity":"upgrade_improved_stamina","entity_name":"Extra Stamina","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":4,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Extra Stamina: Fire Rate 4% to 0%"},
+ {"id":"restorative-shot-baseattackdamagepercent","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:BaseAttackDamagePercent","label":"Weapon Damage","kind":"changed","layer":"value","old":3,"new":0,"unit":"%","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Weapon Damage 3% to 0%"},
+ {"id":"other-abilities-spectral-assistant-m-weaponinfo","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_magician_cloneturret_trigger","section_name":"Spectral Assistant","stat":"struct:m_WeaponInfo","label":"Weapon info","raw_label":true,"kind":"changed","layer":"mechanic","new":"bullet whiz sound soundevent:, local player bullet impact heavy sound soundevent:, local player bullet impact sound soundevent:, shoot sound soundevent:","unit":"","notes":"no_notes","text":"Other abilities: Weapon info none to bullet whiz sound soundevent:, local player bullet impact heavy sound soundevent:, local player bullet impact sound soundevent:, shoot sound soundevent:","ai_label":"Spectral Assistant weapon info, bullet whiz sound (added)"},
+ {"id":"other-abilities-the-great-homonculus-m-clonemodifier-m-sexpiredsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_magician_shadowclone","section_name":"The Great Homonculus!","stat":"struct:m_CloneModifier/m_sExpiredSound","label":"Clone modifier: Expired sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Other abilities: Clone modifier: Expired sound none to soundevent:"},
+ {"id":"other-abilities-misdirection-m-strcastsound","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_magewalk","section_name":"Misdirection","stat":"struct:m_strCastSound","label":"Cast sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Dynamo.A2.Quantum.Cast","unit":"","text":"Other abilities: Cast sound soundevent:Dynamo.A2.Quantum.Cast to none"}
  ]
 }

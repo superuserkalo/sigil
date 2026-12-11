@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-01-12-5452",
  "build": 5452,
  "previous_build": 5451,
@@ -11,10 +11,87 @@
   "previous_commit": "c2a6f4279fa6572500aaf993b9d232325d25f703",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c2a6f4279fa6...0c9aedd24e7a"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_berserker": {
+   "name": "Berserker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "berserker",
+   "icon": "/img/items/upgrade_berserker.webp"
+  },
+  "upgrade_fervor": {
+   "name": "Frenzy",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "frenzy",
+   "icon": "/img/items/upgrade_fervor.webp"
+  },
+  "upgrade_medic_bullets": {
+   "name": "Restorative Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 1,
+   "slug": "restorative-shot",
+   "icon": "/img/items/upgrade_medic_bullets.webp"
+  },
+  "upgrade_thermal_detonator": {
+   "name": "Alchemical Fire",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "alchemical-fire",
+   "icon": "/img/items/upgrade_thermal_detonator.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_infinity_slash": {
+   "name": "Shadow Transformation",
+   "hero": "hero_yamato",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_infinity_slash.webp"
+  }
+ },
  "counts": {
-  "changes": 9,
+  "changes": 10,
   "buffs": 0,
   "nerfs": 9,
   "added": 0,
@@ -23,17 +100,60 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 3
+  "items": 4,
+  "values": 9,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3224e62504e5ee0872abeb2f3604dbe3e15c9d01476cb8e88cb0d3582518dcc5",
+  "generated": "2026-12-11T04:34:20Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "970f1d92d67835178bd8c279cb117d4376d30adfeca6cd719cb78c29e6d436fa",
+  "generated": "2026-12-11T04:43:14Z",
+  "headline": "Yamato takes two core nerfs, and the item changes weaken weapon and cooldown items",
+  "summary": "Yamato's bullet damage per boon and Shadow Transformation fire rate both drop, which lowers her main damage output in most fights. The data also nerfs the Berserker and Frenzy weapon items, lengthens Restorative Shot's cooldown from 7s to 9s, and appears to remove a bonus weapon damage taken modifier from Alchemical Fire's aura. Changes to items are noted here because they are not hero entries.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 1087,
+   "output": 1040
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.33,"new":0.27,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.33 to 0.27"},
- {"id":"yamato-shadow-transformation-1-bonusfirerate","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:1:BonusFireRate","label":"Fire Rate","tier":1,"kind":"changed","old":20,"new":15,"unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation: Fire Rate (upgrade 1) 20% to 15%"},
- {"id":"berserker-bulletresist","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":9,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Bullet Resist 9% to 8%"},
- {"id":"berserker-weaponpowerperstack","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","old":6,"new":5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Weapon Damage per Stack 6% to 5%"},
- {"id":"frenzy-bulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 10% to 8%"},
- {"id":"frenzy-fervorbulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorBulletResist","label":"Bullet Resist","kind":"changed","old":55,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 55% to 50%"},
- {"id":"frenzy-fervorfirerate","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorFireRate","label":"Fire Rate","kind":"changed","old":40,"new":35,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Fire Rate 40% to 35%"},
- {"id":"frenzy-weaponpowerperstack","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","old":8,"new":7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Weapon Damage per Stack 8% to 7%"},
- {"id":"restorative-shot-abilitycooldown","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":7,"new":9,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Cooldown 7s to 9s"}
+ {"id":"yamato-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.33,"new":0.27,"unit":"","direction":"nerf","notes":"no_notes","text":"Yamato: Bullet damage per boon 0.33 to 0.27"},
+ {"id":"yamato-shadow-transformation-1-bonusfirerate","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_infinity_slash","section_name":"Shadow Transformation","stat":"upgrade:1:BonusFireRate","label":"Fire Rate","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"new":15,"old_display":"+20%","new_display":"+15%","unit":"%","direction":"nerf","notes":"no_notes","text":"Yamato, Shadow Transformation T1 upgrade: +20% Fire Rate to +15% Fire Rate"},
+ {"id":"alchemical-fire-m-aoemodifier-m-modifierprovidedbyaura-m-vecautoregistermodifiervaluefroma","group":"items","entity":"upgrade_thermal_detonator","entity_name":"Alchemical Fire","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AOEModifier/m_modifierProvidedByAura/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Aoe modifier: M modifier provided by aura: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","old":"BonusBaseWeaponDamageTaken","unit":"","notes":"no_notes","text":"Alchemical Fire: Aoe modifier: M modifier provided by aura: Auto register modifier value from ability property name BonusBaseWeaponDamageTaken to none","ai_label":"Alchemical Fire area aura: weapon damage taken source property"},
+ {"id":"berserker-bulletresist","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":9,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Bullet Resist 9% to 8%"},
+ {"id":"berserker-weaponpowerperstack","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","layer":"value","old":6,"new":5,"unit":"%","direction":"nerf","notes":"no_notes","text":"Berserker: Weapon Damage per Stack 6% to 5%"},
+ {"id":"frenzy-bulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 10% to 8%"},
+ {"id":"frenzy-fervorbulletresist","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorBulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":55,"new":50,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Bullet Resist 55% to 50%"},
+ {"id":"frenzy-fervorfirerate","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:FervorFireRate","label":"Fire Rate","kind":"changed","layer":"value","old":40,"new":35,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Fire Rate 40% to 35%"},
+ {"id":"frenzy-weaponpowerperstack","group":"items","entity":"upgrade_fervor","entity_name":"Frenzy","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:WeaponPowerPerStack","label":"Weapon Damage per Stack","kind":"changed","layer":"value","old":8,"new":7,"unit":"%","direction":"nerf","notes":"no_notes","text":"Frenzy: Weapon Damage per Stack 8% to 7%"},
+ {"id":"restorative-shot-abilitycooldown","group":"items","entity":"upgrade_medic_bullets","entity_name":"Restorative Shot","section":"weapon","section_name":"Weapon","item_tier":1,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":7,"new":9,"unit":"s","direction":"nerf","notes":"no_notes","text":"Restorative Shot: Cooldown 7s to 9s"}
  ]
 }

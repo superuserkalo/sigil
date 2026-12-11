@@ -1,31 +1,350 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-02-6736",
  "build": 6736,
- "previous_build": 6728,
+ "previous_build": 6731,
  "date": "2026-10-02",
  "time": "2026-10-02T21:03:06Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "2a292817d9cc7bbf474b51f7cec924cbbdcce2fb",
-  "previous_commit": "573a4129fe62dd63f75a0f8090a971a5d25c8588",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/573a4129fe62...2a292817d9cc"
+  "previous_commit": "dc2dd537a5f63ba53b6ce3778c65fa85b078b6b5",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/dc2dd537a5f6...2a292817d9cc"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Listen up, Crumbums! Your King is here.",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656387709",
+  "posted": "2026-10-02T20:59:51Z",
+  "gid": "1845383656387709"
+ },
+ "notes": {
+  "title": "Listen up, Crumbums! Your King is here.",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1845383656387709",
+  "posted": "2026-10-02T20:59:51Z",
+  "gid": "1845383656387709",
+  "lines": [
+   "Out of the sewers and into the streets, the rightful King of the Rats is here at last. Rodent-hating citizens of Manhattan won't be prepared to see his Scrap Grenade bouncing down Broadway, nor for his Swarm of Rats biting at their heels. By donning his Royal Pestments, the Rat King shakes off incoming damage, allowing him to bravely lead the charge into battle. His loyal subjects will feel awed and inspired when they see the great Banner of Ratannia waving in the middle of combat, and those who oppose him will rue the day they ever thought they could overthrow the king. - \"Oh the rats are taking over, baby!\"",
+   "The Rat King is available to play now! Have a great weekend and keep those votes coming, as our next hero will be joining us on Tuesday at 2pm PDT. We'll see you then!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_yamato"
+  ],
+  "adjusted": [
+   "hero_familiar",
+   "hero_necro",
+   "hero_unicorn",
+   "hero_werewolf"
+  ],
+  "added": [
+   "hero_ratking"
+  ],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  },
+  "upgrade_bulletshredimbue": {
+   "name": "Ballistic Enchantment",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "ballistic-enchantment",
+   "icon": "/img/items/upgrade_bulletshredimbue.webp"
+  }
+ },
+ "abilities": {
+  "ability_melee_ratking": {
+   "name": "Melee",
+   "hero": "hero_ratking",
+   "icon": "/img/abilities/ability_melee_ratking.webp"
+  },
+  "ability_ratking_entertunnel": {
+   "name": "Squeezing In..."
+  },
+  "ability_ratking_ratarmor": {
+   "name": "Royal Pestments",
+   "hero": "hero_ratking",
+   "slot": 3,
+   "icon": "/img/abilities/ability_ratking_ratarmor.webp"
+  },
+  "ability_ratking_ratnibble": {
+   "name": "Rat Swarm",
+   "hero": "hero_ratking",
+   "slot": 2,
+   "icon": "/img/abilities/ability_ratking_ratnibble.webp"
+  },
+  "ability_ratking_scrap_grenade": {
+   "name": "Scrap Grenade",
+   "hero": "hero_ratking",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ratking_scrap_grenade.webp"
+  },
+  "ability_ratking_standard_bearer": {
+   "name": "Rule, Ratannia!",
+   "hero": "hero_ratking",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ratking_standard_bearer.webp"
+  },
+  "ability_ratking_standard_bearer_trigger": {
+   "name": "ability_ratking_standard_bearer_trigger",
+   "icon": "/img/abilities/ability_ratking_standard_bearer_trigger.webp"
+  },
+  "citadel_ability_flying_strike": {
+   "name": "Flying Slash",
+   "hero": "hero_yamato",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_flying_strike.webp"
+  },
+  "citadel_ability_jump_ratking": {
+   "name": "Jump",
+   "hero": "hero_ratking"
+  },
+  "citadel_weapon_ratking_set": {
+   "name": "Weapon",
+   "hero": "hero_ratking",
+   "icon": "/img/abilities/citadel_weapon_ratking_set.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 75,
   "buffs": 0,
   "nerfs": 0,
-  "added": 1,
+  "added": 13,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 6,
+  "items": 1,
+  "values": 1,
+  "mechanic": 73,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b77a42830b9cc50a6f0949b281012df9790231b5589d652add29e7ade2d9dd5e",
+  "generated": "2026-12-11T04:31:14Z",
+  "count": 64
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "efa98519e77b789cd18a7921a768d10f866ad81c60202a2c535e17aae0ea666a",
+  "generated": "2026-12-11T04:43:13Z",
+  "headline": "Rat King joins as a new hero, with Yamato's Flying Slash and several hero type tags changed",
+  "summary": "This update's main addition is the Rat King, a new hero with no prior numbers to compare against. Yamato's Flying Slash now targets a narrower set of enemies, and Celeste, Graves, Rem and Silver are reclassified, which can shift item and build choices. Neutral creature tweaks change how jungle and map objectives play out.",
+  "game_wide": "No broad stat changes are listed. The main map-level effects are the neutral NPC aiming spread and the faster respawn for neutral bugs, which shift jungle pace and creep behavior.",
+  "heroes": [
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_ratking",
+    "hero": "Rat King",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_familiar",
+    "hero": "Rem",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Hero type set to Mystic where it was previously unset. This can affect item and build interactions, with no direct stat change."
+   },
+   {
+    "id": "hero_werewolf",
+    "hero": "Silver",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Hero type changed from Marksman to Brawler. This may move Silver's itemization and matchup role, though no numbers changed."
+   },
+   {
+    "id": "hero_yamato",
+    "hero": "Yamato",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 4411,
+   "output": 2237
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar",
+   "hero_necro",
+   "hero_unicorn",
+   "hero_werewolf",
+   "hero_yamato"
+  ],
+  "added": [
+   "hero_ratking"
+  ],
+  "removed": []
  },
  "changes": [
- {"id":"rat-king-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Rat King: New hero"}
+ {"id":"celeste-m-eherotype","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_eHeroType","label":"Hero type","raw_label":true,"kind":"changed","layer":"mechanic","old":"ECitadelHeroType_Marksman","new":"ECitadelHeroType_Mystic","unit":"","notes":"no_notes","text":"Celeste: Hero type ECitadelHeroType_Marksman to ECitadelHeroType_Mystic","ai_label":"Celeste hero class"},
+ {"id":"graves-m-eherotype","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_eHeroType","label":"Hero type","raw_label":true,"kind":"changed","layer":"mechanic","old":"ECitadelHeroType_Marksman","new":"ECitadelHeroType_Mystic","unit":"","notes":"no_notes","text":"Graves: Hero type ECitadelHeroType_Marksman to ECitadelHeroType_Mystic","ai_label":"Graves hero class"},
+ {"id":"rat-king-melee-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_melee_ratking","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Melee: New ability"},
+ {"id":"rat-king-royal-pestments-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratarmor","section_name":"Royal Pestments","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Royal Pestments: New ability"},
+ {"id":"rat-king-rat-swarm-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratnibble","section_name":"Rat Swarm","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Rat Swarm: New ability"},
+ {"id":"rat-king-scrap-grenade-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_scrap_grenade","section_name":"Scrap Grenade","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Scrap Grenade: New ability"},
+ {"id":"rat-king-rule-ratannia-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Rule, Ratannia!: New ability"},
+ {"id":"rat-king-jump-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_ability_jump_ratking","section_name":"Jump","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Jump: New ability"},
+ {"id":"rat-king-weapon-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"citadel_weapon_ratking_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rat King, Weapon: New ability"},
+ {"id":"rat-king-added","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Rat King: New hero"},
+ {"id":"rem-m-eherotype","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_eHeroType","label":"Hero type","raw_label":true,"kind":"changed","layer":"mechanic","new":"ECitadelHeroType_Mystic","unit":"","notes":"no_notes","text":"Rem: Hero type none to ECitadelHeroType_Mystic","ai_label":"Rem hero class"},
+ {"id":"silver-m-eherotype","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_eHeroType","label":"Hero type","raw_label":true,"kind":"changed","layer":"mechanic","old":"ECitadelHeroType_Marksman","new":"ECitadelHeroType_Brawler","unit":"","notes":"no_notes","text":"Silver: Hero type ECitadelHeroType_Marksman to ECitadelHeroType_Brawler","ai_label":"Silver hero class"},
+ {"id":"yamato-flying-slash-m-nabilitytargettypes","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"citadel_ability_flying_strike","section_name":"Flying Slash","stat":"struct:m_nAbilityTargetTypes","label":"Ability target types","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_UNIT_TARGET_ALL_ENEMY","new":"CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_PROP_ENEMY | CITADEL_UNIT_TARGET_MI...","unit":"","notes":"no_notes","text":"Yamato, Flying Slash: Ability target types CITADEL_UNIT_TARGET_ALL_ENEMY to CITADEL_UNIT_TARGET_HERO_ENEMY | CITADEL_UNIT_TARGET_TROOPER_ENEMY | CITADEL_UNIT_TARGET_BOSS_ENEMY | CITADEL_UNIT_TARGET_PROP_ENEMY | CITADEL_UNIT_TARGET_MI...","ai_label":"Yamato Flying Slash valid targets"},
+ {"id":"ballistic-enchantment-m-autointrinsicmodifiers-modifier-bulletshredimbue-watcher-m-ninvali","group":"items","entity":"upgrade_bulletshredimbue","entity_name":"Ballistic Enchantment","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_bulletshredimbue_watcher]/m_nInvalidatingDamageFlags","label":"Auto intrinsic modifiers: bulletshredimbue watcher: Invalidating damage flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"","unit":"","notes":"no_notes","text":"Ballistic Enchantment: Auto intrinsic modifiers: bulletshredimbue watcher: Invalidating damage flags none to ","ai_label":"Ballistic Enchantment weapon bullet shred invalidating damage flags"},
+ {"id":"baba-in-development-m-mapstandardlevelupupgrades-modifier-value-base-melee-damage-from-lev","group":"general","entity":"hero_baba","entity_name":"Baba (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_MELEE_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base melee damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.8,"new":1.1,"unit":"","trend":"up","notes":"no_notes","text":"Baba (in development): Standard level up upgrades: Modifier value base melee damage from level 0.8 to 1.1","ai_label":"Baba base melee damage scaling per level (in development)"},
+ {"id":"medic-trooper-aoe-health-pickup-amber-map-object-m-regenmodifier-m-edebufftype","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_amber","entity_name":"Medic trooper aoe health pickup amber (map object)","section":"base","section_name":"","stat":"struct:m_RegenModifier/m_eDebuffType","label":"Regen modifier: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup amber (map object): Regen modifier: Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Amber health pickup regen debuff type (Medic trooper AoE)"},
+ {"id":"medic-trooper-aoe-health-pickup-sapphire-map-object-m-regenmodifier-m-edebufftype","group":"general","entity":"misc-medic_trooper_aoe_health_pickup_sapphire","entity_name":"Medic trooper aoe health pickup sapphire (map object)","section":"base","section_name":"","stat":"struct:m_RegenModifier/m_eDebuffType","label":"Regen modifier: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Medic trooper aoe health pickup sapphire (map object): Regen modifier: Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Sapphire health pickup regen debuff type (Medic trooper AoE)"},
+ {"id":"neutral-barrel-01-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_01_normal","entity_name":"Neutral barrel 01 normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 01 normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 01 normal NPC aiming spread"},
+ {"id":"neutral-barrel-01-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_01_strong","entity_name":"Neutral barrel 01 strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 01 strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 01 strong NPC aiming spread"},
+ {"id":"neutral-barrel-01-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_01_weak","entity_name":"Neutral barrel 01 weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 01 weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 01 weak NPC aiming spread"},
+ {"id":"neutral-barrel-02-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_02_normal","entity_name":"Neutral barrel 02 normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 02 normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 02 normal NPC aiming spread"},
+ {"id":"neutral-barrel-02-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_02_strong","entity_name":"Neutral barrel 02 strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 02 strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 02 strong NPC aiming spread"},
+ {"id":"neutral-barrel-02-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_barrel_02_weak","entity_name":"Neutral barrel 02 weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral barrel 02 weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral barrel 02 weak NPC aiming spread"},
+ {"id":"neutral-base-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral base (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral base NPC aiming spread"},
+ {"id":"neutral-dock-creature-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_dock_creature_normal","entity_name":"Neutral dock creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral dock creature normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral dock creature normal NPC aiming spread"},
+ {"id":"neutral-dock-creature-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_dock_creature_strong","entity_name":"Neutral dock creature strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral dock creature strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral dock creature strong NPC aiming spread"},
+ {"id":"neutral-dock-creature-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_dock_creature_weak","entity_name":"Neutral dock creature weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral dock creature weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral dock creature weak NPC aiming spread"},
+ {"id":"neutral-drain-creature-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_drain_creature_normal","entity_name":"Neutral drain creature normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral drain creature normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral drain creature normal NPC aiming spread"},
+ {"id":"neutral-drain-creature-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_drain_creature_strong","entity_name":"Neutral drain creature strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral drain creature strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral drain creature strong NPC aiming spread"},
+ {"id":"neutral-drain-creature-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_drain_creature_weak","entity_name":"Neutral drain creature weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral drain creature weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral drain creature weak NPC aiming spread"},
+ {"id":"neutral-lantern-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_lantern_normal","entity_name":"Neutral lantern normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral lantern normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral lantern normal NPC aiming spread"},
+ {"id":"neutral-lantern-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_lantern_strong","entity_name":"Neutral lantern strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral lantern strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral lantern strong NPC aiming spread"},
+ {"id":"neutral-lantern-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_lantern_weak","entity_name":"Neutral lantern weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral lantern weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral lantern weak NPC aiming spread"},
+ {"id":"neutral-library-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_library_normal","entity_name":"Neutral library normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral library normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral library normal NPC aiming spread"},
+ {"id":"neutral-library-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_library_strong","entity_name":"Neutral library strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral library strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral library strong NPC aiming spread"},
+ {"id":"neutral-library-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_library_weak","entity_name":"Neutral library weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral library weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral library weak NPC aiming spread"},
+ {"id":"neutral-mushroom-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_mushroom_normal","entity_name":"Neutral mushroom normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral mushroom normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral mushroom normal NPC aiming spread"},
+ {"id":"neutral-mushroom-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_mushroom_strong","entity_name":"Neutral mushroom strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral mushroom strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral mushroom strong NPC aiming spread"},
+ {"id":"neutral-mushroom-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_mushroom_weak","entity_name":"Neutral mushroom weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral mushroom weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral mushroom weak NPC aiming spread"},
+ {"id":"neutral-park-watcher-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_park_watcher_normal","entity_name":"Neutral park watcher normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral park watcher normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral park watcher normal NPC aiming spread"},
+ {"id":"neutral-park-watcher-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_park_watcher_strong","entity_name":"Neutral park watcher strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral park watcher strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral park watcher strong NPC aiming spread"},
+ {"id":"neutral-park-watcher-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_park_watcher_weak","entity_name":"Neutral park watcher weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral park watcher weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral park watcher weak NPC aiming spread"},
+ {"id":"neutral-plant-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_plant_normal","entity_name":"Neutral plant normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral plant normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral plant normal NPC aiming spread"},
+ {"id":"neutral-plant-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_plant_strong","entity_name":"Neutral plant strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral plant strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral plant strong NPC aiming spread"},
+ {"id":"neutral-plant-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_plant_weak","entity_name":"Neutral plant weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral plant weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral plant weak NPC aiming spread"},
+ {"id":"neutral-rooftop-pigeon-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_rooftop_pigeon_normal","entity_name":"Neutral rooftop pigeon normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral rooftop pigeon normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral rooftop pigeon normal NPC aiming spread"},
+ {"id":"neutral-rooftop-pigeon-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_rooftop_pigeon_strong","entity_name":"Neutral rooftop pigeon strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral rooftop pigeon strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral rooftop pigeon strong NPC aiming spread"},
+ {"id":"neutral-rooftop-pigeon-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_rooftop_pigeon_weak","entity_name":"Neutral rooftop pigeon weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral rooftop pigeon weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral rooftop pigeon weak NPC aiming spread"},
+ {"id":"neutral-sinners-sacrifice-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral sinners sacrifice NPC aiming spread"},
+ {"id":"neutral-specimen-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_specimen_normal","entity_name":"Neutral specimen normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral specimen normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral specimen normal NPC aiming spread"},
+ {"id":"neutral-specimen-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_specimen_strong","entity_name":"Neutral specimen strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral specimen strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral specimen strong NPC aiming spread"},
+ {"id":"neutral-specimen-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_specimen_weak","entity_name":"Neutral specimen weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral specimen weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral specimen weak NPC aiming spread"},
+ {"id":"neutral-street-trash-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_street_trash_normal","entity_name":"Neutral street trash normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral street trash normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral street trash normal NPC aiming spread"},
+ {"id":"neutral-street-trash-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_street_trash_strong","entity_name":"Neutral street trash strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral street trash strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral street trash strong NPC aiming spread"},
+ {"id":"neutral-street-trash-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_street_trash_weak","entity_name":"Neutral street trash weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral street trash weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral street trash weak NPC aiming spread"},
+ {"id":"neutral-theater-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_theater_normal","entity_name":"Neutral theater normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral theater normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral theater normal NPC aiming spread"},
+ {"id":"neutral-theater-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_theater_strong","entity_name":"Neutral theater strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral theater strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral theater strong NPC aiming spread"},
+ {"id":"neutral-theater-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_theater_weak","entity_name":"Neutral theater weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral theater weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral theater weak NPC aiming spread"},
+ {"id":"neutral-trooper-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral trooper normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral trooper normal NPC aiming spread"},
+ {"id":"neutral-trooper-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral trooper strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral trooper strong NPC aiming spread"},
+ {"id":"neutral-trooper-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral trooper weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral trooper weak NPC aiming spread"},
+ {"id":"neutral-underground-normal-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_underground_normal","entity_name":"Neutral underground normal (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral underground normal (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral underground normal NPC aiming spread"},
+ {"id":"neutral-underground-strong-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_underground_strong","entity_name":"Neutral underground strong (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral underground strong (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral underground strong NPC aiming spread"},
+ {"id":"neutral-underground-weak-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-neutral_underground_weak","entity_name":"Neutral underground weak (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Neutral underground weak (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral underground weak NPC aiming spread"},
+ {"id":"npc-neutral-bug-npc-m-flreplacementchance","group":"general","entity":"npc_units-npc_neutral_bug","entity_name":"Npc neutral bug (NPC)","section":"base","section_name":"","stat":"struct:m_flReplacementChance","label":"Replacement chance","raw_label":true,"kind":"changed","layer":"mechanic","new":0.1,"unit":"","notes":"no_notes","text":"Npc neutral bug (NPC): Replacement chance none to 0.1","ai_label":"Neutral bug replacement chance"},
+ {"id":"npc-neutral-bug-npc-m-sreplacementsubclass","group":"general","entity":"npc_units-npc_neutral_bug","entity_name":"Npc neutral bug (NPC)","section":"base","section_name":"","stat":"struct:m_sReplacementSubclass","label":"Replacement subclass","raw_label":true,"kind":"changed","layer":"mechanic","new":"npc_neutral_bug_rat","unit":"","notes":"no_notes","text":"Npc neutral bug (NPC): Replacement subclass none to npc_neutral_bug_rat","ai_label":"Neutral bug replacement subclass"},
+ {"id":"npc-neutral-bug-npc-m-flrespawntime","group":"general","entity":"npc_units-npc_neutral_bug","entity_name":"Npc neutral bug (NPC)","section":"base","section_name":"","stat":"struct:m_flRespawnTime","label":"Respawn time","raw_label":true,"kind":"changed","layer":"mechanic","old":30,"new":15,"unit":"","trend":"down","notes":"no_notes","text":"Npc neutral bug (NPC): Respawn time 30 to 15","ai_label":"Neutral bug respawn time"},
+ {"id":"npc-neutral-bug-npc-m-strlasthitsound","group":"general","entity":"npc_units-npc_neutral_bug","entity_name":"Npc neutral bug (NPC)","section":"base","section_name":"","stat":"struct:m_strLastHitSound","label":"Last hit sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:LastHit.HighFrequency","unit":"","text":"Npc neutral bug (NPC): Last hit sound none to soundevent:LastHit.HighFrequency"},
+ {"id":"npc-neutral-bug-rat-npc-entry","group":"general","entity":"npc_units-npc_neutral_bug_rat","entity_name":"Npc neutral bug rat (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc neutral bug rat (NPC): New entry","ai_label":"Neutral bug rat NPC definition (new)"},
+ {"id":"npc-neutral-bug-rat-swarm-npc-entry","group":"general","entity":"npc_units-npc_neutral_bug_rat_swarm","entity_name":"Npc neutral bug rat swarm (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc neutral bug rat swarm (NPC): New entry","ai_label":"Neutral bug rat swarm NPC definition (new)"},
+ {"id":"npc-neutral-sinners-sacrifice-hideout-npc-m-mapweaponinfos-primary-m-npcaimingspread","group":"general","entity":"npc_units-npc_neutral_sinners_sacrifice_hideout","entity_name":"Npc neutral sinners sacrifice hideout (NPC)","section":"base","section_name":"","stat":"struct:m_mapWeaponInfos/primary/m_NpcAimingSpread","label":"Weapon infos: Primary: Npc aiming spread","raw_label":true,"kind":"changed","layer":"mechanic","new":"0.0, 3.0","unit":"","notes":"no_notes","text":"Npc neutral sinners sacrifice hideout (NPC): Weapon infos: Primary: Npc aiming spread none to 0.0, 3.0","ai_label":"Neutral sinners sacrifice hideout NPC aiming spread"},
+ {"id":"npc-ratking-rat-npc-entry","group":"general","entity":"npc_units-npc_ratking_rat","entity_name":"Npc ratking rat (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Npc ratking rat (NPC): New entry","ai_label":"Rat King rat NPC definition (new)"},
+ {"id":"other-abilities-squeezing-in-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_ratking_entertunnel","section_name":"Squeezing In...","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-ability-ratking-standard-bearer-trigger-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_ratking_standard_bearer_trigger","section_name":"ability_ratking_standard_bearer_trigger","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"pickup-health-float-in-world-map-object-m-regenmodifier-m-edebufftype","group":"general","entity":"misc-citadel_pickup_health_float_in_world","entity_name":"Pickup health float in world (map object)","section":"base","section_name":"","stat":"struct:m_RegenModifier/m_eDebuffType","label":"Regen modifier: Debuff type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_DEBUFF_NO","unit":"","notes":"no_notes","text":"Pickup health float in world (map object): Regen modifier: Debuff type none to MODIFIER_DEBUFF_NO","ai_label":"Health pickup float in world regen debuff type"}
  ]
 }

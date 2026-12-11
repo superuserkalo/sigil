@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-09-6769",
  "build": 6769,
  "previous_build": 6766,
@@ -11,21 +11,226 @@
   "previous_commit": "8d6e36ad340799bb17a8655dd5f180ab8084c6a8",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/8d6e36ad3407...8f572f6e834a"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Make Your Move.",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846018067934643",
+  "posted": "2026-10-09T21:00:04Z",
+  "gid": "1846018067934643"
+ },
+ "notes": {
+  "title": "Make Your Move.",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846018067934643",
+  "posted": "2026-10-09T21:00:04Z",
+  "gid": "1846018067934643",
+  "lines": [
+   "Solomon remains calm and collected when facing a new challenger, so when the Patrons come calling, he approaches the city as if it's one giant chessboard. With Setup Bishop he advances, planting his loyal damage dealers ahead of him and sliding them across the streets with ease. Kingside Knight comes into play when it's time for defense, granting protection to allies and making tactical retreats when needed. Rook Battery charges forward with great force, stalling enemies in their tracks. And with his final move, Develop Queen, he locks down his enemies in an ultimate checkmate. - \"There's a lot you can learn from losing to a master.\"",
+   "Solomon is available in-game now (just in time for National Chess Day)! We're halfway through our latest set of heroes, keep your votes coming to help determine who will be joining us next Tuesday at 2pm PDT. Have a great weekend!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [
+   "hero_chessmaster"
+  ],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bench_run": {
+   "name": "Granny Long Legs",
+   "hero": "hero_baba",
+   "slot": 2,
+   "icon": "/img/abilities/ability_baba_bench_run.webp"
+  },
+  "ability_chessmaster_forkpiece": {
+   "name": "Rook Battery",
+   "hero": "hero_chessmaster",
+   "slot": 3,
+   "icon": "/img/abilities/ability_chessmaster_forkpiece.webp"
+  },
+  "ability_chessmaster_forkpiece_trigger": {
+   "name": "Rook Battery",
+   "icon": "/img/abilities/ability_chessmaster_forkpiece_trigger.webp"
+  },
+  "ability_chessmaster_knightbuff": {
+   "name": "Kingside Knight",
+   "hero": "hero_chessmaster",
+   "slot": 2,
+   "icon": "/img/abilities/ability_chessmaster_knightbuff.webp"
+  },
+  "ability_chessmaster_movechesspiece": {
+   "name": "Move Piece",
+   "icon": "/img/abilities/ability_chessmaster_movechesspiece.webp"
+  },
+  "ability_chessmaster_queen": {
+   "name": "Develop Queen",
+   "hero": "hero_chessmaster",
+   "slot": 4,
+   "icon": "/img/abilities/ability_chessmaster_queen.webp"
+  },
+  "ability_chessmaster_queen_trigger": {
+   "name": "Develop Queen",
+   "icon": "/img/abilities/ability_chessmaster_queen_trigger.webp"
+  },
+  "ability_chessmaster_throwbishop": {
+   "name": "Setup Bishop",
+   "hero": "hero_chessmaster",
+   "slot": 1,
+   "icon": "/img/abilities/ability_chessmaster_throwbishop.webp"
+  },
+  "ability_chessmaster_throwbishop_trigger": {
+   "name": "Setup Bishop",
+   "icon": "/img/abilities/ability_chessmaster_throwbishop_trigger.webp"
+  },
+  "ability_melee_chessmaster": {
+   "name": "Melee",
+   "hero": "hero_chessmaster",
+   "icon": "/img/abilities/ability_melee_chessmaster.webp"
+  },
+  "citadel_weapon_chessmaster_set": {
+   "name": "Alekhine's Gun",
+   "icon": "/img/abilities/citadel_weapon_chessmaster_set.webp"
+  },
+  "citadel_weapon_chessmaster_shotgun": {
+   "name": "Weapon",
+   "hero": "hero_chessmaster",
+   "icon": "/img/abilities/citadel_weapon_chessmaster_shotgun.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 17,
   "buffs": 0,
   "nerfs": 0,
-  "added": 1,
+  "added": 15,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 1,
+  "mechanic": 14,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bcc1a29bc06a46e2138a13d11be6b5730c567f2dc33b2d466ed5ddcf52e010b5",
+  "generated": "2026-12-11T04:31:00Z",
+  "count": 3
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c5b9ff0b3ef3f53c06c4959a0618cc8c81e55f18bbdd9c200cdfe5e07849cc20",
+  "generated": "2026-12-11T04:31:02Z",
+  "headline": "Solomon, a new chess-themed hero, joins the roster with no stat values shown yet",
+  "summary": "This update adds Solomon as a new playable hero, along with his abilities Setup Bishop, Develop Queen, Kingside Knight, Rook Battery, Melee and Weapon. It also adds shared versions of Develop Queen, Rook Battery, Setup Bishop, Move Piece and Alekhine's Gun, plus chesspiece bishop and queen NPC entries. The data contains no numeric values for Solomon, so his strength cannot be judged yet.",
+  "game_wide": "No game-wide value changes are listed in this update, so existing heroes are not affected outside the entries below.",
+  "heroes": [
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_chessmaster",
+    "hero": "Solomon",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1117,
+   "output": 1043
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [
+   "hero_chessmaster"
+  ],
+  "removed": []
  },
  "changes": [
- {"id":"solomon-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Solomon: New hero"}
+ {"id":"baba-granny-long-legs-m-mapabilityproperties-meleelifesteal-m-subclassscalefunction","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bench_run","section_name":"Granny Long Legs","stat":"struct:m_mapAbilityProperties/MeleeLifesteal/m_subclassScaleFunction","label":"New block: meleelifestealsf (ability properties: melee lifesteal: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Baba, Granny Long Legs: New block: meleelifestealsf (ability properties: melee lifesteal: m subclass scale function)","ai_label":"Baba melee lifesteal scaling function (new block)"},
+ {"id":"solomon-rook-battery-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_forkpiece","section_name":"Rook Battery","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Rook Battery: New ability"},
+ {"id":"solomon-kingside-knight-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_knightbuff","section_name":"Kingside Knight","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Kingside Knight: New ability"},
+ {"id":"solomon-develop-queen-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_queen","section_name":"Develop Queen","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Develop Queen: New ability"},
+ {"id":"solomon-setup-bishop-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_throwbishop","section_name":"Setup Bishop","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Setup Bishop: New ability"},
+ {"id":"solomon-melee-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_melee_chessmaster","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Melee: New ability"},
+ {"id":"solomon-weapon-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"citadel_weapon_chessmaster_shotgun","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Solomon, Weapon: New ability"},
+ {"id":"solomon-added","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Solomon: New hero"},
+ {"id":"vindicta-m-strhideoutrichpresence","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_strHideoutRichPresence","label":"Hideout rich presence","raw_label":true,"kind":"changed","layer":"internal","old":"#Steam_Citadel_Hideout_Brooding","new":"#Steam_Citadel_Hideout_Hathorne","unit":"","text":"Vindicta: Hideout rich presence #Steam_Citadel_Hideout_Brooding to #Steam_Citadel_Hideout_Hathorne"},
+ {"id":"chesspiece-bishop-npc-entry","group":"general","entity":"npc_units-citadel_chesspiece_bishop","entity_name":"Chesspiece bishop (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Chesspiece bishop (NPC): New entry","ai_label":"Solomon bishop chesspiece NPC entry (new)"},
+ {"id":"chesspiece-queen-npc-entry","group":"general","entity":"npc_units-citadel_chesspiece_queen","entity_name":"Chesspiece queen (NPC)","section":"base","section_name":"","stat":"struct:entry","label":"New entry","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Chesspiece queen (NPC): New entry","ai_label":"Solomon queen chesspiece NPC entry (new)"},
+ {"id":"knockdown-modifier-m-ehuddisplaylocation","group":"general","entity":"modifiers-modifier_citadel_knockdown","entity_name":"Knockdown (modifier)","section":"base","section_name":"","stat":"struct:m_eHudDisplayLocation","label":"Hud display location","raw_label":true,"kind":"changed","layer":"internal","old":"DISPLAY_HUD_NONE","new":"DISPLAY_HUD_CENTER","unit":"","text":"Knockdown (modifier): Hud display location DISPLAY_HUD_NONE to DISPLAY_HUD_CENTER"},
+ {"id":"other-abilities-rook-battery-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_forkpiece_trigger","section_name":"Rook Battery","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-move-piece-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_movechesspiece","section_name":"Move Piece","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-develop-queen-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_queen_trigger","section_name":"Develop Queen","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-setup-bishop-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_chessmaster_throwbishop_trigger","section_name":"Setup Bishop","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-alekhine-s-gun-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_chessmaster_set","section_name":"Alekhine's Gun","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
  ]
 }

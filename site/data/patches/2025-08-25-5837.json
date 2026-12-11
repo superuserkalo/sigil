@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-25-5837",
  "build": 5837,
  "previous_build": 5836,
@@ -11,8 +11,43 @@
   "previous_commit": "5384194e760567e731a27bbaba99f28e74e15ca6",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/5384194e7605...a39ca04f334f"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_punkgoat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_punkgoat_blasted": {
+   "name": "Blasted",
+   "hero": "hero_punkgoat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_punkgoat_blasted.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"billy-blasted-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: Behaviour flag: do not allow spam proc on to off"}
+ {"id":"billy-blasted-m-abilitybehaviorsbits-citadel-ability-behavior-do-not-allow-spam-proc","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_DO_NOT_ALLOW_SPAM_PROC","label":"Behaviour flag: do not allow spam proc","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Billy, Blasted: Behaviour flag: do not allow spam proc on to off"}
  ]
 }

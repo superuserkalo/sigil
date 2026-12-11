@@ -1,32 +1,116 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-19-5777",
  "build": 5777,
- "previous_build": 5763,
+ "previous_build": 5768,
  "date": "2025-08-19",
  "time": "2025-08-19T21:27:27Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "d8d5f3ecd95d257e8fec3d6d9575d6339e4ddd6a",
-  "previous_commit": "1e5abbbd945bcfc4f75b073558cbd05af5464d1b",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1e5abbbd945b...d8d5f3ecd95d"
+  "previous_commit": "fe5bada9c7b94aaee580a861c377e86ead900e92",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fe5bada9c7b9...d8d5f3ecd95d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_vampirebat"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  }
+ },
+ "abilities": {
+  "ability_vampirebat_batswarm": {
+   "name": "Nox Nostra",
+   "hero": "hero_vampirebat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_vampirebat_batswarm.webp"
+  },
+  "ability_vampirebat_lovebites": {
+   "name": "Love Bites",
+   "hero": "hero_vampirebat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_vampirebat_lovebites.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 5,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 0,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "4c3f96dfc7d38fc2c8abeebfdf61bbe1eed4968903c6548e5076f692406a2657",
+  "generated": "2026-12-11T04:40:39Z",
+  "headline": "Mina: Love Bites cooldown drops from 26s to 0s, a large buff to her burst pattern",
+  "summary": "The only hero change in this update is Mina's Love Bites, whose cooldown goes from 26s to 0s. That makes the ability available on demand instead of once every 26 seconds, which changes how often she can threaten a fight. Nox Nostra's radius shows a change from 3.5m to null, which may be a data artifact and should be checked against the live game before relying on it.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff"
+   }
+  ],
+  "tokens": {
+   "input": 718,
+   "output": 671
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_vampirebat"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"mina-nox-nostra-radius","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:Radius","label":"Radius","kind":"changed","old":3.5,"unit":"m","notes":"no_notes","text":"Mina, Nox Nostra: Radius 3.5m to none"},
- {"id":"mina-love-bites-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":0,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Cooldown 26s to 0s"}
+ {"id":"mina-nox-nostra-radius","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":3.5,"unit":"m","notes":"no_notes","text":"Mina, Nox Nostra: Radius 3.5m to none"},
+ {"id":"mina-love-bites-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":26,"new":0,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Cooldown 26s to 0s"},
+ {"id":"mina-love-bites-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-strabilitypropertyupg","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_strAbilityPropertyUpgradeRequired","label":"Ability tooltip details: Ability info sections 1: Ability property upgrade required","raw_label":true,"kind":"changed","layer":"internal","new":"","unit":"","text":"Mina, Love Bites: Ability tooltip details: Ability info sections 1: Ability property upgrade required none to "},
+ {"id":"mina-love-bites-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperties-pe","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=PerTargetCooldown]","label":"Ability tooltip details: Ability info sections 1: Basic properties: PerTargetCooldown","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Mina, Love Bites: Ability tooltip details: Ability info sections 1: Basic properties: PerTargetCooldown"},
+ {"id":"mina-love-bites-m-abilitytooltipdetails-m-vecadditionalheaderproperties","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"struct:m_AbilityTooltipDetails/m_vecAdditionalHeaderProperties","label":"Ability tooltip details: Additional header properties","raw_label":true,"kind":"changed","layer":"internal","new":"PerTargetCooldown","unit":"","text":"Mina, Love Bites: Ability tooltip details: Additional header properties none to PerTargetCooldown"}
  ]
 }

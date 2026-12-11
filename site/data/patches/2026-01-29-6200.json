@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2026-01-29-6200",
+ "build": 6200,
+ "previous_build": 6199,
+ "date": "2026-01-29",
+ "time": "2026-01-29T23:29:10Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a751df2423921cfd40084bf4a4dd59a7bf2685ac",
+  "previous_commit": "f0fec69a5657659d5ecdf21079ac5b71ab2e9057",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f0fec69a5657...a751df242392"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_lash_ultimate": {
+   "name": "Death Slam",
+   "hero": "hero_lash",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_lash_ultimate.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 3,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"lash-death-slam-m-hudpanel-m-vechudelements-1-m-layout","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Layout","label":"Hud panel: Hud elements 2: Layout","raw_label":true,"kind":"changed","layer":"internal","old":"file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml","new":"file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml","unit":"","text":"Lash, Death Slam: Hud panel: Hud elements 2: Layout file://{resources}/layout/ability_hud_elements/element_progress_bar.vxml to file://{resources}/layout/ability_hud_elements/element_progress_bar_text.vxml"},
+ {"id":"lash-death-slam-m-hudpanel-m-vechudelements-1-m-style","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_HUDPanel/m_vecHUDElements/[1]/m_Style","label":"Hud panel: Hud elements 2: Style","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:panorama/styles/ability_hud_elements/abilities_lash.vcss","unit":"","text":"Lash, Death Slam: Hud panel: Hud elements 2: Style none to resource_name:panorama/styles/ability_hud_elements/abilities_lash.vcss"},
+ {"id":"lash-death-slam-m-hudpanel-m-vechudelements-2","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"citadel_ability_lash_ultimate","section_name":"Death Slam","stat":"struct:m_HUDPanel/m_vecHUDElements/[2]","label":"Hud panel: Hud elements 3","raw_label":true,"kind":"changed","layer":"internal","new":"block of 4 values","unit":"","text":"Lash, Death Slam: Hud panel: Hud elements 3 none to block of 4 values"}
+ ]
+}

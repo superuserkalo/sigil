@@ -1,45 +1,304 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-20-5789",
  "build": 5789,
- "previous_build": 5777,
+ "previous_build": 5781,
  "date": "2025-08-20",
  "time": "2025-08-20T21:02:29Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "a1084d7a977f0fc9d157d43d11a2ccb301213d73",
-  "previous_commit": "d8d5f3ecd95d257e8fec3d6d9575d6339e4ddd6a",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/d8d5f3ecd95d...a1084d7a977f"
+  "previous_commit": "e181cce3e0d55b3cb066de251719f8f3994d34cf",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e181cce3e0d5...a1084d7a977f"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Billy Comes in Swinging",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1808601382422164",
+  "posted": "2025-08-20T21:00:31Z",
+  "gid": "1808601382422164"
+ },
+ "notes": {
+  "title": "Billy Comes in Swinging",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1808601382422164",
+  "posted": "2025-08-20T21:00:31Z",
+  "gid": "1808601382422164",
+  "lines": [
+   "The votes are in! Today we are excited to announce that the next hero joining us in the Cursed Apple is... Billy!",
+   "Hero Spotlight: Billy",
+   "A white hot ball of rage, furious at the very notion of... something. Billy is a chaotic front-liner who never backs down from a challenge. With Rising Ram he gets up close and personal, before slamming down with Bashdown to create shockwaves through his enemies. Running isn't even an option when Billy can use his ultimate Chain Gang to grapple enemies and pull them back in. A quick swig from his bottle gets him Blasted, and his enemies totally wrecked. - 'The hell are you staring at, buddy?'",
+   "Keep your votes coming. The next hero will be released at 2pm PST on Friday. See you then!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bookworm",
+   "hero_doorman",
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_punkgoat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  }
+ },
+ "abilities": {
+  "ability_melee_punkgoat": {
+   "name": "Weapon",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/ability_melee_punkgoat.webp"
+  },
+  "ability_punkgoat_blasted": {
+   "name": "Blasted",
+   "hero": "hero_punkgoat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_punkgoat_blasted.webp"
+  },
+  "ability_punkgoat_goatflip": {
+   "name": "Rising Ram",
+   "hero": "hero_punkgoat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_punkgoat_goatflip.webp"
+  },
+  "ability_punkgoat_slide": {
+   "name": "ability_punkgoat_slide",
+   "hero": "hero_punkgoat"
+  },
+  "ability_punkgoat_tether": {
+   "name": "Chain Gang",
+   "hero": "hero_punkgoat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_punkgoat_tether.webp"
+  },
+  "ability_punkgoat_ult": {
+   "name": "Bashdown",
+   "hero": "hero_punkgoat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_punkgoat_ult.webp"
+  },
+  "citadel_weapon_punkgoat_set": {
+   "name": "Weapon",
+   "hero": "hero_punkgoat",
+   "icon": "/img/abilities/citadel_weapon_punkgoat_set.webp"
+  }
+ },
  "counts": {
-  "changes": 15,
+  "changes": 76,
   "buffs": 8,
   "nerfs": 1,
-  "added": 6,
+  "added": 7,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 4,
-  "items": 0
+  "heroes": 5,
+  "items": 0,
+  "values": 15,
+  "mechanic": 55,
+  "internal": 6,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "aaffc98a700b7a25455fc3482eb7d5819d5da2b3ece27d4b2f4b9c2d2ed26bc5",
+  "generated": "2026-12-11T04:33:34Z",
+  "count": 54
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "87dc44dfb3a8a5529c8f170370b70d2d958f3b77e11baa8cb58f00862505ff69",
+  "generated": "2026-12-11T04:40:43Z",
+  "headline": "Billy joins the roster; dash duration rises on Billy, Drifter, Paige and The Doorman",
+  "summary": "This update adds Billy as a new front-line hero and gives Billy, Drifter, Paige and The Doorman longer dashes (ground 0.65s to 0.68s, air 0.45s to 0.47s). Billy's boon-scaled bullet damage also drops from 0.17 to 0.16 per boon, which trims his sustained damage. The dash changes are small, and the Billy numbers will need to be judged once the hero is in games.",
+  "game_wide": "The dash changes come from the shared hero template, so every hero inherits a slightly longer ground and air dash, which adds a little reach to movement and escapes across the roster.",
+  "heroes": [
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "mixed",
+    "why": "Longer dashes help a gap-closing brawler engage, but bullet damage per boon drops 0.17 to 0.16 (-6%), which cuts stacked damage."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Ground dash 0.65s to 0.68s (+5%) and air dash 0.45s to 0.47s (+4%) add reach and escape distance with no offsetting cost."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Ground dash 0.65s to 0.68s (+5%) and air dash 0.45s to 0.47s (+4%) add mobility, a modest gain for movement-based play."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Ground dash 0.65s to 0.68s (+5%) and air dash 0.45s to 0.47s (+4%) give slightly more reach and escape distance."
+   }
+  ],
+  "tokens": {
+   "input": 3384,
+   "output": 1688
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_bookworm",
+   "hero_doorman",
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_punkgoat"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"billy-weapon-added-2","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_melee_punkgoat","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
- {"id":"billy-blasted-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Blasted: New ability"},
- {"id":"billy-rising-ram-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Rising Ram: New ability"},
- {"id":"billy-chain-gang-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Chain Gang: New ability"},
- {"id":"billy-bashdown-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Bashdown: New ability"},
- {"id":"billy-eairdashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Air dash duration 0.45s to 0.47s"},
- {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.17,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.17 to 0.16"},
- {"id":"billy-egrounddashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Dash duration 0.65s to 0.68s"},
- {"id":"billy-weapon-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
- {"id":"drifter-eairdashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Air dash duration 0.45s to 0.47s"},
- {"id":"drifter-egrounddashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Dash duration 0.65s to 0.68s"},
- {"id":"paige-eairdashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Air dash duration 0.45s to 0.47s"},
- {"id":"paige-egrounddashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Dash duration 0.65s to 0.68s"},
- {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Air dash duration 0.45s to 0.47s"},
- {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Dash duration 0.65s to 0.68s"}
+ {"id":"billy-weapon-added-2","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_melee_punkgoat","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
+ {"id":"billy-blasted-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Blasted: New ability"},
+ {"id":"billy-rising-ram-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Rising Ram: New ability"},
+ {"id":"billy-ability-punkgoat-slide-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_slide","section_name":"ability_punkgoat_slide","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Billy, ability_punkgoat_slide: New ability"},
+ {"id":"billy-chain-gang-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_tether","section_name":"Chain Gang","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Chain Gang: New ability"},
+ {"id":"billy-bashdown-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_ult","section_name":"Bashdown","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Bashdown: New ability"},
+ {"id":"billy-eairdashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Air dash duration 0.45s to 0.47s"},
+ {"id":"billy-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.17,"new":0.16,"unit":"","direction":"nerf","notes":"no_notes","text":"Billy: Bullet damage per boon 0.17 to 0.16"},
+ {"id":"billy-egrounddashduration","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy: Dash duration 0.65s to 0.68s"},
+ {"id":"billy-m-mapboundabilities-eslot-ability-slide","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapBoundAbilities/ESlot_Ability_Slide","label":"Bound abilities: E slot ability slide","raw_label":true,"kind":"changed","layer":"mechanic","old":"citadel_ability_slide","new":"ability_punkgoat_slide","unit":"","notes":"no_notes","text":"Billy: Bound abilities: E slot ability slide citadel_ability_slide to ability_punkgoat_slide","ai_label":"Billy E ability slot binding for slide"},
+ {"id":"billy-m-bprereleaseonly","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Billy: Prerelease only yes to no","ai_label":"Billy prerelease-only access flag"},
+ {"id":"billy-m-strvoterevealsound","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Punkgoat","unit":"","text":"Billy: Vote reveal sound none to soundevent:Vo.VoteReveal.Punkgoat"},
+ {"id":"billy-weapon-added","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"citadel_weapon_punkgoat_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Billy, Weapon: New ability"},
+ {"id":"drifter-eairdashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Air dash duration 0.45s to 0.47s"},
+ {"id":"drifter-egrounddashduration","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Drifter: Dash duration 0.65s to 0.68s"},
+ {"id":"drifter-m-strvoterevealsound","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Drifter","unit":"","text":"Drifter: Vote reveal sound none to soundevent:Vo.VoteReveal.Drifter"},
+ {"id":"paige-eairdashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Air dash duration 0.45s to 0.47s"},
+ {"id":"paige-egrounddashduration","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"Paige: Dash duration 0.65s to 0.68s"},
+ {"id":"paige-m-strvoterevealsound","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Bookworm","unit":"","text":"Paige: Vote reveal sound none to soundevent:Vo.VoteReveal.Bookworm"},
+ {"id":"the-doorman-eairdashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EAirDashDuration","label":"Air dash duration","kind":"changed","layer":"value","old":0.45,"new":0.47,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Air dash duration 0.45s to 0.47s"},
+ {"id":"the-doorman-egrounddashduration","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"stat:EGroundDashDuration","label":"Dash duration","kind":"changed","layer":"value","old":0.65,"new":0.68,"unit":"s","direction":"buff","notes":"no_notes","text":"The Doorman: Dash duration 0.65s to 0.68s"},
+ {"id":"the-doorman-m-strvoterevealsound","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Doorman","unit":"","text":"The Doorman: Vote reveal sound none to soundevent:Vo.VoteReveal.Doorman"},
+ {"id":"victor-m-strvoterevealsound","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_strVoteRevealSound","label":"Vote reveal sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Vo.VoteReveal.Frank","unit":"","text":"Victor: Vote reveal sound none to soundevent:Vo.VoteReveal.Frank"},
+ {"id":"boho-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Boho (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Boho starting E air dash duration"},
+ {"id":"boho-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Boho (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Boho starting E ground dash duration"},
+ {"id":"bomber-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Bomber starting E air dash duration"},
+ {"id":"bomber-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Bomber (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Bomber starting E ground dash duration"},
+ {"id":"cadence-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Cadence starting E air dash duration"},
+ {"id":"cadence-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Cadence (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Cadence starting E ground dash duration"},
+ {"id":"druid-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Druid (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Druid starting E air dash duration"},
+ {"id":"druid-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Druid (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Druid starting E ground dash duration"},
+ {"id":"fathom-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Fathom starting E air dash duration"},
+ {"id":"fathom-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Fathom (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Fathom starting E ground dash duration"},
+ {"id":"fortuna-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Fortuna (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Fortuna starting E air dash duration"},
+ {"id":"fortuna-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Fortuna (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Fortuna starting E ground dash duration"},
+ {"id":"generic-person-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Generic Person starting E air dash duration"},
+ {"id":"generic-person-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Generic Person (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Generic Person starting E ground dash duration"},
+ {"id":"graf-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Graf (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Graf starting E air dash duration"},
+ {"id":"graf-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Graf (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Graf starting E ground dash duration"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Gunslinger starting E air dash duration"},
+ {"id":"gunslinger-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Gunslinger (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Gunslinger starting E ground dash duration"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Hero template starting E air dash duration (all heroes)"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Hero template (all heroes inherit it): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Hero template starting E ground dash duration (all heroes)"},
+ {"id":"hideout-ball-npc-m-flforcemultplayer","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flForceMultPlayer","label":"Force mult player","raw_label":true,"kind":"changed","layer":"mechanic","old":2,"new":5,"unit":"","trend":"up","notes":"no_notes","text":"Hideout ball (NPC): Force mult player 2 to 5","ai_label":"Hideout ball force multiplier from player hits"},
+ {"id":"hideout-ball-npc-m-flinheritplayerspeedmultiplier","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flInheritPlayerSpeedMultiplier","label":"Inherit player speed multiplier","raw_label":true,"kind":"changed","layer":"mechanic","new":0.25,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Inherit player speed multiplier none to 0.25","ai_label":"Hideout ball share of player speed inherited"},
+ {"id":"hideout-ball-npc-m-flminplayerballtouchforce","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flMinPlayerBallTouchForce","label":"Min player ball touch force","raw_label":true,"kind":"changed","layer":"mechanic","new":80,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Min player ball touch force none to 80","ai_label":"Hideout ball minimum force from player touch"},
+ {"id":"hideout-ball-npc-m-flminplayerheavymeleeforce","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flMinPlayerHeavyMeleeForce","label":"Min player heavy melee force","raw_label":true,"kind":"changed","layer":"mechanic","new":2400,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Min player heavy melee force none to 2400","ai_label":"Hideout ball minimum force from heavy melee"},
+ {"id":"hideout-ball-npc-m-flminplayerlightmeleeforce","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flMinPlayerLightMeleeForce","label":"Min player light melee force","raw_label":true,"kind":"changed","layer":"mechanic","new":600,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Min player light melee force none to 600","ai_label":"Hideout ball minimum force from light melee"},
+ {"id":"hideout-ball-npc-m-flplayerlightmeleechipangle","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_flPlayerLightMeleeChipAngle","label":"Player light melee chip angle","raw_label":true,"kind":"changed","layer":"mechanic","new":85,"unit":"","notes":"no_notes","text":"Hideout ball (NPC): Player light melee chip angle none to 85","ai_label":"Hideout ball light melee chip angle"},
+ {"id":"hideout-ball-npc-m-forcevscamerapitch","group":"general","entity":"npc_units-citadel_hideout_ball","entity_name":"Hideout ball (NPC)","section":"base","section_name":"","stat":"struct:m_ForceVSCameraPitch","label":"Force vs camera pitch","raw_label":true,"kind":"changed","layer":"internal","new":"block of 4 values","unit":"","text":"Hideout ball (NPC): Force vs camera pitch none to block of 4 values"},
+ {"id":"kali-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Kali starting E air dash duration"},
+ {"id":"kali-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Kali (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Kali starting E ground dash duration"},
+ {"id":"raven-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Raven (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Raven starting E air dash duration"},
+ {"id":"raven-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Raven (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Raven starting E ground dash duration"},
+ {"id":"rutger-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Rutger starting E air dash duration"},
+ {"id":"rutger-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Rutger (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Rutger starting E ground dash duration"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Shield Guy starting E air dash duration"},
+ {"id":"shield-guy-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Shield Guy (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Shield Guy starting E ground dash duration"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Skyrunner (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Skyrunner starting E air dash duration"},
+ {"id":"skyrunner-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Skyrunner (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Skyrunner starting E ground dash duration"},
+ {"id":"swan-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Swan (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Swan starting E air dash duration"},
+ {"id":"swan-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Swan (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Swan starting E ground dash duration"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"TargetDummy starting E air dash duration"},
+ {"id":"targetdummy-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"TargetDummy (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"TargetDummy starting E ground dash duration"},
+ {"id":"the-boss-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"The Boss starting E air dash duration"},
+ {"id":"the-boss-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"The Boss (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"The Boss starting E ground dash duration"},
+ {"id":"thumper-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Thumper starting E air dash duration"},
+ {"id":"thumper-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Thumper (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Thumper starting E ground dash duration"},
+ {"id":"tokamak-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Tokamak starting E air dash duration"},
+ {"id":"tokamak-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Tokamak (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Tokamak starting E ground dash duration"},
+ {"id":"trapper-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Trapper starting E air dash duration"},
+ {"id":"trapper-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Trapper (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Trapper starting E ground dash duration"},
+ {"id":"vandal-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Vandal starting E air dash duration"},
+ {"id":"vandal-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Vandal (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Vandal starting E ground dash duration"},
+ {"id":"wrecker-in-development-m-mapstartingstats-eairdashduration","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EAirDashDuration","label":"Starting stats: E air dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.45,"new":0.47,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E air dash duration 0.45 to 0.47","ai_label":"Wrecker starting E air dash duration"},
+ {"id":"wrecker-in-development-m-mapstartingstats-egrounddashduration","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapStartingStats/EGroundDashDuration","label":"Starting stats: E ground dash duration","raw_label":true,"kind":"changed","layer":"mechanic","old":0.65,"new":0.68,"unit":"","trend":"up","notes":"no_notes","text":"Wrecker (in development): Starting stats: E ground dash duration 0.65 to 0.68","ai_label":"Wrecker starting E ground dash duration"}
  ]
 }

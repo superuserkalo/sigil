@@ -1,0 +1,105 @@
+{
+ "schema": 2,
+ "id": "2026-02-23-6336",
+ "build": 6336,
+ "previous_build": 6335,
+ "date": "2026-02-23",
+ "time": "2026-02-23T21:15:05Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "5b3673eb8c9c86618dac48559122a5de5cd14d14",
+  "previous_commit": "0a4489283bd08f27c1d912c0ae7db228b161c0c0",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0a4489283bd0...5b3673eb8c9c"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "upgrade_colossus": {
+   "name": "Colossus",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "colossus",
+   "icon": "/img/items/upgrade_colossus.webp"
+  },
+  "upgrade_infuser": {
+   "name": "Infuser",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "infuser",
+   "icon": "/img/items/upgrade_infuser.webp"
+  },
+  "upgrade_surging_power": {
+   "name": "Vampiric Burst",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "vampiric-burst",
+   "icon": "/img/items/upgrade_surging_power.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_aoemagic": {
+   "name": "Captivating Read",
+   "hero": "hero_bookworm",
+   "slot": 3,
+   "icon": "/img/abilities/ability_bookworm_aoemagic.webp"
+  }
+ },
+ "counts": {
+  "changes": 9,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 3,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 9,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"paige-captivating-read-m-abilitytooltipdetails","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_aoemagic","section_name":"Captivating Read","stat":"struct:m_AbilityTooltipDetails/*","label":"Ability tooltip details: 6 values changed (1 added)","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":6,"text":"Paige, Captivating Read: Ability tooltip details: 6 values changed (1 added) none to none"},
+ {"id":"colossus-m-buffmodifier-m-auramodifier-m-bishidden","group":"items","entity":"upgrade_colossus","entity_name":"Colossus","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_AuraModifier/m_bIsHidden","label":"Buff modifier: Aura modifier: Is hidden","raw_label":true,"kind":"changed","layer":"internal","old":true,"new":false,"unit":"","text":"Colossus: Buff modifier: Aura modifier: Is hidden yes to no"},
+ {"id":"infuser-m-buffmodifier-m-strhinttext","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_strHintText","label":"Buff modifier: Hint text","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_infuser","unit":"","text":"Infuser: Buff modifier: Hint text none to modifier_infuser"},
+ {"id":"infuser-m-buffmodifier-m-ehuddisplaylocation","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_eHudDisplayLocation","label":"Buff modifier: Hud display location","raw_label":true,"kind":"changed","layer":"internal","new":"DISPLAY_HUD_NONE","unit":"","text":"Infuser: Buff modifier: Hud display location none to DISPLAY_HUD_NONE"},
+ {"id":"infuser-m-buffmodifier-m-strhudicon","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_strHudIcon","label":"Buff modifier: Hud icon","raw_label":true,"kind":"changed","layer":"internal","old":"panorama:file://{images}/upgrades/mods_tech/infuser.psd","new":"panorama:","unit":"","text":"Infuser: Buff modifier: Hud icon panorama:file://{images}/upgrades/mods_tech/infuser.psd to panorama:"},
+ {"id":"infuser-m-buffmodifier-m-emodifierdisplaylocaiton","group":"items","entity":"upgrade_infuser","entity_name":"Infuser","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_BuffModifier/m_eModifierDisplayLocaiton","label":"Buff modifier: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Infuser: Buff modifier: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"},
+ {"id":"vampiric-burst-m-modifiersurgingpower-m-modifieractivedisplay-m-strhinttext","group":"items","entity":"upgrade_surging_power","entity_name":"Vampiric Burst","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_ModifierSurgingPower/m_ModifierActiveDisplay/m_strHintText","label":"Modifier surging power: Modifier active display: Hint text","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_surging_power","unit":"","text":"Vampiric Burst: Modifier surging power: Modifier active display: Hint text none to modifier_surging_power"},
+ {"id":"vampiric-burst-m-modifiersurgingpower-m-modifieractivedisplay-m-ehuddisplaylocation","group":"items","entity":"upgrade_surging_power","entity_name":"Vampiric Burst","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_ModifierSurgingPower/m_ModifierActiveDisplay/m_eHudDisplayLocation","label":"Modifier surging power: Modifier active display: Hud display location","raw_label":true,"kind":"changed","layer":"internal","old":"DISPLAY_HUD_CENTER","new":"DISPLAY_HUD_NONE","unit":"","text":"Vampiric Burst: Modifier surging power: Modifier active display: Hud display location DISPLAY_HUD_CENTER to DISPLAY_HUD_NONE"},
+ {"id":"vampiric-burst-m-modifiersurgingpower-m-modifieractivedisplay-m-emodifierdisplaylocaiton","group":"items","entity":"upgrade_surging_power","entity_name":"Vampiric Burst","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_ModifierSurgingPower/m_ModifierActiveDisplay/m_eModifierDisplayLocaiton","label":"Modifier surging power: Modifier active display: Modifier display locaiton","raw_label":true,"kind":"changed","layer":"internal","new":"MODIFIER_DISPLAY_HEALTHBAR","unit":"","text":"Vampiric Burst: Modifier surging power: Modifier active display: Modifier display locaiton none to MODIFIER_DISPLAY_HEALTHBAR"}
+ ]
+}

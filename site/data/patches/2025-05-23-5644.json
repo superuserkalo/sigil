@@ -1,0 +1,97 @@
+{
+ "schema": 2,
+ "id": "2025-05-23-5644",
+ "build": 5644,
+ "previous_build": 5639,
+ "date": "2025-05-23",
+ "time": "2025-05-23T21:27:09Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "54d65c8f023ad113f6b06d180fb73fc3faf623cb",
+  "previous_commit": "05500472c380667c45d389d28af416f8ee69ac16",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/05500472c380...54d65c8f023a"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_dynamo"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_self_vacuum": {
+   "name": "Singularity",
+   "hero": "hero_dynamo",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_self_vacuum.webp"
+  },
+  "citadel_ability_stomp": {
+   "name": "Kinetic Pulse",
+   "hero": "hero_dynamo",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_stomp.webp"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "5b3514942c29a0f5592092212051a9a946a839d22ff5e594edfb0e9536d6fc06",
+  "generated": "2026-12-11T04:33:45Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"dynamo-m-sag2variationname","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_sAG2VariationName","label":"Ag2 variation name","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:animgraphs/animgraph2/hero/hero.vnmgraph+dynamo.vnmgraph","unit":"","text":"Dynamo: Ag2 variation name none to resource_name:animgraphs/animgraph2/hero/hero.vnmgraph+dynamo.vnmgraph"},
+ {"id":"dynamo-singularity-m-strag2castcompletedaction","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_strAG2CastCompletedAction","label":"Ag2 cast completed action","raw_label":true,"kind":"changed","layer":"mechanic","new":"singularity_completed","unit":"","notes":"no_notes","text":"Dynamo, Singularity: Ag2 cast completed action none to singularity_completed","ai_label":"Dynamo Singularity animation trigger on cast completion"},
+ {"id":"dynamo-singularity-m-strag2castingaction","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_strAG2CastingAction","label":"Ag2 casting action","raw_label":true,"kind":"changed","layer":"mechanic","new":"singularity_cast","unit":"","notes":"no_notes","text":"Dynamo, Singularity: Ag2 casting action none to singularity_cast","ai_label":"Dynamo Singularity animation trigger when casting starts"},
+ {"id":"dynamo-singularity-m-strag2channelingaction","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_self_vacuum","section_name":"Singularity","stat":"struct:m_strAG2ChannelingAction","label":"Ag2 channeling action","raw_label":true,"kind":"changed","layer":"mechanic","new":"singularity_channeling","unit":"","notes":"no_notes","text":"Dynamo, Singularity: Ag2 channeling action none to singularity_channeling","ai_label":"Dynamo Singularity animation trigger while channeling"},
+ {"id":"dynamo-kinetic-pulse-m-strag2castingaction","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"citadel_ability_stomp","section_name":"Kinetic Pulse","stat":"struct:m_strAG2CastingAction","label":"Ag2 casting action","raw_label":true,"kind":"changed","layer":"mechanic","new":"kinetic_pulse","unit":"","notes":"no_notes","text":"Dynamo, Kinetic Pulse: Ag2 casting action none to kinetic_pulse","ai_label":"Dynamo Kinetic Pulse animation trigger when casting"}
+ ]
+}

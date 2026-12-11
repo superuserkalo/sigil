@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-10-13-6779",
  "build": 6779,
  "previous_build": 6774,
@@ -8,27 +8,227 @@
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "0c38f9d31c4905e0fe1a292afe91aa3d01044baf",
-  "previous_commit": "2d87734ca5663301b9cc293131f64d80cee73d38",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2d87734ca566...0c38f9d31c49"
+  "previous_commit": "130feff271b4ce5689f4d78f6ec0aa21910be6be",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/130feff271b4...0c38f9d31c49"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Fairfax Industries Employee Spotlight",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846018067945303",
+  "posted": "2026-10-13T20:59:55Z",
+  "gid": "1846018067945303"
+ },
+ "notes": {
+  "title": "Fairfax Industries Employee Spotlight",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1846018067945303",
+  "posted": "2026-10-13T20:59:55Z",
+  "gid": "1846018067945303",
+  "lines": [
+   "Today, Fairfax Industries is proud to introduce their most valuable salesman: Deadman Danny. Wielding a rocket launcher and flying high above the streets of New York (courtesy of the Chimera Mk1 - the latest and greatest in self-adhered aviation technology), Danny rains his Strix Salvo missiles down upon foes, marking them for future attacks. Jettison Fuel is a handy trick that both expels heat from the Chimera System, while also dousing nearby enemies in the warm embrace of a fiery inferno. Yet his most impressive tactic has always been his ability to Close the Deal, wowing prospective customers with an explosive hands-on demonstration of all that Fairfax has to offer. - \"At Fairfax Industries we say \"All's Fair\", but that's not true! Because with the Fairfax Chimera Mark 1, you have the advantage.\"",
+   "Take flight with Deadman Danny, available in-game now! With only two hero releases remaining, keep your votes coming to help determine who will be joining us on Friday October 16th at 2pm PDT."
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_kelvin"
+  ],
+  "added": [
+   "hero_deadpack"
+  ],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "misc.vdata",
+   "about": "Pickups, breakables, spawners and map props",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_deadpack": {
+   "name": "Deadman Danny",
+   "group": "heroes",
+   "slug": "deadman-danny",
+   "icon": "/img/heroes/deadman-danny.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "upgrade_arctic_blast": {
+   "name": "Arctic Blast",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "arctic-blast",
+   "icon": "/img/items/upgrade_arctic_blast.webp"
+  },
+  "upgrade_cold_front": {
+   "name": "Cold Front",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "cold-front",
+   "icon": "/img/items/upgrade_cold_front.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bubbling_brew": {
+   "name": "Threadsap",
+   "hero": "hero_baba",
+   "slot": 1,
+   "icon": "/img/abilities/ability_baba_bubbling_brew.webp"
+  },
+  "ability_deadpack_chargeblast": {
+   "name": "Strix Salvo",
+   "hero": "hero_deadpack",
+   "slot": 1,
+   "icon": "/img/abilities/ability_deadpack_chargeblast.webp"
+  },
+  "ability_deadpack_flamethrower": {
+   "name": "Jettison Fuel",
+   "hero": "hero_deadpack",
+   "slot": 3,
+   "icon": "/img/abilities/ability_deadpack_flamethrower.webp"
+  },
+  "ability_deadpack_primary_weapon_charge": {
+   "name": "Weapon",
+   "hero": "hero_deadpack",
+   "icon": "/img/abilities/ability_deadpack_primary_weapon_charge.webp"
+  },
+  "ability_deadpack_rocketeer": {
+   "name": "Chimera Mk1",
+   "hero": "hero_deadpack",
+   "slot": 2,
+   "icon": "/img/abilities/ability_deadpack_rocketeer.webp"
+  },
+  "ability_deadpack_ultimate": {
+   "name": "Close The Deal",
+   "hero": "hero_deadpack",
+   "slot": 4,
+   "icon": "/img/abilities/ability_deadpack_ultimate.webp"
+  },
+  "ability_deadpack_zip_line": {
+   "name": "ability_deadpack_zip_line",
+   "hero": "hero_deadpack"
+  },
+  "ability_ice_grenade": {
+   "name": "Frost Grenade",
+   "hero": "hero_kelvin",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ice_grenade.webp"
+  },
+  "ability_melee_deadpack": {
+   "name": "Melee",
+   "hero": "hero_deadpack",
+   "icon": "/img/abilities/ability_melee_deadpack.webp"
+  }
+ },
  "counts": {
-  "changes": 4,
+  "changes": 13,
   "buffs": 0,
   "nerfs": 0,
-  "added": 1,
+  "added": 8,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 2
+  "heroes": 3,
+  "items": 2,
+  "values": 1,
+  "mechanic": 11,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "080e46d123773f9a9bbe8d4a33ecff28d7e5a4c20f0f938e273815a9840f822c",
+  "generated": "2026-12-11T04:30:58Z",
+  "count": 1
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "7f555b016ec4f90ac92aee628c3ce95f6cbe443230db44a86e64531989ad38d6",
+  "generated": "2026-12-11T04:31:00Z",
+  "headline": "Deadman Danny joins as a new hero; cold tags added to Kelvin and two spirit items",
+  "summary": "This update adds Deadman Danny, a flying rocket-launcher hero with no prior numbers to compare against, so his strength can't be judged from this data yet. The only changes to existing content are cold tags on Kelvin's Frost Grenade and the Arctic Blast and Cold Front spirit items, with no stat values changed. Map gold objects now show through walls.",
+  "game_wide": "No game-wide stat changes are listed; the only broad change is that punchable gold map objects now stay visible through walls, which helps players track them.",
+  "heroes": [
+   {
+    "id": "hero_deadpack",
+    "hero": "Deadman Danny",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown",
+    "why": "New hero with a rocket launcher and flight kit. The input has no old values to compare, so his real strength is unknown."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 1143,
+   "output": 1144
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_kelvin"
+  ],
+  "added": [
+   "hero_deadpack"
+  ],
+  "removed": []
  },
  "changes": [
- {"id":"deadman-danny-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","unit":"","notes":"no_notes","text":"Deadman Danny: New hero"},
- {"id":"kelvin-frost-grenade-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frost Grenade: Behaviour flag: ability is cold off to on"},
- {"id":"arctic-blast-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_arctic_blast","entity_name":"Arctic Blast","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Arctic Blast: Behaviour flag: ability is cold off to on"},
- {"id":"cold-front-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Cold Front: Behaviour flag: ability is cold off to on"}
+ {"id":"baba-threadsap-m-autointrinsicmodifiers-modifier-baba-bubbling-brew-gun-damage-m-strweapon","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_baba_bubbling_brew_gun_damage]/m_strWeaponShootSound","label":"Auto intrinsic modifiers: baba bubbling brew gun damage: Weapon shoot sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Baba.Wpn.Fire.Buffed","unit":"","text":"Baba, Threadsap: Auto intrinsic modifiers: baba bubbling brew gun damage: Weapon shoot sound none to soundevent:Baba.Wpn.Fire.Buffed"},
+ {"id":"deadman-danny-strix-salvo-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_chargeblast","section_name":"Strix Salvo","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Strix Salvo: New ability"},
+ {"id":"deadman-danny-jettison-fuel-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_flamethrower","section_name":"Jettison Fuel","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Jettison Fuel: New ability"},
+ {"id":"deadman-danny-weapon-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_primary_weapon_charge","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Weapon: New ability"},
+ {"id":"deadman-danny-chimera-mk1-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_rocketeer","section_name":"Chimera Mk1","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Chimera Mk1: New ability"},
+ {"id":"deadman-danny-close-the-deal-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_ultimate","section_name":"Close The Deal","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Close The Deal: New ability"},
+ {"id":"deadman-danny-ability-deadpack-zip-line-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_deadpack_zip_line","section_name":"ability_deadpack_zip_line","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, ability_deadpack_zip_line: New ability"},
+ {"id":"deadman-danny-melee-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"ability_melee_deadpack","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Deadman Danny, Melee: New ability"},
+ {"id":"deadman-danny-added","group":"heroes","entity":"hero_deadpack","entity_name":"Deadman Danny","section":"hero","section_name":"Hero","stat":"entity:added","label":"New hero","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Deadman Danny: New hero"},
+ {"id":"kelvin-frost-grenade-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Kelvin, Frost Grenade: Behaviour flag: ability is cold off to on"},
+ {"id":"arctic-blast-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_arctic_blast","entity_name":"Arctic Blast","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Arctic Blast: Behaviour flag: ability is cold off to on"},
+ {"id":"cold-front-m-abilitybehaviorsbits-citadel-ability-behavior-ability-is-cold","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_ABILITY_IS_COLD","label":"Behaviour flag: ability is cold","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Cold Front: Behaviour flag: ability is cold off to on"},
+ {"id":"item-punchable-gold-map-object-m-bpanelshowthruwalls","group":"general","entity":"misc-citadel_item_punchable_gold","entity_name":"Item punchable gold (map object)","section":"base","section_name":"","stat":"struct:m_bPanelShowThruWalls","label":"Panel show thru walls","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Item punchable gold (map object): Panel show thru walls none to yes","ai_label":"Item punchable gold panel shows through walls"}
  ]
 }

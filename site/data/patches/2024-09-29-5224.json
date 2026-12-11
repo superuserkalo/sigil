@@ -1,21 +1,64 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-29-5224",
  "build": 5224,
- "previous_build": 5219,
+ "previous_build": 5220,
  "date": "2024-09-29",
  "time": "2024-09-29T19:39:47Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "2a326bdc5b9003a5a95a25160babf6ee2f852705",
-  "previous_commit": "883d9c4c6e4f9cabbe98ced53d18a11e9db90803",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/883d9c4c6e4f...2a326bdc5b90"
+  "previous_commit": "b5c8e241a2dfd871158180ae9e94f89addfea9e6",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b5c8e241a2df...2a326bdc5b90"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_tengu"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_tengu_stone_form": {
+   "name": "Stone Form",
+   "hero": "hero_tengu",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_tengu_stone_form.webp"
+  },
+  "citadel_ability_zip_line": {
+   "name": "Hyperline"
+  }
+ },
  "counts": {
-  "changes": 2,
-  "buffs": 0,
+  "changes": 5,
+  "buffs": 1,
   "nerfs": 0,
   "added": 0,
   "removed": 0,
@@ -23,10 +66,55 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "b6c3e0acedc4fe819b26505dea440bc3afac421dc4543253a967a10ec47045bd",
+  "generated": "2026-12-11T04:35:05Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2c52e28ee11a286956f38350f93a511120d1b5e9a8364381d6f4d8f3eec2b360",
+  "generated": "2026-12-11T04:35:09Z",
+  "headline": "Ivy's Stone Form loses its channel and targeting cone; Hyperline zip speed rises 20%",
+  "summary": "Ivy's Stone Form can now be cast while busy, is no longer channelled, and loses its 45 targeting cone, which makes it far easier to use in a fight. Every hero gets a faster Hyperline zip, so movement and escapes speed up across the roster. The idol pickup aura also gains a pickup timer flag, though the input does not specify its effect.",
+  "game_wide": "Hyperline zip speed rises from 693 to 832 for every hero, which makes traversal, chases and escapes noticeably quicker across the whole roster.",
+  "heroes": [
+   {
+    "id": "hero_tengu",
+    "hero": "Ivy",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 850,
+   "output": 1262
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_tengu"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: castable while busy off to on"},
- {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: channelled on to off"}
+ {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-castable-while-busy","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CASTABLE_WHILE_BUSY","label":"Behaviour flag: castable while busy","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: castable while busy off to on"},
+ {"id":"ivy-stone-form-m-abilitybehaviorsbits-citadel-ability-behavior-channelled","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CHANNELLED","label":"Behaviour flag: channelled","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Ivy, Stone Form: Behaviour flag: channelled on to off"},
+ {"id":"ivy-stone-form-m-fltargetingconeangle","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"citadel_ability_tengu_stone_form","section_name":"Stone Form","stat":"struct:m_flTargetingConeAngle","label":"Targeting cone angle","raw_label":true,"kind":"changed","layer":"mechanic","old":45,"unit":"","notes":"no_notes","text":"Ivy, Stone Form: Targeting cone angle 45 to none","ai_label":"Ivy Stone Form targeting cone angle (removed)"},
+ {"id":"all-heroes-hyperline-zipspeedouter","group":"general","entity":"all_heroes","entity_name":"All heroes","section":"citadel_ability_zip_line","section_name":"Hyperline","stat":"prop:ZipSpeedOuter","label":"Zip speed outer","kind":"changed","layer":"value","old":693,"new":832,"unit":"","direction":"buff","notes":"no_notes","text":"All heroes, Hyperline: Zip speed outer 693 to 832"},
+ {"id":"idol-pickup-aura-modifier-m-modifierprovidedbyaura-m-pickuptimermodifier-m-bisidolpickup","group":"general","entity":"modifiers-modifier_idol_pickup_aura","entity_name":"Idol pickup aura (modifier)","section":"base","section_name":"","stat":"struct:m_modifierProvidedByAura/m_PickupTimerModifier/m_bIsIdolPickup","label":"M modifier provided by aura: Pickup timer modifier: Is idol pickup","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Idol pickup aura (modifier): M modifier provided by aura: Pickup timer modifier: Is idol pickup none to yes","ai_label":"Idol pickup aura: enables idol pickup (added)"}
  ]
 }

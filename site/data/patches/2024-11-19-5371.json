@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2024-11-19-5371",
+ "build": 5371,
+ "previous_build": 5370,
+ "date": "2024-11-19",
+ "time": "2024-11-19T21:16:52Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "a79df70ac58c018f3c9d2cac9a5c47da73c5ea4d",
+  "previous_commit": "717fda1c42e8efa6078fab7b8352318b5d2106ae",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/717fda1c42e8...a79df70ac58c"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3ae6efbea6472218130bc5f22bc7e4403be1adf9e460e3716a2c2e74fc16d357",
+  "generated": "2026-12-11T04:34:34Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"fathom-in-development-m-mapstandardlevelupupgrades-modifier-value-base-bullet-damage-from","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapStandardLevelUpUpgrades/MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Standard level up upgrades: Modifier value base bullet damage from level","raw_label":true,"kind":"changed","layer":"mechanic","old":0.573571,"new":0.35,"unit":"","trend":"down","notes":"no_notes","text":"Fathom (in development): Standard level up upgrades: Modifier value base bullet damage from level 0.5736 to 0.35","ai_label":"Base bullet damage gained per level-up"}
+ ]
+}

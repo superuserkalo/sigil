@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2024-09-12-5140",
+ "build": 5140,
+ "previous_build": 5138,
+ "date": "2024-09-12",
+ "time": "2024-09-13T02:10:49Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "ad10e159aafe68817816721a4059fd7bd86aaecf",
+  "previous_commit": "08f8dbe9b07588b319c40e54b7086c73b2adb3bd",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/08f8dbe9b075...ad10e159aafe"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_synth"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  }
+ },
+ "abilities": {
+  "synth_barrage": {
+   "name": "Barrage",
+   "hero": "hero_synth",
+   "slot": 1,
+   "icon": "/img/abilities/synth_barrage.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bf157e48a8cb5365bed7a3630208bde43a8523b8749c1c11d697deee4d5c2b32",
+  "generated": "2026-12-11T04:35:14Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"pocket-barrage-m-flattackinterval","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"synth_barrage","section_name":"Barrage","stat":"struct:m_flAttackInterval","label":"Attack interval","raw_label":true,"kind":"changed","layer":"mechanic","new":0.5,"unit":"","notes":"no_notes","text":"Pocket, Barrage: Attack interval none to 0.5","ai_label":"Pocket's Barrage time between attacks"}
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-26-5207",
  "build": 5207,
  "previous_build": 5205,
@@ -11,10 +11,75 @@
   "previous_commit": "92960ab13011064d80d81e2f004192536f1b6912",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/92960ab13011...bd6e51f801d4"
  },
+ "kind": "files-only",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "ability_bullet_flurry": {
+   "name": "Bullet Dance",
+   "hero": "hero_haze",
+   "slot": 4,
+   "icon": "/img/abilities/ability_bullet_flurry.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  },
+  "mirage_tornado": {
+   "name": "Tornado",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_tornado.webp"
+  },
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 8,
   "buffs": 0,
   "nerfs": 0,
   "added": 0,
@@ -22,11 +87,21 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 3,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 6,
+  "folded": 0
  },
  "changes": [
- {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-can-set-quick-cast","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_SET_QUICK_CAST","label":"Behaviour flag: can set quick cast","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: can set quick cast on to off"},
- {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-unit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: use instant cast unit target ui on to off"}
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-strattackerhitsound","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_strAttackerHitSound","label":"Bullet flurry modifier: Attacker hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Attacker","new":"soundevent:Ability.BulletEvade","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Attacker hit sound soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Attacker to soundevent:Ability.BulletEvade"},
+ {"id":"haze-bullet-dance-m-bulletflurrymodifier-m-strvictimhitsound","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"ability_bullet_flurry","section_name":"Bullet Dance","stat":"struct:m_BulletFlurryModifier/m_strVictimHitSound","label":"Bullet flurry modifier: Victim hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Victim","unit":"","text":"Haze, Bullet Dance: Bullet flurry modifier: Victim hit sound soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Victim to none"},
+ {"id":"mirage-djinn-s-mark-m-whirlwindevasionmodifier-m-strattackerhitsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_WhirlwindEvasionModifier/m_strAttackerHitSound","label":"Whirlwind evasion modifier: Attacker hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Attacker","new":"soundevent:Ability.BulletEvade","unit":"","text":"Mirage, Djinn's Mark: Whirlwind evasion modifier: Attacker hit sound soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Attacker to soundevent:Ability.BulletEvade"},
+ {"id":"mirage-djinn-s-mark-m-whirlwindevasionmodifier-m-strvictimhitsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_WhirlwindEvasionModifier/m_strVictimHitSound","label":"Whirlwind evasion modifier: Victim hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Victim","unit":"","text":"Mirage, Djinn's Mark: Whirlwind evasion modifier: Victim hit sound soundevent:Mirage.A2.Sand.Phantom.ReturnBullet.Victim to none"},
+ {"id":"mirage-tornado-m-whirlwindevasionmodifier-m-strattackerhitsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"struct:m_WhirlwindEvasionModifier/m_strAttackerHitSound","label":"Whirlwind evasion modifier: Attacker hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mirage.A1.Tornado.Evasion_Impact","new":"soundevent:Ability.BulletEvade","unit":"","text":"Mirage, Tornado: Whirlwind evasion modifier: Attacker hit sound soundevent:Mirage.A1.Tornado.Evasion_Impact to soundevent:Ability.BulletEvade"},
+ {"id":"mirage-tornado-m-whirlwindevasionmodifier-m-strvictimhitsound","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_tornado","section_name":"Tornado","stat":"struct:m_WhirlwindEvasionModifier/m_strVictimHitSound","label":"Whirlwind evasion modifier: Victim hit sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Mirage, Tornado: Whirlwind evasion modifier: Victim hit sound soundevent: to none"},
+ {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-can-set-quick-cast","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_CAN_SET_QUICK_CAST","label":"Behaviour flag: can set quick cast","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: can set quick cast on to off"},
+ {"id":"viscous-puddle-punch-m-abilitybehaviorsbits-citadel-ability-behavior-use-instant-cast-unit","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"flag:m_AbilityBehaviorsBits:CITADEL_ABILITY_BEHAVIOR_USE_INSTANT_CAST_UNIT_TARGET_UI","label":"Behaviour flag: use instant cast unit target ui","kind":"changed","layer":"mechanic","old":"on","new":"off","unit":"","technical":true,"notes":"no_notes","text":"Viscous, Puddle Punch: Behaviour flag: use instant cast unit target ui on to off"}
  ]
 }

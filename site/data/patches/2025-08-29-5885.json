@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-08-29-5885",
+ "build": 5885,
+ "previous_build": 5883,
+ "date": "2025-08-29",
+ "time": "2025-08-30T03:59:31Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "2036880bc89507d070882b86db232eddc04a6c58",
+  "previous_commit": "f4d8145ad4b930a662bfcfbadb8388130a119dda",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f4d8145ad4b9...2036880bc895"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_ultimate_burst": {
+   "name": "Lightning Scroll",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "lightning-scroll",
+   "icon": "/img/items/upgrade_ultimate_burst.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2fcffae5d188875e07b44294aefa0ce8aa7a715ad0524264913d40d947f7f829",
+  "generated": "2026-12-11T04:33:12Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"lightning-scroll-m-vecdisabledonheroes-hero-drifter","group":"items","entity":"upgrade_ultimate_burst","entity_name":"Lightning Scroll","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecDisabledOnHeroes/[=hero_drifter]","label":"Disabled on heroes: hero_drifter","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Lightning Scroll: Disabled on heroes: hero_drifter","ai_label":"Lightning Scroll (Spirit) disabled on Drifter"}
+ ]
+}

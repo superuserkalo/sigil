@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-03-24-6407",
  "build": 6407,
  "previous_build": 6410,
@@ -11,32 +11,124 @@
   "previous_commit": "f24c7f8a68675d3b29a3d96aecc0bd6dac979b48",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f24c7f8a6867...6d4f305f65d8"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "upgrade_shadow_strike": {
+   "name": "Shadow Strike",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "shadow-strike",
+   "icon": "/img/items/upgrade_shadow_strike.webp"
+  },
+  "upgrade_shivas_bracelet": {
+   "name": "Frostbite Charm",
+   "group": "items",
+   "category": "spirit",
+   "tier": 5,
+   "slug": "frostbite-charm",
+   "icon": "/img/items/upgrade_shivas_bracelet.webp"
+  },
+  "upgrade_target_stun": {
+   "name": "Knockdown",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "knockdown",
+   "icon": "/img/items/upgrade_target_stun.webp"
+  }
+ },
+ "abilities": {
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  }
+ },
  "counts": {
-  "changes": 12,
+  "changes": 31,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 2,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 0,
-  "items": 2
+  "heroes": 1,
+  "items": 3,
+  "values": 12,
+  "mechanic": 14,
+  "internal": 5,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "6c82dd589bcec8a54bf2dcbb3aceec95b573f8094ef5ccaba7e347f0d3b86b0a",
+  "generated": "2026-12-11T04:32:01Z",
+  "count": 11
  },
  "changes": [
- {"id":"frostbite-charm-m-eitemslottype","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"item:m_eItemSlotType","label":"Shop category","kind":"changed","old":"Vitality","new":"Spirit","unit":"","notes":"no_notes","text":"Frostbite Charm: Shop category Vitality to Spirit"},
- {"id":"frostbite-charm-m-iitemtier","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","old":1,"new":5,"unit":"","notes":"no_notes","text":"Frostbite Charm: Tier 1 to 5"},
- {"id":"frostbite-charm-1-abilitycooldown","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-2,"unit":"s","notes":"no_notes","text":"Frostbite Charm: Cooldown (upgrade 1) -2s to none"},
- {"id":"frostbite-charm-1-damage","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:Damage","label":"Damage","tier":1,"kind":"changed","old":100,"unit":"","notes":"no_notes","text":"Frostbite Charm: Damage (upgrade 1) 100 to none"},
- {"id":"frostbite-charm-1-freezeduration","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:FreezeDuration","label":"Freeze Duration","tier":1,"kind":"changed","old":0.3,"unit":"s","notes":"no_notes","text":"Frostbite Charm: Freeze Duration (upgrade 1) 0.3s to none"},
- {"id":"frostbite-charm-1-imbuedcooldownreduction","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:ImbuedCooldownReduction","label":"Imbued Ability Cooldown Reduction","tier":1,"kind":"changed","old":15,"unit":"%","notes":"no_notes","text":"Frostbite Charm: Imbued Ability Cooldown Reduction (upgrade 1) 15% to none"},
- {"id":"frostbite-charm-1-imbuedtechpower","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:ImbuedTechPower","label":"Imbued Ability Spirit Power","tier":1,"kind":"changed","old":40,"unit":"","notes":"no_notes","text":"Frostbite Charm: Imbued Ability Spirit Power (upgrade 1) 40 to none"},
- {"id":"shadow-strike-1-bonushealth","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:BonusHealth","label":"Bonus Health","tier":1,"kind":"changed","old":250,"unit":"","notes":"no_notes","text":"Shadow Strike: Bonus Health (upgrade 1) 250 to none"},
- {"id":"shadow-strike-1-dps","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"kind":"changed","old":125,"unit":"","notes":"no_notes","text":"Shadow Strike: Damage Per Second (upgrade 1) 125 to none"},
- {"id":"shadow-strike-1-abilityduration","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"kind":"changed","old":3,"unit":"s","notes":"no_notes","text":"Shadow Strike: Duration (upgrade 1) 3s to none"},
- {"id":"shadow-strike-1-resiststealamount","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:ResistStealAmount","label":"Resist Stolen","tier":1,"kind":"changed","old":20,"unit":"%","notes":"no_notes","text":"Shadow Strike: Resist Stolen (upgrade 1) 20% to none"},
- {"id":"shadow-strike-1-stamina","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:Stamina","label":"Stamina","tier":1,"kind":"changed","old":1,"unit":"","notes":"no_notes","text":"Shadow Strike: Stamina (upgrade 1) 1 to none"}
+ {"id":"mirage-fire-scarabs-m-statstolendebuffmodifier-m-edrawoverheadstatus","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_StatStolenDebuffModifier/m_eDrawOverheadStatus","label":"Stat stolen debuff modifier: Draw overhead status","raw_label":true,"kind":"changed","layer":"internal","old":"OVERHEAD_DRAW_FOR_CASTER_ONLY","unit":"","text":"Mirage, Fire Scarabs: Stat stolen debuff modifier: Draw overhead status OVERHEAD_DRAW_FOR_CASTER_ONLY to none"},
+ {"id":"mirage-fire-scarabs-m-statstolendebuffmodifier-m-healthlossparticle","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_StatStolenDebuffModifier/m_HealthLossParticle","label":"Stat stolen debuff modifier: Health loss particle","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/mirage/mirage_fire_beetles_debuff.vpcf","unit":"","text":"Mirage, Fire Scarabs: Stat stolen debuff modifier: Health loss particle resource_name:particles/abilities/mirage/mirage_fire_beetles_debuff.vpcf to none"},
+ {"id":"mirage-fire-scarabs-m-statstolendebuffmodifier-m-strparticleeffect","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_StatStolenDebuffModifier/m_strParticleEffect","label":"Stat stolen debuff modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/mirage/mirage_fire_beetles_debuff.vpcf","unit":"","text":"Mirage, Fire Scarabs: Stat stolen debuff modifier: Particle effect resource_name: to resource_name:particles/abilities/mirage/mirage_fire_beetles_debuff.vpcf"},
+ {"id":"mirage-fire-scarabs-m-statstolendebuffmodifier-m-siphonparticle","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"struct:m_StatStolenDebuffModifier/m_SiphonParticle","label":"Stat stolen debuff modifier: Siphon particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Mirage, Fire Scarabs: Stat stolen debuff modifier: Siphon particle none to resource_name:"},
+ {"id":"frostbite-charm-m-eitemslottype","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"item:m_eItemSlotType","label":"Shop category","kind":"changed","layer":"value","old":"Vitality","new":"Spirit","unit":"","notes":"no_notes","text":"Frostbite Charm: Shop category Vitality to Spirit"},
+ {"id":"frostbite-charm-m-iitemtier","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"item:m_iItemTier","label":"Tier","kind":"changed","layer":"value","old":1,"new":5,"unit":"","notes":"no_notes","text":"Frostbite Charm: Tier 1 to 5"},
+ {"id":"frostbite-charm-1-abilitycooldown","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-2,"old_display":"-2s","unit":"s","notes":"no_notes","text":"Frostbite Charm T1 upgrade no longer changes Cooldown (was -2s)"},
+ {"id":"frostbite-charm-1-damage","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:Damage","label":"Damage","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":100,"old_display":"+100","unit":"","notes":"no_notes","text":"Frostbite Charm T1 upgrade no longer changes Damage (was +100)"},
+ {"id":"frostbite-charm-1-freezeduration","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:FreezeDuration","label":"Freeze Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.3,"old_display":"+0.3s","unit":"s","notes":"no_notes","text":"Frostbite Charm T1 upgrade no longer changes Freeze Duration (was +0.3s)"},
+ {"id":"frostbite-charm-1-imbuedcooldownreduction","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:ImbuedCooldownReduction","label":"Imbued Ability Cooldown Reduction","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"old_display":"+15%","unit":"%","notes":"no_notes","text":"Frostbite Charm T1 upgrade no longer changes Imbued Ability Cooldown Reduction (was +15%)"},
+ {"id":"frostbite-charm-1-imbuedtechpower","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"upgrade:1:ImbuedTechPower","label":"Imbued Ability Spirit Power","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":40,"old_display":"+40","unit":"","notes":"no_notes","text":"Frostbite Charm T1 upgrade no longer changes Imbued Ability Spirit Power (was +40)"},
+ {"id":"frostbite-charm-m-eabilityrequirements","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_eAbilityRequirements","label":"Ability requirements","raw_label":true,"kind":"changed","layer":"mechanic","new":"ERequirementStreetBrawl","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability requirements none to ERequirementStreetBrawl","ai_label":"Frostbite Charm ability requirements (added)"},
+ {"id":"frostbite-charm-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -2, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability upgrades 1: Property upgrades: ability cooldown bonus -2, property name AbilityCooldown to none","ai_label":"Frostbite Charm ability cooldown bonus (removed)"},
+ {"id":"frostbite-charm-m-vecabilityupgrades-0-m-vecpropertyupgrades-damage","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=Damage]","label":"Ability upgrades 1: Property upgrades: damage","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 100, property name Damage","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability upgrades 1: Property upgrades: damage bonus 100, property name Damage to none","ai_label":"Frostbite Charm damage bonus (removed)"},
+ {"id":"frostbite-charm-m-vecabilityupgrades-0-m-vecpropertyupgrades-freezeduration","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=FreezeDuration]","label":"Ability upgrades 1: Property upgrades: freeze duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 0.3, property name FreezeDuration","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability upgrades 1: Property upgrades: freeze duration bonus 0.3, property name FreezeDuration to none","ai_label":"Frostbite Charm freeze duration bonus (removed)"},
+ {"id":"frostbite-charm-m-vecabilityupgrades-0-m-vecpropertyupgrades-imbuedcooldownreduction","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=ImbuedCooldownReduction]","label":"Ability upgrades 1: Property upgrades: imbued cooldown reduction","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 15, property name ImbuedCooldownReduction","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability upgrades 1: Property upgrades: imbued cooldown reduction bonus 15, property name ImbuedCooldownReduction to none","ai_label":"Frostbite Charm imbued cooldown reduction bonus (removed)"},
+ {"id":"frostbite-charm-m-vecabilityupgrades-0-m-vecpropertyupgrades-imbuedtechpower","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=ImbuedTechPower]","label":"Ability upgrades 1: Property upgrades: imbued tech power","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 40, property name ImbuedTechPower","unit":"","notes":"no_notes","text":"Frostbite Charm: Ability upgrades 1: Property upgrades: imbued tech power bonus 40, property name ImbuedTechPower to none","ai_label":"Frostbite Charm imbued tech power bonus (removed)"},
+ {"id":"frostbite-charm-multibase-armor-upgrade-t1","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:_multibase/[=armor_upgrade_t1]","label":"Multibase: armor_upgrade_t1","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Frostbite Charm: Multibase: armor_upgrade_t1"},
+ {"id":"frostbite-charm-multibase-tech-upgrade-t5","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:_multibase/[=tech_upgrade_t5]","label":"Multibase: tech_upgrade_t5","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Frostbite Charm: Multibase: tech_upgrade_t5"},
+ {"id":"frostbite-charm-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityproperties","group":"items","entity":"upgrade_shivas_bracelet","entity_name":"Frostbite Charm","section":"spirit","section_name":"Spirit","item_tier":5,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties","label":"Tooltip section info 1: Section attributes 1: Ability properties","raw_label":true,"kind":"changed","layer":"internal","new":"CooldownPerTarget","unit":"","text":"Frostbite Charm: Tooltip section info 1: Section attributes 1: Ability properties none to CooldownPerTarget"},
+ {"id":"knockdown-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifiervaluef","group":"items","entity":"upgrade_target_stun","entity_name":"Knockdown","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechRadiusMultiplier]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRadiusMultiplier","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Knockdown: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRadiusMultiplier"},
+ {"id":"shadow-strike-1-bonushealth","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:BonusHealth","label":"Bonus Health","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":250,"old_display":"+250","unit":"","notes":"no_notes","text":"Shadow Strike T1 upgrade no longer changes Bonus Health (was +250)"},
+ {"id":"shadow-strike-1-dps","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:DPS","label":"Damage Per Second","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":125,"old_display":"+125","unit":"","notes":"no_notes","text":"Shadow Strike T1 upgrade no longer changes Damage Per Second (was +125)"},
+ {"id":"shadow-strike-1-abilityduration","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"old_display":"+3s","unit":"s","notes":"no_notes","text":"Shadow Strike T1 upgrade no longer changes Duration (was +3s)"},
+ {"id":"shadow-strike-1-resiststealamount","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:ResistStealAmount","label":"Resist Stolen","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":20,"old_display":"+20%","unit":"%","notes":"no_notes","text":"Shadow Strike T1 upgrade no longer changes Resist Stolen (was +20%)"},
+ {"id":"shadow-strike-1-stamina","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:Stamina","label":"Stamina","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":1,"old_display":"+1","unit":"","notes":"no_notes","text":"Shadow Strike T1 upgrade no longer changes Stamina (was +1)"},
+ {"id":"shadow-strike-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilityduration","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 1: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 3, property name AbilityDuration","unit":"","notes":"no_notes","text":"Shadow Strike: Ability upgrades 1: Property upgrades: ability duration bonus 3, property name AbilityDuration to none","ai_label":"Shadow Strike ability duration bonus (removed)"},
+ {"id":"shadow-strike-m-vecabilityupgrades-0-m-vecpropertyupgrades-bonushealth","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=BonusHealth]","label":"Ability upgrades 1: Property upgrades: bonus health","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 250, property name BonusHealth","unit":"","notes":"no_notes","text":"Shadow Strike: Ability upgrades 1: Property upgrades: bonus health bonus 250, property name BonusHealth to none","ai_label":"Shadow Strike upgrade: bonus health (removed)"},
+ {"id":"shadow-strike-m-vecabilityupgrades-0-m-vecpropertyupgrades-dps","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=DPS]","label":"Ability upgrades 1: Property upgrades: DPS","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 125, property name DPS","unit":"","notes":"no_notes","text":"Shadow Strike: Ability upgrades 1: Property upgrades: DPS bonus 125, property name DPS to none","ai_label":"Shadow Strike upgrade: damage per second (removed)"},
+ {"id":"shadow-strike-m-vecabilityupgrades-0-m-vecpropertyupgrades-resiststealamount","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=ResistStealAmount]","label":"Ability upgrades 1: Property upgrades: resist steal amount","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 20, property name ResistStealAmount","unit":"","notes":"no_notes","text":"Shadow Strike: Ability upgrades 1: Property upgrades: resist steal amount bonus 20, property name ResistStealAmount to none","ai_label":"Shadow Strike upgrade: resist steal amount (removed)"},
+ {"id":"shadow-strike-m-vecabilityupgrades-0-m-vecpropertyupgrades-stamina","group":"items","entity":"upgrade_shadow_strike","entity_name":"Shadow Strike","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=Stamina]","label":"Ability upgrades 1: Property upgrades: stamina","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 1, property name Stamina","unit":"","notes":"no_notes","text":"Shadow Strike: Ability upgrades 1: Property upgrades: stamina bonus 1, property name Stamina to none","ai_label":"Shadow Strike upgrade: stamina bonus (removed)"}
  ]
 }

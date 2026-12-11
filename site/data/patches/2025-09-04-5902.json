@@ -1,186 +1,1242 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-09-04-5902",
  "build": 5902,
- "previous_build": 5885,
+ "previous_build": 5896,
  "date": "2025-09-04",
  "time": "2025-09-04T23:34:02Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "f7b2468f5b7280c49f0756b9d598cbffccd1e19e",
-  "previous_commit": "2036880bc89507d070882b86db232eddc04a6c58",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2036880bc895...f7b2468f5b72"
+  "previous_commit": "4788b13723748e7634b956363dc5240ae0e7d5c1",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/4788b1372374...f7b2468f5b72"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_hornet",
+   "hero_kelvin",
+   "hero_magician",
+   "hero_mirage",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_shiv",
+   "hero_vampirebat",
+   "hero_viper"
+  ],
+  "nerfed": [
+   "hero_astro",
+   "hero_chrono",
+   "hero_doorman",
+   "hero_drifter",
+   "hero_frank",
+   "hero_gigawatt",
+   "hero_inferno",
+   "hero_krill",
+   "hero_viscous",
+   "hero_warden"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "upgrade_banshee_slugs": {
+   "name": "Crippling Headshot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "crippling-headshot",
+   "icon": "/img/items/upgrade_banshee_slugs.webp"
+  },
+  "upgrade_berserker": {
+   "name": "Berserker",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "berserker",
+   "icon": "/img/items/upgrade_berserker.webp"
+  },
+  "upgrade_blood_tribute": {
+   "name": "Blood Tribute",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "blood-tribute",
+   "icon": "/img/items/upgrade_blood_tribute.webp"
+  },
+  "upgrade_bullet_resist_shredder": {
+   "name": "Bullet Resist Shredder",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "bullet-resist-shredder",
+   "icon": "/img/items/upgrade_bullet_resist_shredder.webp"
+  },
+  "upgrade_capacitor": {
+   "name": "Capacitor",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "capacitor",
+   "icon": "/img/items/upgrade_capacitor.webp"
+  },
+  "upgrade_chain_lightning": {
+   "name": "Tesla Bullets",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "tesla-bullets",
+   "icon": "/img/items/upgrade_chain_lightning.webp"
+  },
+  "upgrade_cheat_death": {
+   "name": "Cheat Death",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "cheat-death",
+   "icon": "/img/items/upgrade_cheat_death.webp"
+  },
+  "upgrade_cloaking_device_active": {
+   "name": "Shadow Weave",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "shadow-weave",
+   "icon": "/img/items/upgrade_cloaking_device_active.webp"
+  },
+  "upgrade_cold_front": {
+   "name": "Cold Front",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "cold-front",
+   "icon": "/img/items/upgrade_cold_front.webp"
+  },
+  "upgrade_counterspell": {
+   "name": "Counterspell",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "counterspell",
+   "icon": "/img/items/upgrade_counterspell.webp"
+  },
+  "upgrade_divine_barrier": {
+   "name": "Divine Barrier",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "divine-barrier",
+   "icon": "/img/items/upgrade_divine_barrier.webp"
+  },
+  "upgrade_enchanted_holsters": {
+   "name": "Spellslinger",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "spellslinger",
+   "icon": "/img/items/upgrade_enchanted_holsters.webp"
+  },
+  "upgrade_escalating_exposure": {
+   "name": "Escalating Exposure",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "escalating-exposure",
+   "icon": "/img/items/upgrade_escalating_exposure.webp"
+  },
+  "upgrade_glass_cannon": {
+   "name": "Glass Cannon",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "glass-cannon",
+   "icon": "/img/items/upgrade_glass_cannon.webp"
+  },
+  "upgrade_guardian_ward": {
+   "name": "Guardian Ward",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "guardian-ward",
+   "icon": "/img/items/upgrade_guardian_ward.webp"
+  },
+  "upgrade_headhunter": {
+   "name": "Headhunter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "headhunter",
+   "icon": "/img/items/upgrade_headhunter.webp"
+  },
+  "upgrade_headshot_booster2": {
+   "name": "Weakening Headshot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "weakening-headshot",
+   "icon": "/img/items/upgrade_headshot_booster2.webp"
+  },
+  "upgrade_health_nova": {
+   "name": "Healing Nova",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "healing-nova",
+   "icon": "/img/items/upgrade_health_nova.webp"
+  },
+  "upgrade_inhibitor": {
+   "name": "Inhibitor",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "inhibitor",
+   "icon": "/img/items/upgrade_inhibitor.webp"
+  },
+  "upgrade_long_range": {
+   "name": "Long Range",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "long-range",
+   "icon": "/img/items/upgrade_long_range.webp"
+  },
+  "upgrade_magic_carpet": {
+   "name": "Magic Carpet",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "magic-carpet",
+   "icon": "/img/items/upgrade_magic_carpet.webp"
+  },
+  "upgrade_melee_rebuttal": {
+   "name": "Rebuttal",
+   "group": "items",
+   "category": "vitality",
+   "tier": 1,
+   "slug": "rebuttal",
+   "icon": "/img/items/upgrade_melee_rebuttal.webp"
+  },
+  "upgrade_metal_skin": {
+   "name": "Metal Skin",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "metal-skin",
+   "icon": "/img/items/upgrade_metal_skin.webp"
+  },
+  "upgrade_quick_silver": {
+   "name": "Quicksilver Reload",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "quicksilver-reload",
+   "icon": "/img/items/upgrade_quick_silver.webp"
+  },
+  "upgrade_restorative_locket": {
+   "name": "Restorative Locket",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "restorative-locket",
+   "icon": "/img/items/upgrade_restorative_locket.webp"
+  },
+  "upgrade_return_fire": {
+   "name": "Return Fire",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "return-fire",
+   "icon": "/img/items/upgrade_return_fire.webp"
+  },
+  "upgrade_rupture": {
+   "name": "Decay",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "decay",
+   "icon": "/img/items/upgrade_rupture.webp"
+  },
+  "upgrade_sharpshooter": {
+   "name": "Sharpshooter",
+   "group": "items",
+   "category": "weapon",
+   "tier": 3,
+   "slug": "sharpshooter",
+   "icon": "/img/items/upgrade_sharpshooter.webp"
+  },
+  "upgrade_siphon_bullets": {
+   "name": "Siphon Bullets",
+   "group": "items",
+   "category": "vitality",
+   "tier": 4,
+   "slug": "siphon-bullets",
+   "icon": "/img/items/upgrade_siphon_bullets.webp"
+  },
+  "upgrade_spirit_burn": {
+   "name": "Spirit Burn",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "spirit-burn",
+   "icon": "/img/items/upgrade_spirit_burn.webp"
+  },
+  "upgrade_spirit_sap": {
+   "name": "Spirit Sap",
+   "group": "items",
+   "category": "spirit",
+   "tier": 2,
+   "slug": "spirit-sap",
+   "icon": "/img/items/upgrade_spirit_sap.webp"
+  },
+  "upgrade_targeted_silence": {
+   "name": "Silence Wave",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "silence-wave",
+   "icon": "/img/items/upgrade_targeted_silence.webp"
+  },
+  "upgrade_tech_damage_pulse": {
+   "name": "Torment Pulse",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "torment-pulse",
+   "icon": "/img/items/upgrade_tech_damage_pulse.webp"
+  },
+  "upgrade_trophy_collector": {
+   "name": "Trophy Collector",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "trophy-collector",
+   "icon": "/img/items/upgrade_trophy_collector.webp"
+  },
+  "upgrade_veil_walker": {
+   "name": "Veil Walker",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "veil-walker",
+   "icon": "/img/items/upgrade_veil_walker.webp"
+  },
+  "upgrade_weapon_backstabber": {
+   "name": "Backstabber",
+   "group": "items",
+   "category": "weapon",
+   "tier": 2,
+   "slug": "backstabber",
+   "icon": "/img/items/upgrade_weapon_backstabber.webp"
+  },
+  "upgrade_weapon_shielding": {
+   "name": "Weapon Shielding",
+   "group": "items",
+   "category": "vitality",
+   "tier": 2,
+   "slug": "weapon-shielding",
+   "icon": "/img/items/upgrade_weapon_shielding.webp"
+  },
+  "upgrade_withering_whip": {
+   "name": "Rusted Barrel",
+   "group": "items",
+   "category": "spirit",
+   "tier": 1,
+   "slug": "rusted-barrel",
+   "icon": "/img/items/upgrade_withering_whip.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_bookworm_knightbarrier": {
+   "name": "Defend and Fight!",
+   "hero": "hero_bookworm",
+   "slot": 2,
+   "icon": "/img/abilities/ability_bookworm_knightbarrier.webp"
+  },
+  "ability_doorman_bomb": {
+   "name": "Call Bell",
+   "hero": "hero_doorman",
+   "slot": 1,
+   "icon": "/img/abilities/ability_doorman_bomb.webp"
+  },
+  "ability_drifter_hunger": {
+   "name": "Bloodscent",
+   "hero": "hero_drifter",
+   "slot": 3,
+   "icon": "/img/abilities/ability_drifter_hunger.webp"
+  },
+  "ability_explosive_barrel": {
+   "name": "Powder Keg",
+   "hero": "hero_astro",
+   "slot": 1,
+   "icon": "/img/abilities/ability_explosive_barrel.webp"
+  },
+  "ability_flame_dash": {
+   "name": "Flame Dash",
+   "hero": "hero_inferno",
+   "slot": 2,
+   "icon": "/img/abilities/ability_flame_dash.webp"
+  },
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_ice_grenade": {
+   "name": "Frost Grenade",
+   "hero": "hero_kelvin",
+   "slot": 1,
+   "icon": "/img/abilities/ability_ice_grenade.webp"
+  },
+  "ability_immobilize_trap": {
+   "name": "Spirit Snare",
+   "hero": "hero_orion",
+   "slot": 3,
+   "icon": "/img/abilities/ability_immobilize_trap.webp"
+  },
+  "ability_magician_animalhexarea": {
+   "name": "Rabbit Hex",
+   "hero": "hero_magician",
+   "slot": 3,
+   "icon": "/img/abilities/ability_magician_animalhexarea.webp"
+  },
+  "ability_magician_cloneturret": {
+   "name": "Spectral Assistant",
+   "hero": "hero_magician",
+   "slot": 2,
+   "icon": "/img/abilities/ability_magician_cloneturret.webp"
+  },
+  "ability_magician_copyult": {
+   "name": "Audience Participation",
+   "hero": "hero_magician",
+   "slot": 4,
+   "icon": "/img/abilities/ability_magician_copyult.webp"
+  },
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  },
+  "ability_nano_catform": {
+   "name": "Ava",
+   "hero": "hero_nano",
+   "slot": 3,
+   "icon": "/img/abilities/ability_nano_catform.webp"
+  },
+  "ability_nano_clustergrenade": {
+   "name": "Gloom Bombs",
+   "hero": "hero_nano",
+   "slot": 1,
+   "icon": "/img/abilities/ability_nano_clustergrenade.webp"
+  },
+  "ability_nano_dash": {
+   "name": "Leaping Slash",
+   "hero": "hero_nano",
+   "slot": 2,
+   "icon": "/img/abilities/ability_nano_dash.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  },
+  "ability_power_surge": {
+   "name": "Power Surge",
+   "hero": "hero_gigawatt",
+   "slot": 3,
+   "icon": "/img/abilities/ability_power_surge.webp"
+  },
+  "ability_punkgoat_blasted": {
+   "name": "Blasted",
+   "hero": "hero_punkgoat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_punkgoat_blasted.webp"
+  },
+  "ability_punkgoat_goatflip": {
+   "name": "Rising Ram",
+   "hero": "hero_punkgoat",
+   "slot": 2,
+   "icon": "/img/abilities/ability_punkgoat_goatflip.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "ability_vampirebat_batswarm": {
+   "name": "Nox Nostra",
+   "hero": "hero_vampirebat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_vampirebat_batswarm.webp"
+  },
+  "ability_vampirebat_lovebites": {
+   "name": "Love Bites",
+   "hero": "hero_vampirebat",
+   "slot": 3,
+   "icon": "/img/abilities/ability_vampirebat_lovebites.webp"
+  },
+  "ability_vampirebat_steallife": {
+   "name": "Rake",
+   "hero": "hero_vampirebat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_vampirebat_steallife.webp"
+  },
+  "ability_viper_debuffdagger": {
+   "name": "Screwjab Dagger",
+   "hero": "hero_viper",
+   "slot": 1,
+   "icon": "/img/abilities/ability_viper_debuffdagger.webp"
+  },
+  "ability_viper_hookdagger": {
+   "name": "Hook Blade",
+   "icon": "/img/abilities/ability_viper_hookdagger.webp"
+  },
+  "ability_viper_petrifybola": {
+   "name": "Petrifying Bola",
+   "hero": "hero_viper",
+   "slot": 4,
+   "icon": "/img/abilities/ability_viper_petrifybola.webp"
+  },
+  "ability_viper_venom": {
+   "name": "Lethal Venom",
+   "hero": "hero_viper",
+   "slot": 2,
+   "icon": "/img/abilities/ability_viper_venom.webp"
+  },
+  "ability_warden_crowd_control": {
+   "name": "Alchemical Flask",
+   "hero": "hero_warden",
+   "slot": 1,
+   "icon": "/img/abilities/ability_warden_crowd_control.webp"
+  },
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_bebop_laser_beam": {
+   "name": "Hyper Beam",
+   "hero": "hero_bebop",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_bebop_laser_beam.webp"
+  },
+  "citadel_ability_hornet_chain": {
+   "name": "Stake",
+   "hero": "hero_hornet",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_hornet_chain.webp"
+  },
+  "citadel_ability_hornet_leap": {
+   "name": "Flight",
+   "hero": "hero_hornet",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_hornet_leap.webp"
+  },
+  "citadel_ability_hornet_sting": {
+   "name": "Crow Familiar",
+   "hero": "hero_hornet",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_hornet_sting.webp"
+  },
+  "citadel_ability_passive_beefy": {
+   "name": "Infernal Resilience",
+   "hero": "hero_atlas",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_passive_beefy.webp"
+  },
+  "citadel_ability_shiv_dagger": {
+   "name": "Serrated Knives",
+   "hero": "hero_shiv",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shiv_dagger.webp"
+  },
+  "citadel_ability_shiv_dash": {
+   "name": "Slice and Dice",
+   "hero": "hero_shiv",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_shiv_dash.webp"
+  },
+  "citadel_ability_shiv_defer_damage": {
+   "name": "Bloodletting",
+   "hero": "hero_shiv",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_shiv_defer_damage.webp"
+  },
+  "citadel_ability_storm_cloud": {
+   "name": "Storm Cloud",
+   "hero": "hero_gigawatt",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_storm_cloud.webp"
+  },
+  "citadel_ability_uppercut": {
+   "name": "Exploding Uppercut",
+   "hero": "hero_bebop",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_uppercut.webp"
+  },
+  "citadel_weapon_astro_set": {
+   "name": "Weapon",
+   "hero": "hero_astro",
+   "icon": "/img/abilities/citadel_weapon_astro_set.webp"
+  },
+  "citadel_weapon_drifter_set": {
+   "name": "Weapon",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/citadel_weapon_drifter_set.webp"
+  },
+  "citadel_weapon_viper_set": {
+   "name": "Weapon",
+   "hero": "hero_viper",
+   "icon": "/img/abilities/citadel_weapon_viper_set.webp"
+  },
+  "citadel_weapon_viscous_set_2": {
+   "name": "Weapon",
+   "hero": "hero_viscous",
+   "icon": "/img/abilities/citadel_weapon_viscous_set_2.webp"
+  },
+  "drifter_blood_blast": {
+   "name": "Rend",
+   "hero": "hero_drifter",
+   "slot": 1,
+   "icon": "/img/abilities/drifter_blood_blast.webp"
+  },
+  "mirage_fire_beetles": {
+   "name": "Fire Scarabs",
+   "hero": "hero_mirage",
+   "slot": 1,
+   "icon": "/img/abilities/mirage_fire_beetles.webp"
+  },
+  "synth_plasma_flux_trigger": {
+   "name": "synth_plasma_flux_trigger",
+   "icon": "/img/abilities/synth_plasma_flux_trigger.webp"
+  }
+ },
  "counts": {
-  "changes": 156,
-  "buffs": 71,
-  "nerfs": 47,
-  "added": 0,
-  "removed": 0,
+  "changes": 198,
+  "buffs": 72,
+  "nerfs": 49,
+  "added": 13,
+  "removed": 4,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 23,
-  "items": 36
+  "items": 38,
+  "values": 158,
+  "mechanic": 25,
+  "internal": 15,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "30a0270f10328ae19e9f4cd57c3860c455f9d77be4763e3dbf80a88000283435",
+  "generated": "2026-12-11T04:33:19Z",
+  "count": 27
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a1aa95ba9e130fb65254f2688bb7f2cff8001fe56ad72ab4c91073c73af36927",
+  "generated": "2026-12-11T04:33:30Z",
+  "headline": "Vyper, Mina, Bebop and Calico gain most; Seven, Viscous and Victor take the largest nerfs",
+  "summary": "This patch leans toward buffs for mobility, cooldown and scaling changes, with Vyper, Mina, Bebop and Calico seeing the largest gains. The heaviest nerfs fall on Seven, Viscous and Victor, whose core damage, uptime or aura values were cut.",
+  "game_wide": "No game-wide changes are listed this update, so the balance shifts are confined to individual heroes and items.",
+  "heroes": [
+   {
+    "id": "hero_atlas",
+    "hero": "Abrams",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Infernal Resilience damage regen rises from 12% to 13%, a small sustain gain for a durable frontliner."
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Hyper Beam cooldown drops 120s to 105s and Exploding Uppercut 21s to 19s, with more boon attack range and bullet damage."
+   },
+   {
+    "id": "hero_punkgoat",
+    "hero": "Billy",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Rising Ram cooldown falls 33s to 30s, Blasted damage amp rises 5% to 7%, and max health goes 730 to 740."
+   },
+   {
+    "id": "hero_nano",
+    "hero": "Calico",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Ava regen 25 to 35 and cooldown reduction improve, Gloom Bombs gain a third charge, and Return to Shadows drops 110s to 100s."
+   },
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Boon scaling trims: bullet damage 0.55 to 0.52 and health 41 to 39 per boon, plus Bloodscent amp 11% to 10%."
+   },
+   {
+    "id": "hero_orion",
+    "hero": "Grey Talon",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Bullet damage spirit scaling rises 0.07 to 0.08, a modest gain; the Spirit Snare value rework is not quantified in the data."
+   },
+   {
+    "id": "hero_astro",
+    "hero": "Holliday",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_inferno",
+    "hero": "Infernus",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Flame Dash damage per second drops 33 to 30, and at upgrade 2 from 37 to 35, lowering its burn pressure."
+   },
+   {
+    "id": "hero_kelvin",
+    "hero": "Kelvin",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Frost Grenade cooldown falls 22s to 20s, giving more frequent slow and control."
+   },
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Love Bites bonus damage rises 45 to 55, Nox Nostra cooldown drops 130s to 115s, and Rake heal scaling climbs 1 to 1.5."
+   },
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Fire Scarabs max HP steal per bullet at upgrade 3 rises from 60 to 70, a modest sustain increase."
+   },
+   {
+    "id": "hero_krill",
+    "hero": "Mo & Krill",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Combo cast range shrinks from 5m to 4.75m, making the engage slightly harder to set up."
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "buff",
+    "why": "Defend and Fight barrier spirit scaling rises from 1.395 to 1.6, a small durability boost for an ally-focused kit."
+   },
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Bullet damage per boon drops 0.275 to 0.27, a minor reduction in late-game gun scaling."
+   },
+   {
+    "id": "hero_gigawatt",
+    "hero": "Seven",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Headshot damage taken rises 0.65 to 0.75, and Power Surge, Storm Cloud and move speed all decrease, weakening his core kit."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Bloodletting cooldown falls 25s to 20s, Serrated Knives damage 37 to 40, and upgrade 3 bleed rises 6.5 to 7 per knife."
+   },
+   {
+    "id": "hero_magician",
+    "hero": "Sinclair",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Audience Participation cooldown drops 100s to 85s with a longer copy window, and Spectral Assistant scaling rises 0.279 to 0.36."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "mixed",
+    "why": "Call Bell explosion damage falls 70 to 60, though spirit scaling rises 1.4 to 1.5, leaving a net reduction in burst."
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Aura of Suffering cooldown rises from 1s to 2.5s and radius shrinks 9m to 8m, plus health per boon drops 45 to 41."
+   },
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "mixed",
+    "why": "Stake tether length rises 6m to 9m and move speed 30% to 40%, outweighing the Crow debuff drop from 6s to 4s."
+   },
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "mixed",
+    "why": "Weapon bullet damage falls 63 to 48, a 24% cut to his main damage; the alt fire boon gain only partly offsets it."
+   },
+   {
+    "id": "hero_viper",
+    "hero": "Vyper",
+    "verdict": "buff",
+    "size": "large",
+    "rules": "buff",
+    "why": "Lethal Venom cooldown 26s to 20s, Petrifying Bola 110s to 90s with radius 6m to 8m, and Screwjab scaling 0.744 to 1."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "nerf",
+    "why": "Sprint speed drops 2.5 to 2 and Last Stand DPS scaling 1.6 to 1.45, reducing mobility and late-fight damage."
+   }
+  ],
+  "tokens": {
+   "input": 7555,
+   "output": 4677
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_atlas",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_kelvin",
+   "hero_nano",
+   "hero_orion",
+   "hero_punkgoat",
+   "hero_vampirebat",
+   "hero_viper"
+  ],
+  "nerfed": [
+   "hero_chrono",
+   "hero_drifter",
+   "hero_frank",
+   "hero_gigawatt",
+   "hero_inferno",
+   "hero_krill",
+   "hero_warden"
+  ],
+  "adjusted": [
+   "hero_astro",
+   "hero_doorman",
+   "hero_hornet",
+   "hero_magician",
+   "hero_mirage",
+   "hero_shiv",
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"abrams-infernal-resilience-regenincomingdamagepercent","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_passive_beefy","section_name":"Infernal Resilience","stat":"prop:RegenIncomingDamagePercent","label":"Damage Regenerated","kind":"changed","old":12,"new":13,"unit":"%","direction":"buff","notes":"no_notes","text":"Abrams, Infernal Resilience: Damage Regenerated 12% to 13%"},
- {"id":"bebop-modifier-value-bonus-attack-range","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BONUS_ATTACK_RANGE","label":"Bonus attack range per boon","kind":"changed","old":48,"new":59,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Bonus attack range per boon 48 to 59"},
- {"id":"bebop-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.13,"new":0.14,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Bullet damage per boon 0.13 to 0.14"},
- {"id":"bebop-hyper-beam-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":120,"new":105,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Hyper Beam: Cooldown 120s to 105s"},
- {"id":"bebop-exploding-uppercut-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":21,"new":19,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Exploding Uppercut: Cooldown 21s to 19s"},
- {"id":"bebop-exploding-uppercut-1-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"kind":"changed","old":-10.5,"new":-11,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Exploding Uppercut: Cooldown (upgrade 1) -10.5s to -11s"},
- {"id":"billy-blasted-2-bulletdamageamp","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"upgrade:2:BulletDamageAmp","label":"Bullet damage amp","tier":2,"kind":"changed","old":5,"new":7,"unit":"%","direction":"buff","notes":"no_notes","text":"Billy, Blasted: Bullet damage amp (upgrade 2) 5% to 7%"},
- {"id":"billy-rising-ram-abilitycooldown","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":33,"new":30,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Rising Ram: Cooldown 33s to 30s"},
- {"id":"billy-emaxhealth","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","old":730,"new":740,"unit":"","direction":"buff","notes":"no_notes","text":"Billy: Max health 730 to 740"},
- {"id":"calico-ava-3-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"kind":"changed","old":-15,"new":-20,"unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Ava: Cooldown (upgrade 3) -15s to -20s"},
- {"id":"calico-ava-3-healthregen","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:3:HealthRegen","label":"Health Regen","tier":3,"kind":"changed","old":25,"new":35,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Ava: Health Regen (upgrade 3) 25 to 35"},
- {"id":"calico-gloom-bombs-3-grenadecount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:3:GrenadeCount","label":"Bomb Count","tier":3,"kind":"changed","old":2,"new":3,"unit":"","notes":"no_notes","text":"Calico, Gloom Bombs: Bomb Count (upgrade 3) 2 to 3"},
- {"id":"calico-leaping-slash-impactdamage-elightmeleedamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"scale:ImpactDamage:ELightMeleeDamage","label":"Damage scaling with e light melee damage","kind":"changed","old":1.3,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Damage scaling with e light melee damage 1.3 to 1.5"},
- {"id":"calico-leaping-slash-healamount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"scale:HealAmount","label":"Heal Amount spirit scaling","kind":"changed","old":1.209,"new":1.4,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Heal Amount spirit scaling 1.209 to 1.4"},
- {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":110,"new":100,"unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 110s to 100s"},
- {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"kind":"changed","old":11,"new":10,"unit":"%","direction":"nerf","notes":"no_notes","text":"Drifter, Bloodscent: Amplified Damage (upgrade 3) 11% to 10%"},
- {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.55,"new":0.52,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.55 to 0.52"},
- {"id":"drifter-modifier-value-base-health-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":41,"new":39,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Health per boon 41 to 39"},
- {"id":"drifter-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":945,"new":866,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Falloff start range 945 to 866"},
- {"id":"drifter-rend-airspeedmax","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"prop:AirSpeedMax","label":"Air speed max","kind":"changed","new":70,"unit":"","notes":"no_notes","text":"Drifter, Rend: Air speed max none to 70"},
- {"id":"drifter-rend-fallspeedmax","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"prop:FallSpeedMax","label":"Fall speed max","kind":"changed","new":1,"unit":"","notes":"no_notes","text":"Drifter, Rend: Fall speed max none to 1"},
- {"id":"grey-talon-spirit-snare-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"prop:TetherDuration","label":"Tether Duration","kind":"changed","old":2,"new":2.25,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare: Tether Duration 2s to 2.25s"},
- {"id":"grey-talon-spirit-snare-2-bulletarmorreduction","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:BulletArmorReduction","label":"Bullet Resist","tier":2,"kind":"changed","new":-15,"unit":"%","notes":"no_notes","text":"Grey Talon, Spirit Snare: Bullet Resist (upgrade 2) none to -15%"},
- {"id":"grey-talon-spirit-snare-2-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"kind":"changed","new":10,"unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare: Debuff Duration (upgrade 2) none to 10s"},
- {"id":"grey-talon-spirit-snare-2-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:TetherDuration","label":"Tether Duration","tier":2,"kind":"changed","old":0.75,"unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare: Tether Duration (upgrade 2) 0.75s to none"},
- {"id":"grey-talon-spirit-snare-3-bulletvulnerbility","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:BulletVulnerbility","label":"Bullet Damage Amp","tier":3,"kind":"changed","old":30,"unit":"%","notes":"no_notes","text":"Grey Talon, Spirit Snare: Bullet Damage Amp (upgrade 3) 30% to none"},
- {"id":"grey-talon-spirit-snare-3-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"kind":"changed","old":10,"unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare: Debuff Duration (upgrade 3) 10s to none"},
- {"id":"grey-talon-spirit-snare-3-radius","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:Radius","label":"Radius","tier":3,"kind":"changed","new":1.5,"unit":"m","notes":"no_notes","text":"Grey Talon, Spirit Snare: Radius (upgrade 3) none to 1.5m"},
- {"id":"grey-talon-spirit-snare-3-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:TetherDuration","label":"Tether Duration","tier":3,"kind":"changed","new":1,"unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare: Tether Duration (upgrade 3) none to 1s"},
- {"id":"grey-talon-ebulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EBulletDamage","label":"E bullet damage spirit scaling","kind":"changed","old":0.07,"new":0.08,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon: E bullet damage spirit scaling 0.07 to 0.08"},
- {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelDamage","label":"Explosion Damage","kind":"changed","old":90,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage 90 to 80"},
- {"id":"holliday-powder-keg-barreldamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.395,"new":1.6,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.395 to 1.6"},
- {"id":"holliday-powder-keg-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TossDuration","label":"Toss duration","kind":"changed","old":1,"new":0.4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Toss duration 1s to 0.4s"},
- {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"kind":"changed","old":75,"new":65,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage (upgrade 2) 75 to 65"},
- {"id":"holliday-powder-keg-3-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"kind":"changed","old":3,"new":2,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Charges (upgrade 3) 3 to 2"},
- {"id":"holliday-powder-keg-3-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossDuration","label":"Toss duration","tier":3,"kind":"changed","new":0.4,"unit":"s","notes":"no_notes","text":"Holliday, Powder Keg: Toss duration (upgrade 3) none to 0.4s"},
- {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.08,"new":1.23,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.08 to 1.23"},
- {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","old":26,"new":22,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 26 to 22"},
- {"id":"infernus-flame-dash-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","old":33,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash: Damage Per Second 33 to 30"},
- {"id":"infernus-flame-dash-2-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:2:DPS","label":"Damage Per Second","tier":2,"kind":"changed","old":37,"new":35,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash: Damage Per Second (upgrade 2) 37 to 35"},
- {"id":"kelvin-frost-grenade-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":22,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Kelvin, Frost Grenade: Cooldown 22s to 20s"},
- {"id":"mina-nox-nostra-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":130,"new":115,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Nox Nostra: Cooldown 130s to 115s"},
- {"id":"mina-love-bites-bonusdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:BonusDamage","label":"Bonus Damage","kind":"changed","old":45,"new":55,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Bonus Damage 45 to 55"},
- {"id":"mina-love-bites-bonusdamage-2","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"scale:BonusDamage","label":"Bonus Damage spirit scaling","kind":"changed","old":1.5,"new":1.7,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Bonus Damage spirit scaling 1.5 to 1.7"},
- {"id":"mina-love-bites-builduppershot","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","old":16,"new":18.4,"unit":"","notes":"no_notes","text":"Mina, Love Bites: Build up per shot 16 to 18.4"},
- {"id":"mina-rake-rakehealperkill","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"scale:RakeHealPerKill","label":"Rake heal per kill spirit scaling","kind":"changed","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Rake: Rake heal per kill spirit scaling 1 to 1.5"},
- {"id":"mirage-fire-scarabs-3-healthsteal","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:HealthSteal","label":"Max HP Steal Per Bullet","tier":3,"kind":"changed","old":60,"new":70,"unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs: Max HP Steal Per Bullet (upgrade 3) 60 to 70"},
- {"id":"mo-krill-combo-abilitycastrange","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":5,"new":4.75,"unit":"m","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Combo: Cast Range 5m to 4.75m"},
- {"id":"paige-defend-and-fight-combatbarrier","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Defend and Fight!","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","old":1.395,"new":1.6,"unit":"","direction":"buff","notes":"no_notes","text":"Paige, Defend and Fight!: Barrier spirit scaling 1.395 to 1.6"},
- {"id":"paradox-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":0.275,"new":0.27,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox: Bullet damage per boon 0.275 to 0.27"},
- {"id":"seven-power-surge-3-bonusperchain-eaddtoscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:BonusPerChain:EAddToScale","label":"Damage on Jump spirit scaling","tier":3,"kind":"changed","old":0.341228,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge: Damage on Jump spirit scaling (upgrade 3) 0.3412 to 0.3"},
- {"id":"seven-power-surge-3-damageperchain-eaddtoscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:DamagePerChain:EAddToScale","label":"Shock Damage spirit scaling","tier":3,"kind":"changed","old":0.341228,"new":0.3,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge: Shock Damage spirit scaling (upgrade 3) 0.3412 to 0.3"},
- {"id":"seven-ecritdamagereceivedscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ECritDamageReceivedScale","label":"Headshot damage taken","kind":"changed","old":0.65,"new":0.75,"unit":"x","notes":"no_notes","text":"Seven: Headshot damage taken 0.65x to 0.75x"},
- {"id":"seven-emaxmovespeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":6.9,"new":6.8,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Seven: Move speed 6.9m/s to 6.8m/s"},
- {"id":"seven-storm-cloud-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","old":0.65,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Damage Per Second spirit scaling 0.65 to 0.6"},
- {"id":"seven-storm-cloud-initialradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:InitialRadius","label":"Initial Radius","kind":"changed","old":12,"new":10,"unit":"m","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Initial Radius 12m to 10m"},
- {"id":"shiv-serrated-knives-3-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack","label":"Bleed DPS Per Knife","tier":3,"kind":"changed","old":6.5,"new":7,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Serrated Knives: Bleed DPS Per Knife (upgrade 3) 6.5 to 7"},
- {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Damage","tier":3,"kind":"changed","old":37,"new":40,"unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Serrated Knives: Damage (upgrade 3) 37 to 40"},
- {"id":"shiv-slice-and-dice-3-maxcooldownreductionsfromhits","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:3:MaxCooldownReductionsFromHits","label":"Max cooldown reductions from hits","tier":3,"kind":"changed","old":6,"new":8,"unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice: Max cooldown reductions from hits (upgrade 3) 6 to 8"},
- {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":25,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 25s to 20s"},
- {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","old":25,"new":30,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 25% to 30%"},
- {"id":"shiv-bloodletting-3-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:3:DeferClearPct","label":"Deferred Damage Cleared","tier":3,"kind":"changed","old":35,"new":45,"unit":"%","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting: Deferred Damage Cleared (upgrade 3) 35% to 45%"},
- {"id":"sinclair-rabbit-hex-3-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:DamageAmpPercentage","label":"Damage Amp","tier":3,"kind":"changed","old":5,"new":7,"unit":"%","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex: Damage Amp (upgrade 3) 5% to 7%"},
- {"id":"sinclair-spectral-assistant-damage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:Damage","label":"Damage","kind":"changed","old":18,"new":15,"unit":"","direction":"nerf","notes":"no_notes","text":"Sinclair, Spectral Assistant: Damage 18 to 15"},
- {"id":"sinclair-spectral-assistant-damage-2","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.279,"new":0.36,"unit":"","direction":"buff","notes":"no_notes","text":"Sinclair, Spectral Assistant: Damage spirit scaling 0.279 to 0.36"},
- {"id":"sinclair-spectral-assistant-3-bonusfirerate","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"kind":"changed","old":45,"new":60,"unit":"%","direction":"buff","notes":"no_notes","text":"Sinclair, Spectral Assistant: Fire Rate (upgrade 3) 45% to 60%"},
- {"id":"sinclair-audience-participation-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":100,"new":85,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Audience Participation: Cooldown 100s to 85s"},
- {"id":"sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","old":10,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Audience Participation: Copy Duration 10s to 12s"},
- {"id":"sinclair-vexing-bolt-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Radius","label":"Radius","kind":"changed","old":3.5,"new":3.25,"unit":"m","direction":"nerf","notes":"no_notes","text":"Sinclair, Vexing Bolt: Radius 3.5m to 3.25m"},
- {"id":"the-doorman-call-bell-explosiondamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:ExplosionDamage","label":"Explosion Damage","kind":"changed","old":70,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Call Bell: Explosion Damage 70 to 60"},
- {"id":"the-doorman-call-bell-explosiondamage-2","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"scale:ExplosionDamage","label":"Explosion Damage spirit scaling","kind":"changed","old":1.4,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Explosion Damage spirit scaling 1.4 to 1.5"},
- {"id":"victor-aura-of-suffering-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":1,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Cooldown 1s to 2.5s"},
- {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","old":9,"new":8,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 9m to 8m"},
- {"id":"victor-modifier-value-base-health-from-level","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","old":45,"new":41,"unit":"","direction":"nerf","notes":"no_notes","text":"Victor: Health per boon 45 to 41"},
- {"id":"vindicta-stake-slowpercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","old":30,"new":40,"unit":"%","direction":"buff","notes":"no_notes","text":"Vindicta, Stake: Move Speed 30% to 40%"},
- {"id":"vindicta-stake-chainduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:ChainDuration","label":"Tether Duration","kind":"changed","old":2,"new":1.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Stake: Tether Duration 2s to 1.75s"},
- {"id":"vindicta-stake-chainlength","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:ChainLength","label":"Tether Length","kind":"changed","old":6,"new":9,"unit":"m","notes":"no_notes","text":"Vindicta, Stake: Tether Length 6m to 9m"},
- {"id":"vindicta-stake-3-chainlength","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"upgrade:3:ChainLength","label":"Tether Length","tier":3,"kind":"changed","new":1,"unit":"m","notes":"no_notes","text":"Vindicta, Stake: Tether Length (upgrade 3) none to 1m"},
- {"id":"vindicta-flight-abilityduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":12,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Duration 12s to 13s"},
- {"id":"vindicta-flight-magicdamageperbullet","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"prop:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","kind":"changed","old":9,"new":10,"unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Spirit Damage Per Bullet 9 to 10"},
- {"id":"vindicta-flight-2-abilityduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"kind":"changed","old":6,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Duration (upgrade 2) 6s to 7s"},
- {"id":"vindicta-flight-3-magicdamageperbullet","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"upgrade:3:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","tier":3,"kind":"changed","old":11,"new":14,"unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Spirit Damage Per Bullet (upgrade 3) 11 to 14"},
- {"id":"vindicta-crow-familiar-dothealthpercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","old":2.1,"new":2.7,"unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Crow Familiar: Bleed Damage 2.1 to 2.7"},
- {"id":"vindicta-crow-familiar-debuffduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":6,"new":4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Debuff Duration 6s to 4s"},
- {"id":"vindicta-crow-familiar-debuffduration-2","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"scale:DebuffDuration","label":"Debuff Duration spirit scaling","kind":"changed","old":0.02232,"new":0.013,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Debuff Duration spirit scaling 0.0223 to 0.013"},
- {"id":"vindicta-crow-familiar-2-abilitycooldown","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"kind":"changed","old":-16,"new":-12,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Cooldown (upgrade 2) -16s to -12s"},
- {"id":"viscous-modifier-value-base-bullet-damage-from-level-alt-fire","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL_ALT_FIRE","label":"Alt fire damage per boon","kind":"changed","old":0,"new":1.25,"unit":"","direction":"buff","notes":"no_notes","text":"Viscous: Alt fire damage per boon 0 to 1.25"},
- {"id":"vyper-screwjab-dagger-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":10,"new":9,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Screwjab Dagger: Cooldown 10s to 9s"},
- {"id":"vyper-screwjab-dagger-damage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","old":0.744,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Vyper, Screwjab Dagger: Damage spirit scaling 0.744 to 1"},
- {"id":"vyper-screwjab-dagger-3-slowduration","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"upgrade:3:SlowDuration","label":"Slow Duration","tier":3,"kind":"changed","old":"1s","new":"2s","unit":"s","notes":"no_notes","text":"Vyper, Screwjab Dagger: Slow Duration (upgrade 3) 1ss to 2ss"},
- {"id":"vyper-petrifying-bola-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":110,"new":90,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown 110s to 90s"},
- {"id":"vyper-petrifying-bola-radius","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:Radius","label":"Radius","kind":"changed","old":6,"new":8,"unit":"m","direction":"buff","notes":"no_notes","text":"Vyper, Petrifying Bola: Radius 6m to 8m"},
- {"id":"vyper-lethal-venom-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":26,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Lethal Venom: Cooldown 26s to 20s"},
- {"id":"vyper-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","old":500,"new":590,"unit":"","notes":"no_notes","text":"Vyper, Weapon: Falloff start range 500 to 590"},
- {"id":"warden-alchemical-flask-2-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:Damage","label":"Damage","tier":2,"kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Alchemical Flask: Damage (upgrade 2) 45 to 40"},
- {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","old":1.6,"new":1.45,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 1.6 to 1.45"},
- {"id":"warden-esprintspeed","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","old":2.5,"new":2,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Warden: Sprint speed 2.5m/s to 2m/s"},
- {"id":"backstabber-abilitycooldown","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":4,"new":5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Backstabber: Cooldown 4s to 5s"},
- {"id":"backstabber-dps","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DPS","label":"Damage Per Second","kind":"changed","old":20,"new":17,"unit":"","direction":"nerf","notes":"no_notes","text":"Backstabber: Damage Per Second 20 to 17"},
- {"id":"blood-tribute-bonusmovespeed","group":"items","entity":"upgrade_blood_tribute","entity_name":"Blood Tribute","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","old":2,"new":2.25,"unit":"","direction":"buff","notes":"no_notes","text":"Blood Tribute: Move Speed 2 to 2.25"},
- {"id":"blood-tribute-techresist","group":"items","entity":"upgrade_blood_tribute","entity_name":"Blood Tribute","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":8,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Blood Tribute: Spirit Resist 8% to 10%"},
- {"id":"bullet-resist-shredder-bulletresist","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","new":7,"unit":"%","notes":"no_notes","text":"Bullet Resist Shredder: Bullet Resist none to 7%"},
- {"id":"bullet-resist-shredder-meleeresistpercent","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:MeleeResistPercent","label":"Melee Resist","kind":"changed","old":20,"unit":"%","notes":"no_notes","text":"Bullet Resist Shredder: Melee Resist 20% to none"},
- {"id":"capacitor-m-flbulletspeed","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","old":3500,"new":4200,"unit":"","direction":"buff","notes":"no_notes","text":"Capacitor: Bullet speed 3500 to 4200"},
- {"id":"capacitor-bonusperchain","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusPerChain","label":"Damage on Jump","kind":"changed","old":40,"new":50,"unit":"","direction":"buff","notes":"no_notes","text":"Capacitor: Damage on Jump 40 to 50"},
- {"id":"capacitor-bonusfirerate","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","new":8,"unit":"%","notes":"no_notes","text":"Capacitor: Fire Rate none to 8%"},
- {"id":"cheat-death-abilitycooldown","group":"items","entity":"upgrade_cheat_death","entity_name":"Cheat Death","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":100,"new":90,"unit":"s","direction":"buff","notes":"no_notes","text":"Cheat Death: Cooldown 100s to 90s"},
- {"id":"cold-front-damage","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:Damage","label":"Damage","kind":"changed","old":125,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Cold Front: Damage 125 to 100"},
- {"id":"counterspell-spellparryduration","group":"items","entity":"upgrade_counterspell","entity_name":"Counterspell","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:SpellParryDuration","label":"Spell Parry Duration","kind":"changed","old":1,"new":0.9,"unit":"s","direction":"nerf","notes":"no_notes","text":"Counterspell: Spell Parry Duration 1s to 0.9s"},
- {"id":"crippling-headshot-debuffduration","group":"items","entity":"upgrade_banshee_slugs","entity_name":"Crippling Headshot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":8,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Crippling Headshot: Debuff Duration 8s to 12s"},
- {"id":"decay-dothealthpercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DotHealthPercent","label":"Bleed Damage spirit scaling","kind":"changed","old":0.0038,"new":0.0055,"unit":"","direction":"buff","notes":"no_notes","text":"Decay: Bleed Damage spirit scaling 0.0038 to 0.0055"},
- {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":36,"new":32,"unit":"s","direction":"buff","notes":"no_notes","text":"Decay: Cooldown 36s to 32s"},
- {"id":"divine-barrier-abilitycastrange","group":"items","entity":"upgrade_divine_barrier","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":35,"new":40,"unit":"m","direction":"buff","notes":"no_notes","text":"Divine Barrier: Cast Range 35m to 40m"},
- {"id":"escalating-exposure-techresist","group":"items","entity":"upgrade_escalating_exposure","entity_name":"Escalating Exposure","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","old":20,"new":17,"unit":"%","direction":"nerf","notes":"no_notes","text":"Escalating Exposure: Spirit Resist 20% to 17%"},
- {"id":"guardian-ward-abilitycastrange","group":"items","entity":"upgrade_guardian_ward","entity_name":"Guardian Ward","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":35,"new":40,"unit":"m","direction":"buff","notes":"no_notes","text":"Guardian Ward: Cast Range 35m to 40m"},
- {"id":"headhunter-headshotbonusdamage-elevelupboons","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HeadShotBonusDamage:ELevelUpBoons","label":"Head Shot Bonus Damage scaling with e level up boons","kind":"changed","old":3,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage scaling with e level up boons 3 to 4"},
- {"id":"healing-nova-techrangemultiplier","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechRangeMultiplier","label":"Ability Range","kind":"changed","new":6,"unit":"%","notes":"no_notes","text":"Healing Nova: Ability Range none to 6%"},
- {"id":"healing-nova-techradiusmultiplier","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechRadiusMultiplier","label":"Radius","kind":"changed","new":6,"unit":"%","notes":"no_notes","text":"Healing Nova: Radius none to 6%"},
- {"id":"healing-nova-totalhealthregen-elevelupboons","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:TotalHealthRegen:ELevelUpBoons","label":"Total HP Regen scaling with e level up boons","kind":"changed","old":4.4,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Healing Nova: Total HP Regen scaling with e level up boons 4.4 to 6"},
- {"id":"inhibitor-debuffduration","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":4,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Inhibitor: Debuff Duration 4s to 5s"},
- {"id":"inhibitor-healampreceivepenaltypercent","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","old":-30,"new":-35,"unit":"%","notes":"no_notes","text":"Inhibitor: Healing Reduction -30% to -35%"},
- {"id":"inhibitor-healampregenpenaltypercent","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","old":-30,"new":-35,"unit":"%","notes":"no_notes","text":"Inhibitor: Healing Reduction -30% to -35%"},
- {"id":"long-range-bonusattackrangepercent","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusAttackRangePercent","label":"Weapon Fall-off Range","kind":"changed","new":4,"unit":"%","notes":"no_notes","text":"Long Range: Weapon Fall-off Range none to 4%"},
- {"id":"magic-carpet-flymovespeed","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:FlyMoveSpeed","label":"Fly move speed","kind":"changed","old":6,"new":7,"unit":"","direction":"buff","notes":"no_notes","text":"Magic Carpet: Fly move speed 6 to 7"},
- {"id":"metal-skin-abilityduration","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":4,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Metal Skin: Duration 4s to 5s"},
- {"id":"quicksilver-reload-damage","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:Damage","label":"Damage","kind":"changed","old":60,"new":55,"unit":"","direction":"nerf","notes":"no_notes","text":"Quicksilver Reload: Damage 60 to 55"},
- {"id":"rebuttal-bonusdamagepercent","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","new":30,"unit":"%","notes":"no_notes","text":"Rebuttal: Bonus Damage none to 30%"},
- {"id":"rebuttal-buffmeleedamageboost","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BuffMeleeDamageBoost","label":"Melee Damage","kind":"changed","old":50,"unit":"%","notes":"no_notes","text":"Rebuttal: Melee Damage 50% to none"},
- {"id":"restorative-locket-healperstack-elevelupboons","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"scale:HealPerStack:ELevelUpBoons","label":"Heal Per Stack scaling with e level up boons","kind":"changed","new":0.3,"unit":"","notes":"no_notes","text":"Restorative Locket: Heal Per Stack scaling with e level up boons none to 0.3"},
- {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"scale:HealPerStack","label":"Heal Per Stack spirit scaling","kind":"changed","old":0.17,"unit":"","notes":"no_notes","text":"Restorative Locket: Heal Per Stack spirit scaling 0.17 to none"},
- {"id":"return-fire-bulletresist","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","old":6,"new":8,"unit":"%","direction":"buff","notes":"no_notes","text":"Return Fire: Bullet Resist 6% to 8%"},
- {"id":"rusted-barrel-bulletarmorreduction","group":"items","entity":"upgrade_withering_whip","entity_name":"Rusted Barrel","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","old":-5,"new":-6,"unit":"%","direction":"nerf","notes":"no_notes","text":"Rusted Barrel: Bullet Resist -5% to -6%"},
- {"id":"rusted-barrel-abilitycastrange","group":"items","entity":"upgrade_withering_whip","entity_name":"Rusted Barrel","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","old":23,"new":28,"unit":"m","direction":"buff","notes":"no_notes","text":"Rusted Barrel: Cast Range 23m to 28m"},
- {"id":"shadow-weave-invismovespeedmod","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:InvisMoveSpeedMod","label":"Invis Sprint Speed","kind":"changed","old":2,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Shadow Weave: Invis Sprint Speed 2 to 5"},
- {"id":"sharpshooter-bonussprintspeed","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Sharpshooter: Sprint Speed 1 to 1.5"},
- {"id":"silence-wave-abilityduration","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","old":3.75,"new":3.25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silence Wave: Duration 3.75s to 3.25s"},
- {"id":"silence-wave-growthpermeter","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:GrowthPerMeter","label":"Growth per meter","kind":"changed","old":0.135,"new":0.15,"unit":"","notes":"no_notes","text":"Silence Wave: Growth per meter 0.135 to 0.15"},
- {"id":"silence-wave-initialwidth","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:InitialWidth","label":"Initial width","kind":"changed","old":4.5,"new":5,"unit":"","notes":"no_notes","text":"Silence Wave: Initial width 4.5 to 5"},
- {"id":"silence-wave-techpowerreduction","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechPowerReduction","label":"Spirit Power","kind":"changed","old":-18,"new":-24,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Wave: Spirit Power -18 to -24"},
- {"id":"siphon-bullets-healthsteal","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","old":55,"new":35,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet 55 to 35"},
- {"id":"siphon-bullets-healthsteal-elevelupboons","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"scale:HealthSteal:ELevelUpBoons","label":"Max HP Steal Per Bullet scaling with e level up boons","kind":"changed","new":0.8,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet scaling with e level up boons none to 0.8"},
- {"id":"siphon-bullets-stealduration","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:StealDuration","label":"Steal Duration","kind":"changed","old":20,"new":17,"unit":"s","direction":"nerf","notes":"no_notes","text":"Siphon Bullets: Steal Duration 20s to 17s"},
- {"id":"spellslinger-buffduration","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BuffDuration","label":"Buff Duration","kind":"changed","old":14,"new":18,"unit":"s","direction":"buff","notes":"no_notes","text":"Spellslinger: Buff Duration 14s to 18s"},
- {"id":"spirit-burn-techrangemultiplier","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechRangeMultiplier","label":"Ability Range","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Ability Range 10% to 8%"},
- {"id":"spirit-burn-explosiondamage","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:ExplosionDamage","label":"Explosion Damage","kind":"changed","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Explosion Damage 120 to 110"},
- {"id":"spirit-burn-techradiusmultiplier","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechRadiusMultiplier","label":"Radius","kind":"changed","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Radius 10% to 8%"},
- {"id":"spirit-sap-techpowerreduction","group":"items","entity":"upgrade_spirit_sap","entity_name":"Spirit Sap","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:TechPowerReduction","label":"Spirit Power","kind":"changed","old":-18,"new":-24,"unit":"","direction":"nerf","notes":"no_notes","text":"Spirit Sap: Spirit Power -18 to -24"},
- {"id":"tesla-bullets-bonusperchain","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusPerChain","label":"Damage on Jump","kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Tesla Bullets: Damage on Jump 45 to 40"},
- {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":1.5,"new":1.4,"unit":"s","direction":"buff","notes":"no_notes","text":"Torment Pulse: Cooldown 1.5s to 1.4s"},
- {"id":"trophy-collector-outofcombathealthregen","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","old":3.5,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Trophy Collector: Out of Combat Regen 3.5 to 4"},
- {"id":"trophy-collector-stackinggoldperminute","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:StackingGoldPerMinute","label":"Souls per Minute","kind":"changed","old":23,"new":25,"unit":"","notes":"no_notes","text":"Trophy Collector: Souls per Minute 23 to 25"},
- {"id":"veil-walker-healonveil-elevelupboons","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:HealOnVeil:ELevelUpBoons","label":"Heal on veil scaling with e level up boons","kind":"changed","old":3,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Heal on veil scaling with e level up boons 3 to 4"},
- {"id":"veil-walker-invisduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:InvisDuration","label":"Invisibility Duration","kind":"changed","old":6,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Veil Walker: Invisibility Duration 6s to 7s"},
- {"id":"weakening-headshot-bulletresistreduction","group":"items","entity":"upgrade_headshot_booster2","entity_name":"Weakening Headshot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BulletResistReduction","label":"Bullet Resist","kind":"changed","old":-12,"new":-13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Weakening Headshot: Bullet Resist -12% to -13%"},
- {"id":"weakening-headshot-debuffduration","group":"items","entity":"upgrade_headshot_booster2","entity_name":"Weakening Headshot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","old":10,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Weakening Headshot: Debuff Duration 10s to 12s"},
- {"id":"weapon-shielding-damagethreshold","group":"items","entity":"upgrade_weapon_shielding","entity_name":"Weapon Shielding","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:DamageThreshold","label":"Damage Threshold","kind":"changed","old":200,"new":175,"unit":"","notes":"no_notes","text":"Weapon Shielding: Damage Threshold 200 to 175"}
+ {"id":"abrams-infernal-resilience-regenincomingdamagepercent","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"citadel_ability_passive_beefy","section_name":"Infernal Resilience","stat":"prop:RegenIncomingDamagePercent","label":"Damage Regenerated","kind":"changed","layer":"value","old":12,"new":13,"unit":"%","direction":"buff","notes":"no_notes","text":"Abrams, Infernal Resilience: Damage Regenerated 12% to 13%"},
+ {"id":"bebop-modifier-value-bonus-attack-range","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BONUS_ATTACK_RANGE","label":"Bonus attack range per boon","raw_label":true,"kind":"changed","layer":"value","old":48,"new":59,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Bonus attack range per boon 48 to 59","ai_label":"Bebop bonus attack range per boon"},
+ {"id":"bebop-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.13,"new":0.14,"unit":"","direction":"buff","notes":"no_notes","text":"Bebop: Bullet damage per boon 0.13 to 0.14"},
+ {"id":"bebop-hyper-beam-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_bebop_laser_beam","section_name":"Hyper Beam","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":120,"new":105,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Hyper Beam: Cooldown 120s to 105s"},
+ {"id":"bebop-exploding-uppercut-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":21,"new":19,"unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Exploding Uppercut: Cooldown 21s to 19s"},
+ {"id":"bebop-exploding-uppercut-1-abilitycooldown","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_uppercut","section_name":"Exploding Uppercut","stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10.5,"new":-11,"old_display":"-10.5s","new_display":"-11s","unit":"s","direction":"buff","notes":"no_notes","text":"Bebop, Exploding Uppercut T1 upgrade: -10.5s Cooldown to -11s Cooldown"},
+ {"id":"billy-blasted-2-bulletdamageamp","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_blasted","section_name":"Blasted","stat":"upgrade:2:BulletDamageAmp","label":"Bullet damage amp","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":7,"old_display":"+5%","new_display":"+7%","unit":"%","direction":"buff","notes":"no_notes","text":"Billy, Blasted T2 upgrade: +5% Bullet damage amp to +7% Bullet damage amp"},
+ {"id":"billy-rising-ram-abilitycooldown","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"ability_punkgoat_goatflip","section_name":"Rising Ram","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":33,"new":30,"unit":"s","direction":"buff","notes":"no_notes","text":"Billy, Rising Ram: Cooldown 33s to 30s"},
+ {"id":"billy-emaxhealth","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"stat:EMaxHealth","label":"Max health","kind":"changed","layer":"value","old":730,"new":740,"unit":"","direction":"buff","notes":"no_notes","text":"Billy: Max health 730 to 740"},
+ {"id":"calico-ava-3-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:3:AbilityCooldown","label":"Cooldown","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-15,"new":-20,"old_display":"-15s","new_display":"-20s","unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Ava T3 upgrade: -15s Cooldown to -20s Cooldown"},
+ {"id":"calico-ava-3-healthregen","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_catform","section_name":"Ava","stat":"upgrade:3:HealthRegen","label":"Health Regen","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":25,"new":35,"old_display":"+25","new_display":"+35","unit":"","direction":"buff","notes":"no_notes","text":"Calico, Ava T3 upgrade: +25 Health Regen to +35 Health Regen"},
+ {"id":"calico-gloom-bombs-3-grenadecount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_clustergrenade","section_name":"Gloom Bombs","stat":"upgrade:3:GrenadeCount","label":"Bomb Count","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":2,"new":3,"old_display":"+2","new_display":"+3","unit":"","notes":"no_notes","text":"Calico, Gloom Bombs T3 upgrade: +2 Bomb Count to +3 Bomb Count"},
+ {"id":"calico-leaping-slash-impactdamage-elightmeleedamage","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"scale:ImpactDamage:ELightMeleeDamage","label":"Damage scaling with light melee damage","kind":"changed","layer":"value","old":1.3,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Damage scaling with light melee damage 1.3 to 1.5"},
+ {"id":"calico-leaping-slash-healamount","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_dash","section_name":"Leaping Slash","stat":"scale:HealAmount","label":"Heal Amount spirit scaling","kind":"changed","layer":"value","old":1.209,"new":1.4,"unit":"","direction":"buff","notes":"no_notes","text":"Calico, Leaping Slash: Heal Amount spirit scaling 1.209 to 1.4"},
+ {"id":"calico-return-to-shadows-abilitycooldown","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":110,"new":100,"unit":"s","direction":"buff","notes":"no_notes","text":"Calico, Return to Shadows: Cooldown 110s to 100s"},
+ {"id":"drifter-bloodscent-3-ampdamagepercent","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"ability_drifter_hunger","section_name":"Bloodscent","stat":"upgrade:3:AmpDamagePercent","label":"Amplified Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":11,"new":10,"old_display":"+11%","new_display":"+10%","unit":"%","direction":"nerf","notes":"no_notes","text":"Drifter, Bloodscent T3 upgrade: +11% Amplified Damage to +10% Amplified Damage"},
+ {"id":"drifter-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.55,"new":0.52,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Bullet damage per boon 0.55 to 0.52"},
+ {"id":"drifter-modifier-value-base-health-from-level","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":41,"new":39,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter: Health per boon 41 to 39"},
+ {"id":"drifter-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":945,"new":866,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Falloff start range 945 to 866"},
+ {"id":"drifter-rend-airspeedmax","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"prop:AirSpeedMax","label":"Air speed max","kind":"changed","layer":"value","new":70,"unit":"","notes":"no_notes","text":"Drifter, Rend: Air speed max none to 70"},
+ {"id":"drifter-rend-fallspeedmax","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_blood_blast","section_name":"Rend","stat":"prop:FallSpeedMax","label":"Fall speed max","kind":"changed","layer":"value","new":1,"unit":"","notes":"no_notes","text":"Drifter, Rend: Fall speed max none to 1"},
+ {"id":"grey-talon-spirit-snare-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"prop:TetherDuration","label":"Tether Duration","kind":"changed","layer":"value","old":2,"new":2.25,"unit":"s","direction":"buff","notes":"no_notes","text":"Grey Talon, Spirit Snare: Tether Duration 2s to 2.25s"},
+ {"id":"grey-talon-spirit-snare-2-bulletarmorreduction","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:BulletArmorReduction","label":"Bullet Resist","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-15,"new_display":"-15%","unit":"%","notes":"no_notes","text":"Grey Talon, Spirit Snare T2 upgrade now changes Bullet Resist by -15%"},
+ {"id":"grey-talon-spirit-snare-2-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:DebuffDuration","label":"Debuff Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":10,"new_display":"+10s","unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare T2 upgrade now changes Debuff Duration by +10s"},
+ {"id":"grey-talon-spirit-snare-2-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:2:TetherDuration","label":"Tether Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.75,"old_display":"+0.75s","unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare T2 upgrade no longer changes Tether Duration (was +0.75s)"},
+ {"id":"grey-talon-spirit-snare-3-bulletvulnerbility","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:BulletVulnerbility","label":"Bullet Damage Amp","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":30,"old_display":"+30%","unit":"%","notes":"no_notes","text":"Grey Talon, Spirit Snare T3 upgrade no longer changes Bullet Damage Amp (was +30%)"},
+ {"id":"grey-talon-spirit-snare-3-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:DebuffDuration","label":"Debuff Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":10,"old_display":"+10s","unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare T3 upgrade no longer changes Debuff Duration (was +10s)"},
+ {"id":"grey-talon-spirit-snare-3-radius","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:Radius","label":"Radius","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1.5,"new_display":"+1.5m","unit":"m","notes":"no_notes","text":"Grey Talon, Spirit Snare T3 upgrade now changes Radius by +1.5m"},
+ {"id":"grey-talon-spirit-snare-3-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"upgrade:3:TetherDuration","label":"Tether Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1s","unit":"s","notes":"no_notes","text":"Grey Talon, Spirit Snare T3 upgrade now changes Tether Duration by +1s"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-1-m-vecpropertyupgrades-bulletarmorreduction","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=BulletArmorReduction]","label":"Ability upgrades 2: Property upgrades: bullet armor reduction","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -15, property name BulletArmorReduction","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 2: Property upgrades: bullet armor reduction none to bonus -15, property name BulletArmorReduction","ai_label":"Spirit Snare upgrade 2: bullet armor reduction"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-1-m-vecpropertyupgrades-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=DebuffDuration]","label":"Ability upgrades 2: Property upgrades: debuff duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 10, property name DebuffDuration","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 2: Property upgrades: debuff duration none to bonus 10, property name DebuffDuration","ai_label":"Spirit Snare upgrade 2: debuff duration"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-1-m-vecpropertyupgrades-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[1]/m_vecPropertyUpgrades/[=TetherDuration]","label":"Ability upgrades 2: Property upgrades: tether duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 0.75, property name TetherDuration","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 2: Property upgrades: tether duration bonus 0.75, property name TetherDuration to none","ai_label":"Spirit Snare upgrade 2: tether duration (removed)"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-2-m-vecpropertyupgrades-bulletvulnerbility","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=BulletVulnerbility]","label":"Ability upgrades 3: Property upgrades: bullet vulnerbility","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 30, property name BulletVulnerbility","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 3: Property upgrades: bullet vulnerbility bonus 30, property name BulletVulnerbility to none","ai_label":"Spirit Snare upgrade 3: bullet vulnerability (removed)"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-2-m-vecpropertyupgrades-debuffduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=DebuffDuration]","label":"Ability upgrades 3: Property upgrades: debuff duration","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus 10, property name DebuffDuration","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 3: Property upgrades: debuff duration bonus 10, property name DebuffDuration to none","ai_label":"Spirit Snare upgrade 3: debuff duration (removed)"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-2-m-vecpropertyupgrades-radius","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=Radius]","label":"Ability upgrades 3: Property upgrades: radius","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1.5m, property name Radius","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 3: Property upgrades: radius none to bonus 1.5m, property name Radius","ai_label":"Spirit Snare upgrade 3: radius (added)"},
+ {"id":"grey-talon-spirit-snare-m-vecabilityupgrades-2-m-vecpropertyupgrades-tetherduration","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=TetherDuration]","label":"Ability upgrades 3: Property upgrades: tether duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1, property name TetherDuration","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Ability upgrades 3: Property upgrades: tether duration none to bonus 1, property name TetherDuration","ai_label":"Spirit Snare upgrade 3: tether duration (added)"},
+ {"id":"grey-talon-spirit-snare-m-debuffmodifier-m-vecautoregistermodifiervaluefromabilityproperty","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_DebuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName","label":"Debuff modifier: Auto register modifier value from ability property name","raw_label":true,"kind":"changed","layer":"mechanic","new":"BulletArmorReduction","unit":"","notes":"no_notes","text":"Grey Talon, Spirit Snare: Debuff modifier: Auto register modifier value from ability property name none to BulletArmorReduction","ai_label":"Spirit Snare debuff: auto-applied bullet armor reduction (added)"},
+ {"id":"grey-talon-spirit-snare-m-debuffmodifier-m-strparticleeffect","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_immobilize_trap","section_name":"Spirit Snare","stat":"struct:m_DebuffModifier/m_strParticleEffect","label":"Debuff modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/abilities/archer/archer_armor_reduction.vpcf","new":"resource_name:particles/modifiers/armor_suppressor.vpcf","unit":"","text":"Grey Talon, Spirit Snare: Debuff modifier: Particle effect resource_name:particles/abilities/archer/archer_armor_reduction.vpcf to resource_name:particles/modifiers/armor_suppressor.vpcf"},
+ {"id":"grey-talon-ebulletdamage","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"scaling:EBulletDamage","label":"Bullet damage spirit scaling","raw_label":true,"kind":"changed","layer":"value","old":0.07,"new":0.08,"unit":"","direction":"buff","notes":"no_notes","text":"Grey Talon: Bullet damage spirit scaling 0.07 to 0.08","ai_label":"Grey Talon bullet damage spirit scaling"},
+ {"id":"holliday-powder-keg-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:BarrelDamage","label":"Explosion Damage","kind":"changed","layer":"value","old":90,"new":80,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage 90 to 80"},
+ {"id":"holliday-powder-keg-barreldamage-2","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"scale:BarrelDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.395,"new":1.6,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday, Powder Keg: Explosion Damage spirit scaling 1.395 to 1.6"},
+ {"id":"holliday-powder-keg-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"prop:TossDuration","label":"Toss duration","kind":"changed","layer":"value","old":1,"new":0.4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg: Toss duration 1s to 0.4s"},
+ {"id":"holliday-powder-keg-2-barreldamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:2:BarrelDamage","label":"Explosion Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":75,"new":65,"old_display":"+75","new_display":"+65","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg T2 upgrade: +75 Explosion Damage to +65 Explosion Damage"},
+ {"id":"holliday-powder-keg-3-abilitycharges","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:AbilityCharges","label":"Charges","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":3,"new":2,"old_display":"+3","new_display":"+2","unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Powder Keg T3 upgrade: +3 Charges to +2 Charges"},
+ {"id":"holliday-powder-keg-3-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"upgrade:3:TossDuration","label":"Toss duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":0.4,"new_display":"+0.4s","unit":"s","notes":"no_notes","text":"Holliday, Powder Keg T3 upgrade now changes Toss duration by +0.4s"},
+ {"id":"holliday-powder-keg-m-vecabilityupgrades-2-m-vecpropertyupgrades-tossduration","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_explosive_barrel","section_name":"Powder Keg","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=TossDuration]","label":"Ability upgrades 3: Property upgrades: toss duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 0.4, property name TossDuration","unit":"","notes":"no_notes","text":"Holliday, Powder Keg: Ability upgrades 3: Property upgrades: toss duration none to bonus 0.4, property name TossDuration","ai_label":"Powder Keg upgrade 3: toss duration (added)"},
+ {"id":"holliday-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.08,"new":1.23,"unit":"","direction":"buff","notes":"no_notes","text":"Holliday: Bullet damage per boon 1.08 to 1.23"},
+ {"id":"holliday-weapon-m-flbulletdamage","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"citadel_weapon_astro_set","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":26,"new":22,"unit":"","direction":"nerf","notes":"no_notes","text":"Holliday, Weapon: Bullet damage 26 to 22"},
+ {"id":"infernus-flame-dash-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","old":33,"new":30,"unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash: Damage Per Second 33 to 30"},
+ {"id":"infernus-flame-dash-2-dps","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"ability_flame_dash","section_name":"Flame Dash","stat":"upgrade:2:DPS","label":"Damage Per Second","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":37,"new":35,"old_display":"+37","new_display":"+35","unit":"","direction":"nerf","notes":"no_notes","text":"Infernus, Flame Dash T2 upgrade: +37 Damage Per Second to +35 Damage Per Second"},
+ {"id":"kelvin-frost-grenade-abilitycooldown","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"ability_ice_grenade","section_name":"Frost Grenade","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":22,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Kelvin, Frost Grenade: Cooldown 22s to 20s"},
+ {"id":"mina-nox-nostra-abilitycooldown","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":130,"new":115,"unit":"s","direction":"buff","notes":"no_notes","text":"Mina, Nox Nostra: Cooldown 130s to 115s"},
+ {"id":"mina-love-bites-bonusdamage","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:BonusDamage","label":"Bonus Damage","kind":"changed","layer":"value","old":45,"new":55,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Bonus Damage 45 to 55"},
+ {"id":"mina-love-bites-bonusdamage-2","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"scale:BonusDamage","label":"Bonus Damage spirit scaling","kind":"changed","layer":"value","old":1.5,"new":1.7,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Love Bites: Bonus Damage spirit scaling 1.5 to 1.7"},
+ {"id":"mina-love-bites-builduppershot","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_lovebites","section_name":"Love Bites","stat":"prop:BuildUpPerShot","label":"Build up per shot","kind":"changed","layer":"value","old":16,"new":18.4,"unit":"","notes":"no_notes","text":"Mina, Love Bites: Build up per shot 16 to 18.4"},
+ {"id":"mina-rake-rakehealperkill","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"scale:RakeHealPerKill","label":"Rake heal per kill spirit scaling","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Mina, Rake: Rake heal per kill spirit scaling 1 to 1.5"},
+ {"id":"mirage-fire-scarabs-3-healthsteal","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_fire_beetles","section_name":"Fire Scarabs","stat":"upgrade:3:HealthSteal","label":"Max HP Steal Per Bullet","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":60,"new":70,"old_display":"+60","new_display":"+70","unit":"","notes":"no_notes","text":"Mirage, Fire Scarabs T3 upgrade: +60 Max HP Steal Per Bullet to +70 Max HP Steal Per Bullet"},
+ {"id":"mo-krill-combo-abilitycastrange","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":5,"new":4.75,"unit":"m","direction":"nerf","notes":"no_notes","text":"Mo & Krill, Combo: Cast Range 5m to 4.75m"},
+ {"id":"paige-conjure-dragon-m-eabilityactivation","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_eAbilityActivation","label":"Ability activation","raw_label":true,"kind":"changed","layer":"mechanic","old":"CITADEL_ABILITY_ACTIVATION_INSTANT_CAST","new":"CITADEL_ABILITY_ACTIVATION_PRESS","unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Ability activation CITADEL_ABILITY_ACTIVATION_INSTANT_CAST to CITADEL_ABILITY_ACTIVATION_PRESS","ai_label":"Conjure Dragon ability activation type"},
+ {"id":"paige-defend-and-fight-combatbarrier","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_knightbarrier","section_name":"Defend and Fight!","stat":"scale:CombatBarrier","label":"Barrier spirit scaling","kind":"changed","layer":"value","old":1.395,"new":1.6,"unit":"","direction":"buff","notes":"no_notes","text":"Paige, Defend and Fight!: Barrier spirit scaling 1.395 to 1.6"},
+ {"id":"paradox-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":0.275,"new":0.27,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox: Bullet damage per boon 0.275 to 0.27"},
+ {"id":"seven-power-surge-3-bonusperchain-eaddtoscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:BonusPerChain:EAddToScale","label":"Damage on Jump spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.341228,"new":0.3,"old_display":"+0.3412","new_display":"+0.3","unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge T3 upgrade: +0.3412 Damage on Jump spirit scaling to +0.3 Damage on Jump spirit scaling"},
+ {"id":"seven-power-surge-3-damageperchain-eaddtoscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"ability_power_surge","section_name":"Power Surge","stat":"upgrade:3:DamagePerChain:EAddToScale","label":"Shock Damage spirit scaling","tier":3,"is_bonus":true,"upgrade_type":"EAddToScale","kind":"changed","layer":"value","old":0.341228,"new":0.3,"old_display":"+0.3412","new_display":"+0.3","unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Power Surge T3 upgrade: +0.3412 Shock Damage spirit scaling to +0.3 Shock Damage spirit scaling"},
+ {"id":"seven-ecritdamagereceivedscale","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:ECritDamageReceivedScale","label":"Headshot damage taken","kind":"changed","layer":"value","old":0.65,"new":0.75,"unit":"x","direction":"nerf","notes":"no_notes","text":"Seven: Headshot damage taken 0.65x to 0.75x"},
+ {"id":"seven-emaxmovespeed","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":6.9,"new":6.8,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Seven: Move speed 6.9m/s to 6.8m/s"},
+ {"id":"seven-storm-cloud-dps","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"scale:DPS","label":"Damage Per Second spirit scaling","kind":"changed","layer":"value","old":0.65,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Damage Per Second spirit scaling 0.65 to 0.6"},
+ {"id":"seven-storm-cloud-initialradius","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"citadel_ability_storm_cloud","section_name":"Storm Cloud","stat":"prop:InitialRadius","label":"Initial Radius","kind":"changed","layer":"value","old":12,"new":10,"unit":"m","direction":"nerf","notes":"no_notes","text":"Seven, Storm Cloud: Initial Radius 12m to 10m"},
+ {"id":"shiv-serrated-knives-3-bleeddpsperstack","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:BleedDPSPerStack","label":"Bleed DPS Per Knife","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6.5,"new":7,"old_display":"+6.5","new_display":"+7","unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Serrated Knives T3 upgrade: +6.5 Bleed DPS Per Knife to +7 Bleed DPS Per Knife"},
+ {"id":"shiv-serrated-knives-3-impactdamage","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dagger","section_name":"Serrated Knives","stat":"upgrade:3:ImpactDamage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":37,"new":40,"old_display":"+37","new_display":"+40","unit":"","direction":"buff","notes":"no_notes","text":"Shiv, Serrated Knives T3 upgrade: +37 Damage to +40 Damage"},
+ {"id":"shiv-slice-and-dice-3-maxcooldownreductionsfromhits","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_dash","section_name":"Slice and Dice","stat":"upgrade:3:MaxCooldownReductionsFromHits","label":"Max cooldown reductions from hits","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"new":8,"old_display":"+6","new_display":"+8","unit":"","direction":"nerf","notes":"no_notes","text":"Shiv, Slice and Dice T3 upgrade: +6 Max cooldown reductions from hits to +8 Max cooldown reductions from hits"},
+ {"id":"shiv-bloodletting-abilitycooldown","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":25,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting: Cooldown 25s to 20s"},
+ {"id":"shiv-bloodletting-damagepctdeferred","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"prop:DamagePctDeferred","label":"Incoming Damage Deferred","kind":"changed","layer":"value","old":25,"new":30,"unit":"%","notes":"no_notes","text":"Shiv, Bloodletting: Incoming Damage Deferred 25% to 30%"},
+ {"id":"shiv-bloodletting-3-deferclearpct","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_defer_damage","section_name":"Bloodletting","stat":"upgrade:3:DeferClearPct","label":"Deferred Damage Cleared","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":35,"new":45,"old_display":"+35%","new_display":"+45%","unit":"%","direction":"buff","notes":"no_notes","text":"Shiv, Bloodletting T3 upgrade: +35% Deferred Damage Cleared to +45% Deferred Damage Cleared"},
+ {"id":"sinclair-rabbit-hex-3-damageamppercentage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_animalhexarea","section_name":"Rabbit Hex","stat":"upgrade:3:DamageAmpPercentage","label":"Damage Amp","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":5,"new":7,"old_display":"+5%","new_display":"+7%","unit":"%","direction":"buff","notes":"no_notes","text":"Sinclair, Rabbit Hex T3 upgrade: +5% Damage Amp to +7% Damage Amp"},
+ {"id":"sinclair-spectral-assistant-damage","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":18,"new":15,"unit":"","direction":"nerf","notes":"no_notes","text":"Sinclair, Spectral Assistant: Damage 18 to 15"},
+ {"id":"sinclair-spectral-assistant-damage-2","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.279,"new":0.36,"unit":"","direction":"buff","notes":"no_notes","text":"Sinclair, Spectral Assistant: Damage spirit scaling 0.279 to 0.36"},
+ {"id":"sinclair-spectral-assistant-3-bonusfirerate","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_cloneturret","section_name":"Spectral Assistant","stat":"upgrade:3:BonusFireRate","label":"Fire Rate","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":45,"new":60,"old_display":"+45%","new_display":"+60%","unit":"%","direction":"buff","notes":"no_notes","text":"Sinclair, Spectral Assistant T3 upgrade: +45% Fire Rate to +60% Fire Rate"},
+ {"id":"sinclair-audience-participation-abilitycooldown","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":100,"new":85,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Audience Participation: Cooldown 100s to 85s"},
+ {"id":"sinclair-audience-participation-copiedultwindow","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_copyult","section_name":"Audience Participation","stat":"prop:CopiedUltWindow","label":"Copy Duration","kind":"changed","layer":"value","old":10,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Sinclair, Audience Participation: Copy Duration 10s to 12s"},
+ {"id":"sinclair-vexing-bolt-radius","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":3.5,"new":3.25,"unit":"m","direction":"nerf","notes":"no_notes","text":"Sinclair, Vexing Bolt: Radius 3.5m to 3.25m"},
+ {"id":"the-doorman-call-bell-explosiondamage","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"prop:ExplosionDamage","label":"Explosion Damage","kind":"changed","layer":"value","old":70,"new":60,"unit":"","direction":"nerf","notes":"no_notes","text":"The Doorman, Call Bell: Explosion Damage 70 to 60"},
+ {"id":"the-doorman-call-bell-explosiondamage-2","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_bomb","section_name":"Call Bell","stat":"scale:ExplosionDamage","label":"Explosion Damage spirit scaling","kind":"changed","layer":"value","old":1.4,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"The Doorman, Call Bell: Explosion Damage spirit scaling 1.4 to 1.5"},
+ {"id":"victor-aura-of-suffering-abilitycooldown","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1,"new":2.5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Cooldown 1s to 2.5s"},
+ {"id":"victor-aura-of-suffering-radius","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":9,"new":8,"unit":"m","direction":"nerf","notes":"no_notes","text":"Victor, Aura of Suffering: Radius 9m to 8m"},
+ {"id":"victor-aura-of-suffering-m-mapabilityproperties-abilitycooldown-m-eprovidedpropertytype","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_eProvidedPropertyType","label":"Ability properties: Ability cooldown: Provided property type","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_VALUE_INVALID","unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: Ability properties: Ability cooldown: Provided property type none to MODIFIER_VALUE_INVALID","ai_label":"Aura of Suffering cooldown: provided property type (added)"},
+ {"id":"victor-modifier-value-base-health-from-level","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL","label":"Health per boon","kind":"changed","layer":"value","old":45,"new":41,"unit":"","direction":"nerf","notes":"no_notes","text":"Victor: Health per boon 45 to 41"},
+ {"id":"vindicta-stake-slowpercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:SlowPercent","label":"Move Speed","kind":"changed","layer":"value","old":30,"new":40,"unit":"%","direction":"buff","notes":"no_notes","text":"Vindicta, Stake: Move Speed 30% to 40%"},
+ {"id":"vindicta-stake-chainduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:ChainDuration","label":"Tether Duration","kind":"changed","layer":"value","old":2,"new":1.75,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Stake: Tether Duration 2s to 1.75s"},
+ {"id":"vindicta-stake-chainlength","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"prop:ChainLength","label":"Tether Length","kind":"changed","layer":"value","old":6,"new":9,"unit":"m","notes":"no_notes","text":"Vindicta, Stake: Tether Length 6m to 9m"},
+ {"id":"vindicta-stake-3-chainlength","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"upgrade:3:ChainLength","label":"Tether Length","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":1,"new_display":"+1m","unit":"m","notes":"no_notes","text":"Vindicta, Stake T3 upgrade now changes Tether Length by +1m"},
+ {"id":"vindicta-stake-m-vecabilityupgrades-2-m-vecpropertyupgrades-chainlength","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"struct:m_vecAbilityUpgrades/[2]/m_vecPropertyUpgrades/[=ChainLength]","label":"Ability upgrades 3: Property upgrades: chain length","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 1m, property name ChainLength","unit":"","notes":"no_notes","text":"Vindicta, Stake: Ability upgrades 3: Property upgrades: chain length none to bonus 1m, property name ChainLength","ai_label":"Vindicta Stake upgrade 3: chain length (added)"},
+ {"id":"vindicta-stake-m-mapabilityproperties-chainlength-m-subclassscalefunction","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_chain","section_name":"Stake","stat":"struct:m_mapAbilityProperties/ChainLength/m_subclassScaleFunction","label":"New block: chain length scale function (ability properties: chain length: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Vindicta, Stake: New block: chain length scale function (ability properties: chain length: m subclass scale function)","ai_label":"Vindicta Stake chain length scaling function (new block)"},
+ {"id":"vindicta-flight-abilityduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":12,"new":13,"unit":"s","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Duration 12s to 13s"},
+ {"id":"vindicta-flight-magicdamageperbullet","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"prop:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","kind":"changed","layer":"value","old":9,"new":10,"unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Flight: Spirit Damage Per Bullet 9 to 10"},
+ {"id":"vindicta-flight-2-abilityduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"upgrade:2:AbilityDuration","label":"Duration","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":6,"new":7,"old_display":"+6s","new_display":"+7s","unit":"s","direction":"buff","notes":"no_notes","text":"Vindicta, Flight T2 upgrade: +6s Duration to +7s Duration"},
+ {"id":"vindicta-flight-3-magicdamageperbullet","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_leap","section_name":"Flight","stat":"upgrade:3:MagicDamagePerBullet","label":"Spirit Damage Per Bullet","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":11,"new":14,"old_display":"+11","new_display":"+14","unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Flight T3 upgrade: +11 Spirit Damage Per Bullet to +14 Spirit Damage Per Bullet"},
+ {"id":"vindicta-crow-familiar-dothealthpercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:DotHealthPercent","label":"Bleed Damage","kind":"changed","layer":"value","old":2.1,"new":2.7,"unit":"","direction":"buff","notes":"no_notes","text":"Vindicta, Crow Familiar: Bleed Damage 2.1 to 2.7"},
+ {"id":"vindicta-crow-familiar-debuffduration","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":6,"new":4,"unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Debuff Duration 6s to 4s"},
+ {"id":"vindicta-crow-familiar-debuffduration-2","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"scale:DebuffDuration","label":"Debuff Duration spirit scaling","kind":"changed","layer":"value","old":0.02232,"new":0.013,"unit":"","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar: Debuff Duration spirit scaling 0.0223 to 0.013"},
+ {"id":"vindicta-crow-familiar-2-abilitycooldown","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_sting","section_name":"Crow Familiar","stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-16,"new":-12,"old_display":"-16s","new_display":"-12s","unit":"s","direction":"nerf","notes":"no_notes","text":"Vindicta, Crow Familiar T2 upgrade: -16s Cooldown to -12s Cooldown"},
+ {"id":"viscous-modifier-value-base-bullet-damage-from-level-alt-fire","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL_ALT_FIRE","label":"Alt fire damage per boon","kind":"changed","layer":"value","old":0,"new":1.25,"unit":"","direction":"buff","notes":"no_notes","text":"Viscous: Alt fire damage per boon 0 to 1.25"},
+ {"id":"viscous-weapon-m-flbulletdamage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"citadel_weapon_viscous_set_2","section_name":"Weapon","stat":"weapon:m_flBulletDamage","label":"Bullet damage","kind":"changed","layer":"value","old":63,"new":48,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Weapon: Bullet damage 63 to 48"},
+ {"id":"vyper-screwjab-dagger-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":10,"new":9,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Screwjab Dagger: Cooldown 10s to 9s"},
+ {"id":"vyper-screwjab-dagger-damage","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"scale:Damage","label":"Damage spirit scaling","kind":"changed","layer":"value","old":0.744,"new":1,"unit":"","direction":"buff","notes":"no_notes","text":"Vyper, Screwjab Dagger: Damage spirit scaling 0.744 to 1"},
+ {"id":"vyper-screwjab-dagger-3-slowduration","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_debuffdagger","section_name":"Screwjab Dagger","stat":"upgrade:3:SlowDuration","label":"Slow Duration","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":"1s","new":"2s","unit":"s","notes":"no_notes","text":"Vyper, Screwjab Dagger T3 upgrade: None Slow Duration to None Slow Duration"},
+ {"id":"vyper-petrifying-bola-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":110,"new":90,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Petrifying Bola: Cooldown 110s to 90s"},
+ {"id":"vyper-petrifying-bola-radius","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_petrifybola","section_name":"Petrifying Bola","stat":"prop:Radius","label":"Radius","kind":"changed","layer":"value","old":6,"new":8,"unit":"m","direction":"buff","notes":"no_notes","text":"Vyper, Petrifying Bola: Radius 6m to 8m"},
+ {"id":"vyper-lethal-venom-abilitycooldown","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"ability_viper_venom","section_name":"Lethal Venom","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":26,"new":20,"unit":"s","direction":"buff","notes":"no_notes","text":"Vyper, Lethal Venom: Cooldown 26s to 20s"},
+ {"id":"vyper-weapon-m-fldamagefalloffstartrange","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"citadel_weapon_viper_set","section_name":"Weapon","stat":"weapon:m_flDamageFalloffStartRange","label":"Falloff start range","kind":"changed","layer":"value","old":500,"new":590,"unit":"","notes":"no_notes","text":"Vyper, Weapon: Falloff start range 500 to 590"},
+ {"id":"warden-alchemical-flask-2-damage","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_crowd_control","section_name":"Alchemical Flask","stat":"upgrade:2:Damage","label":"Damage","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":45,"new":40,"old_display":"+45","new_display":"+40","unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Alchemical Flask T2 upgrade: +45 Damage to +40 Damage"},
+ {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","layer":"value","old":1.6,"new":1.45,"unit":"","direction":"nerf","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 1.6 to 1.45"},
+ {"id":"warden-esprintspeed","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"stat:ESprintSpeed","label":"Sprint speed","kind":"changed","layer":"value","old":2.5,"new":2,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Warden: Sprint speed 2.5m/s to 2m/s"},
+ {"id":"backstabber-abilitycooldown","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":4,"new":5,"unit":"s","direction":"nerf","notes":"no_notes","text":"Backstabber: Cooldown 4s to 5s"},
+ {"id":"backstabber-dps","group":"items","entity":"upgrade_weapon_backstabber","entity_name":"Backstabber","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DPS","label":"Damage Per Second","kind":"changed","layer":"value","old":20,"new":17,"unit":"","direction":"nerf","notes":"no_notes","text":"Backstabber: Damage Per Second 20 to 17"},
+ {"id":"berserker-m-autointrinsicmodifiers-modifier-berserker-m-berserkersound","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_berserker]/m_BerserkerSound","label":"Auto intrinsic modifiers: berserker: Berserker sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Weapon.Beserk","unit":"","text":"Berserker: Auto intrinsic modifiers: berserker: Berserker sound soundevent:Mods.Weapon.Beserk to none"},
+ {"id":"berserker-m-autointrinsicmodifiers-modifier-berserker-m-stackmodifier-m-strberserkerstacks","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_berserker]/m_StackModifier/m_strBerserkerStackSound","label":"Auto intrinsic modifiers: berserker: Stack modifier: Berserker stack sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Berserk","unit":"","text":"Berserker: Auto intrinsic modifiers: berserker: Stack modifier: Berserker stack sound none to soundevent:Mods.Weapon.Berserk"},
+ {"id":"berserker-m-autointrinsicmodifiers-modifier-berserker-m-stackmodifier-m-strmaxstacklayer","group":"items","entity":"upgrade_berserker","entity_name":"Berserker","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_berserker]/m_StackModifier/m_strMaxStackLayer","label":"Auto intrinsic modifiers: berserker: Stack modifier: Max stack layer","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Berserk.Max","unit":"","text":"Berserker: Auto intrinsic modifiers: berserker: Stack modifier: Max stack layer none to soundevent:Mods.Weapon.Berserk.Max"},
+ {"id":"blood-tribute-bonusmovespeed","group":"items","entity":"upgrade_blood_tribute","entity_name":"Blood Tribute","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusMoveSpeed","label":"Move Speed","kind":"changed","layer":"value","old":2,"new":2.25,"unit":"","direction":"buff","notes":"no_notes","text":"Blood Tribute: Move Speed 2 to 2.25"},
+ {"id":"blood-tribute-techresist","group":"items","entity":"upgrade_blood_tribute","entity_name":"Blood Tribute","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":8,"new":10,"unit":"%","direction":"buff","notes":"no_notes","text":"Blood Tribute: Spirit Resist 8% to 10%"},
+ {"id":"bullet-resist-shredder-bulletresist","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","new":7,"unit":"%","notes":"no_notes","text":"Bullet Resist Shredder: Bullet Resist none to 7%"},
+ {"id":"bullet-resist-shredder-meleeresistpercent","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:MeleeResistPercent","label":"Melee Resist","kind":"changed","layer":"value","old":20,"unit":"%","notes":"no_notes","text":"Bullet Resist Shredder: Melee Resist 20% to none"},
+ {"id":"bullet-resist-shredder-m-autointrinsicmodifiers-modifier-bullet-armor-shredder-proc-m-veca","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_bullet_armor_shredder_proc]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BulletResist]","label":"Auto intrinsic modifiers: bullet armor shredder proc: Auto register modifier value from ability property name: BulletResist","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Bullet Resist Shredder: Auto intrinsic modifiers: bullet armor shredder proc: Auto register modifier value from ability property name: BulletResist","ai_label":"Bullet Resist Shredder proc: auto-registered bullet resist value"},
+ {"id":"bullet-resist-shredder-m-autointrinsicmodifiers-modifier-bullet-armor-shredder-proc-m-veca-2","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_bullet_armor_shredder_proc]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=MeleeResistPercent]","label":"Auto intrinsic modifiers: bullet armor shredder proc: Auto register modifier value from ability property name: MeleeResistPercent","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Bullet Resist Shredder: Auto intrinsic modifiers: bullet armor shredder proc: Auto register modifier value from ability property name: MeleeResistPercent","ai_label":"Bullet Resist Shredder proc: auto-registered melee resist percent"},
+ {"id":"bullet-resist-shredder-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityprop","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=BulletResist]","label":"Tooltip section info 1: Section attributes 1: Ability properties: BulletResist","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Bullet Resist Shredder: Tooltip section info 1: Section attributes 1: Ability properties: BulletResist"},
+ {"id":"bullet-resist-shredder-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityprop-2","group":"items","entity":"upgrade_bullet_resist_shredder","entity_name":"Bullet Resist Shredder","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=MeleeResistPercent]","label":"Tooltip section info 1: Section attributes 1: Ability properties: MeleeResistPercent","raw_label":true,"kind":"removed","layer":"internal","unit":"","text":"Bullet Resist Shredder: Tooltip section info 1: Section attributes 1: Ability properties: MeleeResistPercent"},
+ {"id":"capacitor-m-flbulletspeed","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"weapon:m_flBulletSpeed","label":"Bullet speed","kind":"changed","layer":"value","old":3500,"new":4200,"unit":"","direction":"buff","notes":"no_notes","text":"Capacitor: Bullet speed 3500 to 4200"},
+ {"id":"capacitor-bonusperchain","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusPerChain","label":"Damage on Jump","kind":"changed","layer":"value","old":40,"new":50,"unit":"","direction":"buff","notes":"no_notes","text":"Capacitor: Damage on Jump 40 to 50"},
+ {"id":"capacitor-bonusfirerate","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BonusFireRate","label":"Fire Rate","kind":"changed","layer":"value","new":8,"unit":"%","notes":"no_notes","text":"Capacitor: Fire Rate none to 8%"},
+ {"id":"capacitor-m-autointrinsicmodifiers-modifier-intrinsic-base","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]","label":"New modifier: intrinsic base (auto intrinsic modifiers)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Capacitor: New modifier: intrinsic base (auto intrinsic modifiers)","ai_label":"Capacitor intrinsic base modifier (new)"},
+ {"id":"capacitor-m-vectooltipsectioninfo","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/*","label":"Tooltip section info: 15 values changed (3 added, 2 removed)","raw_label":true,"kind":"changed","layer":"internal","unit":"","count":15,"text":"Capacitor: Tooltip section info: 15 values changed (3 added, 2 removed) none to none"},
+ {"id":"cheat-death-abilitycooldown","group":"items","entity":"upgrade_cheat_death","entity_name":"Cheat Death","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":100,"new":90,"unit":"s","direction":"buff","notes":"no_notes","text":"Cheat Death: Cooldown 100s to 90s"},
+ {"id":"cold-front-damage","group":"items","entity":"upgrade_cold_front","entity_name":"Cold Front","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":125,"new":100,"unit":"","direction":"nerf","notes":"no_notes","text":"Cold Front: Damage 125 to 100"},
+ {"id":"counterspell-spellparryduration","group":"items","entity":"upgrade_counterspell","entity_name":"Counterspell","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:SpellParryDuration","label":"Spell Parry Duration","kind":"changed","layer":"value","old":1,"new":0.9,"unit":"s","direction":"nerf","notes":"no_notes","text":"Counterspell: Spell Parry Duration 1s to 0.9s"},
+ {"id":"crippling-headshot-debuffduration","group":"items","entity":"upgrade_banshee_slugs","entity_name":"Crippling Headshot","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":8,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Crippling Headshot: Debuff Duration 8s to 12s"},
+ {"id":"decay-dothealthpercent","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"scale:DotHealthPercent","label":"Bleed Damage spirit scaling","kind":"changed","layer":"value","old":0.0038,"new":0.0055,"unit":"","direction":"buff","notes":"no_notes","text":"Decay: Bleed Damage spirit scaling 0.0038 to 0.0055"},
+ {"id":"decay-abilitycooldown","group":"items","entity":"upgrade_rupture","entity_name":"Decay","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":36,"new":32,"unit":"s","direction":"buff","notes":"no_notes","text":"Decay: Cooldown 36s to 32s"},
+ {"id":"divine-barrier-abilitycastrange","group":"items","entity":"upgrade_divine_barrier","entity_name":"Divine Barrier","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":35,"new":40,"unit":"m","direction":"buff","notes":"no_notes","text":"Divine Barrier: Cast Range 35m to 40m"},
+ {"id":"escalating-exposure-techresist","group":"items","entity":"upgrade_escalating_exposure","entity_name":"Escalating Exposure","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechResist","label":"Spirit Resist","kind":"changed","layer":"value","old":20,"new":17,"unit":"%","direction":"nerf","notes":"no_notes","text":"Escalating Exposure: Spirit Resist 20% to 17%"},
+ {"id":"glass-cannon-m-deathsound","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_DeathSound","label":"Death sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:","unit":"","text":"Glass Cannon: Death sound soundevent: to none"},
+ {"id":"glass-cannon-m-strdeathsound","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strDeathSound","label":"Death sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Glass.Cannon.Stack.Loss","unit":"","text":"Glass Cannon: Death sound none to soundevent:Mods.Weapon.Glass.Cannon.Stack.Loss"},
+ {"id":"glass-cannon-m-strstacksound","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_strStackSound","label":"Stack sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Mods.Weapon.Glass.Cannon.Stack.Gain","unit":"","text":"Glass Cannon: Stack sound none to soundevent:Mods.Weapon.Glass.Cannon.Stack.Gain"},
+ {"id":"guardian-ward-abilitycastrange","group":"items","entity":"upgrade_guardian_ward","entity_name":"Guardian Ward","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":35,"new":40,"unit":"m","direction":"buff","notes":"no_notes","text":"Guardian Ward: Cast Range 35m to 40m"},
+ {"id":"headhunter-headshotbonusdamage-elevelupboons","group":"items","entity":"upgrade_headhunter","entity_name":"Headhunter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"scale:HeadShotBonusDamage:ELevelUpBoons","label":"Head Shot Bonus Damage scaling with level up boons","kind":"changed","layer":"value","old":3,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Headhunter: Head Shot Bonus Damage scaling with level up boons 3 to 4"},
+ {"id":"healing-nova-techrangemultiplier","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechRangeMultiplier","label":"Ability Range","kind":"changed","layer":"value","new":6,"unit":"%","notes":"no_notes","text":"Healing Nova: Ability Range none to 6%"},
+ {"id":"healing-nova-techradiusmultiplier","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:TechRadiusMultiplier","label":"Radius","kind":"changed","layer":"value","new":6,"unit":"%","notes":"no_notes","text":"Healing Nova: Radius none to 6%"},
+ {"id":"healing-nova-totalhealthregen-elevelupboons","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:TotalHealthRegen:ELevelUpBoons","label":"Total HP Regen scaling with level up boons","kind":"changed","layer":"value","old":4.4,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Healing Nova: Total HP Regen scaling with level up boons 4.4 to 6"},
+ {"id":"healing-nova-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifierval","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechRadiusMultiplier]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRadiusMultiplier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Healing Nova: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRadiusMultiplier","ai_label":"Healing Nova intrinsic base: tech radius multiplier"},
+ {"id":"healing-nova-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifierval-2","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=TechRangeMultiplier]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRangeMultiplier","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Healing Nova: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: TechRangeMultiplier","ai_label":"Healing Nova intrinsic base: tech range multiplier"},
+ {"id":"healing-nova-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityproperties-tec","group":"items","entity":"upgrade_health_nova","entity_name":"Healing Nova","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=TechRangeMultiplier]","label":"Tooltip section info 1: Section attributes 1: Ability properties: TechRangeMultiplier","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Healing Nova: Tooltip section info 1: Section attributes 1: Ability properties: TechRangeMultiplier"},
+ {"id":"inhibitor-debuffduration","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":4,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Inhibitor: Debuff Duration 4s to 5s"},
+ {"id":"inhibitor-healampreceivepenaltypercent","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealAmpReceivePenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":-30,"new":-35,"unit":"%","notes":"no_notes","text":"Inhibitor: Healing Reduction -30% to -35%"},
+ {"id":"inhibitor-healampregenpenaltypercent","group":"items","entity":"upgrade_inhibitor","entity_name":"Inhibitor","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealAmpRegenPenaltyPercent","label":"Healing Reduction","kind":"changed","layer":"value","old":-30,"new":-35,"unit":"%","notes":"no_notes","text":"Inhibitor: Healing Reduction -30% to -35%"},
+ {"id":"long-range-bonusattackrangepercent","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BonusAttackRangePercent","label":"Weapon Fall-off Range","kind":"changed","layer":"value","new":4,"unit":"%","notes":"no_notes","text":"Long Range: Weapon Fall-off Range none to 4%"},
+ {"id":"long-range-m-autointrinsicmodifiers-modifier-intrinsic-base-m-vecautoregistermodifiervalue","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_intrinsic_base]/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusAttackRangePercent]","label":"Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BonusAttackRangePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Long Range: Auto intrinsic modifiers: intrinsic base: Auto register modifier value from ability property name: BonusAttackRangePercent","ai_label":"Long Range intrinsic base: bonus attack range percent"},
+ {"id":"long-range-m-vectooltipsectioninfo-0-m-vecsectionattributes-0-m-vecabilityproperties-bonus","group":"items","entity":"upgrade_long_range","entity_name":"Long Range","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"struct:m_vecTooltipSectionInfo/[0]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=BonusAttackRangePercent]","label":"Tooltip section info 1: Section attributes 1: Ability properties: BonusAttackRangePercent","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Long Range: Tooltip section info 1: Section attributes 1: Ability properties: BonusAttackRangePercent"},
+ {"id":"magic-carpet-flymovespeed","group":"items","entity":"upgrade_magic_carpet","entity_name":"Magic Carpet","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:FlyMoveSpeed","label":"Fly move speed","kind":"changed","layer":"value","old":6,"new":7,"unit":"","direction":"buff","notes":"no_notes","text":"Magic Carpet: Fly move speed 6 to 7"},
+ {"id":"metal-skin-abilityduration","group":"items","entity":"upgrade_metal_skin","entity_name":"Metal Skin","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":4,"new":5,"unit":"s","direction":"buff","notes":"no_notes","text":"Metal Skin: Duration 4s to 5s"},
+ {"id":"quicksilver-reload-damage","group":"items","entity":"upgrade_quick_silver","entity_name":"Quicksilver Reload","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:Damage","label":"Damage","kind":"changed","layer":"value","old":60,"new":55,"unit":"","direction":"nerf","notes":"no_notes","text":"Quicksilver Reload: Damage 60 to 55"},
+ {"id":"rebuttal-bonusdamagepercent","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BonusDamagePercent","label":"Bonus Damage","kind":"changed","layer":"value","new":30,"unit":"%","notes":"no_notes","text":"Rebuttal: Bonus Damage none to 30%"},
+ {"id":"rebuttal-buffmeleedamageboost","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"prop:BuffMeleeDamageBoost","label":"Melee Damage","kind":"changed","layer":"value","old":50,"unit":"%","notes":"no_notes","text":"Rebuttal: Melee Damage 50% to none"},
+ {"id":"rebuttal-m-autointrinsicmodifiers-modifier-rebuttal-watcher-m-buffmodifier-m-vecautoregist","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_rebuttal_watcher]/m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BonusDamagePercent]","label":"Auto intrinsic modifiers: rebuttal watcher: Buff modifier: Auto register modifier value from ability property name: BonusDamagePercent","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Rebuttal: Auto intrinsic modifiers: rebuttal watcher: Buff modifier: Auto register modifier value from ability property name: BonusDamagePercent","ai_label":"Rebuttal watcher buff: bonus damage percent"},
+ {"id":"rebuttal-m-autointrinsicmodifiers-modifier-rebuttal-watcher-m-buffmodifier-m-vecautoregist-2","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_rebuttal_watcher]/m_BuffModifier/m_vecAutoRegisterModifierValueFromAbilityPropertyName/[=BuffMeleeDamageBoost]","label":"Auto intrinsic modifiers: rebuttal watcher: Buff modifier: Auto register modifier value from ability property name: BuffMeleeDamageBoost","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Rebuttal: Auto intrinsic modifiers: rebuttal watcher: Buff modifier: Auto register modifier value from ability property name: BuffMeleeDamageBoost","ai_label":"Rebuttal watcher buff: melee damage boost"},
+ {"id":"rebuttal-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilitypropertie","group":"items","entity":"upgrade_melee_rebuttal","entity_name":"Rebuttal","section":"vitality","section_name":"Vitality","item_tier":1,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[0]/m_strImportantProperty","label":"Tooltip section info 2: Section attributes 1: Important ability properties 1: Important property","raw_label":true,"kind":"changed","layer":"internal","old":"BuffMeleeDamageBoost","new":"BonusDamagePercent","unit":"","text":"Rebuttal: Tooltip section info 2: Section attributes 1: Important ability properties 1: Important property BuffMeleeDamageBoost to BonusDamagePercent"},
+ {"id":"restorative-locket-healperstack-elevelupboons","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"scale:HealPerStack:ELevelUpBoons","label":"Heal Per Stack scaling with level up boons","kind":"changed","layer":"value","new":0.3,"unit":"","notes":"no_notes","text":"Restorative Locket: Heal Per Stack scaling with level up boons none to 0.3"},
+ {"id":"restorative-locket-healperstack","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"scale:HealPerStack","label":"Heal Per Stack spirit scaling","kind":"changed","layer":"value","old":0.17,"unit":"","notes":"no_notes","text":"Restorative Locket: Heal Per Stack spirit scaling 0.17 to none"},
+ {"id":"restorative-locket-m-mapabilityproperties-healperstack-m-subclassscalefunction-m-vecscalin","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_mapAbilityProperties/HealPerStack/m_subclassScaleFunction/m_vecScalingStats/[=ELevelUpBoons]","label":"Ability properties: Heal per stack: M subclass scale function: Scaling stats: ELevelUpBoons","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Restorative Locket: Ability properties: Heal per stack: M subclass scale function: Scaling stats: ELevelUpBoons","ai_label":"Restorative Locket heal per stack: level-up boon scaling"},
+ {"id":"restorative-locket-m-mapabilityproperties-healperstack-m-subclassscalefunction-m-vecscalin-2","group":"items","entity":"upgrade_restorative_locket","entity_name":"Restorative Locket","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"struct:m_mapAbilityProperties/HealPerStack/m_subclassScaleFunction/m_vecScalingStats/[=ETechPower]","label":"Ability properties: Heal per stack: M subclass scale function: Scaling stats: ETechPower","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Restorative Locket: Ability properties: Heal per stack: M subclass scale function: Scaling stats: ETechPower","ai_label":"Restorative Locket heal per stack: tech power scaling"},
+ {"id":"return-fire-bulletresist","group":"items","entity":"upgrade_return_fire","entity_name":"Return Fire","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:BulletResist","label":"Bullet Resist","kind":"changed","layer":"value","old":6,"new":8,"unit":"%","direction":"buff","notes":"no_notes","text":"Return Fire: Bullet Resist 6% to 8%"},
+ {"id":"rusted-barrel-bulletarmorreduction","group":"items","entity":"upgrade_withering_whip","entity_name":"Rusted Barrel","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:BulletArmorReduction","label":"Bullet Resist","kind":"changed","layer":"value","old":-5,"new":-6,"unit":"%","direction":"nerf","notes":"no_notes","text":"Rusted Barrel: Bullet Resist -5% to -6%"},
+ {"id":"rusted-barrel-abilitycastrange","group":"items","entity":"upgrade_withering_whip","entity_name":"Rusted Barrel","section":"spirit","section_name":"Spirit","item_tier":1,"stat":"prop:AbilityCastRange","label":"Cast Range","kind":"changed","layer":"value","old":23,"new":28,"unit":"m","direction":"buff","notes":"no_notes","text":"Rusted Barrel: Cast Range 23m to 28m"},
+ {"id":"shadow-weave-invismovespeedmod","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:InvisMoveSpeedMod","label":"Invis Sprint Speed","kind":"changed","layer":"value","old":2,"new":5,"unit":"","direction":"buff","notes":"no_notes","text":"Shadow Weave: Invis Sprint Speed 2 to 5"},
+ {"id":"shadow-weave-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecabilityproperties-inv","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecAbilityProperties/[=InvisMoveSpeedMod]","label":"Tooltip section info 2: Section attributes 1: Ability properties: InvisMoveSpeedMod","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Shadow Weave: Tooltip section info 2: Section attributes 1: Ability properties: InvisMoveSpeedMod"},
+ {"id":"sharpshooter-bonussprintspeed","group":"items","entity":"upgrade_sharpshooter","entity_name":"Sharpshooter","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusSprintSpeed","label":"Sprint Speed","kind":"changed","layer":"value","old":1,"new":1.5,"unit":"","direction":"buff","notes":"no_notes","text":"Sharpshooter: Sprint Speed 1 to 1.5"},
+ {"id":"silence-wave-abilityduration","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityDuration","label":"Duration","kind":"changed","layer":"value","old":3.75,"new":3.25,"unit":"s","direction":"nerf","notes":"no_notes","text":"Silence Wave: Duration 3.75s to 3.25s"},
+ {"id":"silence-wave-growthpermeter","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:GrowthPerMeter","label":"Growth per meter","kind":"changed","layer":"value","old":0.135,"new":0.15,"unit":"","notes":"no_notes","text":"Silence Wave: Growth per meter 0.135 to 0.15"},
+ {"id":"silence-wave-initialwidth","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:InitialWidth","label":"Initial width","kind":"changed","layer":"value","old":4.5,"new":5,"unit":"","notes":"no_notes","text":"Silence Wave: Initial width 4.5 to 5"},
+ {"id":"silence-wave-techpowerreduction","group":"items","entity":"upgrade_targeted_silence","entity_name":"Silence Wave","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:TechPowerReduction","label":"Spirit Power","kind":"changed","layer":"value","old":-18,"new":-24,"unit":"","direction":"nerf","notes":"no_notes","text":"Silence Wave: Spirit Power -18 to -24"},
+ {"id":"siphon-bullets-healthsteal","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:HealthSteal","label":"Max HP Steal Per Bullet","kind":"changed","layer":"value","old":55,"new":35,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet 55 to 35"},
+ {"id":"siphon-bullets-healthsteal-elevelupboons","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"scale:HealthSteal:ELevelUpBoons","label":"Max HP Steal Per Bullet scaling with level up boons","kind":"changed","layer":"value","new":0.8,"unit":"","notes":"no_notes","text":"Siphon Bullets: Max HP Steal Per Bullet scaling with level up boons none to 0.8"},
+ {"id":"siphon-bullets-stealduration","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"prop:StealDuration","label":"Steal Duration","kind":"changed","layer":"value","old":20,"new":17,"unit":"s","direction":"nerf","notes":"no_notes","text":"Siphon Bullets: Steal Duration 20s to 17s"},
+ {"id":"siphon-bullets-m-mapabilityproperties-healthsteal-m-subclassscalefunction","group":"items","entity":"upgrade_siphon_bullets","entity_name":"Siphon Bullets","section":"vitality","section_name":"Vitality","item_tier":4,"stat":"struct:m_mapAbilityProperties/HealthSteal/m_subclassScaleFunction","label":"New block: damage scale function (ability properties: health steal: m subclass scale function)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Siphon Bullets: New block: damage scale function (ability properties: health steal: m subclass scale function)","ai_label":"Siphon Bullets health steal damage scaling (new block)"},
+ {"id":"spellslinger-buffduration","group":"items","entity":"upgrade_enchanted_holsters","entity_name":"Spellslinger","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:BuffDuration","label":"Buff Duration","kind":"changed","layer":"value","old":14,"new":18,"unit":"s","direction":"buff","notes":"no_notes","text":"Spellslinger: Buff Duration 14s to 18s"},
+ {"id":"spirit-burn-techrangemultiplier","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechRangeMultiplier","label":"Ability Range","kind":"changed","layer":"value","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Ability Range 10% to 8%"},
+ {"id":"spirit-burn-explosiondamage","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:ExplosionDamage","label":"Explosion Damage","kind":"changed","layer":"value","old":120,"new":110,"unit":"","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Explosion Damage 120 to 110"},
+ {"id":"spirit-burn-techradiusmultiplier","group":"items","entity":"upgrade_spirit_burn","entity_name":"Spirit Burn","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"prop:TechRadiusMultiplier","label":"Radius","kind":"changed","layer":"value","old":10,"new":8,"unit":"%","direction":"nerf","notes":"no_notes","text":"Spirit Burn: Radius 10% to 8%"},
+ {"id":"spirit-sap-techpowerreduction","group":"items","entity":"upgrade_spirit_sap","entity_name":"Spirit Sap","section":"spirit","section_name":"Spirit","item_tier":2,"stat":"prop:TechPowerReduction","label":"Spirit Power","kind":"changed","layer":"value","old":-18,"new":-24,"unit":"","direction":"nerf","notes":"no_notes","text":"Spirit Sap: Spirit Power -18 to -24"},
+ {"id":"tesla-bullets-bonusperchain","group":"items","entity":"upgrade_chain_lightning","entity_name":"Tesla Bullets","section":"weapon","section_name":"Weapon","item_tier":3,"stat":"prop:BonusPerChain","label":"Damage on Jump","kind":"changed","layer":"value","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Tesla Bullets: Damage on Jump 45 to 40"},
+ {"id":"torment-pulse-abilitycooldown","group":"items","entity":"upgrade_tech_damage_pulse","entity_name":"Torment Pulse","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":1.5,"new":1.4,"unit":"s","direction":"buff","notes":"no_notes","text":"Torment Pulse: Cooldown 1.5s to 1.4s"},
+ {"id":"trophy-collector-outofcombathealthregen","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:OutOfCombatHealthRegen","label":"Out of Combat Regen","kind":"changed","layer":"value","old":3.5,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Trophy Collector: Out of Combat Regen 3.5 to 4"},
+ {"id":"trophy-collector-stackinggoldperminute","group":"items","entity":"upgrade_trophy_collector","entity_name":"Trophy Collector","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:StackingGoldPerMinute","label":"Souls per Minute","kind":"changed","layer":"value","old":23,"new":25,"unit":"","notes":"no_notes","text":"Trophy Collector: Souls per Minute 23 to 25"},
+ {"id":"veil-walker-healonveil-elevelupboons","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"scale:HealOnVeil:ELevelUpBoons","label":"Heal on veil scaling with level up boons","kind":"changed","layer":"value","old":3,"new":4,"unit":"","direction":"buff","notes":"no_notes","text":"Veil Walker: Heal on veil scaling with level up boons 3 to 4"},
+ {"id":"veil-walker-invisduration","group":"items","entity":"upgrade_veil_walker","entity_name":"Veil Walker","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"prop:InvisDuration","label":"Invisibility Duration","kind":"changed","layer":"value","old":6,"new":7,"unit":"s","direction":"buff","notes":"no_notes","text":"Veil Walker: Invisibility Duration 6s to 7s"},
+ {"id":"weakening-headshot-bulletresistreduction","group":"items","entity":"upgrade_headshot_booster2","entity_name":"Weakening Headshot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:BulletResistReduction","label":"Bullet Resist","kind":"changed","layer":"value","old":-12,"new":-13,"unit":"%","direction":"nerf","notes":"no_notes","text":"Weakening Headshot: Bullet Resist -12% to -13%"},
+ {"id":"weakening-headshot-debuffduration","group":"items","entity":"upgrade_headshot_booster2","entity_name":"Weakening Headshot","section":"weapon","section_name":"Weapon","item_tier":2,"stat":"prop:DebuffDuration","label":"Debuff Duration","kind":"changed","layer":"value","old":10,"new":12,"unit":"s","direction":"buff","notes":"no_notes","text":"Weakening Headshot: Debuff Duration 10s to 12s"},
+ {"id":"weapon-shielding-damagethreshold","group":"items","entity":"upgrade_weapon_shielding","entity_name":"Weapon Shielding","section":"vitality","section_name":"Vitality","item_tier":2,"stat":"prop:DamageThreshold","label":"Damage Threshold","kind":"changed","layer":"value","old":200,"new":175,"unit":"","notes":"no_notes","text":"Weapon Shielding: Damage Threshold 200 to 175"},
+ {"id":"items-not-in-the-shop-upgrade-nearby-enemy-boost-m-autointrinsicmodifiers-modifier-nearby","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_nearby_enemy_boost","section_name":"upgrade_nearby_enemy_boost","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_nearby_enemy_boost]/m_BerserkerSound","label":"Auto intrinsic modifiers: nearby enemy boost: Berserker sound","raw_label":true,"kind":"changed","layer":"internal","old":"soundevent:Mods.Weapon.Beserk","unit":"","text":"Items not in the shop: Auto intrinsic modifiers: nearby enemy boost: Berserker sound soundevent:Mods.Weapon.Beserk to none"},
+ {"id":"other-abilities-hook-blade-abilitycooldown","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_viper_hookdagger","section_name":"Hook Blade","stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":10,"new":9,"unit":"s","direction":"buff","notes":"no_notes","text":"Other abilities: Cooldown 10s to 9s"},
+ {"id":"other-abilities-synth-plasma-flux-trigger-class","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"synth_plasma_flux_trigger","section_name":"synth_plasma_flux_trigger","stat":"struct:_class","label":"Class","raw_label":true,"kind":"changed","layer":"mechanic","old":"citadel_base_trigger_ability","new":"synth_plasma_flux_trigger","unit":"","notes":"no_notes","text":"Other abilities: Class citadel_base_trigger_ability to synth_plasma_flux_trigger","ai_label":"Synth plasma flux trigger ability class"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-09-26-5205",
  "build": 5205,
  "previous_build": 5203,
@@ -11,10 +11,93 @@
   "previous_commit": "b5e187b458bc709494958278be8f872f5c3326ce",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/b5e187b458bc...92960ab13011"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_warden"
+  ],
+  "nerfed": [
+   "hero_shiv"
+  ],
+  "adjusted": [
+   "hero_mirage"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "upgrade_cloaking_device_active": {
+   "name": "Shadow Weave",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "shadow-weave",
+   "icon": "/img/items/upgrade_cloaking_device_active.webp"
+  }
+ },
+ "abilities": {
+  "ability_warden_riot_protocol": {
+   "name": "Last Stand",
+   "hero": "hero_warden",
+   "slot": 4,
+   "icon": "/img/abilities/ability_warden_riot_protocol.webp"
+  },
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  },
+  "citadel_ability_shiv_killing_blow": {
+   "name": "Killing Blow",
+   "hero": "hero_shiv",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_shiv_killing_blow.webp"
+  },
+  "mirage_sand_phantom": {
+   "name": "Djinn's Mark",
+   "hero": "hero_mirage",
+   "slot": 3,
+   "icon": "/img/abilities/mirage_sand_phantom.webp"
+  }
+ },
  "counts": {
-  "changes": 1,
+  "changes": 5,
   "buffs": 1,
   "nerfs": 0,
   "added": 0,
@@ -22,10 +105,76 @@
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 1,
-  "items": 0
+  "heroes": 4,
+  "items": 1,
+  "values": 1,
+  "mechanic": 2,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d3d9abf50ae09a45eb7e762b9dc2ffe9ebace56f65b68e903c2e9ca19aac6a4e",
+  "generated": "2026-12-11T04:35:08Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "a1fc04ac7d29e195f91546c4af5d207c91ace9247da2e78495b75b4f04f70711",
+  "generated": "2026-12-11T04:35:12Z",
+  "headline": "Warden's Last Stand gets a 41% spirit DPS boost; Mirage and Shiv get small, unclear tweaks",
+  "summary": "This update is small. Warden's ultimate damage scales much harder with spirit power, which is the clearest change and makes Last Stand a stronger finisher in fights. Mirage's Djinn's Mark cooldown scaling function is switched off, and Shiv's Killing Blow no longer counts the caster as an assister for killable checks, which narrows when that execute applies.",
+  "game_wide": "No game-wide changes are included in this update.",
+  "heroes": [
+   {
+    "id": "hero_mirage",
+    "hero": "Mirage",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Djinn's Mark cooldown scale function is disabled, but the data does not show the direction. Impact on cooldown timing is unclear."
+   },
+   {
+    "id": "hero_shiv",
+    "hero": "Shiv",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Caster no longer counts as assister for Killing Blow's killable check. Credit for finishing kills after allies take over is lost."
+   },
+   {
+    "id": "hero_warden",
+    "hero": "Warden",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "buff",
+    "why": "Last Stand DPS spirit scaling rises from 0.8518 to 1.2 (+41%), so spirit builds get a much stronger ultimate."
+   }
+  ],
+  "tokens": {
+   "input": 789,
+   "output": 1343
+  }
+ },
+ "summary_rules": {
+  "buffed": [
+   "hero_warden"
+  ],
+  "nerfed": [],
+  "adjusted": [
+   "hero_mirage",
+   "hero_shiv"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","old":0.85176,"new":1.2,"unit":"","direction":"buff","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 0.8518 to 1.2"}
+ {"id":"mirage-djinn-s-mark-m-mapabilityproperties-abilitycooldown-m-subclassscalefunction-m-bfunc","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"mirage_sand_phantom","section_name":"Djinn's Mark","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_subclassScaleFunction/m_bFunctionDisabled","label":"Ability properties: Ability cooldown: M subclass scale function: Function disabled","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Mirage, Djinn's Mark: Ability properties: Ability cooldown: M subclass scale function: Function disabled none to yes","ai_label":"Mirage Djinn's Mark cooldown scaling function toggle"},
+ {"id":"shiv-killing-blow-m-killablemodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"citadel_ability_shiv_killing_blow","section_name":"Killing Blow","stat":"struct:m_KillableModifier/m_bCasterCountsAsAssister","label":"Killable modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Shiv, Killing Blow: Killable modifier: Caster counts as assister none to no","ai_label":"Shiv Killing Blow: whether the caster counts as an assist"},
+ {"id":"vindicta-assassinate-m-glowenemymodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_GlowEnemyModifier/m_bCasterCountsAsAssister","label":"Glow enemy modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"internal","new":false,"unit":"","text":"Vindicta, Assassinate: Glow enemy modifier: Caster counts as assister none to no"},
+ {"id":"warden-last-stand-pulsedps","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"ability_warden_riot_protocol","section_name":"Last Stand","stat":"scale:PulseDPS","label":"DPS spirit scaling","kind":"changed","layer":"value","old":0.85176,"new":1.2,"unit":"","direction":"buff","notes":"no_notes","text":"Warden, Last Stand: DPS spirit scaling 0.8518 to 1.2"},
+ {"id":"shadow-weave-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilityprope","group":"items","entity":"upgrade_cloaking_device_active","entity_name":"Shadow Weave","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[2]","label":"Tooltip section info 2: Section attributes 1: Important ability properties 3","raw_label":true,"kind":"changed","layer":"internal","old":"important property StatusEffectBuff","unit":"","text":"Shadow Weave: Tooltip section info 2: Section attributes 1: Important ability properties 3 important property StatusEffectBuff to none"}
  ]
 }

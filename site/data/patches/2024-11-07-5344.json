@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2024-11-07-5344",
  "build": 5344,
  "previous_build": 5342,
@@ -11,22 +11,99 @@
   "previous_commit": "ab95eff7942cdb3a94110570d41477218d062501",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/ab95eff7942c...ce2477210de4"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_hornet_snipe": {
+   "name": "Assassinate",
+   "hero": "hero_hornet",
+   "slot": 4,
+   "icon": "/img/abilities/citadel_ability_hornet_snipe.webp"
+  }
+ },
  "counts": {
-  "changes": 2,
+  "changes": 4,
   "buffs": 0,
   "nerfs": 0,
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 0,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "cb5110fde273734caaf5c0a71a76ec398ad7aa644c0e551059acad453b5c8956",
+  "generated": "2026-12-11T04:34:40Z",
+  "headline": "Vindicta's Assassinate gains a charge mechanic: 1s to full charge, 25% damage with no charge",
+  "summary": "This update changes only one ability: Vindicta's Assassinate. The data adds a 1 second full charge time and a 25% damage value for an uncharged cast, where both were previously unset. Because the old behaviour is not in the data, the net effect on her damage output cannot be fully measured from these lines alone.",
+  "game_wide": "No game-wide changes are listed in this update.",
+  "heroes": [
+   {
+    "id": "hero_hornet",
+    "hero": "Vindicta",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "unknown"
+   }
+  ],
+  "tokens": {
+   "input": 718,
+   "output": 749
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_hornet"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"vindicta-assassinate-timetofullcharge","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:TimeToFullCharge","label":"Full Charge Time","kind":"changed","new":1,"unit":"s","notes":"no_notes","text":"Vindicta, Assassinate: Full Charge Time none to 1s"},
- {"id":"vindicta-assassinate-minchargedamagepercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:MinChargeDamagePercent","label":"No Charge Damage","kind":"changed","new":25,"unit":"%","notes":"no_notes","text":"Vindicta, Assassinate: No Charge Damage none to 25%"}
+ {"id":"vindicta-assassinate-timetofullcharge","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:TimeToFullCharge","label":"Full Charge Time","kind":"changed","layer":"value","new":1,"unit":"s","notes":"no_notes","text":"Vindicta, Assassinate: Full Charge Time none to 1s"},
+ {"id":"vindicta-assassinate-minchargedamagepercent","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"prop:MinChargeDamagePercent","label":"No Charge Damage","kind":"changed","layer":"value","new":25,"unit":"%","notes":"no_notes","text":"Vindicta, Assassinate: No Charge Damage none to 25%"},
+ {"id":"vindicta-assassinate-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperti","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=MinChargeDamagePercent]","label":"Ability tooltip details: Ability info sections 1: Basic properties: MinChargeDamagePercent","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Vindicta, Assassinate: Ability tooltip details: Ability info sections 1: Basic properties: MinChargeDamagePercent"},
+ {"id":"vindicta-assassinate-m-abilitytooltipdetails-m-vecabilityinfosections-0-m-vecbasicproperti-2","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"citadel_ability_hornet_snipe","section_name":"Assassinate","stat":"struct:m_AbilityTooltipDetails/m_vecAbilityInfoSections/[0]/m_vecBasicProperties/[=TimeToFullCharge]","label":"Ability tooltip details: Ability info sections 1: Basic properties: TimeToFullCharge","raw_label":true,"kind":"added","layer":"internal","unit":"","text":"Vindicta, Assassinate: Ability tooltip details: Ability info sections 1: Basic properties: TimeToFullCharge"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-02-09-6267",
  "build": 6267,
  "previous_build": 6256,
@@ -11,10 +11,108 @@
   "previous_commit": "724f3431cfe38c1bbe8282ba3e84a902e14b23a2",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/724f3431cfe3...8308785502fb"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "Introducing The Dazzling Celeste",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1823825466506693",
+  "posted": "2026-02-09T22:00:07Z",
+  "gid": "1823825466506693"
+ },
+ "notes": {
+  "title": "Introducing The Dazzling Celeste",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1823825466506693",
+  "posted": "2026-02-09T22:00:07Z",
+  "gid": "1823825466506693",
+  "lines": [
+   "Come one, come all! Today, we're introducing...",
+   "Celeste",
+   "It's not every day that Coney Island's biggest star, The Dazzling Celeste, performs on the streets of Manhattan. Her show begins with Light Eater, where a deep breath lit by her blazing baton coats enemies in front of her, and grants increased damage against them. Following that up, she envelops herself in the prismatic shield of her Dazzling Trick, which explodes and silences nearby enemies who break it. Try not to get distracted by her gliding gracefully through the air, or by the dance of her Radiant Daggers, as you'll regret being underneath them when they rain down from above. As for her memorable final act, the Shining Wonder will make her allies go OOH and her foes go AGGHHH! - \"You are about to see something rare and wonderful!\"",
+   "Celeste is available to play in-game now! Join us on Thursday Feb 12th at 2pm for the release of Apollo and the conclusion of our Old Gods, New Blood update. We'll see you then!"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_fencer"
+  ],
+  "adjusted": [
+   "hero_unicorn"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  }
+ },
+ "abilities": {
+  "ability_melee_unicorn": {
+   "name": "Melee",
+   "hero": "hero_unicorn",
+   "icon": "/img/abilities/ability_melee_unicorn.webp"
+  },
+  "ability_unicorn_dazzlingorb": {
+   "name": "Shining Wonder",
+   "hero": "hero_unicorn",
+   "slot": 4,
+   "icon": "/img/abilities/ability_unicorn_dazzlingorb.webp"
+  },
+  "ability_unicorn_luminousstrike": {
+   "name": "Radiant Daggers",
+   "hero": "hero_unicorn",
+   "slot": 3,
+   "icon": "/img/abilities/ability_unicorn_luminousstrike.webp"
+  },
+  "ability_unicorn_prismaticguard": {
+   "name": "Dazzling Trick",
+   "hero": "hero_unicorn",
+   "slot": 2,
+   "icon": "/img/abilities/ability_unicorn_prismaticguard.webp"
+  },
+  "ability_unicorn_radiantblast": {
+   "name": "Light Eater",
+   "hero": "hero_unicorn",
+   "slot": 1,
+   "icon": "/img/abilities/ability_unicorn_radiantblast.webp"
+  },
+  "citadel_weapon_unicorn_set": {
+   "name": "Weapon",
+   "hero": "hero_unicorn",
+   "icon": "/img/abilities/citadel_weapon_unicorn_set.webp"
+  }
+ },
  "counts": {
-  "changes": 8,
+  "changes": 12,
   "buffs": 0,
   "nerfs": 2,
   "added": 6,
@@ -23,16 +121,72 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 2,
-  "items": 0
+  "items": 0,
+  "values": 8,
+  "mechanic": 2,
+  "internal": 2,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "95661b8f5d6b706cd69b494af9b5fc68421e5307d6ee271e471dae0a60ab3264",
+  "generated": "2026-12-11T04:32:25Z",
+  "count": 2
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "97ab6c1f1f367e47ac3e8a812e518d3e71c66278f8e2b95f6cbb276c7b324bf1",
+  "generated": "2026-12-11T04:38:01Z",
+  "headline": "Apollo's per-boon bullet damage is halved; Celeste joins with six new abilities",
+  "summary": "This update adds Celeste, a new hero whose kit is listed in the notes but not described with numbers, so her strength can't be judged from the data yet. It also halves Apollo's bullet damage per boon, which weakens the scaling that his gun build depends on.",
+  "game_wide": "The data contains no game-wide changes, only hero-specific ones.",
+  "heroes": [
+   {
+    "id": "hero_fencer",
+    "hero": "Apollo",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf",
+    "why": "Bullet damage per boon drops from 1.2 to 0.6 (-50%), halving the payoff of stacking boons on his gun damage."
+   },
+   {
+    "id": "hero_unicorn",
+    "hero": "Celeste",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "nerf",
+    "why": "Her only tuned number is move speed, cut from 6.4 to 6.2 (-3%). The new kit has no values here, so its power level is unclear."
+   }
+  ],
+  "tokens": {
+   "input": 1071,
+   "output": 970
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_fencer",
+   "hero_unicorn"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"apollo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","old":1.2,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo: Bullet damage per boon 1.2 to 0.6"},
- {"id":"celeste-melee-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_melee_unicorn","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Melee: New ability"},
- {"id":"celeste-shining-wonder-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: New ability"},
- {"id":"celeste-radiant-daggers-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Radiant Daggers: New ability"},
- {"id":"celeste-dazzling-trick-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Dazzling Trick: New ability"},
- {"id":"celeste-light-eater-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Light Eater: New ability"},
- {"id":"celeste-emaxmovespeed","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","old":6.4,"new":6.2,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Celeste: Move speed 6.4m/s to 6.2m/s"},
- {"id":"celeste-weapon-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Celeste, Weapon: New ability"}
+ {"id":"apollo-modifier-value-base-bullet-damage-from-level","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"level:MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL","label":"Bullet damage per boon","kind":"changed","layer":"value","old":1.2,"new":0.6,"unit":"","direction":"nerf","notes":"no_notes","text":"Apollo: Bullet damage per boon 1.2 to 0.6"},
+ {"id":"apollo-m-strhideoutrichpresence","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_strHideoutRichPresence","label":"Hideout rich presence","raw_label":true,"kind":"changed","layer":"internal","old":"#Steam_Citadel_Hideout_Ava","new":"#Steam_Citadel_Hideout_Fencer","unit":"","text":"Apollo: Hideout rich presence #Steam_Citadel_Hideout_Ava to #Steam_Citadel_Hideout_Fencer"},
+ {"id":"celeste-melee-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_melee_unicorn","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Melee: New ability"},
+ {"id":"celeste-shining-wonder-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_dazzlingorb","section_name":"Shining Wonder","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Shining Wonder: New ability"},
+ {"id":"celeste-radiant-daggers-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_luminousstrike","section_name":"Radiant Daggers","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Radiant Daggers: New ability"},
+ {"id":"celeste-dazzling-trick-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_prismaticguard","section_name":"Dazzling Trick","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Dazzling Trick: New ability"},
+ {"id":"celeste-light-eater-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"ability_unicorn_radiantblast","section_name":"Light Eater","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Light Eater: New ability"},
+ {"id":"celeste-emaxmovespeed","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"stat:EMaxMoveSpeed","label":"Move speed","kind":"changed","layer":"value","old":6.4,"new":6.2,"unit":"m/s","direction":"nerf","notes":"no_notes","text":"Celeste: Move speed 6.4m/s to 6.2m/s"},
+ {"id":"celeste-m-bnagunfalloffrange","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_bNAGunFalloffRange","label":"Na gun falloff range","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Celeste: Na gun falloff range none to yes"},
+ {"id":"celeste-m-bprereleaseonly","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Celeste: Prerelease only yes to no","ai_label":"Celeste prerelease-only access flag"},
+ {"id":"celeste-m-strhideoutrichpresence","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_strHideoutRichPresence","label":"Hideout rich presence","raw_label":true,"kind":"changed","layer":"internal","old":"#Steam_Citadel_Hideout_Scheming","new":"#Steam_Citadel_Hideout_Glitter","unit":"","text":"Celeste: Hideout rich presence #Steam_Citadel_Hideout_Scheming to #Steam_Citadel_Hideout_Glitter"},
+ {"id":"celeste-weapon-added","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"citadel_weapon_unicorn_set","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Celeste, Weapon: New ability"}
  ]
 }

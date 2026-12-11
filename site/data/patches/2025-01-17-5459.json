@@ -1,0 +1,89 @@
+{
+ "schema": 2,
+ "id": "2025-01-17-5459",
+ "build": 5459,
+ "previous_build": 5458,
+ "date": "2025-01-17",
+ "time": "2025-01-17T20:55:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b17ef409b747478bec195ee2de8819690097cc68",
+  "previous_commit": "750182f6066988cf2b304a9a33e7364470735780",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/750182f60669...b17ef409b747"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  }
+ },
+ "abilities": {
+  "ability_crackshot": {
+   "name": "Crackshot",
+   "hero": "hero_astro",
+   "slot": 3,
+   "icon": "/img/abilities/ability_crackshot.webp"
+  },
+  "ability_nano_shadow_pulse": {
+   "name": "Return to Shadows",
+   "hero": "hero_nano",
+   "slot": 4,
+   "icon": "/img/abilities/ability_nano_shadow_pulse.webp"
+  }
+ },
+ "counts": {
+  "changes": 5,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 2,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 5,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"calico-return-to-shadows-m-buffparticle","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_BuffParticle","label":"Buff particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/abilities/pocket/pocket_damage_buff.vpcf","unit":"","text":"Calico, Return to Shadows: Buff particle none to resource_name:particles/abilities/pocket/pocket_damage_buff.vpcf"},
+ {"id":"calico-return-to-shadows-m-debuffmodifier-m-strparticleeffect","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_DebuffModifier/m_strParticleEffect","label":"Debuff modifier: Particle effect","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:","new":"resource_name:particles/abilities/nano/nano_ultimate_shadows_buff.vpcf","unit":"","text":"Calico, Return to Shadows: Debuff modifier: Particle effect resource_name: to resource_name:particles/abilities/nano/nano_ultimate_shadows_buff.vpcf"},
+ {"id":"calico-return-to-shadows-m-debuffmodifier-m-strparticlestatuseffect","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_DebuffModifier/m_strParticleStatusEffect","label":"Debuff modifier: Particle status effect","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Calico, Return to Shadows: Debuff modifier: Particle status effect none to resource_name:"},
+ {"id":"calico-return-to-shadows-m-escapemodifier-m-transformparticle","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"ability_nano_shadow_pulse","section_name":"Return to Shadows","stat":"struct:m_EscapeModifier/m_TransformParticle","label":"Escape modifier: Transform particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:","unit":"","text":"Calico, Return to Shadows: Escape modifier: Transform particle none to resource_name:"},
+ {"id":"holliday-crackshot-m-headshotvictimsound","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"ability_crackshot","section_name":"Crackshot","stat":"struct:m_HeadShotVictimSound","label":"Head shot victim sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:Holliday.A3.Crackshot.Headshot.Confirm.Victim","unit":"","text":"Holliday, Crackshot: Head shot victim sound none to soundevent:Holliday.A3.Crackshot.Headshot.Confirm.Victim"}
+ ]
+}

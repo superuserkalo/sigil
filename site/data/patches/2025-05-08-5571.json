@@ -1,0 +1,119 @@
+{
+ "schema": 2,
+ "id": "2025-05-08-5571",
+ "build": 5571,
+ "previous_build": 5568,
+ "date": "2025-05-08",
+ "time": "2025-05-09T00:47:31Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "790dc675584d81f8d06cfc18de2f3b4bd717249f",
+  "previous_commit": "99b80e8221e930a13690a2387ff754440183791c",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/99b80e8221e9...790dc675584d"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bebop",
+   "hero_krill",
+   "hero_orion",
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "ability_guided_arrow": {
+   "name": "Guided Owl",
+   "hero": "hero_orion",
+   "slot": 4,
+   "icon": "/img/abilities/ability_guided_arrow.webp"
+  },
+  "ability_ult_combo": {
+   "name": "Combo",
+   "hero": "hero_krill",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ult_combo.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  },
+  "viscous_goo_bowling_ball": {
+   "name": "Goo Ball",
+   "hero": "hero_viscous",
+   "slot": 4,
+   "icon": "/img/abilities/viscous_goo_bowling_ball.webp"
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 4,
+  "items": 0,
+  "values": 0,
+  "mechanic": 4,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "bc97424163a5e410f6c26094420152ed974d27e9a458390acf5828ee86ec5880",
+  "generated": "2026-12-11T04:33:57Z",
+  "count": 4
+ },
+ "changes": [
+ {"id":"bebop-sticky-bomb-m-killcheckmodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_KillCheckModifier/m_bCasterCountsAsAssister","label":"Kill check modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Bebop, Sticky Bomb: Kill check modifier: Caster counts as assister none to no","ai_label":"Caster counts as an assist for kill credit"},
+ {"id":"grey-talon-guided-owl-m-killcheckmodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"ability_guided_arrow","section_name":"Guided Owl","stat":"struct:m_KillCheckModifier/m_bCasterCountsAsAssister","label":"Kill check modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Grey Talon, Guided Owl: Kill check modifier: Caster counts as assister none to no","ai_label":"Caster counts as an assist for kill credit"},
+ {"id":"mo-krill-combo-m-killcheckmodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"ability_ult_combo","section_name":"Combo","stat":"struct:m_KillCheckModifier/m_bCasterCountsAsAssister","label":"Kill check modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Mo & Krill, Combo: Kill check modifier: Caster counts as assister none to no","ai_label":"Caster counts as an assist for kill credit"},
+ {"id":"viscous-goo-ball-m-damagepreventionmodifier-m-bcastercountsasassister","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_goo_bowling_ball","section_name":"Goo Ball","stat":"struct:m_DamagePreventionModifier/m_bCasterCountsAsAssister","label":"Damage prevention modifier: Caster counts as assister","raw_label":true,"kind":"changed","layer":"mechanic","new":false,"unit":"","notes":"no_notes","text":"Viscous, Goo Ball: Damage prevention modifier: Caster counts as assister none to no","ai_label":"Caster counts as an assist for damage prevention credit"}
+ ]
+}

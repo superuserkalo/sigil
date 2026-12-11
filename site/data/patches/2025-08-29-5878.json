@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-29-5878",
  "build": 5878,
  "previous_build": 5869,
@@ -11,28 +11,244 @@
   "previous_commit": "cd785d890ab67e9974f2c946923bda0103a2dd70",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/cd785d890ab6...f274c4c6a9c2"
  },
- "official_notes": null,
+ "kind": "data",
+ "official_notes": {
+  "title": "You Can't Kill Victor",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1809235871630816",
+  "posted": "2025-08-29T21:00:02Z",
+  "gid": "1809235871630816"
+ },
+ "notes": {
+  "title": "You Can't Kill Victor",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1809235871630816",
+  "posted": "2025-08-29T21:00:02Z",
+  "gid": "1809235871630816",
+  "lines": [
+   "Hero Spotlight: Victor",
+   "A man who walks the line between life and death. Victor has learned to harness pain into power, shocking himself with Jumpstart to get his adrenaline rushing and his faulty heart pumping. He welcomes incoming damage with open (albeit mismatched) arms, channeling it into his Pain Battery and granting enemies a taste of the pain he endures. Get too close and risk getting caught in his Aura of Suffering, but hey, at least you'll be suffering together! And just when you think you've taken him down... Think again. - 'They don't have what it takes to kill me.'",
+   "With Victor joining us today in the Cursed Apple, that concludes the rollout of our Six Hero Update. Thank you to everyone for participating in voting, we have loved seeing all the discourse and heart-felt campaigns for your favorite heroes over the last two weeks.",
+   "Quick Voting Stats:",
+   "Nearly 6 million votes were cast in total by the community",
+   "The highest number of votes cast by an individual player was 203",
+   "Billy won with the largest lead at just over 30% of the total votes at the time of his release",
+   "The Doorman and Paige was the closest contest, with only a 0.85% difference in favor of The Doorman"
+  ],
+  "checked": false
+ },
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm",
+   "hero_drifter",
+   "hero_frank"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  },
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "upgrade_glass_cannon": {
+   "name": "Glass Cannon",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "glass-cannon",
+   "icon": "/img/items/upgrade_glass_cannon.webp"
+  }
+ },
+ "abilities": {
+  "ability_bookworm_dragonfire": {
+   "name": "Conjure Dragon",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_frank_painaura": {
+   "name": "Aura of Suffering",
+   "hero": "hero_frank",
+   "slot": 3,
+   "icon": "/img/abilities/ability_frank_painaura.webp"
+  },
+  "ability_frank_revive": {
+   "name": "Shocking Reanimation",
+   "hero": "hero_frank",
+   "slot": 4,
+   "icon": "/img/abilities/ability_frank_revive.webp"
+  },
+  "ability_frank_selfzap": {
+   "name": "Jumpstart",
+   "hero": "hero_frank",
+   "slot": 2,
+   "icon": "/img/abilities/ability_frank_selfzap.webp"
+  },
+  "ability_frank_shocktarget": {
+   "name": "Pain Battery"
+  },
+  "ability_frank_shocktarget2": {
+   "name": "Pain Battery",
+   "hero": "hero_frank",
+   "slot": 1,
+   "icon": "/img/abilities/ability_frank_shocktarget2.webp"
+  },
+  "ability_melee_frank": {
+   "name": "Melee",
+   "hero": "hero_frank",
+   "icon": "/img/abilities/ability_melee_frank.webp"
+  },
+  "citadel_weapon_drifter_set": {
+   "name": "Weapon",
+   "hero": "hero_drifter",
+   "icon": "/img/abilities/citadel_weapon_drifter_set.webp"
+  },
+  "citadel_weapon_frank_set": {
+   "name": "citadel_weapon_frank_set"
+  },
+  "citadel_weapon_frank_set2": {
+   "name": "Weapon",
+   "hero": "hero_frank",
+   "icon": "/img/abilities/citadel_weapon_frank_set2.webp"
+  }
+ },
  "counts": {
-  "changes": 8,
+  "changes": 32,
   "buffs": 1,
   "nerfs": 1,
-  "added": 6,
+  "added": 9,
   "removed": 0,
   "in_notes": 0,
   "not_in_notes": 0,
   "unmatched": 0,
-  "heroes": 2,
-  "items": 0
+  "heroes": 3,
+  "items": 1,
+  "values": 8,
+  "mechanic": 21,
+  "internal": 3,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c3dd743ac6a95456ab0feab608d887bbd888628de32a720da799826688e5e32a",
+  "generated": "2026-12-11T04:33:20Z",
+  "count": 19
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ec9614e68e0b3c7f23d52a358163def1001e7510628a97315d252bc8719147c2",
+  "generated": "2026-12-11T04:33:21Z",
+  "headline": "Victor arrives as a new hero; Paige's Conjure Dragon gets tighter tether and wall reflection",
+  "summary": "This update adds Victor, a new hero whose abilities come with no numeric values in the data, so his balance can't be read yet. Paige's Conjure Dragon is tuned with a shorter spring length and smaller trace radius, plus new wall reflection. Drifter's weapon entries have values removed without old and new figures, so their direction can't be judged from this data.",
+  "game_wide": "The data shows no game-wide stat changes; the only shared change is a new notification modifier on Glass Cannon, so the update's impact is mostly new hero content.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "mixed",
+    "size": "medium",
+    "rules": "mixed"
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_frank",
+    "hero": "Victor",
+    "verdict": "mixed",
+    "size": "large",
+    "rules": "unknown",
+    "why": "New hero with six new abilities but no stat values in the data, so his power level can't be judged until numbers are published."
+   }
+  ],
+  "tokens": {
+   "input": 1436,
+   "output": 1516
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_bookworm",
+   "hero_drifter",
+   "hero_frank"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-weapon-m-flbulletradius","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter, Weapon: Bullet radius 5 to 6"},
- {"id":"drifter-weapon-m-ibullets","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","old":5,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullets per shot 5 to 3"},
- {"id":"victor-aura-of-suffering-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: New ability"},
- {"id":"victor-shocking-reanimation-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Shocking Reanimation: New ability"},
- {"id":"victor-jumpstart-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Jumpstart: New ability"},
- {"id":"victor-pain-battery-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_shocktarget2","section_name":"Pain Battery","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Pain Battery: New ability"},
- {"id":"victor-melee-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_melee_frank","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Melee: New ability"},
- {"id":"victor-weapon-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"citadel_weapon_frank_set2","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","unit":"","notes":"no_notes","text":"Victor, Weapon: New ability"}
+ {"id":"drifter-weapon-m-flbulletradius","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_flBulletRadius","label":"Bullet radius","kind":"changed","layer":"value","old":5,"new":6,"unit":"","direction":"buff","notes":"no_notes","text":"Drifter, Weapon: Bullet radius 5 to 6"},
+ {"id":"drifter-weapon-m-ibullets","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"weapon:m_iBullets","label":"Bullets per shot","kind":"changed","layer":"value","old":5,"new":3,"unit":"","direction":"nerf","notes":"no_notes","text":"Drifter, Weapon: Bullets per shot 5 to 3"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-1-0","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[1]/[0]","label":"Origin offsets left 2 1","raw_label":true,"kind":"changed","layer":"mechanic","old":-12,"new":-22,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 2 1 -12 to -22","ai_label":"Drifter left weapon origin offset, point 2 X"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-1-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[1]/[1]","label":"Origin offsets left 2 2","raw_label":true,"kind":"changed","layer":"mechanic","old":10,"new":18,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 2 2 10 to 18","ai_label":"Drifter left weapon origin offset, point 2 Y"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-2-0","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[2]/[0]","label":"Origin offsets left 3 1","raw_label":true,"kind":"changed","layer":"mechanic","old":-24,"new":22,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 3 1 -24 to 22","ai_label":"Drifter left weapon origin offset, point 3 X"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-2-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[2]/[1]","label":"Origin offsets left 3 2","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":-18,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 3 2 20 to -18","ai_label":"Drifter left weapon origin offset, point 3 Y"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-3","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[3]","label":"Origin offsets left 4","raw_label":true,"kind":"changed","layer":"mechanic","old":"12, -10","unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 4 12, -10 to none","ai_label":"Drifter left weapon origin offset, point 4 (removed)"},
+ {"id":"drifter-weapon-m-vecoriginoffsetsleft-4","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_vecOriginOffsetsLeft/[4]","label":"Origin offsets left 5","raw_label":true,"kind":"changed","layer":"mechanic","old":"24, -20","unit":"","notes":"no_notes","text":"Drifter, Weapon: Origin offsets left 5 24, -20 to none","ai_label":"Drifter left weapon origin offset, point 5 (removed)"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-1-0","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[1]/[0]","label":"Weapon info: Origin offsets 2 1","raw_label":true,"kind":"changed","layer":"mechanic","old":12,"new":22,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 2 1 12 to 22","ai_label":"Drifter weapon info origin offset, point 2 X"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-1-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[1]/[1]","label":"Weapon info: Origin offsets 2 2","raw_label":true,"kind":"changed","layer":"mechanic","old":6.5,"new":11,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 2 2 6.5 to 11","ai_label":"Drifter weapon info origin offset, point 2 Y"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-2-0","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[2]/[0]","label":"Weapon info: Origin offsets 3 1","raw_label":true,"kind":"changed","layer":"mechanic","old":24,"new":-16,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 3 1 24 to -16","ai_label":"Drifter weapon info origin offset, point 3 X"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-2-1","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[2]/[1]","label":"Weapon info: Origin offsets 3 2","raw_label":true,"kind":"changed","layer":"mechanic","old":13,"new":-11,"unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 3 2 13 to -11","ai_label":"Drifter weapon info origin offset, point 3 Y"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-3","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[3]","label":"Weapon info: Origin offsets 4","raw_label":true,"kind":"changed","layer":"mechanic","old":"-9, -6.5","unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 4 -9, -6.5 to none","ai_label":"Drifter weapon info origin offset, point 4 (removed)"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecoriginoffsets-4","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecOriginOffsets/[4]","label":"Weapon info: Origin offsets 5","raw_label":true,"kind":"changed","layer":"mechanic","old":"-18, -13","unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Origin offsets 5 -18, -13 to none","ai_label":"Drifter weapon info origin offset, point 5 (removed)"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecscatteroffsets-3","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecScatterOffsets/[3]","label":"Weapon info: Scatter offsets 4","raw_label":true,"kind":"changed","layer":"mechanic","old":"0, 0","unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Scatter offsets 4 0, 0 to none","ai_label":"Drifter weapon info scatter offset, point 4 (removed)"},
+ {"id":"drifter-weapon-m-weaponinfo-m-vecscatteroffsets-4","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_WeaponInfo/m_vecScatterOffsets/[4]","label":"Weapon info: Scatter offsets 5","raw_label":true,"kind":"changed","layer":"mechanic","old":"0, 0","unit":"","notes":"no_notes","text":"Drifter, Weapon: Weapon info: Scatter offsets 5 0, 0 to none","ai_label":"Drifter weapon info scatter offset, point 5 (removed)"},
+ {"id":"drifter-weapon-m-strswipetracerparticleright","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"citadel_weapon_drifter_set","section_name":"Weapon","stat":"struct:m_strSwipeTracerParticleRight","label":"Swipe tracer particle right","raw_label":true,"kind":"changed","layer":"internal","old":"resource_name:particles/weapon_fx/drifter/drifter_weapon_tracer_v2.vpcf","new":"resource_name:particles/weapon_fx/drifter/drifter_weapon_tracer_v2_r.vpcf","unit":"","text":"Drifter, Weapon: Swipe tracer particle right resource_name:particles/weapon_fx/drifter/drifter_weapon_tracer_v2.vpcf to resource_name:particles/weapon_fx/drifter/drifter_weapon_tracer_v2_r.vpcf"},
+ {"id":"paige-conjure-dragon-flidealspringlength","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:flIdealSpringLength","label":"Ideal spring length","raw_label":true,"kind":"changed","layer":"mechanic","old":170,"new":140,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Ideal spring length 170 to 140","ai_label":"Paige Conjure Dragon ideal spring length"},
+ {"id":"paige-conjure-dragon-m-bshouldreflectagainstwall","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_bShouldReflectAgainstWall","label":"Should reflect against wall","raw_label":true,"kind":"changed","layer":"mechanic","new":true,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Should reflect against wall none to yes","ai_label":"Paige Conjure Dragon reflects against walls"},
+ {"id":"paige-conjure-dragon-m-fltraceradius","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Conjure Dragon","stat":"struct:m_flTraceRadius","label":"Trace radius","raw_label":true,"kind":"changed","layer":"mechanic","old":20,"new":15,"unit":"","notes":"no_notes","text":"Paige, Conjure Dragon: Trace radius 20 to 15","ai_label":"Paige Conjure Dragon trace radius"},
+ {"id":"victor-aura-of-suffering-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_painaura","section_name":"Aura of Suffering","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Aura of Suffering: New ability"},
+ {"id":"victor-shocking-reanimation-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_revive","section_name":"Shocking Reanimation","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Shocking Reanimation: New ability"},
+ {"id":"victor-jumpstart-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_selfzap","section_name":"Jumpstart","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Jumpstart: New ability"},
+ {"id":"victor-pain-battery-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_frank_shocktarget2","section_name":"Pain Battery","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Pain Battery: New ability"},
+ {"id":"victor-melee-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"ability_melee_frank","section_name":"Melee","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Melee: New ability"},
+ {"id":"victor-m-bprereleaseonly","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_bPrereleaseOnly","label":"Prerelease only","raw_label":true,"kind":"changed","layer":"mechanic","old":true,"new":false,"unit":"","notes":"no_notes","text":"Victor: Prerelease only yes to no","ai_label":"Victor prerelease only"},
+ {"id":"victor-weapon-added","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"citadel_weapon_frank_set2","section_name":"Weapon","stat":"entity:added","label":"New ability","kind":"added","layer":"value","unit":"","notes":"no_notes","text":"Victor, Weapon: New ability"},
+ {"id":"glass-cannon-m-procnotificationmodifier","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_ProcNotificationModifier","label":"New modifier: notification (proc notification modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Glass Cannon: New modifier: notification (proc notification modifier)","ai_label":"Glass Cannon new proc notification modifier (added)"},
+ {"id":"glass-cannon-m-deathparticle","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_DeathParticle","label":"Death particle","raw_label":true,"kind":"changed","layer":"internal","new":"resource_name:particles/upgrades/glass_cannon_death.vpcf","unit":"","text":"Glass Cannon: Death particle none to resource_name:particles/upgrades/glass_cannon_death.vpcf"},
+ {"id":"glass-cannon-m-deathsound","group":"items","entity":"upgrade_glass_cannon","entity_name":"Glass Cannon","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"struct:m_DeathSound","label":"Death sound","raw_label":true,"kind":"changed","layer":"internal","new":"soundevent:","unit":"","text":"Glass Cannon: Death sound none to soundevent:"},
+ {"id":"other-abilities-pain-battery-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_frank_shocktarget","section_name":"Pain Battery","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"},
+ {"id":"other-abilities-citadel-weapon-frank-set-added","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_weapon_frank_set","section_name":"citadel_weapon_frank_set","stat":"entity:added","label":"New ability","kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New ability"}
  ]
 }

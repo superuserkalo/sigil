@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2024-10-11-5258",
+ "build": 5258,
+ "previous_build": 5257,
+ "date": "2024-10-11",
+ "time": "2024-10-11T20:43:38Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "dcb77dae709ca588408cfea3eb378c0fff80802c",
+  "previous_commit": "44ac05f420da7607352eb6862f0372fad000863b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/44ac05f420da...dcb77dae709c"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "modifiers.vdata",
+   "about": "Shared modifiers: stuns, lifesteal and other effects",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "ability_golden_idol",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 1,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "823da2609b9588aeaf8e5e030c16dc4a5a9cbbe035fc242e4c6236834c6d2ab7",
+  "generated": "2026-12-11T04:34:56Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"other-abilities-ability-golden-idol-m-autointrinsicmodifiers","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_AutoIntrinsicModifiers","label":"Auto intrinsic modifiers","raw_label":true,"kind":"changed","layer":"mechanic","old":"list of 1","unit":"","notes":"no_notes","text":"Other abilities: Auto intrinsic modifiers list of 1 to none","ai_label":"Automatic intrinsic modifiers for golden idol ability (removed)"},
+ {"id":"other-abilities-ability-golden-idol-m-holdingidolmodifier","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"ability_golden_idol","stat":"struct:m_HoldingIdolModifier","label":"New modifier: holding golden idol (holding idol modifier)","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Other abilities: New modifier: holding golden idol (holding idol modifier)","ai_label":"Holding golden idol modifier (added)"},
+ {"id":"visible-to-enemies-bring-urn-to-an-altar-modifier-entry","group":"general","entity":"modifiers-modifier_citadel_holding_golden_idol","entity_name":"Visible to enemies! Bring Urn to an Altar (modifier)","section":"base","section_name":"","stat":"struct:entry","label":"Entry removed","raw_label":true,"kind":"removed","layer":"mechanic","unit":"","notes":"no_notes","text":"Visible to enemies! Bring Urn to an Altar (modifier): Entry removed","ai_label":"Enemy visibility modifier when bringing Urn to altar entry (removed)"}
+ ]
+}

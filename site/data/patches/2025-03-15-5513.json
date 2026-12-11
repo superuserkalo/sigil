@@ -1,0 +1,70 @@
+{
+ "schema": 2,
+ "id": "2025-03-15-5513",
+ "build": 5513,
+ "previous_build": 5512,
+ "date": "2025-03-15",
+ "time": "2025-03-16T03:33:12Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "cfc5905419059a74885fd6489aa639a892699d44",
+  "previous_commit": "937b6cc1fcbe1c736647ea901aa09149a5a5e1be",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/937b6cc1fcbe...cfc590541905"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "npc_units.vdata",
+   "about": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 10,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 10,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "814d8a81cdcfdd8338804187abf714261cea3e8a1814b1538f9c4d9ff1bb3deb",
+  "generated": "2026-12-11T04:34:07Z",
+  "count": 10
+ },
+ "changes": [
+ {"id":"neutral-base-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_base","entity_name":"Neutral base (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral base (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral base gold reward bonus percent per minute"},
+ {"id":"neutral-gargoyle-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_gargoyle","entity_name":"Neutral gargoyle (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral gargoyle (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral gargoyle gold reward bonus percent per minute"},
+ {"id":"neutral-sinners-sacrifice-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_sinners_sacrifice","entity_name":"Neutral sinners sacrifice (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral sinners sacrifice (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral sinners sacrifice gold reward bonus percent per minute"},
+ {"id":"neutral-trashbug-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trashbug","entity_name":"Neutral trashbug (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trashbug (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral trashbug gold reward bonus percent per minute"},
+ {"id":"neutral-trooper-normal-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_normal","entity_name":"Neutral trooper normal (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper normal (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral trooper (normal) gold reward bonus percent per minute"},
+ {"id":"neutral-trooper-strong-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_strong","entity_name":"Neutral trooper strong (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper strong (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral trooper (strong) gold reward bonus percent per minute"},
+ {"id":"neutral-trooper-weak-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_trooper_weak","entity_name":"Neutral trooper weak (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral trooper weak (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral trooper (weak) gold reward bonus percent per minute"},
+ {"id":"neutral-vault-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_vault","entity_name":"Neutral vault (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral vault (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral vault gold reward bonus percent per minute"},
+ {"id":"neutral-whack-a-ghost-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-neutral_whack_a_ghost","entity_name":"Neutral whack a ghost (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Neutral whack a ghost (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral whack a ghost gold reward bonus percent per minute"},
+ {"id":"npc-super-neutral-herotest-npc-m-flgoldrewardbonuspercentperminute","group":"general","entity":"npc_units-npc_super_neutral_herotest","entity_name":"Npc super neutral herotest (NPC)","section":"base","section_name":"","stat":"struct:m_flGoldRewardBonusPercentPerMinute","label":"Gold reward bonus percent per minute","raw_label":true,"kind":"changed","layer":"mechanic","old":0.92,"new":1.08,"unit":"","trend":"up","notes":"no_notes","text":"Npc super neutral herotest (NPC): Gold reward bonus percent per minute 0.92 to 1.08","ai_label":"Neutral super herotest gold reward bonus percent per minute"}
+ ]
+}

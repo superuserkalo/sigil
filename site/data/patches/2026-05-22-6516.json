@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2026-05-22-6516",
  "build": 6516,
  "previous_build": 6514,
@@ -11,8 +11,48 @@
   "previous_commit": "030ad35bd3146e3ee5313b3bbdad721624ff3fb2",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/030ad35bd314...31cfe798099d"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_viscous"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  }
+ },
+ "abilities": {
+  "viscous_telepunch": {
+   "name": "Puddle Punch",
+   "hero": "hero_viscous",
+   "slot": 3,
+   "icon": "/img/abilities/viscous_telepunch.webp"
+  }
+ },
  "counts": {
   "changes": 2,
   "buffs": 1,
@@ -23,10 +63,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "759f3c85f7955d794df06eb52ef69a7dbb792c2e9e436c2fb03d823ec8d0da42",
+  "generated": "2026-12-11T04:37:45Z",
+  "headline": "Viscous: Puddle Punch upgrade 3 damage reduced from 45 to 40 (about 11%)",
+  "summary": "This update makes one change, a damage reduction on Viscous's Puddle Punch upgrade 3. The data lists the change twice with conflicting sign tags, but the clean 45 to 40 line shows a drop, so we read it as a nerf. Valve's notes are empty, so there is no stated rationale.",
+  "game_wide": "No game-wide changes apply to this update.",
+  "heroes": [
+   {
+    "id": "hero_viscous",
+    "hero": "Viscous",
+    "verdict": "nerf",
+    "size": "small",
+    "rules": "mixed"
+   }
+  ],
+  "tokens": {
+   "input": 738,
+   "output": 892
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_viscous"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"kind":"changed","old":-45,"new":-40,"unit":"","direction":"buff","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) -45 to -40"},
- {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"kind":"changed","old":45,"new":40,"unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch: Damage (upgrade 3) 45 to 40"}
+ {"id":"viscous-puddle-punch-3-damage","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:Damage","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-45,"new":-40,"old_display":"-45","new_display":"-40","unit":"","direction":"buff","notes":"no_notes","text":"Viscous, Puddle Punch T3 upgrade: -45 Damage to -40 Damage"},
+ {"id":"viscous-puddle-punch-3-damageheavymelee","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"viscous_telepunch","section_name":"Puddle Punch","stat":"upgrade:3:DamageHeavyMelee","label":"Damage","tier":3,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":45,"new":40,"old_display":"+45","new_display":"+40","unit":"","direction":"nerf","notes":"no_notes","text":"Viscous, Puddle Punch T3 upgrade: +45 Damage to +40 Damage"}
  ]
 }

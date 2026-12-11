@@ -1,0 +1,77 @@
+{
+ "schema": 2,
+ "id": "2026-01-09-6089",
+ "build": 6089,
+ "previous_build": 6084,
+ "date": "2026-01-09",
+ "time": "2026-01-09T22:07:46Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "9bb01639d1d6eb5dc6ea65fd40f2e1c84874c54f",
+  "previous_commit": "49b928b115289edcee5669c98d9281838a5ad76d",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/49b928b11528...9bb01639d1d6"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_magician"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  }
+ },
+ "abilities": {
+  "ability_magician_magicbolt": {
+   "name": "Vexing Bolt",
+   "hero": "hero_magician",
+   "slot": 1,
+   "icon": "/img/abilities/ability_magician_magicbolt.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "25528cc6fd2627161f80a38ab915da1ee8001d28b4c7081c7641b26ffdacf197",
+  "generated": "2026-12-11T04:32:48Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"sinclair-vexing-bolt-m-nabilitytargetflags","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"ability_magician_magicbolt","section_name":"Vexing Bolt","stat":"struct:m_nAbilityTargetFlags","label":"Ability target flags","raw_label":true,"kind":"changed","layer":"mechanic","old":"","new":"CITADEL_UNIT_TARGET_FLAG_PENETRATE_INVULNERABLE","unit":"","notes":"no_notes","text":"Sinclair, Vexing Bolt: Ability target flags  to CITADEL_UNIT_TARGET_FLAG_PENETRATE_INVULNERABLE","ai_label":"Vexing Bolt target flag: can hit invulnerable units"}
+ ]
+}

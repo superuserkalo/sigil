@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "2026-09-07-6686",
+ "build": 6686,
+ "previous_build": 6684,
+ "date": "2026-09-07",
+ "time": "2026-09-07T19:09:16Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "70a264134418d4546776e3a993245fdb12138200",
+  "previous_commit": "c34d25e806a6410f00037d34782d45fe2b9f550f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/c34d25e806a6...70a264134418"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_werewolf_maulingleap": {
+   "name": "Mauling Leap",
+   "icon": "/img/abilities/ability_werewolf_maulingleap.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "27ff0b10f823a159e20d00703bed47c3600d5fafd2e0a25a234d51ac4d2b876a",
+  "generated": "2026-12-11T04:31:09Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-mauling-leap-m-flvelocitycarryoveronhit","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_werewolf_maulingleap","section_name":"Mauling Leap","stat":"struct:m_flVelocityCarryoverOnHit","label":"Velocity carryover on hit","raw_label":true,"kind":"changed","layer":"mechanic","old":-0.15,"new":0,"unit":"","notes":"no_notes","text":"Other abilities: Velocity carryover on hit -0.15 to 0","ai_label":"Mauling Leap velocity carried over on hit"}
+ ]
+}

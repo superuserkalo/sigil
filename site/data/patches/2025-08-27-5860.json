@@ -1,18 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-08-27-5860",
  "build": 5860,
- "previous_build": 5856,
+ "previous_build": 5859,
  "date": "2025-08-27",
  "time": "2025-08-28T02:33:43Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "2681c54fe02a59904edbb9eff060ce6015eb0e21",
-  "previous_commit": "50042fa782ec2bc41a00520b961d1d4375e7cbe7",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/50042fa782ec...2681c54fe02a"
+  "previous_commit": "1f023c6df264aa744b24e7ad1c7b1b6f6a70b14b",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1f023c6df264...2681c54fe02a"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_drifter"
+  ],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  }
+ },
+ "abilities": {
+  "drifter_shadow_mark": {
+   "name": "Stalker's Mark",
+   "hero": "hero_drifter",
+   "slot": 2,
+   "icon": "/img/abilities/drifter_shadow_mark.webp"
+  }
+ },
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +58,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "193beb37b26fd000bad1de1591a6c1df7faa2aad134b935d30c27e0cdf345258",
+  "generated": "2026-12-11T04:40:36Z",
+  "headline": "Drifter: Stalker's Mark bullets lose gravity, so shots drop less over distance",
+  "summary": "This update makes one change, to Drifter's Stalker's Mark: bullet gravity goes from 0.2 to 0. Marked targets are hit by shots that travel flatter, which helps at long range and on moving targets. Valve's notes list no other changes.",
+  "game_wide": "No game-wide changes apply to this update.",
+  "heroes": [
+   {
+    "id": "hero_drifter",
+    "hero": "Drifter",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Stalker's Mark bullet gravity drops from 0.2 to 0, so marked shots drop less over distance and land more reliably on far targets."
+   }
+  ],
+  "tokens": {
+   "input": 699,
+   "output": 470
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_drifter"
+  ],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"drifter-stalker-s-mark-m-flbulletgravityscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","old":0.2,"new":0,"unit":"x","notes":"no_notes","text":"Drifter, Stalker's Mark: Bullet gravity 0.2x to 0x"}
+ {"id":"drifter-stalker-s-mark-m-flbulletgravityscale","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"drifter_shadow_mark","section_name":"Stalker's Mark","stat":"weapon:m_flBulletGravityScale","label":"Bullet gravity","kind":"changed","layer":"value","old":0.2,"new":0,"unit":"x","notes":"no_notes","text":"Drifter, Stalker's Mark: Bullet gravity 0.2x to 0x"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-07-04-5691",
  "build": 5691,
  "previous_build": 5690,
@@ -11,8 +11,43 @@
   "previous_commit": "0296ae0b93190aa5117d64a5d52e9d1d919b0733",
   "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0296ae0b9319...3dec62ae5efd"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [
+   "hero_chrono"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  }
+ },
+ "abilities": {
+  "citadel_ability_chrono_kinetic_carbine": {
+   "name": "Kinetic Carbine",
+   "hero": "hero_chrono",
+   "slot": 3,
+   "icon": "/img/abilities/citadel_ability_chrono_kinetic_carbine.webp"
+  }
+ },
  "counts": {
   "changes": 2,
   "buffs": 0,
@@ -23,10 +58,45 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 1,
-  "items": 0
+  "items": 0,
+  "values": 2,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "0c347a4b003eb4f1202aa6db7c7237965dfdc41612d3f97d0f59fc930b667372",
+  "generated": "2026-12-11T04:38:30Z",
+  "headline": "Paradox Kinetic Carbine damage cut from 29 to 5, a large nerf to the hero's main weapon",
+  "summary": "This update changes only Paradox, and the change is a sharp nerf to Kinetic Carbine. Both max and min damage drop from 29 to 5, an 83% cut, so the weapon no longer has a damage range. Paradox loses most of the damage output that its main attack relies on.",
+  "game_wide": "No game-wide changes appear in this update.",
+  "heroes": [
+   {
+    "id": "hero_chrono",
+    "hero": "Paradox",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "nerf"
+   }
+  ],
+  "tokens": {
+   "input": 733,
+   "output": 616
+  }
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [
+   "hero_chrono"
+  ],
+  "adjusted": [],
+  "added": [],
+  "removed": []
  },
  "changes": [
- {"id":"paradox-kinetic-carbine-maxbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MaxBonusBulletDamage","label":"Max Damage","kind":"changed","old":29,"new":5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Kinetic Carbine: Max Damage 29 to 5"},
- {"id":"paradox-kinetic-carbine-minbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MinBonusBulletDamage","label":"Min Damage","kind":"changed","old":29,"new":5,"unit":"","notes":"no_notes","text":"Paradox, Kinetic Carbine: Min Damage 29 to 5"}
+ {"id":"paradox-kinetic-carbine-maxbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MaxBonusBulletDamage","label":"Max Damage","kind":"changed","layer":"value","old":29,"new":5,"unit":"","direction":"nerf","notes":"no_notes","text":"Paradox, Kinetic Carbine: Max Damage 29 to 5"},
+ {"id":"paradox-kinetic-carbine-minbonusbulletdamage","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"citadel_ability_chrono_kinetic_carbine","section_name":"Kinetic Carbine","stat":"prop:MinBonusBulletDamage","label":"Min Damage","kind":"changed","layer":"value","old":29,"new":5,"unit":"","notes":"no_notes","text":"Paradox, Kinetic Carbine: Min Damage 29 to 5"}
  ]
 }

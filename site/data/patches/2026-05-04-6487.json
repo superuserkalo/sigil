@@ -1,0 +1,71 @@
+{
+ "schema": 2,
+ "id": "2026-05-04-6487",
+ "build": 6487,
+ "previous_build": 6484,
+ "date": "2026-05-04",
+ "time": "2026-05-04T21:22:06Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e08ef6eee67899be78a5e842a17be61b29358e95",
+  "previous_commit": "fa491b3973f3863781f6cec690d957a7c6f6f882",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/fa491b3973f3...e08ef6eee678"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "ability_golden_idol": {
+   "name": "Soul Urn",
+   "icon": "/img/abilities/ability_golden_idol.webp"
+  }
+ },
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d745586657b3f80e91180a3031c525f2ba0808ff21775ef3c6f50e797e081ad2",
+  "generated": "2026-12-11T04:31:41Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"other-abilities-soul-urn-m-holdingidolmodifier-m-nenabledstatemask","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"ability_golden_idol","section_name":"Soul Urn","stat":"struct:m_HoldingIdolModifier/m_nEnabledStateMask","label":"Holding idol modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_...","new":"MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_SILENCED_HIDDEN | MODIFIER_STATE_MUTED | MODIFIER...","unit":"","notes":"no_notes","text":"Other abilities: Holding idol modifier: Enabled state mask MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MODIFIER_STATE_DISARMED | MODIFIER_STATE_... to MODIFIER_STATE_HOLDING_IDOL | MODIFIER_STATE_TELEPORTER_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_SILENCED_HIDDEN | MODIFIER_STATE_MUTED | MODIFIER...","ai_label":"Soul Urn: status effects applied while holding an idol"}
+ ]
+}

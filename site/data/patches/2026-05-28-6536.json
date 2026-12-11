@@ -1,0 +1,376 @@
+{
+ "schema": 2,
+ "id": "2026-05-28-6536",
+ "build": 6536,
+ "previous_build": 6534,
+ "date": "2026-05-28",
+ "time": "2026-05-28T20:24:40Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "b7bade7169a7ca1f97b90a1f152194d0671ec42f",
+  "previous_commit": "0479e118ac4740557a8df3b6eb8a6aa9fb81a572",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/0479e118ac47...b7bade7169a7"
+ },
+ "kind": "files-only",
+ "official_notes": {
+  "title": "Minor Update - 05-28-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1833968530888928",
+  "posted": "2026-05-28T17:14:59Z",
+  "gid": "1833968530888928"
+ },
+ "notes": {
+  "title": "Minor Update - 05-28-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1833968530888928",
+  "posted": "2026-05-28T17:14:59Z",
+  "gid": "1833968530888928",
+  "lines": [
+   "Urn spawn time and interval changed from 10/15/20/25/etc to 12/18/24/30/etc",
+   "Urn timer now gets frozen with Frozen Shelter",
+   "Urn no longer provides the +35% Bullet and Spirit Resist aura for the behind team when it is being carried or dropped. The aura is now only active when it is being deposited.",
+   "Urn runner when behind now gains +35% Bullet and Spirit Resist for themselves only",
+   "Fixed the trailing team Urn runner's extra sprint bonus not working properly",
+   "Urn will do damage to the runner after a team has held it for 30s (was 50s before), however, this timer will freeze while there are enemies within a 40m radius of the urn runner.",
+   "Urn will now always add at least 2s to the team 30s held timer limit anytime it is picked up, even if it is instantly dropped",
+   "You are no longer prevented from picking up the urn for 12s after it is dropped after the previous 50s team held timer",
+   "The conditions for when the Urn decides to run back home have been reworked. The Urn will now stay in place on the ground as long as there are enemies in a 40m radius (enemies of the last person to have dropped or fumbled the Urn). If there are no enemies, then the Urn will wait up to 13s if there is a friendly player in a 40m radius.",
+   "If the Urn held timer is over 45s (keeping in mind this timer is frozen if there are nearby enemies), the next time it is dropped it will immediately run back home if there are no nearby enemies.",
+   "Parrying a trooper no longer resets your parry cooldown (however it won't end your parry early like a hero hit does)",
+   "Parrying a trooper now stuns the trooper"
+  ],
+  "checked": true
+ },
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "heroes.vdata",
+   "about": "Heroes: base stats, scaling, ability slots",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_astro": {
+   "name": "Holliday",
+   "group": "heroes",
+   "slug": "holliday",
+   "icon": "/img/heroes/holliday.webp"
+  },
+  "hero_atlas": {
+   "name": "Abrams",
+   "group": "heroes",
+   "slug": "abrams",
+   "icon": "/img/heroes/abrams.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chrono": {
+   "name": "Paradox",
+   "group": "heroes",
+   "slug": "paradox",
+   "icon": "/img/heroes/paradox.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_drifter": {
+   "name": "Drifter",
+   "group": "heroes",
+   "slug": "drifter",
+   "icon": "/img/heroes/drifter.webp"
+  },
+  "hero_dynamo": {
+   "name": "Dynamo",
+   "group": "heroes",
+   "slug": "dynamo",
+   "icon": "/img/heroes/dynamo.webp"
+  },
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  },
+  "hero_fencer": {
+   "name": "Apollo",
+   "group": "heroes",
+   "slug": "apollo",
+   "icon": "/img/heroes/apollo.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_frank": {
+   "name": "Victor",
+   "group": "heroes",
+   "slug": "victor",
+   "icon": "/img/heroes/victor.webp"
+  },
+  "hero_ghost": {
+   "name": "Lady Geist",
+   "group": "heroes",
+   "slug": "lady-geist",
+   "icon": "/img/heroes/lady-geist.webp"
+  },
+  "hero_gigawatt": {
+   "name": "Seven",
+   "group": "heroes",
+   "slug": "seven",
+   "icon": "/img/heroes/seven.webp"
+  },
+  "hero_haze": {
+   "name": "Haze",
+   "group": "heroes",
+   "slug": "haze",
+   "icon": "/img/heroes/haze.webp"
+  },
+  "hero_hornet": {
+   "name": "Vindicta",
+   "group": "heroes",
+   "slug": "vindicta",
+   "icon": "/img/heroes/vindicta.webp"
+  },
+  "hero_inferno": {
+   "name": "Infernus",
+   "group": "heroes",
+   "slug": "infernus",
+   "icon": "/img/heroes/infernus.webp"
+  },
+  "hero_kelvin": {
+   "name": "Kelvin",
+   "group": "heroes",
+   "slug": "kelvin",
+   "icon": "/img/heroes/kelvin.webp"
+  },
+  "hero_krill": {
+   "name": "Mo & Krill",
+   "group": "heroes",
+   "slug": "mo-krill",
+   "icon": "/img/heroes/mo-krill.webp"
+  },
+  "hero_lash": {
+   "name": "Lash",
+   "group": "heroes",
+   "slug": "lash",
+   "icon": "/img/heroes/lash.webp"
+  },
+  "hero_magician": {
+   "name": "Sinclair",
+   "group": "heroes",
+   "slug": "sinclair",
+   "icon": "/img/heroes/sinclair.webp"
+  },
+  "hero_mirage": {
+   "name": "Mirage",
+   "group": "heroes",
+   "slug": "mirage",
+   "icon": "/img/heroes/mirage.webp"
+  },
+  "hero_nano": {
+   "name": "Calico",
+   "group": "heroes",
+   "slug": "calico",
+   "icon": "/img/heroes/calico.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_orion": {
+   "name": "Grey Talon",
+   "group": "heroes",
+   "slug": "grey-talon",
+   "icon": "/img/heroes/grey-talon.webp"
+  },
+  "hero_priest": {
+   "name": "Venator",
+   "group": "heroes",
+   "slug": "venator",
+   "icon": "/img/heroes/venator.webp"
+  },
+  "hero_punkgoat": {
+   "name": "Billy",
+   "group": "heroes",
+   "slug": "billy",
+   "icon": "/img/heroes/billy.webp"
+  },
+  "hero_shiv": {
+   "name": "Shiv",
+   "group": "heroes",
+   "slug": "shiv",
+   "icon": "/img/heroes/shiv.webp"
+  },
+  "hero_synth": {
+   "name": "Pocket",
+   "group": "heroes",
+   "slug": "pocket",
+   "icon": "/img/heroes/pocket.webp"
+  },
+  "hero_tengu": {
+   "name": "Ivy",
+   "group": "heroes",
+   "slug": "ivy",
+   "icon": "/img/heroes/ivy.webp"
+  },
+  "hero_unicorn": {
+   "name": "Celeste",
+   "group": "heroes",
+   "slug": "celeste",
+   "icon": "/img/heroes/celeste.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "hero_viper": {
+   "name": "Vyper",
+   "group": "heroes",
+   "slug": "vyper",
+   "icon": "/img/heroes/vyper.webp"
+  },
+  "hero_viscous": {
+   "name": "Viscous",
+   "group": "heroes",
+   "slug": "viscous",
+   "icon": "/img/heroes/viscous.webp"
+  },
+  "hero_warden": {
+   "name": "Warden",
+   "group": "heroes",
+   "slug": "warden",
+   "icon": "/img/heroes/warden.webp"
+  },
+  "hero_werewolf": {
+   "name": "Silver",
+   "group": "heroes",
+   "slug": "silver",
+   "icon": "/img/heroes/silver.webp"
+  },
+  "hero_wraith": {
+   "name": "Wraith",
+   "group": "heroes",
+   "slug": "wraith",
+   "icon": "/img/heroes/wraith.webp"
+  },
+  "hero_yamato": {
+   "name": "Yamato",
+   "group": "heroes",
+   "slug": "yamato",
+   "icon": "/img/heroes/yamato.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 69,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 38,
+  "items": 0,
+  "values": 0,
+  "mechanic": 0,
+  "internal": 69,
+  "folded": 0
+ },
+ "changes": [
+ {"id":"abrams-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_atlas","entity_name":"Abrams","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Abrams: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"apollo-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_fencer","entity_name":"Apollo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Apollo: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"bebop-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Bebop: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"billy-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_punkgoat","entity_name":"Billy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Billy: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"calico-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_nano","entity_name":"Calico","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Calico: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"celeste-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_unicorn","entity_name":"Celeste","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Celeste: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"drifter-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_drifter","entity_name":"Drifter","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Drifter: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"dynamo-m-mapitemdraftbucketing-upgrade-runed-gauntlets-m-flweight","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_runed_gauntlets/m_flWeight","label":"Item draft bucketing: Upgrade runed gauntlets: Weight","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.4,"unit":"","text":"Dynamo: Item draft bucketing: Upgrade runed gauntlets: Weight 1 to 0.4"},
+ {"id":"dynamo-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_dynamo","entity_name":"Dynamo","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Dynamo: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"graves-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Graves: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"grey-talon-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_orion","entity_name":"Grey Talon","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Grey Talon: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"haze-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_haze","entity_name":"Haze","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Haze: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"holliday-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_astro","entity_name":"Holliday","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Holliday: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"infernus-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_inferno","entity_name":"Infernus","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Infernus: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"ivy-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_tengu","entity_name":"Ivy","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Ivy: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"kelvin-m-mapitemdraftbucketing-upgrade-runed-gauntlets-m-flweight","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_runed_gauntlets/m_flWeight","label":"Item draft bucketing: Upgrade runed gauntlets: Weight","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.4,"unit":"","text":"Kelvin: Item draft bucketing: Upgrade runed gauntlets: Weight 1 to 0.4"},
+ {"id":"kelvin-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_kelvin","entity_name":"Kelvin","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Kelvin: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"lady-geist-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_ghost","entity_name":"Lady Geist","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Lady Geist: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"lash-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_lash","entity_name":"Lash","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Lash: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"mcginnis-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"McGinnis: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"mina-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Mina: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"mirage-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_mirage","entity_name":"Mirage","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Mirage: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"mo-krill-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_krill","entity_name":"Mo & Krill","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Mo & Krill: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"paige-m-mapitemdraftbucketing-upgrade-runed-gauntlets-m-flweight","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_runed_gauntlets/m_flWeight","label":"Item draft bucketing: Upgrade runed gauntlets: Weight","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.4,"unit":"","text":"Paige: Item draft bucketing: Upgrade runed gauntlets: Weight 1 to 0.4"},
+ {"id":"paige-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Paige: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"paradox-m-mapitemdraftbucketing-upgrade-runed-gauntlets-m-flweight","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_runed_gauntlets/m_flWeight","label":"Item draft bucketing: Upgrade runed gauntlets: Weight","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.4,"unit":"","text":"Paradox: Item draft bucketing: Upgrade runed gauntlets: Weight 1 to 0.4"},
+ {"id":"paradox-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_chrono","entity_name":"Paradox","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Paradox: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"pocket-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_synth","entity_name":"Pocket","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Pocket: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"rem-m-mapitemdraftbucketing-upgrade-runed-gauntlets-m-flweight","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_runed_gauntlets/m_flWeight","label":"Item draft bucketing: Upgrade runed gauntlets: Weight","raw_label":true,"kind":"changed","layer":"internal","old":1,"new":0.4,"unit":"","text":"Rem: Item draft bucketing: Upgrade runed gauntlets: Weight 1 to 0.4"},
+ {"id":"rem-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Rem: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"seven-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_gigawatt","entity_name":"Seven","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Seven: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"shiv-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_shiv","entity_name":"Shiv","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Shiv: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"silver-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_werewolf","entity_name":"Silver","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Silver: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"sinclair-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_magician","entity_name":"Sinclair","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Sinclair: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"the-doorman-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"The Doorman: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"venator-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_priest","entity_name":"Venator","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Venator: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"victor-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_frank","entity_name":"Victor","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Victor: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"vindicta-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_hornet","entity_name":"Vindicta","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Vindicta: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"viscous-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_viscous","entity_name":"Viscous","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Viscous: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"vyper-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_viper","entity_name":"Vyper","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Vyper: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"warden-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_warden","entity_name":"Warden","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Warden: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"wraith-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_wraith","entity_name":"Wraith","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Wraith: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"yamato-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"heroes","entity":"hero_yamato","entity_name":"Yamato","section":"base","section_name":"Base stats","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","text":"Yamato: Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"boho-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_boho","entity_name":"Boho (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Boho (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"bomber-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_bomber","entity_name":"Bomber (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Bomber (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"cadence-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_cadence","entity_name":"Cadence (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Cadence (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"druid-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_druid","entity_name":"Druid (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Druid (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"fathom-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_slork","entity_name":"Fathom (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Fathom (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"fortuna-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_fortuna","entity_name":"Fortuna (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Fortuna (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"generic-person-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_genericperson","entity_name":"Generic Person (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Generic Person (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"graf-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_graf","entity_name":"Graf (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Graf (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"gunslinger-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_gunslinger","entity_name":"Gunslinger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Gunslinger (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"hero-template-all-heroes-inherit-it-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_base","entity_name":"Hero template (all heroes inherit it)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Hero template (all heroes inherit it): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"hero-airheart-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_airheart","entity_name":"hero_airheart (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"hero_airheart (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"hero-testhero-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_testhero","entity_name":"hero_testhero (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"hero_testhero (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"kali-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_kali","entity_name":"Kali (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Kali (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"opera-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_opera","entity_name":"Opera (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Opera (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"raven-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_operative","entity_name":"Raven (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Raven (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"rutger-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_rutger","entity_name":"Rutger (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Rutger (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"shield-guy-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_shieldguy","entity_name":"Shield Guy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Shield Guy (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"skyrunner-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_skyrunner","entity_name":"Skyrunner (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Skyrunner (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"swan-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_swan","entity_name":"Swan (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Swan (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"targetdummy-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_targetdummy","entity_name":"TargetDummy (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"TargetDummy (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"the-boss-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_yakuza","entity_name":"The Boss (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"The Boss (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"thumper-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_thumper","entity_name":"Thumper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Thumper (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"tokamak-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_tokamak","entity_name":"Tokamak (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Tokamak (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"trapper-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_trapper","entity_name":"Trapper (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Trapper (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"vandal-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_vandal","entity_name":"Vandal (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Vandal (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"},
+ {"id":"wrecker-in-development-m-mapitemdraftbucketing-upgrade-shrink-ray-m-flweight","group":"general","entity":"hero_wrecker","entity_name":"Wrecker (in development)","section":"base","section_name":"","stat":"struct:m_mapItemDraftBucketing/upgrade_shrink_ray/m_flWeight","label":"Item draft bucketing: Upgrade shrink ray: Weight","raw_label":true,"kind":"changed","layer":"internal","old":0.3,"new":0.4,"unit":"","trend":"up","text":"Wrecker (in development): Item draft bucketing: Upgrade shrink ray: Weight 0.3 to 0.4"}
+ ]
+}

@@ -1,18 +1,46 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "2025-10-26-5961",
  "build": 5961,
- "previous_build": 5958,
+ "previous_build": 5960,
  "date": "2025-10-26",
  "time": "2025-10-26T22:37:15Z",
  "source": {
   "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
   "commit": "cab7d45d0c5ba6ae3fb04dd5f40b65dfd07023d0",
-  "previous_commit": "22a971938fcad58ffbd391b737a5d6bc6e1b08c6",
-  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/22a971938fca...cab7d45d0c5b"
+  "previous_commit": "9ece3bb5c0f7fe215d49f19b14c5772438f42c9f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/9ece3bb5c0f7...cab7d45d0c5b"
  },
+ "kind": "data",
  "official_notes": null,
+ "notes": null,
  "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_capacitor": {
+   "name": "Capacitor",
+   "group": "items",
+   "category": "weapon",
+   "tier": 4,
+   "slug": "capacitor",
+   "icon": "/img/items/upgrade_capacitor.webp"
+  }
+ },
+ "abilities": {},
  "counts": {
   "changes": 1,
   "buffs": 0,
@@ -23,9 +51,13 @@
   "not_in_notes": 0,
   "unmatched": 0,
   "heroes": 0,
-  "items": 1
+  "items": 1,
+  "values": 1,
+  "mechanic": 0,
+  "internal": 0,
+  "folded": 0
  },
  "changes": [
- {"id":"capacitor-abilitycooldown","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","old":50,"new":60,"unit":"s","direction":"nerf","notes":"no_notes","text":"Capacitor: Cooldown 50s to 60s"}
+ {"id":"capacitor-abilitycooldown","group":"items","entity":"upgrade_capacitor","entity_name":"Capacitor","section":"weapon","section_name":"Weapon","item_tier":4,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":50,"new":60,"unit":"s","direction":"nerf","notes":"no_notes","text":"Capacitor: Cooldown 50s to 60s"}
  ]
 }
