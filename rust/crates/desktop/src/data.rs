@@ -3373,7 +3373,9 @@ fn crash_advisory(
     if let Some(addons) = addons_dir
         && (info.comment.is_some() || evidence.resource.is_some())
     {
-        for addon in &installed {
+        // Only enabled mods were loaded by Deadlock when it crashed; checking them first avoids
+        // blaming an already-disabled mod in a lower slot when an enabled mod caused the crash.
+        for addon in installed.iter().filter(|addon| addon.enabled) {
             let path = addon.path(addons);
             let options = deadlock_core::vpk::ReadVpkOptions { keep_preload: false };
             if let Ok(directory) = deadlock_core::vpk::read_vpk_directory_with(&path, &options) {
@@ -3392,7 +3394,28 @@ fn crash_advisory(
         exception: info.exception,
         comment: info.comment.clone(),
     };
-    let suspect = impact::suspect_with_console(&facts, &evidence.console, &changes, &names, &shipped);
+    let mut suspect = impact::suspect_with_console(&facts, &evidence.console, &changes, &names, &shipped);
+    // If no enabled mod matched the named file, fall back to checking disabled mods too (the
+    // player may already have turned the culprit off before Sigil scanned).
+    if suspect.is_none()
+        && let Some(addons) = addons_dir
+        && (info.comment.is_some() || evidence.resource.is_some())
+    {
+        let mut disabled_shipped: std::collections::BTreeMap<u16, Vec<String>> = std::collections::BTreeMap::new();
+        for addon in installed.iter().filter(|addon| !addon.enabled) {
+            let path = addon.path(addons);
+            let options = deadlock_core::vpk::ReadVpkOptions { keep_preload: false };
+            if let Ok(directory) = deadlock_core::vpk::read_vpk_directory_with(&path, &options) {
+                let paths = directory
+                    .entries
+                    .iter()
+                    .map(|entry| entry.path.clone())
+                    .collect();
+                disabled_shipped.insert(addon.slot, paths);
+            }
+        }
+        suspect = impact::suspect_with_console(&facts, &evidence.console, &changes, &names, &disabled_shipped);
+    }
     let suspect_off = suspect.as_ref().is_some_and(|suspect| !enabled.contains(&suspect.slot));
     // A HUD mod named by the crash: is its layout behind this game build?
     if let (Some(suspect), Some(addons), Some(root)) = (&suspect, addons_dir, game_root)
@@ -3472,14 +3495,27 @@ fn tell_crash(state: &mut State) {
         return;
     }
     state.launch.crash_told = Some(crash.at_secs);
+    let should_open_modal = crash.suspect.is_some()
+        && !crash.suspect_off
+        && !state.settings.open
+        && state.launch.dialog == crate::screens::launch::Dialog::None
+        && !state.notices.feedback.open
+        && !state.demo
+        && !rune::is_headless();
     let title = tr("Deadlock crashed");
-    if state.notices.visible().any(|toast| toast.notice.title == title) {
-        return;
-    }
     let detail = match &crash.suspect {
         Some(suspect) => crate::screens::settings::i18n::fill(tr("Probably {}"), &[&suspect.name]),
         None => tr("No installed mod is named in the report.").to_string(),
     };
+    if should_open_modal {
+        state.launch.dialog = crate::screens::launch::Dialog::Crash {
+            before_launch: false,
+            page: false,
+        };
+    }
+    if state.notices.visible().any(|toast| toast.notice.title == title) {
+        return;
+    }
     crate::notify::push(
         state,
         crate::notify::Notice::warning(title).detail(detail).action(tr("Details"), |st: &mut State| {
@@ -3560,7 +3596,7 @@ pub fn launch_work(state: &mut State, dialog: crate::screens::launch::Dialog) ->
                 })
                 .map_err(|error| error.to_string()),
             // The checklist and the stop confirm have their own dialogs; neither launches.
-            Dialog::Checklist | Dialog::StopGame | Dialog::None => Ok(String::new()),
+            Dialog::Checklist | Dialog::StopGame | Dialog::Crash { .. } | Dialog::None => Ok(String::new()),
         };
         // The launch marker makes the running row and the crash advisory work; the presence
         // check is asked for at once so Discord switches to Deadlock now.

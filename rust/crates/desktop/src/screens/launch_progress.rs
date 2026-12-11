@@ -152,7 +152,8 @@ pub fn plan(vanilla: bool, stashed: bool, page: bool, repair: bool) -> Vec<Step>
     steps
 }
 
-/// Start a launch. A modded one first asks about map mods when any are on
+/// Start a launch. A modded one first stops when a blamed mod from the last crash is still on
+/// (`launch::active_crash_suspect`), then asks about map mods when any are on
 /// (`launch_extras::ask_first`); the answer starts it through [`begin_checked`].
 pub fn begin(st: &mut State, vanilla: bool, page: bool) {
     // A second launch while one runs would set mods aside under a starting game: the buttons
@@ -162,6 +163,27 @@ pub fn begin(st: &mut State, vanilla: bool, page: bool) {
         return;
     }
     // Every launch passes the gate first: a gameinfo.gi that would crash the game stops here.
+    if crate::screens::launch_gate::blocked(st, vanilla, page) {
+        return;
+    }
+    // If the last launch crashed from a mod that is still turned on, ask before launching back
+    // into the same crash.
+    if !vanilla && crate::screens::launch::active_crash_suspect(st).is_some() {
+        st.launch.dialog = crate::screens::launch::Dialog::Crash {
+            before_launch: true,
+            page,
+        };
+        return;
+    }
+    begin_after_crash(st, vanilla, page);
+}
+
+/// Continue a launch after the crash modal answered (Turn off & launch, or Launch anyway).
+pub fn begin_after_crash(st: &mut State, vanilla: bool, page: bool) {
+    if let Some((title, detail)) = busy(st) {
+        crate::notify::push(st, crate::notify::Notice::warning(tr(title)).detail(tr(detail)));
+        return;
+    }
     if crate::screens::launch_gate::blocked(st, vanilla, page) {
         return;
     }

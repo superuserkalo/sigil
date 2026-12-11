@@ -66,6 +66,8 @@ pub enum Dialog {
     Checklist,
     /// The game is running and the player asked to close it.
     StopGame,
+    /// Deadlock crashed from a mod: shown right after a crash or before launching modded again.
+    Crash { before_launch: bool, page: bool },
 }
 
 pub struct View {
@@ -472,7 +474,321 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Dialog::Modded | Dialog::Vanilla | Dialog::Restore => None,
         Dialog::Checklist => Some(checklist(u, s)),
         Dialog::StopGame => Some(stop_confirm(u, s)),
+        Dialog::Crash { before_launch, page } => crash_modal(u, s, before_launch, page),
     }
+}
+
+/// The unacknowledged crash and its blamed mod when that mod is still enabled on disk.
+/// Used to prompt the player right after a crash and before launching modded again.
+pub fn active_crash_suspect(s: &State) -> Option<(&Crash, &Suspect)> {
+    let crash = s.launch.read.as_ref()?.crash.as_ref()?;
+    let suspect = crash.suspect.as_ref()?;
+    let enabled = if s.addons.scanned {
+        s.addons
+            .addons
+            .iter()
+            .any(|addon| addon.slot == suspect.slot && addon.enabled)
+    } else {
+        !crash.suspect_off
+    };
+    enabled.then_some((crash, suspect))
+}
+
+/// Best display name for a crash suspect: library name first, else hero/HUD guess + slot.
+fn display_suspect_name(s: &State, suspect: &Suspect) -> String {
+    if let Some(addon) = s.addons.addons.iter().find(|a| a.slot == suspect.slot) {
+        if let Some(meta) = crate::screens::installed::meta_for(s, addon)
+            && !meta.name.trim().is_empty()
+        {
+            return meta.name.clone();
+        }
+        let plain_slot = format!("slot {:02}", suspect.slot);
+        if !suspect.name.trim().is_empty() && !suspect.name.eq_ignore_ascii_case(&plain_slot) {
+            return suspect.name.clone();
+        }
+        return format!(
+            "{} (slot {})",
+            crate::screens::installed::unknown_name(s, addon),
+            deadlock_core::addons::slot_label(suspect.slot)
+        );
+    }
+    suspect.name.clone()
+}
+
+/// Disable a crashing suspect mod synchronously on disk, dismiss the crash, and optionally
+/// launch Deadlock modded immediately without it.
+fn disable_suspect(st: &mut State, slot: u16, name: String, at_secs: i64, relaunch: bool, page: bool) {
+    st.launch.dialog = Dialog::None;
+    if crate::screens::settings::watch::refuse_while_running(st) {
+        return;
+    }
+    if st.demo {
+        dismiss_crash(st, at_secs);
+        crate::notify::push(st, crate::notify::Notice::success(fill(tr("Turned off {}"), &[&name])));
+        if relaunch {
+            crate::screens::launch_progress::begin_after_crash(st, false, page);
+        }
+        return;
+    }
+    let Some(game_root) = st.game_root.clone() else {
+        crate::notify::push(st, crate::notify::Notice::warning(tr("Set the game folder in Settings first.")));
+        return;
+    };
+    match deadlock_core::addons::set_enabled(&game_root, slot, false, true) {
+        Ok(result) => {
+            if let Some(row) = st.addons.addons.iter_mut().find(|r| r.slot == slot) {
+                row.enabled = false;
+                row.file = result.to;
+            }
+            dismiss_crash(st, at_secs);
+            crate::notify::push(
+                st,
+                crate::notify::Notice::success(fill(tr("Turned off {}"), &[&name])),
+            );
+            crate::data::start_addon_scan(st);
+            crate::data::start_launch_read(st);
+            if relaunch {
+                crate::screens::launch_progress::begin_after_crash(st, false, page);
+            }
+        }
+        Err(error) => {
+            crate::notify::push(
+                st,
+                crate::notify::Notice::error(fill(tr("Could not turn off {}"), &[&name]))
+                    .detail(error.to_string()),
+            );
+        }
+    }
+}
+
+fn crash_modal(u: &Ui, s: &State, before_launch: bool, page: bool) -> Option<El> {
+    let crash = s.launch.read.as_ref()?.crash.as_ref()?;
+    let at_secs = crash.at_secs;
+    let close = |st: &mut State| st.launch.dialog = Dialog::None;
+    let suspect = crash.suspect.as_ref();
+    let suspect_on = active_crash_suspect(s).is_some();
+    let suspect_name = suspect.map(|sus| display_suspect_name(s, sus));
+    let blocked = s.settings.game_running || s.launch.monitor.running();
+
+    let heading = if before_launch {
+        tr("A mod crashed your last launch")
+    } else {
+        tr("Deadlock crashed")
+    };
+    let subtitle = match (&suspect_name, suspect_on) {
+        (Some(name), true) => fill(
+            tr("Probably {}. Turn it off so Deadlock can launch without hitting the same crash."),
+            &[name],
+        ),
+        (Some(name), false) => fill(
+            tr("Probably {}, which is already turned off."),
+            &[name],
+        ),
+        (None, _) => tr("The last launch ended with an error. You can inspect the details or try launching vanilla.").to_string(),
+    };
+
+    let abort_line = crash
+        .comment
+        .as_deref()
+        .and_then(|c| deadlock_core::impact::crash_cause::parse_comment(c).abort)
+        .map(|a| a.lines().next().unwrap_or(&a).chars().take(260).collect::<String>())
+        .or_else(|| crash.exception.clone());
+
+    let mut box_body = col()
+        .w_full()
+        .padding(12.0)
+        .gap(8.0)
+        .radius(crate::ui::r(8.0))
+        .fill(u.well)
+        .border(1.0, u.hair);
+    if let Some(sus) = suspect {
+        box_body = box_body.child(
+            text(crate::screens::launch_crash::reason_line(sus, now_secs()))
+                .font(BODY_MED)
+                .color(u.ink)
+                .wrap(),
+        );
+    }
+    if let Some(hud) = &crash.evidence.hud
+        && hud.is_outdated()
+    {
+        let missing: Vec<&str> = hud.missing_panels.iter().take(6).map(String::as_str).collect();
+        box_body = box_body.child(
+            row()
+                .w_full()
+                .gap(6.0)
+                .items_start()
+                .child(icon(&icons::TRIANGLE_ALERT, 13.0).color(u.amber).mt(2.0).a11y_hidden())
+                .child(
+                    text(fill(
+                        tr("Outdated HUD layout: missing {} panel(s) ({})."),
+                        &[&hud.missing_panels.len().to_string(), &missing.join(", ")],
+                    ))
+                    .font(SMALL)
+                    .color(u.prose)
+                    .wrap()
+                    .grow(1.0)
+                    .min_w(0.0),
+                ),
+        );
+    }
+    if let Some(err_line) = abort_line {
+        box_body = box_body.child(
+            text(err_line)
+                .font(MONO)
+                .color(u.muted)
+                .wrap_anywhere()
+                .selectable(true)
+                .w_full(),
+        );
+    }
+
+    let feedback_path = std::path::PathBuf::from(&crash.path);
+    let mut actions = row().w_full().gap(8.0).center_y();
+    actions = actions
+        .child(
+            crate::notify::feedback::button_look(u, "launch-crash-modal-feedback")
+                .on_press(move |st: &mut State| {
+                    st.launch.dialog = Dialog::None;
+                    crate::notify::feedback::open_crash_dump(st, Some(&feedback_path));
+                }),
+        )
+        .child(
+            u.action(tr("Details"), ActionKind::Ghost)
+                .key("launch-crash-modal-details")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(|st: &mut State| {
+                    st.launch.dialog = Dialog::None;
+                    crate::screens::settings::extra::open_on(st, crate::screens::settings::Tab::Logs);
+                }),
+        )
+        .child(spacer());
+
+    if let (Some(sus), Some(name)) = (suspect, suspect_name)
+        && suspect_on
+    {
+        let slot = sus.slot;
+        let name_off = name.clone();
+        let name_launch = name;
+        if before_launch {
+            actions = actions
+                .child(
+                    u.action(tr("Cancel"), ActionKind::Ghost)
+                        .key("launch-crash-modal-cancel")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(close),
+                )
+                .child(
+                    u.action(tr("Launch anyway"), ActionKind::Secondary)
+                        .key("launch-crash-modal-anyway")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            st.launch.dialog = Dialog::None;
+                            crate::screens::launch_progress::begin_after_crash(st, false, page);
+                        }),
+                )
+                .child(
+                    u.icon_action(&icons::PLAY, tr("Turn off & launch"), ActionKind::Primary)
+                        .key("launch-crash-modal-fix-launch")
+                        .disabled(blocked)
+                        .opacity(if blocked { 0.45 } else { 1.0 })
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            disable_suspect(st, slot, name_launch.clone(), at_secs, true, page);
+                        }),
+                );
+        } else {
+            actions = actions
+                .child(
+                    u.action(tr("Keep on"), ActionKind::Ghost)
+                        .key("launch-crash-modal-keep")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            st.launch.dialog = Dialog::None;
+                            dismiss_crash(st, at_secs);
+                        }),
+                )
+                .child(
+                    u.action(tr("Turn off mod"), ActionKind::Secondary)
+                        .key("launch-crash-modal-off")
+                        .disabled(blocked)
+                        .opacity(if blocked { 0.45 } else { 1.0 })
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            disable_suspect(st, slot, name_off.clone(), at_secs, false, false);
+                        }),
+                )
+                .child(
+                    u.icon_action(&icons::PLAY, tr("Turn off & relaunch"), ActionKind::Primary)
+                        .key("launch-crash-modal-relaunch")
+                        .disabled(blocked)
+                        .opacity(if blocked { 0.45 } else { 1.0 })
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            disable_suspect(st, slot, name_launch.clone(), at_secs, true, false);
+                        }),
+                );
+        }
+    } else {
+        actions = actions
+            .child(
+                u.action(tr("Close"), ActionKind::Ghost)
+                    .key("launch-crash-modal-close")
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(close),
+            )
+            .child(
+                u.action(tr("Launch vanilla"), ActionKind::Secondary)
+                    .key("launch-crash-modal-vanilla")
+                    .disabled(blocked)
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(|st: &mut State| {
+                        st.launch.dialog = Dialog::None;
+                        crate::screens::launch_progress::begin(st, true, false);
+                    }),
+            );
+        if before_launch {
+            actions = actions.child(
+                u.action(tr("Launch anyway"), ActionKind::Primary)
+                    .key("launch-crash-modal-anyway")
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(move |st: &mut State| {
+                        st.launch.dialog = Dialog::None;
+                        crate::screens::launch_progress::begin_after_crash(st, false, page);
+                    }),
+            );
+        }
+    }
+
+    Some(
+        u.dialog_shell()
+            .key("launch-crash-modal")
+            .role("dialog")
+            .label(heading)
+            .w(540.0)
+            .padding(24.0)
+            .gap(14.0)
+            .modal(true, close)
+            .on_key(move |st: &mut State, ev: &KeyEvent, _| {
+                if ev.key == Key::Escape {
+                    st.launch.dialog = Dialog::None;
+                    true
+                } else {
+                    false
+                }
+            })
+            .child(
+                row()
+                    .w_full()
+                    .gap(10.0)
+                    .center_y()
+                    .child(icon(&icons::TRIANGLE_ALERT, 20.0).color(u.amber).a11y_hidden())
+                    .child(text(heading).font(H1).color(u.ink).wrap().grow(1.0).min_w(0.0)),
+            )
+            .child(text(subtitle).font(BODY).color(u.muted).wrap())
+            .child(box_body)
+            .child(actions),
+    )
 }
 
 /// What a player should know before starting the game. Every entry has a page that fixes it.
@@ -1015,5 +1331,30 @@ mod tests {
         let toasts: Vec<_> = st.notices.visible().filter(|t| t.notice.title == "Deadlock crashed").collect();
         assert_eq!(toasts.len(), 1, "said once");
         assert_eq!(toasts[0].notice.action_label(), Some("Details"));
+    }
+
+    #[test]
+    fn launching_modded_with_an_enabled_crash_suspect_opens_the_crash_modal() {
+        let _globals = crate::ui::test_globals();
+        let mut st = State::default();
+        scene_page(&mut st);
+        st.launch.read = Some(demo_read(Some(demo_crash())));
+        // Make sure slot 3 (the demo crash suspect) is enabled in the demo library.
+        if let Some(addon) = st.addons.addons.iter_mut().find(|a| a.slot == 3) {
+            addon.enabled = true;
+        }
+        let mut rt = render(st);
+        press(&mut rt, "launch-modded");
+        assert!(
+            matches!(rt.state.launch.dialog, Dialog::Crash { before_launch: true, .. }),
+            "launching modded stops to offer turning off the broken mod"
+        );
+        assert!(rt.state.launch.progress.is_none());
+        rt.frame(1.0 / 60.0);
+        assert!(has(&rt, "launch-crash-modal"));
+        assert!(has(&rt, "launch-crash-modal-fix-launch"));
+        press(&mut rt, "launch-crash-modal-fix-launch");
+        assert!(rt.state.launch.dialog == Dialog::None);
+        assert!(rt.state.launch.progress.as_ref().is_some_and(|p| !p.vanilla));
     }
 }
