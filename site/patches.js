@@ -1,80 +1,318 @@
-// Deadlock patch diffs: filter the changes on a patch page by group, by the notes check and by
-// text. Every change is in the HTML; this only hides rows. No dependencies, nothing stored.
+// Deadlock patch diffs: "My heroes", the filter and the open and close helpers on /patches and
+// /patches/<id>. Every change is in the HTML; this only hides, shows and opens what is there.
+// No dependencies. One thing is stored, in this browser only: the heroes you picked.
 (function () {
-  var bar = document.querySelector(".pd-bar");
-  if (!bar) return;
-  var input = bar.querySelector(".pd-q");
-  var status = bar.querySelector(".pd-status");
-  var tabs = Array.prototype.slice.call(bar.querySelectorAll(".pd-tab"));
-  var groups = Array.prototype.slice.call(document.querySelectorAll(".pd-group"));
-  var empty = document.querySelector(".pd-empty");
-  var toc = {};
-  Array.prototype.forEach.call(document.querySelectorAll(".pd-toc li[data-t]"), function (li) {
-    toc[li.getAttribute("data-t")] = li;
-  });
-  var mode = "all";
-  var total = document.querySelectorAll(".pd-r").length;
+  var doc = document;
+  var page = doc.querySelector(".pd");
+  if (!page) return;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var all = function (sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); };
 
-  function apply() {
-    var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    var shown = 0;
-    groups.forEach(function (g) {
-      var gkey = g.getAttribute("data-g");
-      var groupHidden = mode !== "all" && mode !== "not_in_notes" && mode !== gkey;
-      var gShown = 0;
-      Array.prototype.forEach.call(g.querySelectorAll(".pd-ent"), function (ent) {
-        var eShown = 0;
-        Array.prototype.forEach.call(ent.querySelectorAll("tbody"), function (tb) {
-          var tShown = 0;
-          Array.prototype.forEach.call(tb.querySelectorAll(".pd-r"), function (r) {
-            var ok = !groupHidden;
-            if (ok && mode === "not_in_notes") ok = r.getAttribute("data-n") === "not_in_notes";
-            if (ok && terms.length) {
-              var s = r.getAttribute("data-s");
-              for (var i = 0; i < terms.length; i++) if (s.indexOf(terms[i]) === -1) { ok = false; break; }
-            }
-            r.hidden = !ok;
-            if (ok) tShown++;
-          });
-          tb.hidden = tShown === 0;
-          eShown += tShown;
-        });
-        ent.hidden = eShown === 0;
-        if (toc[ent.id]) toc[ent.id].hidden = eShown === 0;
-        gShown += eShown;
-      });
-      g.hidden = gShown === 0;
-      shown += gShown;
+  // Small menus built on <details data-pop> close like a menu: Escape, or a press outside.
+  doc.addEventListener("click", function (e) {
+    each(doc.querySelectorAll("details[data-pop][open]"), function (d) {
+      if (!d.contains(e.target)) d.open = false;
     });
-    if (empty) empty.hidden = shown !== 0;
-    status.textContent = shown === total ? total + " changes" : shown + " of " + total + " changes";
+  });
+  doc.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    each(doc.querySelectorAll("details[data-pop][open]"), function (d) {
+      d.open = false;
+      if (d.contains(doc.activeElement)) d.querySelector("summary").focus();
+    });
+  });
+
+  var ents = all(".pd-ent");
+  var groups = all(".pd-group");
+  var months = all(".pd-month");
+  var empty = doc.querySelector(".pd-empty");
+  var emptyText = empty ? empty.textContent : "";
+  var allBtn = doc.querySelector("[data-all]");
+
+  // A link to a hero or to one change must land on it: open what holds it, drop a filter that
+  // hides it, then scroll (the sticky rows are allowed for in CSS, with scroll-margin-top).
+  function reveal(id, clearFilter) {
+    var el = id && doc.getElementById(id);
+    if (!el || !page.contains(el)) return;
+    if (clearFilter && (el.hidden || el.closest("[hidden]"))) clearFilter();
+    for (var d = el; d; d = d.parentElement && d.parentElement.closest("details")) {
+      if (d.tagName === "DETAILS") d.open = true;
+    }
+    el.scrollIntoView();
+  }
+  var resetFilter = null;
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id) reveal(id, resetFilter);
+  }
+  window.addEventListener("hashchange", fromHash);
+  page.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    // The same link pressed twice changes no hash, so no event: handle the press itself.
+    if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); fromHash(); }
+  });
+
+  if (allBtn && ents.length) {
+    allBtn.hidden = false;
+    var syncAll = function () {
+      var closed = ents.some(function (d) { return !d.hidden && !d.open; });
+      allBtn.textContent = closed ? "Open all" : "Close all";
+      return closed;
+    };
+    allBtn.addEventListener("click", function () {
+      var open = syncAll();
+      ents.forEach(function (d) { if (!d.hidden) d.open = open; });
+      syncAll();
+    });
+    page.addEventListener("toggle", function (e) { if (e.target.classList.contains("pd-ent")) syncAll(); }, true);
+    syncAll();
   }
 
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      mode = t.getAttribute("data-f");
-      tabs.forEach(function (o) { o.setAttribute("aria-pressed", o === t ? "true" : "false"); });
+  var tools = doc.querySelector(".pd-tools");
+  if (!tools) { fromHash(); return; }
+
+  var KEY = "sigil.patches.heroes";
+  var heroes = (tools.getAttribute("data-heroes") || "").split("|").filter(Boolean).map(function (s) {
+    var i = s.indexOf(":");
+    return { key: s.slice(0, i), name: s.slice(i + 1) };
+  });
+  var saved = { heroes: [], on: false };
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && Array.isArray(raw.heroes)) {
+      saved.heroes = raw.heroes.filter(function (k) { return heroes.some(function (h) { return h.key === k; }); });
+      saved.on = !!raw.on;
+    }
+  } catch (_) { /* no storage: the pick lasts for this page */ }
+  function store() {
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) { /* as above */ }
+  }
+
+  var segs = all(".seg__b", tools);
+  var input = tools.querySelector(".field__in");
+  var clear = tools.querySelector(".field__x");
+  var status = tools.querySelector(".pd-status");
+  var pickBtn = tools.querySelector("[data-pick]");
+  var pick = tools.querySelector(".pd-pick");
+  var mineSeg = tools.querySelector('.seg__b[data-f="mine"]');
+  var mode = saved.on && saved.heroes.length ? "mine" : "all";
+  var toc = {};
+  each(doc.querySelectorAll(".pd-toc li[data-t]"), function (li) { toc[li.getAttribute("data-t")] = li; });
+  var total = doc.querySelectorAll(".pd-r").length;
+  var forced = false;
+  var dirty = false;
+  var cache = null;
+
+  function rowsOf(ent) {
+    if (!cache) cache = new Map();
+    var rows = cache.get(ent);
+    if (rows) return rows;
+    var name = ent.querySelector("h3").textContent.toLowerCase();
+    rows = all(".pd-r", ent).map(function (r) {
+      var sec = r.parentNode.querySelector(".pd-sec th");
+      return { el: r, body: r.parentNode, n: r.getAttribute("data-n"),
+        text: name + " " + (sec ? sec.textContent.toLowerCase() : "") + " " + r.cells[0].textContent.toLowerCase() };
+    });
+    cache.set(ent, rows);
+    return rows;
+  }
+
+  function setMode(next) {
+    mode = next;
+    segs.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-f") === mode ? "true" : "false"); });
+    saved.on = mode === "mine";
+    store();
+  }
+
+  function mineLabel() {
+    var n = saved.heroes.length;
+    mineSeg.textContent = n ? "My heroes " : "My heroes";
+    if (n) mineSeg.appendChild(doc.createElement("span")).textContent = n;
+    pickBtn.textContent = n ? "Change" : "Choose heroes";
+  }
+
+  function applyPatch() {
+    var terms = input ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [];
+    var mine = new Set(saved.heroes);
+    var filtering = terms.length > 0 || mode === "not_in_notes";
+    var want = filtering || mode === "mine";
+    if (want && !forced) { ents.forEach(function (d) { d._open = d.open; }); forced = true; }
+    var shown = 0;
+    groups.forEach(function (g) {
+      var gShown = 0;
+      each(g.querySelectorAll(".pd-ent"), function (ent) {
+        var hero = ent.getAttribute("data-g") === "heroes";
+        var isMine = hero && mine.has(ent.getAttribute("data-e"));
+        ent.classList.toggle("is-mine", isMine);
+        var ok = mode !== "mine" || isMine;
+        var eShown = 0;
+        if (ok && !filtering) {
+          eShown = ent.querySelectorAll(".pd-r").length;
+          if (dirty) each(ent.querySelectorAll(".pd-r, tbody, .pd-int"), function (x) { x.hidden = false; });
+        } else if (ok) {
+          var bodies = new Map();
+          rowsOf(ent).forEach(function (r) {
+            var hit = mode !== "not_in_notes" || r.n === "not_in_notes";
+            for (var i = 0; hit && i < terms.length; i++) if (r.text.indexOf(terms[i]) === -1) hit = false;
+            r.el.hidden = !hit;
+            bodies.set(r.body, (bodies.get(r.body) || 0) + (hit ? 1 : 0));
+            if (hit) eShown++;
+          });
+          bodies.forEach(function (n, body) { body.hidden = n === 0; });
+          each(ent.querySelectorAll(".pd-int"), function (d) {
+            var n = d.querySelectorAll(".pd-r:not([hidden])").length;
+            d.hidden = n === 0;
+            if (n) d.open = true;
+          });
+        }
+        ent.hidden = eShown === 0;
+        if (toc[ent.id]) toc[ent.id].hidden = eShown === 0;
+        if (want && eShown) ent.open = true;
+        gShown += eShown;
+      });
+      // "All heroes" changes apply to your heroes too; a text or notes filter looks at rows only.
+      var glob = g.querySelector(".pd-glob");
+      if (glob) glob.hidden = filtering;
+      g.hidden = gShown === 0 && (!glob || glob.hidden);
+      shown += gShown;
+    });
+    each(doc.querySelectorAll(".pd-more"), function (m) { m.hidden = want; });
+    dirty = filtering;
+    if (!want && forced) { ents.forEach(function (d) { d.open = d._open; }); forced = false; }
+    each(doc.querySelectorAll(".pd-who .chip[data-e]"), function (c) {
+      c.classList.toggle("is-mine", mine.has(c.getAttribute("data-e")));
+    });
+    if (empty) {
+      empty.hidden = shown !== 0;
+      empty.textContent = mode === "mine" && !terms.length ? "None of your heroes changed in this update." : emptyText;
+    }
+    status.textContent = want ? shown.toLocaleString("en") + " of " + total.toLocaleString("en") + " changes" : "";
+    if (clear) clear.hidden = !input.value;
+    if (allBtn) allBtn.textContent = ents.some(function (d) { return !d.hidden && !d.open; }) ? "Open all" : "Close all";
+  }
+
+  function applyIndex() {
+    var mine = new Set(saved.heroes);
+    var names = new Set(heroes.filter(function (h) { return mine.has(h.key); }).map(function (h) { return h.name; }));
+    var want = mode === "mine";
+    if (want && !forced) { months.forEach(function (d) { d._open = d.open; }); forced = true; }
+    var shown = 0;
+    months.forEach(function (m) {
+      var n = 0;
+      each(m.querySelectorAll(".pd-up"), function (row) {
+        var ok = !want || (row.getAttribute("data-h") || "").split(" ").some(function (k) { return mine.has(k); });
+        row.hidden = !ok;
+        if (ok) n++;
+      });
+      m.hidden = n === 0;
+      if (want && n) m.open = true;
+      shown += n;
+    });
+    if (!want && forced) { months.forEach(function (d) { d.open = d._open; }); forced = false; }
+    each(doc.querySelectorAll(".pd-up .chip"), function (c) {
+      c.classList.toggle("is-mine", names.has(c.textContent));
+    });
+    if (empty) empty.hidden = shown !== 0;
+    status.textContent = want ? shown.toLocaleString("en") + " updates touched your heroes" : "";
+  }
+
+  var apply = months.length ? applyIndex : applyPatch;
+  resetFilter = function () {
+    if (input) input.value = "";
+    setMode("all");
+    apply();
+  };
+
+  // The picker is built on first use: one toggle per hero the data has seen.
+  // Built with DOM calls, not markup: hero ids and names come from game data.
+  function make(tag, cls, text) {
+    var el = doc.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    if (tag === "button") el.type = "button";
+    return el;
+  }
+  function buildPick() {
+    if (pick.firstChild) return;
+    pick.appendChild(make("p", "pd-pick__h", "Pick the heroes you play. The choice stays in this browser."));
+    var list = pick.appendChild(make("div", "pd-pick__l"));
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Heroes");
+    heroes.forEach(function (h) {
+      var b = list.appendChild(make("button", "chip", h.name));
+      b.setAttribute("data-k", h.key);
+      b.setAttribute("aria-pressed", saved.heroes.indexOf(h.key) !== -1 ? "true" : "false");
+    });
+    var foot = pick.appendChild(make("div", "pd-pick__f"));
+    foot.appendChild(make("button", "linkbtn", "Done")).setAttribute("data-done", "");
+    foot.appendChild(make("button", "linkbtn", "Clear")).setAttribute("data-none", "");
+  }
+  // Anchors must clear whatever is stuck under the top bar: the whole row, or on phones only the
+  // search. Its height changes when the row wraps, so it is measured, not assumed.
+  var find = tools.querySelector(".pd-find");
+  function measure() {
+    var stuck = getComputedStyle(tools).display === "contents" ? find : tools;
+    var h = tools.classList.contains("is-picking") && stuck === tools ? 0 : stuck.offsetHeight;
+    page.style.setProperty("--pd-tools", h + "px");
+  }
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(find.parentNode === tools ? tools : find);
+  window.addEventListener("resize", measure);
+
+  function showPick(open) {
+    if (open) buildPick();
+    tools.classList.toggle("is-picking", open);
+    pick.hidden = !open;
+    pickBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) pick.querySelector(".chip").focus();
+    else pickBtn.focus();
+  }
+  pickBtn.addEventListener("click", function () { showPick(pick.hidden); });
+  pick.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-done")) { showPick(false); return; }
+    if (b.hasAttribute("data-none")) {
+      saved.heroes = [];
+      all(".chip", pick).forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    } else {
+      var k = b.getAttribute("data-k");
+      var i = saved.heroes.indexOf(k);
+      if (i === -1) saved.heroes.push(k); else saved.heroes.splice(i, 1);
+      b.setAttribute("aria-pressed", i === -1 ? "true" : "false");
+    }
+    // Picking a hero is asking to see it: switch to My heroes, and back to All when none is left.
+    setMode(saved.heroes.length ? "mine" : (mode === "mine" ? "all" : mode));
+    mineLabel();
+    apply();
+  });
+  pick.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.stopPropagation(); showPick(false); }
+  });
+
+  segs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      if (f === "mine" && !saved.heroes.length) { showPick(true); return; }
+      setMode(f);
       apply();
     });
   });
-  var timer;
-  input.addEventListener("input", function () {
-    clearTimeout(timer);
-    timer = setTimeout(apply, 60);
-  });
-  input.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && input.value) { input.value = ""; apply(); }
-  });
-  // A shared link to one change or hero must land on it even after a filter was used.
-  window.addEventListener("hashchange", function () {
-    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (el && el.closest(".pd-main") && (el.hidden || el.closest("[hidden]"))) {
-      input.value = "";
-      mode = "all";
-      tabs.forEach(function (o) { o.setAttribute("aria-pressed", o.getAttribute("data-f") === "all" ? "true" : "false"); });
-      apply();
-      el.scrollIntoView();
-    }
-  });
+  if (input) {
+    var timer;
+    input.addEventListener("input", function () {
+      clear.hidden = !input.value;
+      clearTimeout(timer);
+      timer = setTimeout(apply, 80);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) { input.value = ""; apply(); }
+    });
+    clear.addEventListener("click", function () { input.value = ""; input.focus(); apply(); });
+  }
+
+  setMode(mode);
+  mineLabel();
+  measure();
   apply();
+  fromHash();
 })();

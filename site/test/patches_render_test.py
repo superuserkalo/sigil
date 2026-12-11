@@ -1,0 +1,141 @@
+"""The patch pages render from every shape of data the generator writes, and say nothing the data
+does not. Run with plain Python, no dependencies:  python3 site/test/patches_render_test.py
+
+- a schema 1 patch (no layer, summary, global, entities or notes lines),
+- a schema 2 patch with all of them, including a hero whose only rows were folded,
+- an update with Valve's post and no rows, and one with only changed files.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SITE))
+sys.dont_write_bytecode = True
+import build  # noqa: E402
+import patches  # noqa: E402
+
+
+def row(i, **kw):
+    base = {"id": f"row-{i}", "group": "heroes", "entity": "hero_atlas", "entity_name": "Abrams",
+            "section": "ability_x", "section_name": "Seismic Impact", "stat": f"s{i}", "label": f"Stat {i}",
+            "kind": "changed", "old": 1, "new": 2, "unit": "", "notes": "no_notes", "text": "t"}
+    base.update(kw)
+    return base
+
+
+def patch(**kw):
+    base = {"schema": 1, "id": "2026-01-02-6000", "build": 6000, "previous_build": 5999, "date": "2026-01-02",
+            "time": "2026-01-02T10:00:00Z", "source": {"compare": "https://example.invalid/compare/a...b"},
+            "official_notes": None,
+            "counts": {"changes": 0, "buffs": 0, "nerfs": 0, "added": 0, "removed": 0, "in_notes": 0,
+                       "not_in_notes": 0, "unmatched": 0, "heroes": 0, "items": 0},
+            "changes": []}
+    base.update(kw)
+    base["counts"] = dict(base["counts"], changes=len(base["changes"]))
+    return base
+
+
+def render(p):
+    pages = build.load_pages()
+    html, md = patches.build_patch(build, p, [p], 0, patches.hero_list([p]), build.header(pages), build.footer(pages))
+    return html, md
+
+
+class Render(unittest.TestCase):
+    def test_schema_1(self):
+        p = patch(changes=[
+            row(1, direction="buff"),
+            row(2, technical=True, label="m_flag"),
+            row(3, kind="added", label="New ability", old=None, new=None),
+            row(4, group="items", entity="upgrade_x", entity_name="Close Quarters", section="weapon",
+                section_name="Weapon", item_tier=1, direction="nerf"),
+        ])
+        html, md = render(p)
+        self.assertIn("Valve posted no notes on Steam", html)
+        self.assertIn('id="abrams"', html)
+        self.assertIn("1 internal value", html)          # technical rows are tucked away
+        self.assertIn("pd-sw--weapon", html)             # items carry their category
+        self.assertIn("Weapon, tier 1", html)
+        self.assertNotIn("Official notes</th>", html)    # no notes, no notes column
+        self.assertIn("Buffed", html)                    # worked out from the rows
+        self.assertLess(html.index('id="pd-g-items"'), html.index('id="pd-g-heroes"'))  # Valve's order
+        self.assertIn("### Abrams", md)
+
+    def test_schema_2(self):
+        p = patch(
+            schema=2, kind="data",
+            official_notes={"title": "Gameplay Update", "url": "https://example.invalid/post"},
+            notes={"title": "Gameplay Update", "url": "https://example.invalid/post", "checked": True,
+                   "lines": ["Abrams: Seismic Impact damage increased", "Fixed a crash", "Map: new bridge"]},
+            summary={"buffed": ["hero_atlas"], "nerfed": ["hero_haze"], "adjusted": [], "added": [], "removed": []},
+            entities={"hero_atlas": {"name": "Abrams", "slug": "abrams", "group": "heroes", "icon": "/img/heroes/none.webp"},
+                      "hero_haze": {"name": "Haze", "slug": "haze", "group": "heroes"},
+                      "hero_kelvin": {"name": "Kelvin", "slug": "kelvin", "group": "heroes"}},
+            **{"global": [
+                {"id": "global-base-health", "label": "Max health", "section_name": "Base stats", "unit": "",
+                 "count": 44, "heroes": ["hero_atlas", "hero_haze"], "except": [], "delta": 25, "direction": "buff"},
+                {"id": "global-weapon-dmg", "label": "Bullet damage", "section_name": "Weapon", "unit": "",
+                 "count": 42, "heroes": ["hero_atlas"], "except": ["hero_haze", "hero_kelvin"], "delta_pct": 4},
+                {"id": "global-range", "label": "Stamina", "section_name": "Base stats", "unit": "",
+                 "count": 44, "heroes": [], "except": [], "delta_pct_range": [-8, -9]},
+            ]},
+            files=[{"file": "heroes.vdata", "about": "Hero stats", "status": "changed"}],
+            changes=[
+                row(1, layer="value", direction="buff", notes="in_notes", note="Abrams: Seismic Impact damage increased", note_index=0),
+                row(2, layer="value", notes="not_in_notes"),
+                row(3, layer="mechanic", old=None, new=None, label="Draft pool: 31 values changed", count=31, notes=None),
+                row(4, layer="internal", label="m_sound", notes=None),
+                row(5, layer="value", folded=True, section="base", section_name="Base stats", label="Max health", old=700, new=725),
+                row(6, layer="value", entity="hero_kelvin", entity_name="Kelvin", folded=True, section="base",
+                    section_name="Base stats", label="Max health", old=700, new=725),
+                row(7, layer="value", entity="hero_haze", entity_name="Haze", direction="nerf", notes="unmatched"),
+            ])
+        p["counts"]["not_in_notes"] = 1
+        html, md = render(p)
+        self.assertIn("Official notes:", html)
+        self.assertIn("Changes many heroes share", html)
+        self.assertIn("+25", html)
+        self.assertIn("+4%", html)
+        self.assertIn("All heroes except Haze, Kelvin", html)
+        self.assertIn("−8% to −9%", html)
+        self.assertIn("Seismic Impact damage increased", html)   # Valve's line beside the change
+        self.assertNotIn("Abrams: Seismic Impact damage increased</td>", html)  # without the hero's name twice
+        self.assertIn(">Not in notes</span>", html)
+        self.assertIn("Draft pool: 31 values changed", html)
+        self.assertIn("1 internal value", html)
+        self.assertIn("1 shared change", html)
+        self.assertNotIn('id="kelvin"', html)            # only folded rows: no section of its own
+        self.assertNotIn("none.webp", html)              # an icon that is not on disk is left out
+        self.assertIn("Fixed a crash", html)             # Valve's lines no row matched
+        self.assertIn("heroes.vdata", html)
+        self.assertIn('data-f="not_in_notes"', html)
+        self.assertIn("## All heroes", md)
+
+    def test_unchecked_post_claims_no_check(self):
+        p = patch(notes={"title": "Update", "url": "https://example.invalid/post", "checked": False, "lines": ["One"]},
+                  official_notes={"title": "Update", "url": "https://example.invalid/post"},
+                  changes=[row(1, notes="no_notes")])
+        html, _ = render(p)
+        self.assertIn("Valve's post on Steam:", html)
+        self.assertNotIn("checked against Valve", html)
+        self.assertNotIn("Official notes</th>", html)
+
+    def test_no_rows(self):
+        notes_only = patch(kind="notes-only", notes={"title": "Winter Update", "url": "https://example.invalid/p",
+                                                    "lines": ["New mode", "Snow on the map"]})
+        html, md = render(notes_only)
+        self.assertIn("From the official notes", html)
+        self.assertIn("Snow on the map", html)
+        self.assertNotIn("pd-tools", html)               # nothing to filter
+        self.assertIn("Snow on the map", md)
+        files_only = patch(kind="files-only", files=[{"file": "a.vdata", "about": "Abilities", "status": "changed"}])
+        html, _ = render(files_only)
+        self.assertIn("What changed in the files", html)
+        self.assertIn("a.vdata", html)
+        self.assertEqual(patches.update_lines(files_only, patches.view(build, files_only)),
+                         ["1 file changed, no hero or item values"])
+
+
+if __name__ == "__main__":
+    unittest.main()

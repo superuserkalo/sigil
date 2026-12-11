@@ -2,13 +2,38 @@
 
 Reads the generated data in site/data/patches/ (see scripts/patches/generate.py) and writes:
 
-- patches.html and patches.md: every patch, newest first, and how to use the data,
-- patches/<id>.html and patches/<id>.md: one patch,
-- patches/feed.xml: an Atom feed of the latest patches,
+- patches.html and patches.md: every update, newest first, by month, and how to use the data,
+- patches/<id>.html and patches/<id>.md: one update, laid out as patch notes,
+- patches/feed.xml: an Atom feed of the latest updates,
 
 then adds the pages to sitemap.xml, llms.txt and llms-full.txt, which build.py has already
 written. Called from build.py's main(); it reuses build.py's header, footer and head so the pages
 match the rest of the site. Its look is in patches.css and its filter in patches.js.
+
+The pages are driven only by the JSON. What the renderer reads (everything but the first block is
+optional, and a page degrades to what is there):
+
+  patch    id, build, previous_build, date, time, source.compare, counts, changes
+           official_notes {title, url, posted}        Valve's post (schema 1)
+           notes {title, url, posted, lines[], checked}   the same with its lines (schema 2)
+           kind "data" | "notes-only" | "files-only"  what the update consists of
+           files [{file, about, status}]              what changed in the tracked game files
+           summary {buffed, nerfed, adjusted, added, removed}   hero ids, for the glance block
+           global [{id, label, section_name, unit, tier, count, heroes[], except[], direction,
+                    and one of: old and new | delta | delta_pct | delta_pct_range [low, high]}]
+           entities {id: {name, slug, group, icon}}   identity; icon is a site path
+  change   id, group, entity, entity_name, section, section_name, label, old, new, unit, tier,
+           direction, notes (status), item_tier
+           kind "changed" | "added" | "removed"
+           layer "value" | "mechanic" | "internal"    absent in schema 1, where technical true
+                                                      marks the rows that are tucked away
+           note                                       Valve's matching line (or note_index, its
+                                                      place in notes.lines)
+           folded true                                repeated per hero; said once under global
+           count                                      a row that stands for many ("N values changed")
+
+Without summary the glance block is worked out from the rows; without global nothing is folded;
+without icons heroes are named only. A page with no rows shows Valve's lines and the files.
 """
 
 import html
@@ -25,18 +50,18 @@ AFTER_UPDATE = "/deadlock-mods-not-working-after-update"
 FEED_SIZE = 40
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
-NOTE_LABEL = {
-    "in_notes": "In notes",
-    "unmatched": "Unclear",
-    "not_in_notes": "Not in notes",
-}
-NOTE_HELP = {
-    "in_notes": "A line in the official notes mentions this change.",
-    "unmatched": "The official notes mention this hero, ability or item, but the check could "
-                 "not tie a line to this value.",
-    "not_in_notes": "Not mentioned in the official notes (automatic check).",
-}
-GROUP_NAMES = OrderedDict([("heroes", "Heroes"), ("items", "Items"), ("general", "Game")])
+NOT_IN_NOTES = "Not mentioned in the official notes (automatic check)."
+# Reading order, as Valve orders its own notes: the game, then items, then heroes.
+GROUP_NAMES = OrderedDict([("general", "General"), ("items", "Items"), ("heroes", "Heroes")])
+ITEM_ORDER = {"weapon": 0, "vitality": 1, "spirit": 2}
+# "Who changed", in the order a player asks.
+WHO = [("buffed", "Buffed", "▲"), ("nerfed", "Nerfed", "▼"), ("adjusted", "Adjusted", "◆"),
+       ("added", "New", "+"), ("removed", "Removed", "−")]
+# Sections of an update with this many changes or fewer start open; larger ones start closed.
+OPEN_LIMIT = 60
+# Months of the index that start open: enough to show the newest updates without scrolling far.
+OPEN_MONTHS = 2
+CHIP_LIMIT = 8
 # The entry in the Features menu's Tools group (build.py adds it after the tool pages).
 MENU_ITEM = ('<li><a href="/patches"><span class="menu__name">Patch diffs</span>'
              '<span class="menu__line">Every Deadlock update, read from the game files</span></a></li>')
@@ -62,6 +87,10 @@ def utc_time(iso):
     return f"{dt.day} {MONTHS[dt.month - 1][:3]} {dt.year}, {dt:%H:%M} UTC"
 
 
+def count(n, one, many=None):
+    return f"{n:,} {one if n == 1 else (many or one + 's')}"
+
+
 def fmt(value, unit=""):
     if value is None:
         return ""
@@ -75,6 +104,11 @@ def fmt(value, unit=""):
     if unit in ("%", "s", "m", "x", "/s", "m/s") and re.match(r"^-?[\d.]+$", text):
         text += unit
     return text.replace("-", "−") if re.match(r"^-[\d.]", text) else text
+
+
+def signed(value, unit=""):
+    text = fmt(value, unit)
+    return text if text.startswith("−") or not re.match(r"^[\d.]", text) else "+" + text
 
 
 def load(root):
@@ -93,144 +127,398 @@ def load(root):
     return out
 
 
-# ---------------------------------------------------------------- grouping
+# ---------------------------------------------------------------- reading the data
 
-def entities(patch):
-    """[(group, [(entity_key, name, meta, [(section_name, [changes])])])] in reading order."""
-    groups = OrderedDict((g, OrderedDict()) for g in GROUP_NAMES)
-    for ch in patch["changes"]:
-        g = groups.setdefault(ch["group"], OrderedDict())
-        ent = g.setdefault(ch["entity"], {"name": ch["entity_name"], "changes": [],
-                                          "meta": item_meta(ch)})
-        ent["changes"].append(ch)
-    out = []
-    for gkey, ents in groups.items():
-        if not ents:
-            continue
-        rows = []
-        order = sorted(ents.items(), key=lambda kv: (kv[1]["name"].lower(), kv[0]))
-        if gkey == "general":
-            order = sorted(ents.items(), key=lambda kv: (kv[0] != "all_heroes", kv[0]))
-        for key, ent in order:
-            rows.append((key, ent["name"], ent["meta"], sections(ent["changes"])))
-        out.append((gkey, rows))
-    return out
+def official(p):
+    """Valve's post for the update, under either name, or None."""
+    n = p.get("notes")
+    if isinstance(n, dict):
+        return n
+    n = p.get("official_notes")
+    return n if isinstance(n, dict) else None
 
 
-def item_meta(ch):
-    if ch["group"] != "items":
+def checked(p):
+    """True when the rows were compared with Valve's post (a post can exist without that)."""
+    n = official(p)
+    return n is not None and n.get("checked", True) is not False
+
+
+def note_lines(p):
+    n = official(p) or {}
+    return [str(x) for x in n.get("lines") or [] if str(x).strip()]
+
+
+def note_text(p, ch):
+    """Valve's own line for a change: the row carries the text, or its index in notes.lines."""
+    n = ch.get("note")
+    if isinstance(n, str) and n.strip():
+        return n
+    i = ch.get("note_index", n)
+    if isinstance(i, int) and not isinstance(i, bool):
+        lines = (official(p) or {}).get("lines") or []
+        return str(lines[i]) if 0 <= i < len(lines) else ""
+    return ""
+
+
+def row_class(ch):
+    """value, mechanic (how the game plays, shown) or internal (engine detail, tucked away).
+    Schema 1 has no layer and marks behaviour flags technical: those are tucked away."""
+    layer = ch.get("layer")
+    if layer in ("value", "mechanic", "internal"):
+        return layer
+    return "internal" if ch.get("technical") else "value"
+
+
+def row_op(ch):
+    k = ch.get("kind")
+    return k if k in ("added", "removed") else "changed"
+
+
+def is_counted(ch):
+    """A row that stands for many, or has no values of its own: its label is the whole line."""
+    return row_op(ch) == "changed" and ch.get("old") is None and ch.get("new") is None
+
+
+def status(ch):
+    s = ch.get("notes")
+    if isinstance(s, str):
+        return s
+    return "in_notes" if ch.get("note") not in (None, "", False) else "no_notes"
+
+
+def anchor(name):
+    return re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-") or "x"
+
+
+def short_key(entity):
+    """A hero's id as the pages and the saved "My heroes" list use it."""
+    return re.sub(r"^hero_", "", str(entity))
+
+
+def icon_src(b, value, folder="heroes"):
+    """A site path for an icon the data names, or "" when the file is not there."""
+    if not value or not isinstance(value, str):
         return ""
-    tier = ch.get("item_tier")
-    return f"{ch['section_name']}, tier {tier}" if tier else ch["section_name"]
+    if value.startswith("/"):
+        src = value
+    elif "/" in value:
+        src = "/img/" + value
+    else:
+        src = f"/img/{folder}/{value}"
+    return src if (b.ROOT / src.lstrip("/")).is_file() else ""
 
 
-def sections(changes):
+def sections(rows):
+    """[(ability or part name, [rows])] in reading order: base stats, weapon, melee, abilities."""
     def rank(ch):
-        if ch["group"] == "items" or ch["section"] in ("base", "hero", "game"):
+        if ch["group"] == "items" or ch.get("section") in ("base", "hero", "game"):
             return 0
-        return {"Weapon": 1, "Melee": 2}.get(ch["section_name"], 3)
+        return {"Weapon": 1, "Melee": 2}.get(ch.get("section_name"), 3)
 
     secs = OrderedDict()
-    for ch in sorted(changes, key=lambda c: (rank(c), c["section_name"].lower(),
-                                             bool(c.get("technical")), c.get("tier") or 0,
-                                             c["label"].lower())):
-        name = ch["section_name"]
-        if ch["group"] == "items" or ch["section"] in ("base", "game", "hero"):
-            name = "Base stats" if ch["group"] == "heroes" and ch["section"] == "base" else ""
-        if ch.get("technical"):
-            name = (name + ": behaviour flags") if name else "Behaviour flags"
+    for ch in sorted(rows, key=lambda c: (rank(c), str(c.get("section_name", "")).lower(),
+                                          c.get("tier") or 0, str(c.get("label", "")).lower())):
+        name = ch.get("section_name", "")
+        if ch["group"] == "items" or ch.get("section") in ("base", "game", "hero"):
+            name = "Base stats" if ch["group"] == "heroes" and ch.get("section") == "base" else ""
         secs.setdefault(name, []).append(ch)
     return list(secs.items())
 
 
-def anchor(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "x"
+def view(b, p):
+    """The update as the pages show it: entities by group, the glance summary, global changes."""
+    meta = p.get("entities") if isinstance(p.get("entities"), dict) else {}
+    ents = OrderedDict()
+    for ch in p.get("changes", []):
+        key = (ch.get("group", "general"), ch.get("entity", ""))
+        e = ents.get(key)
+        if e is None:
+            m = meta.get(ch.get("entity"), {}) if isinstance(meta.get(ch.get("entity")), dict) else {}
+            e = ents[key] = {
+                "group": key[0], "key": key[1], "name": ch.get("entity_name") or m.get("name") or key[1],
+                "slug": ch.get("slug") or ch.get("entity_slug") or m.get("slug") or "",
+                "icon": icon_src(b, ch.get("icon") or ch.get("entity_icon") or m.get("icon"),
+                                 "items" if key[0] == "items" else "heroes"),
+                "cat": ch.get("section") if key[0] == "items" else "",
+                "cat_name": ch.get("section_name", "") if key[0] == "items" else "",
+                "tier": ch.get("item_tier") if key[0] == "items" else None,
+                "rows": [], "internal": [], "folded": [], "buffs": 0, "nerfs": 0, "new": False, "gone": False,
+            }
+        if ch.get("folded"):
+            e["folded"].append(ch)
+            continue
+        if row_class(ch) == "internal":
+            e["internal"].append(ch)
+            continue
+        e["rows"].append(ch)
+        e["buffs"] += ch.get("direction") == "buff"
+        e["nerfs"] += ch.get("direction") == "nerf"
+        if ch.get("section") == "hero" or key[0] == "items":
+            e["new"] = e["new"] or row_op(ch) == "added"
+            e["gone"] = e["gone"] or row_op(ch) == "removed"
+
+    used = set()
+    groups = OrderedDict((g, []) for g in GROUP_NAMES)
+    for (g, _), e in ents.items():
+        groups.setdefault(g, []).append(e)
+    for g, items in groups.items():
+        if g == "general":
+            items.sort(key=lambda e: (e["key"] != "all_heroes", e["key"]))
+            for e in items:
+                # The data calls the game's own values "Game"; its section says what they are.
+                first = (e["rows"] or e["internal"] or [{}])[0]
+                if e["key"] == "game" and first.get("section") == "game" and first.get("section_name"):
+                    e["name"] = first["section_name"]
+        elif g == "items":
+            items.sort(key=lambda e: (ITEM_ORDER.get(e["cat"], 9), e["tier"] or 0, e["name"].lower(), e["key"]))
+        else:
+            items.sort(key=lambda e: (e["name"].lower(), e["key"]))
+        for e in items:
+            eid = e["slug"] or anchor(e["name"] if g != "general" else e["key"].replace("_", "-"))
+            if eid in used:
+                eid = f"{eid}-{g}"
+            used.add(eid)
+            e["id"] = eid
+            e["count"] = len(e["rows"]) + len(e["internal"])
+    # Entities whose every row was folded into a global change have nothing of their own to show.
+    for g in list(groups):
+        groups[g] = [e for e in groups[g] if e["count"]]
+
+    heroes = groups.get("heroes", [])
+    by_id = {}
+    for e in heroes:
+        for k in (e["key"], short_key(e["key"]), e["slug"], e["id"], e["name"].lower()):
+            if k:
+                by_id.setdefault(k, e)
+    who = OrderedDict((k, []) for k, _, _ in WHO)
+    given = p.get("summary") if isinstance(p.get("summary"), dict) else None
+    if given:
+        for k in who:
+            for hid in given.get(k) or []:
+                e = by_id.get(hid) or by_id.get(str(hid).lower())
+                who[k].append(e or {"name": pretty_id(hid, meta), "key": str(hid), "id": "", "icon": ""})
+    else:
+        for e in heroes:
+            if e["new"]:
+                who["added"].append(e)
+            elif e["gone"]:
+                who["removed"].append(e)
+            elif e["buffs"] and not e["nerfs"]:
+                who["buffed"].append(e)
+            elif e["nerfs"] and not e["buffs"]:
+                who["nerfed"].append(e)
+            else:
+                who["adjusted"].append(e)
+
+    def names(ids):
+        return [(by_id.get(x) or by_id.get(str(x).lower()) or {}).get("name") or pretty_id(x, meta)
+                for x in ids or []]
+
+    glob = []
+    for g in p.get("global") or []:
+        if not isinstance(g, dict) or not g.get("label"):
+            continue
+        unit = g.get("unit", "")
+        rng = g.get("delta_pct_range")
+        if g.get("delta") is not None:
+            value = signed(g["delta"], unit)
+        elif g.get("delta_pct") is not None:
+            value = signed(g["delta_pct"], "%")
+        elif isinstance(rng, (list, tuple)) and len(rng) == 2:
+            lo, hi = sorted(rng, key=abs)
+            value = signed(lo, "%") if lo == hi else f"{signed(lo, '%')} to {signed(hi, '%')}"
+        elif g.get("old") is not None or g.get("new") is not None:
+            value = f"{fmt(g.get('old'), unit) or 'none'} → {fmt(g.get('new'), unit) or 'removed'}"
+        else:
+            value = ""
+        exc, only = names(g.get("except")), names(g.get("heroes"))
+        n = g.get("count") or len(only)
+        if exc and len(exc) <= 16:
+            scope = "All heroes except " + ", ".join(exc)
+        elif exc:
+            scope = f"{n} of {n + len(exc)} heroes"
+        elif only and len(only) <= 4:
+            scope = ", ".join(only)
+        else:
+            scope = "All heroes" if not only or n >= 10 else count(n, "hero", "heroes")
+        part = str(g.get("section_name") or "")
+        label = str(g["label"]) + (f" (upgrade {g['tier']})" if g.get("tier") else "")
+        glob.append({"label": label if part in ("", "Base stats") else f"{part}: {label}",
+                     "value": value, "scope": scope, "direction": g.get("direction"),
+                     "id": anchor(g.get("id") or "global-" + label)})
+    shown = sum(len(e["rows"]) for es in groups.values() for e in es)
+    return {"groups": groups, "who": who, "global": glob, "shown": shown,
+            "internal": sum(len(e["internal"]) for es in groups.values() for e in es)}
+
+
+def pretty_id(hid, meta):
+    m = meta.get(hid) if isinstance(meta, dict) else None
+    if isinstance(m, dict) and m.get("name"):
+        return m["name"]
+    return short_key(hid).replace("_", " ").title()
 
 
 # ---------------------------------------------------------------- HTML pieces
 
-def row_html(ch, has_notes):
-    label = esc(ch["label"])
-    tier = f' <span class="pd-tier" title="Upgrade {ch["tier"]}">T{ch["tier"]}</span>' if ch.get("tier") else ""
-    kind = ch["kind"]
-    if kind in ("added", "removed"):
-        old = ""
-        new = f'<span class="pd-kind pd-kind--{kind}">{"Added" if kind == "added" else "Removed"}</span>'
-    else:
-        old = esc(fmt(ch.get("old"), ch.get("unit", ""))) or '<span class="pd-none">none</span>'
-        new = esc(fmt(ch.get("new"), ch.get("unit", ""))) or '<span class="pd-none">removed</span>'
+def chip(e, link=True):
+    """A hero in the glance block: portrait when the data has one, and its name. On a patch page
+    it links to the hero's section; on the index it is plain text, so 229 rows do not add
+    thousands of links."""
+    img = (f'<img src="{esc(e["icon"])}" width="20" height="20" alt="" loading="lazy" decoding="async">'
+           if e.get("icon") else "")
+    if link and e.get("id"):
+        return f'<a class="chip" href="#{esc(e["id"])}" data-e="{esc(short_key(e["key"]))}">{img}{esc(e["name"])}</a>'
+    return f'<span class="chip">{img}{esc(e["name"])}</span>'
+
+
+def who_html(v, link=True, limit=None, cls="pd-who"):
+    rows = []
+    for k, title, glyph in WHO:
+        es = v["who"].get(k) or []
+        if not es:
+            continue
+        shown = es if limit is None or len(es) <= limit + 1 else es[:limit]
+        more = len(es) - len(shown)
+        tail = f'<span class="chip chip--more">+{more}<span class="vh"> more</span></span>' if more else ""
+        rows.append(
+            f'<div class="pd-who__g"><dt class="pd-who__l pd-k-{k}"><span aria-hidden="true">{glyph}</span> {title}'
+            f'<span class="vh">: {len(es)}</span></dt>'
+            f'<dd>{"".join(chip(e, link) for e in shown)}{tail}</dd></div>')
+    return f'<dl class="{cls}">{"".join(rows)}</dl>' if rows else ""
+
+
+def value_cells(ch):
+    unit = ch.get("unit", "")
+    old = esc(fmt(ch.get("old"), unit)) or '<span class="pd-none">none</span>'
+    new = esc(fmt(ch.get("new"), unit)) or '<span class="pd-none">removed</span>'
     d = ch.get("direction")
-    cls = f" pd-{d}" if d else ""
     mark = ""
-    if d:
-        glyph = "▲" if d == "buff" else "▼"
+    if d in ("buff", "nerf"):
         word = "better" if d == "buff" else "worse"
-        mark = f'<span class="pd-dir" aria-hidden="true">{glyph}</span>'
-        new = f'{mark}{new}<span class="vh"> ({word})</span>'
-    status = ch.get("notes", "no_notes")
-    note = ""
-    if has_notes and status in NOTE_LABEL:
-        tip = NOTE_HELP[status]
-        if status == "in_notes" and ch.get("note"):
-            tip = "Official notes: " + ch["note"][:300]
-        note = f'<span class="pd-note pd-note--{status}" title="{esc(tip)}">{NOTE_LABEL[status]}</span>'
-    search = " ".join([ch["entity_name"], ch.get("section_name", ""), ch["label"],
-                       f"t{ch['tier']}" if ch.get("tier") else ""]).lower()
-    tech = " pd-r--tech" if ch.get("technical") else ""
-    return (
-        f'<tr class="pd-r{tech}" id="{esc(ch["id"])}" data-n="{status}" data-s="{esc(search)}">'
-        f'<th scope="row"><a class="pd-a" href="#{esc(ch["id"])}">{label}</a>{tier}</th>'
-        f'<td class="pd-v pd-old">{old}</td>'
-        f'<td class="pd-v pd-new{cls}">{new}</td>'
-        + (f'<td class="pd-n">{note}</td>' if has_notes else "")
-        + "</tr>"
-    )
+        mark = (f'<span class="pd-dir pd-{d}" aria-hidden="true">{"▲" if d == "buff" else "▼"}</span>'
+                f'<span class="vh"> ({word})</span>')
+    return f'<td class="pd-old">{old}</td><td class="pd-new"><b>{new}</b>{mark}</td>'
 
 
-def entity_html(gkey, key, name, meta, secs, has_notes, used):
-    eid = anchor(name if gkey != "general" else key.replace("_", "-"))
-    if eid in used:
-        eid = f"{eid}-{gkey}"
-    used.add(eid)
-    count = sum(len(c) for _, c in secs)
-    head_cols = ('<th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th>'
-                 + ('<th scope="col">Official notes</th>' if has_notes else ""))
+def quote_cell(p, ch, ent_name, prev):
+    """Valve's line for the change, the exception mark, or nothing. Returns (html, line)."""
+    st = status(ch)
+    if st == "not_in_notes":
+        return f'<td class="pd-q"><span class="pd-flag" title="{esc(NOT_IN_NOTES)}">Not in notes</span></td>', ""
+    line = note_text(p, ch).strip()
+    if not line:
+        return '<td class="pd-q"></td>', ""
+    if line == prev:
+        return '<td class="pd-q pd-q--same"><span aria-hidden="true">〃</span><span class="vh">Same line as above</span></td>', line
+    shown = line
+    lead = ent_name.lower() + ":"
+    if shown.lower().startswith(lead):
+        shown = shown[len(lead):].strip()
+        shown = shown[:1].upper() + shown[1:]
+    return f'<td class="pd-q">{esc(shown)}</td>', line
+
+
+def row_html(p, ch, has_notes, ent_name, prev):
+    tier = (f' <span class="pd-tier" title="Ability upgrade {ch["tier"]}">T{ch["tier"]}</span>'
+            if ch.get("tier") else "")
+    op = row_op(ch)
+    st = status(ch)
+    q, line = quote_cell(p, ch, ent_name, prev) if has_notes else ("", "")
+    if is_counted(ch):
+        body = f'<th scope="row" colspan="3">{esc(ch.get("label", ""))}{tier}</th>'
+    elif op != "changed":
+        sign = "+" if op == "added" else "−"
+        body = (f'<th scope="row" colspan="3"><span class="pd-kind pd-kind--{op}" aria-hidden="true">{sign}</span> '
+                f'{esc(ch.get("label", ""))}{tier}</th>')
+    else:
+        body = f'<th scope="row">{esc(ch.get("label", ""))}{tier}</th>{value_cells(ch)}'
+    return f'<tr class="pd-r" id="{esc(ch["id"])}" data-n="{esc(st)}">{body}{q}</tr>', line
+
+
+def table_html(b, p, e, rows, has_notes, caption):
+    head = ('<th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th>'
+            + ('<th scope="col">Official notes</th>' if has_notes else ""))
+    span = 4 if has_notes else 3
     bodies = []
-    for sname, rows in secs:
-        sec = ""
-        if sname:
-            span = 4 if has_notes else 3
-            sec = f'<tr class="pd-sec"><th scope="colgroup" colspan="{span}">{esc(sname)}</th></tr>'
-        bodies.append(f"<tbody>{sec}{''.join(row_html(c, has_notes) for c in rows)}</tbody>")
+    for sname, srows in sections(rows):
+        prev, out = "", []
+        for ch in srows:
+            h, prev = row_html(p, ch, has_notes, e["name"], prev)
+            out.append(h)
+        src = icon_src(b, srows[0].get("section_icon"), "abilities")
+        icon = f'<img src="{esc(src)}" width="20" height="20" alt="" loading="lazy" decoding="async">' if src else ""
+        sec = (f'<tr class="pd-sec"><th scope="colgroup" colspan="{span}">{icon}{esc(sname)}</th></tr>'
+               if sname else "")
+        bodies.append(f"<tbody>{sec}{''.join(out)}</tbody>")
+    cols = ('<col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new">' + ('<col>' if has_notes else ""))
+    return (f'<table class="pd-t{" pd-t--q" if has_notes else ""}"><caption class="vh">{esc(caption)}</caption>'
+            f'<colgroup>{cols}</colgroup><thead class="vh"><tr>{head}</tr></thead>{"".join(bodies)}</table>')
+
+
+def tally_html(e):
+    parts = []
+    if e["buffs"]:
+        parts.append(f'<span class="pd-buff"><span aria-hidden="true">▲</span> {e["buffs"]}<span class="vh"> better</span></span>')
+    if e["nerfs"]:
+        parts.append(f'<span class="pd-nerf"><span aria-hidden="true">▼</span> {e["nerfs"]}<span class="vh"> worse</span></span>')
+    parts.append(f'<span class="pd-count">{count(e["count"], "change")}</span>')
+    return f'<span class="pd-tally">{"".join(parts)}</span>'
+
+
+def entity_html(b, p, e, has_notes, is_open):
+    if e["group"] == "items":
+        ident = f'<span class="pd-sw pd-sw--{esc(e["cat"])}" aria-hidden="true"></span>'
+        meta = e["cat_name"] + (f", tier {e['tier']}" if e["tier"] else "")
+    else:
+        ident = (f'<img class="pd-face" src="{esc(e["icon"])}" width="32" height="32" alt="" loading="lazy" decoding="async">'
+                 if e["icon"] else "")
+        meta = "New hero" if e["new"] and e["group"] == "heroes" else ""
+    if e["icon"] and e["group"] == "items":
+        ident = (f'<img class="pd-face pd-face--{esc(e["cat"])}" src="{esc(e["icon"])}" width="32" height="32" alt="" '
+                 'loading="lazy" decoding="async">')
     meta_html = f'<span class="pd-meta-i">{esc(meta)}</span>' if meta else ""
-    word = "change" if count == 1 else "changes"
+    body = table_html(b, p, e, e["rows"], has_notes, f'{e["name"]}: {count(len(e["rows"]), "change")}') if e["rows"] else ""
+    if e["internal"]:
+        n = len(e["internal"])
+        inner = table_html(b, p, e, e["internal"], has_notes, f'{e["name"]}: internal values')
+        body += (f'<details class="pd-int fold"><summary><span>{count(n, "internal value")}</span>'
+                 f'<span class="pd-int__hint">engine detail with no player-facing name</span></summary>{inner}</details>')
+    if e["folded"]:
+        n = len(e["folded"])
+        inner = table_html(b, p, e, e["folded"], has_notes, f'{e["name"]}: shared changes')
+        body += (f'<details class="pd-int fold"><summary><span>{count(n, "shared change")}</span>'
+                 f'<span class="pd-int__hint">the same on many heroes, listed once under General</span></summary>{inner}</details>')
+    key = f' data-e="{esc(short_key(e["key"]))}"' if e["group"] == "heroes" else ""
     return (
-        f'<section class="pd-ent" id="{eid}" data-g="{gkey}" aria-labelledby="{eid}-h">'
-        f'<h3 class="pd-ent__h" id="{eid}-h"><a href="#{eid}">{esc(name)}</a>{meta_html}'
-        f'<span class="pd-count">{count} {word}</span></h3>'
-        f'<table class="pd-t"><caption class="vh">{esc(name)}: {count} {word}</caption>'
-        f'<colgroup><col><col class="pd-c-old"><col class="pd-c-new">'
-        + ('<col class="pd-c-n">' if has_notes else "") + '</colgroup>'
-        f'<thead class="vh"><tr>{head_cols}</tr></thead>{"".join(bodies)}</table></section>'
-    ), eid, count
+        f'<details class="pd-ent fold" id="{e["id"]}" data-g="{e["group"]}"{key}{" open" if is_open else ""}>'
+        f'<summary class="pd-ent__h">{ident}<h3>{esc(e["name"])}</h3>{meta_html}{tally_html(e)}'
+        f'<span class="qa__mark" aria-hidden="true"></span></summary>'
+        f'<div class="pd-ent__b">{body}</div></details>')
 
 
-def summary_html(c, has_notes):
-    cells = [("Changes", c["changes"], ""), ("Better", c["buffs"], "pd-buff"),
-             ("Worse", c["nerfs"], "pd-nerf"), ("Added", c["added"], ""),
-             ("Removed", c["removed"], "")]
-    if has_notes:
-        cells.append(("Not in notes", c["not_in_notes"], "pd-flag"))
-    return '<dl class="pd-sum">' + "".join(
-        f'<div class="pd-sum__c"><dt>{t}</dt><dd class="{cls if n else ""}">{n}</dd></div>' for t, n, cls in cells
-    ) + "</dl>"
+def global_html(v):
+    if not v["global"]:
+        return ""
+    lis = []
+    for g in v["global"]:
+        d = g.get("direction")
+        mark = ""
+        if d in ("buff", "nerf"):
+            mark = (f' <span class="pd-dir pd-{d}" aria-hidden="true">{"▲" if d == "buff" else "▼"}</span>'
+                    f'<span class="vh"> ({"better" if d == "buff" else "worse"})</span>')
+        value = f' <b>{esc(g["value"])}</b>' if g["value"] else ""
+        lis.append(f'<li id="{esc(g["id"])}"><span class="pd-glob__l">{esc(g["label"])}{value}{mark}</span>'
+                   f'<span class="pd-glob__s">{esc(g["scope"])}</span></li>')
+    return (f'<section class="pd-glob" id="pd-glob" aria-labelledby="pd-glob-h">'
+            f'<h3 id="pd-glob-h">Changes many heroes share</h3><ul>{"".join(lis)}</ul></section>')
 
 
 def sigil_block(dl_choice):
     return f"""<section class="getit pd-sigil" aria-labelledby="pd-sigil-h">
   <div class="getit__main">
     <h2 id="pd-sigil-h" class="heading">Game updates break mods.</h2>
-    <p class="getit__line">Sigil checks your installed mods after each Deadlock update, puts back the gameinfo.gi line that loads them, and repairs moved files where it can. Free and open source.</p>
+    <p class="getit__line">Sigil checks your installed mods after each Deadlock update and puts back the gameinfo.gi line that loads them.</p>
   </div>
   <div class="getit__act">{dl_choice("patches")}<a class="textlink" href="{AFTER_UPDATE}">Why mods stop working after an update</a></div>
 </section>"""
@@ -249,13 +537,31 @@ def page_head(b, title, description, path, md_path, jsonld, noindex=False):
 
 def crumbs(items):
     lis = "".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if i == len(items) - 1 else ""}>{esc(t)}</a></li>'
+        f'<li><span aria-current="page">{esc(t)}</span></li>' if i == len(items) - 1
+        else f'<li><a href="{href}">{esc(t)}</a></li>'
         for i, (href, t) in enumerate(items))
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
 
 
-def notes_word(p):
-    return "notes" if p.get("official_notes") else "no notes"
+def filter_bar(heroes, flagged=0, what="changes", search=True):
+    """The filter: all or my heroes, the notes exception when there is one, and a text search.
+    Shown only with script, since it does nothing without it."""
+    names = "|".join(f"{k}:{n}" for k, n in heroes)
+    seg = ('<button type="button" class="seg__b" data-f="all" aria-pressed="true">All</button>'
+           '<button type="button" class="seg__b" data-f="mine" aria-pressed="false">My heroes</button>')
+    if flagged:
+        seg += (f'<button type="button" class="seg__b" data-f="not_in_notes" aria-pressed="false">'
+                f'Not in notes <span>{flagged}</span></button>')
+    field = (f'<div class="field"><label class="vh" for="pd-q">Filter by hero, ability, item or stat</label>'
+             f'<input class="field__in" id="pd-q" type="search" placeholder="Filter: hero, ability, item or stat" '
+             f'autocomplete="off" spellcheck="false" enterkeyhint="search">'
+             f'<button type="button" class="field__x" aria-label="Clear the filter" hidden></button></div>'
+             if search else "")
+    return (f'<div class="pd-tools" role="search" aria-label="Filter {what}" data-heroes="{esc(names)}">'
+            f'<div class="pd-bar"><div class="seg" role="group" aria-label="Show">{seg}</div>'
+            f'<button type="button" class="linkbtn" data-pick aria-expanded="false" aria-controls="pd-pick">Choose heroes</button></div>'
+            f'<div class="pd-find">{field}<p class="pd-status" aria-live="polite"></p></div>'
+            f'<div class="pd-pick" id="pd-pick" hidden></div></div>')
 
 
 # ---------------------------------------------------------------- one patch
@@ -268,68 +574,143 @@ def patch_description(p):
     c = p["counts"]
     parts = [f"{c['changes']} change{'s' if c['changes'] != 1 else ''}"]
     who = []
-    if c["heroes"]:
+    if c.get("heroes"):
         who.append(f"{c['heroes']} hero{'es' if c['heroes'] != 1 else ''}")
-    if c["items"]:
+    if c.get("items"):
         who.append(f"{c['items']} item{'s' if c['items'] != 1 else ''}")
     tail = f" to {' and '.join(who)}" if who else ""
-    check = (" Checked against Valve's notes." if p.get("official_notes")
-             else " Valve posted no notes on Steam for this build.")
+    check = (" Checked against Valve's notes." if checked(p)
+             else "" if official(p) else " Valve posted no notes on Steam for this build.")
     return (f"What changed in Deadlock build {p['build']} on {long_date(p['date'])}, read from the "
             f"game files: {parts[0]}{tail}, old value to new.{check}")
 
 
-def build_patch(b, p, newer, older, pages_header, pages_footer):
-    has_notes = p.get("official_notes") is not None
+def tally_line(p, v):
+    c = p["counts"]
+    bits = [f'<b>{count(c["changes"], "change")}</b>']
+    if c.get("buffs"):
+        bits.append(f'<span class="pd-buff"><span aria-hidden="true">▲</span> {c["buffs"]:,} better</span>')
+    if c.get("nerfs"):
+        bits.append(f'<span class="pd-nerf"><span aria-hidden="true">▼</span> {c["nerfs"]:,} worse</span>')
+    if c.get("added"):
+        bits.append(f'{c["added"]:,} added')
+    if c.get("removed"):
+        bits.append(f'{c["removed"]:,} removed')
+    if checked(p) and c.get("not_in_notes"):
+        bits.append(f'<span class="pd-flag" title="{esc(NOT_IN_NOTES)}">{c["not_in_notes"]:,} not in notes</span>')
+    return '<p class="pd-tallyline">' + "".join(f"<span>{x}</span>" for x in bits) + "</p>"
+
+
+def file_line(f):
+    """One changed file as (name, what it is and how it changed)."""
+    if not isinstance(f, dict):
+        return str(f), ""
+    name = str(f.get("file") or f.get("path") or f.get("name") or "")
+    about = ", ".join(str(x) for x in (f.get("about"), f.get("status")) if x)
+    return name, about
+
+
+def extras_html(p, matched):
+    """What an update has besides value rows: Valve's other lines, and the files that changed."""
+    out = []
+    lines = [(i, t) for i, t in enumerate(note_lines(p)) if i not in matched and t not in matched]
+    on = official(p) or {}
+    if lines:
+        lis = "".join(f"<li>{esc(t)}</li>" for _, t in lines)
+        src = f' (<a href="{esc(on["url"])}">Valve\'s post</a>)' if on.get("url") else ""
+        head = "From the official notes" if not p.get("changes") else "Also in the official notes"
+        out.append(f'<details class="pd-more fold"{" open" if len(lines) <= 12 else ""}><summary><h2>{head}</h2>'
+                   f'<span class="pd-count">{count(len(lines), "line")}</span><span class="qa__mark" aria-hidden="true"></span></summary>'
+                   f'<div class="pd-more__b"><ul class="pd-lines">{lis}</ul><p class="pd-more__src">Quoted from Valve{src}.</p></div></details>')
+    files = [file_line(f) for f in p.get("files") or [] if file_line(f)[0]]
+    if files:
+        lis = "".join(f"<li><code>{esc(n)}</code>{': ' + esc(a) if a else ''}</li>" for n, a in files[:200])
+        more = f"<p>And {len(files) - 200:,} more.</p>" if len(files) > 200 else ""
+        out.append(f'<details class="pd-more fold"><summary><h2>What changed in the files</h2>'
+                   f'<span class="pd-count">{count(len(files), "file")}</span><span class="qa__mark" aria-hidden="true"></span></summary>'
+                   f'<div class="pd-more__b"><ul class="pd-files">{lis}</ul>{more}</div></details>')
+    return "".join(out)
+
+
+def nearby(patches, i, each=6):
+    lo, hi = max(0, i - each), min(len(patches), i + each + 1)
+    return patches[lo:hi]
+
+
+def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
+    newer = patches[i - 1] if i > 0 else None
+    older = patches[i + 1] if i + 1 < len(patches) else None
+    on = official(p)
+    has_notes = checked(p)
     c = p["counts"]
     path = f"/patches/{p['id']}"
-    groups = entities(p)
-    used = set()
-    toc_groups, body = [], []
-    gcounts = {}
-    for gkey, ents in groups:
-        parts, toc = [], []
-        for key, name, meta, secs in ents:
-            h, eid, n = entity_html(gkey, key, name, meta, secs, has_notes, used)
-            parts.append(h)
-            toc.append(f'<li data-t="{eid}"><a href="#{eid}">{esc(name)}</a><span>{n}</span></li>')
-        gcounts[gkey] = sum(1 for ch in p["changes"] if ch["group"] == gkey)
+    v = view(b, p)
+    is_open = v["shown"] + v["internal"] <= OPEN_LIMIT
+    body, rail = [], []
+    matched = set()
+    for ch in p.get("changes", []):
+        n = ch.get("note")
+        if isinstance(n, (int, str)) and not isinstance(n, bool):
+            matched.add(n)
+    for gkey, ents in v["groups"].items():
+        glob = global_html(v) if gkey == "general" else ""
+        if not ents and not glob:
+            continue
         gname = GROUP_NAMES.get(gkey, gkey.title())
-        body.append(f'<section class="pd-group" data-g="{gkey}" aria-labelledby="pd-g-{gkey}">'
-                    f'<h2 class="pd-group__h" id="pd-g-{gkey}">{gname}</h2>{"".join(parts)}</section>')
-        toc_groups.append(f'<p class="pd-toc__h">{gname}</p><ul>{"".join(toc)}</ul>')
+        n = sum(e["count"] for e in ents)
+        parts = "".join(entity_html(b, p, e, has_notes, is_open) for e in ents)
+        noun = {"heroes": ("hero", "heroes"), "items": ("item", "items")}.get(gkey)
+        tail = f'<span class="pd-count">{count(len(ents), *noun)}</span>' if noun else ""
+        body.append(f'<section class="pd-group" id="pd-g-{gkey}" data-g="{gkey}" aria-labelledby="pd-g-{gkey}-h">'
+                    f'<h2 class="pd-group__h" id="pd-g-{gkey}-h">{gname}{tail}</h2>'
+                    f'{glob}{parts}</section>')
+        rail.append(f'<li class="pd-toc__g"><a href="#pd-g-{gkey}">{gname}</a><span>{n:,}</span></li>')
+        if gkey == "heroes":
+            rail += [f'<li data-t="{e["id"]}"><a href="#{e["id"]}">{esc(e["name"])}</a><span>{e["count"]}</span></li>'
+                     for e in ents]
+    extras = extras_html(p, matched)
 
-    on = p.get("official_notes") or {}
-    if has_notes:
-        notes_line = (f'<a class="textlink" href="{esc(on["url"])}">Official notes: {esc(on["title"])}</a>'
-                      if on.get("url") else f"Official notes: {esc(on['title'])}")
+    if on:
+        word = "Official notes" if has_notes else "Valve's post on Steam"
+        notes_line = (f'{word}: <a class="textlink" href="{esc(on["url"])}">{esc(on.get("title") or "on Steam")}</a>'
+                      if on.get("url") else f'{word}: {esc(on.get("title") or "")}')
     else:
-        notes_line = (f'Valve posted no notes on Steam for this build. It may be a hotfix, or the '
-                      f'notes may be on the <a class="textlink" href="{FORUM}">official forum</a>.')
-    tabs = [("all", "All", c["changes"])]
-    for gkey in GROUP_NAMES:
-        if gcounts.get(gkey):
-            tabs.append((gkey, GROUP_NAMES[gkey], gcounts[gkey]))
-    if has_notes and c["not_in_notes"]:
-        tabs.append(("not_in_notes", "Not in notes", c["not_in_notes"]))
-    tab_html = "".join(
-        f'<button type="button" class="pd-tab" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
-        f'{esc(t)} <span>{n}</span></button>' for k, t, n in tabs)
+        notes_line = (f'Valve posted no notes on Steam for this build. It may be a hotfix, or the notes may be on the '
+                      f'<a href="{FORUM}">official forum</a>.')
+    kind = p.get("kind") or "data"
+    if not p.get("changes"):
+        method = ("No hero, ability or item value changed in this update."
+                  if kind != "notes-only" else "The game files show no hero, ability or item value changed.")
+    else:
+        method = "Read from the game files"
+        method += " and checked against Valve's notes." if has_notes else "."
+    legend = ""
+    if p.get("changes"):
+        legend = ('<p class="pd-legend"><span><span class="pd-buff" aria-hidden="true">▲</span> better</span>'
+                  '<span><span class="pd-nerf" aria-hidden="true">▼</span> worse, where the stat leaves no doubt</span>'
+                  '<span><span class="pd-tier">T1</span> to <span class="pd-tier">T3</span> ability upgrades</span>'
+                  + ('<span>Grey text is Valve\'s own line</span>' if has_notes else "")
+                  + '</p>')
+    near = nearby(patches, i)
+    picks = "".join(
+        f'<li><a href="/patches/{q["id"]}"{" aria-current=\"page\"" if q is p else ""}>{esc(short_date(q["date"]))}'
+        f'<span>build {q["build"]}</span></a></li>' for q in near)
+    step = []
+    if older:
+        step.append(f'<a class="pd-step" href="/patches/{older["id"]}" rel="prev" aria-label="Older update, {esc(short_date(older["date"]))}"><span aria-hidden="true">‹</span></a>')
+    step.append(f'<details class="pd-when" data-pop><summary>Other updates</summary>'
+                f'<div class="pd-when__p"><ul>{picks}</ul><a class="textlink" href="/patches">All updates</a></div></details>')
+    if newer:
+        step.append(f'<a class="pd-step" href="/patches/{newer["id"]}" rel="next" aria-label="Newer update, {esc(short_date(newer["date"]))}"><span aria-hidden="true">›</span></a>')
     pager = []
     if older:
         pager.append(f'<a class="pd-pager__a" href="/patches/{older["id"]}" rel="prev"><span>Older</span>{esc(short_date(older["date"]))}, build {older["build"]}</a>')
     if newer:
         pager.append(f'<a class="pd-pager__a pd-pager__a--next" href="/patches/{newer["id"]}" rel="next"><span>Newer</span>{esc(short_date(newer["date"]))}, build {newer["build"]}</a>')
-    legend = ('<p class="pd-legend"><span class="pd-buff" aria-hidden="true">▲</span> better for the hero or item, '
-              '<span class="pd-nerf" aria-hidden="true">▼</span> worse, shown only where the stat leaves no doubt. '
-              'T1 to T3 are ability upgrades and show the upgrade\'s own bonus.'
-              + (' <span class="pd-note pd-note--not_in_notes">Not in notes</span> means an automatic check found no line '
-                 'in the official notes for the change; <a href="/patches#method">how the check works</a>.' if has_notes else "")
-              + '</p>')
 
     title = patch_title(p)
     desc = patch_description(p)
-    modified = max(p["time"], on.get("posted") or p["time"])
+    modified = max(p["time"], (on or {}).get("posted") or p["time"])
     jsonld = [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Sigil", "item": b.SITE + "/"},
@@ -345,75 +726,106 @@ def build_patch(b, p, newer, older, pages_header, pages_footer):
          "isBasedOn": p["source"]["compare"],
          "about": {"@type": "VideoGame", "name": "Deadlock", "publisher": "Valve"}},
     ]
+    who = who_html(v)
+    items_n = len(v["groups"].get("items") or [])
+    if who and items_n:
+        who = who.replace("</dl>", f'<div class="pd-who__g"><dt class="pd-who__l">Items</dt><dd><a class="chip" '
+                                   f'href="#pd-g-items">{count(items_n, "item")} changed</a></dd></div></dl>', 1)
+    glance = (f'<section class="pd-glance" aria-labelledby="pd-who-h"><h2 class="vh" id="pd-who-h">Who changed</h2>{who}</section>'
+              if who else "")
+    bar = filter_bar(heroes, c.get("not_in_notes", 0) if has_notes else 0) if p.get("changes") else ""
+    toggle = ('<button type="button" class="linkbtn pd-all" data-all hidden>Open all</button>'
+              if len(body) and not is_open else "")
     out = [page_head(b, title, desc, path, f"{path}.md", jsonld), pages_header]
     out.append(f"""<main id="main">
-  <article class="pd wrap" aria-labelledby="page-title">
-    {crumbs([("/", "Sigil"), ("/patches", "Patches"), (path, short_date(p["date"]))])}
-    <header class="pd-head">
-      <p class="pd-kicker">Build {p["build"]}, compared with build {p["previous_build"]}</p>
-      <h1 id="page-title" class="display">Deadlock patch, {esc(long_date(p["date"]))}</h1>
-      <p class="pd-sub">{notes_line}</p>
-      {summary_html(c, has_notes)}
-    </header>
-    <div class="pd-bar" role="search" aria-label="Filter changes">
-      <div class="pd-tabs" role="group" aria-label="Show">{tab_html}</div>
-      <label class="vh" for="pd-q">Filter by hero, ability, item or stat</label>
-      <input class="pd-q" id="pd-q" type="search" placeholder="Filter: hero, ability, item or stat" autocomplete="off" spellcheck="false">
-      <p class="pd-status" aria-live="polite"></p>
-    </div>
-    <div class="pd-layout">
-      <nav class="pd-toc" aria-label="In this patch">{"".join(toc_groups)}</nav>
+  <article class="pd wrap split" aria-labelledby="page-title">
+    <aside class="rail">{f'<nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">In this update</p><ul>{"".join(rail)}</ul></nav>' if rail else ""}</aside>
+    <div class="col">
+      <div class="pd-top">{crumbs([("/", "Sigil"), ("/patches", "Patches"), (path, short_date(p["date"]))])}
+        <nav class="pd-steps" aria-label="Other updates">{"".join(step)}</nav></div>
+      <header class="pd-head">
+        <h1 id="page-title" class="display">Deadlock patch, {esc(long_date(p["date"]))}</h1>
+        <p class="pd-sub">Build {p["build"]}, compared with build {p["previous_build"]}. {notes_line}</p>
+        <p class="pd-method">{method} <a href="/patches#method">How this works</a></p>
+        {tally_line(p, v) if p.get("changes") else ""}
+        {glance}
+      </header>
+      {bar}
       <div class="pd-main">
-        {legend}
+        {f'<div class="pd-key">{legend}{toggle}</div>' if legend or toggle else ""}
         {"".join(body)}
+        {extras}
         <p class="pd-empty" hidden>No change matches the filter.</p>
-        <p class="pd-foot">Values are read from Valve's game files as published in <a href="{GAME_REPO}">GameTracking-Deadlock</a>
-          (<a href="{esc(p["source"]["compare"])}">this build's file changes</a>, data seen {esc(utc_time(p["time"]))}).
-          Names come from the game's English text. Deadlock, its data and names belong to Valve; Sigil is not affiliated with Valve. Raw data: <a href="{DATA_URL}/{p["id"]}.json">{DATA_URL}/{p["id"]}.json</a>.</p>
-        <nav class="pd-pager" aria-label="Other patches">{"".join(pager)}</nav>
+        <p class="pd-foot">Source: Valve's game files in <a href="{GAME_REPO}">GameTracking-Deadlock</a>
+          (<a href="{esc(p["source"]["compare"])}">this build's file changes</a>, seen {esc(utc_time(p["time"]))}).
+          Raw data: <a href="{DATA_URL}/{p["id"]}.json">{p["id"]}.json</a>. Deadlock, its data and names belong to Valve; Sigil is not affiliated with Valve.</p>
+        <nav class="pd-pager" aria-label="Older and newer updates">{"".join(pager)}</nav>
       </div>
+      {sigil_block(b.dl_choice)}
     </div>
-    {sigil_block(b.dl_choice)}
   </article>
 </main>
 """)
     out.append(pages_footer)
-    return "".join(out), patch_md(b, p, groups, title, desc)
+    return "".join(out), patch_md(b, p, v, title, desc)
 
 
-def patch_md(b, p, groups, title, desc):
-    on = p.get("official_notes")
+def patch_md(b, p, v, title, desc):
+    on = official(p)
     lines = [f"# Deadlock patch, {long_date(p['date'])} (build {p['build']})", "", f"> {desc}", ""]
     lines.append(f"Compared with build {p['previous_build']}. Data seen {utc_time(p['time'])}.")
     if on:
-        lines.append(f"Official notes: [{on['title']}]({on.get('url') or FORUM})")
+        lines.append(f"Official notes: [{on.get('title') or 'on Steam'}]({on.get('url') or FORUM})")
     else:
         lines.append(f"Valve posted no notes on Steam for this build ([official forum]({FORUM})).")
     c = p["counts"]
-    lines += ["", f"{c['changes']} changes: {c['buffs']} better, {c['nerfs']} worse, "
-              f"{c['added']} added, {c['removed']} removed"
-              + (f", {c['not_in_notes']} not in the official notes (automatic check)." if on else "."), ""]
-    for gkey, ents in groups:
+    lines += ["", f"{c['changes']} changes: {c.get('buffs', 0)} better, {c.get('nerfs', 0)} worse, "
+              f"{c.get('added', 0)} added, {c.get('removed', 0)} removed"
+              + (f", {c.get('not_in_notes', 0)} not in the official notes (automatic check)." if checked(p) else "."), ""]
+    for k, title_, _ in WHO:
+        es = v["who"].get(k) or []
+        if es:
+            lines.append(f"{title_}: {', '.join(e['name'] for e in es)}")
+    if any(v["who"].values()):
+        lines.append("")
+    if v["global"]:
+        lines.append("## All heroes\n")
+        lines += [f"- {g['label']}{' ' + g['value'] if g['value'] else ''} ({g['scope']})".replace("−", "-")
+                  for g in v["global"]]
+        lines.append("")
+    for gkey, ents in v["groups"].items():
+        if not ents:
+            continue
         lines.append(f"## {GROUP_NAMES.get(gkey, gkey)}\n")
-        for key, name, meta, secs in ents:
-            lines.append(f"### {name}" + (f" ({meta})" if meta else "") + "\n")
-            for sname, rows in secs:
-                if sname:
-                    lines.append(f"{sname}:\n")
-                for ch in rows:
-                    t = f" (upgrade {ch['tier']})" if ch.get("tier") else ""
-                    if ch["kind"] in ("added", "removed"):
-                        val = ""
-                    else:
-                        val = (f": {fmt(ch.get('old'), ch.get('unit', '')) or 'none'} to "
-                               f"{fmt(ch.get('new'), ch.get('unit', '')) or 'removed'}").replace("−", "-")
-                    flag = " (not in the official notes)" if ch.get("notes") == "not_in_notes" else ""
-                    lines.append(f"- {ch['label']}{t}{val}{flag}")
-                lines.append("")
+        for e in ents:
+            meta = (e["cat_name"] + (f", tier {e['tier']}" if e["tier"] else "")) if e["group"] == "items" else ""
+            lines.append(f"### {e['name']}" + (f" ({meta})" if meta else "") + "\n")
+            for part, rows in (("", e["rows"]), ("Internal values", e["internal"]),
+                               ("Shared with many heroes", e["folded"])):
+                if not rows:
+                    continue
+                if part:
+                    lines.append(f"{part}:\n")
+                for sname, srows in sections(rows):
+                    if sname:
+                        lines.append(f"{sname}:\n")
+                    for ch in srows:
+                        t = f" (upgrade {ch['tier']})" if ch.get("tier") else ""
+                        if is_counted(ch) or row_op(ch) != "changed":
+                            val = ""
+                        else:
+                            val = (f": {fmt(ch.get('old'), ch.get('unit', '')) or 'none'} to "
+                                   f"{fmt(ch.get('new'), ch.get('unit', '')) or 'removed'}").replace("−", "-")
+                        flag = " (not in the official notes)" if status(ch) == "not_in_notes" else ""
+                        lines.append(f"- {ch.get('label', '')}{t}{val}{flag}")
+                    lines.append("")
+    extra = note_lines(p)
+    if extra and not p.get("changes"):
+        lines += ["## From the official notes", ""] + [f"- {t}" for t in extra] + [""]
     lines += [f"Data: {b.SITE}{DATA_URL}/{p['id']}.json", f"Game files: {p['source']['compare']}", "",
               "## Game updates break mods", "",
-              "Sigil checks your installed mods after each Deadlock update, puts back the gameinfo.gi "
-              f"line that loads them, and repairs moved files where it can. [Why mods stop working after an update]({b.SITE}{AFTER_UPDATE})",
+              "Sigil checks your installed mods after each Deadlock update and puts back the gameinfo.gi "
+              f"line that loads them. [Why mods stop working after an update]({b.SITE}{AFTER_UPDATE})",
               "", b.dl_markdown(), "", "---", "", NOT_AFFILIATED, ""]
     return "\n".join(lines)
 
@@ -424,32 +836,80 @@ NOT_AFFILIATED = ("Sigil is a fan project and is not affiliated with Valve. Dead
 
 # ---------------------------------------------------------------- index
 
-def build_index(b, patches, pages_header, pages_footer):
-    rows_by_month = OrderedDict()
+def update_lines(p, v):
+    """Three to five short lines that say what an update did, from what the data knows."""
+    c = p["counts"]
+    out = [f"{g['label']}{' ' + g['value'] if g['value'] else ''}" for g in v["global"][:3]]
+    if not p.get("changes"):
+        out += note_lines(p)[:5 - len(out)]
+        files = len(p.get("files") or [])
+        if not out and files:
+            out.append(f"{count(files, 'file')} changed, no hero or item values")
+        return out[:5]
+    new = [e["name"] for e in v["who"].get("added") or []]
+    if new:
+        out.append("New: " + ", ".join(new))
+    # Heroes and items with changes of their own: a change every hero shares is said above.
+    parts = []
+    heroes, items = len(v["groups"].get("heroes") or []), len(v["groups"].get("items") or [])
+    if heroes:
+        parts.append(count(heroes, "hero", "heroes"))
+    if items:
+        parts.append(count(items, "item"))
+    if v["groups"].get("general") and not parts:
+        parts.append("game values")
+    out.append(f"{count(c['changes'], 'change')}" + (": " + ", ".join(parts) if parts else ""))
+    if checked(p) and c.get("not_in_notes"):
+        out.append(f"{count(c['not_in_notes'], 'change')} not in the official notes")
+    return out[:5]
+
+
+def index_row(b, p):
+    v = view(b, p)
+    on = official(p)
+    href = f"/patches/{p['id']}"
+    if on:
+        title = esc(on.get("title") or "Official notes")
+        post = f'<a class="pd-up__src" href="{esc(on["url"])}">Valve\'s post</a>' if on.get("url") else ""
+    else:
+        title, post = '<span class="pd-none">No notes on Steam</span>', ""
+    lines = "".join(f"<li>{esc(t)}</li>" for t in update_lines(p, v))
+    heroes = " ".join(sorted({short_key(e["key"]) for es in v["who"].values() for e in es if e.get("key")}))
+    who = who_html(v, False, CHIP_LIMIT, "pd-who pd-who--row")
+    return (
+        f'<tr class="pd-up" data-h="{esc(heroes)}">'
+        f'<th scope="row"><a class="pd-up__d" href="{href}">{esc(short_date(p["date"]))}</a>'
+        f'<span class="pd-up__b">Build {p["build"]}</span></th>'
+        f'<td class="pd-up__s"><p class="pd-up__t">{title}{post}</p><ul>{lines}</ul></td>'
+        f'<td class="pd-up__w">{who}</td></tr>')
+
+
+def build_index(b, patches, heroes, pages_header, pages_footer):
+    by_month = OrderedDict()
     for p in patches:
-        rows_by_month.setdefault(p["date"][:7], []).append(p)
-    bodies = []
-    for month, ps in rows_by_month.items():
+        by_month.setdefault(p["date"][:7], []).append(p)
+    years = OrderedDict()
+    blocks = []
+    for n, (month, ps) in enumerate(by_month.items()):
         y, m = month.split("-")
-        rows = []
-        for p in ps:
-            c = p["counts"]
-            on = p.get("official_notes")
-            notes = (f'<a href="{esc(on["url"])}">{esc(on["title"])}</a>' if on and on.get("url")
-                     else esc(on["title"]) if on else '<span class="pd-none">None on Steam</span>')
-            nin = (str(c["not_in_notes"]) if on else '<span class="pd-none">n/a</span>')
-            rows.append(
-                f'<tr><th scope="row"><a class="pd-a" href="/patches/{p["id"]}">{esc(short_date(p["date"]))}</a></th>'
-                f'<td class="pd-num">{p["build"]}</td><td class="pd-num">{c["changes"]}</td>'
-                f'<td class="pd-num">{c["heroes"]}</td><td class="pd-num">{c["items"]}</td>'
-                f'<td class="pd-ix-notes">{notes}</td><td class="pd-num">{nin}</td></tr>')
-        bodies.append(f'<tbody><tr class="pd-sec"><th scope="colgroup" colspan="7">{MONTHS[int(m) - 1]} {y}</th></tr>{"".join(rows)}</tbody>')
+        first = y not in years
+        years[y] = years.get(y, 0) + len(ps)
+        total = sum(p["counts"]["changes"] for p in ps)
+        name = f"{MONTHS[int(m) - 1]} {y}"
+        rows = "".join(index_row(b, p) for p in ps)
+        blocks.append(
+            f'<details class="pd-month fold"{f" id=\"y{y}\"" if first else ""}{" open" if n < OPEN_MONTHS else ""}>'
+            f'<summary><h2>{name}</h2><span class="pd-count">{count(len(ps), "update")}, {count(total, "change")}</span>'
+            f'<span class="qa__mark" aria-hidden="true"></span></summary>'
+            f'<table class="pd-ix"><caption class="vh">Deadlock updates in {name}, newest first</caption>'
+            f'<colgroup><col class="pd-c-d"><col><col class="pd-c-w"></colgroup>'
+            f'<thead class="vh"><tr><th scope="col">Update</th><th scope="col">Summary</th><th scope="col">Hero changes</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></details>')
     latest = patches[0] if patches else None
     title = "Deadlock patch notes, read from the game files: every change per update"
     desc = ("Every Deadlock update, read from the game files: each hero, ability and item value "
             "that changed, old to new, and which changes Valve's notes do not mention. Free JSON and feed.")
     total = sum(p["counts"]["changes"] for p in patches)
-    with_notes = sum(1 for p in patches if p.get("official_notes"))
     first = patches[-1]["date"] if patches else ""
     jsonld = [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -468,70 +928,60 @@ def build_index(b, patches, pages_header, pages_footer):
          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
                            "contentUrl": b.SITE + DATA_URL + "/index.json"}]},
     ]
-    latest_html = ""
-    if latest:
-        c = latest["counts"]
-        latest_html = (f'<p class="pd-latest">Latest: <a class="textlink" href="/patches/{latest["id"]}">'
-                       f'{esc(long_date(latest["date"]))}, build {latest["build"]}</a>, {c["changes"]} changes'
-                       + (f', {c["not_in_notes"]} not in the notes' if latest.get("official_notes") else ", no notes on Steam")
-                       + "</p>")
-    sample = f"{b.SITE}{DATA_URL}/{latest['id']}.json" if latest else ""
+    facts = (f'{count(len(patches), "update")} and {count(total, "change")} since {esc(short_date(first))}.'
+             if patches else "")
+    sample = f"{DATA_URL}/{latest['id']}.json" if latest else ""
+    year_links = "".join(f'<li><a href="#y{y}">{y}</a><span>{n}</span></li>' for y, n in years.items())
     out = [page_head(b, title, desc, "/patches", "/patches.md", jsonld), pages_header]
     out.append(f"""<main id="main">
-  <article class="pd wrap" aria-labelledby="page-title">
-    {crumbs([("/", "Sigil"), ("/patches", "Patches")])}
-    <header class="pd-head">
-      <h1 id="page-title" class="display">Deadlock patch diffs</h1>
-      <p class="pd-lede">Every Deadlock update, read from the game files: each value that changed, old to new, checked against Valve's notes.</p>
-      {latest_html}
-      <p class="pd-jump"><a href="#method">How this works</a><a href="#data">Use this data (JSON)</a><a href="{FEED_PATH}">Atom feed</a></p>
-      <dl class="pd-sum pd-sum--ix">
-        <div class="pd-sum__c"><dt>Updates</dt><dd>{len(patches)}</dd></div>
-        <div class="pd-sum__c"><dt>Changes</dt><dd>{total}</dd></div>
-        <div class="pd-sum__c"><dt>With Steam notes</dt><dd>{with_notes}</dd></div>
-        <div class="pd-sum__c"><dt>Since</dt><dd>{esc(short_date(first)) if first else "n/a"}</dd></div>
-      </dl>
-    </header>
-    <div class="pd-ix-wrap">
-      <table class="pd-t pd-ix">
-        <caption class="vh">Deadlock updates, newest first</caption>
-        <thead><tr><th scope="col">Date</th><th scope="col" class="pd-num">Build</th><th scope="col" class="pd-num">Changes</th><th scope="col" class="pd-num">Heroes</th><th scope="col" class="pd-num">Items</th><th scope="col">Official notes</th><th scope="col" class="pd-num">Not in notes</th></tr></thead>
-        {"".join(bodies)}
-      </table>
-    </div>
-    <div class="pd-cols">
+  <article class="pd wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">On this page</p>
+      <ul>{year_links}<li class="pd-toc__g"><a href="#method">How this works</a></li><li><a href="#data">Use this data</a></li><li><a href="{FEED_PATH}">Atom feed</a></li></ul></nav></aside>
+    <div class="col">
+      {crumbs([("/", "Sigil"), ("/patches", "Patches")])}
+      <header class="pd-head">
+        <h1 id="page-title" class="display">Deadlock patch diffs</h1>
+        <p class="pd-lede">Every Deadlock update, read from the game files and checked against Valve's notes.</p>
+        <p class="pd-method">{facts} <a href="#method">How this works</a></p>
+      </header>
+      {filter_bar(heroes, what="updates", search=False)}
+      <div class="pd-months">
+        {"".join(blocks)}
+        <p class="pd-empty" hidden>None of your heroes changed in any update listed here.</p>
+      </div>
       <section class="pd-about" id="method" aria-labelledby="method-h">
-        <h2 id="method-h" class="heading">How this works</h2>
+        <h2 id="method-h">How this works</h2>
         <dl class="pd-dl">
-          <dt>Source</dt><dd>Valve's game files, as published minutes after each update in <a href="{GAME_REPO}">GameTracking-Deadlock</a>. A job checks for a new build every 30 minutes and compares hero stats, weapons, abilities with their upgrades, and items with the build before.</dd>
-          <dt>Names</dt><dd>From the game's own English text. Internal names are shown only where the game has no player-facing one.</dd>
-          <dt>Official notes</dt><dd>Valve's post on Steam for the same update, found by its time. Many small builds have no post on Steam; those pages say so.</dd>
-          <dt>Not in notes</dt><dd>An automatic, cautious check. A change is marked only when no line of the notes names its hero, ability or item with that stat or new value, and no game-wide line covers it. Anything in between is marked Unclear. It says nothing about why a line is missing.</dd>
-          <dt>Better or worse</dt><dd>Shown only for stats where the direction is clear, such as cooldown or damage. Everything else is left neutral.</dd>
+          <div><dt>Source</dt><dd>Valve's game files, as published minutes after each update in <a href="{GAME_REPO}">GameTracking-Deadlock</a>. A job checks for a new build every 30 minutes and compares hero stats, weapons, abilities with their upgrades, and items with the build before.</dd></div>
+          <div><dt>Names</dt><dd>From the game's own English text. Internal names appear only where the game has no player-facing one.</dd></div>
+          <div><dt>Official notes</dt><dd>Valve's post on Steam for the same update, found by its time. Many small builds have no post on Steam; those pages say so. Grey text beside a change is Valve's own line for it.</dd></div>
+          <div><dt>Not in notes</dt><dd>An automatic, cautious check. A change is marked only when no line of the notes names its hero, ability or item with that stat or new value, and no game-wide line covers it. It says nothing about why a line is missing.</dd></div>
+          <div><dt>Better or worse</dt><dd>Shown only for stats where the direction is clear, such as cooldown or damage. A hero is listed as buffed or nerfed when every such change points the same way, and as adjusted otherwise.</dd></div>
+          <div><dt>My heroes</dt><dd>Your pick is kept in this browser and sent nowhere.</dd></div>
         </dl>
       </section>
       <section class="pd-about" id="data" aria-labelledby="data-h">
-        <h2 id="data-h" class="heading">Use this data</h2>
+        <h2 id="data-h">Use this data</h2>
         <dl class="pd-dl">
-          <dt>Every patch</dt><dd><a href="{DATA_URL}/index.json"><code>{b.SITE}{DATA_URL}/index.json</code></a></dd>
-          <dt>One patch</dt><dd><code>{b.SITE}{DATA_URL}/&lt;id&gt;.json</code>, for example <a href="{sample.replace(b.SITE, "")}"><code>{esc(latest["id"]) if latest else ""}.json</code></a></dd>
-          <dt>Feed</dt><dd><a href="{FEED_PATH}"><code>{b.SITE}{FEED_PATH}</code></a> (Atom)</dd>
-          <dt>Shape</dt><dd>Each change has <code>entity_name</code>, <code>section_name</code> (ability), <code>label</code>, <code>tier</code> (upgrade), <code>old</code>, <code>new</code>, <code>unit</code>, <code>direction</code> (<code>buff</code>, <code>nerf</code> or absent), <code>notes</code> (<code>in_notes</code>, <code>unmatched</code>, <code>not_in_notes</code> or <code>no_notes</code>) and a stable <code>id</code> that is also the anchor on the page. Ids of patches and changes do not change once published.</dd>
-          <dt>Terms</dt><dd>Free, no key, no limits beyond the host's. Please credit "Sigil (sigilmods.app)" and link back. The game data belongs to Valve.</dd>
+          <div><dt>Every patch</dt><dd><a href="{DATA_URL}/index.json"><code>{b.SITE}{DATA_URL}/index.json</code></a></dd></div>
+          <div><dt>One patch</dt><dd><code>{b.SITE}{DATA_URL}/&lt;id&gt;.json</code>, for example <a href="{sample}"><code>{esc(latest["id"]) if latest else ""}.json</code></a></dd></div>
+          <div><dt>Feed</dt><dd><a href="{FEED_PATH}"><code>{b.SITE}{FEED_PATH}</code></a> (Atom)</dd></div>
+          <div><dt>Shape</dt><dd>Each change has <code>entity_name</code>, <code>section_name</code> (ability), <code>label</code>, <code>tier</code> (upgrade), <code>old</code>, <code>new</code>, <code>unit</code>, <code>direction</code> (<code>buff</code>, <code>nerf</code> or absent), <code>notes</code> (<code>in_notes</code>, <code>unmatched</code>, <code>not_in_notes</code> or <code>no_notes</code>) and a stable <code>id</code> that is also the anchor on the page. Ids of patches and changes do not change once published.</dd></div>
+          <div><dt>Terms</dt><dd>Free, no key, no limits beyond the host's. Please credit "Sigil (sigilmods.app)" and link back. The game data belongs to Valve.</dd></div>
         </dl>
       </section>
+      {sigil_block(b.dl_choice)}
     </div>
-    {sigil_block(b.dl_choice)}
   </article>
 </main>
 """)
     out.append(pages_footer)
     md = [f"# Deadlock patch diffs", "", f"> {desc}", ""]
     for p in patches:
-        on = p.get("official_notes")
+        on = official(p)
         c = p["counts"]
         md.append(f"- [{long_date(p['date'])}, build {p['build']}]({b.SITE}/patches/{p['id']}.md): "
-                  f"{c['changes']} changes" + (f", {c['not_in_notes']} not in the official notes ({on['title']})" if on else ", no notes on Steam"))
+                  f"{c['changes']} changes" + (f", {c.get('not_in_notes', 0)} not in the official notes ({on.get('title') or 'on Steam'})" if on else ", no notes on Steam"))
     md += ["", "## How this works", "",
            f"Values are read from Valve's game files as published in GameTracking-Deadlock ({GAME_REPO}) and compared build by build. "
            "Names come from the game's English text. The official notes are Valve's Steam posts. "
@@ -557,12 +1007,12 @@ def feed(b, patches):
     entries = []
     for p in patches[:FEED_SIZE]:
         c = p["counts"]
-        on = p.get("official_notes")
+        on = official(p)
         title = (f"Deadlock patch {long_date(p['date'])} (build {p['build']}): {c['changes']} changes"
-                 + (f", {c['not_in_notes']} not in the notes" if on else ", no notes on Steam"))
-        items = "".join(f"<li>{html.escape(ch['text'])}"
-                        + (" (not in the official notes)" if ch.get("notes") == "not_in_notes" else "")
-                        + "</li>" for ch in p["changes"][:60] if not ch.get("technical"))
+                 + (f", {c.get('not_in_notes', 0)} not in the notes" if on else ", no notes on Steam"))
+        items = "".join(f"<li>{html.escape(ch.get('text') or ch.get('label', ''))}"
+                        + (" (not in the official notes)" if status(ch) == "not_in_notes" else "")
+                        + "</li>" for ch in p["changes"][:60] if row_class(ch) != "internal")
         more = c["changes"] - min(60, c["changes"])
         content = f"<p>{html.escape(patch_description(p))}</p><ul>{items}</ul>" + (
             f"<p>And {more} more on the page.</p>" if more > 0 else "")
@@ -592,6 +1042,17 @@ def feed(b, patches):
 
 # ---------------------------------------------------------------- entry point
 
+def hero_list(patches):
+    """Every hero the data has seen, as (short id, newest name), by name: the "My heroes" picker."""
+    names = OrderedDict()
+    for p in patches:  # newest first, so the first name seen for an id is the current one
+        meta = p.get("entities") if isinstance(p.get("entities"), dict) else {}
+        for ch in p.get("changes", []):
+            if ch.get("group") == "heroes" and ch.get("entity"):
+                names.setdefault(short_key(ch["entity"]), ch.get("entity_name") or pretty_id(ch["entity"], meta))
+    return sorted(((k, n.replace("|", " ").replace(":", " ")) for k, n in names.items()), key=lambda kn: kn[1].lower())
+
+
 def build_all(b, pages):
     """Write the section and add it to the sitemap and llms files build.py wrote."""
     root = b.ROOT
@@ -599,20 +1060,17 @@ def build_all(b, pages):
     hdr, ftr = b.header(pages), b.footer(pages)
     folder = root / "patches"
     folder.mkdir(exist_ok=True)
+    heroes = hero_list(patches)
     keep = set()
-    mds = []
     for i, p in enumerate(patches):
-        newer = patches[i - 1] if i > 0 else None
-        older = patches[i + 1] if i + 1 < len(patches) else None
-        page, md = build_patch(b, p, newer, older, hdr, ftr)
+        page, md = build_patch(b, p, patches, i, heroes, hdr, ftr)
         (folder / f"{p['id']}.html").write_text(page)
         (folder / f"{p['id']}.md").write_text(md)
         keep |= {f"{p['id']}.html", f"{p['id']}.md"}
-        mds.append(md)
     for f in folder.iterdir():
         if f.suffix in (".html", ".md") and f.name not in keep and _ID.match(f.stem):
             f.unlink()
-    index_html, index_md = build_index(b, patches, hdr, ftr)
+    index_html, index_md = build_index(b, patches, heroes, hdr, ftr)
     (root / "patches.html").write_text(index_html)
     (root / "patches.md").write_text(index_md)
     (folder / "feed.xml").write_text(feed(b, patches))
