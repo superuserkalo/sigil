@@ -1227,6 +1227,7 @@ def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=()):
         <p class="pd-empty" hidden>None of your heroes changed in any update listed here.</p>
       </div>
       {hero_hub_html(b, hero_index)}
+      <p class="pd-method pd-undoc"><a class="textlink" href="{UNDOC_PATH}">Undocumented changes</a>: what Valve's notes on Steam do not mention, in one list.</p>
       <details class="pd-more pd-made fold" id="method"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary>
         <div class="pd-more__b"><dl class="pd-dl">
           <div><dt>Source</dt><dd>Valve's game files, published minutes after each update in <a href="{GAME_REPO}">GameTracking-Deadlock</a>. A job checks for a new build every 30 minutes and compares hero stats, weapons, abilities with their upgrades, and items with the build before.</dd></div>
@@ -1271,6 +1272,7 @@ def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=()):
            "## Changes by hero", "",
            *[f"- [{h['name']}]({b.SITE}{HERO_PATH}/{h['slug']}.md): {count(len(h['updates']), 'update')}"
              for h in hero_index], "",
+           f"[Undocumented changes]({b.SITE}{UNDOC_PATH}.md): what Valve's notes on Steam do not mention, in one list.", "",
            "## Game updates break mods", "",
            f"Sigil checks your installed mods after each Deadlock update and repairs what it can. [Why mods stop working after an update]({b.SITE}{AFTER_UPDATE})",
            "", b.dl_markdown(), "", "---", "", NOT_AFFILIATED, ""]
@@ -1481,6 +1483,203 @@ def hero_md(b, h, title, desc):
 HERO_LIST = []
 
 
+# ---------------------------------------------------------------- undocumented changes
+
+# /patches/undocumented: what Valve's notes on Steam do not cover, from the data only. "Undocumented"
+# is used only in this page's title, h1 and the link to it, and means "not in Valve's published
+# notes"; the rows keep the honest wording of the patch pages ("Not in notes").
+UNDOC_PATH = "/patches/undocumented"
+# Months of updates without notes that start open; the rest are closed groups.
+UNDOC_OPEN_MONTHS = 3
+
+
+def undoc_rows(patches):
+    """Changes the automatic check found in no line of an update's notes, newest update first:
+    [(patch, [change])]. Only updates whose rows were checked against a post."""
+    out = []
+    for p in patches:
+        if not checked(p):
+            continue
+        rows = [ch for ch in p.get("changes", []) if status(ch) == "not_in_notes"]
+        if rows:
+            out.append((p, rows))
+    return out
+
+
+def undoc_updates(patches):
+    """Updates with no post from Valve on Steam that changed a hero or item value (the value
+    layer, not structural or internal rows), newest first."""
+    return [p for p in patches if not official(p) and any(
+        ch.get("group") in ("heroes", "items") and row_class(ch) == "value" for ch in p.get("changes", []))]
+
+
+def undoc_values(p):
+    return sum(1 for ch in p.get("changes", []) if ch.get("group") in ("heroes", "items") and row_class(ch) == "value")
+
+
+def undoc_context(patches, ups):
+    """The plain words on why: from the data, how small these updates are and how many builds
+    have no post at all."""
+    small = sum(1 for p in ups if undoc_values(p) <= 5)
+    bare = sum(1 for p in patches if not official(p))
+    return (f"Undocumented here means only that Valve's published notes on Steam do not mention it. Players also "
+            f"call these hidden, stealth or shadow changes. It says nothing about why: {small} of the {len(ups)} "
+            f"updates below changed five values or fewer, {bare} of the {len(patches)} builds tracked here have no "
+            "post on Steam at all, and notes may be on the official forum, which this page does not read.")
+
+
+def undoc_title(rows, ups):
+    return f"Deadlock undocumented changes: {count(len(ups), 'update')} with no Steam notes"
+
+
+def undoc_description(rows, ups):
+    n = sum(len(r) for _, r in rows)
+    since = short_date(ups[-1]["date"]) if ups else ""
+    newest = max([p["date"] for p in ups] + [p["date"] for p, _ in rows] or [""])
+    return (f"Deadlock hero and item changes Valve's notes on Steam do not cover, read from the game files: "
+            f"{count(len(ups), 'update')} since {since} changed values with no notes on Steam, and "
+            f"{count(n, 'change')} {'was' if n == 1 else 'were'} not in an update's notes. "
+            f"Newest: {short_date(newest) if newest else 'none'}.")
+
+
+def undoc_row_html(p, ch):
+    """One change missing from an update's notes, linked to its row on the update's page."""
+    who = esc(ch.get("entity_name") or "")
+    part = str(ch.get("section_name") or "")
+    part = "" if part in ("", "Base stats") or ch.get("group") == "items" else f"{esc(part)}: "
+    if is_counted(ch) or row_op(ch) != "changed":
+        cells = '<td colspan="2"></td>'
+    else:
+        cells = value_cells(ch)
+    # One span holds the line, so the name, the ability and the tier mark keep their spaces.
+    return (f'<tr class="pd-r"><th scope="row"><span><a class="pd-u__a" href="/patches/{esc(p["id"])}#{esc(ch["id"])}">'
+            f'{who}</a> <span class="pd-none">{part}</span>{tier_html(ch)}{esc(ch.get("label", ""))}</span></th>{cells}</tr>')
+
+
+def build_undocumented(b, patches, pages_header, pages_footer):
+    rows, ups = undoc_rows(patches), undoc_updates(patches)
+    n = sum(len(r) for _, r in rows)
+    title, desc = undoc_title(rows, ups), undoc_description(rows, ups)
+    newest = max([p["time"] for p in ups] + [p["time"] for p, _ in rows] or [b.TODAY])
+    context = undoc_context(patches, ups)
+
+    notes_html = []
+    for p, chs in rows:
+        on = official(p) or {}
+        post = (f'<a class="textlink" href="{esc(on["url"])}">{esc(on.get("title") or "Valve\'s post")}</a>'
+                if on.get("url") else esc(on.get("title") or ""))
+        notes_html.append(
+            f'<section class="pd-ent pd-ent--static" aria-labelledby="u-{esc(p["id"])}">'
+            f'<div class="pd-ent__h"><h3 id="u-{esc(p["id"])}"><a class="pd-u__a" href="/patches/{esc(p["id"])}">'
+            f'{esc(short_date(p["date"]))}, build {p["build"]}</a></h3>'
+            f'<span class="pd-count">{count(len(chs), "change")} not in notes</span></div>'
+            f'<div class="pd-ent__b"><p class="pd-why">Official notes: {post}</p>'
+            f'<table class="pd-t"><caption class="vh">Build {p["build"]}: changes not in the official notes</caption>'
+            f'<colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup>'
+            f'<thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>'
+            f'<tbody>{"".join(undoc_row_html(p, ch) for ch in chs)}</tbody></table></div></section>')
+
+    by_month = OrderedDict()
+    for p in ups:
+        by_month.setdefault(p["date"][:7], []).append(p)
+    months = []
+    for i, (month, ps) in enumerate(by_month.items()):
+        y, m = month.split("-")
+        name = f"{MONTHS[int(m) - 1]} {y}"
+        months.append(
+            f'<details class="pd-month fold"{" open" if i < UNDOC_OPEN_MONTHS else ""}>'
+            f'<summary><h3>{name}</h3><span class="pd-count">{count(len(ps), "update")}</span>'
+            f'<span class="qa__mark" aria-hidden="true"></span></summary>'
+            f'<table class="pd-ix"><caption class="vh">Updates in {name} with no notes on Steam, newest first</caption>'
+            f'<colgroup><col class="pd-c-d"><col><col class="pd-c-w"></colgroup>'
+            f'<thead class="vh"><tr><th scope="col">Update</th><th scope="col">Summary</th><th scope="col">Hero changes</th></tr></thead>'
+            f'<tbody>{"".join(index_row(b, p) for p in ps)}</tbody></table></details>')
+
+    jsonld = [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Sigil", "item": b.SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Deadlock patch diffs", "item": b.SITE + "/patches"},
+            {"@type": "ListItem", "position": 3, "name": "Undocumented changes", "item": b.SITE + UNDOC_PATH}]},
+        {"@type": "CollectionPage", "@id": b.SITE + UNDOC_PATH + "#page", "name": title, "url": b.SITE + UNDOC_PATH,
+         "description": desc, "inLanguage": "en", "dateModified": newest,
+         "isPartOf": {"@id": b.SITE + "/#website"},
+         "about": {"@type": "VideoGame", "name": "Deadlock", "publisher": {"@type": "Organization", "name": "Valve"}},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(ups) + len(rows),
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "url": f"{b.SITE}/patches/{p['id']}"}
+                            for i, p in enumerate([p for p, _ in rows] + ups)]}},
+    ]
+    lead = (f"{count(len(ups), 'Deadlock update')} changed hero or item values with no patch notes from Valve "
+            f"on Steam, and {count(n, 'change')} {'was' if n == 1 else 'were'} missing from an update's notes. "
+            "Both lists come from comparing the game files with Valve's Steam posts.")
+    rail = [f'<li class="pd-toc__g"><a href="#not-in-notes">Not in an update\'s notes</a><span>{n}</span></li>',
+            f'<li class="pd-toc__g"><a href="#no-notes">No notes on Steam</a><span>{len(ups)}</span></li>',
+            '<li class="pd-toc__g"><a href="#made">How this is made</a></li>']
+    out = [page_head(b, title, desc, UNDOC_PATH, UNDOC_PATH + ".md", jsonld), pages_header]
+    out.append(f"""<main id="main">
+  <article class="pd wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">On this page</p><ul>{"".join(rail)}</ul></nav></aside>
+    <div class="col">
+      {crumbs([("/", "Sigil"), ("/patches", "Patches"), (UNDOC_PATH, "Undocumented changes")])}
+      <header class="pd-head">
+        <h1 id="page-title" class="display">Deadlock undocumented changes</h1>
+        <p class="pd-lead">{esc(lead)}</p>
+        <p class="pd-sub">{esc(context).replace("official forum", f'<a class="textlink" href="{FORUM}">official forum</a>', 1)}</p>
+      </header>
+      <div class="pd-main">
+        <section class="pd-group" id="not-in-notes" aria-labelledby="not-in-notes-h">
+          <h2 class="pd-group__h" id="not-in-notes-h">Changes not in an update's notes<span class="pd-count">{count(n, "change")}</span></h2>
+          <p class="pd-method">Updates that had notes on Steam, where no line of the notes names the change. The check is strict, so there are few. Each links to its row on the update's page.</p>
+          {"".join(notes_html) or '<p class="pd-method">None found.</p>'}
+        </section>
+        <section class="pd-group" id="no-notes" aria-labelledby="no-notes-h">
+          <h2 class="pd-group__h" id="no-notes-h">Updates with no notes on Steam<span class="pd-count">{count(len(ups), "update")}</span></h2>
+          <p class="pd-method">Updates that changed a hero or item value and had no post from Valve on Steam, newest first.</p>
+          <div class="pd-months">{"".join(months)}</div>
+        </section>
+        <details class="pd-more pd-made fold" id="made"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary>
+          <div class="pd-more__b"><dl class="pd-dl">
+            <div><dt>Source</dt><dd>Valve's game files in <a href="{GAME_REPO}">GameTracking-Deadlock</a>, compared build by build, and Valve's posts on Steam, paired with a build by their time. The official forum is not read.</dd></div>
+            <div><dt>Mentioned</dt><dd>An automatic check of wording. A change counts as mentioned when a line of the notes names its hero, ability or item with that stat or its new value, or a game-wide line covers the stat. It is listed above only when no line does.</dd></div>
+            <div><dt>Limits</dt><dd>Word matching can miss a line that describes a change in other words, and can take a loose line for a mention. Structural and internal values are never listed as not in the notes.</dd></div>
+            <div><dt>What it says</dt><dd>Only whether the notes mention a change. Nothing about why a line is missing.</dd></div>
+            <div><dt>Valve</dt><dd>Deadlock, its data and names belong to Valve. Sigil is not affiliated with Valve.</dd></div>
+          </dl></div>
+        </details>
+      </div>
+      {sigil_block(b.dl_choice)}
+    </div>
+  </article>
+</main>
+""")
+    out.append(pages_footer)
+
+    md = [f"# Deadlock undocumented changes", "", f"> {desc}", "",
+          lead, "", context.replace("official forum", f"official forum ({FORUM})", 1), "",
+          "## Changes not in an update's notes", ""]
+    for p, chs in rows:
+        md.append(f"### {long_date(p['date'])}, build {p['build']}\n")
+        for ch in chs:
+            val = ("" if is_counted(ch) or row_op(ch) != "changed" else
+                   f": {fmt(ch.get('old'), ch.get('unit', '')) or 'none'} to "
+                   f"{fmt(ch.get('new'), ch.get('unit', '')) or 'removed'}").replace("−", "-")
+            md.append(f"- {ch.get('entity_name', '')}, {ch.get('label', '')}{val} ({b.SITE}/patches/{p['id']}#{ch['id']})")
+        md.append("")
+    md += ["## Updates with no notes on Steam", ""]
+    for p in ups:
+        c = p["counts"]
+        md.append(f"- [{long_date(p['date'])}, build {p['build']}]({b.SITE}/patches/{p['id']}.md): "
+                  f"{count(c['changes'], 'change')}" + (f", {count(c['heroes'], 'hero', 'heroes')}" if c.get("heroes") else "")
+                  + (f", {count(c['items'], 'item')}" if c.get("items") else ""))
+    md += ["", "## How this is made", "",
+           "Values come from Valve's game files (GameTracking-Deadlock), compared build by build. Notes are Valve's "
+           "Steam posts, paired with a build by their time; the official forum is not read. A change counts as "
+           "mentioned when a line of the notes names its hero, ability or item with that stat or new value, or a "
+           "game-wide line covers the stat. Word matching can miss or over-match. The check says nothing about why a "
+           "line is missing.", "", "---", "", NOT_AFFILIATED, ""]
+    return "".join(out), "\n".join(md), newest[:10]
+
+
 # ---------------------------------------------------------------- feed
 
 def feed(b, patches):
@@ -1554,6 +1753,8 @@ def llms_section(b, patches, hindex):
         out.append(f"- [Latest update: {long_date(latest['date'])}, build {latest['build']}]({b.SITE}/patches/{latest['id']}.md)")
     out += [f"- [{long_date(p['date'])}, build {p['build']}]({b.SITE}/patches/{p['id']}.md)"
             for p in patches[1:8]]
+    out.append(f"- [Undocumented changes]({b.SITE}{UNDOC_PATH}.md): changes Valve's Steam notes do not mention, "
+               "and updates that changed hero or item values with no notes on Steam (an automatic check of wording)")
     if hindex:
         out += ["", "### Changes by hero", "",
                 "One page per hero with every change to that hero across all updates, newest first:", ""]
@@ -1593,6 +1794,9 @@ def build_all(b, pages):
     for f in hfolder.iterdir():
         if f.suffix in (".html", ".md") and f.name not in hkeep:
             f.unlink()
+    undoc_html, undoc_md, undoc_day = build_undocumented(b, patches, hdr, ftr)
+    (folder / "undocumented.html").write_text(undoc_html)
+    (folder / "undocumented.md").write_text(undoc_md)
     index_html, index_md = build_index(b, patches, heroes, hdr, ftr, hindex)
     (root / "patches.html").write_text(index_html)
     (root / "patches.md").write_text(index_md)
@@ -1602,7 +1806,8 @@ def build_all(b, pages):
     sm = (root / "sitemap.xml").read_text()
     if "/patches</loc>" not in sm:
         last = patches[0]["time"][:10] if patches else b.TODAY
-        urls = [f"  <url><loc>{b.SITE}/patches</loc><lastmod>{last}</lastmod></url>"]
+        urls = [f"  <url><loc>{b.SITE}/patches</loc><lastmod>{last}</lastmod></url>",
+                f"  <url><loc>{b.SITE}{UNDOC_PATH}</loc><lastmod>{undoc_day}</lastmod></url>"]
         urls += [f"  <url><loc>{b.SITE}{HERO_PATH}/{h['slug']}</loc><lastmod>{h['updates'][0][0]['time'][:10]}</lastmod></url>"
                  for h in hindex]
         # Thin files-only updates stay out (they are "noindex,follow"; see indexable()).

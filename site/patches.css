@@ -588,3 +588,15 @@
 .pd-t td.pd-long { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .pd-files li { break-inside: avoid; overflow-wrap: anywhere; }
 .pd-files code { overflow-wrap: anywhere; word-break: break-word; }
+
+/* Undocumented changes (/patches/undocumented): its month headings sit one level below the
+   section's, its per-update blocks do not open or stick, and the links in its rows are sized for
+   touch. */
+.pd-month > summary h3 { font-size: 1.125rem; line-height: 1.35; }
+.pd-ent--static > .pd-ent__h { min-height: 48px; }
+.pd-ent--static .pd-count { margin-left: auto; }
+.pd-undoc { margin-top: 24px; }
+@media (max-width: 640px) {
+  .pd-month > summary h3 { flex: 1; }
+  .pd-u__a { display: inline-flex; align-items: center; min-height: 40px; }
+}

@@ -212,6 +212,45 @@ class Render(unittest.TestCase):
         self.assertIn("/patches/2026-02-03-6100#abrams", html)
         self.assertIn("Stat 2: 1 to 2", md)
 
+    def test_undocumented_page_says_only_what_the_data_says(self):
+        notes = {"title": "Gameplay Update", "url": "https://example.invalid/post", "checked": True,
+                 "lines": ["Abrams: Stat 1 increased"]}
+        checked_post = patch(id="2026-03-01-6200", build=6200, date="2026-03-01", time="2026-03-01T10:00:00Z",
+                             notes=notes, official_notes=notes,
+                             changes=[row(1, notes="in_notes", note="Abrams: Stat 1 increased"),
+                                      row(2, notes="not_in_notes", label="Hidden <b>stat</b>", old=10, new=8)])
+        no_post = patch(id="2026-02-03-6100", build=6100, date="2026-02-03", time="2026-02-03T10:00:00Z",
+                        changes=[row(3, direction="buff")], counts={"changes": 1, "heroes": 1, "items": 0})
+        internal_only = patch(id="2026-02-01-6050", build=6050, date="2026-02-01", time="2026-02-01T10:00:00Z",
+                              changes=[row(4, layer="internal")])
+        unchecked = patch(id="2026-01-02-6000", notes=dict(notes, checked=False), official_notes=notes,
+                          changes=[row(5, notes="not_in_notes")])
+        ps = [checked_post, no_post, internal_only, unchecked]
+        self.assertEqual([(p["id"], [c["id"] for c in rows]) for p, rows in patches.undoc_rows(ps)],
+                         [("2026-03-01-6200", ["row-2"])])           # an unchecked post claims nothing
+        self.assertEqual([p["id"] for p in patches.undoc_updates(ps)], ["2026-02-03-6100"])  # values only
+        pages = build.load_pages()
+        html, md, day = patches.build_undocumented(build, ps, build.header(pages), build.footer(pages))
+        title = patches.undoc_title(patches.undoc_rows(ps), patches.undoc_updates(ps))
+        self.assertEqual(title, "Deadlock undocumented changes: 1 update with no Steam notes")
+        self.assertIn(f"<title>{title}</title>", html)
+        self.assertEqual(day, "2026-03-01")
+        self.assertIn('href="/patches/2026-03-01-6200#row-2"', html)  # each row links to its patch row
+        self.assertIn('href="/patches/2026-02-03-6100"', html)
+        self.assertIn("Hidden &lt;b&gt;stat&lt;/b&gt;", html)            # data is escaped
+        self.assertNotIn("<b>stat</b>", html)
+        self.assertIn('"@type": "CollectionPage"', html)
+        # The word is the page's label; players' words appear once, in running text; no claim of intent.
+        self.assertEqual(html.lower().count("shadow"), 1)
+        self.assertEqual(html.lower().count("stealth"), 1)
+        for word in ("secret", "hid ", "hiding", "sneak", "intentional", "on purpose", "the best"):
+            self.assertNotIn(word, html.lower())
+        self.assertIn("It says nothing about why", html)
+        self.assertIn("1 of the 1 updates below changed five values or fewer", html)
+        self.assertIn("## Updates with no notes on Steam", md)
+        index_html, _ = patches.build_index(build, ps, [], build.header(pages), build.footer(pages))
+        self.assertEqual(index_html.count(f'href="{patches.UNDOC_PATH}"'), 1)   # one link from the index
+
 
 if __name__ == "__main__":
     unittest.main()

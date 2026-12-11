@@ -53,6 +53,8 @@ def url_for(path):
     """The page URL for a generated file, or None for anything that is not a page."""
     if path == "site/patches.html":
         return SITE + "/patches"
+    if path == "site/patches/undocumented.html":
+        return SITE + "/patches/undocumented"
     m = _PATCH_PAGE.match(path)
     if m:
         return f"{SITE}/patches/{m.group(1)}"

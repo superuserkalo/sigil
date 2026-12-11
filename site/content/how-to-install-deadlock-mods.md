@@ -37,6 +37,8 @@ SearchPaths
 }
 ```
 
+[Deadlock gameinfo.gi](/deadlock-gameinfo-gi) explains the file, the other lines a modded game needs and the usual mistakes.
+
 ## Rules that trip people up
 
 - **Names must be exact.** The game loads `pak01_dir.vpk` through `pak99_dir.vpk`. Other names, such as `pak1_dir.vpk`, `pak00_dir.vpk`, `pak100_dir.vpk` or the mod's own name, are ignored without an error.

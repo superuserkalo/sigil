@@ -33,6 +33,9 @@ SERVER = ("server", "Server", "Server config", "A server.cfg and start line for 
 # Crosshair and Files).
 STEP_SCRIPTS = ["configs-binds.js", "configs-settings.js", "configs-server.js"]
 
+# The crosshair step points to the ready crosshairs and their share codes.
+CODES_LINK = ' <a class="textlink" href="/deadlock-crosshair-codes">Ready crosshairs and codes</a>'
+
 GROUP_LABELS = {"light": "Light", "balanced": "Balanced", "maxfps": "Max FPS", "potato": "Potato"}
 
 
@@ -122,7 +125,7 @@ def build_page(page, pages, b):
             f'<section class="cb-panel" id="p-{sid}" data-panel="{sid}" aria-labelledby="h-{sid}" tabindex="-1">'
             f'<header class="cb-panel__head">{kicker}'
             f'<h2 class="cb-panel__title" id="h-{sid}">{esc(title)}</h2>'
-            f'<p class="cb-panel__line">{esc(line)}</p></header>'
+            f'<p class="cb-panel__line">{esc(line)}{CODES_LINK if sid == "crosshair" else ""}</p></header>'
             f'<div class="cb-mount" data-mount="{sid}">{static.get(sid, "")}</div></section>'
         )
 

@@ -63,6 +63,44 @@
     }
   }
 
+  // Copy buttons (the crosshair gallery): each names the element whose text it copies. They are
+  // hidden in the HTML, where the text itself stays selectable, and shown here.
+  var copyButtons = document.querySelectorAll("button[data-copy]");
+  if (copyButtons.length) {
+    var said = document.createElement("p");
+    said.className = "vh";
+    said.setAttribute("aria-live", "polite");
+    document.body.appendChild(said);
+    var copied = function (button) {
+      var label = button.getAttribute("data-label") || button.textContent;
+      button.setAttribute("data-label", label);
+      button.textContent = "Copied";
+      said.textContent = "Copied to the clipboard.";
+      setTimeout(function () { button.textContent = label; said.textContent = ""; }, 1400);
+    };
+    Array.prototype.forEach.call(copyButtons, function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var source = document.querySelector(button.getAttribute("data-copy"));
+        if (!source) return;
+        var text = source.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { copied(button); }, function () {});
+          return;
+        }
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { if (document.execCommand("copy")) copied(button); } catch (_) { /* the text stays selectable */ }
+        area.remove();
+      });
+    });
+  }
+
   var menu = document.querySelector("[data-menu]");
   if (!menu) return;
   var trigger = menu.querySelector(".menu__trigger");

@@ -36,7 +36,9 @@ function defaultPages() {
   const pages = ["/"];
   for (const f of readdirSync(join(SITE, "content")).sort()) pages.push("/" + f.replace(/\.md$/, ""));
   pages.push("/404", "/patches");
-  const ids = readdirSync(join(SITE, "patches")).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
+  // Update pages only (their names start with the date); /patches/undocumented is listed itself.
+  const ids = readdirSync(join(SITE, "patches")).filter((f) => /^\d{4}-.*\.html$/.test(f)).map((f) => f.slice(0, -5));
+  pages.push("/patches/undocumented");
   if (flag("all-patches")) return pages.concat(ids.sort().map((id) => "/patches/" + id));
   // A sample by size: the largest pages, a middle one, the smallest, and the newest.
   const bySize = ids.map((id) => [statSync(join(SITE, "patches", id + ".html")).size, id]).sort((a, b) => a[0] - b[0]);

@@ -41,6 +41,9 @@ class IndexNowTest(unittest.TestCase):
             got = indexnow.urls("diff --git a/site/patches/2026-01-01-6000.html b/site/patches/2026-01-01-6000.html\n", Path(d))
         self.assertEqual(got, ["https://sigilmods.app/patches/2026-01-01-6000"])
 
+    def test_the_undocumented_page_is_a_page(self):
+        self.assertEqual(indexnow.url_for("site/patches/undocumented.html"), "https://sigilmods.app/patches/undocumented")
+
     def test_other_paths_are_not_pages(self):
         for p in ("site/index.html", "site/patches/../index.html", "site/patches/feed.xml",
                   "site/patches/hero/../../x.html", "site/data/patches/index.json"):

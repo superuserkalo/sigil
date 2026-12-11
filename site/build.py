@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ beside the served files
 import configs  # noqa: E402  the /deadlock-config builder page
+import crosshair_codes  # noqa: E402  the crosshair gallery on /deadlock-crosshair-codes
 import patches  # noqa: E402  the /patches Deadlock patch diffs section
 
 # The one place the site's origin is written. Replace the placeholder at deploy and rebuild, or
@@ -40,6 +41,9 @@ TODAY = "2026-11-25"  # the day the site went live: datePublished of its first p
 HOME_UPDATED = "2026-12-11"
 
 GITHUB = "https://github.com/superuserkalo/sigil"
+# The project's first commit in the public repository (git log --reverse); the first release,
+# 0.1.1, followed on 2026-11-17.
+FOUNDED = "2026-11-16"
 RELEASES = GITHUB + "/releases"
 DOWNLOAD = GITHUB + "/releases/latest/download/Sigil-Setup.exe"
 # The three downloads, in the order they are offered. Windows is the default when the page
@@ -282,7 +286,8 @@ def load_pages():
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
              "autoexec", "stats", "deadlock-config", "privacy", "how-to-install-deadlock-mods",
-             "deadlock-mods-not-working-after-update", "faq"]
+             "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
+             "faq", "contact", "about"]
     pages.sort(key=lambda p: order.index(p["slug"]) if p["slug"] in order else 99)
     return pages
 
@@ -317,6 +322,16 @@ def toc_items(body_md):
     """The page's h2 headings as (id, text), for the "On this page" rail."""
     body = re.sub(r"```.*?```", "", body_md, flags=re.S)
     return [(slugify(t), plain(t)) for t in re.findall(r"^## (.+)$", body, flags=re.M)]
+
+
+def split_questions(body_md):
+    """A content page's last section `## Questions`, as (the body before it, [(question, answer,
+    False)]). Each question is a `### ` heading followed by one paragraph."""
+    m = re.search(r"^## Questions\n(.*)\Z", body_md, re.S | re.M)
+    if not m:
+        return body_md, []
+    items = re.findall(r"^### (.+?)\n\n(.+?)(?=\n\n### |\n*\Z)", m.group(1).strip() + "\n", re.S | re.M)
+    return body_md[:m.start()], [(q.strip(), a.strip(), False) for q, a in items]
 
 
 # ---------------------------------------------------------------- shared HTML
@@ -523,6 +538,7 @@ def org_ld():
         "url": SITE + "/",
         "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png", "width": 180, "height": 180},
         "sameAs": [GITHUB],
+        "foundingDate": FOUNDED,
     }
 
 
@@ -730,7 +746,15 @@ def build_page(page, pages):
     by_slug = {p["slug"]: p for p in pages}
     slug = page["slug"]
     jsonld = [breadcrumb_ld(page)]
-    if page["kind"] not in ("article", "howto"):
+    if page["kind"] == "about":
+        # The about page describes the project: an AboutPage whose main entity is the publisher.
+        jsonld.append(dict(webpage_ld(page), **{"@type": "AboutPage", "about": {"@id": SITE + "/#org"},
+                                                "mainEntity": {"@id": SITE + "/#org"}}))
+        jsonld.append(org_ld())
+    elif page["kind"] == "codes":
+        jsonld.append(dict(webpage_ld(page), about={"@type": "VideoGame", "name": "Deadlock",
+                                                    "publisher": {"@type": "Organization", "name": "Valve"}}))
+    elif page["kind"] not in ("article", "howto"):
         jsonld.append(webpage_ld(page))
     body_md = page["body"]
     if page["kind"] == "faq":
@@ -747,7 +771,17 @@ def build_page(page, pages):
             for g, qs in groups)
     else:
         toc = toc_items(body_md)
-        body_html = '<div class="doc__body">\n' + md_to_html(body_md) + "\n    </div>"
+        main_md, questions = split_questions(body_md)
+        faq_block = ""
+        if questions:
+            # Questions start closed; FAQPage names only what the page shows.
+            faq_block = ('\n<h2 id="questions">Questions</h2>\n<div class="faq__list" id="questions-list">'
+                         + faq_html(questions, 3) + "</div>")
+            jsonld.append(faq_ld(questions, SITE + "/" + slug + "#questions"))
+        body_html = '<div class="doc__body">\n' + md_to_html(main_md) + faq_block + "\n    </div>"
+        if page["kind"] == "codes":
+            body_html = body_html.replace("<p>{{crosshair-gallery}}</p>", crosshair_codes.gallery_html(esc))
+            body_md = body_md.replace("{{crosshair-gallery}}", crosshair_codes.gallery_md().strip())
     if page["kind"] == "howto":
         lst = re.search(r"((?:^\d+\. .+\n)+)", body_md, re.M).group(1)
         steps = [plain(re.sub(r"^\d+\. ", "", s)) for s in lst.strip().split("\n")]
