@@ -736,13 +736,13 @@ pub fn poll(st: &mut State, now: f64, tx: &mut Tx) -> bool {
         }
     }
     st.notices.pushed.clear();
-    st.notices.feedback.poll();
+    let feedback_changed = st.notices.feedback.poll();
     let effects = st.notices.tick(now);
     carry(tx, effects);
     for due in st.notices.take_pending() {
         tx.wake_at(due);
     }
-    let changed = st.notices.drawn() != before;
+    let changed = st.notices.drawn() != before || feedback_changed;
     if changed {
         // A poll's commit would otherwise mount and unmount at once; the toast slides.
         tx.animated();

@@ -1629,6 +1629,7 @@ fn sidebar(s: &State, u: &Ui, insets: rune::ChromeInsets) -> El {
             } else {
                 el()
             })
+            .child(feedback_item(s, u))
             .child(settings_item(s, u))
     } else {
         col()
@@ -1666,6 +1667,7 @@ fn sidebar(s: &State, u: &Ui, insets: rune::ChromeInsets) -> El {
             .children((!s.prefs.status_bar).then(|| {
                 screens::profiles::switcher(s, u, screens::profiles::SwitcherPlace::Sidebar)
             }))
+            .child(feedback_item(s, u))
             .child(settings_item(s, u))
     };
     crate::motion::sidebar_glide(col().key("sidebar"))
@@ -2029,6 +2031,42 @@ fn compact_launch(s: &State, u: &Ui, vanilla: bool) -> El {
             rune::icon(&icons::PLAY, 16.0)
                 .color(if vanilla { u.muted } else { u.accent_ink })
                 .a11y_hidden(),
+        )
+}
+
+fn feedback_item(s: &State, u: &Ui) -> El {
+    let on = s.notices.feedback.open;
+    if s.shell.w4.collapsed {
+        return nav_row(u, "nav-feedback".to_string(), on)
+            .role("button")
+            .label(tr("Send feedback"))
+            .help(tr("Send feedback"))
+            .help_side(rune::Side::Right)
+            .cursor(rune::Cursor::Pointer)
+            .on_press(crate::notify::feedback::open_general)
+            .px(0.0)
+            .center()
+            .child(
+                rune::icon(&icons::MESSAGE_SQUARE, 16.0)
+                    .color(if on { u.ink } else { u.muted })
+                    .a11y_hidden(),
+            );
+    }
+    nav_row(u, "nav-feedback".to_string(), on)
+        .role("button")
+        .label(tr("Send feedback"))
+        .cursor(rune::Cursor::Pointer)
+        .on_press(crate::notify::feedback::open_general)
+        .child(
+            rune::icon(&icons::MESSAGE_SQUARE, 16.0)
+                .color(if on { u.ink } else { u.muted })
+                .a11y_hidden(),
+        )
+        .child(
+            text(tr("Send feedback"))
+                .font(NAV)
+                .color(if on { u.ink } else { u.prose })
+                .grow(1.0),
         )
 }
 

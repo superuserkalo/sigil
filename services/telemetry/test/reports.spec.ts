@@ -199,13 +199,66 @@ describe("diagnostics bundles", () => {
     expect(codes.size).toBe(5);
   });
 
-  it("rejects a bundle over 1 MiB", async () => {
+  it("rejects a bundle over 4 MiB", async () => {
     const response = await call("/v1/diagnostics", {
-      body: diagnosticsBody("big", "x".repeat(1024 * 1024 + 1024)),
+      body: diagnosticsBody("big", "x".repeat(4 * 1024 * 1024 + 1024)),
     });
 
     expect(response.status).toBe(413);
     expect((await readJson<ErrorBody>(response)).error).toBe("body_too_large");
+  });
+
+  it("rejects a log over 1 MiB", async () => {
+    const response = await call("/v1/diagnostics", {
+      body: diagnosticsBody("big", "x".repeat(1024 * 1024 + 1024)),
+    });
+
+    expect(response.status).toBe(400);
+    expect((await readJson<ErrorBody>(response)).error).toBe("bad_log");
+  });
+
+  it("stores up to 4 screenshot attachments and rejects invalid ones", async () => {
+    const response = await call("/v1/diagnostics", {
+      body: {
+        ...diagnosticsBody("Feedback: screenshot test", "log line"),
+        attachments: [
+          { name: "shot1.jpg", mime: "image/jpeg", data: "AQIDBA==" },
+          { name: "shot2.png", mime: "image/png", data: "BQYH" },
+        ],
+      },
+    });
+    expect(response.status).toBe(202);
+    const { code } = await readJson<DiagnosticsResponse>(response);
+    expect(code).toMatch(CODE_PATTERN);
+
+    const { results } = await env.DB.prepare(
+      "SELECT name, mime, bytes, data FROM diagnostic_attachments ORDER BY id ASC",
+    ).all<{ name: string; mime: string; bytes: number; data: string }>();
+    expect(results).toHaveLength(2);
+    expect(results[0]).toEqual({ name: "shot1.jpg", mime: "image/jpeg", bytes: 4, data: "AQIDBA==" });
+    expect(results[1]).toEqual({ name: "shot2.png", mime: "image/png", bytes: 3, data: "BQYH" });
+
+    const tooMany = await call("/v1/diagnostics", {
+      body: {
+        ...diagnosticsBody("Feedback", "log"),
+        attachments: Array.from({ length: 5 }, (_, i) => ({
+          name: `s${i}.jpg`,
+          mime: "image/jpeg",
+          data: "AQID",
+        })),
+      },
+    });
+    expect(tooMany.status).toBe(400);
+    expect((await readJson<ErrorBody>(tooMany)).error).toBe("bad_attachments");
+
+    const badMime = await call("/v1/diagnostics", {
+      body: {
+        ...diagnosticsBody("Feedback", "log"),
+        attachments: [{ name: "a.exe", mime: "application/octet-stream", data: "AQID" }],
+      },
+    });
+    expect(badMime.status).toBe(400);
+    expect((await readJson<ErrorBody>(badMime)).error).toBe("bad_attachment");
   });
 
   it("rejects a bundle with no summary", async () => {

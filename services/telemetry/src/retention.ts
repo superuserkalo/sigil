@@ -56,6 +56,9 @@ export async function runRetention(db: D1Database, now: number): Promise<Retenti
     db.prepare("DELETE FROM crosshair_uses WHERE created_at < ?1").bind(now - CROSSHAIR_DEDUPE_MS),
     db.prepare("DELETE FROM crosshair_daily WHERE created_at < ?1").bind(now - CROSSHAIR_DEDUPE_MS),
     db.prepare("DELETE FROM crosshair_reports WHERE created_at < ?1").bind(now - CROSSHAIR_REPORT_MS),
+    db
+      .prepare("DELETE FROM diagnostic_attachments WHERE created_at < ?1")
+      .bind(now - DIAGNOSTICS_RETENTION_MS),
   ]);
 
   return {

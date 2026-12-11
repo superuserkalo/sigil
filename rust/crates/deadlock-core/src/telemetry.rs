@@ -503,14 +503,34 @@ fn send_crashes_at(data_dir: &Path, version: &str, base: &str) -> Result<usize> 
     Ok(sent)
 }
 
+/// An optional screenshot attached to a player-sent feedback or diagnostic bundle.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DiagnosticAttachment {
+    pub name: String,
+    pub mime: String,
+    /// Base64-encoded image bytes.
+    pub data: String,
+}
+
 /// Send the player's diagnostic bundle: a scrubbed summary and log tail, the app version and the
 /// OS, keyed by the install id. Returns the Worker's reference code.
 ///
 /// This is the one send that does not read the consent file: the player pressed Send, and that
 /// press is the consent, every time. Nothing is written locally.
 pub fn send_diagnostics(data_dir: &Path, version: &str, summary: &str, log: &str) -> Result<String> {
+    send_diagnostics_with_attachments(data_dir, version, summary, log, &[])
+}
+
+/// [`send_diagnostics`] with optional screenshot attachments (up to 4 images).
+pub fn send_diagnostics_with_attachments(
+    data_dir: &Path,
+    version: &str,
+    summary: &str,
+    log: &str,
+    attachments: &[DiagnosticAttachment],
+) -> Result<String> {
     let version = app_version(version);
-    send_diagnostics_at(data_dir, &version, ENDPOINT, summary, log)
+    send_diagnostics_at(data_dir, &version, ENDPOINT, summary, log, attachments)
 }
 
 fn send_diagnostics_at(
@@ -519,21 +539,31 @@ fn send_diagnostics_at(
     base: &str,
     summary: &str,
     log: &str,
+    attachments: &[DiagnosticAttachment],
 ) -> Result<String> {
     let summary = truncate(&scrub(summary), MAX_DIAGNOSTICS_SUMMARY);
     let log = tail(&scrub(log), MAX_DIAGNOSTICS_LOG);
-    let body = json!({
+    let mut body = json!({
         "installId": install_id(data_dir),
         "version": version,
         "os": os_name(),
         "summary": summary,
         "log": log,
     });
+    if !attachments.is_empty() {
+        let capped: Vec<&DiagnosticAttachment> = attachments.iter().take(4).collect();
+        body["attachments"] = json!(capped);
+    }
+    let timeout = if attachments.is_empty() {
+        DIAGNOSTICS_TIMEOUT
+    } else {
+        Duration::from_secs(30)
+    };
     let text = post(
         &endpoint_at(base, "/v1/diagnostics"),
         version,
         &body,
-        DIAGNOSTICS_TIMEOUT,
+        timeout,
     )?;
     parse_diagnostics_code(&text).ok_or_else(|| {
         Error::Message("The telemetry Worker did not answer with a reference code.".to_string())

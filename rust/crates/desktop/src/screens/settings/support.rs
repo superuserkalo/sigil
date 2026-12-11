@@ -167,6 +167,23 @@ pub fn report_rows(s: &State, u: &Ui) -> Vec<El> {
         ),
         setting_row(
             u,
+            "settings-report-send",
+            "Send to Sigil",
+            detail(
+                u,
+                &if picked == 0 {
+                    tr("Sends your description and scrubbed logs straight to Sigil. No GitHub account needed; you can attach screenshots too.").to_string()
+                } else {
+                    fill(tr("Sends your description, scrubbed logs and the {} crashes you ticked above. No GitHub account needed."), &[&picked.to_string()])
+                },
+            ),
+            u.icon_action(&icons::MESSAGE_SQUARE, tr("Send report"), ActionKind::Primary)
+                .key("settings-report-send-run")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(crate::notify::feedback::open_from_support),
+        ),
+        setting_row(
+            u,
             "settings-report-copy",
             "Diagnostic report",
             detail(
@@ -280,6 +297,7 @@ pub fn crash_dialog(s: &State, u: &Ui, path: &Path) -> El {
         .unwrap_or_else(|| tr("No exception recorded").to_string());
     let bytes = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
     let reveal = path.display().to_string();
+    let feedback_path = path.to_path_buf();
     let file = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     super::extra::shell(u, "settings-crash-dialog", &kind)
         .w(560.0)
@@ -318,6 +336,15 @@ pub fn crash_dialog(s: &State, u: &Ui, path: &Path) -> El {
                 .child(
                     button(u, "settings-crash-dialog-show", "Show file", ActionKind::Secondary)
                         .on_press(move |st: &mut State| crate::data::reveal_path(st, reveal.clone())),
+                )
+                .child(
+                    u.icon_action(&icons::MESSAGE_SQUARE, tr("Send feedback"), ActionKind::Primary)
+                        .key("settings-crash-dialog-feedback")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(move |st: &mut State| {
+                            super::extra::close(st);
+                            crate::notify::feedback::open_crash_dump(st, Some(&feedback_path));
+                        }),
                 ),
         )
 }

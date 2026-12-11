@@ -73,7 +73,8 @@ const SITE_DOWNLOAD_PATH = "/v1/site/download";
 const EVENTS_BODY_LIMIT = 32 * 1024;
 // Message 8 KiB, backtrace 48 KiB and the log tail 16 KiB, with room for the envelope.
 const CRASH_BODY_LIMIT = 96 * 1024;
-const DIAGNOSTICS_BODY_LIMIT = 1024 * 1024;
+// Up to 1 MiB of logs plus up to 4 compressed screenshots (base64).
+const DIAGNOSTICS_BODY_LIMIT = 4 * 1024 * 1024;
 const HASHES_BODY_LIMIT = 4 * 1024;
 const PRODUCT_BODY_LIMIT = 32 * 1024;
 const PRODUCT_DELETE_BODY_LIMIT = 1024;
@@ -302,7 +303,23 @@ async function handleDiagnostics(request: Request, env: Env): Promise<Response> 
       .bind(now, code, diagnostics.version, diagnostics.os, summary, log)
       .run();
 
-    if (result.meta.changes > 0) return jsonResponse(202, { code });
+    if (result.meta.changes > 0) {
+      const diagId = result.meta.last_row_id;
+      if (diagnostics.attachments.length > 0 && typeof diagId === "number") {
+        await env.DB.batch(
+          diagnostics.attachments.map((att) => {
+            const name = scrub(att.name).slice(0, 120) || "screenshot";
+            const padding = att.data.endsWith("==") ? 2 : att.data.endsWith("=") ? 1 : 0;
+            const bytes = Math.max(0, Math.floor((att.data.length * 3) / 4) - padding);
+            return env.DB.prepare(
+              `INSERT INTO diagnostic_attachments (diagnostic_id, created_at, name, mime, bytes, data)
+               VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
+            ).bind(diagId, now, name, att.mime, bytes, att.data);
+          }),
+        );
+      }
+      return jsonResponse(202, { code });
+    }
   }
 
   return errorResponse(500, "code_unavailable");

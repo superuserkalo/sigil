@@ -453,6 +453,7 @@ fn diagnostics_are_scrubbed_and_return_the_code() {
         &server.base,
         "it broke in /home/bob/mods",
         "log: alice@example.com key sk-ant-api03-abcdefghijklmnopqrstuvwxyz",
+        &[],
     )
     .unwrap();
     assert_eq!(code, "SGL-AB12-CD34");
@@ -472,9 +473,22 @@ fn diagnostics_are_scrubbed_and_return_the_code() {
     let head = server.heads()[0].to_ascii_lowercase();
     assert!(head.contains("x-sigil-version: 2.0.0"), "{head}");
 
+    // Attachments are included when present.
+    let server = Server::start(r#"{"code":"SGL-EF56-GH78"}"#);
+    let att = DiagnosticAttachment {
+        name: "shot.jpg".into(),
+        mime: "image/jpeg".into(),
+        data: "AQID".into(),
+    };
+    let code = send_diagnostics_at(&dir, "2.0.0", &server.base, "feedback", "log", &[att]).unwrap();
+    assert_eq!(code, "SGL-EF56-GH78");
+    let value: Value = serde_json::from_str(&server.bodies()[0]).unwrap();
+    assert_eq!(value["attachments"].as_array().unwrap().len(), 1);
+    assert_eq!(value["attachments"][0]["mime"], "image/jpeg");
+
     // An answer without a code is an error, not an empty reference.
     let server = Server::start("{}");
-    assert!(send_diagnostics_at(&dir, "2.0.0", &server.base, "x", "y").is_err());
+    assert!(send_diagnostics_at(&dir, "2.0.0", &server.base, "x", "y", &[]).is_err());
     let _ = fs::remove_dir_all(&dir);
 }
 

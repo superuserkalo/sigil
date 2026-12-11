@@ -16,6 +16,9 @@ export const MAX_MESSAGE_CHARS = 8 * 1024;
 export const MAX_BACKTRACE_CHARS = 48 * 1024;
 export const MAX_SUMMARY_CHARS = 4 * 1024;
 export const MAX_CONTEXT_CHARS = 16 * 1024;
+export const MAX_DIAGNOSTIC_ATTACHMENTS = 4;
+export const MAX_ATTACHMENT_NAME_CHARS = 120;
+export const MAX_ATTACHMENT_BASE64_CHARS = 900 * 1024;
 
 const MAX_VERSION_CHARS = 64;
 const MAX_INSTALL_ID_CHARS = 36;
@@ -72,12 +75,25 @@ export type CrashBody = {
   readonly context: string;
 };
 
+export type AttachmentMime = "image/jpeg" | "image/png" | "image/webp";
+
+const ATTACHMENT_MIMES: readonly AttachmentMime[] = ["image/jpeg", "image/png", "image/webp"];
+
+const BASE64_PATTERN: RegExp = /^[A-Za-z0-9+/]+=*$/;
+
+export type DiagnosticAttachment = {
+  readonly name: string;
+  readonly mime: AttachmentMime;
+  readonly data: string;
+};
+
 export type DiagnosticsBody = {
   readonly installId: string;
   readonly version: string;
   readonly os: OsName;
   readonly summary: string;
   readonly log: string;
+  readonly attachments: readonly DiagnosticAttachment[];
 };
 
 export type HashesBody = {
@@ -234,7 +250,25 @@ export function parseDiagnostics(raw: unknown): ParseResult<DiagnosticsBody> {
   const log = boundedString(raw.log, MAX_LOG_CHARS, 0);
   if (log === null) return fail("bad_log");
 
-  return ok({ installId, version, os, summary, log });
+  const attachments: DiagnosticAttachment[] = [];
+  if (raw.attachments !== undefined) {
+    if (!Array.isArray(raw.attachments) || raw.attachments.length > MAX_DIAGNOSTIC_ATTACHMENTS) {
+      return fail("bad_attachments");
+    }
+    for (const item of raw.attachments) {
+      if (!isRecord(item)) return fail("bad_attachment");
+      const name = boundedString(item.name, MAX_ATTACHMENT_NAME_CHARS);
+      if (name === null) return fail("bad_attachment");
+      if (typeof item.mime !== "string" || !(ATTACHMENT_MIMES as readonly string[]).includes(item.mime)) {
+        return fail("bad_attachment");
+      }
+      const data = boundedString(item.data, MAX_ATTACHMENT_BASE64_CHARS);
+      if (data === null || !BASE64_PATTERN.test(data)) return fail("bad_attachment");
+      attachments.push({ name, mime: item.mime as AttachmentMime, data });
+    }
+  }
+
+  return ok({ installId, version, os, summary, log, attachments });
 }
 
 export function parseHashes(raw: unknown): ParseResult<HashesBody> {
