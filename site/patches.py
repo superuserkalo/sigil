@@ -59,6 +59,8 @@ WHO = [("buffed", "Buffed", "▲"), ("nerfed", "Nerfed", "▼"), ("adjusted", "A
        ("added", "New", "+"), ("removed", "Removed", "−")]
 # Sections of an update with this many changes or fewer start open; larger ones start closed.
 OPEN_LIMIT = 60
+# More "Thing (kind)" entries than this in General go behind one closed row.
+TAIL_LIMIT = 3
 # Months of the index that start open: enough to show the newest updates without scrolling far.
 OPEN_MONTHS = 2
 CHIP_LIMIT = 8
@@ -447,7 +449,10 @@ def value_cells(ch):
                 f'<b>{esc(shown_value(ch, new))}</b>{mark}</td>')
     o = esc(shown_value(ch, old)) or '<span class="pd-none">none</span>'
     n = esc(shown_value(ch, new)) or '<span class="pd-none">removed</span>'
-    return f'<td class="pd-old">{o}</td><td class="pd-new"><b>{n}</b>{mark}</td>'
+    # A long value (a file path, a list of flags) may wrap; numbers never do.
+    lo = " pd-long" if len(shown_value(ch, old) or "") > 24 else ""
+    ln = " pd-long" if len(shown_value(ch, new) or "") > 24 else ""
+    return f'<td class="pd-old{lo}">{o}</td><td class="pd-new{ln}"><b>{n}</b>{mark}</td>'
 
 
 def quote_cell(p, ch, ent_name, seen):
@@ -761,6 +766,20 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
         gname = GROUP_NAMES.get(gkey, gkey.title())
         n = sum(e["count"] for e in ents)
         parts = "".join(entity_html(b, p, e, has_notes, is_open) for e in ents)
+        if gkey == "general":
+            # Unreleased heroes, neutral camps and other game objects are named "Thing (kind)".
+            # On a large update there are dozens; they sit behind one closed row so the update's
+            # own general changes stay readable.
+            tail = [e for e in ents if e["name"].rstrip().endswith(")")]
+            if len(tail) > TAIL_LIMIT:
+                core = [e for e in ents if e not in tail]
+                tn = sum(e["count"] for e in tail)
+                parts = ("".join(entity_html(b, p, e, has_notes, is_open) for e in core)
+                         + f'<details class="pd-tail fold"><summary class="pd-ent__h"><h3>Other game data</h3>'
+                         f'<span class="pd-count">{count(len(tail), "entry", "entries")}, {count(tn, "change")}</span>'
+                         f'<span class="qa__mark" aria-hidden="true"></span></summary>'
+                         f'<div class="pd-tail__b">'
+                         + "".join(entity_html(b, p, e, has_notes, False) for e in tail) + "</div></details>")
         noun = {"heroes": ("hero", "heroes"), "items": ("item", "items")}.get(gkey)
         tail = f'<span class="pd-count">{count(len(ents), *noun)}</span>' if noun else ""
         body.append(f'<section class="pd-group" id="pd-g-{gkey}" data-g="{gkey}" aria-labelledby="pd-g-{gkey}-h">'

@@ -242,6 +242,10 @@
 
 /* One hero or item: a name you can find, and its changes under it. */
 .pd-ent { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--pd-tools) - 16px); }
+.pd-tail { border-bottom: 1px solid var(--line); }
+.pd-tail > .pd-ent__h .pd-count { margin-left: auto; }
+.pd-tail__b { padding-left: 16px; border-left: 1px solid var(--line); margin-bottom: 16px; }
+.pd-tail__b > .pd-ent:last-child { border-bottom: 0; }
 .pd-ent__h {
   display: flex;
   align-items: center;
@@ -556,3 +560,16 @@
   .pd-toc a { min-height: 40px; }
   .pd-int > summary { min-height: 40px; }
 }
+
+@media (max-width: 640px) {
+  .pd-more__src a { display: inline-block; padding: 12px 0; }
+}
+
+/* Long engine values (file paths) wrap instead of widening the row. */
+.pd-t th, .pd-t td, .pd-t td b, .pd-kid { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+@media (max-width: 640px) {
+  .pd-t td.pd-old, .pd-t td.pd-new { white-space: normal; }
+}
+.pd-t td.pd-long { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.pd-files li { break-inside: avoid; overflow-wrap: anywhere; }
+.pd-files code { overflow-wrap: anywhere; word-break: break-word; }

@@ -182,6 +182,8 @@
       shown += gShown;
     });
     each(doc.querySelectorAll(".pd-more:not(.pd-made)"), function (m) { m.hidden = want; });
+    // The long tail of General opens while a filter is on, so its matches can be seen.
+    each(doc.querySelectorAll(".pd-tail"), function (t) { if (filtering) t.open = true; });
     dirty = filtering;
     if (!want && forced) { ents.forEach(function (d) { d.open = d._open; }); forced = false; }
     each(doc.querySelectorAll(".pd-who .chip[data-e]"), function (c) {
