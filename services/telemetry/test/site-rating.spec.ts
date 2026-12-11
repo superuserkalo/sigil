@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import worker from "../src/index";
 import { runRetention } from "../src/retention";
-import { handleSiteRating, parseRating, ratingMarker, summarize } from "../src/site-rating";
+import { handleSiteRating, parseRating, ratingMarker, summarize, RATING_DAILY_NEW_CAP } from "../src/site-rating";
 import { readJson } from "./helpers";
 
 const ORIGIN = "https://sigilmods.app";
@@ -243,5 +243,23 @@ describe("site ratings: the public summary", () => {
 
   it("the table refuses stars outside 1 to 5", async () => {
     await expect(env.DB.prepare("INSERT INTO site_ratings (stars, day) VALUES (6, '2026-12-11')").run()).rejects.toThrow();
+  });
+});
+
+describe("site ratings: the daily cap on new ratings", () => {
+  it("refuses new networks past the cap for the day, still lets a counted network change its rating", async () => {
+    await clear();
+    const net = (n: number): string => `203.0.${n}.7`;
+    const first = net(0);
+    expect((await post({ stars: 5 }, { ip: first })).status).toBe(200);
+    for (let i = 1; i < RATING_DAILY_NEW_CAP; i++) {
+      expect((await post({ stars: 5 }, { ip: net(i) })).status).toBe(200);
+    }
+    const refused = await post({ stars: 5 }, { ip: net(240) });
+    expect(refused.status).toBe(429);
+    expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
+    const changed = await post({ stars: 1 }, { ip: first });
+    expect(changed.status).toBe(200);
+    expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
   });
 });
