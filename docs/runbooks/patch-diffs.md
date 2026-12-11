@@ -26,7 +26,8 @@ do not mention. It exists to bring Deadlock players to the site; it does not tou
 | `scripts/patches/hero_icons.py` | By hand only: copies hero portraits to `site/img/heroes/` and writes `hero_icons.json`. |
 | `scripts/patches/notify.py` | Optional Discord post, only with the `DISCORD_WEBHOOK_URL` secret. |
 | `site/patches.py`, `patches.css`, `patches.js` | The pages, feed, sitemap and llms entries; called from `site/build.py`. |
-| `.github/workflows/patch-diffs.yml` | Every 30 minutes: generate (read-only), publish (push to `main`), notify. |
+| `.github/workflows/patch-diffs.yml` | Every 30 minutes, and when the patch watcher starts it: generate (read-only), publish (push to `main`), notify. |
+| `services/patch-watch/` | The patch watcher Worker: sees a new build within seconds and (with its token) starts this workflow with `wait_for_build`, which waits up to 10 minutes for that build's mirror commit. See [`patch-watch.md`](patch-watch.md). |
 
 Tests: `cd scripts/patches && python3 -m unittest`. `tests/fixtures/build_6905` is cut from the
 real 6899 and 6905 files and the holiday post.
