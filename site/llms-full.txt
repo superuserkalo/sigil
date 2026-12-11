@@ -749,7 +749,7 @@ Offline mode in Settings, Network stops Sigil's own catalog, download and servic
 Settings, Privacy has one switch per kind of data: match data sharing, player stats, usage events, crash reports and unknown-mod lookup.
 
 - **Usage events** carry no mod names, search text or file names.
-- **Crash reports and diagnostics** have your user name, paths, keys, emails and Steam ids removed on your PC before sending. Diagnostics go only when you press Send after a preview.
+- **Crash reports and diagnostics** have your user name, paths, keys, emails and Steam ids removed on your PC before sending. Diagnostics go only when you press Send after a preview. The developer reads them with the help of an AI assistant (Claude, by Anthropic) that sorts reports and prepares fixes, so what you send is also processed by Anthropic for that purpose.
 
 ### Help build Sigil
 
