@@ -222,24 +222,52 @@ pub fn parse_remote_mod(body: &str) -> Result<RemoteMod> {
     })
 }
 
-/// The GameBanana file id in a download URL: `https://gamebanana.com/dl/1234567`.
+/// The GameBanana file id in a download URL: `https://gamebanana.com/dl/1234567` or
+/// `https://gamebanana.com/mmdl/1234567`.
 pub fn file_id_from_url(url: &str) -> Option<u64> {
-    let rest = url.split("/dl/").nth(1)?;
+    let rest = url
+        .split("/dl/")
+        .nth(1)
+        .or_else(|| url.split("/mmdl/").nth(1))?;
     rest.split(['/', '?', '#']).next()?.parse().ok()
 }
 
 /// The GameBanana mod id a journal entry installed, from its source label
-/// (`gamebanana:715100`) or what the user typed (`715100`, a mod URL).
+/// (`gamebanana:715100`), what the user typed (`715100`, a mod/sound URL), or the
+/// `gamebanana-<id>` download cache folder of its archive path.
 pub fn journal_mod_id(entry: &InstallJournalEntry) -> Option<u64> {
-    if let Some(id) = entry.source_label.strip_prefix("gamebanana:") {
-        return id.trim().parse().ok();
+    if let Some(id) = entry.source_label.strip_prefix("gamebanana:")
+        && let Ok(parsed) = id.trim().parse::<u64>()
+    {
+        return Some(parsed);
     }
     let source = entry.source.trim();
-    if !source.is_empty() && source.chars().all(|c| c.is_ascii_digit()) {
-        return source.parse().ok();
+    if !source.is_empty() && source.chars().all(|c| c.is_ascii_digit())
+        && let Ok(parsed) = source.parse::<u64>()
+    {
+        return Some(parsed);
     }
-    let rest = source.split("gamebanana.com/mods/").nth(1)?;
-    rest.split(['/', '?', '#']).next()?.parse().ok()
+    if let Some(rest) = source
+        .split("gamebanana.com/mods/")
+        .nth(1)
+        .or_else(|| source.split("gamebanana.com/sounds/").nth(1))
+        && let Some(parsed) = rest.split(['/', '?', '#']).next().and_then(|s| s.parse::<u64>().ok())
+    {
+        return Some(parsed);
+    }
+    // An archive cached under `<workspace>/downloads/gamebanana-<id>/...` carries the mod id
+    // even when the install target was the local archive path.
+    for component in entry.archive.components() {
+        let name = component.as_os_str().to_string_lossy();
+        if let Some(rest) = name.strip_prefix("gamebanana-")
+            && !rest.is_empty()
+            && rest.chars().all(|c| c.is_ascii_digit())
+            && let Ok(parsed) = rest.parse::<u64>()
+        {
+            return Some(parsed);
+        }
+    }
+    None
 }
 
 /// What is known about the file installed for `mod_id` whose directory VPK has `vpk_bytes`.

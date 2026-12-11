@@ -3267,7 +3267,11 @@ fn recover_unknown_slots(
     offline: bool,
     hash_lookup: bool,
 ) -> usize {
-    use deadlock_core::{gamebanana, identify, mod_extras};
+    use std::collections::{HashMap, HashSet};
+    use deadlock_core::{
+        catalog_mirror, compat_repair, download_queue, gamebanana, identify, mod_data, mod_extras,
+        mod_updates, profiles, trash,
+    };
 
     let addons = deadlock_core::deploy::addons_dir(game_root);
     let library_path = import::library_path(data);
@@ -3279,12 +3283,167 @@ fn recover_unknown_slots(
     let mut identities = identify::read_identities(&identities_path);
     let journal = deadlock_core::install::read_journal(workspace).unwrap_or_default();
     let heroes = mod_extras::known_heroes(&extras);
+    let aliases = compat_repair::read_repair_aliases(&data.join("compat-backups"));
+    let update_cache = mod_updates::read_cache(&mod_updates::cache_path(data));
+    let queue = download_queue::load_queue(data);
+
+    // Local catalog mirror: instant id -> (name, author, thumbnail_url, category, model) with 0 HTTP calls.
+    let mirror = catalog_mirror::Mirror::load(data);
+    let mirror_by_id: HashMap<u64, &catalog_mirror::MirrorEntry> =
+        mirror.entries.iter().map(|entry| (entry.id, entry)).collect();
+
+    // Reverse index from mod-updates.json: file_id -> mod_id, and unique file_name -> mod_id.
+    let mut file_id_to_mod: HashMap<u64, u64> = HashMap::new();
+    let mut file_name_mods: HashMap<String, HashSet<u64>> = HashMap::new();
+    for (&mod_id, remote) in &update_cache.mods {
+        for rf in &remote.files {
+            file_id_to_mod.insert(rf.file_id, mod_id);
+            let lower = rf.file_name.trim().to_ascii_lowercase();
+            if !lower.is_empty() {
+                file_name_mods.entry(lower).or_default().insert(mod_id);
+            }
+        }
+    }
+    for extra in &extras.mods {
+        if let Some(id) = extra.gamebanana_id {
+            if let Some(ref f) = extra.file_name {
+                let lower = f.trim().to_ascii_lowercase();
+                if !lower.is_empty() {
+                    file_name_mods.entry(lower).or_default().insert(id);
+                }
+            }
+            for rf in &extra.remote_files {
+                let lower = rf.trim().to_ascii_lowercase();
+                if !lower.is_empty() {
+                    file_name_mods.entry(lower).or_default().insert(id);
+                }
+            }
+        }
+    }
+
+    // Reverse index from download-queue.json: archive path / file name / url -> (mod_id, name).
+    let mut queue_by_path: HashMap<String, (Option<u64>, String)> = HashMap::new();
+    let mut queue_by_url: HashMap<String, (Option<u64>, String)> = HashMap::new();
+    for item in &queue.items {
+        let info = (item.mod_id, item.name.clone());
+        if let Some(ref p) = item.path {
+            queue_by_path.insert(p.to_string_lossy().to_ascii_lowercase(), info.clone());
+            if let Some(name) = p.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()) {
+                queue_by_path.entry(name).or_insert_with(|| info.clone());
+            }
+        }
+        if !item.file_name.trim().is_empty() {
+            queue_by_path
+                .entry(item.file_name.trim().to_ascii_lowercase())
+                .or_insert_with(|| info.clone());
+        }
+        if let Some(ref u) = item.url {
+            queue_by_url.insert(u.trim().to_ascii_lowercase(), info);
+        }
+    }
+
+    // Fingerprint index from profiles/sources.json, all saved profiles, and all profile snapshots.
+    let mut fp_index: HashMap<String, (Option<u64>, Option<u64>, Option<String>)> = HashMap::new();
+    for src in profiles::read_sources(workspace) {
+        if !src.fingerprint.is_empty() {
+            fp_index.insert(
+                src.fingerprint,
+                (src.gamebanana_id, src.gamebanana_file_id, src.name),
+            );
+        }
+    }
+    for prof in profiles::list_profiles(workspace).unwrap_or_default() {
+        for ps in prof.slots {
+            if let Some(fp) = ps.fingerprint
+                && (ps.gamebanana_id.is_some() || ps.name.as_deref().is_some_and(|n| !n.trim().is_empty()))
+            {
+                fp_index
+                    .entry(fp)
+                    .or_insert((ps.gamebanana_id, ps.gamebanana_file_id, ps.name));
+            }
+        }
+    }
+    for summary in profiles::list_snapshots(workspace) {
+        if let Ok(snap) = profiles::read_snapshot(workspace, &summary.id) {
+            for ps in snap.slots {
+                if let Some(fp) = ps.fingerprint
+                    && (ps.gamebanana_id.is_some() || ps.name.as_deref().is_some_and(|n| !n.trim().is_empty()))
+                {
+                    fp_index
+                        .entry(fp)
+                        .or_insert((ps.gamebanana_id, ps.gamebanana_file_id, ps.name));
+                }
+            }
+        }
+    }
+
+    // Full ModMeta snapshots from mod_data snapshots and Sigil trash manifests.
+    let mut historical_metas: Vec<ModMeta> = Vec::new();
+    for snap in mod_data::list_snapshots(&mod_data::snapshots_root(workspace)) {
+        let lib_file = snap.dir.join(import::LIBRARY_FILE_NAME);
+        if let Ok(lib) = import::read_library(&lib_file) {
+            historical_metas.extend(lib.mods);
+        }
+    }
+    for entry in trash::list_trash(&trash::trash_root(data)) {
+        if let Some(meta) = entry.manifest.meta {
+            historical_metas.push(meta);
+        }
+    }
+
+    // Lazy index of extracted .vpk files inside `<workspace>/downloads/gamebanana-<id>/` by size.
+    let wanted_sizes: HashSet<u64> = unknown
+        .iter()
+        .flat_map(|(_, _, size)| {
+            let (orig, _) = compat_repair::original_of(&aliases, *size, None);
+            [*size, orig]
+        })
+        .filter(|s| *s > 0)
+        .collect();
+    let downloads_by_size = index_downloaded_vpks(workspace, &wanted_sizes);
+
+    let resolve_journal_id = |entry: &deadlock_core::install::InstallJournalEntry| -> (Option<u64>, Option<u64>, Option<String>) {
+        let file_id = entry.download_url.as_deref().and_then(mod_updates::file_id_from_url);
+        if let Some(id) = mod_updates::journal_mod_id(entry) {
+            return (Some(id), file_id, None);
+        }
+        if let Some(fid) = file_id
+            && let Some(&id) = file_id_to_mod.get(&fid)
+        {
+            return (Some(id), Some(fid), None);
+        }
+        if let Some(ref url) = entry.download_url
+            && let Some((id, name)) = queue_by_url.get(&url.trim().to_ascii_lowercase())
+            && id.is_some()
+        {
+            return (*id, file_id, (!name.trim().is_empty()).then(|| name.clone()));
+        }
+        let arch_full = entry.archive.to_string_lossy().to_ascii_lowercase();
+        if let Some((id, name)) = queue_by_path.get(&arch_full)
+            && id.is_some()
+        {
+            return (*id, file_id, (!name.trim().is_empty()).then(|| name.clone()));
+        }
+        if let Some(fname) = entry.archive.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()) {
+            if let Some((id, name)) = queue_by_path.get(&fname)
+                && id.is_some()
+            {
+                return (*id, file_id, (!name.trim().is_empty()).then(|| name.clone()));
+            }
+            if let Some(ids) = file_name_mods.get(&fname)
+                && ids.len() == 1
+            {
+                return (ids.iter().next().copied(), file_id, None);
+            }
+        }
+        (None, file_id, None)
+    };
 
     let mut recovered = 0usize;
     let mut identities_dirty = false;
     let mut archived_entries: Vec<import::ArchivedMeta> = Vec::new();
-    let mut profile_cache: std::collections::HashMap<u64, Option<gamebanana::ModProfile>> =
-        std::collections::HashMap::new();
+    let mut profile_cache: HashMap<u64, Option<gamebanana::ModProfile>> = HashMap::new();
+    let mut api_calls = 0usize;
 
     for (slot, file, size_bytes) in unknown {
         let folder = deadlock_core::addons::slot_folder(&addons, *slot);
@@ -3292,7 +3451,13 @@ fn recover_unknown_slots(
         if !path.is_file() {
             continue;
         }
-        let found = import::recover_slot_offline(
+        let sha256 = identify::sha256_file(&path).ok();
+        let (orig_size, orig_sha_opt) =
+            compat_repair::original_of(&aliases, *size_bytes, sha256.as_deref());
+        let orig_sha: Option<String> = orig_sha_opt;
+
+        // 1. Core offline sources (archive, embedded, DMM stamp, mod-identity, journal sha, extras (slot, size)).
+        let mut found = import::recover_slot_offline(
             *slot,
             &path,
             *size_bytes,
@@ -3300,25 +3465,247 @@ fn recover_unknown_slots(
             &extras,
             &identities,
             &journal,
-        )
-        .or_else(|| {
-            if offline || !hash_lookup {
-                return None;
+        );
+
+        // 1b. library-extra.json: scan all entries with a GameBanana id for this (slot, size),
+        //     in case a newer blank entry (gamebanana_id: None) shadows an older one.
+        if found.is_none()
+            && let Some(id) = extras
+                .mods
+                .iter()
+                .rev()
+                .find(|m| {
+                    m.slot == *slot
+                        && (m.size_bytes == *size_bytes || m.size_bytes == orig_size)
+                        && m.gamebanana_id.is_some()
+                })
+                .and_then(|m| m.gamebanana_id)
+        {
+            found = Some(import::RecoveredSlot::NeedsProfile {
+                gamebanana_id: id,
+                file_id: None,
+                name: None,
+                author: None,
+                source: "browse".to_string(),
+                sha256: sha256.clone(),
+            });
+        }
+
+        // 2. If compatibility-repaired, retry archive / identities / extras with original size & sha.
+        if found.is_none() && (orig_size != *size_bytes || orig_sha.is_some()) {
+            if let Some(hit) = archive.find(*slot, orig_size, orig_sha.as_deref()) {
+                found = Some(import::RecoveredSlot::Full {
+                    meta: hit.clone().into_meta(*slot, *size_bytes),
+                    sha256: sha256.clone(),
+                });
+            } else if let Some(ref osha) = orig_sha
+                && let Some(known) = identities.find(osha, orig_size)
+                && let Some(id) = known.gamebanana_id
+            {
+                found = Some(import::RecoveredSlot::NeedsProfile {
+                    gamebanana_id: id,
+                    file_id: known.file_id,
+                    name: known.name.clone(),
+                    author: None,
+                    source: "browse".to_string(),
+                    sha256: sha256.clone(),
+                });
+            } else if let Some(extra) = extras.find(*slot, orig_size)
+                && let Some(id) = extra.gamebanana_id
+            {
+                found = Some(import::RecoveredSlot::NeedsProfile {
+                    gamebanana_id: id,
+                    file_id: None,
+                    name: None,
+                    author: None,
+                    source: "browse".to_string(),
+                    sha256: sha256.clone(),
+                });
             }
-            let sha = identify::sha256_file(&path).ok()?;
-            let best = deadlock_core::telemetry::identify(&sha, *size_bytes)
-                .ok()?
-                .into_iter()
-                .next()?;
-            Some(import::RecoveredSlot::NeedsProfile {
+        }
+
+        // 3. mod_data snapshots & trash manifests (exact (slot, size) or unique size).
+        if found.is_none() && !historical_metas.is_empty() {
+            let exact = historical_metas
+                .iter()
+                .rev()
+                .find(|m| {
+                    m.slot == *slot
+                        && (m.size_bytes == *size_bytes || m.size_bytes == orig_size)
+                        && !m.name.trim().is_empty()
+                })
+                .cloned();
+            let by_size = exact.or_else(|| {
+                let matches: Vec<&ModMeta> = historical_metas
+                    .iter()
+                    .filter(|m| {
+                        *size_bytes > 0
+                            && (m.size_bytes == *size_bytes || m.size_bytes == orig_size)
+                            && !m.name.trim().is_empty()
+                    })
+                    .collect();
+                let first = matches.first()?;
+                let same = matches
+                    .iter()
+                    .all(|m| m.name == first.name && m.gamebanana_id == first.gamebanana_id);
+                same.then(|| (*first).clone())
+            });
+            if let Some(mut meta) = by_size {
+                meta.slot = *slot;
+                meta.size_bytes = *size_bytes;
+                found = Some(import::RecoveredSlot::Full {
+                    meta,
+                    sha256: sha256.clone(),
+                });
+            }
+        }
+
+        // 4. Profiles, profile snapshots and profiles/sources.json (exact file fingerprint).
+        if found.is_none()
+            && !fp_index.is_empty()
+            && let Ok(fp) = profiles::fingerprint_file(&path)
+            && let Some((gb_id, file_id, name)) = fp_index.get(&fp)
+        {
+            if let Some(id) = *gb_id {
+                found = Some(import::RecoveredSlot::NeedsProfile {
+                    gamebanana_id: id,
+                    file_id: *file_id,
+                    name: name.clone(),
+                    author: None,
+                    source: "browse".to_string(),
+                    sha256: sha256.clone(),
+                });
+            } else if let Some(title) = name.as_ref().filter(|n| !n.trim().is_empty()) {
+                found = Some(import::RecoveredSlot::Full {
+                    meta: ModMeta {
+                        slot: *slot,
+                        size_bytes: *size_bytes,
+                        name: title.clone(),
+                        author: None,
+                        thumbnail_url: None,
+                        gamebanana_id: None,
+                        source: "local".to_string(),
+                        recorded_at: String::new(),
+                    },
+                    sha256: sha256.clone(),
+                });
+            }
+        }
+
+        // 5. Extended install journal lookup (including direct /dl/ URLs via mod-updates.json,
+        //    download-queue.json, archive filenames, and repair aliases).
+        if found.is_none() {
+            let matching_entry = journal
+                .iter()
+                .rev()
+                .find(|entry| {
+                    sha256.as_deref().is_some_and(|s| entry.vpk_sha256 == s)
+                        || orig_sha.as_deref().is_some_and(|s| entry.vpk_sha256 == s)
+                })
+                .or_else(|| {
+                    journal.iter().rev().find(|entry| {
+                        entry.slot == *slot
+                            && (entry.vpk_bytes == *size_bytes || entry.vpk_bytes == orig_size)
+                    })
+                })
+                .or_else(|| {
+                    let candidates: Vec<&deadlock_core::install::InstallJournalEntry> = journal
+                        .iter()
+                        .filter(|entry| {
+                            *size_bytes > 0
+                                && (entry.vpk_bytes == *size_bytes || entry.vpk_bytes == orig_size)
+                        })
+                        .collect();
+                    let mut ids: HashSet<u64> = HashSet::new();
+                    for entry in &candidates {
+                        if let Some(id) = resolve_journal_id(entry).0 {
+                            ids.insert(id);
+                        }
+                    }
+                    (ids.len() == 1).then(|| candidates.last().copied()).flatten()
+                });
+            if let Some(entry) = matching_entry {
+                let (gb_id, file_id, q_name) = resolve_journal_id(entry);
+                if let Some(id) = gb_id {
+                    found = Some(import::RecoveredSlot::NeedsProfile {
+                        gamebanana_id: id,
+                        file_id,
+                        name: q_name,
+                        author: None,
+                        source: "browse".to_string(),
+                        sha256: sha256.clone(),
+                    });
+                }
+            }
+        }
+
+        // 6. library-extra.json by unique size_bytes (handles mods reordered to another slot).
+        if found.is_none() && *size_bytes > 0 {
+            let ids: HashSet<u64> = extras
+                .mods
+                .iter()
+                .filter(|m| m.size_bytes == *size_bytes || m.size_bytes == orig_size)
+                .filter_map(|m| m.gamebanana_id)
+                .collect();
+            if ids.len() == 1
+                && let Some(&id) = ids.iter().next()
+            {
+                found = Some(import::RecoveredSlot::NeedsProfile {
+                    gamebanana_id: id,
+                    file_id: None,
+                    name: None,
+                    author: None,
+                    source: "browse".to_string(),
+                    sha256: sha256.clone(),
+                });
+            }
+        }
+
+        // 7. Extracted VPKs still cached under `<workspace>/downloads/gamebanana-<id>/`.
+        if found.is_none()
+            && let Some(ref want_sha) = sha256
+        {
+            for size_key in [*size_bytes, orig_size] {
+                if let Some(candidates) = downloads_by_size.get(&size_key) {
+                    for (id, cand_path) in candidates {
+                        if let Ok(cand_sha) = identify::sha256_file(cand_path)
+                            && (cand_sha == *want_sha
+                                || orig_sha.as_deref() == Some(cand_sha.as_str()))
+                        {
+                            found = Some(import::RecoveredSlot::NeedsProfile {
+                                gamebanana_id: *id,
+                                file_id: None,
+                                name: None,
+                                author: None,
+                                source: "browse".to_string(),
+                                sha256: sha256.clone(),
+                            });
+                            break;
+                        }
+                    }
+                }
+                if found.is_some() {
+                    break;
+                }
+            }
+        }
+
+        // 8. Optional opt-in telemetry hash lookup.
+        if found.is_none() && !offline && hash_lookup
+            && let Some(ref sha) = sha256
+            && let Some(best) = deadlock_core::telemetry::identify(sha, *size_bytes)
+                .ok()
+                .and_then(|list| list.into_iter().next())
+        {
+            found = Some(import::RecoveredSlot::NeedsProfile {
                 gamebanana_id: best.gamebanana_mod_id,
                 file_id: Some(best.file_id),
                 name: None,
                 author: None,
                 source: "browse".to_string(),
-                sha256: Some(sha),
-            })
-        });
+                sha256: sha256.clone(),
+            });
+        }
 
         let Some(found) = found else { continue };
         match found {
@@ -3336,19 +3723,40 @@ fn recover_unknown_slots(
                 source,
                 sha256,
             } => {
-                let profile = if offline {
+                // Local catalog mirror first: zero HTTP calls, zero rate limits, has name, author,
+                // thumbnail and category for every cached GameBanana mod and sound.
+                let mirrored = mirror_by_id.get(&gamebanana_id).copied();
+                let mirror_complete = mirrored.is_some_and(|m| {
+                    !m.name.trim().is_empty() && !m.author.trim().is_empty() && m.thumbnail_url.is_some()
+                });
+                let profile = if offline || mirror_complete {
                     None
                 } else {
                     profile_cache
                         .entry(gamebanana_id)
-                        .or_insert_with(|| gamebanana::fetch_mod_profile(gamebanana_id).ok())
+                        .or_insert_with(|| {
+                            if api_calls > 0 {
+                                std::thread::sleep(std::time::Duration::from_millis(120));
+                            }
+                            api_calls += 1;
+                            gamebanana::fetch_mod_profile(gamebanana_id).or_else(|_| {
+                                gamebanana::fetch_profile(
+                                    gamebanana::BrowseSection::Sounds,
+                                    gamebanana_id,
+                                )
+                            })
+                            .ok()
+                        })
                         .clone()
                 };
+
                 let meta = if let Some(ref profile) = profile {
-                    let title = if profile.name.trim().is_empty() {
-                        name.unwrap_or_else(|| format!("Mod {gamebanana_id}"))
-                    } else {
+                    let title = if !profile.name.trim().is_empty() {
                         profile.name.clone()
+                    } else if let Some(m) = mirrored {
+                        m.name.clone()
+                    } else {
+                        name.unwrap_or_else(|| format!("Mod {gamebanana_id}"))
                     };
                     ModMeta {
                         slot: *slot,
@@ -3358,8 +3766,24 @@ fn recover_unknown_slots(
                             .submitter
                             .as_ref()
                             .map(|m| m.name.clone())
+                            .or_else(|| mirrored.map(|m| m.author.clone()).filter(|a| !a.is_empty()))
                             .or(author),
-                        thumbnail_url: profile.images.first().map(|img| img.url.clone()),
+                        thumbnail_url: profile
+                            .images
+                            .first()
+                            .map(|img| img.url.clone())
+                            .or_else(|| mirrored.and_then(|m| m.thumbnail_url.clone())),
+                        gamebanana_id: Some(gamebanana_id),
+                        source,
+                        recorded_at: String::new(),
+                    }
+                } else if let Some(m) = mirrored {
+                    ModMeta {
+                        slot: *slot,
+                        size_bytes: *size_bytes,
+                        name: m.name.clone(),
+                        author: (!m.author.trim().is_empty()).then(|| m.author.clone()).or(author),
+                        thumbnail_url: m.thumbnail_url.clone(),
                         gamebanana_id: Some(gamebanana_id),
                         source,
                         recorded_at: String::new(),
@@ -3392,16 +3816,32 @@ fn recover_unknown_slots(
                         });
                         identities_dirty = true;
                     }
+                    let key = mod_extras::SlotKey {
+                        slot: *slot,
+                        size_bytes: *size_bytes,
+                        gamebanana_id: Some(gamebanana_id),
+                    };
                     if let Some(ref profile) = profile {
-                        let key = mod_extras::SlotKey {
-                            slot: *slot,
-                            size_bytes: *size_bytes,
-                            gamebanana_id: Some(gamebanana_id),
-                        };
                         let _ = mod_extras::edit_extras(&extras_path, |store| {
                             let entry = store.entry(key);
                             entry.gamebanana_id = Some(gamebanana_id);
                             notes::apply_profile(entry, profile, &heroes);
+                        });
+                    } else if let Some(m) = mirrored {
+                        let (hero, cat, root) = mod_extras::classify(&m.subcategory, &m.category, &heroes);
+                        let _ = mod_extras::edit_extras(&extras_path, |store| {
+                            let entry = store.entry(key);
+                            entry.gamebanana_id = Some(gamebanana_id);
+                            if entry.hero.is_none() {
+                                entry.hero = hero;
+                            }
+                            if entry.category.is_none() {
+                                entry.category = cat;
+                            }
+                            if entry.root_category.is_none() {
+                                entry.root_category = root;
+                            }
+                            entry.remote_nsfw |= m.nsfw;
                         });
                     }
                     recovered += 1;
@@ -3416,7 +3856,62 @@ fn recover_unknown_slots(
     if identities_dirty {
         let _ = identify::write_identities(&identities_path, &identities);
     }
+    crate::screens::settings::log::info(format!(
+        "Metadata recovery checked {} unknown slot(s), recovered {} (mirror entries: {}, journal: {}, extras: {}, profiles/fp: {})",
+        unknown.len(),
+        recovered,
+        mirror_by_id.len(),
+        journal.len(),
+        extras.mods.len(),
+        fp_index.len(),
+    ));
     recovered
+}
+
+/// Index extracted `.vpk` files inside `<workspace>/downloads/gamebanana-<id>/` whose byte size
+/// is in `wanted_sizes`, so exact SHA-256 checks only hash matching-size candidates.
+fn index_downloaded_vpks(
+    workspace: &std::path::Path,
+    wanted_sizes: &std::collections::HashSet<u64>,
+) -> std::collections::HashMap<u64, Vec<(u64, PathBuf)>> {
+    let mut out: std::collections::HashMap<u64, Vec<(u64, PathBuf)>> = std::collections::HashMap::new();
+    if wanted_sizes.is_empty() {
+        return out;
+    }
+    let downloads = workspace.join(deadlock_core::install::DOWNLOADS_DIR_NAME);
+    let Ok(entries) = std::fs::read_dir(downloads) else {
+        return out;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let Some(id) = name
+            .strip_prefix("gamebanana-")
+            .and_then(|rest| rest.parse::<u64>().ok())
+        else {
+            continue;
+        };
+        let mut stack = vec![entry.path()];
+        while let Some(dir) = stack.pop() {
+            let Ok(children) = std::fs::read_dir(dir) else {
+                continue;
+            };
+            for child in children.flatten() {
+                let p = child.path();
+                if p.is_dir() {
+                    stack.push(p);
+                } else if p
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .is_some_and(|e| e.eq_ignore_ascii_case("vpk"))
+                    && let Ok(meta) = child.metadata()
+                    && wanted_sizes.contains(&meta.len())
+                {
+                    out.entry(meta.len()).or_default().push((id, p));
+                }
+            }
+        }
+    }
+    out
 }
 
 /// Previews come from GameBanana's image hosts only, the one image source on the network

@@ -905,6 +905,13 @@ fn install(work: Work) -> Result<Finished, String> {
     };
     if !work.name.is_empty() {
         let _ = deadlock_core::import::record_meta(&work.library, meta.clone());
+        let _ = deadlock_core::import::remember_in_archive(
+            &work.library,
+            &[deadlock_core::import::ArchivedMeta::from_meta(
+                meta.clone(),
+                Some(record.entry.vpk_sha256.clone()),
+            )],
+        );
     }
     // Settings > Mods > Switch variants: other files of this mod turn off.
     if work.switch_variants

@@ -236,6 +236,13 @@ fn install(work: Work) -> Done {
         };
         if !work.name.is_empty() {
             let _ = deadlock_core::import::record_meta(&work.library, meta.clone());
+            let _ = deadlock_core::import::remember_in_archive(
+                &work.library,
+                &[deadlock_core::import::ArchivedMeta::from_meta(
+                    meta.clone(),
+                    Some(record.entry.vpk_sha256.clone()),
+                )],
+            );
         }
         crate::screens::settings::tools::imprint_after_install(&work.game_root, plan.slot, &meta);
     }
