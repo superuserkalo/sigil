@@ -34,7 +34,10 @@ SITE = "https://sigilmods.app"
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
-TODAY = "2026-11-25"
+TODAY = "2026-11-25"  # the day the site went live: datePublished of its first pages
+# When the home page last changed in substance (its sitemap lastmod). Content pages carry their
+# own `updated:` in front matter. Hand-set dates, so a rebuild never moves them.
+HOME_UPDATED = "2026-12-11"
 
 GITHUB = "https://github.com/superuserkalo/sigil"
 RELEASES = GITHUB + "/releases"
@@ -274,6 +277,8 @@ def load_pages():
         meta["body"] = m.group(2)
         meta["related"] = [s.strip() for s in meta.get("related", "").split(",") if s.strip()]
         meta.setdefault("kind", "feature")
+        meta.setdefault("published", TODAY)
+        meta.setdefault("updated", meta["published"])
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
              "autoexec", "stats", "deadlock-config", "privacy", "how-to-install-deadlock-mods",
@@ -326,7 +331,7 @@ def dl_link(position, label="Download for Windows", cls="btn"):
     os_id, name, kind, href = DOWNLOADS[0]
     return (
         f'<a class="{cls}" href="{href}" {dl_attrs(os_id, name, kind, position)} data-dl-main '
-        f'aria-label="Download Sigil for {name} ({esc(kind)})">{label}</a>'
+        f'aria-label="Download for {name} (Sigil {esc(kind)})">{label}</a>'
     )
 
 
@@ -339,7 +344,7 @@ def dl_choice(position):
     )
     main = (
         f'<a class="btn" href="{href}" {dl_attrs(os_id, name, kind, position)} data-dl-main {others} '
-        f'aria-label="Download Sigil for {name} ({esc(kind)})">Download for {name}</a>'
+        f'aria-label="Download for {name} (Sigil {esc(kind)})">Download for {name}</a>'
     )
     return (f'<div class="dl" data-dl>{main}'
             f'<a class="dl__all" href="{RELEASES}/latest">All downloads</a></div>')
@@ -349,8 +354,11 @@ def dl_markdown():
     return "\n".join(f"- [Download Sigil for {n} ({k})]({h})" for _, n, k, h in DOWNLOADS)
 
 
-def head(title, description, path, md_path, jsonld):
+def head(title, description, path, md_path, jsonld, og_type="website", robots="index"):
+    """The <head>. robots: "index" (the default: large image previews allowed), "noindex,follow"
+    for a page that should be crawled through but not listed, or "noindex"."""
     url = SITE + path
+    robots_meta = ("max-image-preview:large" if robots == "index" else robots)
     ld = json.dumps({"@context": "https://schema.org", "@graph": jsonld}, indent=2, ensure_ascii=False)
     return f"""<!doctype html>
 <html lang="en">
@@ -366,7 +374,9 @@ def head(title, description, path, md_path, jsonld):
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="{robots_meta}">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Sigil">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -498,6 +508,41 @@ def toc_rail(items):
             f'<p class="toc__h" id="toc-title">On this page</p><ol>{lis}</ol></nav></aside>')
 
 
+def org_ld():
+    """Who publishes the site and the app. No address or phone exists to give: contact is the
+    GitHub repository (see /contact)."""
+    return {
+        "@type": "Organization",
+        "@id": SITE + "/#org",
+        "name": "Sigil",
+        "description": "The open-source project behind Sigil, a free Deadlock mod manager. A fan project, not affiliated with Valve.",
+        "url": SITE + "/",
+        "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png", "width": 180, "height": 180},
+        "sameAs": [GITHUB],
+    }
+
+
+def website_ld():
+    return {"@type": "WebSite", "@id": SITE + "/#website", "name": "Sigil", "alternateName": "sigilmods.app",
+            "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}
+
+
+def webpage_ld(page):
+    """A content page as part of the site, about the app."""
+    return {
+        "@type": "WebPage",
+        "@id": SITE + "/" + page["slug"] + "#page",
+        "url": SITE + "/" + page["slug"],
+        "name": page["title"],
+        "description": page["description"],
+        "inLanguage": "en",
+        "isPartOf": {"@id": SITE + "/#website"},
+        "about": {"@id": SITE + "/#app"},
+        "datePublished": page["published"],
+        "dateModified": page["updated"],
+    }
+
+
 def app_ld():
     return {
         "@type": "SoftwareApplication",
@@ -516,6 +561,7 @@ def app_ld():
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "sameAs": [GITHUB],
+        "publisher": {"@id": SITE + "/#org"},
         "keywords": "Deadlock mod manager, Deadlock mods, GameBanana mods, Deadlock skins",
     }
 
@@ -557,7 +603,8 @@ def build_home(pages):
     faq = faq_items(by_slug["faq"])
     front_faq = [x for x in faq if x[2]]
     jsonld = [
-        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Sigil", "url": SITE + "/", "inLanguage": "en"},
+        website_ld(),
+        org_ld(),
         app_ld(),
         faq_ld(front_faq, SITE + "/#faq"),
     ]
@@ -679,6 +726,8 @@ def build_page(page, pages):
     by_slug = {p["slug"]: p for p in pages}
     slug = page["slug"]
     jsonld = [breadcrumb_ld(page)]
+    if page["kind"] not in ("article", "howto"):
+        jsonld.append(webpage_ld(page))
     body_md = page["body"]
     if page["kind"] == "faq":
         groups = faq_groups(page)
@@ -703,6 +752,8 @@ def build_page(page, pages):
             "name": page["h1"],
             "description": page["description"],
             "inLanguage": "en",
+            "datePublished": page["published"],
+            "dateModified": page["updated"],
             "step": [{"@type": "HowToStep", "position": i + 1, "text": s} for i, s in enumerate(steps)],
         })
     if page["kind"] == "article":
@@ -711,8 +762,8 @@ def build_page(page, pages):
             "headline": page["h1"],
             "description": page["description"],
             "inLanguage": "en",
-            "datePublished": TODAY,
-            "dateModified": TODAY,
+            "datePublished": page["published"],
+            "dateModified": page["updated"],
             "image": SITE + "/img/gameinfo-fix-v2.webp",
             "author": {"@type": "Organization", "name": "Sigil contributors", "url": GITHUB},
             "mainEntityOfPage": SITE + "/" + slug,
@@ -753,8 +804,8 @@ def build_page(page, pages):
 def build_404(pages):
     """The page a browser gets for an address that does not exist (the Markdown one is 404.md)."""
     page = head("Page not found | Sigil", "There is no page at this address on the Sigil site.",
-                "/404", "/404.md", [])
-    page = page.replace('<link rel="canonical" href="' + SITE + '/404">\n', '<meta name="robots" content="noindex">\n', 1)
+                "/404", "/404.md", [], robots="noindex")
+    page = page.replace('<link rel="canonical" href="' + SITE + '/404">\n', "", 1)
     links = [("/", "Home", "What Sigil is, and the download"),
              ("/#everything", "Every page", "All features and guides, one line each"),
              ("/patches", "Patch diffs", "Every Deadlock update, read from the game files")]
@@ -827,20 +878,36 @@ def build_meta(pages, home_md, page_mds):
     full = [f"# Sigil: the whole site as Markdown\n\nSource: {SITE}/\n", home_md] + page_mds
     (ROOT / "llms-full.txt").write_text("\n\n".join(t.strip() + "\n" for t in full))
 
-    urls = ["/"] + ["/" + p["slug"] for p in pages]
+    urls = [("/", HOME_UPDATED)] + [("/" + p["slug"], p["updated"]) for p in pages]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
+    sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
     sm.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(sm))
 
-    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
+    # Named on purpose: search engines, AI search and assistants, and AI training crawlers are
+    # all welcome. The owner wants the site found and cited.
+    bots = ["Googlebot", "Bingbot", "Applebot", "DuckAssistBot",
+            "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"]
     robots = ["# Every crawler, search and AI alike, may read the whole site.", "User-agent: *", "Allow: /", ""]
     for b in bots:
         robots += [f"User-agent: {b}", "Allow: /", ""]
     robots.append(f"Sitemap: {SITE}/sitemap.xml")
     (ROOT / "robots.txt").write_text("\n".join(robots) + "\n")
+
+    manifest = {
+        "name": "Sigil: free Deadlock mod manager",
+        "short_name": "Sigil",
+        "description": HOME["description"],
+        "start_url": "/",
+        "display": "browser",
+        "background_color": "#161616",
+        "theme_color": "#161616",
+        "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+                  {"src": "/favicon-32.png", "sizes": "32x32", "type": "image/png"}],
+    }
+    (ROOT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 def main():

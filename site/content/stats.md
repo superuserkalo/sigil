@@ -7,6 +7,7 @@ nav: Stats
 line: Rank, heroes, matches and items
 group: Insight
 related: performance, privacy, launch
+updated: 2026-12-11
 ---
 Stats reads your Deadlock matches from deadlock-api, a community service, and shows them in Sigil. Nothing is fetched until you turn Player stats on.
 

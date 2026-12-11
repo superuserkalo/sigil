@@ -8,6 +8,7 @@ line: Report a bug, ask a question, suggest a change
 group: Help
 kind: article
 related: faq, privacy, deadlock-mods-not-working-after-update
+updated: 2026-12-11
 ---
 Sigil is a free fan project built in the open. There is no company and no support desk: the place to reach the project is its GitHub repository.
 

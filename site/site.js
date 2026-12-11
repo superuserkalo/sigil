@@ -39,7 +39,7 @@
       a.setAttribute("data-os", os);
       a.setAttribute("data-os-name", name);
       a.setAttribute("data-os-kind", kind);
-      a.setAttribute("aria-label", "Download Sigil for " + name + " (" + kind + ")");
+      a.setAttribute("aria-label", "Download for " + name + " (Sigil " + kind + ")");
       if (a.hasAttribute("data-href-" + os)) a.textContent = "Download for " + name;
     });
   }

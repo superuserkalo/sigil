@@ -8,8 +8,10 @@ line: FPS configs, crosshair, binds and FOV in your browser
 group: Tools
 related: performance, crosshair, autoexec
 kind: tool
+published: 2026-12-10
+updated: 2026-12-11
 ---
-A Deadlock FPS config, crosshair, binds and FOV. Nothing is uploaded.
+A free Deadlock config generator in your browser: start from a community FPS config, add a crosshair, binds and FOV, and patch your own gameinfo.gi. Nothing is uploaded.
 
 ## How it works
 

@@ -7,6 +7,7 @@ nav: Profiles and packs
 line: Save a setup, switch, share as a code
 group: Mods
 related: installed, crosshair, autoexec
+updated: 2026-12-11
 ---
 A profile is a saved set of switched-on mods. It can also carry autoexec lines, a crosshair, mod favourites and the Locker's shuffle settings.
 

@@ -46,6 +46,13 @@
       "continue": true
     },
     {
+      "src": "/patches/hero/([a-z0-9-]+)",
+      "headers": {
+        "Link": "</patches/hero/$1.md>; rel=\"alternate\"; type=\"text/markdown\""
+      },
+      "continue": true
+    },
+    {
       "src": "/patches/feed\\.xml",
       "headers": {
         "Content-Type": "application/atom+xml; charset=utf-8",
@@ -58,7 +65,8 @@
       "headers": {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "public, max-age=300, must-revalidate"
+        "Cache-Control": "public, max-age=300, must-revalidate",
+        "X-Robots-Tag": "noindex"
       },
       "continue": true
     },
@@ -73,7 +81,22 @@
       "src": "/(.*)\\.md",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
-        "Cache-Control": "public, max-age=0, must-revalidate"
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Link": "<https://sigilmods.app/$1>; rel=\"canonical\""
+      },
+      "continue": true
+    },
+    {
+      "src": "/index\\.md",
+      "headers": {
+        "Link": "<https://sigilmods.app/>; rel=\"canonical\""
+      },
+      "continue": true
+    },
+    {
+      "src": "/404\\.md",
+      "headers": {
+        "X-Robots-Tag": "noindex"
       },
       "continue": true
     },
@@ -128,6 +151,34 @@
       }
     },
     {
+      "src": "/patches/hero/([a-z0-9-]+)\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/patches/hero/$1"
+      }
+    },
+    {
+      "src": "/patches/hero/?",
+      "status": 308,
+      "headers": {
+        "Location": "/patches#heroes"
+      }
+    },
+    {
+      "src": "/patches/hero/([a-z0-9-]+)/",
+      "status": 308,
+      "headers": {
+        "Location": "/patches/hero/$1"
+      }
+    },
+    {
+      "src": "/patches/([a-z0-9-]+)/",
+      "status": 308,
+      "headers": {
+        "Location": "/patches/$1"
+      }
+    },
+    {
       "src": "/([a-z0-9-]+)/",
       "status": 308,
       "headers": {
@@ -170,6 +221,18 @@
       "check": true
     },
     {
+      "src": "/patches/hero/([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "dest": "/patches/hero/$1.md",
+      "check": true
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -180,6 +243,11 @@
     {
       "src": "/patches/([a-z0-9-]+)",
       "dest": "/patches/$1.html",
+      "check": true
+    },
+    {
+      "src": "/patches/hero/([a-z0-9-]+)",
+      "dest": "/patches/hero/$1.html",
       "check": true
     },
     {

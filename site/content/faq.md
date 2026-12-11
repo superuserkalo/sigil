@@ -8,6 +8,7 @@ line: Cost, safety, updates, data and more
 group: Help
 kind: faq
 related: privacy, deadlock-mods-not-working-after-update, how-to-install-deadlock-mods
+updated: 2026-12-11
 ---
 # About Sigil
 

@@ -6,9 +6,10 @@ h1: Deadlock crosshair editor and community crosshairs
 nav: Crosshair
 line: Edit at true scale, share and import
 group: Customise
-related: autoexec, profiles, locker
+related: deadlock-config, autoexec, profiles
+updated: 2026-12-11
 ---
-The Crosshair page draws your crosshair at true scale over a game scene while you edit it.
+Sigil's Crosshair page draws your Deadlock crosshair at true scale over a game scene while you edit it.
 
 ![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below.](/img/crosshair-v2.webp)
 

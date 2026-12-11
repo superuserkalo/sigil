@@ -8,8 +8,9 @@ line: gameinfo.gi resets and moved game files
 group: Guides
 kind: article
 related: how-to-install-deadlock-mods, launch, installed
+updated: 2026-12-11
 ---
-Your mods worked yesterday and the game looks stock today: a Deadlock update is the usual cause. There are two different problems, and each has its own fix.
+Your mods worked yesterday and the game looks stock today: a Deadlock update is the usual cause. There are two different problems, and each has its own fix. [Deadlock patch diffs](/patches) lists every game build with its date, so you can check whether one came out.
 
 ## Problem 1: the game no longer loads the addons folder
 

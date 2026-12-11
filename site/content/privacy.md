@@ -7,6 +7,7 @@ nav: Privacy and safety
 line: What it sends, and how it checks mods
 group: Insight
 related: faq, installed, browse
+updated: 2026-12-11
 ---
 Sigil has no account and no third-party analytics. It talks only to the services a feature needs, and anything that would send data about you is off until you agree.
 

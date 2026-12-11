@@ -7,6 +7,7 @@ nav: Launching
 line: Modded or vanilla, with checks first
 group: Play
 related: installed, performance, deadlock-mods-not-working-after-update
+updated: 2026-12-11
 ---
 Sigil has two buttons at the foot of its sidebar, Launch modded and Launch vanilla. Both start Deadlock through Steam.
 

@@ -7,6 +7,7 @@ nav: Browse and search
 line: Find and install mods from GameBanana
 group: Mods
 related: installed, profiles, how-to-install-deadlock-mods
+updated: 2026-12-11
 ---
 Sigil reads GameBanana's Deadlock catalog live. Find a mod, read its page and install it, with no browser and no unzipping.
 

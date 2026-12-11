@@ -7,8 +7,9 @@ nav: Installed mods
 line: On and off, load order and overlaps
 group: Mods
 related: launch, profiles, deadlock-mods-not-working-after-update
+updated: 2026-12-11
 ---
-Installed lists every mod in your game's addons folder, including mods you put there by hand or with another tool.
+Sigil's Installed page lists every mod in your Deadlock addons folder, including mods you put there by hand or with another tool.
 
 ![The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap.](/img/installed-v2.webp)
 

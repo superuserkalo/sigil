@@ -6,7 +6,8 @@ h1: Deadlock autoexec editor and console commands
 nav: Autoexec
 line: autoexec.cfg, commands and launch options
 group: Customise
-related: crosshair, performance, profiles
+related: deadlock-config, crosshair, performance
+updated: 2026-12-11
 ---
 Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file, with a command library so you do not need to remember exact names.
 

@@ -6,7 +6,8 @@ h1: Deadlock performance configs for more FPS
 nav: Performance
 line: Community configs, on and off
 group: Play
-related: launch, autoexec, stats
+related: deadlock-config, launch, autoexec
+updated: 2026-12-11
 ---
 Community configs change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies one for you and takes it off again cleanly.
 

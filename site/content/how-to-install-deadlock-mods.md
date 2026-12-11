@@ -8,6 +8,7 @@ line: The addons folder, VPK names and gameinfo.gi
 group: Guides
 kind: howto
 related: deadlock-mods-not-working-after-update, browse, installed
+updated: 2026-12-11
 ---
 Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way, then how Sigil does the same. You do not need Sigil to follow it.
 
