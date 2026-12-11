@@ -360,6 +360,10 @@ def head(title, description, path, md_path, jsonld, og_type="website", robots="i
     url = SITE + path
     robots_meta = ("max-image-preview:large" if robots == "index" else robots)
     ld = json.dumps({"@context": "https://schema.org", "@graph": jsonld}, indent=2, ensure_ascii=False)
+    # The data sits inside a <script> element and some of it comes from outside (Valve's post
+    # titles, stored headlines): "</script>" or "<!--" in a string must not end or alter the
+    # element. These escapes are plain JSON, so parsers read the same values.
+    ld = ld.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return f"""<!doctype html>
 <html lang="en">
 <head>
