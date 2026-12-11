@@ -79,38 +79,45 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/crosshair" aria-current="page">Crosshair</a></li></ol></nav>
-    <h1 id="page-title" class="display">Deadlock crosshair editor and community crosshairs</h1>
-    <div class="doc__body">
-<p>The Crosshair page draws your reticle at true scale over a game scene while you edit it, so what you see is what you get in a match.</p>
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#editing">Editing</a></li><li><a href="#getting-it-into-the-game">Getting it into the game</a></li><li><a href="#sharing-and-importing">Sharing and importing</a></li><li><a href="#the-community-library">The community library</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Crosshair</span></li></ol></nav>
+      <h1 id="page-title" class="display">Deadlock crosshair editor and community crosshairs</h1>
+      <div class="doc__body">
+<p>The Crosshair page draws your crosshair at true scale over a game scene while you edit it.</p>
 <figure class="doc__fig"><img class="shot" src="/img/crosshair-v2.webp" width="2080" height="1518" loading="eager" fetchpriority="high" decoding="async" alt="The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below."></figure>
 <h2 id="editing">Editing</h2>
-<p>Set the lines, gap, dot, colour, outline colour and thickness, and the preview updates as you move each slider. Switch the preview between 1080p, 1440p and 4K, zoom in, or pick a plain background. Presets can be saved, renamed and applied, and Pin window keeps the crosshair window above other windows while you compare.</p>
+<p>Set the lines, gap, dot, colour, outline and thickness; the preview follows each slider. Switch the preview between 1080p, 1440p and 4K, zoom in, or use a plain background. Save, rename and apply presets. Pin window keeps the crosshair window above other windows while you compare.</p>
 <h2 id="getting-it-into-the-game">Getting it into the game</h2>
-<p>Apply writes the crosshair&#x27;s console commands into a marked block in <code>autoexec.cfg</code> and keeps a backup of the file first. Remove from autoexec clears that block again. Apply to hero settings writes it into the settings Deadlock keeps itself, and Import from game reads the crosshair already there. Copy commands puts the console lines on your clipboard if you would rather paste them yourself.</p>
+<ul><li><strong>Apply</strong> writes the crosshair&#x27;s console commands into a marked block in <code>autoexec.cfg</code>, after backing the file up. <strong>Remove from autoexec</strong> clears that block.</li><li><strong>Apply to hero settings</strong> writes it into the settings Deadlock keeps itself. <strong>Import from game</strong> reads the crosshair already there.</li><li><strong>Copy commands</strong> puts the console lines on your clipboard to paste yourself.</li></ul>
 <h2 id="sharing-and-importing">Sharing and importing</h2>
-<p>Copy code gives you a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config, so a crosshair a friend posted in chat is one paste away.</p>
+<p>Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config.</p>
 <h2 id="the-community-library">The community library</h2>
-<p>Community, beside Presets under the stage, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest, with how often each was applied. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it disappears from your list at once.</p>
+<p>Community, beside Presets, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it leaves your list at once.</p>
 <figure class="doc__fig"><img class="shot" src="/img/publish-v2.webp" width="2080" height="1079" loading="lazy" decoding="async" alt="The Publish to the library dialog with a name field and a short note on what becomes public."></figure>
-<p>To share your own, load one of your saved presets and press the upload button beside Rename and Delete. Its name and settings become public for everyone using Sigil. Names are 2 to 32 characters and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; without one, your presets still work.</p>
-<p>A profile can include a crosshair, so switching profiles can switch your reticle too.</p>
+<p>To publish your own, load a saved preset and press the upload button beside Rename and Delete. Its name and settings become public to everyone using Sigil. Names are 2 to 32 characters, and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; your presets work without one.</p>
+<p>A profile can include a crosshair, so switching profiles can switch it too.</p>
     </div>
-    <section class="getit" aria-labelledby="get-sigil">
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="crosshair" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/autoexec">Autoexec</a><span>autoexec.cfg, commands and launch options</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/locker">Locker</a><span>Skins per hero, equip and shuffle</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/autoexec">Autoexec</a><span>autoexec.cfg, commands and launch options</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/locker">Locker</a><span>Skins per hero, equip and shuffle</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">

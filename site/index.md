@@ -66,11 +66,15 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 ### Tools
 
 - [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
+- [Patch diffs](https://sigilmods.app/patches): Every Deadlock update, read from the game files
 
 ### Guides
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
+
+### Help
+
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
 
@@ -106,10 +110,6 @@ Sigil puts mod files in the game's addons folder, the same place a manual instal
 
 From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.
 
-### My mods stopped working after a Deadlock update. What now?
-
-A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
-
 ### Does it work on Linux, Mac or Steam Deck?
 
 There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
@@ -117,6 +117,10 @@ There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and
 ### Why does Windows warn me when I run the installer?
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+
+### My mods stopped working after a Deadlock update. What now?
+
+A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
 
 ### What does Sigil send over the internet?
 

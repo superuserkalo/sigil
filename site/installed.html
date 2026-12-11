@@ -79,39 +79,47 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/installed" aria-current="page">Installed mods</a></li></ol></nav>
-    <h1 id="page-title" class="display">Manage installed Deadlock mods, load order and conflicts</h1>
-    <div class="doc__body">
-<p>Installed is the list of every mod in your game&#x27;s addons folder, including mods you put there by hand or with another tool.</p>
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#on-off-and-load-order">On, off and load order</a></li><li><a href="#overlaps">Overlaps</a></li><li><a href="#while-the-game-is-running">While the game is running</a></li><li><a href="#after-a-game-update">After a game update</a></li><li><a href="#updates-backups-and-the-trash">Updates, backups and the trash</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Installed mods</span></li></ol></nav>
+      <h1 id="page-title" class="display">Manage installed Deadlock mods, load order and conflicts</h1>
+      <div class="doc__body">
+<p>Installed lists every mod in your game&#x27;s addons folder, including mods you put there by hand or with another tool.</p>
 <figure class="doc__fig"><img class="shot" src="/img/installed-v2.webp" width="2080" height="1244" loading="eager" fetchpriority="high" decoding="async" alt="The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap."></figure>
 <h2 id="on-off-and-load-order">On, off and load order</h2>
-<p>Switch a mod on or off from its card. Search by name, author or slot, filter by on or off, source, hero, category or tag, and choose cards, small cards or a list. Select several mods to switch them together, delete them or tag them.</p>
-<p>Deadlock loads mods from numbered files, and a lower number wins when two mods replace the same file. Drag a card to reorder, or use Load first, earlier and later from its menu. Sigil checks the whole move and puts everything back if a rename fails. The game reads at most 99 mods per folder; Sigil adds extra folders for slots 100 to 990 and mounts them for you.</p>
+<p>Switch a mod on or off from its card, or select several to switch, tag or delete them together. Search by name, author or slot; filter by state, source, hero, category or tag; view as cards, small cards or a list.</p>
+<p>Deadlock loads mods from numbered files, and the lower number wins when two mods replace the same file. Drag a card to reorder it, or use Load first, earlier and later from its menu. If a rename fails, Sigil puts everything back.</p>
+<p>The game reads at most 99 mods per folder. Sigil adds folders for slots 100 to 990 and mounts them for you.</p>
 <h2 id="overlaps">Overlaps</h2>
-<p>Overlap shows every pair of mods that touch the same files and which one wins. Swap two slots, turn one off, or ignore a pair you are happy with. Cards carry a quiet mark when they share files with another mod, and the sidebar counts the overlaps.</p>
+<p>Overlap lists every pair of mods that touch the same files and says which one wins. Swap the two slots, turn one off, or ignore a pair you are happy with. Cards that share files carry a mark, and the sidebar shows the count.</p>
 <h2 id="while-the-game-is-running">While the game is running</h2>
-<p>Deadlock holds its mod files open while it runs. Turning a mod off or deleting it then asks whether to do it when Deadlock closes. Waiting changes show a clock mark, and they run in order once the game exits. Turning a mod on never waits: it loads on the next start.</p>
+<p>Deadlock holds its mod files open while it runs. Turn a mod off or delete it then, and Sigil asks whether to do it when the game closes. Waiting changes show a clock mark and run in order once Deadlock exits. Turning a mod on never waits: it loads on the next start.</p>
 <figure class="doc__fig"><img class="shot" src="/img/pending-v2.webp" width="1352" height="658" loading="lazy" decoding="async" alt="A dialog asking to delete a mod when Deadlock closes, because the game has the files open."></figure>
 <h2 id="after-a-game-update">After a game update</h2>
-<p>Updates move and change game files, and mods made for an older build can stop working without an error. The compatibility review lists mods that ship paths the game moved or removed, stale hero models or game data, and offers Repair per mod, Fix all and Revert. You can also turn off every mod with outdated data in one step.</p>
+<p>Updates move and change game files, and a mod made for an older build can stop working without an error. The compatibility review lists mods that ship paths the game moved or removed, stale hero models or outdated game data. It offers Repair per mod, Fix all and Revert, and can turn off every mod with outdated data in one step.</p>
 <h2 id="updates-backups-and-the-trash">Updates, backups and the trash</h2>
-<p>Installed checks for newer files when you open it and shows an update chip on each mod that has one. Update all can take every mod, only enabled ones or only disabled ones. The copy an update replaces is kept under Backups, and deleted mods go to Sigil&#x27;s trash with Undo.</p>
+<ul><li><strong>Updates</strong>: Installed checks for newer files when you open it and marks each mod that has one. Update all can take every mod, only enabled ones or only disabled ones.</li><li><strong>Backups</strong>: the copy an update replaces is kept under Backups.</li><li><strong>Trash</strong>: deleted mods go to Sigil&#x27;s trash, with Undo.</li></ul>
     </div>
-    <section class="getit" aria-labelledby="get-sigil">
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="installed" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/launch">Launching</a><span>Modded or vanilla, with checks first</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/launch">Launching</a><span>Modded or vanilla, with checks first</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">

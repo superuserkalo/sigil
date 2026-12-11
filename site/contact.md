@@ -2,17 +2,21 @@
 
 > How to report a bug in Sigil, ask a question or suggest a change, and what to include so it can be fixed.
 
-Sigil is a free fan project built in the open. There is no company behind it and no support desk, so the place to reach the project is its GitHub repository.
+Sigil is a free fan project built in the open. There is no company and no support desk: the place to reach the project is its GitHub repository.
 
 ## Report a bug
 
-Open an issue at [github.com/superuserkalo/sigil/issues](https://github.com/superuserkalo/sigil/issues). It helps to say which Sigil version you run (Settings shows it), what you did, what you expected and what happened. If a mod is involved, add its GameBanana link.
+Open an issue at [github.com/superuserkalo/sigil/issues](https://github.com/superuserkalo/sigil/issues) and say:
 
-Inside the app, Settings has a "Send diagnostics" action. It sends a scrubbed report only when you press it, and never on its own.
+- which Sigil version you run (Settings shows it),
+- what you did, what you expected and what happened,
+- the GameBanana link, if a mod is involved.
+
+Inside the app, Settings has a "Send diagnostics" action. It sends a scrubbed report only when you press it, never on its own.
 
 ## Ask a question or suggest a change
 
-Questions and ideas go to the same issues page. Check the [questions and answers](https://sigilmods.app/faq) first: it covers cost, safety, updates, the Windows warning and uninstalling.
+Questions and ideas go to the same issues page. Check the [questions and answers](https://sigilmods.app/faq) first: they cover cost, safety, updates, the Windows warning and uninstalling.
 
 ## Security problems
 

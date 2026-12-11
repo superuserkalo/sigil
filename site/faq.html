@@ -80,18 +80,18 @@
         },
         {
           "@type": "Question",
-          "name": "My mods stopped working after a Deadlock update. What now?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide Deadlock mods not working after an update explains both cases."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Does it work on Linux, Mac or Steam Deck?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC."
           }
         },
         {
@@ -104,18 +104,10 @@
         },
         {
           "@type": "Question",
-          "name": "What does Sigil send over the internet?",
+          "name": "My mods stopped working after a Deadlock update. What now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The privacy page lists every host."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need an account?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC."
+            "text": "A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide Deadlock mods not working after an update explains both cases."
           }
         },
         {
@@ -148,6 +140,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Open Windows Settings, then Apps, then Installed apps, and uninstall Sigil. Your mods stay in the game's addons folder and Sigil's settings folder is left in place. If you used Launch vanilla, start Sigil once with the game closed first: it puts the mods it set aside back where the game expects them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Sigil send over the internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The privacy page lists every host."
           }
         },
         {
@@ -189,26 +189,31 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/faq" aria-current="page">Questions and answers</a></li></ol></nav>
-    <h1 id="page-title" class="display">Sigil questions and answers</h1>
-    <div class="doc__body">
-<div class="faq__list faq__list--page" id="questions"><details class="qa"><summary><h2>Is Sigil free?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.</p></details><details class="qa"><summary><h2>Is it safe? Can mods get me banned?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Sigil puts mod files in the game&#x27;s addons folder, the same place a manual install does, and edits gameinfo.gi so the game reads that folder, keeping a backup first. It cannot speak for how Valve treats mods. Launch vanilla starts the game with your mods set aside.</p></details><details class="qa"><summary><h2>Where do the mods come from?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.</p></details><details class="qa"><summary><h2>My mods stopped working after a Deadlock update. What now?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide <a href="/deadlock-mods-not-working-after-update">Deadlock mods not working after an update</a> explains both cases.</p></details><details class="qa"><summary><h2>Does it work on Linux, Mac or Steam Deck?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.</p></details><details class="qa"><summary><h2>Why does Windows warn me when I run the installer?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>The installer is not code signed yet, so Windows may show &quot;Windows protected your PC&quot;. Choose More info, then Run anyway.</p></details><details class="qa"><summary><h2>What does Sigil send over the internet?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The <a href="/privacy">privacy page</a> lists every host.</p></details><details class="qa"><summary><h2>Do I need an account?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC.</p></details><details class="qa"><summary><h2>Can I use it with mods I installed by hand or with another manager?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Installed lists every mod in the game&#x27;s addons folder, however it got there, and the gameinfo.gi fix keeps search paths another tool added. Installed, More, Analyze the addons folder shows leftovers, doubled slots and files it cannot match to a mod.</p></details><details class="qa"><summary><h2>Where are my mods, settings and backups?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Mods live in the game&#x27;s own folder, game/citadel/addons, plus sigil-addons2 to sigil-addons10 next to it once you have more than 99. Sigil&#x27;s settings, backups, trash and the mods Launch vanilla set aside are in %APPDATA%\Sigil.</p></details><details class="qa"><summary><h2>How does Sigil update itself?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>If you allow update checks, Sigil looks at its GitHub releases and shows a banner when a new version is out. Install downloads it and Restart to update puts it in place. If the new version fails to start, Sigil goes back to the one that worked.</p></details><details class="qa"><summary><h2>How do I uninstall it?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Open Windows Settings, then Apps, then Installed apps, and uninstall Sigil. Your mods stay in the game&#x27;s addons folder and Sigil&#x27;s settings folder is left in place. If you used Launch vanilla, start Sigil once with the game closed first: it puts the mods it set aside back where the game expects them.</p></details><details class="qa"><summary><h2>Where do I report a bug?</h2><span class="qa__mark" aria-hidden="true"></span></summary><p>Every error message in Sigil has Send feedback, which shows the scrubbed details and can send them with a reference code or open a GitHub issue. You can also open an issue on <a href="https://github.com/superuserkalo/sigil/issues">GitHub</a> directly.</p></details></div>
-    </div>
-    <section class="getit" aria-labelledby="get-sigil">
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#about-sigil">About Sigil</a></li><li><a href="#installing-and-updating">Installing and updating</a></li><li><a href="#privacy-and-support">Privacy and support</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Questions and answers</span></li></ol></nav>
+      <h1 id="page-title" class="display">Sigil questions and answers</h1>
+      <div class="faq__list faq__list--page" id="questions"><section class="faq__group" aria-labelledby="about-sigil"><h2 id="about-sigil">About Sigil</h2><details class="qa"><summary><h3>Is Sigil free?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.</p></details><details class="qa"><summary><h3>Is it safe? Can mods get me banned?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Sigil puts mod files in the game&#x27;s addons folder, the same place a manual install does, and edits gameinfo.gi so the game reads that folder, keeping a backup first. It cannot speak for how Valve treats mods. Launch vanilla starts the game with your mods set aside.</p></details><details class="qa"><summary><h3>Where do the mods come from?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.</p></details><details class="qa"><summary><h3>Does it work on Linux, Mac or Steam Deck?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.</p></details><details class="qa"><summary><h3>Do I need an account?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC.</p></details></section><section class="faq__group" aria-labelledby="installing-and-updating"><h2 id="installing-and-updating">Installing and updating</h2><details class="qa"><summary><h3>Why does Windows warn me when I run the installer?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>The installer is not code signed yet, so Windows may show &quot;Windows protected your PC&quot;. Choose More info, then Run anyway.</p></details><details class="qa"><summary><h3>My mods stopped working after a Deadlock update. What now?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide <a href="/deadlock-mods-not-working-after-update">Deadlock mods not working after an update</a> explains both cases.</p></details><details class="qa"><summary><h3>Can I use it with mods I installed by hand or with another manager?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Yes. Installed lists every mod in the game&#x27;s addons folder, however it got there, and the gameinfo.gi fix keeps search paths another tool added. Installed, More, Analyze the addons folder shows leftovers, doubled slots and files it cannot match to a mod.</p></details><details class="qa"><summary><h3>Where are my mods, settings and backups?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Mods live in the game&#x27;s own folder, game/citadel/addons, plus sigil-addons2 to sigil-addons10 next to it once you have more than 99. Sigil&#x27;s settings, backups, trash and the mods Launch vanilla set aside are in %APPDATA%\Sigil.</p></details><details class="qa"><summary><h3>How does Sigil update itself?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>If you allow update checks, Sigil looks at its GitHub releases and shows a banner when a new version is out. Install downloads it and Restart to update puts it in place. If the new version fails to start, Sigil goes back to the one that worked.</p></details><details class="qa"><summary><h3>How do I uninstall it?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Open Windows Settings, then Apps, then Installed apps, and uninstall Sigil. Your mods stay in the game&#x27;s addons folder and Sigil&#x27;s settings folder is left in place. If you used Launch vanilla, start Sigil once with the game closed first: it puts the mods it set aside back where the game expects them.</p></details></section><section class="faq__group" aria-labelledby="privacy-and-support"><h2 id="privacy-and-support">Privacy and support</h2><details class="qa"><summary><h3>What does Sigil send over the internet?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The <a href="/privacy">privacy page</a> lists every host.</p></details><details class="qa"><summary><h3>Where do I report a bug?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Every error message in Sigil has Send feedback, which shows the scrubbed details and can send them with a reference code or open a GitHub issue. You can also open an issue on <a href="https://github.com/superuserkalo/sigil/issues">GitHub</a> directly.</p></details></section></div>
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="faq" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/privacy">Privacy and safety</a><span>What it sends, and how it checks mods</span></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a><span>The addons folder, VPK names and gameinfo.gi</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/privacy">Privacy and safety</a><span>What it sends, and how it checks mods</span></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a><span>The addons folder, VPK names and gameinfo.gi</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">

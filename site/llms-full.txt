@@ -71,11 +71,15 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 ### Tools
 
 - [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
+- [Patch diffs](https://sigilmods.app/patches): Every Deadlock update, read from the game files
 
 ### Guides
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
+
+### Help
+
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
 
@@ -111,10 +115,6 @@ Sigil puts mod files in the game's addons folder, the same place a manual instal
 
 From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.
 
-### My mods stopped working after a Deadlock update. What now?
-
-A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
-
 ### Does it work on Linux, Mac or Steam Deck?
 
 There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
@@ -122,6 +122,10 @@ There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and
 ### Why does Windows warn me when I run the installer?
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+
+### My mods stopped working after a Deadlock update. What now?
+
+A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
 
 ### What does Sigil send over the internet?
 
@@ -145,33 +149,42 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Browse GameBanana's Deadlock mods inside Sigil, search on your own PC with typo tolerance, and install into a free slot with the mod switched off.
 
-Sigil reads GameBanana's Deadlock catalog live, so you can find a mod, read its page and install it without a browser or an unzip step.
+Sigil reads GameBanana's Deadlock catalog live. Find a mod, read its page and install it, with no browser and no unzipping.
 
 ![Sigil's Browse page: a featured skin in the banner, the top ten this week below it and the start of the Rising row.](https://sigilmods.app/img/browse-v2.webp)
 
 ## Finding a mod
 
-The landing page opens on a featured banner, then rows of mods: the top ten this week, new this week, what is trending in a category, rising mods and a Browse by hero rail. Tabs split mods, sounds and work in progress. On the left you can pick a category, a subcategory or a hero; a hero pick also finds that hero's sounds and HUD work.
+Browse opens on a featured mod, then rows: the top ten this week, new this week, trending by category, rising mods and a Browse by hero rail.
 
-Filters cover NSFW content, outdated mods, whether a mod is already installed and featured mods. Sort by newest, recently updated, most liked, most viewed, most downloaded or name, and limit results to a date window. Active filters show as chips you can remove one at a time. Favorites are saved on your PC, and mods or creators you hide stay out of the way until you bring them back.
+- **Tabs** split mods, sounds and work in progress.
+- **Category, subcategory or hero** on the left. Picking a hero also finds that hero's sounds and HUD work.
+- **Filters** for NSFW content, outdated mods, mods you already have and featured mods.
+- **Sort** by newest, recently updated, most liked, most viewed, most downloaded or name, within a date window.
+
+Favorites are saved on your PC. Mods and creators you hide stay hidden until you bring them back.
 
 ## Search that runs on your PC
 
-Sigil downloads a public index of the catalog and matches your search on your own computer. It forgives typos, copes with words written together or apart and knows what many mods are based on, so typing a game or series name finds skins whose title never mentions it. A search in the Mods tab is matched on your PC and is not sent anywhere. Sounds and work-in-progress mods are not in the index yet, so a search there, or before the index has downloaded, goes to GameBanana as it always did.
+Sigil downloads a public index of the catalog and matches what you type on your own computer. A search in the Mods tab is not sent anywhere.
+
+It forgives typos, handles words written together or apart, and knows what many mods are based on: a game or series name finds skins whose title never mentions it.
 
 ![A search for "chainsaw man" finding the skin "Asa Mitaka over Paige", whose title does not name the series.](https://sigilmods.app/img/search-v2.webp)
 
-You can also paste a GameBanana link or id into the search to open that mod, or paste several links at once to queue them.
+Sounds and work-in-progress mods are not in the index yet. A search there, or before the index has downloaded, goes to GameBanana.
+
+Paste a GameBanana link or id into the search to open that mod, or several links to queue them.
 
 ## Installing
 
 1. Press Install on a card, or open the mod and choose a file.
-2. Sigil downloads the archive, lists the mod files inside and checks what it is about to write. If the mod contains programs or scripts, the review says so before anything is installed.
-3. Choose the file or variant you want and confirm. Sigil puts it in the first free slot.
+2. Sigil downloads the archive and lists the files it is about to write. If the mod contains programs or scripts, the review says so first.
+3. Choose the file or variant and confirm. Sigil puts it in the first free slot.
 
-New installs land switched off by default, so nothing changes in your game until you turn the mod on in Installed. You can change that in Settings, Mods. A mod you already have shows Update or Replace instead, and an update keeps its slot and your on or off choice.
+New installs land switched off, so nothing changes in your game until you turn the mod on in Installed. Settings, Mods changes that default. For a mod you already have, the button reads Update or Replace, and an update keeps its slot and its on or off state.
 
-Mods on GameBanana belong to their creators. Opening a mod shows its pictures, description, files, changelog and a link to the creator's page.
+A mod's page shows its pictures, description, files and changelog, with a link to its creator. Mods on GameBanana belong to their creators.
 
 ## Download Sigil
 
@@ -195,33 +208,37 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > See every Deadlock mod in your addons folder, switch them on and off, set the load order, find mods that replace the same files and check mods after a game update.
 
-Installed is the list of every mod in your game's addons folder, including mods you put there by hand or with another tool.
+Installed lists every mod in your game's addons folder, including mods you put there by hand or with another tool.
 
 ![The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap.](https://sigilmods.app/img/installed-v2.webp)
 
 ## On, off and load order
 
-Switch a mod on or off from its card. Search by name, author or slot, filter by on or off, source, hero, category or tag, and choose cards, small cards or a list. Select several mods to switch them together, delete them or tag them.
+Switch a mod on or off from its card, or select several to switch, tag or delete them together. Search by name, author or slot; filter by state, source, hero, category or tag; view as cards, small cards or a list.
 
-Deadlock loads mods from numbered files, and a lower number wins when two mods replace the same file. Drag a card to reorder, or use Load first, earlier and later from its menu. Sigil checks the whole move and puts everything back if a rename fails. The game reads at most 99 mods per folder; Sigil adds extra folders for slots 100 to 990 and mounts them for you.
+Deadlock loads mods from numbered files, and the lower number wins when two mods replace the same file. Drag a card to reorder it, or use Load first, earlier and later from its menu. If a rename fails, Sigil puts everything back.
+
+The game reads at most 99 mods per folder. Sigil adds folders for slots 100 to 990 and mounts them for you.
 
 ## Overlaps
 
-Overlap shows every pair of mods that touch the same files and which one wins. Swap two slots, turn one off, or ignore a pair you are happy with. Cards carry a quiet mark when they share files with another mod, and the sidebar counts the overlaps.
+Overlap lists every pair of mods that touch the same files and says which one wins. Swap the two slots, turn one off, or ignore a pair you are happy with. Cards that share files carry a mark, and the sidebar shows the count.
 
 ## While the game is running
 
-Deadlock holds its mod files open while it runs. Turning a mod off or deleting it then asks whether to do it when Deadlock closes. Waiting changes show a clock mark, and they run in order once the game exits. Turning a mod on never waits: it loads on the next start.
+Deadlock holds its mod files open while it runs. Turn a mod off or delete it then, and Sigil asks whether to do it when the game closes. Waiting changes show a clock mark and run in order once Deadlock exits. Turning a mod on never waits: it loads on the next start.
 
 ![A dialog asking to delete a mod when Deadlock closes, because the game has the files open.](https://sigilmods.app/img/pending-v2.webp)
 
 ## After a game update
 
-Updates move and change game files, and mods made for an older build can stop working without an error. The compatibility review lists mods that ship paths the game moved or removed, stale hero models or game data, and offers Repair per mod, Fix all and Revert. You can also turn off every mod with outdated data in one step.
+Updates move and change game files, and a mod made for an older build can stop working without an error. The compatibility review lists mods that ship paths the game moved or removed, stale hero models or outdated game data. It offers Repair per mod, Fix all and Revert, and can turn off every mod with outdated data in one step.
 
 ## Updates, backups and the trash
 
-Installed checks for newer files when you open it and shows an update chip on each mod that has one. Update all can take every mod, only enabled ones or only disabled ones. The copy an update replaces is kept under Backups, and deleted mods go to Sigil's trash with Undo.
+- **Updates**: Installed checks for newer files when you open it and marks each mod that has one. Update all can take every mod, only enabled ones or only disabled ones.
+- **Backups**: the copy an update replaces is kept under Backups.
+- **Trash**: deleted mods go to Sigil's trash, with Undo.
 
 ## Download Sigil
 
@@ -245,27 +262,34 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Save a whole Deadlock mod setup as a profile, switch to it in one step, and share it with friends as a code or a file that Sigil imports for them.
 
-A profile is a saved set of switched-on mods. It can also carry autoexec lines, a crosshair, mod favourites and the Locker's shuffle settings. Save what you have now, then switch back to it in one step.
+A profile is a saved set of switched-on mods. It can also carry autoexec lines, a crosshair, mod favourites and the Locker's shuffle settings.
 
 ![The Profiles page: Ranked active and expanded with its mods, crosshair and autoexec lines, beside Casual skins and Vanilla.](https://sigilmods.app/img/profiles-v2.webp)
 
 ## Saving and switching
 
-Save the current setup as a profile and give it a name: one for ranked with only interface mods, one with every skin on, one for trying new things. The titlebar has a quick switch between saved profiles. Profiles can be renamed and updated with what is on now, and Undo after applying a profile puts the earlier setup back.
+Save the current setup under a name: one for ranked with only interface mods, one with every skin on, one for trying things. Switch between profiles from the titlebar. A profile can be renamed or updated with what is on now, and Undo after a switch puts the earlier setup back.
 
-Sigil takes snapshot recovery points before applies, updates and imports, so a change you regret can be rolled back.
+Sigil takes a recovery point before every apply, update and import, so a change you regret can be rolled back.
 
 ## Sharing as a code or a file
 
-Share a profile as a code you can paste in chat, or as a file. When a friend imports it, Sigil looks up each mod and shows what will happen: already installed, to download, needs a different file, or no longer available on GameBanana. Missing mods download through the normal install path, and only the profile's mods are switched on. An import can replace one of your profiles or merge into it.
+Share a profile as a code to paste in chat, or as a file. When a friend imports it, Sigil looks up each mod and shows what will happen to it:
+
+- already installed,
+- to download,
+- needs a different file,
+- no longer on GameBanana.
+
+Missing mods download through the normal install path, and only the profile's mods are switched on. An import can replace one of your profiles or merge into it.
 
 ![Importing a shared profile: each mod marked installed, to download or unavailable, two autoexec lines to include, and Download 3 and import.](https://sigilmods.app/img/profiles-import-v2.webp)
 
-You can also paste many GameBanana links at once into Browse, skip NSFW or duplicate ones, and save the result as a profile. That is the quickest way to turn a list someone posted into a setup you can switch to.
+To turn a list of links someone posted into a profile, paste them all into Browse, skip NSFW or duplicate ones, and save the result.
 
 ## A separate addons folder
 
-A profile can keep its mods in its own addons folder instead of the normal one. Sigil mounts that folder for the profile and leaves your other mods untouched, which is handy for trying a setup without affecting the rest. The game reads at most 99 mods from one folder, so an isolated profile holds up to 99.
+A profile can keep its mods in its own addons folder. Sigil mounts that folder for the profile and leaves your other mods untouched, which suits trying a setup without touching the rest. The game reads at most 99 mods from one folder, so an isolated profile holds up to 99.
 
 ## Download Sigil
 
@@ -289,31 +313,45 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Launch Deadlock modded or vanilla from Sigil. It checks your mods first, fixes gameinfo.gi after updates, and puts mods aside for a vanilla game.
 
-Sigil has two buttons at the foot of the sidebar: Launch modded and Launch vanilla. Both start Deadlock through Steam.
+Sigil has two buttons at the foot of its sidebar, Launch modded and Launch vanilla. Both start Deadlock through Steam.
 
 ![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](https://sigilmods.app/img/launch-v2.webp)
 
 ## Launch modded
 
-Before a modded start, Sigil checks that your enabled mods still have their files, that `gameinfo.gi` still tells the game to load the addons folder, which mods overlap and which mods need a look after a game update. Anything that needs attention appears in a short checklist with a button to fix it, and you can still choose Launch anyway.
+Before a modded start, Sigil checks four things:
+
+- your enabled mods still have their files,
+- `gameinfo.gi` still tells the game to load the addons folder,
+- which mods overlap,
+- which mods need a look after a game update.
+
+Anything that needs attention appears in a checklist with a button to fix it. You can still choose Launch anyway.
 
 Sigil also writes the Steam launch options you saved on the Autoexec page, and can ask about map mods first.
 
 ## Launch vanilla
 
-Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is nothing to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
+Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play a match unmodded.
+
+Your mods come back when Deadlock closes, or the next time Sigil starts if you closed it meanwhile. A file already in the addons folder is kept, never overwritten. If the mods cannot be put back, Sigil says so, offers Try again, and shows a banner on Installed until it works.
 
 ## The gameinfo.gi fix
 
-Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods quietly stop loading. When that happens Sigil shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first and leaves alone the search paths another tool added.
+Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods stop loading without an error.
+
+Sigil then shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first, and leaves search paths another tool added alone.
 
 ![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with Details and Fix.](https://sigilmods.app/img/gameinfo-banner-v2.webp)
 
 ## When the game will not start
 
-While Deadlock runs, Launch modded becomes Stop Deadlock, which closes the game after you confirm. If the game crashes, Sigil reads the crash dump and the console log around it and, when it can, names the mod file that was loading. The last crash, with Turn off for that mod and Show dump, is in Settings, Logs and support. Installed, More, Find a broken mod halves your enabled mods across launches until it finds the one that breaks the game. If the game still fails with every mod off, verify Deadlock's files in Steam, start it once, and let Sigil fix `gameinfo.gi` again.
+- **Stop Deadlock**: while the game runs, Launch modded becomes Stop Deadlock, which closes it after you confirm.
+- **Crashes**: Sigil reads the crash dump and the console log around it and, when it can, names the mod file that was loading. Settings, Logs and support shows the last crash, with Turn off for that mod and Show dump.
+- **Find a broken mod** (Installed, More) halves your enabled mods across launches until it finds the one that breaks the game.
+- **Still failing with every mod off?** Verify Deadlock's files in Steam, start the game once, and let Sigil fix `gameinfo.gi` again.
 
-Launching and restoring on a Windows install is the newest part of Sigil; if something goes wrong, use Send feedback on the error so it can be fixed.
+Launching and restoring on a Windows install is the newest part of Sigil. If something goes wrong, use Send feedback on the error.
 
 ## Download Sigil
 
@@ -337,31 +375,39 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Apply community Deadlock performance configs to gameinfo.gi from Sigil, keep your own overrides, and put the stock values back when you turn a config off.
 
-Many players run community configs that change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies them for you and takes them off again cleanly.
+Community configs change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies one for you and takes it off again cleanly.
 
 ![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](https://sigilmods.app/img/performance-v2.webp)
 
 ## Choosing a config
 
-Configs from GitHub and GameBanana sit in one list, grouped by what they do to the picture, from Light (a small gain, the game looks almost the same) through Balanced and Max FPS to Potato (for low-end PCs, expect the game to look rough). The group comes from the config's own values for draw distance, model detail, textures and colour, and each row says which of them it cuts, lowers or keeps. Apply writes `gameinfo.gi` and the config's video settings, as Deadlock Mod Manager does, and reads the file back. The applied config's page shows what changed as a diff of both files, and Compare shows two configs side by side the same way. Update appears only when a newer file of the applied config is available.
+Configs from GitHub and GameBanana sit in one list, grouped by what they do to the picture:
+
+- **Light**: a small gain; the game looks almost the same.
+- **Balanced** and **Max FPS**: the steps in between.
+- **Potato**: for low-end PCs; expect the game to look rough.
+
+The group comes from the config's own values for draw distance, model detail, textures and colour, and each row says which of them it cuts, lowers or keeps.
+
+Apply writes `gameinfo.gi` and the config's video settings, as Deadlock Mod Manager does, and reads the file back. The applied config's page shows the change as a diff of both files, and Compare shows two configs side by side. Update appears only when a newer file of the applied config exists.
 
 ## Your changes stay yours
 
-Your own edits and the author's optional switches are kept as separate overrides, so a new version of a config does not wipe what you changed. Turning a config off puts the stock values back in both files, and you can restore from a backup as well.
+Your own edits and the author's optional switches are kept as separate overrides, so a new version of a config does not wipe them. Turning a config off puts the stock values back in both files. You can also restore from a backup.
+
+A game update or Steam's file check resets `gameinfo.gi`, and the config with it. Sigil puts the config back when the page opens, when its window comes back and before a launch from Sigil.
 
 ## More sources
 
-You can add presets from a public GitHub repository. Sigil reads the repository at a fixed commit and keeps a copy, so a preset never changes under you, and lets you choose a gameinfo file, a video settings file or both. GameBanana configs are available too, with a file review before anything is written. Hide the built-in presets if you only want your own.
+Add presets from a public GitHub repository: Sigil reads it at a fixed commit and keeps a copy, so a preset never changes under you. Choose a gameinfo file, a video settings file or both. GameBanana configs get a file review before anything is written. You can hide the built-in presets.
 
 ## The convar editor
 
-The editor searches the game's console variables, edits values and keeps a history per config. Video settings can be adopted from the game, forgotten or restored. Settings files that arrive inside a mod are shown in a review with what each would change, and nothing is copied into the game until you apply it. Import and export move a config as a file or as text.
+The editor searches the game's console variables, edits values and keeps a history per config. Video settings can be adopted from the game, forgotten or restored. A settings file that arrives inside a mod is shown in a review with what it would change, and nothing is copied into the game until you apply it. Import and export move a config as a file or as text.
 
 ## Benchmark
 
-Performance, Benchmark is an early feature that runs the same replay section in the game and measures how it draws: average FPS, 1% and 0.1% lows and frame times, compared against vanilla or another run. It has been tested on recorded data so far, not yet with a real game, so treat its results as a preview.
-
-A game update or Steam's file check resets `gameinfo.gi`, which also removes a config's changes. Sigil puts the config back by itself when the page opens, when its window comes back and before a launch from Sigil.
+Benchmark is an early feature. It runs the same replay section in the game and measures average FPS, 1% and 0.1% lows and frame times, against vanilla or another run. It has been tested on recorded data only, not yet with a real game, so treat its results as a preview.
 
 ## Download Sigil
 
@@ -385,34 +431,32 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Sigil's Locker lists every Deadlock hero with the skins and mods you have for them. Equip a skin, keep several and shuffle them on launch.
 
-The Locker is the view of your mods by hero. Each hero shows the skins and other mods you have for them, in load order, so you can see at a glance who is changed and how.
+The Locker shows your mods by hero: the skins and other mods you have for each one, in load order.
 
 ![The Locker grid: a card for General, then one card per hero with the hero's art.](https://sigilmods.app/img/locker-v2.webp)
 
 ## Equip a skin
 
-Open a hero and press Equip on a skin.
+Open a hero and press Equip on a skin. Equip switches that hero's other skins off, so only one model is in play.
 
 ![The Locker as a list: Haze expanded with three skins, Haze Neon equipped and Equip beside the others.](https://sigilmods.app/img/locker-list-v2.webp)
 
-Equip switches that hero's other skins off, so only one model is in play. If you turn on several skins per hero in the Locker's options, Equip adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. The shuffle can be set per hero and per skin, with a Shuffle now button and a pool of skins to draw from.
+To keep several skins per hero, turn that on in the Locker's options. Equip then adds the skin instead of replacing the others, and the hero can shuffle between them each time you launch. Shuffle is set per hero and per skin, with a pool to draw from and a Shuffle now button.
 
-Star the heroes you play most to keep them at the top, switch between a grid and a list, and search by hero name. When you install a second skin for a hero who already has one on, Sigil asks whether to keep both or only the new one.
+Star the heroes you play most to keep them on top, switch between grid and list, and search by hero name. When you install a second skin for a hero who already has one on, Sigil asks whether to keep both or only the new one.
 
 ## More than skins
 
-Each hero page also has sections for weapons and voice, ability sounds, the hero's own game sounds and the game's art. General covers everything that is not tied to one hero: soul containers, spirit urns, patrons, the Hideout, icons, HUD, effects, animations, maps, the announcer and killstreak music.
+Each hero page also has weapons and voice, ability sounds, the hero's own game sounds and the game's art. General holds everything not tied to one hero: soul containers, spirit urns, patrons, the Hideout, icons, HUD, effects, animations, maps, the announcer and killstreak music.
 
-Other Locker tools:
-
-- **In-game card** puts your own image on a hero's card art, built as a normal mod that arrives switched off.
-- **Game sounds** plays the game's own sound events and can replace one with your audio, also built as a mod.
+- **In-game card** puts your own image on a hero's card art. It is built as a normal mod and arrives switched off.
+- **Game sounds** plays the game's sound events and can replace one with your audio, also as a mod.
 - **Game art** previews the game's textures and can replace a hero or ability icon.
-- **Cursors** imports a cursor pack from a folder or archive, applies it and puts the stock cursors back.
+- **Cursors** imports a cursor pack from a folder or archive, applies it and can put the stock cursors back.
 
 ## 3D preview
 
-A 3D view of the hero with a mod on, with a before and after split, is in the app as an early feature. It has been checked on stand-ins so far and not yet against a real game install, so treat it as a preview of what is coming.
+A 3D view of a hero with a mod on, with a before and after split, is an early feature. It has been checked on stand-ins only, not against a real game install, so treat it as a preview.
 
 Profiles can keep the Locker's shuffle settings, so a saved setup brings back the same skin rotation.
 
@@ -438,31 +482,33 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Edit your Deadlock crosshair at true scale over a game scene, share it as a code, import a console line and pick crosshairs other players published.
 
-The Crosshair page draws your reticle at true scale over a game scene while you edit it, so what you see is what you get in a match.
+The Crosshair page draws your crosshair at true scale over a game scene while you edit it.
 
 ![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below.](https://sigilmods.app/img/crosshair-v2.webp)
 
 ## Editing
 
-Set the lines, gap, dot, colour, outline colour and thickness, and the preview updates as you move each slider. Switch the preview between 1080p, 1440p and 4K, zoom in, or pick a plain background. Presets can be saved, renamed and applied, and Pin window keeps the crosshair window above other windows while you compare.
+Set the lines, gap, dot, colour, outline and thickness; the preview follows each slider. Switch the preview between 1080p, 1440p and 4K, zoom in, or use a plain background. Save, rename and apply presets. Pin window keeps the crosshair window above other windows while you compare.
 
 ## Getting it into the game
 
-Apply writes the crosshair's console commands into a marked block in `autoexec.cfg` and keeps a backup of the file first. Remove from autoexec clears that block again. Apply to hero settings writes it into the settings Deadlock keeps itself, and Import from game reads the crosshair already there. Copy commands puts the console lines on your clipboard if you would rather paste them yourself.
+- **Apply** writes the crosshair's console commands into a marked block in `autoexec.cfg`, after backing the file up. **Remove from autoexec** clears that block.
+- **Apply to hero settings** writes it into the settings Deadlock keeps itself. **Import from game** reads the crosshair already there.
+- **Copy commands** puts the console lines on your clipboard to paste yourself.
 
 ## Sharing and importing
 
-Copy code gives you a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config, so a crosshair a friend posted in chat is one paste away.
+Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config.
 
 ## The community library
 
-Community, beside Presets under the stage, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest, with how often each was applied. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it disappears from your list at once.
+Community, beside Presets, lists crosshairs other players published and the ones Sigil ships, sorted by Most used or Newest. Pressing one loads it into the editor like a preset; nothing reaches the game until you press Apply. Right-click a crosshair to report it, and it leaves your list at once.
 
 ![The Publish to the library dialog with a name field and a short note on what becomes public.](https://sigilmods.app/img/publish-v2.webp)
 
-To share your own, load one of your saved presets and press the upload button beside Rename and Delete. Its name and settings become public for everyone using Sigil. Names are 2 to 32 characters and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; without one, your presets still work.
+To publish your own, load a saved preset and press the upload button beside Rename and Delete. Its name and settings become public to everyone using Sigil. Names are 2 to 32 characters, and you can publish up to 3 a day. Remove from library takes it down again from the same PC. The library needs a connection; your presets work without one.
 
-A profile can include a crosshair, so switching profiles can switch your reticle too.
+A profile can include a crosshair, so switching profiles can switch it too.
 
 ## Download Sigil
 
@@ -486,31 +532,31 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Edit Deadlock's autoexec.cfg with a searchable command library, keep Sigil's lines apart from yours, and save Steam launch options that apply at launch.
 
-Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file directly, with a command library so you do not have to remember exact names.
+Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file, with a command library so you do not need to remember exact names.
 
 ![The Autoexec page: an fps_max line under Your commands, Steam launch options with what Steam has now, and premade performance commands on the right.](https://sigilmods.app/img/autoexec-v2.webp)
 
 ## Your commands and Sigil's
 
-Your own lines are shown as a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept separate from yours, so editing one never overwrites the other. If the file does not exist yet, saving a command creates it.
+Your lines are a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept apart from yours, so editing one never overwrites the other.
 
-Save keeps a backup of the file first. You can also open the file in your chosen editor from the page if you would rather type it yourself.
+Save backs the file up first, and creates it if it does not exist yet. You can also open the file in your own editor from the page.
 
 ## The command library
 
-The library on the right lists premade commands by category, such as matchmaking, with a search over every console variable the game knows. Each entry says what it does in plain words, and one press adds it to your file. A premade command that replaces another one says so, for example the matchmaking region settings, which all set the same variable.
+The library lists premade commands by category, such as matchmaking, and searches every console variable the game knows. Each entry says what it does, and one press adds it to your file. A premade command that replaces another says so: the matchmaking region settings, for example, all set the same variable.
 
 ## Launch options
 
-Steam launch options are saved separately on the same page. Sigil writes them into Steam right before a modded launch, so they apply without you opening Steam's game properties.
+Steam launch options are saved on the same page. Sigil writes them into Steam right before a modded launch, so you never open Steam's game properties.
 
 ## Profiles and sharing
 
-A profile can carry autoexec lines, so switching to it can also switch commands such as a frame cap or the frame rate display. When you import a profile someone shared, Sigil shows the autoexec lines it would add and lets you leave them out.
+A profile can carry autoexec lines, so switching to it can also switch a frame cap or the frame rate display. When you import a shared profile, Sigil shows the autoexec lines it would add and lets you leave them out.
 
 ## Good to know
 
-The game reads `autoexec.cfg` when it starts, so changes apply from the next launch. Your crosshair from the Crosshair page lands in its own marked block in the same file, and Remove from autoexec there clears only that block.
+The game reads `autoexec.cfg` at start, so changes apply from the next launch. A crosshair applied from the Crosshair page lives in its own marked block in the same file, and Remove from autoexec there clears only that block.
 
 ## Download Sigil
 
@@ -534,19 +580,22 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Read your Deadlock rank, win rate, hero records, match details and item stats in Sigil, from deadlock-api, after you turn player stats on.
 
-Stats reads your Deadlock matches from deadlock-api, a community service, and shows them inside Sigil.
+Stats reads your Deadlock matches from deadlock-api, a community service, and shows them in Sigil. Nothing is fetched until you turn Player stats on.
 
 ![The Stats overview for a sample player: rank, win rate, KDA and souls a minute against the last 20 matches, recent form, recent matches and heroes.](https://sigilmods.app/img/stats-v2.webp)
 
 ## Getting started
 
-Open the player panel on Stats and paste your Steam profile link, SteamID or Deadlock account id, or pick a Steam account Sigil found on your PC. Player stats must be on in Settings, Privacy, because the reads go to deadlock-api with that account id. You can add tracked players by hand and switch the primary account between them.
+1. Turn on Player stats in Settings, Privacy. The reads go to deadlock-api with the account id you choose and nothing else about you.
+2. Open the player panel on Stats and paste your Steam profile link, SteamID or Deadlock account id, or pick a Steam account Sigil found on your PC.
+
+You can track other players by hand and switch the primary account between them.
 
 ## What you can see
 
-- **Overview**: rank, win rate, recent matches and heroes, plus a short list of what stands out over your last 20 matches, such as a hero that is costing you or one that carries you.
+- **Overview**: rank, win rate, recent matches and heroes, and what stands out over your last 20 matches, such as a hero that is costing you or one that carries you.
 - **Heroes**: your record on each hero.
-- **Matches**: the recent list, with Street Brawl and abandoned games marked. Street Brawl games never count as ranked or towards win rate.
+- **Matches**: the recent list, with Street Brawl and abandoned games marked. Street Brawl never counts as ranked or towards win rate.
 - **Match detail**: both teams, builds, souls over time, damage and healing, and who abandoned.
 - **Items** and **Item meta**: your item win rates and buy times, and everyone's best items.
 - **Party**: how the lineups a party can queue have done, from pair and trio records.
@@ -555,15 +604,15 @@ Open the player panel on Stats and paste your Steam profile link, SteamID or Dea
 
 ![A match's Build tab: one player's souls through the match with item purchases marked, where the souls came from, and when each item was bought.](https://sigilmods.app/img/stats-match-v2.webp)
 
-Filters scope every section to ranked or all matches and to a season or date range. Statlocker links open in your browser.
+Filters scope every section to ranked or all matches, and to a season or date range. Statlocker links open in your browser.
 
 ## Live match
 
-While Deadlock runs, Stats, Live match can read the game's console log to show the queue, when a match is found and the match clock. An optional live bridge adds both teams' numbers through a small HUD mod. This part has only been checked on recorded data so far, so treat it as an early feature.
+While Deadlock runs, Live match can read the game's console log to show the queue, when a match is found and the match clock. An optional live bridge adds both teams' numbers through a small HUD mod. This part has been checked on recorded data only, so treat it as an early feature.
 
 ## Privacy
 
-Nothing is fetched until you turn Player stats on, and the reads carry only the account id you chose. Settings, Privacy lists every host Sigil talks to.
+Settings, Privacy lists every host Sigil talks to. The [privacy page](https://sigilmods.app/privacy) covers what each switch sends.
 
 ## Download Sigil
 
@@ -676,29 +725,42 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > What Sigil sends and when, the switches that keep it off until you agree, and how it checks mods for programs and scripts before they run.
 
-Sigil has no account and no third-party analytics. It talks only to the services a feature needs, and everything that would send data about you is off until you agree.
+Sigil has no account and no third-party analytics. It talks only to the services a feature needs, and anything that would send data about you is off until you agree.
 
 ![Settings, Privacy: one switch per kind of data, with What Sigil sends, What Sigil shared and Delete my data.](https://sigilmods.app/img/privacy-v2.webp)
 
 ## What Sigil talks to
 
-- GameBanana, for browsing, mod pages, files and updates.
-- GitHub, for Sigil updates, performance configs and the contributor list.
-- Steam, for the official Deadlock patch notes and Valve's relay list.
-- deadlock-api, for Stats when Player stats is on, match data sharing you turn on, and crosshair values.
-- Sigil's own service, for the community crosshair library, the search index and the opt-ins below.
+- **GameBanana**: browsing, mod pages, files and updates.
+- **GitHub**: Sigil updates, performance configs and the contributor list.
+- **Steam**: the official Deadlock patch notes and Valve's relay list.
+- **deadlock-api**: Stats when Player stats is on, match data sharing you turn on, and crosshair values.
+- **Sigil's own service**: the community crosshair library, the search index and the opt-ins below.
 
 Offline mode in Settings, Network stops Sigil's own catalog, download and service requests.
 
 ## Switches, all off until you agree
 
-Settings, Privacy has one switch per kind: match data sharing, player stats, usage events, crash reports and unknown-mod lookup. Usage events carry no mod names, search text or file names. Crash reports and diagnostics have your user name, paths, keys, emails and Steam ids removed on your PC before sending, and diagnostics are only sent when you press Send after a preview.
+Settings, Privacy has one switch per kind of data: match data sharing, player stats, usage events, crash reports and unknown-mod lookup.
 
-Help build Sigil is asked once during setup with Share and Not now. With Share, Sigil sends which GameBanana mods you install or turn on, your Browse filters and short search text, your most played heroes and rank tier, benchmark frame rates with your GPU and CPU model, and which pages you use. It never sends your Steam id, files or paths, local mods, keys or IP address. What Sigil shared lists the last records sent, and Delete my data removes them. The [privacy notes](https://github.com/superuserkalo/sigil/blob/main/docs/privacy.md) list every field.
+- **Usage events** carry no mod names, search text or file names.
+- **Crash reports and diagnostics** have your user name, paths, keys, emails and Steam ids removed on your PC before sending. Diagnostics go only when you press Send after a preview.
+
+### Help build Sigil
+
+Setup asks once, with Share and Not now. With Share, Sigil sends:
+
+- which GameBanana mods you install or turn on,
+- your Browse filters and short search text,
+- your most played heroes and rank tier,
+- benchmark frame rates with your GPU and CPU model,
+- which pages you use.
+
+It never sends your Steam id, files or paths, local mods, keys or IP address. What Sigil shared lists the last records sent, and Delete my data removes them. The [privacy notes](https://github.com/superuserkalo/sigil/blob/main/docs/privacy.md) list every field.
 
 ## Mod safety
 
-Before an install, Sigil lists the files in the archive and checks what it is about to write. A mod that contains programs, loose scripts or script code that reaches the network is flagged. Such a mod waits switched off until you review it, and Installed, More, Mod safety lists every flagged mod with its reasons and files. Sigil never switches off a mod you approved without asking.
+Before an install, Sigil lists the files in the archive and checks what it is about to write. A mod that contains programs, loose scripts or script code that reaches the network is flagged, and waits switched off until you review it. Installed, More, Mod safety lists every flagged mod with its reasons and files. Sigil never switches off a mod you approved without asking.
 
 ![A mod safety note: 3 of 214 files are worth a look, including a program and a script that reaches the network.](https://sigilmods.app/img/safety-v2.webp)
 
@@ -706,7 +768,7 @@ Deadlock never runs a program shipped inside a mod, so a mod has no reason to in
 
 ## This website
 
-sigilmods.app sets no cookies. It counts page views with Vercel Web Analytics, which keeps no visitor id. When you press a Download button, Sigil's own service adds one to a counter for that day, your system (Windows or Linux), which button it was, the page and your country. It stores no address and nothing that identifies you.
+sigilmods.app sets no cookies. It counts page views with Vercel Web Analytics, which keeps no visitor id. When you press a Download button, Sigil's own service adds one to a counter for that day, your system (Windows or Linux), which button it was, the page and your country. It stores no address and nothing that identifies you. The heroes you pick under My heroes on the patch pages stay in your browser and are sent nowhere.
 
 ## Download Sigil
 
@@ -730,13 +792,13 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Install Deadlock mods by hand: the addons folder, pakNN_dir.vpk names, the gameinfo.gi line that makes the game load them, and the one-click way with Sigil.
 
-Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way step by step, then how Sigil does the same for you. You do not need Sigil to follow it.
+Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way, then how Sigil does the same. You do not need Sigil to follow it.
 
 ## Before you start
 
-Find Deadlock's install folder. In Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the `game/citadel` folder there. The game's internal name is `citadel`.
+Find Deadlock's install folder: in Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the `game/citadel` folder there (`citadel` is the game's internal name).
 
-A mod you download from GameBanana usually comes as an archive with one or more `.vpk` files inside. Those are what the game reads.
+A mod from GameBanana usually comes as an archive with one or more `.vpk` files inside. Those are what the game reads.
 
 ## Install a mod by hand
 
@@ -769,11 +831,14 @@ SearchPaths
 
 ## The same thing with Sigil
 
-Sigil does each of these steps for you. The first time it starts, it finds the game and offers to add the `gameinfo.gi` line, keeping a backup of the file first. In Browse, Install downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot with the right name. It switches mods on and off by renaming, changes the load order when you drag a card, and adds extra folders when you go past 99 mods.
+Sigil does each of these steps for you:
+
+- **First start**: it finds the game and offers to add the `gameinfo.gi` line, backing the file up first.
+- **Install** in Browse downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot under the right name.
+- **On and off** is a switch (Sigil renames the file), **load order** is dragging a card, and extra folders appear when you go past 99 mods.
+- **After an update** resets `gameinfo.gi`, a banner offers to fix it again.
 
 ![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](https://sigilmods.app/img/installed-v2.webp)
-
-When an update resets `gameinfo.gi`, a banner offers to fix it again.
 
 ## Download Sigil
 
@@ -797,13 +862,13 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Why Deadlock mods stop loading after a game update or a Steam file check, how to fix gameinfo.gi by hand, and what to do when a mod's files moved.
 
-If your mods worked yesterday and the game looks stock today, a Deadlock update is the usual cause. There are two different problems, and they need different fixes.
+Your mods worked yesterday and the game looks stock today: a Deadlock update is the usual cause. There are two different problems, and each has its own fix.
 
 ## Problem 1: the game no longer loads the addons folder
 
-Deadlock only reads mods when `game/citadel/gameinfo.gi` lists `citadel/addons` in its `SearchPaths`, above `Game citadel`. Valve's own copy of the file does not have that line. Every game update, and every time you use Steam's "Verify integrity of game files", the file is put back to Valve's version. Your mods are still on disk, but the game skips all of them, with no error.
+This is the common one, and it turns off every mod at once.
 
-This is the most common cause, and it affects every mod at once.
+Deadlock only reads mods when `game/citadel/gameinfo.gi` lists `citadel/addons` in its `SearchPaths`, above `Game citadel`. Valve's own copy of the file does not have that line, and every game update and every Steam "Verify integrity of game files" puts Valve's copy back. Your mods are still on disk, but the game skips all of them, with no error.
 
 ### Fix it by hand
 
@@ -812,30 +877,35 @@ This is the most common cause, and it affects every mod at once.
 3. In the `SearchPaths` block, add `Game citadel/addons` directly above `Game citadel`.
 4. Save, and start the game.
 
-Only change the `SearchPaths` block. Editing other parts of the file can block matchmaking. You will need to do this again after the next update.
+Only change the `SearchPaths` block: editing other parts of the file can block matchmaking. You will need to do this again after the next update.
 
 ### Fix it with Sigil
 
-When Sigil sees the reset it shows a banner on every page with a Fix button. The fix adds the line back, copies the old file aside first so it can be undone, and keeps search paths another tool added. Launch modded also checks the file before it starts the game.
+When Sigil sees the reset, it shows a banner on every page with a Fix button. The fix adds the line back, copies the old file aside first so it can be undone, and keeps search paths another tool added. Launch modded also checks the file before it starts the game.
 
 ![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](https://sigilmods.app/img/gameinfo-fix-v2.webp)
 
 ## Problem 2: some mods broke because game files changed
 
-If only some mods stopped working, the update probably changed the files they replace. A mod replaces game files by exact path, so when the game moves a file, the mod's copy no longer matches and the game quietly uses its own. For example, Abrams' model moved from `models/heroes_staging/atlas_detective_v2/` to `models/heroes_wip/abrams/`, and skins made for the old path stopped working.
+If only some mods stopped working, the update probably changed the files they replace.
 
-Updates can also change animations, skeletons and cameras, which can break older skins, and change interface layouts, which can make an outdated HUD mod crash the game at launch.
+A mod replaces game files by exact path. When the game moves a file, the mod's copy no longer matches and the game quietly uses its own. Abrams' model, for example, moved from `models/heroes_staging/atlas_detective_v2/` to `models/heroes_wip/abrams/`, and skins made for the old path stopped working.
+
+Updates can also change animations, skeletons and cameras, which breaks older skins, and interface layouts, which can make an outdated HUD mod crash the game at launch.
 
 ### What to do
 
-- Check the mod's GameBanana page for an update made for the new build, and install it.
+- Check the mod's GameBanana page for a version made for the new build, and install it.
 - If the game crashes at launch, turn off HUD and interface mods first.
 - Turn mods off in halves to find the one that breaks the game.
-- Fixing an old mod yourself means moving its files to the new paths, then recompiling and repacking it. The GameTracking-Deadlock file history shows what moved.
+- To fix an old mod yourself, move its files to the new paths, then recompile and repack it. The GameTracking-Deadlock file history shows what moved.
 
 ### With Sigil
 
-Installed shows an update chip on each mod with a newer file. The compatibility review lists mods that use paths the game moved or removed, stale hero models or game data, with Repair, Fix all and Revert, and can turn off every mod with outdated data in one step. Find a broken mod halves your enabled mods across launches until it finds the culprit, and Launch vanilla starts a clean game to compare.
+- Installed marks each mod that has a newer file.
+- The compatibility review lists mods that use paths the game moved or removed, stale hero models or outdated game data, with Repair, Fix all and Revert. It can turn off every mod with outdated data in one step.
+- Find a broken mod halves your enabled mods across launches until it finds the culprit.
+- Launch vanilla starts a clean game to compare.
 
 ## Download Sigil
 
@@ -859,55 +929,61 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Answers about Sigil, the free Deadlock mod manager: cost, safety, where mods come from, updates, platforms, Windows warnings, data it sends, files, uninstalling and bugs.
 
-## Is Sigil free?
+## About Sigil
+
+### Is Sigil free?
 
 Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
 
-## Is it safe? Can mods get me banned?
+### Is it safe? Can mods get me banned?
 
 Sigil puts mod files in the game's addons folder, the same place a manual install does, and edits gameinfo.gi so the game reads that folder, keeping a backup first. It cannot speak for how Valve treats mods. Launch vanilla starts the game with your mods set aside.
 
-## Where do the mods come from?
+### Where do the mods come from?
 
 From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.
 
-## My mods stopped working after a Deadlock update. What now?
-
-A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
-
-## Does it work on Linux, Mac or Steam Deck?
+### Does it work on Linux, Mac or Steam Deck?
 
 There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
 
-## Why does Windows warn me when I run the installer?
-
-The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
-
-## What does Sigil send over the internet?
-
-It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The [privacy page](https://sigilmods.app/privacy) lists every host.
-
-## Do I need an account?
+### Do I need an account?
 
 No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC.
 
-## Can I use it with mods I installed by hand or with another manager?
+## Installing and updating
+
+### Why does Windows warn me when I run the installer?
+
+The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+
+### My mods stopped working after a Deadlock update. What now?
+
+A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update) explains both cases.
+
+### Can I use it with mods I installed by hand or with another manager?
 
 Yes. Installed lists every mod in the game's addons folder, however it got there, and the gameinfo.gi fix keeps search paths another tool added. Installed, More, Analyze the addons folder shows leftovers, doubled slots and files it cannot match to a mod.
 
-## Where are my mods, settings and backups?
+### Where are my mods, settings and backups?
 
 Mods live in the game's own folder, game/citadel/addons, plus sigil-addons2 to sigil-addons10 next to it once you have more than 99. Sigil's settings, backups, trash and the mods Launch vanilla set aside are in %APPDATA%\Sigil.
 
-## How does Sigil update itself?
+### How does Sigil update itself?
 
 If you allow update checks, Sigil looks at its GitHub releases and shows a banner when a new version is out. Install downloads it and Restart to update puts it in place. If the new version fails to start, Sigil goes back to the one that worked.
 
-## How do I uninstall it?
+### How do I uninstall it?
 
 Open Windows Settings, then Apps, then Installed apps, and uninstall Sigil. Your mods stay in the game's addons folder and Sigil's settings folder is left in place. If you used Launch vanilla, start Sigil once with the game closed first: it puts the mods it set aside back where the game expects them.
 
-## Where do I report a bug?
+## Privacy and support
+
+### What does Sigil send over the internet?
+
+It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The [privacy page](https://sigilmods.app/privacy) lists every host.
+
+### Where do I report a bug?
 
 Every error message in Sigil has Send feedback, which shows the scrubbed details and can send them with a reference code or open a GitHub issue. You can also open an issue on [GitHub](https://github.com/superuserkalo/sigil/issues) directly.
 
@@ -933,17 +1009,21 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > How to report a bug in Sigil, ask a question or suggest a change, and what to include so it can be fixed.
 
-Sigil is a free fan project built in the open. There is no company behind it and no support desk, so the place to reach the project is its GitHub repository.
+Sigil is a free fan project built in the open. There is no company and no support desk: the place to reach the project is its GitHub repository.
 
 ## Report a bug
 
-Open an issue at [github.com/superuserkalo/sigil/issues](https://github.com/superuserkalo/sigil/issues). It helps to say which Sigil version you run (Settings shows it), what you did, what you expected and what happened. If a mod is involved, add its GameBanana link.
+Open an issue at [github.com/superuserkalo/sigil/issues](https://github.com/superuserkalo/sigil/issues) and say:
 
-Inside the app, Settings has a "Send diagnostics" action. It sends a scrubbed report only when you press it, and never on its own.
+- which Sigil version you run (Settings shows it),
+- what you did, what you expected and what happened,
+- the GameBanana link, if a mod is involved.
+
+Inside the app, Settings has a "Send diagnostics" action. It sends a scrubbed report only when you press it, never on its own.
 
 ## Ask a question or suggest a change
 
-Questions and ideas go to the same issues page. Check the [questions and answers](https://sigilmods.app/faq) first: it covers cost, safety, updates, the Windows warning and uninstalling.
+Questions and ideas go to the same issues page. Check the [questions and answers](https://sigilmods.app/faq) first: they cover cost, safety, updates, the Windows warning and uninstalling.
 
 ## Security problems
 

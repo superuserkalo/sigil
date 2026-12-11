@@ -2,31 +2,31 @@
 
 > Edit Deadlock's autoexec.cfg with a searchable command library, keep Sigil's lines apart from yours, and save Steam launch options that apply at launch.
 
-Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file directly, with a command library so you do not have to remember exact names.
+Deadlock runs the console commands in `game/citadel/cfg/autoexec.cfg` when it starts. Sigil's Autoexec page edits that file, with a command library so you do not need to remember exact names.
 
 ![The Autoexec page: an fps_max line under Your commands, Steam launch options with what Steam has now, and premade performance commands on the right.](https://sigilmods.app/img/autoexec-v2.webp)
 
 ## Your commands and Sigil's
 
-Your own lines are shown as a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept separate from yours, so editing one never overwrites the other. If the file does not exist yet, saving a command creates it.
+Your lines are a list you can add to, change and remove. Sigil's own blocks, such as the crosshair it applies, are marked in the file and kept apart from yours, so editing one never overwrites the other.
 
-Save keeps a backup of the file first. You can also open the file in your chosen editor from the page if you would rather type it yourself.
+Save backs the file up first, and creates it if it does not exist yet. You can also open the file in your own editor from the page.
 
 ## The command library
 
-The library on the right lists premade commands by category, such as matchmaking, with a search over every console variable the game knows. Each entry says what it does in plain words, and one press adds it to your file. A premade command that replaces another one says so, for example the matchmaking region settings, which all set the same variable.
+The library lists premade commands by category, such as matchmaking, and searches every console variable the game knows. Each entry says what it does, and one press adds it to your file. A premade command that replaces another says so: the matchmaking region settings, for example, all set the same variable.
 
 ## Launch options
 
-Steam launch options are saved separately on the same page. Sigil writes them into Steam right before a modded launch, so they apply without you opening Steam's game properties.
+Steam launch options are saved on the same page. Sigil writes them into Steam right before a modded launch, so you never open Steam's game properties.
 
 ## Profiles and sharing
 
-A profile can carry autoexec lines, so switching to it can also switch commands such as a frame cap or the frame rate display. When you import a profile someone shared, Sigil shows the autoexec lines it would add and lets you leave them out.
+A profile can carry autoexec lines, so switching to it can also switch a frame cap or the frame rate display. When you import a shared profile, Sigil shows the autoexec lines it would add and lets you leave them out.
 
 ## Good to know
 
-The game reads `autoexec.cfg` when it starts, so changes apply from the next launch. Your crosshair from the Crosshair page lands in its own marked block in the same file, and Remove from autoexec there clears only that block.
+The game reads `autoexec.cfg` at start, so changes apply from the next launch. A crosshair applied from the Crosshair page lives in its own marked block in the same file, and Remove from autoexec there clears only that block.
 
 ## Download Sigil
 

@@ -79,38 +79,45 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/autoexec" aria-current="page">Autoexec</a></li></ol></nav>
-    <h1 id="page-title" class="display">Deadlock autoexec editor and console commands</h1>
-    <div class="doc__body">
-<p>Deadlock runs the console commands in <code>game/citadel/cfg/autoexec.cfg</code> when it starts. Sigil&#x27;s Autoexec page edits that file directly, with a command library so you do not have to remember exact names.</p>
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#your-commands-and-sigil-s">Your commands and Sigil&#x27;s</a></li><li><a href="#the-command-library">The command library</a></li><li><a href="#launch-options">Launch options</a></li><li><a href="#profiles-and-sharing">Profiles and sharing</a></li><li><a href="#good-to-know">Good to know</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Autoexec</span></li></ol></nav>
+      <h1 id="page-title" class="display">Deadlock autoexec editor and console commands</h1>
+      <div class="doc__body">
+<p>Deadlock runs the console commands in <code>game/citadel/cfg/autoexec.cfg</code> when it starts. Sigil&#x27;s Autoexec page edits that file, with a command library so you do not need to remember exact names.</p>
 <figure class="doc__fig"><img class="shot" src="/img/autoexec-v2.webp" width="2080" height="823" loading="eager" fetchpriority="high" decoding="async" alt="The Autoexec page: an fps_max line under Your commands, Steam launch options with what Steam has now, and premade performance commands on the right."></figure>
 <h2 id="your-commands-and-sigil-s">Your commands and Sigil&#x27;s</h2>
-<p>Your own lines are shown as a list you can add to, change and remove. Sigil&#x27;s own blocks, such as the crosshair it applies, are marked in the file and kept separate from yours, so editing one never overwrites the other. If the file does not exist yet, saving a command creates it.</p>
-<p>Save keeps a backup of the file first. You can also open the file in your chosen editor from the page if you would rather type it yourself.</p>
+<p>Your lines are a list you can add to, change and remove. Sigil&#x27;s own blocks, such as the crosshair it applies, are marked in the file and kept apart from yours, so editing one never overwrites the other.</p>
+<p>Save backs the file up first, and creates it if it does not exist yet. You can also open the file in your own editor from the page.</p>
 <h2 id="the-command-library">The command library</h2>
-<p>The library on the right lists premade commands by category, such as matchmaking, with a search over every console variable the game knows. Each entry says what it does in plain words, and one press adds it to your file. A premade command that replaces another one says so, for example the matchmaking region settings, which all set the same variable.</p>
+<p>The library lists premade commands by category, such as matchmaking, and searches every console variable the game knows. Each entry says what it does, and one press adds it to your file. A premade command that replaces another says so: the matchmaking region settings, for example, all set the same variable.</p>
 <h2 id="launch-options">Launch options</h2>
-<p>Steam launch options are saved separately on the same page. Sigil writes them into Steam right before a modded launch, so they apply without you opening Steam&#x27;s game properties.</p>
+<p>Steam launch options are saved on the same page. Sigil writes them into Steam right before a modded launch, so you never open Steam&#x27;s game properties.</p>
 <h2 id="profiles-and-sharing">Profiles and sharing</h2>
-<p>A profile can carry autoexec lines, so switching to it can also switch commands such as a frame cap or the frame rate display. When you import a profile someone shared, Sigil shows the autoexec lines it would add and lets you leave them out.</p>
+<p>A profile can carry autoexec lines, so switching to it can also switch a frame cap or the frame rate display. When you import a shared profile, Sigil shows the autoexec lines it would add and lets you leave them out.</p>
 <h2 id="good-to-know">Good to know</h2>
-<p>The game reads <code>autoexec.cfg</code> when it starts, so changes apply from the next launch. Your crosshair from the Crosshair page lands in its own marked block in the same file, and Remove from autoexec there clears only that block.</p>
+<p>The game reads <code>autoexec.cfg</code> at start, so changes apply from the next launch. A crosshair applied from the Crosshair page lives in its own marked block in the same file, and Remove from autoexec there clears only that block.</p>
     </div>
-    <section class="getit" aria-labelledby="get-sigil">
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="autoexec" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/crosshair">Crosshair</a><span>Edit at true scale, share and import</span></li><li><a href="/performance">Performance</a><span>Community configs, on and off</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/crosshair">Crosshair</a><span>Edit at true scale, share and import</span></li><li><a href="/performance">Performance</a><span>Community configs, on and off</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">

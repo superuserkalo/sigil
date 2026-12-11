@@ -112,17 +112,23 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/how-to-install-deadlock-mods" aria-current="page">How to install Deadlock mods</a></li></ol></nav>
-    <h1 id="page-title" class="display">How to install Deadlock mods</h1>
-    <div class="doc__body">
-<p>Deadlock loads mods from VPK files in one folder of the game, but only when its <code>gameinfo.gi</code> file tells it to look there. This guide shows the manual way step by step, then how Sigil does the same for you. You do not need Sigil to follow it.</p>
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#install-a-mod-by-hand">Install a mod by hand</a></li><li><a href="#rules-that-trip-people-up">Rules that trip people up</a></li><li><a href="#the-same-thing-with-sigil">The same thing with Sigil</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">How to install Deadlock mods</span></li></ol></nav>
+      <h1 id="page-title" class="display">How to install Deadlock mods</h1>
+      <div class="doc__body">
+<p>Deadlock loads mods from VPK files in one folder of the game, but only when its <code>gameinfo.gi</code> file tells it to look there. This guide shows the manual way, then how Sigil does the same. You do not need Sigil to follow it.</p>
 <h2 id="before-you-start">Before you start</h2>
-<p>Find Deadlock&#x27;s install folder. In Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the <code>game/citadel</code> folder there. The game&#x27;s internal name is <code>citadel</code>.</p>
-<p>A mod you download from GameBanana usually comes as an archive with one or more <code>.vpk</code> files inside. Those are what the game reads.</p>
+<p>Find Deadlock&#x27;s install folder: in Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the <code>game/citadel</code> folder there (<code>citadel</code> is the game&#x27;s internal name).</p>
+<p>A mod from GameBanana usually comes as an archive with one or more <code>.vpk</code> files inside. Those are what the game reads.</p>
 <h2 id="install-a-mod-by-hand">Install a mod by hand</h2>
 <ol><li>Close Deadlock.</li><li>Open <code>game/citadel</code> and create a folder named <code>addons</code> if it is not there yet.</li><li>Copy the mod&#x27;s <code>.vpk</code> file into <code>addons</code> and rename it to <code>pakNN_dir.vpk</code>, where NN is a two digit number from 01 to 99, for example <code>pak01_dir.vpk</code>. Each mod needs its own number.</li><li>Open <code>game/citadel/gameinfo.gi</code> in a text editor. Find the <code>SearchPaths</code> block and add the line <code>Game citadel/addons</code> directly above the line <code>Game citadel</code>. Save the file.</li><li>Start Deadlock. The mod&#x27;s files now replace the game&#x27;s own.</li></ol>
 <p>The <code>SearchPaths</code> part should end up like this, with any other lines in it left as they were:</p>
@@ -135,21 +141,22 @@
 <h2 id="rules-that-trip-people-up">Rules that trip people up</h2>
 <ul><li><strong>Names must be exact.</strong> The game loads <code>pak01_dir.vpk</code> through <code>pak99_dir.vpk</code>. Other names, such as <code>pak1_dir.vpk</code>, <code>pak00_dir.vpk</code>, <code>pak100_dir.vpk</code> or the mod&#x27;s own name, are ignored without an error.</li><li><strong>No subfolders.</strong> A VPK inside a folder within <code>addons</code> is ignored.</li><li><strong>Lower number wins.</strong> When two mods replace the same file, the one with the lower number is used. Put the mod you care about most first.</li><li><strong>Big mods come in chunks.</strong> A mod split into a <code>_dir</code> file and numbered chunks must keep the whole set together under the same number.</li><li><strong>At most 99.</strong> The game loads at most 99 VPKs from the folder.</li><li><strong>Only edit SearchPaths.</strong> Changing other parts of <code>gameinfo.gi</code> can block matchmaking.</li><li><strong>Updates undo step 4.</strong> Every game update and every Steam &quot;Verify integrity of game files&quot; puts Valve&#x27;s <code>gameinfo.gi</code> back. Your mods stay on disk but stop loading until you add the line again. See <a href="/deadlock-mods-not-working-after-update">Deadlock mods not working after an update</a>.</li></ul>
 <h2 id="the-same-thing-with-sigil">The same thing with Sigil</h2>
-<p>Sigil does each of these steps for you. The first time it starts, it finds the game and offers to add the <code>gameinfo.gi</code> line, keeping a backup of the file first. In Browse, Install downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot with the right name. It switches mods on and off by renaming, changes the load order when you drag a card, and adds extra folders when you go past 99 mods.</p>
+<p>Sigil does each of these steps for you:</p>
+<ul><li><strong>First start</strong>: it finds the game and offers to add the <code>gameinfo.gi</code> line, backing the file up first.</li><li><strong>Install</strong> in Browse downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot under the right name.</li><li><strong>On and off</strong> is a switch (Sigil renames the file), <strong>load order</strong> is dragging a card, and extra folders appear when you go past 99 mods.</li><li><strong>After an update</strong> resets <code>gameinfo.gi</code>, a banner offers to fix it again.</li></ul>
 <figure class="doc__fig"><img class="shot" src="/img/installed-v2.webp" width="2080" height="1244" loading="eager" fetchpriority="high" decoding="async" alt="Sigil&#x27;s Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones."></figure>
-<p>When an update resets <code>gameinfo.gi</code>, a banner offers to fix it again.</p>
     </div>
-    <section class="getit" aria-labelledby="get-sigil">
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="how-to-install-deadlock-mods" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li><li><a href="/browse">Browse and search</a><span>Find and install mods from GameBanana</span></li><li><a href="/installed">Installed mods</a><span>On and off, load order and overlaps</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a><span>gameinfo.gi resets and moved game files</span></li><li><a href="/browse">Browse and search</a><span>Find and install mods from GameBanana</span></li><li><a href="/installed">Installed mods</a><span>On and off, load order and overlaps</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">

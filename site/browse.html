@@ -79,38 +79,48 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
     <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
   </div>
 </header>
 <main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/browse" aria-current="page">Browse and search</a></li></ol></nav>
-    <h1 id="page-title" class="display">Browse and install Deadlock mods from GameBanana</h1>
-    <div class="doc__body">
-<p>Sigil reads GameBanana&#x27;s Deadlock catalog live, so you can find a mod, read its page and install it without a browser or an unzip step.</p>
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc__h" id="toc-title">On this page</p><ol><li><a href="#finding-a-mod">Finding a mod</a></li><li><a href="#search-that-runs-on-your-pc">Search that runs on your PC</a></li><li><a href="#installing">Installing</a></li></ol></nav></aside>
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Browse and search</span></li></ol></nav>
+      <h1 id="page-title" class="display">Browse and install Deadlock mods from GameBanana</h1>
+      <div class="doc__body">
+<p>Sigil reads GameBanana&#x27;s Deadlock catalog live. Find a mod, read its page and install it, with no browser and no unzipping.</p>
 <figure class="doc__fig"><img class="shot" src="/img/browse-v2.webp" width="2080" height="1518" loading="eager" fetchpriority="high" decoding="async" alt="Sigil&#x27;s Browse page: a featured skin in the banner, the top ten this week below it and the start of the Rising row."></figure>
 <h2 id="finding-a-mod">Finding a mod</h2>
-<p>The landing page opens on a featured banner, then rows of mods: the top ten this week, new this week, what is trending in a category, rising mods and a Browse by hero rail. Tabs split mods, sounds and work in progress. On the left you can pick a category, a subcategory or a hero; a hero pick also finds that hero&#x27;s sounds and HUD work.</p>
-<p>Filters cover NSFW content, outdated mods, whether a mod is already installed and featured mods. Sort by newest, recently updated, most liked, most viewed, most downloaded or name, and limit results to a date window. Active filters show as chips you can remove one at a time. Favorites are saved on your PC, and mods or creators you hide stay out of the way until you bring them back.</p>
+<p>Browse opens on a featured mod, then rows: the top ten this week, new this week, trending by category, rising mods and a Browse by hero rail.</p>
+<ul><li><strong>Tabs</strong> split mods, sounds and work in progress.</li><li><strong>Category, subcategory or hero</strong> on the left. Picking a hero also finds that hero&#x27;s sounds and HUD work.</li><li><strong>Filters</strong> for NSFW content, outdated mods, mods you already have and featured mods.</li><li><strong>Sort</strong> by newest, recently updated, most liked, most viewed, most downloaded or name, within a date window.</li></ul>
+<p>Favorites are saved on your PC. Mods and creators you hide stay hidden until you bring them back.</p>
 <h2 id="search-that-runs-on-your-pc">Search that runs on your PC</h2>
-<p>Sigil downloads a public index of the catalog and matches your search on your own computer. It forgives typos, copes with words written together or apart and knows what many mods are based on, so typing a game or series name finds skins whose title never mentions it. A search in the Mods tab is matched on your PC and is not sent anywhere. Sounds and work-in-progress mods are not in the index yet, so a search there, or before the index has downloaded, goes to GameBanana as it always did.</p>
+<p>Sigil downloads a public index of the catalog and matches what you type on your own computer. A search in the Mods tab is not sent anywhere.</p>
+<p>It forgives typos, handles words written together or apart, and knows what many mods are based on: a game or series name finds skins whose title never mentions it.</p>
 <figure class="doc__fig"><img class="shot" src="/img/search-v2.webp" width="2080" height="908" loading="lazy" decoding="async" alt="A search for &quot;chainsaw man&quot; finding the skin &quot;Asa Mitaka over Paige&quot;, whose title does not name the series."></figure>
-<p>You can also paste a GameBanana link or id into the search to open that mod, or paste several links at once to queue them.</p>
+<p>Sounds and work-in-progress mods are not in the index yet. A search there, or before the index has downloaded, goes to GameBanana.</p>
+<p>Paste a GameBanana link or id into the search to open that mod, or several links to queue them.</p>
 <h2 id="installing">Installing</h2>
-<ol><li>Press Install on a card, or open the mod and choose a file.</li><li>Sigil downloads the archive, lists the mod files inside and checks what it is about to write. If the mod contains programs or scripts, the review says so before anything is installed.</li><li>Choose the file or variant you want and confirm. Sigil puts it in the first free slot.</li></ol>
-<p>New installs land switched off by default, so nothing changes in your game until you turn the mod on in Installed. You can change that in Settings, Mods. A mod you already have shows Update or Replace instead, and an update keeps its slot and your on or off choice.</p>
-<p>Mods on GameBanana belong to their creators. Opening a mod shows its pictures, description, files, changelog and a link to the creator&#x27;s page.</p>
+<ol><li>Press Install on a card, or open the mod and choose a file.</li><li>Sigil downloads the archive and lists the files it is about to write. If the mod contains programs or scripts, the review says so first.</li><li>Choose the file or variant and confirm. Sigil puts it in the first free slot.</li></ol>
+<p>New installs land switched off, so nothing changes in your game until you turn the mod on in Installed. Settings, Mods changes that default. For a mod you already have, the button reads Update or Replace, and an update keeps its slot and its on or off state.</p>
+<p>A mod&#x27;s page shows its pictures, description, files and changelog, with a link to its creator. Mods on GameBanana belong to their creators.</p>
     </div>
-    <section class="getit" aria-labelledby="get-sigil">
+      <section class="getit" aria-labelledby="get-sigil">
   <div class="getit__main">
     <h2 id="get-sigil" class="heading">Download Sigil</h2>
     <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
   </div>
   <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="browse" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
 </section>
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul><li><a href="/installed">Installed mods</a><span>On and off, load order and overlaps</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a><span>The addons folder, VPK names and gameinfo.gi</span></li></ul>
-    </nav>
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul><li><a href="/installed">Installed mods</a><span>On and off, load order and overlaps</span></li><li><a href="/profiles">Profiles and packs</a><span>Save a setup, switch, share as a code</span></li><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a><span>The addons folder, VPK names and gameinfo.gi</span></li></ul>
+      </nav>
+    </div>
   </article>
 </main>
 <footer class="foot">
