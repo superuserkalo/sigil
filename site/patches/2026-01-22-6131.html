@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock patch notes 22 January 2026: every change in build 6131</title>
+<meta name="description" content="What changed in Deadlock build 6131 on 22 January 2026, read from the game files: 7 changes to 1 item, old value to new. Valve posted no notes on Steam for this build.">
+<link rel="canonical" href="https://sigilmods.app/patches/2026-01-22-6131">
+<link rel="alternate" type="text/markdown" href="/patches/2026-01-22-6131.md" title="This page as Markdown">
+<meta name="theme-color" content="#161616">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sigil">
+<meta property="og:title" content="Deadlock patch notes 22 January 2026: every change in build 6131">
+<meta property="og:description" content="What changed in Deadlock build 6131 on 22 January 2026, read from the game files: 7 changes to 1 item, old value to new. Valve posted no notes on Steam for this build.">
+<meta property="og:url" content="https://sigilmods.app/patches/2026-01-22-6131">
+<meta property="og:image" content="https://sigilmods.app/img/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deadlock patch notes 22 January 2026: every change in build 6131">
+<meta name="twitter:description" content="What changed in Deadlock build 6131 on 22 January 2026, read from the game files: 7 changes to 1 item, old value to new. Valve posted no notes on Steam for this build.">
+<meta name="twitter:image" content="https://sigilmods.app/img/og-v2.jpg">
+<meta name="twitter:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
+<link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/patches.css">
+<link rel="alternate" type="application/atom+xml" title="Deadlock patch diffs" href="/patches/feed.xml">
+<script defer src="/patches.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sigil",
+          "item": "https://sigilmods.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Deadlock patch diffs",
+          "item": "https://sigilmods.app/patches"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "22 January 2026",
+          "item": "https://sigilmods.app/patches/2026-01-22-6131"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Deadlock patch, 22 January 2026 (build 6131)",
+      "description": "What changed in Deadlock build 6131 on 22 January 2026, read from the game files: 7 changes to 1 item, old value to new. Valve posted no notes on Steam for this build.",
+      "inLanguage": "en",
+      "datePublished": "2026-01-23T01:33:12Z",
+      "dateModified": "2026-01-23T01:33:12Z",
+      "author": {
+        "@type": "Organization",
+        "name": "Sigil",
+        "url": "https://sigilmods.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sigil",
+        "url": "https://sigilmods.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sigilmods.app/img/mark.png"
+        }
+      },
+      "image": "https://sigilmods.app/img/og-v2.jpg",
+      "mainEntityOfPage": "https://sigilmods.app/patches/2026-01-22-6131",
+      "isBasedOn": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/96edfbcab1cb...41883df382a3",
+      "about": {
+        "@type": "VideoGame",
+        "name": "Deadlock",
+        "publisher": "Valve"
+      }
+    }
+  ]
+}
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="brand" href="/" aria-label="Sigil home">
+      <img src="/img/mark.png" width="28" height="28" alt="">
+      <img src="/img/wordmark.png" width="56" height="25" alt="" class="brand__word">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <div class="menu" data-menu>
+        <button class="nav__link menu__trigger" type="button" aria-expanded="false" aria-controls="features-menu">Features</button>
+        <div class="menu__panel" id="features-menu">
+          <div class="menu__group"><p class="menu__head" id="menu-mods">Mods</p><ul aria-labelledby="menu-mods"><li><a href="/browse"><span class="menu__name">Browse and search</span><span class="menu__line">Find and install mods from GameBanana</span></a></li><li><a href="/installed"><span class="menu__name">Installed mods</span><span class="menu__line">On and off, load order and overlaps</span></a></li><li><a href="/profiles"><span class="menu__name">Profiles and packs</span><span class="menu__line">Save a setup, switch, share as a code</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-play">Play</p><ul aria-labelledby="menu-play"><li><a href="/launch"><span class="menu__name">Launching</span><span class="menu__line">Modded or vanilla, with checks first</span></a></li><li><a href="/performance"><span class="menu__name">Performance</span><span class="menu__line">Community configs, on and off</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-customise">Customise</p><ul aria-labelledby="menu-customise"><li><a href="/locker"><span class="menu__name">Locker</span><span class="menu__line">Skins per hero, equip and shuffle</span></a></li><li><a href="/crosshair"><span class="menu__name">Crosshair</span><span class="menu__line">Edit at true scale, share and import</span></a></li><li><a href="/autoexec"><span class="menu__name">Autoexec</span><span class="menu__line">autoexec.cfg, commands and launch options</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-insight">Insight</p><ul aria-labelledby="menu-insight"><li><a href="/stats"><span class="menu__name">Stats</span><span class="menu__line">Rank, heroes, matches and items</span></a></li><li><a href="/privacy"><span class="menu__name">Privacy and safety</span><span class="menu__line">What it sends, and how it checks mods</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-tools">Tools</p><ul aria-labelledby="menu-tools"><li><a href="/deadlock-config"><span class="menu__name">Config builder</span><span class="menu__line">FPS configs, crosshair, binds and FOV in your browser</span></a></li><li><a href="/patches"><span class="menu__name">Patch diffs</span><span class="menu__line">Every Deadlock update, read from the game files</span></a></li></ul></div>
+        </div>
+      </div>
+      <a class="nav__link" href="/deadlock-config">Config builder</a>
+      <a class="nav__link" href="/patches">Patches</a>
+      <a class="nav__link" href="/#guides">Guides</a>
+      <a class="nav__link" href="https://github.com/superuserkalo/sigil/releases">Release notes</a>
+      <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
+    </nav>
+    <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <article class="pd wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">In this update</p><ul><li class="pd-toc__g"><a href="#pd-g-general">General</a><span>6</span></li><li class="pd-toc__g"><a href="#pd-g-items">Items</a><span>1</span></li></ul></nav></aside>
+    <div class="col">
+      <div class="pd-top"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/patches">Patches</a></li><li><span aria-current="page">22 Jan 2026</span></li></ol></nav>
+        <nav class="pd-steps" aria-label="Other updates"><a class="pd-step" href="/patches/2026-01-22-6127" rel="prev" aria-label="Older update, 22 Jan 2026"><span aria-hidden="true">‹</span></a><details class="pd-when" data-pop><summary>Other updates</summary><div class="pd-when__p"><ul><li><a href="/patches/2026-01-24-6155">24 Jan 2026<span>build 6155</span></a></li><li><a href="/patches/2026-01-23-6152">23 Jan 2026<span>build 6152</span></a></li><li><a href="/patches/2026-01-23-6146">23 Jan 2026<span>build 6146</span></a></li><li><a href="/patches/2026-01-23-6142">23 Jan 2026<span>build 6142</span></a></li><li><a href="/patches/2026-01-22-6135">22 Jan 2026<span>build 6135</span></a></li><li><a href="/patches/2026-01-22-6134">22 Jan 2026<span>build 6134</span></a></li><li><a href="/patches/2026-01-22-6131" aria-current="page">22 Jan 2026<span>build 6131</span></a></li><li><a href="/patches/2026-01-22-6127">22 Jan 2026<span>build 6127</span></a></li><li><a href="/patches/2026-01-20-6110">20 Jan 2026<span>build 6110</span></a></li><li><a href="/patches/2026-01-20-6106">20 Jan 2026<span>build 6106</span></a></li><li><a href="/patches/2026-01-20-6104">20 Jan 2026<span>build 6104</span></a></li><li><a href="/patches/2026-01-09-6089">9 Jan 2026<span>build 6089</span></a></li><li><a href="/patches/2026-01-08-6083">8 Jan 2026<span>build 6083</span></a></li></ul><a class="textlink" href="/patches">All updates</a></div></details><a class="pd-step" href="/patches/2026-01-22-6134" rel="next" aria-label="Newer update, 22 Jan 2026"><span aria-hidden="true">›</span></a></nav></div>
+      <header class="pd-head">
+        <h1 id="page-title" class="display">Deadlock patch, 22 January 2026</h1>
+        <p class="pd-sub">Build 6131, compared with build 6128. No notes on Steam.</p>
+        
+        <p class="pd-tallyline"><span><b>7 changes</b></span><span>1 added</span></p>
+        
+      </header>
+      <div class="pd-tools" role="search" aria-label="Filter changes" data-heroes="atlas:Abrams|fencer:Apollo|baba:Baba|bebop:Bebop|punkgoat:Billy|nano:Calico|unicorn:Celeste|deadpack:Deadman Danny|drifter:Drifter|dynamo:Dynamo|necro:Graves|orion:Grey Talon|haze:Haze|astro:Holliday|inferno:Infernus|tengu:Ivy|kelvin:Kelvin|ghost:Lady Geist|lash:Lash|forge:McGinnis|vampirebat:Mina|mirage:Mirage|krill:Mo &amp; Krill|nurse:Nurse Harrow|bookworm:Paige|chrono:Paradox|synth:Pocket|ratking:Rat King|familiar:Rem|gigawatt:Seven|shiv:Shiv|werewolf:Silver|magician:Sinclair|chessmaster:Solomon|doorman:The Doorman|priest:Venator|frank:Victor|hornet:Vindicta|artist:Violet|viscous:Viscous|viper:Vyper|warden:Warden|wraith:Wraith|yamato:Yamato"><div class="pd-bar"><div class="seg" role="group" aria-label="Show"><button type="button" class="seg__b" data-f="all" aria-pressed="true">All</button><button type="button" class="seg__b" data-f="mine" aria-pressed="false">My heroes</button></div><button type="button" class="linkbtn" data-pick aria-expanded="false" aria-controls="pd-pick">Choose heroes</button></div><div class="pd-find"><div class="field"><label class="vh" for="pd-q">Filter by hero, ability, item or stat</label><input class="field__in" id="pd-q" type="search" placeholder="Filter: hero, ability, item or stat" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="field__x" aria-label="Clear the filter" hidden></button></div><p class="pd-status" aria-live="polite"></p></div><div class="pd-pick" id="pd-pick" hidden></div></div>
+      <div class="pd-main">
+        <div class="pd-key"><p class="pd-legend"><span><span class="pd-buff" aria-hidden="true">▲</span> better</span><span><span class="pd-nerf" aria-hidden="true">▼</span> worse</span></p></div>
+        <section class="pd-group" id="pd-g-general" data-g="general" aria-labelledby="pd-g-general-h"><h2 class="pd-group__h" id="pd-g-general-h">General</h2><details class="pd-ent fold" id="all-heroes" data-g="general" open><summary class="pd-ent__h"><h3>All heroes</h3><span class="pd-tally"><span class="pd-count">1 change</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><table class="pd-t"><caption class="vh">All heroes: 1 change</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-sec"><th scope="colgroup" colspan="3"><span class="pd-sec__in"><span class="pd-sec__n">Place Poster</span></span></th></tr><tr class="pd-r" id="all-heroes-place-poster-m-abilitybehaviorsbits-citadel-ability-behavior-not-silencable" data-n="no_notes"><th scope="row">Behaviour flag: not silencable</th><td class="pd-old">off</td><td class="pd-new"><b>on</b></td></tr></tbody></table></div></details><details class="pd-ent fold" id="modifiers-modifier-no-teleport" data-g="general" open><summary class="pd-ent__h"><h3>No teleport (modifier)</h3><span class="pd-tally"><span class="pd-count">1 change</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><table class="pd-t"><caption class="vh">No teleport (modifier): 1 change</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-r" id="no-teleport-modifier-entry" data-n="no_notes"><th scope="row" colspan="3"><span class="pd-kind pd-kind--added" aria-hidden="true">+</span> New entry</th></tr></tbody></table></div></details><details class="pd-ent fold" id="modifiers-modifier-street-brawl-intro-player" data-g="general" open><summary class="pd-ent__h"><h3>Street brawl intro player (modifier)</h3><span class="pd-tally"><span class="pd-count">4 changes</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><table class="pd-t"><caption class="vh">Street brawl intro player (modifier): 4 changes</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-r" id="street-brawl-intro-player-modifier-m-vecpostprocesseffects-1-m-flstartdelay" data-n="no_notes"><th scope="row">Post process effects 2: Start delay</th><td class="pd-old">5</td><td class="pd-new"><b>4</b></td></tr><tr class="pd-r" id="street-brawl-intro-player-modifier-m-flpostprocessingfadeintime" data-n="no_notes"><th scope="row">Post processing fade in time</th><td class="pd-old">0</td><td class="pd-new"><b><span class="pd-none">removed</span></b></td></tr><tr class="pd-r" id="street-brawl-intro-player-modifier-m-flpostprocessingfadeouttime" data-n="no_notes"><th scope="row">Post processing fade out time</th><td class="pd-old">5</td><td class="pd-new"><b><span class="pd-none">removed</span></b></td></tr><tr class="pd-r" id="street-brawl-intro-player-modifier-m-flpostprocessingholdtime" data-n="no_notes"><th scope="row">Post processing hold time</th><td class="pd-old">2</td><td class="pd-new"><b><span class="pd-none">removed</span></b></td></tr></tbody></table></div></details></section><section class="pd-group" id="pd-g-items" data-g="items" aria-labelledby="pd-g-items-h"><h2 class="pd-group__h" id="pd-g-items-h">Items<span class="pd-count">1 item</span></h2><details class="pd-ent fold" id="recharging-rush" data-g="items" open><summary class="pd-ent__h"><img class="pd-face pd-face--weapon" src="/img/items/upgrade_rechargingbullets.webp" width="32" height="32" alt="" loading="lazy" decoding="async"><h3>Recharging Rush</h3><span class="pd-meta-i">Weapon, tier 2</span><span class="pd-tally"><span class="pd-count">1 change</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><details class="pd-int fold"><summary><span>1 internal value</span></summary><table class="pd-t"><caption class="vh">Recharging Rush: internal values</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-r" id="recharging-rush-m-strprocsound" data-n="no_notes"><th scope="row">Proc sound</th><td class="pd-old pd-long">soundevent:Mods.Armor.Witchmail.Proc</td><td class="pd-new pd-long"><b>soundevent:Mods.Weapon.Recharging.Rush.Proc</b></td></tr></tbody></table></details></div></details></section>
+        <details class="pd-more fold"><summary><h2>What changed in the files</h2><span class="pd-count">3 files</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-more__b"><ul class="pd-files"><li><code>abilities.vdata</code>: Abilities, weapons and shop items, changed</li><li><code>modifiers.vdata</code>: Shared modifiers: stuns, lifesteal and other effects, changed</li><li><code>localization (English)</code>: Names and descriptions shown in the game, changed</li></ul></div></details>
+        <p class="pd-empty" hidden>No change matches the filter.</p>
+        <details class="pd-more pd-made fold" id="made"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-more__b"><dl class="pd-dl"><div><dt>Source</dt><dd>Valve's game files in <a href="https://github.com/SteamTracking/GameTracking-Deadlock">GameTracking-Deadlock</a>: <a href="https://github.com/SteamTracking/GameTracking-Deadlock/compare/96edfbcab1cb...41883df382a3">this build's file changes</a>, seen 23 Jan 2026, 01:33 UTC. <a href="/data/patches/2026-01-22-6131.json">Raw data</a>.</dd></div><div><dt>Official notes</dt><dd>Valve posted none on Steam for this build. They may be on the <a href="https://forums.playdeadlock.com/forums/changelog.10/">official forum</a>.</dd></div><div><dt>Better and worse</dt><dd>Marked only on stats with a clear direction, such as cooldown or damage.</dd></div><div><dt>Upgrades</dt><dd>T1 to T3 are an ability's upgrades. Their values are the upgrade's own bonus.</dd></div><div><dt>My heroes</dt><dd>Your pick is kept in this browser and sent nowhere.</dd></div><div><dt>Valve</dt><dd>Deadlock, its data and names belong to Valve. Sigil is not affiliated with Valve.</dd></div></dl></div></details>
+        <nav class="pd-pager" aria-label="Older and newer updates"><a class="pd-pager__a" href="/patches/2026-01-22-6127" rel="prev"><span>Older</span>22 Jan 2026, build 6127</a><a class="pd-pager__a pd-pager__a--next" href="/patches/2026-01-22-6134" rel="next"><span>Newer</span>22 Jan 2026, build 6134</a></nav>
+      </div>
+      <section class="getit pd-sigil" aria-labelledby="pd-sigil-h">
+  <div class="getit__main">
+    <h2 id="pd-sigil-h" class="heading">Game updates break mods.</h2>
+    <p class="getit__line">Sigil checks your installed mods after each Deadlock update and puts back the gameinfo.gi line that loads them.</p>
+  </div>
+  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="patches" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="/deadlock-mods-not-working-after-update">Why mods stop working after an update</a></div>
+</section>
+    </div>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__rows">
+      <div class="foot__row"><h2 class="foot__head" id="foot-features">Features</h2><ul aria-labelledby="foot-features"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li><li><a href="/stats">Stats</a></li><li><a href="/deadlock-config">Config builder</a></li><li><a href="/privacy">Privacy and safety</a></li><li><a href="/patches">Patch diffs</a></li></ul></div>
+      <div class="foot__row"><h2 class="foot__head" id="foot-guides-and-help">Guides and help</h2><ul aria-labelledby="foot-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul></div>
+      <div class="foot__row"><h2 class="foot__head" id="foot-project">Project</h2><ul aria-labelledby="foot-project"><li><a href="https://github.com/superuserkalo/sigil">Source on GitHub</a></li><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/docs/user-guide.md">Player guide</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/docs/privacy.md">Privacy notes</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/LICENSE">MIT licence</a></li><li><a href="https://github.com/superuserkalo/sigil/issues">Report a bug</a></li></ul></div>
+    </div>
+    <div class="foot__base">
+      <a class="foot__brand" href="/" aria-label="Sigil home"><img src="/img/mark.png" width="20" height="20" alt=""><span>Sigil</span></a>
+      <p class="foot__fine">Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

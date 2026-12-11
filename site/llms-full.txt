@@ -1056,235 +1056,414 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Every Deadlock update, read from the game files: each hero, ability and item value that changed, old to new, and which changes Valve's notes do not mention. Free JSON and feed.
 
-- [1 December 2026, build 6894](https://sigilmods.app/patches/2026-12-01-6894.md): 6 changes, no notes on Steam
-- [30 November 2026, build 6890](https://sigilmods.app/patches/2026-11-30-6890.md): 9 changes, 0 not in the official notes (Minor Update - 11-30-2026)
-- [29 November 2026, build 6889](https://sigilmods.app/patches/2026-11-29-6889.md): 106 changes, 0 not in the official notes (Minor Update - 11-29-2026)
-- [27 November 2026, build 6882](https://sigilmods.app/patches/2026-11-27-6882.md): 9 changes, 0 not in the official notes (Minor Update - 11-27-2026)
+- [10 December 2026, build 6905](https://sigilmods.app/patches/2026-12-10-6905.md): 128 changes, 0 not in the official notes (Holiday Greetings from NYC)
+- [1 December 2026, build 6894](https://sigilmods.app/patches/2026-12-01-6894.md): 12 changes, no notes on Steam
+- [30 November 2026, build 6890](https://sigilmods.app/patches/2026-11-30-6890.md): 3 changes, 0 not in the official notes (Minor Update - 11-30-2026)
+- [29 November 2026, build 6889](https://sigilmods.app/patches/2026-11-29-6889.md): 189 changes, 0 not in the official notes (Minor Update - 11-29-2026)
+- [27 November 2026, build 6882](https://sigilmods.app/patches/2026-11-27-6882.md): 10 changes, 0 not in the official notes (Minor Update - 11-27-2026)
 - [27 November 2026, build 6880](https://sigilmods.app/patches/2026-11-27-6880.md): 1 changes, no notes on Steam
-- [27 November 2026, build 6877](https://sigilmods.app/patches/2026-11-27-6877.md): 1 changes, no notes on Steam
-- [26 November 2026, build 6871](https://sigilmods.app/patches/2026-11-26-6871.md): 265 changes, 0 not in the official notes (Minor Update - 11-26-2026)
-- [5 November 2026, build 6851](https://sigilmods.app/patches/2026-11-05-6851.md): 40 changes, 0 not in the official notes (Minor Update - 11-04-2026)
-- [2 November 2026, build 6842](https://sigilmods.app/patches/2026-11-02-6842.md): 3 changes, no notes on Steam
+- [27 November 2026, build 6877](https://sigilmods.app/patches/2026-11-27-6877.md): 2 changes, no notes on Steam
+- [26 November 2026, build 6875](https://sigilmods.app/patches/2026-11-26-6875.md): 1 changes, no notes on Steam
+- [26 November 2026, build 6871](https://sigilmods.app/patches/2026-11-26-6871.md): 802 changes, 0 not in the official notes (Minor Update - 11-26-2026)
+- [24 November 2026, build 6868](https://sigilmods.app/patches/2026-11-24-6868.md): 68 changes, no notes on Steam
+- [24 November 2026, build 6866](https://sigilmods.app/patches/2026-11-24-6866.md): 140 changes, no notes on Steam
+- [5 November 2026, build 6860](https://sigilmods.app/patches/2026-11-05-6860.md): 1 changes, 0 not in the official notes (Ranked - Beta Season 2)
+- [5 November 2026, build 6851](https://sigilmods.app/patches/2026-11-05-6851.md): 45 changes, 0 not in the official notes (Minor Update - 11-04-2026)
+- [2 November 2026, build 6842](https://sigilmods.app/patches/2026-11-02-6842.md): 71 changes, no notes on Steam
+- [31 October 2026, build 6836](https://sigilmods.app/patches/2026-10-31-6836.md): 6 changes, no notes on Steam
+- [30 October 2026, build 6833](https://sigilmods.app/patches/2026-10-30-6833.md): 1 changes, no notes on Steam
 - [30 October 2026, build 6831](https://sigilmods.app/patches/2026-10-30-6831.md): 1 changes, no notes on Steam
 - [30 October 2026, build 6827](https://sigilmods.app/patches/2026-10-30-6827.md): 1 changes, no notes on Steam
-- [30 October 2026, build 6826](https://sigilmods.app/patches/2026-10-30-6826.md): 208 changes, 0 not in the official notes (Halloween 2026 + Gameplay Update)
-- [20 October 2026, build 6801](https://sigilmods.app/patches/2026-10-20-6801.md): 5 changes, no notes on Steam
-- [16 October 2026, build 6790](https://sigilmods.app/patches/2026-10-16-6790.md): 1 changes, no notes on Steam
-- [14 October 2026, build 6785](https://sigilmods.app/patches/2026-10-14-6785.md): 26 changes, 0 not in the official notes (Minor Update - 10-14-2026)
-- [13 October 2026, build 6779](https://sigilmods.app/patches/2026-10-13-6779.md): 4 changes, no notes on Steam
-- [9 October 2026, build 6769](https://sigilmods.app/patches/2026-10-09-6769.md): 1 changes, no notes on Steam
-- [6 October 2026, build 6759](https://sigilmods.app/patches/2026-10-06-6759.md): 1 changes, no notes on Steam
-- [6 October 2026, build 6757](https://sigilmods.app/patches/2026-10-06-6757.md): 1 changes, no notes on Steam
-- [5 October 2026, build 6753](https://sigilmods.app/patches/2026-10-05-6753.md): 23 changes, 0 not in the official notes (Minor Update - 10-05-2026)
-- [2 October 2026, build 6736](https://sigilmods.app/patches/2026-10-02-6736.md): 1 changes, no notes on Steam
-- [30 September 2026, build 6723](https://sigilmods.app/patches/2026-09-30-6723.md): 2 changes, no notes on Steam
-- [29 September 2026, build 6711](https://sigilmods.app/patches/2026-09-29-6711.md): 55 changes, no notes on Steam
-- [16 September 2026, build 6694](https://sigilmods.app/patches/2026-09-16-6694.md): 218 changes, 0 not in the official notes (Minor Update - 09-16-2026)
-- [22 August 2026, build 6684](https://sigilmods.app/patches/2026-08-22-6684.md): 13 changes, 0 not in the official notes (Minor Update - 08-22-2026)
-- [20 August 2026, build 6683](https://sigilmods.app/patches/2026-08-20-6683.md): 3 changes, no notes on Steam
-- [12 August 2026, build 6677](https://sigilmods.app/patches/2026-08-12-6677.md): 53 changes, 0 not in the official notes (Minor Update - 08-12-2026)
-- [28 July 2026, build 6643](https://sigilmods.app/patches/2026-07-28-6643.md): 2 changes, no notes on Steam
-- [28 July 2026, build 6642](https://sigilmods.app/patches/2026-07-28-6642.md): 133 changes, 0 not in the official notes (Minor Update - 07-28-2026)
-- [9 July 2026, build 6627](https://sigilmods.app/patches/2026-07-09-6627.md): 46 changes, 0 not in the official notes (Minor Update - 07-09-2026)
-- [1 July 2026, build 6612](https://sigilmods.app/patches/2026-07-01-6612.md): 8 changes, 0 not in the official notes (Minor Update - 07-01-2026)
+- [30 October 2026, build 6826](https://sigilmods.app/patches/2026-10-30-6826.md): 843 changes, 0 not in the official notes (Halloween 2026 + Gameplay Update)
+- [26 October 2026, build 6821](https://sigilmods.app/patches/2026-10-26-6821.md): 1 changes, no notes on Steam
+- [22 October 2026, build 6819](https://sigilmods.app/patches/2026-10-22-6819.md): 1 changes, no notes on Steam
+- [21 October 2026, build 6813](https://sigilmods.app/patches/2026-10-21-6813.md): 2 changes, no notes on Steam
+- [20 October 2026, build 6801](https://sigilmods.app/patches/2026-10-20-6801.md): 510 changes, 0 not in the official notes (Shh... This Won't Hurt a Bit.)
+- [17 October 2026, build 6794](https://sigilmods.app/patches/2026-10-17-6794.md): 1 changes, no notes on Steam
+- [16 October 2026, build 6790](https://sigilmods.app/patches/2026-10-16-6790.md): 58 changes, 0 not in the official notes (Paint the Town)
+- [14 October 2026, build 6785](https://sigilmods.app/patches/2026-10-14-6785.md): 44 changes, 0 not in the official notes (Minor Update - 10-14-2026)
+- [13 October 2026, build 6779](https://sigilmods.app/patches/2026-10-13-6779.md): 13 changes, 0 not in the official notes (Fairfax Industries Employee Spotlight)
+- [9 October 2026, build 6774](https://sigilmods.app/patches/2026-10-09-6774.md): 1 changes, no notes on Steam
+- [9 October 2026, build 6769](https://sigilmods.app/patches/2026-10-09-6769-2.md): 1 changes, no notes on Steam
+- [9 October 2026, build 6773](https://sigilmods.app/patches/2026-10-09-6773.md): 1 changes, no notes on Steam
+- [9 October 2026, build 6769](https://sigilmods.app/patches/2026-10-09-6769.md): 17 changes, 0 not in the official notes (Make Your Move.)
+- [8 October 2026, build 6766](https://sigilmods.app/patches/2026-10-08-6766.md): 2 changes, no notes on Steam
+- [7 October 2026, build 6762](https://sigilmods.app/patches/2026-10-07-6762.md): 1 changes, no notes on Steam
+- [6 October 2026, build 6759](https://sigilmods.app/patches/2026-10-06-6759.md): 3 changes, no notes on Steam
+- [6 October 2026, build 6757](https://sigilmods.app/patches/2026-10-06-6757.md): 15 changes, 0 not in the official notes (Mind the Birds!)
+- [5 October 2026, build 6753](https://sigilmods.app/patches/2026-10-05-6753.md): 47 changes, 0 not in the official notes (Minor Update - 10-05-2026)
+- [4 October 2026, build 6746](https://sigilmods.app/patches/2026-10-04-6746.md): 11 changes, no notes on Steam
+- [2 October 2026, build 6742](https://sigilmods.app/patches/2026-10-02-6742.md): 2 changes, no notes on Steam
+- [2 October 2026, build 6738](https://sigilmods.app/patches/2026-10-02-6738.md): 1 changes, no notes on Steam
+- [2 October 2026, build 6736](https://sigilmods.app/patches/2026-10-02-6736.md): 75 changes, 0 not in the official notes (Listen up, Crumbums! Your King is here.)
+- [1 October 2026, build 6728](https://sigilmods.app/patches/2026-10-01-6728.md): 72 changes, no notes on Steam
+- [30 September 2026, build 6726](https://sigilmods.app/patches/2026-09-30-6726.md): 18 changes, no notes on Steam
+- [30 September 2026, build 6723](https://sigilmods.app/patches/2026-09-30-6723.md): 9 changes, no notes on Steam
+- [29 September 2026, build 6722](https://sigilmods.app/patches/2026-09-29-6722.md): 2 changes, no notes on Steam
+- [29 September 2026, build 6711](https://sigilmods.app/patches/2026-09-29-6711.md): 7362 changes, 0 not in the official notes (City Never Sleeps)
+- [16 September 2026, build 6694](https://sigilmods.app/patches/2026-09-16-6694.md): 287 changes, 0 not in the official notes (Minor Update - 09-16-2026)
+- [7 September 2026, build 6686](https://sigilmods.app/patches/2026-09-07-6686.md): 1 changes, no notes on Steam
+- [22 August 2026, build 6684](https://sigilmods.app/patches/2026-08-22-6684.md): 14 changes, 0 not in the official notes (Minor Update - 08-22-2026)
+- [20 August 2026, build 6683](https://sigilmods.app/patches/2026-08-20-6683.md): 4 changes, no notes on Steam
+- [12 August 2026, build 6677](https://sigilmods.app/patches/2026-08-12-6677.md): 70 changes, 0 not in the official notes (Minor Update - 08-12-2026)
+- [10 August 2026, build 6675](https://sigilmods.app/patches/2026-08-10-6675.md): 1 changes, no notes on Steam
+- [8 August 2026, build 6673](https://sigilmods.app/patches/2026-08-08-6673.md): 1 changes, no notes on Steam
+- [8 August 2026, build 6672](https://sigilmods.app/patches/2026-08-08-6672.md): 1 changes, no notes on Steam
+- [6 August 2026, build 6670](https://sigilmods.app/patches/2026-08-06-6670.md): 3 changes, no notes on Steam
+- [30 July 2026, build 6652](https://sigilmods.app/patches/2026-07-30-6652.md): 0 changes, 0 not in the official notes (Matchmaking Update)
+- [28 July 2026, build 6644](https://sigilmods.app/patches/2026-07-28-6644.md): 0 changes, no notes on Steam
+- [28 July 2026, build 6643](https://sigilmods.app/patches/2026-07-28-6643.md): 3 changes, no notes on Steam
+- [28 July 2026, build 6642](https://sigilmods.app/patches/2026-07-28-6642.md): 179 changes, 0 not in the official notes (Minor Update - 07-28-2026)
+- [13 July 2026, build 6633](https://sigilmods.app/patches/2026-07-13-6633.md): 1 changes, no notes on Steam
+- [9 July 2026, build 6627](https://sigilmods.app/patches/2026-07-09-6627.md): 60 changes, 0 not in the official notes (Minor Update - 07-09-2026)
+- [8 July 2026, build 6624](https://sigilmods.app/patches/2026-07-08-6624.md): 1 changes, no notes on Steam
+- [1 July 2026, build 6612](https://sigilmods.app/patches/2026-07-01-6612.md): 16 changes, 0 not in the official notes (Minor Update - 07-01-2026)
 - [1 July 2026, build 6611](https://sigilmods.app/patches/2026-07-01-6611.md): 3 changes, no notes on Steam
-- [30 June 2026, build 6601](https://sigilmods.app/patches/2026-06-30-6601.md): 228 changes, 0 not in the official notes (Minor Update - 06-30-2026)
-- [15 June 2026, build 6587](https://sigilmods.app/patches/2026-06-15-6587.md): 1 changes, no notes on Steam
-- [12 June 2026, build 6580](https://sigilmods.app/patches/2026-06-12-6580.md): 1 changes, no notes on Steam
-- [11 June 2026, build 6572](https://sigilmods.app/patches/2026-06-11-6572.md): 93 changes, 0 not in the official notes (Minor Update - 06-11-2026)
+- [30 June 2026, build 6606](https://sigilmods.app/patches/2026-06-30-6606.md): 1 changes, no notes on Steam
+- [30 June 2026, build 6601](https://sigilmods.app/patches/2026-06-30-6601.md): 493 changes, 0 not in the official notes (Minor Update - 06-30-2026)
+- [19 June 2026, build 6592](https://sigilmods.app/patches/2026-06-19-6592.md): 40 changes, no notes on Steam
+- [15 June 2026, build 6587](https://sigilmods.app/patches/2026-06-15-6587.md): 2 changes, no notes on Steam
+- [12 June 2026, build 6582](https://sigilmods.app/patches/2026-06-12-6582.md): 2 changes, no notes on Steam
+- [12 June 2026, build 6580](https://sigilmods.app/patches/2026-06-12-6580.md): 3 changes, no notes on Steam
+- [12 June 2026, build 6573](https://sigilmods.app/patches/2026-06-12-6573.md): 2 changes, no notes on Steam
+- [11 June 2026, build 6572](https://sigilmods.app/patches/2026-06-11-6572.md): 139 changes, 0 not in the official notes (Minor Update - 06-11-2026)
+- [9 June 2026, build 6563](https://sigilmods.app/patches/2026-06-09-6563.md): 1 changes, no notes on Steam
+- [4 June 2026, build 6552](https://sigilmods.app/patches/2026-06-04-6552.md): 1 changes, no notes on Steam
+- [4 June 2026, build 6547](https://sigilmods.app/patches/2026-06-04-6547.md): 69 changes, 0 not in the official notes (Minor Update - 06-04-2026)
 - [3 June 2026, build 6542](https://sigilmods.app/patches/2026-06-03-6542.md): 3 changes, no notes on Steam
-- [3 June 2026, build 6541](https://sigilmods.app/patches/2026-06-03-6541.md): 7 changes, no notes on Steam
-- [31 May 2026, build 6540](https://sigilmods.app/patches/2026-05-31-6540.md): 2 changes, no notes on Steam
-- [31 May 2026, build 6539](https://sigilmods.app/patches/2026-05-31-6539.md): 27 changes, 1 not in the official notes (Minor Update - 05-31-2026)
-- [22 May 2026, build 6518](https://sigilmods.app/patches/2026-05-22-6518.md): 31 changes, no notes on Steam
+- [3 June 2026, build 6541](https://sigilmods.app/patches/2026-06-03-6541.md): 698 changes, no notes on Steam
+- [31 May 2026, build 6540](https://sigilmods.app/patches/2026-05-31-6540.md): 4 changes, no notes on Steam
+- [31 May 2026, build 6539](https://sigilmods.app/patches/2026-05-31-6539.md): 39 changes, 1 not in the official notes (Minor Update - 05-31-2026)
+- [28 May 2026, build 6536](https://sigilmods.app/patches/2026-05-28-6536.md): 69 changes, 0 not in the official notes (Minor Update - 05-28-2026)
+- [28 May 2026, build 6534](https://sigilmods.app/patches/2026-05-28-6534.md): 49 changes, 0 not in the official notes (Minor Update - 05-25-2026)
+- [26 May 2026, build 6528](https://sigilmods.app/patches/2026-05-26-6528.md): 84 changes, no notes on Steam
+- [25 May 2026, build 6524](https://sigilmods.app/patches/2026-05-25-6524.md): 2 changes, no notes on Steam
+- [25 May 2026, build 6522](https://sigilmods.app/patches/2026-05-25-6522.md): 25 changes, no notes on Steam
+- [22 May 2026, build 6518](https://sigilmods.app/patches/2026-05-22-6518.md): 35 changes, no notes on Steam
 - [22 May 2026, build 6516](https://sigilmods.app/patches/2026-05-22-6516.md): 2 changes, no notes on Steam
-- [22 May 2026, build 6514](https://sigilmods.app/patches/2026-05-22-6514.md): 527 changes, 0 not in the official notes (Gameplay Update - 05-22-2026)
-- [1 May 2026, build 6483](https://sigilmods.app/patches/2026-05-01-6483.md): 3 changes, no notes on Steam
+- [22 May 2026, build 6514](https://sigilmods.app/patches/2026-05-22-6514.md): 1090 changes, 0 not in the official notes (Gameplay Update - 05-22-2026)
+- [11 May 2026, build 6501](https://sigilmods.app/patches/2026-05-11-6501.md): 8 changes, no notes on Steam
+- [4 May 2026, build 6487](https://sigilmods.app/patches/2026-05-04-6487.md): 1 changes, no notes on Steam
+- [1 May 2026, build 6483](https://sigilmods.app/patches/2026-05-01-6483.md): 7 changes, no notes on Steam
+- [1 May 2026, build 6478](https://sigilmods.app/patches/2026-05-01-6478.md): 1 changes, no notes on Steam
 - [30 April 2026, build 6476](https://sigilmods.app/patches/2026-04-30-6476.md): 1 changes, no notes on Steam
-- [30 April 2026, build 6471](https://sigilmods.app/patches/2026-04-30-6471.md): 4 changes, no notes on Steam
-- [30 April 2026, build 6468](https://sigilmods.app/patches/2026-04-30-6468.md): 198 changes, 0 not in the official notes (Gameplay Update - 04-30-2026)
-- [28 April 2026, build 6460](https://sigilmods.app/patches/2026-04-28-6460.md): 3 changes, no notes on Steam
+- [30 April 2026, build 6471](https://sigilmods.app/patches/2026-04-30-6471.md): 5 changes, no notes on Steam
+- [30 April 2026, build 6468](https://sigilmods.app/patches/2026-04-30-6468.md): 3027 changes, 0 not in the official notes (Gameplay Update - 04-30-2026)
+- [28 April 2026, build 6460](https://sigilmods.app/patches/2026-04-28-6460.md): 5 changes, no notes on Steam
+- [23 April 2026, build 6455](https://sigilmods.app/patches/2026-04-23-6455.md): 11 changes, no notes on Steam
+- [14 April 2026, build 6451](https://sigilmods.app/patches/2026-04-14-6451.md): 8 changes, no notes on Steam
 - [11 April 2026, build 6448](https://sigilmods.app/patches/2026-04-11-6448.md): 1 changes, no notes on Steam
-- [10 April 2026, build 6446](https://sigilmods.app/patches/2026-04-10-6446.md): 4 changes, no notes on Steam
-- [10 April 2026, build 6444](https://sigilmods.app/patches/2026-04-10-6444.md): 174 changes, no notes on Steam
-- [8 April 2026, build 6436](https://sigilmods.app/patches/2026-04-08-6436.md): 1 changes, no notes on Steam
-- [1 April 2026, build 6428](https://sigilmods.app/patches/2026-04-01-6428.md): 1 changes, no notes on Steam
-- [30 March 2026, build 6424](https://sigilmods.app/patches/2026-03-30-6424.md): 9 changes, no notes on Steam
-- [30 March 2026, build 6423](https://sigilmods.app/patches/2026-03-30-6423.md): 1 changes, no notes on Steam
-- [25 March 2026, build 6413](https://sigilmods.app/patches/2026-03-25-6413.md): 52 changes, no notes on Steam
-- [24 March 2026, build 6411](https://sigilmods.app/patches/2026-03-24-6411.md): 10 changes, no notes on Steam
-- [24 March 2026, build 6407](https://sigilmods.app/patches/2026-03-24-6407.md): 12 changes, no notes on Steam
-- [24 March 2026, build 6410](https://sigilmods.app/patches/2026-03-24-6410.md): 12 changes, no notes on Steam
-- [21 March 2026, build 6403](https://sigilmods.app/patches/2026-03-21-6403.md): 325 changes, no notes on Steam
-- [14 March 2026, build 6395](https://sigilmods.app/patches/2026-03-14-6395.md): 2 changes, no notes on Steam
-- [10 March 2026, build 6384](https://sigilmods.app/patches/2026-03-10-6384.md): 155 changes, no notes on Steam
-- [8 March 2026, build 6377](https://sigilmods.app/patches/2026-03-08-6377.md): 3 changes, no notes on Steam
-- [7 March 2026, build 6373](https://sigilmods.app/patches/2026-03-07-6373.md): 25 changes, no notes on Steam
-- [7 March 2026, build 6369](https://sigilmods.app/patches/2026-03-07-6369.md): 2 changes, no notes on Steam
-- [6 March 2026, build 6364](https://sigilmods.app/patches/2026-03-06-6364.md): 2 changes, no notes on Steam
-- [6 March 2026, build 6359](https://sigilmods.app/patches/2026-03-06-6359.md): 1247 changes, 0 not in the official notes (Gameplay Update - 03-06-2026)
-- [20 February 2026, build 6332](https://sigilmods.app/patches/2026-02-20-6332.md): 1 changes, no notes on Steam
-- [17 February 2026, build 6323](https://sigilmods.app/patches/2026-02-17-6323.md): 21 changes, no notes on Steam
-- [16 February 2026, build 6316](https://sigilmods.app/patches/2026-02-16-6316.md): 4 changes, no notes on Steam
+- [11 April 2026, build 6447](https://sigilmods.app/patches/2026-04-11-6447.md): 1 changes, no notes on Steam
+- [10 April 2026, build 6446](https://sigilmods.app/patches/2026-04-10-6446.md): 16 changes, no notes on Steam
+- [10 April 2026, build 6444](https://sigilmods.app/patches/2026-04-10-6444.md): 200 changes, no notes on Steam
+- [8 April 2026, build 6437](https://sigilmods.app/patches/2026-04-08-6437.md): 1 changes, no notes on Steam
+- [8 April 2026, build 6436](https://sigilmods.app/patches/2026-04-08-6436.md): 5 changes, no notes on Steam
+- [3 April 2026, build 6430](https://sigilmods.app/patches/2026-04-03-6430.md): 4 changes, no notes on Steam
+- [1 April 2026, build 6428](https://sigilmods.app/patches/2026-04-01-6428.md): 22 changes, no notes on Steam
+- [30 March 2026, build 6424](https://sigilmods.app/patches/2026-03-30-6424.md): 17 changes, no notes on Steam
+- [30 March 2026, build 6423](https://sigilmods.app/patches/2026-03-30-6423.md): 2 changes, no notes on Steam
+- [25 March 2026, build 6415](https://sigilmods.app/patches/2026-03-25-6415.md): 1 changes, no notes on Steam
+- [25 March 2026, build 6413](https://sigilmods.app/patches/2026-03-25-6413.md): 128 changes, no notes on Steam
+- [24 March 2026, build 6411](https://sigilmods.app/patches/2026-03-24-6411.md): 26 changes, no notes on Steam
+- [24 March 2026, build 6407](https://sigilmods.app/patches/2026-03-24-6407.md): 31 changes, no notes on Steam
+- [24 March 2026, build 6410](https://sigilmods.app/patches/2026-03-24-6410.md): 31 changes, no notes on Steam
+- [21 March 2026, build 6403](https://sigilmods.app/patches/2026-03-21-6403.md): 1464 changes, no notes on Steam
+- [19 March 2026, build 6398](https://sigilmods.app/patches/2026-03-19-6398.md): 379 changes, no notes on Steam
+- [14 March 2026, build 6395](https://sigilmods.app/patches/2026-03-14-6395.md): 6 changes, no notes on Steam
+- [11 March 2026, build 6387](https://sigilmods.app/patches/2026-03-11-6387.md): 10 changes, no notes on Steam
+- [10 March 2026, build 6384](https://sigilmods.app/patches/2026-03-10-6384.md): 919 changes, no notes on Steam
+- [10 March 2026, build 6379](https://sigilmods.app/patches/2026-03-10-6379.md): 19 changes, no notes on Steam
+- [8 March 2026, build 6377](https://sigilmods.app/patches/2026-03-08-6377.md): 7 changes, no notes on Steam
+- [7 March 2026, build 6373](https://sigilmods.app/patches/2026-03-07-6373.md): 36 changes, no notes on Steam
+- [7 March 2026, build 6369](https://sigilmods.app/patches/2026-03-07-6369.md): 6 changes, no notes on Steam
+- [6 March 2026, build 6367](https://sigilmods.app/patches/2026-03-06-6367.md): 2 changes, no notes on Steam
+- [6 March 2026, build 6364](https://sigilmods.app/patches/2026-03-06-6364.md): 7 changes, no notes on Steam
+- [6 March 2026, build 6362](https://sigilmods.app/patches/2026-03-06-6362.md): 1 changes, no notes on Steam
+- [6 March 2026, build 6359](https://sigilmods.app/patches/2026-03-06-6359.md): 2649 changes, 0 not in the official notes (Gameplay Update - 03-06-2026)
+- [25 February 2026, build 6351](https://sigilmods.app/patches/2026-02-25-6351.md): 6 changes, no notes on Steam
+- [24 February 2026, build 6347](https://sigilmods.app/patches/2026-02-24-6347.md): 4 changes, no notes on Steam
+- [24 February 2026, build 6345](https://sigilmods.app/patches/2026-02-24-6345.md): 2 changes, no notes on Steam
+- [24 February 2026, build 6340](https://sigilmods.app/patches/2026-02-24-6340.md): 4 changes, no notes on Steam
+- [24 February 2026, build 6338](https://sigilmods.app/patches/2026-02-24-6338.md): 16 changes, no notes on Steam
+- [23 February 2026, build 6336](https://sigilmods.app/patches/2026-02-23-6336.md): 9 changes, no notes on Steam
+- [20 February 2026, build 6332](https://sigilmods.app/patches/2026-02-20-6332.md): 4 changes, no notes on Steam
+- [19 February 2026, build 6329](https://sigilmods.app/patches/2026-02-19-6329.md): 188 changes, no notes on Steam
+- [17 February 2026, build 6323](https://sigilmods.app/patches/2026-02-17-6323.md): 34 changes, no notes on Steam
+- [16 February 2026, build 6316](https://sigilmods.app/patches/2026-02-16-6316.md): 17 changes, no notes on Steam
 - [15 February 2026, build 6307](https://sigilmods.app/patches/2026-02-15-6307.md): 1 changes, no notes on Steam
-- [13 February 2026, build 6302](https://sigilmods.app/patches/2026-02-13-6302.md): 1 changes, no notes on Steam
-- [13 February 2026, build 6301](https://sigilmods.app/patches/2026-02-13-6301.md): 14 changes, no notes on Steam
-- [13 February 2026, build 6293](https://sigilmods.app/patches/2026-02-13-6293.md): 2 changes, no notes on Steam
-- [12 February 2026, build 6290](https://sigilmods.app/patches/2026-02-12-6290.md): 57 changes, no notes on Steam
-- [12 February 2026, build 6283](https://sigilmods.app/patches/2026-02-12-6283.md): 8 changes, no notes on Steam
-- [9 February 2026, build 6267](https://sigilmods.app/patches/2026-02-09-6267.md): 8 changes, no notes on Steam
-- [5 February 2026, build 6245](https://sigilmods.app/patches/2026-02-05-6245.md): 10 changes, no notes on Steam
+- [14 February 2026, build 6304](https://sigilmods.app/patches/2026-02-14-6304.md): 2 changes, no notes on Steam
+- [13 February 2026, build 6302](https://sigilmods.app/patches/2026-02-13-6302.md): 2 changes, no notes on Steam
+- [13 February 2026, build 6301](https://sigilmods.app/patches/2026-02-13-6301.md): 42 changes, no notes on Steam
+- [13 February 2026, build 6295](https://sigilmods.app/patches/2026-02-13-6295.md): 194 changes, no notes on Steam
+- [13 February 2026, build 6293](https://sigilmods.app/patches/2026-02-13-6293.md): 3 changes, no notes on Steam
+- [12 February 2026, build 6290](https://sigilmods.app/patches/2026-02-12-6290.md): 98 changes, no notes on Steam
+- [12 February 2026, build 6287](https://sigilmods.app/patches/2026-02-12-6287.md): 2 changes, no notes on Steam
+- [12 February 2026, build 6283](https://sigilmods.app/patches/2026-02-12-6283.md): 37 changes, 0 not in the official notes (Apollo - A Cut Above)
+- [11 February 2026, build 6281](https://sigilmods.app/patches/2026-02-11-6281.md): 91 changes, no notes on Steam
+- [10 February 2026, build 6280](https://sigilmods.app/patches/2026-02-10-6280.md): 3 changes, no notes on Steam
+- [9 February 2026, build 6277](https://sigilmods.app/patches/2026-02-09-6277.md): 1 changes, no notes on Steam
+- [9 February 2026, build 6274](https://sigilmods.app/patches/2026-02-09-6274.md): 15 changes, no notes on Steam
+- [9 February 2026, build 6267](https://sigilmods.app/patches/2026-02-09-6267.md): 12 changes, 0 not in the official notes (Introducing The Dazzling Celeste)
+- [6 February 2026, build 6256](https://sigilmods.app/patches/2026-02-06-6256.md): 11 changes, no notes on Steam
+- [5 February 2026, build 6250](https://sigilmods.app/patches/2026-02-05-6250.md): 1 changes, no notes on Steam
+- [5 February 2026, build 6245](https://sigilmods.app/patches/2026-02-05-6245.md): 192 changes, 0 not in the official notes (Some Are Merciful, The Venator Is Not)
 - [4 February 2026, build 6237](https://sigilmods.app/patches/2026-02-04-6237.md): 1 changes, no notes on Steam
-- [4 February 2026, build 6236](https://sigilmods.app/patches/2026-02-04-6236.md): 40 changes, no notes on Steam
-- [2 February 2026, build 6228](https://sigilmods.app/patches/2026-02-02-6228.md): 22 changes, no notes on Steam
-- [2 February 2026, build 6224](https://sigilmods.app/patches/2026-02-02-6224.md): 21 changes, no notes on Steam
-- [30 January 2026, build 6211](https://sigilmods.app/patches/2026-01-30-6211.md): 205 changes, no notes on Steam
-- [29 January 2026, build 6198](https://sigilmods.app/patches/2026-01-29-6198.md): 7 changes, no notes on Steam
+- [4 February 2026, build 6236](https://sigilmods.app/patches/2026-02-04-6236.md): 132 changes, no notes on Steam
+- [3 February 2026, build 6229](https://sigilmods.app/patches/2026-02-03-6229.md): 10 changes, no notes on Steam
+- [2 February 2026, build 6228](https://sigilmods.app/patches/2026-02-02-6228.md): 38 changes, no notes on Steam
+- [2 February 2026, build 6226](https://sigilmods.app/patches/2026-02-02-6226.md): 19 changes, no notes on Steam
+- [2 February 2026, build 6224](https://sigilmods.app/patches/2026-02-02-6224.md): 357 changes, 0 not in the official notes (The Curse Beckons for Silver)
+- [30 January 2026, build 6217](https://sigilmods.app/patches/2026-01-30-6217.md): 7 changes, no notes on Steam
+- [30 January 2026, build 6212](https://sigilmods.app/patches/2026-01-30-6212.md): 1 changes, no notes on Steam
+- [30 January 2026, build 6211](https://sigilmods.app/patches/2026-01-30-6211.md): 508 changes, no notes on Steam
+- [29 January 2026, build 6201](https://sigilmods.app/patches/2026-01-29-6201.md): 2 changes, no notes on Steam
+- [29 January 2026, build 6200](https://sigilmods.app/patches/2026-01-29-6200.md): 3 changes, no notes on Steam
+- [29 January 2026, build 6198](https://sigilmods.app/patches/2026-01-29-6198.md): 365 changes, 0 not in the official notes (Graves Prefers The Dead)
+- [28 January 2026, build 6195](https://sigilmods.app/patches/2026-01-28-6195.md): 4 changes, no notes on Steam
+- [26 January 2026, build 6181](https://sigilmods.app/patches/2026-01-26-6181.md): 2 changes, no notes on Steam
+- [26 January 2026, build 6178](https://sigilmods.app/patches/2026-01-26-6178.md): 3 changes, no notes on Steam
 - [26 January 2026, build 6175](https://sigilmods.app/patches/2026-01-26-6175.md): 1 changes, no notes on Steam
-- [26 January 2026, build 6169](https://sigilmods.app/patches/2026-01-26-6169.md): 13 changes, no notes on Steam
-- [23 January 2026, build 6152](https://sigilmods.app/patches/2026-01-23-6152.md): 2 changes, no notes on Steam
+- [26 January 2026, build 6169](https://sigilmods.app/patches/2026-01-26-6169.md): 97 changes, 0 not in the official notes (Rem Enters The City That Never Sleeps)
+- [25 January 2026, build 6163](https://sigilmods.app/patches/2026-01-25-6163.md): 1 changes, no notes on Steam
+- [24 January 2026, build 6155](https://sigilmods.app/patches/2026-01-24-6155.md): 3 changes, no notes on Steam
+- [23 January 2026, build 6152](https://sigilmods.app/patches/2026-01-23-6152.md): 11 changes, no notes on Steam
+- [23 January 2026, build 6146](https://sigilmods.app/patches/2026-01-23-6146.md): 40 changes, no notes on Steam
+- [23 January 2026, build 6142](https://sigilmods.app/patches/2026-01-23-6142.md): 1 changes, no notes on Steam
 - [22 January 2026, build 6135](https://sigilmods.app/patches/2026-01-22-6135.md): 1 changes, no notes on Steam
-- [22 January 2026, build 6127](https://sigilmods.app/patches/2026-01-22-6127.md): 576 changes, no notes on Steam
-- [20 January 2026, build 6110](https://sigilmods.app/patches/2026-01-20-6110.md): 1 changes, no notes on Steam
-- [8 January 2026, build 6082](https://sigilmods.app/patches/2026-01-08-6082.md): 1 changes, no notes on Steam
-- [7 January 2026, build 6081](https://sigilmods.app/patches/2026-01-07-6081.md): 1 changes, no notes on Steam
-- [30 December 2025, build 6071](https://sigilmods.app/patches/2025-12-30-6071.md): 17 changes, no notes on Steam
-- [29 December 2025, build 6064](https://sigilmods.app/patches/2025-12-29-6064.md): 71 changes, no notes on Steam
-- [17 December 2025, build 6056](https://sigilmods.app/patches/2025-12-17-6056.md): 32 changes, no notes on Steam
+- [22 January 2026, build 6134](https://sigilmods.app/patches/2026-01-22-6134.md): 2 changes, no notes on Steam
+- [22 January 2026, build 6131](https://sigilmods.app/patches/2026-01-22-6131.md): 7 changes, no notes on Steam
+- [22 January 2026, build 6127](https://sigilmods.app/patches/2026-01-22-6127.md): 3990 changes, 0 not in the official notes (Old Gods, New Blood)
+- [20 January 2026, build 6110](https://sigilmods.app/patches/2026-01-20-6110.md): 2 changes, no notes on Steam
+- [20 January 2026, build 6106](https://sigilmods.app/patches/2026-01-20-6106.md): 1 changes, no notes on Steam
+- [20 January 2026, build 6104](https://sigilmods.app/patches/2026-01-20-6104.md): 239 changes, no notes on Steam
+- [9 January 2026, build 6089](https://sigilmods.app/patches/2026-01-09-6089.md): 1 changes, no notes on Steam
+- [8 January 2026, build 6083](https://sigilmods.app/patches/2026-01-08-6083.md): 2 changes, no notes on Steam
+- [8 January 2026, build 6082](https://sigilmods.app/patches/2026-01-08-6082.md): 3 changes, no notes on Steam
+- [7 January 2026, build 6081](https://sigilmods.app/patches/2026-01-07-6081.md): 3 changes, no notes on Steam
+- [31 December 2025, build 6072](https://sigilmods.app/patches/2025-12-31-6072.md): 1 changes, no notes on Steam
+- [30 December 2025, build 6071](https://sigilmods.app/patches/2025-12-30-6071.md): 19 changes, no notes on Steam
+- [29 December 2025, build 6067](https://sigilmods.app/patches/2025-12-29-6067.md): 2 changes, no notes on Steam
+- [29 December 2025, build 6064](https://sigilmods.app/patches/2025-12-29-6064.md): 110 changes, no notes on Steam
+- [17 December 2025, build 6056](https://sigilmods.app/patches/2025-12-17-6056.md): 58 changes, no notes on Steam
 - [16 December 2025, build 6045](https://sigilmods.app/patches/2025-12-16-6045.md): 1 changes, no notes on Steam
-- [16 December 2025, build 6044](https://sigilmods.app/patches/2025-12-16-6044.md): 174 changes, no notes on Steam
-- [3 December 2025, build 6018](https://sigilmods.app/patches/2025-12-03-6018.md): 23 changes, no notes on Steam
-- [27 November 2025, build 6015](https://sigilmods.app/patches/2025-11-27-6015.md): 2 changes, no notes on Steam
-- [23 November 2025, build 6008](https://sigilmods.app/patches/2025-11-23-6008.md): 40 changes, no notes on Steam
-- [22 November 2025, build 6001](https://sigilmods.app/patches/2025-11-22-6001.md): 64 changes, no notes on Steam
-- [21 November 2025, build 5994](https://sigilmods.app/patches/2025-11-21-5994.md): 1 changes, no notes on Steam
+- [16 December 2025, build 6044](https://sigilmods.app/patches/2025-12-16-6044.md): 907 changes, no notes on Steam
+- [15 December 2025, build 6038](https://sigilmods.app/patches/2025-12-15-6038.md): 1 changes, no notes on Steam
+- [15 December 2025, build 6031](https://sigilmods.app/patches/2025-12-15-6031.md): 61 changes, no notes on Steam
+- [3 December 2025, build 6020](https://sigilmods.app/patches/2025-12-03-6020.md): 1 changes, no notes on Steam
+- [3 December 2025, build 6018](https://sigilmods.app/patches/2025-12-03-6018.md): 53 changes, no notes on Steam
+- [27 November 2025, build 6016](https://sigilmods.app/patches/2025-11-27-6016.md): 2 changes, no notes on Steam
+- [27 November 2025, build 6015](https://sigilmods.app/patches/2025-11-27-6015.md): 32 changes, no notes on Steam
+- [23 November 2025, build 6008](https://sigilmods.app/patches/2025-11-23-6008.md): 61 changes, no notes on Steam
+- [22 November 2025, build 6001](https://sigilmods.app/patches/2025-11-22-6001.md): 106 changes, no notes on Steam
+- [21 November 2025, build 5994](https://sigilmods.app/patches/2025-11-21-5994.md): 6 changes, no notes on Steam
+- [21 November 2025, build 5985](https://sigilmods.app/patches/2025-11-21-5985.md): 2 changes, no notes on Steam
 - [21 November 2025, build 5984](https://sigilmods.app/patches/2025-11-21-5984.md): 1 changes, no notes on Steam
-- [21 November 2025, build 5983](https://sigilmods.app/patches/2025-11-21-5983.md): 436 changes, 0 not in the official notes (11-21-2025 Update)
+- [21 November 2025, build 5983](https://sigilmods.app/patches/2025-11-21-5983.md): 2021 changes, 0 not in the official notes (11-21-2025 Update)
 - [26 October 2025, build 5961](https://sigilmods.app/patches/2025-10-26-5961.md): 1 changes, no notes on Steam
-- [24 October 2025, build 5958](https://sigilmods.app/patches/2025-10-24-5958.md): 61 changes, no notes on Steam
-- [8 October 2025, build 5944](https://sigilmods.app/patches/2025-10-08-5944.md): 1 changes, no notes on Steam
-- [6 October 2025, build 5940](https://sigilmods.app/patches/2025-10-06-5940.md): 1 changes, no notes on Steam
+- [24 October 2025, build 5958](https://sigilmods.app/patches/2025-10-24-5958.md): 73 changes, no notes on Steam
+- [8 October 2025, build 5944](https://sigilmods.app/patches/2025-10-08-5944.md): 3 changes, no notes on Steam
+- [6 October 2025, build 5940](https://sigilmods.app/patches/2025-10-06-5940.md): 2 changes, no notes on Steam
 - [5 October 2025, build 5936](https://sigilmods.app/patches/2025-10-05-5936.md): 8 changes, no notes on Steam
 - [3 October 2025, build 5931](https://sigilmods.app/patches/2025-10-03-5931.md): 3 changes, no notes on Steam
-- [2 October 2025, build 5920](https://sigilmods.app/patches/2025-10-02-5920.md): 198 changes, no notes on Steam
-- [10 September 2025, build 5912](https://sigilmods.app/patches/2025-09-10-5912.md): 2 changes, no notes on Steam
-- [8 September 2025, build 5909](https://sigilmods.app/patches/2025-09-08-5909.md): 1 changes, no notes on Steam
-- [5 September 2025, build 5908](https://sigilmods.app/patches/2025-09-05-5908.md): 2 changes, no notes on Steam
-- [5 September 2025, build 5906](https://sigilmods.app/patches/2025-09-05-5906.md): 4 changes, no notes on Steam
-- [4 September 2025, build 5902](https://sigilmods.app/patches/2025-09-04-5902.md): 156 changes, no notes on Steam
-- [29 August 2025, build 5883](https://sigilmods.app/patches/2025-08-29-5883.md): 14 changes, no notes on Steam
-- [29 August 2025, build 5878](https://sigilmods.app/patches/2025-08-29-5878.md): 8 changes, no notes on Steam
-- [28 August 2025, build 5869](https://sigilmods.app/patches/2025-08-28-5869.md): 23 changes, no notes on Steam
+- [2 October 2025, build 5922](https://sigilmods.app/patches/2025-10-02-5922.md): 1 changes, no notes on Steam
+- [2 October 2025, build 5921](https://sigilmods.app/patches/2025-10-02-5921.md): 1 changes, no notes on Steam
+- [2 October 2025, build 5920](https://sigilmods.app/patches/2025-10-02-5920.md): 1852 changes, no notes on Steam
+- [15 September 2025, build 5915](https://sigilmods.app/patches/2025-09-15-5915.md): 2 changes, no notes on Steam
+- [10 September 2025, build 5912](https://sigilmods.app/patches/2025-09-10-5912.md): 3 changes, no notes on Steam
+- [8 September 2025, build 5909](https://sigilmods.app/patches/2025-09-08-5909.md): 8 changes, no notes on Steam
+- [5 September 2025, build 5908](https://sigilmods.app/patches/2025-09-05-5908.md): 3 changes, no notes on Steam
+- [5 September 2025, build 5906](https://sigilmods.app/patches/2025-09-05-5906.md): 44 changes, no notes on Steam
+- [4 September 2025, build 5902](https://sigilmods.app/patches/2025-09-04-5902.md): 198 changes, no notes on Steam
+- [2 September 2025, build 5896](https://sigilmods.app/patches/2025-09-02-5896.md): 5 changes, no notes on Steam
+- [29 August 2025, build 5885](https://sigilmods.app/patches/2025-08-29-5885.md): 1 changes, no notes on Steam
+- [29 August 2025, build 5883](https://sigilmods.app/patches/2025-08-29-5883.md): 16 changes, no notes on Steam
+- [29 August 2025, build 5878](https://sigilmods.app/patches/2025-08-29-5878.md): 32 changes, 0 not in the official notes (You Can't Kill Victor)
+- [28 August 2025, build 5869](https://sigilmods.app/patches/2025-08-28-5869.md): 50 changes, no notes on Steam
+- [28 August 2025, build 5864](https://sigilmods.app/patches/2025-08-28-5864.md): 1 changes, no notes on Steam
 - [27 August 2025, build 5860](https://sigilmods.app/patches/2025-08-27-5860.md): 1 changes, no notes on Steam
-- [27 August 2025, build 5852](https://sigilmods.app/patches/2025-08-27-5852.md): 7 changes, no notes on Steam
+- [27 August 2025, build 5856](https://sigilmods.app/patches/2025-08-27-5856.md): 1 changes, no notes on Steam
+- [27 August 2025, build 5852](https://sigilmods.app/patches/2025-08-27-5852.md): 16 changes, 0 not in the official notes (Drifter Emerges from the Shadows)
+- [26 August 2025, build 5839](https://sigilmods.app/patches/2025-08-26-5839.md): 30 changes, no notes on Steam
 - [25 August 2025, build 5837](https://sigilmods.app/patches/2025-08-25-5837.md): 1 changes, no notes on Steam
-- [25 August 2025, build 5835](https://sigilmods.app/patches/2025-08-25-5835.md): 1 changes, no notes on Steam
-- [25 August 2025, build 5831](https://sigilmods.app/patches/2025-08-25-5831.md): 10 changes, no notes on Steam
-- [22 August 2025, build 5825](https://sigilmods.app/patches/2025-08-22-5825.md): 13 changes, no notes on Steam
+- [25 August 2025, build 5836](https://sigilmods.app/patches/2025-08-25-5836.md): 3 changes, no notes on Steam
+- [25 August 2025, build 5835](https://sigilmods.app/patches/2025-08-25-5835.md): 15 changes, no notes on Steam
+- [25 August 2025, build 5831](https://sigilmods.app/patches/2025-08-25-5831.md): 25 changes, 0 not in the official notes (Paige Writes Her Own Story)
+- [22 August 2025, build 5825](https://sigilmods.app/patches/2025-08-22-5825.md): 14 changes, no notes on Steam
 - [22 August 2025, build 5824](https://sigilmods.app/patches/2025-08-22-5824.md): 1 changes, no notes on Steam
-- [22 August 2025, build 5818](https://sigilmods.app/patches/2025-08-22-5818.md): 13 changes, no notes on Steam
-- [21 August 2025, build 5806](https://sigilmods.app/patches/2025-08-21-5806.md): 1 changes, no notes on Steam
-- [20 August 2025, build 5797](https://sigilmods.app/patches/2025-08-20-5797.md): 1 changes, no notes on Steam
-- [20 August 2025, build 5794](https://sigilmods.app/patches/2025-08-20-5794.md): 1 changes, no notes on Steam
-- [20 August 2025, build 5789](https://sigilmods.app/patches/2025-08-20-5789.md): 15 changes, no notes on Steam
-- [19 August 2025, build 5777](https://sigilmods.app/patches/2025-08-19-5777.md): 2 changes, no notes on Steam
-- [18 August 2025, build 5763](https://sigilmods.app/patches/2025-08-18-5763.md): 1 changes, no notes on Steam
-- [18 August 2025, build 5757](https://sigilmods.app/patches/2025-08-18-5757.md): 2 changes, no notes on Steam
-- [18 August 2025, build 5747](https://sigilmods.app/patches/2025-08-18-5747.md): 354 changes, no notes on Steam
-- [8 August 2025, build 5721](https://sigilmods.app/patches/2025-08-08-5721.md): 28 changes, no notes on Steam
-- [1 August 2025, build 5715](https://sigilmods.app/patches/2025-08-01-5715.md): 5 changes, no notes on Steam
-- [1 August 2025, build 5714](https://sigilmods.app/patches/2025-08-01-5714.md): 615 changes, no notes on Steam
-- [29 July 2025, build 5706](https://sigilmods.app/patches/2025-07-29-5706.md): 297 changes, no notes on Steam
+- [22 August 2025, build 5818](https://sigilmods.app/patches/2025-08-22-5818.md): 87 changes, 0 not in the official notes (The Doorman, at your Service)
+- [21 August 2025, build 5810](https://sigilmods.app/patches/2025-08-21-5810.md): 2 changes, no notes on Steam
+- [21 August 2025, build 5806](https://sigilmods.app/patches/2025-08-21-5806.md): 11 changes, no notes on Steam
+- [20 August 2025, build 5797](https://sigilmods.app/patches/2025-08-20-5797.md): 3 changes, no notes on Steam
+- [20 August 2025, build 5794](https://sigilmods.app/patches/2025-08-20-5794.md): 7 changes, no notes on Steam
+- [20 August 2025, build 5789](https://sigilmods.app/patches/2025-08-20-5789.md): 76 changes, 0 not in the official notes (Billy Comes in Swinging)
+- [19 August 2025, build 5777](https://sigilmods.app/patches/2025-08-19-5777.md): 5 changes, no notes on Steam
+- [18 August 2025, build 5763](https://sigilmods.app/patches/2025-08-18-5763.md): 2 changes, no notes on Steam
+- [18 August 2025, build 5757](https://sigilmods.app/patches/2025-08-18-5757.md): 3 changes, no notes on Steam
+- [18 August 2025, build 5747](https://sigilmods.app/patches/2025-08-18-5747.md): 4179 changes, 0 not in the official notes (Six New Heroes)
+- [8 August 2025, build 5721](https://sigilmods.app/patches/2025-08-08-5721.md): 44 changes, no notes on Steam
+- [1 August 2025, build 5715](https://sigilmods.app/patches/2025-08-01-5715.md): 10 changes, no notes on Steam
+- [1 August 2025, build 5714](https://sigilmods.app/patches/2025-08-01-5714.md): 1357 changes, no notes on Steam
+- [31 July 2025, build 5712](https://sigilmods.app/patches/2025-07-31-5712.md): 1 changes, no notes on Steam
+- [29 July 2025, build 5706](https://sigilmods.app/patches/2025-07-29-5706.md): 1041 changes, no notes on Steam
 - [18 July 2025, build 5698](https://sigilmods.app/patches/2025-07-18-5698.md): 2 changes, no notes on Steam
 - [4 July 2025, build 5691](https://sigilmods.app/patches/2025-07-04-5691.md): 2 changes, no notes on Steam
-- [4 July 2025, build 5688](https://sigilmods.app/patches/2025-07-04-5688.md): 350 changes, no notes on Steam
+- [4 July 2025, build 5690](https://sigilmods.app/patches/2025-07-04-5690.md): 1 changes, no notes on Steam
+- [4 July 2025, build 5688](https://sigilmods.app/patches/2025-07-04-5688.md): 1929 changes, no notes on Steam
+- [19 June 2025, build 5675](https://sigilmods.app/patches/2025-06-19-5675.md): 5 changes, no notes on Steam
 - [19 June 2025, build 5674](https://sigilmods.app/patches/2025-06-19-5674.md): 1 changes, no notes on Steam
-- [17 June 2025, build 5668](https://sigilmods.app/patches/2025-06-17-5668.md): 218 changes, no notes on Steam
-- [30 May 2025, build 5657](https://sigilmods.app/patches/2025-05-30-5657.md): 3 changes, no notes on Steam
+- [17 June 2025, build 5668](https://sigilmods.app/patches/2025-06-17-5668.md): 822 changes, no notes on Steam
+- [16 June 2025, build 5664](https://sigilmods.app/patches/2025-06-16-5664.md): 2 changes, no notes on Steam
+- [9 June 2025, build 5663](https://sigilmods.app/patches/2025-06-09-5663.md): 1 changes, no notes on Steam
+- [30 May 2025, build 5657](https://sigilmods.app/patches/2025-05-30-5657.md): 5 changes, no notes on Steam
 - [30 May 2025, build 5655](https://sigilmods.app/patches/2025-05-30-5655.md): 1 changes, no notes on Steam
-- [27 May 2025, build 5650](https://sigilmods.app/patches/2025-05-27-5650.md): 3 changes, no notes on Steam
-- [27 May 2025, build 5648](https://sigilmods.app/patches/2025-05-27-5648.md): 85 changes, no notes on Steam
-- [22 May 2025, build 5639](https://sigilmods.app/patches/2025-05-22-5639.md): 1 changes, no notes on Steam
-- [21 May 2025, build 5636](https://sigilmods.app/patches/2025-05-21-5636.md): 45 changes, no notes on Steam
+- [28 May 2025, build 5652](https://sigilmods.app/patches/2025-05-28-5652.md): 3 changes, no notes on Steam
+- [28 May 2025, build 5651](https://sigilmods.app/patches/2025-05-28-5651.md): 4 changes, no notes on Steam
+- [27 May 2025, build 5650](https://sigilmods.app/patches/2025-05-27-5650.md): 5 changes, no notes on Steam
+- [27 May 2025, build 5648](https://sigilmods.app/patches/2025-05-27-5648.md): 260 changes, no notes on Steam
+- [23 May 2025, build 5644](https://sigilmods.app/patches/2025-05-23-5644.md): 5 changes, no notes on Steam
+- [22 May 2025, build 5639](https://sigilmods.app/patches/2025-05-22-5639.md): 2 changes, no notes on Steam
+- [21 May 2025, build 5636](https://sigilmods.app/patches/2025-05-21-5636.md): 82 changes, no notes on Steam
 - [20 May 2025, build 5629](https://sigilmods.app/patches/2025-05-20-5629.md): 1 changes, no notes on Steam
-- [19 May 2025, build 5624](https://sigilmods.app/patches/2025-05-19-5624.md): 150 changes, no notes on Steam
-- [14 May 2025, build 5602](https://sigilmods.app/patches/2025-05-14-5602.md): 2 changes, no notes on Steam
-- [13 May 2025, build 5599](https://sigilmods.app/patches/2025-05-13-5599.md): 10 changes, no notes on Steam
-- [11 May 2025, build 5583](https://sigilmods.app/patches/2025-05-11-5583.md): 175 changes, no notes on Steam
+- [19 May 2025, build 5627](https://sigilmods.app/patches/2025-05-19-5627.md): 12 changes, no notes on Steam
+- [19 May 2025, build 5624](https://sigilmods.app/patches/2025-05-19-5624.md): 529 changes, no notes on Steam
+- [18 May 2025, build 5615](https://sigilmods.app/patches/2025-05-18-5615.md): 1 changes, no notes on Steam
+- [16 May 2025, build 5610](https://sigilmods.app/patches/2025-05-16-5610.md): 30 changes, no notes on Steam
+- [14 May 2025, build 5602](https://sigilmods.app/patches/2025-05-14-5602.md): 26 changes, no notes on Steam
+- [13 May 2025, build 5599](https://sigilmods.app/patches/2025-05-13-5599.md): 20 changes, no notes on Steam
+- [13 May 2025, build 5591](https://sigilmods.app/patches/2025-05-13-5591.md): 7 changes, no notes on Steam
+- [11 May 2025, build 5583](https://sigilmods.app/patches/2025-05-11-5583.md): 844 changes, no notes on Steam
 - [10 May 2025, build 5582](https://sigilmods.app/patches/2025-05-10-5582.md): 1 changes, no notes on Steam
-- [9 May 2025, build 5577](https://sigilmods.app/patches/2025-05-09-5577.md): 2 changes, no notes on Steam
-- [9 May 2025, build 5576](https://sigilmods.app/patches/2025-05-09-5576.md): 2 changes, no notes on Steam
-- [8 May 2025, build 5554](https://sigilmods.app/patches/2025-05-08-5554.md): 1071 changes, 1 not in the official notes (Shop Rework Update)
-- [17 April 2025, build 5530](https://sigilmods.app/patches/2025-04-17-5530.md): 89 changes, no notes on Steam
-- [4 April 2025, build 5524](https://sigilmods.app/patches/2025-04-04-5524.md): 45 changes, no notes on Steam
-- [19 March 2025, build 5517](https://sigilmods.app/patches/2025-03-19-5517.md): 26 changes, no notes on Steam
-- [16 March 2025, build 5515](https://sigilmods.app/patches/2025-03-16-5515.md): 3 changes, no notes on Steam
-- [13 March 2025, build 5510](https://sigilmods.app/patches/2025-03-13-5510.md): 22 changes, no notes on Steam
-- [25 February 2025, build 5496](https://sigilmods.app/patches/2025-02-25-5496.md): 33 changes, 0 not in the official notes (Map Rework Update)
-- [11 February 2025, build 5491](https://sigilmods.app/patches/2025-02-11-5491.md): 18 changes, no notes on Steam
-- [29 January 2025, build 5488](https://sigilmods.app/patches/2025-01-29-5488.md): 1 changes, no notes on Steam
-- [27 January 2025, build 5477](https://sigilmods.app/patches/2025-01-27-5477.md): 71 changes, no notes on Steam
-- [19 January 2025, build 5474](https://sigilmods.app/patches/2025-01-19-5474.md): 95 changes, no notes on Steam
-- [17 January 2025, build 5458](https://sigilmods.app/patches/2025-01-17-5458.md): 4 changes, no notes on Steam
-- [12 January 2025, build 5452](https://sigilmods.app/patches/2025-01-12-5452.md): 9 changes, no notes on Steam
-- [31 December 2024, build 5451](https://sigilmods.app/patches/2024-12-31-5451.md): 17 changes, no notes on Steam
-- [21 December 2024, build 5448](https://sigilmods.app/patches/2024-12-21-5448.md): 25 changes, no notes on Steam
-- [14 December 2024, build 5433](https://sigilmods.app/patches/2024-12-14-5433.md): 276 changes, no notes on Steam
+- [9 May 2025, build 5577](https://sigilmods.app/patches/2025-05-09-5577.md): 13 changes, no notes on Steam
+- [9 May 2025, build 5576](https://sigilmods.app/patches/2025-05-09-5576.md): 8 changes, no notes on Steam
+- [8 May 2025, build 5573](https://sigilmods.app/patches/2025-05-08-5573.md): 10 changes, no notes on Steam
+- [8 May 2025, build 5571](https://sigilmods.app/patches/2025-05-08-5571.md): 4 changes, no notes on Steam
+- [8 May 2025, build 5568](https://sigilmods.app/patches/2025-05-08-5568.md): 2 changes, no notes on Steam
+- [8 May 2025, build 5564](https://sigilmods.app/patches/2025-05-08-5564.md): 3 changes, no notes on Steam
+- [8 May 2025, build 5560](https://sigilmods.app/patches/2025-05-08-5560.md): 2 changes, no notes on Steam
+- [8 May 2025, build 5559](https://sigilmods.app/patches/2025-05-08-5559.md): 1 changes, no notes on Steam
+- [8 May 2025, build 5554](https://sigilmods.app/patches/2025-05-08-5554.md): 5115 changes, 3 not in the official notes (Shop Rework Update)
+- [23 April 2025, build 5538](https://sigilmods.app/patches/2025-04-23-5538.md): 1 changes, no notes on Steam
+- [17 April 2025, build 5530](https://sigilmods.app/patches/2025-04-17-5530.md): 178 changes, no notes on Steam
+- [4 April 2025, build 5524](https://sigilmods.app/patches/2025-04-04-5524.md): 92 changes, no notes on Steam
+- [19 March 2025, build 5517](https://sigilmods.app/patches/2025-03-19-5517.md): 43 changes, no notes on Steam
+- [16 March 2025, build 5515](https://sigilmods.app/patches/2025-03-16-5515.md): 16 changes, no notes on Steam
+- [15 March 2025, build 5513](https://sigilmods.app/patches/2025-03-15-5513.md): 10 changes, no notes on Steam
+- [13 March 2025, build 5510](https://sigilmods.app/patches/2025-03-13-5510.md): 80 changes, no notes on Steam
+- [25 February 2025, build 5500](https://sigilmods.app/patches/2025-02-25-5500.md): 4 changes, no notes on Steam
+- [25 February 2025, build 5497](https://sigilmods.app/patches/2025-02-25-5497.md): 1 changes, no notes on Steam
+- [25 February 2025, build 5496](https://sigilmods.app/patches/2025-02-25-5496.md): 2063 changes, 0 not in the official notes (Map Rework Update)
+- [11 February 2025, build 5491](https://sigilmods.app/patches/2025-02-11-5491.md): 80 changes, no notes on Steam
+- [5 February 2025, build 5490](https://sigilmods.app/patches/2025-02-05-5490.md): 1 changes, no notes on Steam
+- [29 January 2025, build 5488](https://sigilmods.app/patches/2025-01-29-5488.md): 2 changes, no notes on Steam
+- [28 January 2025, build 5481](https://sigilmods.app/patches/2025-01-28-5481.md): 478 changes, no notes on Steam
+- [27 January 2025, build 5477](https://sigilmods.app/patches/2025-01-27-5477.md): 115 changes, no notes on Steam
+- [24 January 2025, build 5475](https://sigilmods.app/patches/2025-01-24-5475.md): 3 changes, no notes on Steam
+- [19 January 2025, build 5474](https://sigilmods.app/patches/2025-01-19-5474.md): 113 changes, no notes on Steam
+- [17 January 2025, build 5467](https://sigilmods.app/patches/2025-01-17-5467.md): 5 changes, no notes on Steam
+- [17 January 2025, build 5462](https://sigilmods.app/patches/2025-01-17-5462.md): 1 changes, no notes on Steam
+- [17 January 2025, build 5459](https://sigilmods.app/patches/2025-01-17-5459.md): 5 changes, no notes on Steam
+- [17 January 2025, build 5458](https://sigilmods.app/patches/2025-01-17-5458.md): 445 changes, 0 not in the official notes (Holliday, Vyper, Calico, and The Magnificent Sinclair)
+- [12 January 2025, build 5452](https://sigilmods.app/patches/2025-01-12-5452.md): 10 changes, no notes on Steam
+- [31 December 2024, build 5451](https://sigilmods.app/patches/2024-12-31-5451.md): 20 changes, no notes on Steam
+- [21 December 2024, build 5448](https://sigilmods.app/patches/2024-12-21-5448.md): 36 changes, no notes on Steam
+- [18 December 2024, build 5443](https://sigilmods.app/patches/2024-12-18-5443.md): 1 changes, no notes on Steam
+- [17 December 2024, build 5439](https://sigilmods.app/patches/2024-12-17-5439.md): 1 changes, no notes on Steam
+- [17 December 2024, build 5437](https://sigilmods.app/patches/2024-12-17-5437.md): 47 changes, 0 not in the official notes (Winter Visual Update)
+- [14 December 2024, build 5433](https://sigilmods.app/patches/2024-12-14-5433.md): 2189 changes, no notes on Steam
+- [6 December 2024, build 5413](https://sigilmods.app/patches/2024-12-06-5413.md): 0 changes, 0 not in the official notes (12-06-2024 Update)
+- [29 November 2024, build 5407](https://sigilmods.app/patches/2024-11-29-5407.md): 35 changes, no notes on Steam
+- [26 November 2024, build 5403](https://sigilmods.app/patches/2024-11-26-5403.md): 1 changes, no notes on Steam
+- [26 November 2024, build 5402](https://sigilmods.app/patches/2024-11-26-5402.md): 90 changes, no notes on Steam
+- [24 November 2024, build 5399](https://sigilmods.app/patches/2024-11-24-5399.md): 22 changes, no notes on Steam
+- [23 November 2024, build 5396](https://sigilmods.app/patches/2024-11-23-5396.md): 4 changes, no notes on Steam
+- [23 November 2024, build 5393](https://sigilmods.app/patches/2024-11-23-5393.md): 1 changes, no notes on Steam
+- [22 November 2024, build 5392](https://sigilmods.app/patches/2024-11-22-5392.md): 7 changes, no notes on Steam
 - [22 November 2024, build 5390](https://sigilmods.app/patches/2024-11-22-5390.md): 1 changes, no notes on Steam
+- [22 November 2024, build 5389](https://sigilmods.app/patches/2024-11-22-5389.md): 9 changes, no notes on Steam
 - [22 November 2024, build 5388](https://sigilmods.app/patches/2024-11-22-5388.md): 1 changes, no notes on Steam
-- [21 November 2024, build 5379](https://sigilmods.app/patches/2024-11-21-5379.md): 1 changes, no notes on Steam
-- [21 November 2024, build 5378](https://sigilmods.app/patches/2024-11-21-5378.md): 2 changes, no notes on Steam
-- [21 November 2024, build 5375](https://sigilmods.app/patches/2024-11-21-5375.md): 271 changes, no notes on Steam
-- [15 November 2024, build 5363](https://sigilmods.app/patches/2024-11-15-5363.md): 12 changes, no notes on Steam
-- [13 November 2024, build 5362](https://sigilmods.app/patches/2024-11-13-5362.md): 11 changes, no notes on Steam
-- [10 November 2024, build 5355](https://sigilmods.app/patches/2024-11-10-5355.md): 6 changes, no notes on Steam
-- [9 November 2024, build 5354](https://sigilmods.app/patches/2024-11-09-5354.md): 1 changes, no notes on Steam
-- [7 November 2024, build 5344](https://sigilmods.app/patches/2024-11-07-5344.md): 2 changes, no notes on Steam
-- [7 November 2024, build 5342](https://sigilmods.app/patches/2024-11-07-5342.md): 2 changes, no notes on Steam
-- [7 November 2024, build 5340](https://sigilmods.app/patches/2024-11-07-5340.md): 1 changes, no notes on Steam
-- [7 November 2024, build 5339](https://sigilmods.app/patches/2024-11-07-5339.md): 136 changes, 0 not in the official notes (11-07-2024 Update)
-- [1 November 2024, build 5318](https://sigilmods.app/patches/2024-11-01-5318.md): 10 changes, no notes on Steam
-- [27 October 2024, build 5313](https://sigilmods.app/patches/2024-10-27-5313.md): 19 changes, no notes on Steam
-- [25 October 2024, build 5309](https://sigilmods.app/patches/2024-10-25-5309.md): 1 changes, no notes on Steam
-- [24 October 2024, build 5300](https://sigilmods.app/patches/2024-10-24-5300.md): 1 changes, no notes on Steam
+- [21 November 2024, build 5379](https://sigilmods.app/patches/2024-11-21-5379.md): 4 changes, no notes on Steam
+- [21 November 2024, build 5378](https://sigilmods.app/patches/2024-11-21-5378.md): 3 changes, no notes on Steam
+- [21 November 2024, build 5375](https://sigilmods.app/patches/2024-11-21-5375.md): 864 changes, no notes on Steam
+- [19 November 2024, build 5371](https://sigilmods.app/patches/2024-11-19-5371.md): 1 changes, no notes on Steam
+- [15 November 2024, build 5363](https://sigilmods.app/patches/2024-11-15-5363.md): 19 changes, no notes on Steam
+- [13 November 2024, build 5362](https://sigilmods.app/patches/2024-11-13-5362.md): 116 changes, no notes on Steam
+- [10 November 2024, build 5355](https://sigilmods.app/patches/2024-11-10-5355.md): 11 changes, no notes on Steam
+- [9 November 2024, build 5354](https://sigilmods.app/patches/2024-11-09-5354.md): 3 changes, no notes on Steam
+- [8 November 2024, build 5352](https://sigilmods.app/patches/2024-11-08-5352.md): 1 changes, no notes on Steam
+- [7 November 2024, build 5344](https://sigilmods.app/patches/2024-11-07-5344.md): 4 changes, no notes on Steam
+- [7 November 2024, build 5342](https://sigilmods.app/patches/2024-11-07-5342.md): 7 changes, no notes on Steam
+- [7 November 2024, build 5340](https://sigilmods.app/patches/2024-11-07-5340.md): 2 changes, no notes on Steam
+- [7 November 2024, build 5339](https://sigilmods.app/patches/2024-11-07-5339.md): 508 changes, 0 not in the official notes (11-07-2024 Update)
+- [4 November 2024, build 5325](https://sigilmods.app/patches/2024-11-04-5325.md): 1 changes, no notes on Steam
+- [1 November 2024, build 5320](https://sigilmods.app/patches/2024-11-01-5320.md): 12 changes, no notes on Steam
+- [1 November 2024, build 5318](https://sigilmods.app/patches/2024-11-01-5318.md): 11 changes, no notes on Steam
+- [31 October 2024, build 5317](https://sigilmods.app/patches/2024-10-31-5317.md): 10 changes, no notes on Steam
+- [29 October 2024, build 5315](https://sigilmods.app/patches/2024-10-29-5315.md): 105 changes, no notes on Steam
+- [27 October 2024, build 5313](https://sigilmods.app/patches/2024-10-27-5313.md): 20 changes, no notes on Steam
+- [25 October 2024, build 5309](https://sigilmods.app/patches/2024-10-25-5309.md): 10 changes, no notes on Steam
+- [25 October 2024, build 5308](https://sigilmods.app/patches/2024-10-25-5308.md): 4 changes, no notes on Steam
+- [24 October 2024, build 5304](https://sigilmods.app/patches/2024-10-24-5304.md): 5 changes, no notes on Steam
+- [24 October 2024, build 5300](https://sigilmods.app/patches/2024-10-24-5300.md): 28 changes, no notes on Steam
 - [24 October 2024, build 5299](https://sigilmods.app/patches/2024-10-24-5299.md): 1 changes, no notes on Steam
-- [24 October 2024, build 5298](https://sigilmods.app/patches/2024-10-24-5298.md): 1 changes, no notes on Steam
-- [24 October 2024, build 5297](https://sigilmods.app/patches/2024-10-24-5297.md): 178 changes, no notes on Steam
-- [15 October 2024, build 5273](https://sigilmods.app/patches/2024-10-15-5273.md): 3 changes, no notes on Steam
-- [11 October 2024, build 5259](https://sigilmods.app/patches/2024-10-11-5259.md): 8 changes, no notes on Steam
-- [11 October 2024, build 5257](https://sigilmods.app/patches/2024-10-11-5257.md): 1 changes, no notes on Steam
-- [10 October 2024, build 5250](https://sigilmods.app/patches/2024-10-10-5250.md): 1 changes, no notes on Steam
-- [10 October 2024, build 5249](https://sigilmods.app/patches/2024-10-10-5249.md): 1 changes, no notes on Steam
-- [10 October 2024, build 5247](https://sigilmods.app/patches/2024-10-10-5247.md): 257 changes, no notes on Steam
-- [7 October 2024, build 5240](https://sigilmods.app/patches/2024-10-07-5240.md): 2 changes, no notes on Steam
-- [2 October 2024, build 5234](https://sigilmods.app/patches/2024-10-02-5234.md): 6 changes, no notes on Steam
-- [30 September 2024, build 5231](https://sigilmods.app/patches/2024-09-30-5231.md): 2 changes, no notes on Steam
-- [29 September 2024, build 5224](https://sigilmods.app/patches/2024-09-29-5224.md): 2 changes, no notes on Steam
-- [27 September 2024, build 5219](https://sigilmods.app/patches/2024-09-27-5219.md): 4 changes, no notes on Steam
+- [24 October 2024, build 5298](https://sigilmods.app/patches/2024-10-24-5298.md): 1 changes, 0 not in the official notes (10-24-2024 Update)
+- [24 October 2024, build 5297](https://sigilmods.app/patches/2024-10-24-5297.md): 1604 changes, no notes on Steam
+- [20 October 2024, build 5284](https://sigilmods.app/patches/2024-10-20-5284.md): 204 changes, no notes on Steam
+- [15 October 2024, build 5273](https://sigilmods.app/patches/2024-10-15-5273.md): 14 changes, no notes on Steam
+- [14 October 2024, build 5265](https://sigilmods.app/patches/2024-10-14-5265.md): 1 changes, no notes on Steam
+- [14 October 2024, build 5263](https://sigilmods.app/patches/2024-10-14-5263.md): 1 changes, no notes on Steam
+- [11 October 2024, build 5259](https://sigilmods.app/patches/2024-10-11-5259.md): 13 changes, no notes on Steam
+- [11 October 2024, build 5258](https://sigilmods.app/patches/2024-10-11-5258.md): 3 changes, no notes on Steam
+- [11 October 2024, build 5257](https://sigilmods.app/patches/2024-10-11-5257.md): 6 changes, no notes on Steam
+- [10 October 2024, build 5254](https://sigilmods.app/patches/2024-10-10-5254.md): 2 changes, no notes on Steam
+- [10 October 2024, build 5250](https://sigilmods.app/patches/2024-10-10-5250.md): 3 changes, no notes on Steam
+- [10 October 2024, build 5249](https://sigilmods.app/patches/2024-10-10-5249.md): 6 changes, no notes on Steam
+- [10 October 2024, build 5247](https://sigilmods.app/patches/2024-10-10-5247.md): 856 changes, no notes on Steam
+- [7 October 2024, build 5240](https://sigilmods.app/patches/2024-10-07-5240.md): 7 changes, no notes on Steam
+- [2 October 2024, build 5234](https://sigilmods.app/patches/2024-10-02-5234.md): 7 changes, no notes on Steam
+- [30 September 2024, build 5231](https://sigilmods.app/patches/2024-09-30-5231.md): 8 changes, no notes on Steam
+- [29 September 2024, build 5224](https://sigilmods.app/patches/2024-09-29-5224.md): 5 changes, no notes on Steam
+- [27 September 2024, build 5219](https://sigilmods.app/patches/2024-09-27-5219.md): 6 changes, no notes on Steam
+- [27 September 2024, build 5218](https://sigilmods.app/patches/2024-09-27-5218.md): 2 changes, no notes on Steam
 - [27 September 2024, build 5216](https://sigilmods.app/patches/2024-09-27-5216.md): 2 changes, no notes on Steam
-- [26 September 2024, build 5207](https://sigilmods.app/patches/2024-09-26-5207.md): 2 changes, no notes on Steam
-- [26 September 2024, build 5205](https://sigilmods.app/patches/2024-09-26-5205.md): 1 changes, no notes on Steam
+- [27 September 2024, build 5213](https://sigilmods.app/patches/2024-09-27-5213.md): 5 changes, no notes on Steam
+- [26 September 2024, build 5207](https://sigilmods.app/patches/2024-09-26-5207.md): 8 changes, no notes on Steam
+- [26 September 2024, build 5205](https://sigilmods.app/patches/2024-09-26-5205.md): 5 changes, no notes on Steam
+- [26 September 2024, build 5203](https://sigilmods.app/patches/2024-09-26-5203.md): 1 changes, no notes on Steam
 - [26 September 2024, build 5202](https://sigilmods.app/patches/2024-09-26-5202.md): 1 changes, no notes on Steam
-- [26 September 2024, build 5201](https://sigilmods.app/patches/2024-09-26-5201.md): 797 changes, no notes on Steam
-- [19 September 2024, build 5176](https://sigilmods.app/patches/2024-09-19-5176.md): 1 changes, no notes on Steam
-- [17 September 2024, build 5169](https://sigilmods.app/patches/2024-09-17-5169.md): 4 changes, no notes on Steam
+- [26 September 2024, build 5201](https://sigilmods.app/patches/2024-09-26-5201.md): 2311 changes, no notes on Steam
+- [19 September 2024, build 5176](https://sigilmods.app/patches/2024-09-19-5176.md): 4 changes, no notes on Steam
+- [19 September 2024, build 5172](https://sigilmods.app/patches/2024-09-19-5172.md): 10 changes, no notes on Steam
+- [17 September 2024, build 5169](https://sigilmods.app/patches/2024-09-17-5169.md): 24 changes, no notes on Steam
+- [16 September 2024, build 5165](https://sigilmods.app/patches/2024-09-16-5165.md): 2 changes, no notes on Steam
 - [14 September 2024, build 5164](https://sigilmods.app/patches/2024-09-14-5164.md): 8 changes, no notes on Steam
-- [12 September 2024, build 5142](https://sigilmods.app/patches/2024-09-12-5142.md): 1 changes, no notes on Steam
-- [12 September 2024, build 5138](https://sigilmods.app/patches/2024-09-12-5138.md): 1 changes, no notes on Steam
-- [12 September 2024, build 5136](https://sigilmods.app/patches/2024-09-12-5136.md): 322 changes, no notes on Steam
+- [13 September 2024, build 5151](https://sigilmods.app/patches/2024-09-13-5151.md): 1 changes, no notes on Steam
+- [13 September 2024, build 5145](https://sigilmods.app/patches/2024-09-13-5145.md): 7 changes, no notes on Steam
+- [12 September 2024, build 5142](https://sigilmods.app/patches/2024-09-12-5142.md): 2 changes, no notes on Steam
+- [12 September 2024, build 5140](https://sigilmods.app/patches/2024-09-12-5140.md): 1 changes, no notes on Steam
+- [12 September 2024, build 5138](https://sigilmods.app/patches/2024-09-12-5138.md): 10 changes, no notes on Steam
+- [12 September 2024, build 5136](https://sigilmods.app/patches/2024-09-12-5136.md): 1979 changes, no notes on Steam
+- [9 September 2024, build 5127](https://sigilmods.app/patches/2024-09-09-5127.md): 5 changes, no notes on Steam
 - [5 September 2024, build 5121](https://sigilmods.app/patches/2024-09-05-5121.md): 2 changes, no notes on Steam
-- [1 September 2024, build 5118](https://sigilmods.app/patches/2024-09-01-5118.md): 8 changes, no notes on Steam
-- [29 August 2024, build 5103](https://sigilmods.app/patches/2024-08-29-5103.md): 2 changes, no notes on Steam
+- [2 September 2024, build 5120](https://sigilmods.app/patches/2024-09-02-5120.md): 1 changes, no notes on Steam
+- [2 September 2024, build 5119](https://sigilmods.app/patches/2024-09-02-5119.md): 1 changes, no notes on Steam
+- [1 September 2024, build 5118](https://sigilmods.app/patches/2024-09-01-5118.md): 13 changes, no notes on Steam
+- [30 August 2024, build 5108](https://sigilmods.app/patches/2024-08-30-5108.md): 1 changes, no notes on Steam
+- [29 August 2024, build 5103](https://sigilmods.app/patches/2024-08-29-5103.md): 3 changes, no notes on Steam
 - [29 August 2024, build 5102](https://sigilmods.app/patches/2024-08-29-5102.md): 1 changes, no notes on Steam
-- [29 August 2024, build 5100](https://sigilmods.app/patches/2024-08-29-5100.md): 173 changes, no notes on Steam
-- [22 August 2024, build 5090](https://sigilmods.app/patches/2024-08-22-5090.md): 9 changes, no notes on Steam
+- [29 August 2024, build 5100](https://sigilmods.app/patches/2024-08-29-5100.md): 641 changes, no notes on Steam
+- [22 August 2024, build 5090](https://sigilmods.app/patches/2024-08-22-5090.md): 14 changes, no notes on Steam
+- [20 August 2024, build 5089](https://sigilmods.app/patches/2024-08-20-5089.md): 1 changes, no notes on Steam
 - [18 August 2024, build 5086](https://sigilmods.app/patches/2024-08-18-5086.md): 3 changes, no notes on Steam
-- [16 August 2024, build 5080](https://sigilmods.app/patches/2024-08-16-5080.md): 1 changes, no notes on Steam
-- [16 August 2024, build 5078](https://sigilmods.app/patches/2024-08-16-5078.md): 1 changes, no notes on Steam
-- [16 August 2024, build 5077](https://sigilmods.app/patches/2024-08-16-5077.md): 1 changes, no notes on Steam
-- [16 August 2024, build 5075](https://sigilmods.app/patches/2024-08-16-5075.md): 13 changes, no notes on Steam
+- [17 August 2024, build 5085](https://sigilmods.app/patches/2024-08-17-5085.md): 1 changes, no notes on Steam
+- [16 August 2024, build 5080](https://sigilmods.app/patches/2024-08-16-5080.md): 2 changes, no notes on Steam
+- [16 August 2024, build 5078](https://sigilmods.app/patches/2024-08-16-5078.md): 2 changes, no notes on Steam
+- [16 August 2024, build 5077](https://sigilmods.app/patches/2024-08-16-5077.md): 3 changes, no notes on Steam
+- [16 August 2024, build 5075](https://sigilmods.app/patches/2024-08-16-5075.md): 32 changes, no notes on Steam
 - [15 August 2024, build 5071](https://sigilmods.app/patches/2024-08-15-5071.md): 1 changes, no notes on Steam
-- [15 August 2024, build 5059](https://sigilmods.app/patches/2024-08-15-5059.md): 246 changes, no notes on Steam
+- [15 August 2024, build 5067](https://sigilmods.app/patches/2024-08-15-5067.md): 1 changes, no notes on Steam
+- [15 August 2024, build 5062](https://sigilmods.app/patches/2024-08-15-5062.md): 1 changes, no notes on Steam
+- [15 August 2024, build 5059](https://sigilmods.app/patches/2024-08-15-5059.md): 1938 changes, no notes on Steam
+- [10 August 2024, build 5046](https://sigilmods.app/patches/2024-08-10-5046.md): 0 changes, no notes on Steam
 
 ## How this is made
 
