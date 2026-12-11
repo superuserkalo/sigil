@@ -15,9 +15,12 @@
  * - `crosshair_uses` and `crosshair_daily` (ADR 0019), the community crosshair rows with a daily
  *   network bucket, are deleted 2 days after they were written; `crosshair_reports`, the
  *   per-crosshair report markers, after 90 days.
+ * - `site_ratings` keeps every rating; only its network marker is cleared, 30 days after the
+ *   rating's day. The stars and the day keep counting.
  */
 
 import { CROSSHAIR_DEDUPE_MS, CROSSHAIR_REPORT_MS } from "./crosshairs/routes";
+import { windowStart } from "./site-rating";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -59,6 +62,8 @@ export async function runRetention(db: D1Database, now: number): Promise<Retenti
     db
       .prepare("DELETE FROM diagnostic_attachments WHERE created_at < ?1")
       .bind(now - DIAGNOSTICS_RETENTION_MS),
+    // Site ratings: the network marker goes after 30 days, the rating stays.
+    db.prepare("UPDATE site_ratings SET network = NULL WHERE network IS NOT NULL AND day < ?1").bind(windowStart(now)),
   ]);
 
   return {

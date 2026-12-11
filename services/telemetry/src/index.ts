@@ -20,6 +20,8 @@
  *   GET  /v1/catalog/mod/<id>    per-mod detail: the file pre-selection hint
  *   /v1/crosshairs...       community crosshair library (ADR 0019): publish, list, delete, use,
  *                           report, and owner-only moderation (`crosshairs/routes.ts`)
+ *   POST /v1/site/download  a Download press on sigilmods.app, a per-day counter (`site.ts`)
+ *   GET, POST /v1/site/rating  star ratings of Sigil given on sigilmods.app (`site-rating.ts`)
  *
  * The app is the only intended client and nothing here is fetched by the desktop app on its own:
  * every request is behind a Settings > Privacy switch (docs/decisions/0014-opt-in-telemetry.md,
@@ -67,6 +69,7 @@ import {
   type HashesBody,
 } from "./validate";
 import { handleSiteDownload } from "./site";
+import { handleSiteRating, SITE_RATING_PATH } from "./site-rating";
 
 const SITE_DOWNLOAD_PATH = "/v1/site/download";
 
@@ -188,6 +191,15 @@ export default {
 
 async function dispatch(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
+
+  // Star ratings on the website (src/site-rating.ts): GET, POST and the browser's preflight on one
+  // path, admitted by Origin like the download counter, never by the app's headers. Rate limited.
+  if (url.pathname === SITE_RATING_PATH) {
+    const allowedRating = await allowRequest(request, env.LIMITER, Date.now());
+    if (!allowedRating) return errorResponse(429, "rate_limited");
+    return handleSiteRating(request, env, Date.now());
+  }
+
   const route = ROUTES[url.pathname] ?? prefixRoute(url.pathname, request.method);
   if (route === undefined) return errorResponse(404, "not_found");
   if (request.method !== route.method) {

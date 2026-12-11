@@ -1,8 +1,8 @@
 # Sigil telemetry Worker
 
 Status: deployed at `https://sigil-telemetry.gantchevkaloyan.workers.dev` with every route below,
-migrations 0001 to 0007 applied (2026-11-25). Migration 0008 is in the repository; check
-`npx wrangler d1 migrations list sigil --remote` before deploying code that reads its columns. The
+migrations 0001 to 0011 applied (2026-12-11). Check `npx wrangler d1 migrations list sigil --remote`
+before deploying code that reads a new migration's columns. The
 desktop client is `deadlock_core::telemetry` (plus `product_data`, `catalog_index` and
 `crosshair_library`); it sends only behind the Settings > Privacy switches or a press, except the
 public catalog index and crosshair library reads, which carry nothing about the player. The
@@ -37,10 +37,13 @@ are described under [Catalog search index](#catalog-search-index-adr-0018).
 | POST | `/v1/crosshairs/<id>/delete`, `/use`, `/report` | 256 B | Delete by token; use dedupe and daily caps (2 days), per-crosshair report markers (90 days). |
 | GET, POST | `/v1/crosshairs/admin/...` | 2 KiB | Owner only: flagged list, remove, restore, upsert official. |
 | POST | `/v1/site/download` | 256 B | From sigilmods.app only (checked by Origin, no app headers): adds one to a per-day counter by system, button, page and country. No visitor id or address. |
+| GET | `/v1/site/rating` | none | Nothing. `{count, average, histogram}` of the site's star ratings; public, `Cache-Control: public, max-age=300`, CORS for `https://sigilmods.app`. |
+| POST | `/v1/site/rating` | 64 B | From `https://sigilmods.app` only (Origin, JSON, preflight answered on `OPTIONS`): `{stars}` 1 to 5. One row per network per rolling 30 days, a repeat replaces it. See [Site ratings](#site-ratings). |
 | GET | `/v1/catalog/tags[?since=<ms>]` | none | Nothing. The catalog search index, or a delta. |
 | GET | `/v1/catalog/mod/<id>` | none | Nothing. One mod's file hint, when that flag ran. |
 
-Every request needs `x-sigil-client: 1` and a semver `x-sigil-version`, otherwise 400. The limiter
+Every request needs `x-sigil-client: 1` and a semver `x-sigil-version`, otherwise 400, except the
+two `/v1/site/...` routes, which a browser on sigilmods.app calls and which are admitted by Origin. The limiter
 allows 60 requests per 60 seconds per Cloudflare location, keyed by a salted hash of
 `cf-connecting-ip`; the salt lives in memory and is replaced at UTC midnight. No address, user
 agent, install id or key is stored, and structured log lines carry only method, path, status and
@@ -114,9 +117,11 @@ src/limiter.ts      daily salt and limiter key
 src/product.ts      Help build Sigil records (ADR 0017)
 src/aggregates.ts   product epochs, the floor and the read routes
 src/retention.ts    the cron cleanup
+src/site.ts         the website's download counter
+src/site-rating.ts  the website's star ratings
 src/catalog/        the catalog search index: upkeep, judgments, publish, routes (ADR 0018)
 src/crosshairs/     the community crosshair library (ADR 0019)
-migrations/         D1 schema, 0001 to 0008 (see Migrations)
+migrations/         D1 schema, 0001 to 0011 (see Migrations)
 test/               Workers runtime tests
 ```
 
@@ -158,7 +163,8 @@ The address is `ENDPOINT` in `rust/crates/deadlock-core/src/telemetry.rs`, recor
 
 The cron trigger runs at 03:17 UTC daily: retention first (diagnostics older than 30 days, crashes
 older than 90, product contributions older than 21 days, crosshair use and daily network rows
-older than 2 days, crosshair report markers older than 90 days), then it unlinks the raw product
+older than 2 days, crosshair report markers older than 90 days, and the network marker of site
+ratings older than 30 days, the rating itself kept), then it unlinks the raw product
 records of installs that sent nothing for 24 months, then it closes finished weekly product epochs
 (7 days, `EPOCH_DAYS`), then it runs the catalog index upkeep. Raw product records and product
 totals are otherwise kept (ADR 0017). Analytics Engine retention is Cloudflare's own; query it with
@@ -176,6 +182,52 @@ the SQL API.
 | `0006_catalog_tags.sql` | `catalog_mods`, `mod_tags`, `enrich_state` (ADR 0018) |
 | `0007_crosshairs.sql` | `crosshairs`, `crosshair_uses`, `crosshair_reports`, `crosshair_daily` and 21 official seeds (ADR 0019) |
 | `0008_catalog_facts.sql` | likes, the content-rating flag, a facts change time and a judging failure count on `catalog_mods` |
+| `0009_site_downloads.sql` | `site_downloads`, the website's per-day download counter |
+| `0010_diagnostic_attachments.sql` | `diagnostic_attachments`, screenshots sent with feedback (30 days) |
+| `0011_site_ratings.sql` | `site_ratings`, the website's star ratings: stars, day, network marker |
+
+### Site ratings
+
+The "Rate Sigil" row on sigilmods.app (`site/site.js`, `rating_row` in `site/build.py`). Code in
+`src/site-rating.ts`, tests in `test/site-rating.spec.ts`, the visitor-facing description in
+`docs/privacy.md`.
+
+- A row is `stars` (1 to 5, checked by the table), `day` (UTC, `YYYY-MM-DD`) and `network`: an HMAC
+  under the existing `PRODUCT_BUCKET_KEY` of the caller's /24 or /48, labelled
+  `sigil-site-rating`, 32 hex. No address, user agent, page or text. Without the key (or one under
+  32 characters) the POST answers 503 and stores nothing.
+- While `network` is set, a POST from the same network replaces that row's stars and day. The
+  daily job sets `network` to NULL 30 days after `day` (the POST also lets go of an expired marker
+  itself), so the rating stays and keeps counting, and that network's next rating adds a row.
+- The summary is computed from the rows on each GET: nothing is seeded, estimated or cached in D1.
+  The site shows the average and adds `aggregateRating` to the home page's structured data only
+  from 5 ratings.
+
+Read them (the owner, from this folder):
+
+```bash
+npx wrangler d1 execute sigil --remote --command \
+  "SELECT stars, COUNT(*) AS n FROM site_ratings GROUP BY stars ORDER BY stars"
+npx wrangler d1 execute sigil --remote --command \
+  "SELECT day, COUNT(*) AS n, ROUND(AVG(stars), 2) AS avg FROM site_ratings GROUP BY day ORDER BY day DESC LIMIT 30"
+curl -s https://sigil-telemetry.gantchevkaloyan.workers.dev/v1/site/rating
+```
+
+Watch the per-day count. A sudden jump (many ratings in a day, often all 1 or all 5) is the sign
+of someone rating from many networks. One rating per network per 30 days stops casual stacking,
+not a determined attacker with many addresses (a VPN, a botnet, a cloud provider's ranges).
+
+If ratings were abused, delete the rows of the affected days and say so on the site if the shown
+numbers change noticeably. There is no admin route for this on purpose:
+
+```bash
+# the rows of one day
+npx wrangler d1 execute sigil --remote --command "DELETE FROM site_ratings WHERE day = '2026-12-24'"
+# a full reset (every rating)
+npx wrangler d1 execute sigil --remote --command "DELETE FROM site_ratings"
+```
+
+Browsers keep the summary up to 5 minutes, so a change shows within that.
 
 ### Help build Sigil (product data, ADR 0017)
 
