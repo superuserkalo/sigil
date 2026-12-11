@@ -148,7 +148,7 @@ jobs:
             echo "::error::The generated change is ${size} bytes, over the 50 MB cap. Not publishing."
             exit 1
           fi
-          owned='^site/(data/patches/[a-z0-9-]+\.json|patches/[a-z0-9-]+\.(html|md)|patches/feed\.xml|patches\.(html|md)|sitemap\.xml|llms\.txt|llms-full\.txt)$'
+          owned='^site/(data/patches/[a-z0-9-]+\.json|patches/(hero/)?[a-z0-9-]+\.(html|md)|patches/feed\.xml|patches\.(html|md)|sitemap\.xml|llms\.txt|llms-full\.txt)$'
           git apply --numstat -z "$PATCH" | tr '\0' '\n' | awk -F'\t' 'NF>=3 {print $3}' > "$RUNNER_TEMP/paths.txt"
           if grep -Ev "$owned" "$RUNNER_TEMP/paths.txt"; then
             echo "::error::The generated change touches files the patch generator does not own (listed above). Not publishing."
@@ -177,7 +177,7 @@ jobs:
   notify:
     needs: [generate, publish]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -195,3 +195,12 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 scripts/patches/notify.py "$RUNNER_TEMP/patch-diffs/new-ids.txt"
+
+      # Only after a publish (this job needs it). Waits for the deploy, then sends the changed
+      # pages on sigilmods.app to IndexNow with the public key file in site/. No secret is
+      # read, and a failure never fails the run.
+      - name: Tell search engines about the changed pages (IndexNow)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 -I scripts/patches/indexnow.py "$RUNNER_TEMP/patch-diffs/changes.patch" "$RUNNER_TEMP/patch-diffs/new-ids.txt"
