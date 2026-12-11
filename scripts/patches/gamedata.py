@@ -7,7 +7,11 @@ A snapshot is plain data:
       "abilities": {key: {"name", "kind", "values": {stat_key: value}}},
       "items":     {key: {"name", "slot", "values": {stat_key: value}}},
       "general":   {stat_key: value},
+      "corrupted": {stat_key: value},   # corrupted item downsides, generic_data.vdata
       "labels":    {property: {"label", "postfix"}},
+      "names":     {key: player-facing name},   # for NPCs and other entities
+      "trees":     {file key: parsed KV3 tree},  # for the structural diff (not cached)
+      "unparsed":  {file key: error},            # optional files the reader could not read
     }
 
 Stat keys are stable strings such as `prop:AbilityCooldown`, `scale:Damage`,
@@ -25,6 +29,20 @@ DATA_FILES = {
     "heroes": "game/citadel/pak01_dir/scripts/heroes.vdata",
     "abilities": "game/citadel/pak01_dir/scripts/abilities.vdata",
     "generic": "game/citadel/pak01_dir/scripts/generic_data.vdata",
+    "npc_units": "game/citadel/pak01_dir/scripts/npc_units.vdata",
+    "misc": "game/citadel/pak01_dir/scripts/misc.vdata",
+    "modifiers": "game/citadel/pak01_dir/scripts/modifiers.vdata",
+}
+# A build without these is broken; the others may be missing in old builds.
+REQUIRED_FILES = ("heroes", "abilities")
+# One line per tracked file, for pages with few or no rows.
+FILE_ABOUT = {
+    "heroes": "Heroes: base stats, scaling, ability slots",
+    "abilities": "Abilities, weapons and shop items",
+    "generic": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+    "npc_units": "Troopers, guardians, walkers, the patron, neutral camps and other NPCs",
+    "misc": "Pickups, breakables, spawners and map props",
+    "modifiers": "Shared modifiers: stuns, lifesteal and other effects",
 }
 
 LOC_DIR = "game/citadel/resource/localization"
@@ -232,14 +250,69 @@ def clean(text):
     return text or None
 
 
+def parse(key, text):
+    """Parse one tracked file. Required files raise on bad input; optional files that do not
+    parse return (None, error) so the page can say "changed, not parsed"."""
+    if text is None:
+        return None, None
+    if isinstance(text, dict):
+        return text, None
+    try:
+        return kv3.loads(text), None
+    except kv3.KV3Error as exc:
+        if key in REQUIRED_FILES or key == "generic":
+            raise
+        return None, str(exc)[:200]
+
+
+def corrupted_values(generic_kv):
+    """Corrupted item downsides (`m_vecCorruptedPenaltyDefs`): when a player corrupts an item,
+    one downside is rolled by weight, and its effects take the value for the item's tier. The
+    list index is the item tier, as in `m_nItemPricePerTier` (index 1 is the 800 soul tier)."""
+    out = {}
+    defs = generic_kv.get("m_vecCorruptedPenaltyDefs")
+    if not isinstance(defs, list):
+        return out
+    for d in defs:
+        if not isinstance(d, dict) or not isinstance(d.get("m_strName"), str):
+            continue
+        name = d["m_strName"]
+        w = number(d.get("m_flRollWeight"))
+        if isinstance(w, (int, float)) and not isinstance(w, bool):
+            out[f"corrupt:{name}:weight"] = w
+        for eff in d.get("m_vecEffects") or []:
+            if not isinstance(eff, dict):
+                continue
+            mv = eff.get("m_eModifierValue")
+            tiers = eff.get("m_strBonusPerTier")
+            if not isinstance(mv, str) or not isinstance(tiers, list):
+                continue
+            mv = mv.replace("MODIFIER_VALUE_", "")
+            meta = f"{eff.get('m_eDisplayType') or ''}|{eff.get('m_strLocTokenOverride') or ''}"
+            out[f"corrupt:{name}:{mv}:meta"] = meta
+            for tier, v in enumerate(tiers):
+                v = number(v)
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    out[f"corrupt:{name}:{mv}:{tier}"] = v
+    return out
+
+
 def snapshot(files, loc):
-    """files: {"heroes": text, "abilities": text, "generic": text}; loc: {name: kv1 tokens}."""
-    heroes_kv = kv3.loads(files["heroes"])
-    abilities_kv = kv3.loads(files["abilities"])
-    generic_kv = kv3.loads(files["generic"]) if files.get("generic") else {}
+    """files: {file key: text or parsed tree}; loc: {name: kv1 tokens}."""
+    trees, unparsed = {}, {}
+    for key in DATA_FILES:
+        tree, err = parse(key, files.get(key))
+        if tree is not None:
+            trees[key] = tree
+        if err:
+            unparsed[key] = err
+    heroes_kv = trees["heroes"]
+    abilities_kv = trees["abilities"]
+    generic_kv = trees.get("generic") or {}
     hero_names, names, labels = localise(loc)
 
-    snap = {"heroes": {}, "abilities": {}, "items": {}, "general": {}, "labels": {}}
+    snap = {"heroes": {}, "abilities": {}, "items": {}, "general": {}, "corrupted": {},
+            "labels": {}, "names": {}, "trees": trees, "unparsed": unparsed}
     for key, entry in heroes_kv.items():
         if not isinstance(entry, dict) or not key.startswith("hero_") or key == "hero_base":
             continue
@@ -279,7 +352,16 @@ def snapshot(files, loc):
     for path in GENERAL_PATHS:
         if path in generic_kv:
             _flatten(path, generic_kv[path], snap["general"])
+    snap["corrupted"] = corrupted_values(generic_kv)
+    for fkey in ("npc_units", "misc", "modifiers"):
+        for key in trees.get(fkey) or {}:
+            n = clean(names.get(key))
+            if n:
+                snap["names"][key] = n
     used = set()
+    for k, v in snap["corrupted"].items():
+        if k.endswith(":meta"):
+            used.update(p for p in v.split("|") if p)
     for group in ("abilities", "items"):
         for ent in snap[group].values():
             for k in ent["values"]:

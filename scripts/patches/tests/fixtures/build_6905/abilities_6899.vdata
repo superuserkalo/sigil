@@ -1,0 +1,38 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+	citadel_ability_melee_parry = 
+	{
+		_class = "citadel_ability_melee_parry"
+		m_eAbilityType = "EAbilityType_Innate"
+		m_bStartTrained = true
+		m_iMaxLevel = 1
+		m_AbilityBehaviorsBits = "CITADEL_ABILITY_BEHAVIOR_NOT_SILENCABLE | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_DISPLAYS_DAMAGE_IMPACT"
+		m_SuccessfulParryParticle = resource_name:"particles/abilities/melee/melee_parry_success.vpcf"
+		m_flActiveTime = 0.75
+		m_flWhiffDuration = 1.0
+		m_flMovementRestrictionTime = 0
+		m_ParryCooldownModifier = subclass:
+		{
+			_my_subclass_name = "parry_cooldown_display"
+			_class = "modifier_base"
+			m_eDrawOverheadStatus = "OVERHEAD_DRAW_FOR_EVERYONE"
+			m_bIsHidden = true
+			m_bDurationReducible = false
+		}
+	}
+	citadel_ability_sticky_bomb = 
+	{
+		_class = "citadel_ability_sticky_bomb"
+		m_mapAbilityProperties = 
+		{
+			AbilityCooldown = 
+			{
+				m_strValue = 18.0
+				m_strDisableValue = "0"
+			}
+		}
+		m_eAbilityType = "EAbilityType_Signature"
+		m_AutoIntrinsicModifiers = [  ]
+		m_strAbilityImage = panorama:"file://{images}/hud/abilities/bebop/bebop_sticky_bomb.psd"
+	}
+}

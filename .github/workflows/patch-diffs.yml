@@ -43,6 +43,8 @@ jobs:
       - name: Read new builds and write the patch data
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Optional AI summary (scripts/patches/ai.py). Unset or empty: no call, nothing changes.
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
         run: python3 scripts/patches/generate.py --new-ids "$RUNNER_TEMP/new-ids.txt"
 
       - name: Render the pages

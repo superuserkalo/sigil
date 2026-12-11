@@ -1,0 +1,286 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+	m_nItemPricePerTier = 
+	[
+		0, 800, 1600, 3200,
+		6400, 9999,
+	]
+	m_nItemCorruptionPricePerTier = 
+	[
+		0, 0, 0, 0,
+		0, 0,
+	]
+	m_vecCorruptedPenaltyDefs = 
+	[
+		{
+			m_strName = "TechCooldown"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_COOLDOWN_REDUCTION_PERCENTAGE"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-2",
+						"-4",
+						"-8",
+						"-11",
+						"0",
+					]
+					m_eDisplayType = "ETechCooldown"
+					m_strLocTokenOverride = "CooldownReduction"
+					m_strCSSClass = "cooldown"
+				},
+			]
+		},
+		{
+			m_strName = "TechRange"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_TECH_RANGE_PERCENT"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-3",
+						"-7",
+						"-13",
+						"-16",
+						"0",
+					]
+					m_eDisplayType = "ETechRange"
+					m_strLocTokenOverride = "TechRangeMultiplier"
+					m_strCSSClass = "distance"
+				},
+				{
+					m_eModifierValue = "MODIFIER_VALUE_TECH_RADIUS_PERCENT"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-3",
+						"-7",
+						"-13",
+						"-16",
+						"0",
+					]
+					m_eDisplayType = "ETechRadius"
+					m_strLocTokenOverride = "TechRadiusMultiplier"
+					m_bDisplay = false
+				},
+			]
+		},
+		{
+			m_strName = "Stamina"
+			m_flRollWeight = 0.65
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_STAMINA"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"0",
+						"0",
+						"-1",
+						"-1",
+						"0",
+					]
+					m_eDisplayType = "EStamina"
+					m_strLocTokenOverride = "Stamina"
+				},
+				{
+					m_eModifierValue = "MODIFIER_VALUE_STAMINA_REGEN_PER_SECOND_PERCENTAGE"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"0",
+						"0",
+						"-12",
+						"-16",
+						"0",
+					]
+					m_eDisplayType = "EStaminaRegenPercent"
+					m_strLocTokenOverride = "StaminaRegenPercent"
+				},
+			]
+		},
+		{
+			m_strName = "MoveSpeed"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_MOVEMENT_SPEED_MAX"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-0.3m",
+						"-0.65m",
+						"-1.3m",
+						"-1.8m",
+						"0",
+					]
+					m_eDisplayType = "EMaxMoveSpeed"
+					m_strLocTokenOverride = "BonusMoveSpeed"
+					m_strCSSClass = "move_speed"
+				},
+			]
+		},
+		{
+			m_strName = "FireRate"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_FIRE_RATE"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-4",
+						"-8",
+						"-16",
+						"-20",
+						"0",
+					]
+					m_eDisplayType = "EFireRate"
+					m_strLocTokenOverride = "BonusFireRate"
+					m_strCSSClass = "fire_rate"
+				},
+			]
+		},
+		{
+			m_strName = "TechDuration"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_BONUS_ABILITY_DURATION_PERCENTAGE"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-2",
+						"-5",
+						"-10",
+						"-13",
+						"0",
+					]
+					m_eDisplayType = "ETechDuration"
+					m_strLocTokenOverride = "BonusAbilityDurationPercent"
+					m_strCSSClass = "duration"
+				},
+			]
+		},
+		{
+			m_strName = "TechPower"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_TECH_POWER"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-5",
+						"-10",
+						"-20",
+						"-29",
+						"0",
+					]
+					m_eDisplayType = "ETechPower"
+					m_strLocTokenOverride = "TechPower"
+					m_strCSSClass = "tech_damage"
+				},
+			]
+		},
+		{
+			m_strName = "WeaponDamage"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_WEAPON_DAMAGE_INCREASE"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-7",
+						"-13",
+						"-26",
+						"-36",
+						"0",
+					]
+					m_eDisplayType = "EBaseWeaponDamageIncrease"
+					m_strLocTokenOverride = "WeaponPower"
+					m_strCSSClass = "bullet_damage"
+				},
+			]
+		},
+		{
+			m_strName = "Health"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_HEALTH_MAX"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-55",
+						"-115",
+						"-225",
+						"-360",
+						"0",
+					]
+					m_eDisplayType = "EMaxHealth"
+					m_strLocTokenOverride = "BonusMaxHealth"
+					m_strCSSClass = "health"
+				},
+			]
+		},
+		{
+			m_strName = "BulletResist"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_BULLET_AND_MELEE_RESIST_REDUCTION"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-2",
+						"-5",
+						"-9",
+						"-12",
+						"0",
+					]
+					m_eDisplayType = "EBulletArmorDamageReduction"
+					m_strLocTokenOverride = "BulletResist"
+					m_strCSSClass = "bullet_armor_up"
+				},
+			]
+		},
+		{
+			m_strName = "TechResist"
+			m_flRollWeight = 1.0
+			m_vecEffects = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_TECH_RESIST_REDUCTION"
+					m_strBonusPerTier = 
+					[
+						"0",
+						"-2",
+						"-5",
+						"-9",
+						"-12",
+						"0",
+					]
+					m_eDisplayType = "ETechArmorDamageReduction"
+					m_strLocTokenOverride = "TechArmorDamageReduction"
+					m_strCSSClass = "tech_armor_up"
+				},
+			]
+		},
+	]
+}

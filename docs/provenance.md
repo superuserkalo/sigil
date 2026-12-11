@@ -58,6 +58,15 @@ Those are data and protocol facts, not copied source files.
   Grimoire's `public/locker`, as Grimoire distributes the same files; the characters and their art
   belong to Valve. Stored in the repository since 2026-11-25 by the owner's decision, so the build
   no longer needs a Grimoire checkout.
+- The patch pages on sigilmods.app use copies of the Locker's 64 x 64 hero chip icons
+  (`hero_portraits/chip-icons`) in `site/img/heroes/` (44 WebP files, about 68 KB), copied by
+  `scripts/patches/hero_icons.py`; same source and owner as above.
+- Ability and item icons on those pages (`site/img/abilities/`, `site/img/items/`, 64 x 64 WebP,
+  about 835 KB) were fetched once, by hand, with `scripts/patches/game_icons.py` from
+  deadlock-api's public asset list (`api.deadlock-api.com/v1/assets/items`, pictures on
+  `assets-bucket.deadlock-api.com`), which redistributes them from the game files. They are
+  Valve's game art, used on the same basis as the hero portraits; the site hosts its own copies
+  and never loads them from deadlock-api.
 - Game paths come from the user's own Deadlock install.
 - API data comes from `api.deadlock-api.com`, Steam news, and GameBanana under
   their terms.

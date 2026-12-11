@@ -103,6 +103,8 @@ class _Parser:
 
     def advance(self):
         tok = self.cur
+        if tok[0] == "eof":
+            self.fail("unexpected end of input")
         self.cur = next(self.toks)
         return tok
 

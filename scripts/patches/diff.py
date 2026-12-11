@@ -6,6 +6,10 @@ two builds always give the same output.
 
 import re
 
+import gamedata
+import present
+import structdiff
+
 HERO_STATS = {
     "EMaxHealth": ("Max health", ""),
     "EBaseHealthRegen": ("Health regen", "/s"),
@@ -116,6 +120,7 @@ _PREFIX = re.compile(r"^(?:m_)?(?:fl|n|i|b|e|str|vec|map|un|f)?(?=[A-Z])")
 
 def humanize(name):
     name = _PREFIX.sub("", name.replace("MODIFIER_VALUE_", ""))
+    name = re.sub(r"^E(?=[A-Z][a-z])", "", name)  # enum names: EHeroBulletLifesteal
     if name.isupper():
         words = name.lower().split("_")
     else:
@@ -217,21 +222,36 @@ _AMBIGUOUS = re.compile(
     r"min|requirement|lockout|limit|gravity|lifetime|cost per|drain|tier)", re.I)
 
 
+# Labels whose direction is clear but which the word lists above cannot tell (both lists match,
+# or an ambiguous word does). Lower case label to the better way. Checked by hand, 2026-12-11.
+LABEL_DIRECTIONS = {
+    "headshot damage taken": "lower",
+    "health cost": "lower",
+    "arming duration": "lower",
+    "time to max debuff": "lower",
+    "stamina cooldown": "lower",  # present.py: stamina regen per second, as Valve writes it
+}
+
+
 def direction(label, old, new):
-    """'up' is better for the owner, 'down' is worse; None when the stat is ambiguous."""
+    """'buff' is better for the owner, 'nerf' is worse; None when the stat is ambiguous."""
     if not isinstance(old, (int, float)) or not isinstance(new, (int, float)):
         return None
     if isinstance(old, bool) or isinstance(new, bool) or old == new:
         return None
-    lower = bool(_LOWER_BETTER.search(label))
-    higher = bool(_HIGHER_BETTER.search(label))
-    if lower == higher:
-        return None
-    if _AMBIGUOUS.search(label) and not re.search(r"cooldown reduction", label, re.I):
-        return None
     # A sign flip (for example a bonus becoming a penalty) is never read as a direction.
     if old != 0 and new != 0 and (old > 0) != (new > 0):
         return None
+    fixed = LABEL_DIRECTIONS.get(label.strip().lower())
+    if fixed:
+        lower = fixed == "lower"
+    else:
+        lower = bool(_LOWER_BETTER.search(label))
+        higher = bool(_HIGHER_BETTER.search(label))
+        if lower == higher:
+            return None
+        if _AMBIGUOUS.search(label) and not re.search(r"cooldown reduction", label, re.I):
+            return None
     better = new < old if lower else new > old
     return "buff" if better else "nerf"
 
@@ -325,10 +345,14 @@ def compare(old, new):
                 if ab:
                     owners.setdefault(ab, {}).setdefault(hk, slot)
 
+    done = {}  # ability or item key -> the row base its semantic rows used
+    hero_base = {}
     for hk in hero_keys:
         oh, nh = old["heroes"].get(hk), new["heroes"].get(hk)
         name = (nh or oh)["name"]
         base = {"group": "heroes", "entity": hk, "entity_name": name}
+        hero_base[hk] = (dict(base, section="base", section_name="Base stats"),
+                         playable(old, hk) and playable(new, hk))
         if not playable(old, hk):
             changes.append(_event(dict(base, section="hero", section_name="Hero"),
                                   "added", "New hero"))
@@ -353,6 +377,7 @@ def compare(old, new):
                     continue
                 sname = _section_name(ent["kind"]) or ent["name"]
                 sbase = dict(base, section=ab, section_name=sname)
+                done[ab] = sbase
                 in_old = ab in oh["slots"].values() and oa is not None
                 in_new = ab in nh["slots"].values() and na is not None
                 if in_new and not in_old:
@@ -370,6 +395,7 @@ def compare(old, new):
             continue
         base = {"group": "general", "entity": "all_heroes", "entity_name": "All heroes",
                 "section": ab, "section_name": na["name"]}
+        done[ab] = base
         changes.extend(_value_changes(base, oa["values"], na["values"], labels))
 
     def in_shop(snap, key):
@@ -386,6 +412,7 @@ def compare(old, new):
                 "section": SLOT_NAMES.get(ent["slot"], "Other").lower(),
                 "section_name": SLOT_NAMES.get(ent["slot"], "Other"),
                 "item_tier": tier_number((ni or oi)["tier"])}
+        done[ik] = base
         if now and not was:
             changes.append(_event(base, "added", "Added to the shop"))
         elif was and not now:
@@ -397,11 +424,402 @@ def compare(old, new):
              "section": "game", "section_name": "Economy and objectives"}
     for ch in _value_changes(gbase, _general_keys(old), _general_keys(new), labels):
         changes.append(ch)
+    for ch in changes:
+        ch["layer"] = "mechanic" if ch.get("technical") else "value"
+
+    # Everything below was added in December 2026. It comes after the rows above so their ids
+    # stay as published.
+    extra = []
+    extra += _corrupted_changes(old.get("corrupted", {}), new.get("corrupted", {}))
+    extra += _other_abilities(old, new, hero_keys, done, labels)
+    extra += _structural(old, new, hero_keys, hero_base, done)
+    changes += extra
 
     for ch in changes:
         ch["text"] = describe(ch)
     _assign_ids(changes)
+    changes, _ = present.finish(changes)
+    used = {ch["id"] for ch in changes if ch.get("id")}
+    for ch in changes:
+        if not ch.get("id"):  # cluster rows
+            base = f"{slug(ch['entity_name'])}-{slug(ch['stat'].split(':', 1)[1])}"[:90]
+            cid, n = base, 2
+            while cid in used:
+                cid, n = f"{base}-{n}", n + 1
+            used.add(cid)
+            ch["id"] = cid
+        ch["text"] = describe(ch)
     return changes
+
+
+# ---------------------------------------------------------------- corrupted item downsides
+
+CORRUPT_STATS = {
+    "ETechCooldown": ("Ability cooldown reduction", "%"),
+    "ETechRange": ("Ability range", "%"),
+    "ETechRadius": ("Ability radius", "%"),
+    "EStamina": ("Stamina", ""),
+    "EStaminaRegenPercent": ("Stamina regen", "%"),
+    "EMaxMoveSpeed": ("Move speed", "m/s"),
+    "EFireRate": ("Fire rate", "%"),
+    "ETechDuration": ("Ability duration", "%"),
+    "ETechPower": ("Spirit power", ""),
+    "EBaseWeaponDamageIncrease": ("Weapon damage", "%"),
+    "EMaxHealth": ("Max health", ""),
+    "EBulletArmorDamageReduction": ("Bullet resist", "%"),
+    "ETechArmorDamageReduction": ("Spirit resist", "%"),
+}
+
+
+def _corrupted_changes(old, new):
+    """Rows for `m_vecCorruptedPenaltyDefs`: one per downside, effect and item tier."""
+    out = []
+    metas = {}
+    for vals in (old, new):
+        for k, v in vals.items():
+            if k.endswith(":meta"):
+                metas[k[:-5]] = v
+    for key in sorted(set(old) | set(new)):
+        if key.endswith(":meta"):
+            continue
+        o, n = old.get(key), new.get(key)
+        if o == n:
+            continue
+        parts = key.split(":")
+        name = parts[1]
+        base = {"group": "general", "entity": "corrupted_items", "entity_name": "Corrupted items",
+                "section": f"corrupt-{slug(name)}",
+                "section_name": f"Downside: {humanize(name).lower()}"}
+        if parts[2] == "weight":
+            label, unit, tier, dirn = "Roll weight (chance to get this downside)", "", None, None
+        else:
+            display = (metas.get(":".join(parts[:3])) or "").split("|")[0]
+            label, unit = CORRUPT_STATS.get(display, (humanize(parts[2]), ""))
+            tier = int(parts[3])
+            label = f"{label}, tier {tier} items"
+            dirn = None
+            if _num(o) and _num(n) and o <= 0 and n <= 0:
+                dirn = "buff" if n > o else "nerf"  # a smaller downside is better for the owner
+        ch = dict(base)
+        ch.update({"technical": False, "stat": key, "label": label, "tier": None,
+                   "kind": "changed", "old": o, "new": n, "unit": unit, "direction": dirn,
+                   "layer": "value"})
+        out.append(ch)
+    return out
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+# ---------------------------------------------------------------- abilities no hero row covers
+
+def _binders(snap_pair, hero_keys):
+    """ability -> set of heroes binding it in any slot, in either build."""
+    play, dev = {}, {}
+    for snap in snap_pair:
+        for hk, h in snap["heroes"].items():
+            for ab in h["slots"].values():
+                (play if hk in hero_keys else dev).setdefault(ab, set()).add(hk)
+    return play, dev
+
+
+def _ability_home(ab, ent, play, dev, heroes):
+    """Where a row about an ability no earlier pass covered belongs."""
+    sname = _section_name(ent["kind"]) or ent["name"]
+    owners = sorted(play.get(ab, ()))
+    if len(owners) == 1:
+        h = heroes.get(owners[0])
+        return {"group": "heroes", "entity": owners[0], "entity_name": h["name"],
+                "section": ab, "section_name": sname}
+    if len(owners) > 1:
+        return {"group": "general", "entity": "all_heroes", "entity_name": "All heroes",
+                "section": ab, "section_name": ent["name"]}
+    if dev.get(ab):
+        return {"group": "general", "entity": "in_development",
+                "entity_name": "Heroes in development", "section": ab, "section_name": ent["name"]}
+    return {"group": "general", "entity": "other_abilities", "entity_name": "Other abilities",
+            "section": ab, "section_name": ent["name"]}
+
+
+def _other_abilities(old, new, hero_keys, done, labels):
+    out = []
+    play, dev = _binders((old, new), hero_keys)
+    heroes = dict(old["heroes"])
+    heroes.update(new["heroes"])
+    for ab in sorted(set(old["abilities"]) | set(new["abilities"])):
+        if ab in done:
+            continue
+        oa, na = old["abilities"].get(ab), new["abilities"].get(ab)
+        base = _ability_home(ab, na or oa, play, dev, heroes)
+        done[ab] = base
+        if oa and na:
+            out.extend(_value_changes(base, oa["values"], na["values"], labels))
+        elif na:
+            out.append(_event(base, "added", "New ability"))
+        else:
+            out.append(_event(base, "removed", "Ability removed"))
+    for ik in sorted(set(old["items"]) | set(new["items"])):
+        if ik in done:
+            continue
+        oi, ni = old["items"].get(ik), new["items"].get(ik)
+        base = {"group": "general", "entity": "items_not_in_shop",
+                "entity_name": "Items not in the shop", "section": ik,
+                "section_name": (ni or oi)["name"]}
+        done[ik] = base
+        if oi and ni:
+            out.extend(_value_changes(base, oi["values"], ni["values"], labels))
+        elif ni:
+            out.append(_event(base, "added", "New item (not in the shop)"))
+        else:
+            out.append(_event(base, "removed", "Item removed"))
+    for ch in out:
+        ch.setdefault("layer", "mechanic" if ch.get("technical") else "value")
+        if ch["kind"] in ("added", "removed"):
+            ch["layer"] = "mechanic"
+    return out
+
+
+# ---------------------------------------------------------------- structural rows
+
+HERO_COVERED = {"m_mapStartingStats", "m_mapStandardLevelUpUpgrades", "m_eHeroDevelopmentState",
+                "m_bPlayerSelectable", "m_bDisabled", "m_bInDevelopment"}
+ABILITY_COVERED = set(gamedata.FLAG_FIELDS) | set(gamedata.ITEM_FIELDS)
+PROPERTY_UPGRADE_COVERED = {"m_strBonus", "m_strPropertyName", "m_eUpgradeType"}
+MAX_STRUCT_ROWS = 60  # per entity and section; the rest is counted in one row
+FILE_KIND = {"npc_units": "NPC", "misc": "map object", "modifiers": "modifier"}
+
+
+def _hero_covered(path, old, new):
+    head = path[0] if path else None
+    if head in HERO_COVERED:
+        return True
+    if head == "m_mapScalingStats" and len(path) >= 3 and path[2] == "flScale":
+        return True
+    if head == "m_mapBoundAbilities" and len(path) == 2 and path[1] in HERO_SLOTS:
+        return True  # reported as "New ability" or "Ability removed"
+    return False
+
+
+def _ability_covered(path, old, new):
+    if not path:
+        return False
+    head = path[0]
+    if head in ABILITY_COVERED:
+        return True
+    if head == "m_mapAbilityProperties" and len(path) == 2 and (old is None or new is None):
+        return True  # a property added or removed is a value row already
+    if head == "m_mapAbilityProperties" and len(path) >= 3:
+        prop = path[1]
+        if path[2] == "m_strValue":
+            return True
+        if path[2] == "m_subclassScaleFunction" and len(path) >= 4 and path[3] in (
+                "m_flStatScale", "m_eSpecificStatScaleType"):
+            return True
+        if prop in SKIP_PROPS:
+            return True  # internal properties, left out on purpose (see SKIP_PROPS)
+    if head == "m_vecAbilityUpgrades" and len(path) >= 5 and path[2] == "m_vecPropertyUpgrades":
+        return path[4] in PROPERTY_UPGRADE_COVERED
+    if head in ("m_mapWeaponInfos", "m_WeaponInfo"):
+        field = path[2] if head == "m_mapWeaponInfos" and len(path) >= 3 else (
+            path[1] if head == "m_WeaponInfo" and len(path) >= 2 else None)
+        if field in gamedata.WEAPON_FIELDS:
+            return True
+    return False
+
+
+def _generic_covered(path, old, new):
+    if not path:
+        return False
+    head = path[0]
+    if head in gamedata.GENERAL_PATHS:
+        return all(v is None or isinstance(gamedata.number(v), (int, float, bool))
+                   for v in (old, new) if not isinstance(v, (dict, list)))
+    if head == "m_vecCorruptedPenaltyDefs":
+        return "m_strBonusPerTier" in path or path[-1] == "m_flRollWeight" or (
+            len(path) >= 4 and path[2] == "m_vecEffects" and path[-1] == "m_strBonusPerTier")
+    return False
+
+
+def _struct_rows(base, found):
+    rows = []
+    for c in found:
+        lay = structdiff.layer(c)
+        label = structdiff.path_label(c.path)
+        block = isinstance(c.new if c.op == "added" else c.old, dict) and c.op != "changed"
+        ch = dict(base)
+        if block and structdiff.block_name(c.new if c.op == "added" else c.old) is None:
+            value = structdiff.summarise(c.new if c.op == "added" else c.old)
+            ch.update({"kind": "changed", "label": label,
+                       "old": value if c.op == "removed" else None,
+                       "new": value if c.op == "added" else None})
+        elif block:
+            value = c.new if c.op == "added" else c.old
+            name = structdiff.summarise(value)
+            cls = str(value.get("_class") or "")
+            noun = "modifier" if cls.startswith("modifier") else "block"
+            where = structdiff.path_label(c.path[:-1]) if c.path[-1].startswith("[") else label
+            text = (f"New {noun}: {name}" if c.op == "added" else f"Removed {noun}: {name}")
+            if where and where.lower() != str(name).lower():
+                text += f" ({where.lower()})"
+            ch.update({"kind": c.op, "label": text, "old": None, "new": None})
+        elif c.op != "changed" and c.path[-1].startswith("[=") and isinstance(
+                c.new if c.op == "added" else c.old, str):
+            # one name added to or removed from a list of names
+            value = c.new if c.op == "added" else c.old
+            ch.update({"kind": c.op, "old": None, "new": None,
+                       "label": f"{structdiff.path_label(c.path[:-1])}: {value}"})
+        else:
+            ch.update({"kind": "changed", "label": label,
+                       "old": _plain(c.old), "new": _plain(c.new)})
+        stat = "struct:" + "/".join(str(p) for p in c.path)
+        ch.update({"technical": False, "stat": stat[:300], "tier": None, "unit": "",
+                   "direction": None, "layer": lay})
+        rows.append(ch)
+    rows.sort(key=lambda r: (r["layer"] != "mechanic", r["stat"]))
+    rows = _collapse(base, rows)
+    out, extra = [], {}
+    for r in rows:
+        key = r["layer"]
+        if sum(1 for x in out if x["layer"] == key) < MAX_STRUCT_ROWS:
+            out.append(r)
+        else:
+            extra[key] = extra.get(key, 0) + 1
+    for key, n in sorted(extra.items()):
+        ch = dict(base)
+        ch.update({"kind": "changed", "label": f"{n} more {key} changes in this block (see the game files)",
+                   "old": None, "new": None, "technical": False, "stat": f"struct:more-{key}",
+                   "tier": None, "unit": "", "direction": None, "layer": key})
+        out.append(ch)
+    return out
+
+
+COLLAPSE_OVER = 25  # rows under one top-level key; more become one counted row
+COLLAPSE_INTERNAL_OVER = 5  # the same for keys with only internal rows
+
+
+def _collapse(base, rows):
+    """Big tables (draft pools, popularity data) become one row with a count each."""
+    heads = {}
+    for r in rows:
+        head = r["stat"][len("struct:"):].split("/", 1)[0]
+        heads.setdefault(head, []).append(r)
+    out = []
+    for r in rows:
+        head = r["stat"][len("struct:"):].split("/", 1)[0]
+        group = heads[head]
+        limit = COLLAPSE_INTERNAL_OVER if all(g["layer"] == "internal" for g in group) \
+            else COLLAPSE_OVER
+        if len(group) <= limit:
+            out.append(r)
+        elif group[0] is r:
+            n = len(group)
+            added = sum(1 for g in group if g["kind"] == "added")
+            removed = sum(1 for g in group if g["kind"] == "removed")
+            layers = {g["layer"] for g in group}
+            ch = dict(base)
+            extra = ", ".join(x for x in (f"{added} added" if added else "",
+                                          f"{removed} removed" if removed else "") if x)
+            ch.update({"kind": "changed", "old": None, "new": None, "count": n,
+                       "label": f"{structdiff.path_label((head,))}: {n} values changed"
+                                + (f" ({extra})" if extra else ""),
+                       "technical": False, "stat": f"struct:{head}/*", "tier": None,
+                       "unit": "", "direction": None,
+                       "layer": "mechanic" if "mechanic" in layers else "internal"})
+            out.append(ch)
+    return out
+
+
+def _plain(v):
+    v = structdiff.summarise(v)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return gamedata.number(v)
+    if isinstance(v, str):
+        n = gamedata.number(v)
+        return n if isinstance(n, (int, float)) and not isinstance(n, bool) else v
+    return v
+
+
+def _top(tree):
+    return {k: v for k, v in (tree or {}).items() if k not in structdiff.META_KEYS}
+
+
+def _structural(old, new, hero_keys, hero_base, done):
+    """Rows for everything in the tracked files the semantic passes above do not read."""
+    ot, nt = old.get("trees") or {}, new.get("trees") or {}
+    if not ot or not nt:
+        return []
+    out = []
+
+    # heroes.vdata
+    oh, nh = _top(ot.get("heroes")), _top(nt.get("heroes"))
+    for key in sorted(set(oh) | set(nh)):
+        o, n = oh.get(key), nh.get(key)
+        if o == n:
+            continue
+        if key in hero_base:
+            base, both = hero_base[key]
+            if not both:
+                continue  # reported as a new or removed hero
+            out += _struct_rows(base, structdiff.diff(o, n, covered=_hero_covered))
+            continue
+        h = new["heroes"].get(key) or old["heroes"].get(key)
+        name = h["name"] if h else structdiff.humanize_name(key).capitalize()
+        suffix = " (in development)" if key.startswith("hero_") and key != "hero_base" else ""
+        if key == "hero_base":
+            name = "Hero template (all heroes inherit it)"
+        base = {"group": "general", "entity": key, "entity_name": name + suffix,
+                "section": "base", "section_name": ""}
+        out += _entity_rows(base, o, n)
+
+    # abilities.vdata
+    oa, na = _top(ot.get("abilities")), _top(nt.get("abilities"))
+    for key in sorted(set(oa) | set(na)):
+        o, n = oa.get(key), na.get(key)
+        if o == n or o is None or n is None:
+            continue  # whole entries added or removed are rows already (see _other_abilities)
+        base = done.get(key)
+        if base is None:
+            base = {"group": "general", "entity": "other_abilities",
+                    "entity_name": "Other abilities", "section": key,
+                    "section_name": structdiff.humanize_name(key)}
+        out += _struct_rows(base, structdiff.diff(o, n, covered=_ability_covered))
+
+    # generic_data.vdata
+    og, ng = _top(ot.get("generic")), _top(nt.get("generic"))
+    gbase = {"group": "general", "entity": "game", "entity_name": "Game",
+             "section": "game", "section_name": "Economy and objectives"}
+    out += _struct_rows(gbase, structdiff.diff(og, ng, covered=_generic_covered))
+
+    # npc_units, misc, modifiers: one entity per top-level entry
+    for fkey, kind in FILE_KIND.items():
+        if fkey not in ot or fkey not in nt:
+            continue
+        of, nf = _top(ot[fkey]), _top(nt[fkey])
+        for key in sorted(set(of) | set(nf)):
+            o, n = of.get(key), nf.get(key)
+            if o == n:
+                continue
+            name = new.get("names", {}).get(key) or old.get("names", {}).get(key) or \
+                structdiff.humanize_name(key).capitalize()
+            base = {"group": "general", "entity": f"{fkey}-{key}",
+                    "entity_name": f"{name} ({kind})", "section": "base", "section_name": ""}
+            out += _entity_rows(base, o, n)
+    return out
+
+
+def _entity_rows(base, o, n):
+    """Rows for one top-level entry; a whole entry added or removed is one row."""
+    if o is None or n is None:
+        value = n if o is None else o
+        whole = structdiff.Change((base["entity"],), "added" if o is None else "removed", o, n)
+        ch = dict(base)
+        ch.update({"kind": whole.op, "label": "New entry" if o is None else "Entry removed",
+                   "old": None, "new": None, "technical": False, "stat": "struct:entry",
+                   "tier": None, "unit": "", "direction": None,
+                   "layer": structdiff.layer(whole)})
+        return [ch]
+    return _struct_rows(base, structdiff.diff(o, n))
 
 
 def _general_keys(snap):
@@ -440,6 +858,19 @@ def describe(ch):
     if ch["kind"] in ("added", "removed"):
         return f"{where}: {ch['label']}"
     label = ch["label"]
+    if ch.get("is_bonus"):
+        # An upgrade's own bonus, not the ability's value (see present.py).
+        t = f"{where} T{ch['tier']} upgrade"
+        od, nd = ch.get("old_display"), ch.get("new_display")
+        if ch.get("upgrade_type") not in ("EAddToBase", "EAddToScale", "EMultiplyBase",
+                                          "EMultiplyScale"):
+            return (f"{t} value ({label}): {fmt(ch['old'], ch['unit'])} to "
+                    f"{fmt(ch['new'], ch['unit'])}")
+        if ch.get("old") is None:
+            return f"{t} now changes {label} by {nd}"
+        if ch.get("new") is None:
+            return f"{t} no longer changes {label} (was {od})"
+        return f"{t}: {od} {label} to {nd} {label}"
     if ch["tier"]:
         label = f"{label} (upgrade {ch['tier']})"
     return f"{where}: {label} {fmt(ch['old'], ch['unit'])} to {fmt(ch['new'], ch['unit'])}"
@@ -450,7 +881,6 @@ def _assign_ids(changes):
     for ch in changes:
         if ch["stat"].startswith("general:"):
             ch["label"] = general_label(ch["stat"])
-            ch["text"] = f"{ch['entity_name']}: {ch['label']} {fmt(ch['old'])} to {fmt(ch['new'])}"
         parts = [slug(ch["entity_name"])]
         if ch["section"] not in ("base", "hero", "game") and ch["group"] != "items":
             parts.append(slug(ch["section_name"]))
@@ -466,7 +896,11 @@ def _assign_ids(changes):
         ch["id"] = cid
 
 
+LAYER_ORDER = {"value": 0, "mechanic": 1, "internal": 2}
+
+
 def sort_key(ch):
     order = {"heroes": 0, "items": 1, "general": 2}
     return (order.get(ch["group"], 9), ch["entity_name"].lower(), ch["entity"], ch["section"],
-            ch["tier"] or 0, ch["label"].lower(), ch["stat"])
+            LAYER_ORDER.get(ch.get("layer"), 0), ch["tier"] or 0, ch["label"].lower(),
+            ch["stat"])

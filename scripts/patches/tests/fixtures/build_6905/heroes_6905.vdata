@@ -1,0 +1,33 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+	hero_bebop = 
+	{
+		m_eHeroDevelopmentState = "EHeroDevState_Release"
+		m_strHeroGender = "male"
+		m_flSlipperyAccelResistance = 0.5
+		m_bAnimateLowFrictionFromVelocity = true
+		m_mapStartingStats = 
+		{
+			EMaxHealth = 800.0
+		}
+		m_mapBoundAbilities = 
+		{
+			ESlot_Signature_1 = "citadel_ability_sticky_bomb"
+			ESlot_Ability_Innate_3 = "citadel_ability_melee_parry"
+		}
+	}
+	hero_haze = 
+	{
+		m_eHeroDevelopmentState = "EHeroDevState_Release"
+		m_strHeroGender = "male"
+		m_mapStartingStats = 
+		{
+			EMaxHealth = 800.0
+		}
+		m_mapBoundAbilities = 
+		{
+			ESlot_Signature_1 = "ability_sleep_dagger"
+			ESlot_Ability_Innate_3 = "citadel_ability_melee_parry"
+		}
+	}
+}

@@ -127,16 +127,21 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(by_text["Haze: Max health 670 to 695"]["direction"], "buff")
         self.assertIn("Haze, Sleep Dagger: Cooldown 30s to 25s", by_text)
         self.assertEqual(by_text["Haze, Sleep Dagger: Cooldown 30s to 25s"]["direction"], "buff")
-        up = by_text["Haze, Sleep Dagger: Cooldown (upgrade 2) -17s to -20s"]
-        self.assertEqual((up["tier"], up["direction"]), (2, "buff"))
+        up = by_text["Haze, Sleep Dagger T2 upgrade: -17s Cooldown to -20s Cooldown"]
+        self.assertEqual((up["tier"], up["direction"], up["is_bonus"]), (2, "buff", True))
+        self.assertEqual((up["old_display"], up["new_display"]), ("-17s", "-20s"))
         self.assertIn("Haze, Weapon: Bullet damage 5.26 to 5.5", by_text)
         self.assertIn("Headshot Booster: Headshot Damage 45 to 40", by_text)
         self.assertEqual(by_text["Headshot Booster: Headshot Damage 45 to 40"]["direction"], "nerf")
         flag = [c for c in changes if c.get("technical")]
         self.assertEqual(len(flag), 1)
         self.assertEqual((flag[0]["old"], flag[0]["new"]), ("on", "off"))
-        # A hero who is not in the roster is not reported.
-        self.assertFalse(any("Wip" in c["text"] for c in changes))
+        # A hero who is not in the roster is not a hero row; its ability is listed with the
+        # heroes in development.
+        self.assertFalse(any(c["entity"] == "hero_wip" for c in changes))
+        wip = [c for c in changes if c["section"] == "ability_wip"]
+        self.assertEqual([(c["entity"], c["old"], c["new"]) for c in wip],
+                         [("in_development", 1, 9)])
         ids = [c["id"] for c in changes]
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -236,7 +241,10 @@ class NotesTests(unittest.TestCase):
                 {"gid": "3", "title": "10-24-2024 Update", "date": 5050, "tags": [],
                  "contents": "Hero Labs. For the full patch notes, visit the forums: a: b: c:"}]
         builds = [{"id": "a", "time": 900}, {"id": "b", "time": 1100}, {"id": "c", "time": 5100}]
-        self.assertEqual(notes.pair_with_builds(news, builds), {"1": "a"})
+        # Every post from Valve's feed pairs (since build 6905); the patch notes go first.
+        self.assertEqual(notes.pair_with_builds(news, builds), {"1": "a", "2": "b", "3": "c"})
+        self.assertTrue(notes.is_patch_post(news[0]))
+        self.assertFalse(notes.is_patch_post(news[2]))  # links to the forum: shown, not checked
 
 
 class GenerateTests(unittest.TestCase):

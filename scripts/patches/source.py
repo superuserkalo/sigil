@@ -67,10 +67,12 @@ class GitHubSource:
     def commits(self, paths, since=None, limit=300):
         """Commits that touched any of `paths`, newest first: [{sha, date, build}]."""
         seen = {}
-        for path in paths:
+        for path in (paths or [None]):
             page = 1
-            while page <= 10:
-                q = {"path": path, "per_page": "100", "page": str(page)}
+            while page <= 20:
+                q = {"per_page": "100", "page": str(page)}
+                if path:
+                    q["path"] = path
                 if since:
                     q["since"] = since
                 url = f"https://api.github.com/repos/{REPO}/commits?" + urllib.parse.urlencode(q)
@@ -89,6 +91,21 @@ class GitHubSource:
                     break
                 page += 1
         return sorted(seen.values(), key=lambda c: c["date"], reverse=True)[:limit]
+
+    def builds(self, paths, since=None):
+        """Every build commit since `since`, oldest first, with the tracked paths it touched:
+        [{sha, date, build, touched}]. One commit list per path tells which files changed."""
+        touched = {}
+        for path in paths:
+            for c in self.commits([path], since=since):
+                touched.setdefault(c["sha"], set()).add(path)
+        out = []
+        for c in self.commits([], since=since, limit=2000):
+            if c["build"]:
+                c["touched"] = sorted(touched.get(c["sha"], ()))
+                out.append(c)
+        out.sort(key=lambda c: (c["date"], c["build"]))
+        return out
 
     def parent(self, sha):
         url = f"https://api.github.com/repos/{REPO}/commits/{sha}"
@@ -137,6 +154,33 @@ class LocalGitSource:
                 res.append({"sha": sha, "date": date, "build": build_number(subject)})
         return res[:limit]
 
+    def builds(self, paths, since=None):
+        """Every build commit since `since`, oldest first, with the tracked paths it touched."""
+        args = ["log", "--format=@%H%x09%cI%x09%s", "--name-only", "--no-renames", "HEAD"]
+        if since:
+            args.insert(1, f"--since={since}")
+        out = self._git(*args)
+        if out is None:
+            raise SourceError("git log failed")
+        res, cur, wanted = [], None, set(paths)
+        for line in out.decode("utf-8", "replace").splitlines():
+            if line.startswith("@"):
+                sha, date, subject = (line[1:].split("\t", 2) + ["", ""])[:3]
+                cur = None
+                if _SHA.match(sha):
+                    cur = {"sha": sha, "date": date, "build": build_number(subject),
+                           "touched": set()}
+                    res.append(cur)
+            elif line and cur is not None and line in wanted:
+                cur["touched"].add(line)
+        out = []
+        for c in res:
+            if c["build"]:
+                c["touched"] = sorted(c["touched"])
+                out.append(c)
+        out.sort(key=lambda c: (c["date"], c["build"]))
+        return out
+
     def parent(self, sha):
         out = self._git("rev-parse", f"{sha}^")
         if not out:
@@ -159,6 +203,8 @@ def steam_news(count=300):
     for it in items:
         if not isinstance(it, dict):
             continue
+        if it.get("feedname") not in (None, "steam_community_announcements"):
+            continue  # Valve's own announcements only, never third-party press feeds
         out.append({
             "gid": str(it.get("gid", ""))[:32],
             "title": str(it.get("title", ""))[:200],
