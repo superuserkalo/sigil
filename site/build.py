@@ -507,6 +507,21 @@ def footer(pages):
 """
 
 
+def rating_row():
+    """The "Rate Sigil" row under the download links. Served hidden: site.js shows it only after
+    Sigil's own service answers with the real count (see services/telemetry/src/site-rating.ts),
+    so without script or without the service it never appears. One per page: the ids are fixed."""
+    star = ('<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 '
+            '18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg>')
+    stars = "".join(
+        f'<button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="{n}" '
+        f'tabindex="{0 if n == 1 else -1}" aria-label="{n} star{"" if n == 1 else "s"}">{star}</button>'
+        for n in range(1, 6))
+    return (f'<div class="rate" data-rate hidden><span class="rate__label" id="rate-label">Rate Sigil</span>'
+            f'<div class="rate__stars" role="radiogroup" aria-labelledby="rate-label" aria-describedby="rate-line">'
+            f'{stars}</div><p class="rate__line" id="rate-line" aria-live="polite"></p></div>')
+
+
 def cta_block(position, heading_tag="h2", heading="Download Sigil", hid="get-sigil", link=None):
     href, text = link or (GITHUB, "View the source on GitHub")
     return f"""<section class="getit" aria-labelledby="{hid}">
@@ -515,6 +530,7 @@ def cta_block(position, heading_tag="h2", heading="Download Sigil", hid="get-sig
     <p class="getit__line">{PLATFORM_LINE}</p>
   </div>
   <div class="getit__act">{dl_choice(position)}<a class="textlink" href="{href}">{text}</a></div>
+  {rating_row()}
 </section>"""
 
 

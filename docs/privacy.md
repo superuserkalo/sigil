@@ -3,7 +3,7 @@
 Status: active. Describes the behavior of the code in this repository at 0.1.42. The telemetry
 Worker in `services/telemetry/` is deployed. The desktop app has the Settings > Privacy switches and
 sends only what they allow.
-Updated: 2026-11-25
+Updated: 2026-12-11
 
 This page lists every service Sigil contacts, what each one receives, and how to turn it off.
 Sigil's own receiving end is a Cloudflare Worker in this repository, so the code that handles each
@@ -303,6 +303,33 @@ request. No cookie, visitor id, address, user agent or time finer than the day i
 (`services/telemetry/migrations/0009_site_downloads.sql`). The site's page views are counted by
 Vercel Web Analytics, which sets no cookie. Added 2026-12-07 at the owner's request, in place of
 Vercel's paid custom events.
+
+## The website's ratings
+
+Not part of the app. The "Rate Sigil" row in the download panel of sigilmods.app (the home page's
+Get Sigil block and every content page's download block) shows real ratings of Sigil that visitors
+gave there. Added 2026-12-11 at the owner's request.
+
+- Reading: the page asks the Worker for the summary (`GET /v1/site/rating`: count, average to one
+  decimal, and how many ratings each star has). The request carries nothing about the visitor; the
+  answer is public and cacheable for 5 minutes. If the Worker cannot be reached, the row does not
+  appear. The average is shown only from 5 ratings; below that the row says "Be one of the first
+  to rate it".
+- Sending: only when the visitor presses a star, the page sends `{"stars": N}` (`POST
+  /v1/site/rating`, an integer from 1 to 5, JSON, admitted only from the site's Origin).
+- Stored: one row per counted rating with the stars, the UTC day, and a network marker: an HMAC under
+  the existing `PRODUCT_BUCKET_KEY` secret of the caller's IPv4 /24 or IPv6 /48 with its own label,
+  so it matches no crosshair or product row. No address, user agent, page, text, cookie or visitor id
+  (`services/telemetry/migrations/0011_site_ratings.sql`).
+- While a row's marker is set, a second rating from the same network replaces that row (stars and
+  day) instead of adding one. The daily job clears the marker 30 days after the row's day; the stars
+  and the day stay and keep counting. A rating from that network after the window adds a new row.
+- The browser keeps the chosen star in `localStorage` (`sigil-rating`) so the page can show "You
+  rated it N stars" and offer a change. Nothing else is kept.
+- To send nothing: do not press a star.
+- Structured data: from 5 ratings, the home page's `SoftwareApplication` data gets `aggregateRating`
+  with the same average and count the row shows. Below 5, nothing is added. No rating is ever
+  seeded or estimated.
 
 ## Catalog search index
 

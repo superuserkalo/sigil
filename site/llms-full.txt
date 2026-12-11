@@ -773,7 +773,7 @@ Deadlock never runs a program shipped inside a mod, so a mod has no reason to in
 
 ## This website
 
-sigilmods.app sets no cookies. It counts page views with Vercel Web Analytics, which keeps no visitor id. When you press a Download button, Sigil's own service adds one to a counter for that day, your system (Windows or Linux), which button it was, the page and your country. It stores no address and nothing that identifies you. The heroes you pick under My heroes on the patch pages stay in your browser and are sent nowhere.
+sigilmods.app sets no cookies. It counts page views with Vercel Web Analytics, which keeps no visitor id. When you press a Download button, Sigil's own service adds one to a counter for that day, your system (Windows or Linux), which button it was, the page and your country. It stores no address and nothing that identifies you. The Rate Sigil row asks the same service for the current ratings, a request that carries nothing about you. A rating is sent only when you press a star, and it is only the number of stars. The service stores the stars, the day and a keyed code made from the first part of your network address (never the address itself), so for 30 days a second rating from the same network replaces the first instead of adding one. After 30 days the code is deleted; the stars and the day stay and keep counting. Your browser remembers which star you pressed so the page can show it. To send nothing, do not press a star. The heroes you pick under My heroes on the patch pages stay in your browser and are sent nowhere.
 
 ## Download Sigil
 

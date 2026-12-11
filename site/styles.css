@@ -908,3 +908,54 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   }
   .btn:active { transform: none; }
 }
+
+/* "Rate Sigil": one row across the bottom of the download panel. Served hidden; with script it
+   keeps its height (invisible) until Sigil's service answers, so nothing below moves. Stars are
+   drawn buttons: an outline, filled in --ink up to the chosen or pointed-at star. */
+.rate {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 57px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.rate[hidden] { display: none; }
+.js .rate[hidden] { display: flex; visibility: hidden; }
+.rate__label { font-size: var(--size-fine); font-weight: 600; color: var(--ink); min-width: 9.5em; }
+.rate__stars { display: flex; }
+.rate__star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+}
+.rate__star svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: miter; }
+.rate__star.is-on { color: var(--ink); }
+.rate__star.is-on svg { fill: currentColor; }
+.rate__star:active { transform: scale(0.92); }
+.rate__star:focus-visible { outline-offset: -2px; }
+.rate[aria-busy="true"] .rate__star { cursor: progress; }
+.rate__line { min-height: 24px; line-height: 24px; font-size: var(--size-fine); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .rate { min-height: 117px; }
+  .rate__label { flex-basis: 100%; }
+  .rate__star { width: 44px; height: 44px; }
+  .rate__star svg { width: 22px; height: 22px; }
+  .rate__line { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rate__star:active { transform: none; }
+}

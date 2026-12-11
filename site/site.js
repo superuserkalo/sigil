@@ -100,6 +100,7 @@
       });
     });
   }
+  rating();
 
   var menu = document.querySelector("[data-menu]");
   if (!menu) return;
@@ -151,4 +152,146 @@
   panel.addEventListener("click", function (e) {
     if (e.target.closest("a")) close(false);
   });
+
+  // "Rate Sigil": real ratings from Sigil's own service (services/telemetry/src/site-rating.ts).
+  // The row is served hidden and is shown only once the service answers; if it cannot be reached
+  // the row is removed. A rating is sent only when the visitor presses a star. The average is shown
+  // from 5 ratings, and only then does the home page's structured data get the same two numbers.
+  function rating() {
+    var row = document.querySelector("[data-rate]");
+    if (!row || !window.fetch || !window.JSON) return;
+    var API = "https://sigil-telemetry.gantchevkaloyan.workers.dev/v1/site/rating";
+    var KEY = "sigil-rating";
+    var MIN_SHOWN = 5;
+    var group = row.querySelector(".rate__stars");
+    var stars = Array.prototype.slice.call(row.querySelectorAll(".rate__star"));
+    var label = row.querySelector(".rate__label");
+    var line = row.querySelector(".rate__line");
+    var mine = remembered(), summary = null, busy = false;
+
+    function remembered() {
+      try { var n = Number(localStorage.getItem(KEY)); return n >= 1 && n <= 5 && n % 1 === 0 ? n : 0; } catch (_) { return 0; }
+    }
+    function remember(n) { try { localStorage.setItem(KEY, String(n)); } catch (_) { /* private mode */ } }
+    function drop() { if (row.parentNode) row.parentNode.removeChild(row); }
+    // Only an answer with the service's exact shape is shown: nothing is filled in or guessed.
+    function valid(s) {
+      if (!s || typeof s.count !== "number" || s.count % 1 !== 0 || s.count < 0) return false;
+      if (!Array.isArray(s.histogram) || s.histogram.length !== 5) return false;
+      var sum = 0;
+      for (var i = 0; i < 5; i++) { if (typeof s.histogram[i] !== "number" || s.histogram[i] < 0) return false; sum += s.histogram[i]; }
+      if (sum !== s.count) return false;
+      return s.count === 0 ? s.average === null : typeof s.average === "number" && s.average >= 1 && s.average <= 5;
+    }
+    function starsText(n) { return n + (n === 1 ? " star" : " stars"); }
+
+    function paint(n) {
+      stars.forEach(function (b, i) { b.classList.toggle("is-on", i < n); });
+    }
+    function settle() {
+      paint(mine);
+      stars.forEach(function (b, i) {
+        b.setAttribute("aria-checked", i + 1 === mine ? "true" : "false");
+        b.tabIndex = i + 1 === (mine || 1) ? 0 : -1;
+      });
+    }
+
+    // The home page's SoftwareApplication node gets aggregateRating with the numbers on screen,
+    // only from MIN_SHOWN ratings. The JSON is parsed, changed and written back as text.
+    function markup(shown) {
+      var node = document.querySelector('script[type="application/ld+json"]');
+      if (!node) return;
+      try {
+        var data = JSON.parse(node.textContent);
+        var graph = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+        var app = null;
+        for (var i = 0; i < graph.length; i++) if (graph[i] && graph[i]["@type"] === "SoftwareApplication") app = graph[i];
+        if (!app) return;
+        if (shown) {
+          app.aggregateRating = { "@type": "AggregateRating", ratingValue: shown.value, ratingCount: shown.count, bestRating: 5, worstRating: 1 };
+        } else if (app.aggregateRating) {
+          delete app.aggregateRating;
+        } else {
+          return;
+        }
+        node.textContent = JSON.stringify(data, null, 2)
+          .replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+      } catch (_) { /* leave the structured data as served */ }
+    }
+
+    function render(thanked) {
+      var shown = summary.count >= MIN_SHOWN ? { value: summary.average.toFixed(1), count: summary.count } : null;
+      var parts = [];
+      if (mine) parts.push("You rated it " + starsText(mine) + ".");
+      if (shown) parts.push(shown.value + " from " + shown.count + " ratings");
+      else if (!mine) parts.push("Be one of the first to rate it");
+      label.textContent = thanked ? "Thanks for rating" : mine ? "Change your rating" : "Rate Sigil";
+      line.textContent = parts.join(" ");
+      settle();
+      markup(shown);
+    }
+
+    function send(n) {
+      if (busy) return;
+      if (n === mine) { render(false); return; }
+      busy = true;
+      row.setAttribute("aria-busy", "true");
+      fetch(API, { method: "POST", mode: "cors", credentials: "omit", headers: { "content-type": "application/json" }, body: JSON.stringify({ stars: n }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (s) {
+          if (!valid(s)) throw new Error("shape");
+          summary = s;
+          mine = n;
+          remember(n);
+          render(true);
+        })
+        .catch(function () {
+          settle();
+          line.textContent = "Your rating could not be sent. Try again later.";
+        })
+        .then(function () { busy = false; row.removeAttribute("aria-busy"); });
+    }
+
+    group.addEventListener("click", function (e) {
+      var b = e.target.closest(".rate__star");
+      if (b) send(Number(b.getAttribute("data-stars")));
+    });
+    // Arrow keys move between stars without sending; Enter or Space sends the focused one.
+    group.addEventListener("keydown", function (e) {
+      var i = stars.indexOf(document.activeElement);
+      if (i === -1) return;
+      var to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: 4 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      to = Math.max(0, Math.min(4, to));
+      stars.forEach(function (b, k) { b.tabIndex = k === to ? 0 : -1; });
+      stars[to].focus();
+    });
+    group.addEventListener("focusin", function (e) {
+      var b = e.target.closest(".rate__star");
+      if (b) paint(Number(b.getAttribute("data-stars")));
+    });
+    group.addEventListener("focusout", function (e) { if (!group.contains(e.relatedTarget)) paint(mine); });
+    group.addEventListener("mouseover", function (e) {
+      var b = e.target.closest(".rate__star");
+      if (b) paint(Number(b.getAttribute("data-stars")));
+    });
+    group.addEventListener("mouseleave", function () {
+      var f = stars.indexOf(document.activeElement);
+      paint(f === -1 ? mine : f + 1);
+    });
+
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); if (!summary) drop(); }, 8000);
+    fetch(API, { mode: "cors", credentials: "omit", signal: controller ? controller.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (s) {
+        clearTimeout(timer);
+        if (!valid(s) || !row.parentNode) throw new Error("shape");
+        summary = s;
+        render(false);
+        row.removeAttribute("hidden");
+      })
+      .catch(function () { clearTimeout(timer); drop(); });
+  }
 })();
