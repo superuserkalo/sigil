@@ -1,17 +1,15 @@
-// Layout probe for /deadlock-config (and any other page). Runs in the page: paste it into the
-// console, or let site/test/configs-layout.run.cjs drive it through headless Chrome at several
-// widths. It scrolls through the page and reports:
-//   overlaps:  two visible sibling blocks whose boxes intersect (the "Console line drawn on top of
-//              the Community crosshairs grid" class of bug, which only shows once a sticky block
-//              has scrolled over its neighbour);
-//   overflows: an element that sticks out of its container (sideways or downwards), or holds
-//              content wider than itself without scrolling or an ellipsis;
-//   hidden:    text or a control with something else drawn on top of it, whatever the two are to
-//              each other in the tree (bars marked data-sticky-bar and the site header are meant
-//              to cover what scrolls under them and do not count);
-//   covered:   a control hidden under a fixed bar when scrolled as far as it goes;
-//   hscroll:   the page scrolls sideways.
-// Returns a Promise of { width, overlaps, overflows, hidden, covered, hscroll }.
+// What the site's layout probe (layout-probe.js) does not look for, because it needs scrolling:
+// the config builder has blocks that stay put while the page moves (the crosshair preview, the
+// rail, the bottom bar), and a block like that can end up drawn over its neighbours only after
+// a scroll. This runs in the page, walks it from top to bottom and reports:
+//   hidden:    text or a control with something else drawn on top of it at some scroll position,
+//              whatever the two are to each other in the tree (the "Console line drawn on top of
+//              the Community crosshairs grid" bug; bars marked data-sticky-bar and the site
+//              header are meant to cover what scrolls under them and do not count);
+//   overflows: a box shorter than what it holds, so the rest lands on whatever follows;
+//   covered:   a control hidden under a fixed bar when scrolled as far as it goes.
+// site/test/configs-layout.run.cjs drives it, with layout-probe.js, over every state of the
+// builder. Returns a Promise of { width, overflows, hidden, covered }.
 (function () {
   "use strict";
 
@@ -39,52 +37,23 @@
     return shown(el, cs);
   }
 
+  // A box shorter than what it holds.
   function scan(root, found, tolerance) {
     var all = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
     all.forEach(function (parent) {
-      if (parent.closest("svg") || parent.closest("[hidden]") || parent.closest("[data-probe-skip]")) return;
+      if (parent === root || parent.closest("svg") || parent.closest("[hidden]") || parent.closest("[data-probe-skip]")) return;
       var pcs = getComputedStyle(parent);
-      if (pcs.display === "none") return;
-      var kids = [];
+      // display: contents leaves no box of its own.
+      if (pcs.display === "none" || pcs.display === "contents" || pcs.display === "inline" || pcs.overflowY !== "visible") return;
+      var pr = parent.getBoundingClientRect();
       for (var i = 0; i < parent.children.length; i++) {
         var k = parent.children[i];
         var cs = getComputedStyle(k);
-        // A bar that is meant to stay put over what scrolls under it is not an overlap.
-        if (block(k, cs) && !k.hasAttribute("data-sticky-bar")) kids.push({ el: k, r: k.getBoundingClientRect(), cs: cs });
-      }
-      for (var a = 0; a < kids.length; a++) {
-        for (var b = a + 1; b < kids.length; b++) {
-          var x = Math.min(kids[a].r.right, kids[b].r.right) - Math.max(kids[a].r.left, kids[b].r.left);
-          var y = Math.min(kids[a].r.bottom, kids[b].r.bottom) - Math.max(kids[a].r.top, kids[b].r.top);
-          if (x > tolerance && y > tolerance) {
-            var key = describe(kids[a].el) + " x " + describe(kids[b].el);
-            if (!found.overlaps[key]) found.overlaps[key] = { a: describe(kids[a].el), b: describe(kids[b].el), by: Math.round(x) + "x" + Math.round(y), scrollY: Math.round(scrollY) };
-          }
-        }
-      }
-      // Sideways overflow of a child out of this box.
-      var clips = pcs.overflowX !== "visible";
-      var pr = parent.getBoundingClientRect();
-      var clipsY = pcs.overflowY !== "visible";
-      kids.forEach(function (kid) {
-        if (!clips && (kid.r.right > pr.right + tolerance || kid.r.left < pr.left - tolerance)) {
-          var key = describe(kid.el) + " out of " + describe(parent);
-          if (!found.overflows[key]) found.overflows[key] = { el: describe(kid.el), container: describe(parent), by: Math.round(Math.max(kid.r.right - pr.right, pr.left - kid.r.left)) + " px sideways" };
-        }
-        // Downwards: the box is shorter than what it holds, so the rest lands on whatever follows.
-        if (!clipsY && parent !== root && pcs.display !== "inline" && kid.cs.position !== "sticky" && kid.r.bottom > pr.bottom + tolerance + 1) {
-          var keyY = describe(kid.el) + " below " + describe(parent);
-          if (!found.overflows[keyY]) found.overflows[keyY] = { el: describe(kid.el), container: describe(parent), by: Math.round(kid.r.bottom - pr.bottom) + " px downwards" };
-        }
-      });
-      // Content wider than its own box, cut off or spilling.
-      if (parent.scrollWidth > parent.clientWidth + tolerance && parent.clientWidth > 0 && shown(parent, pcs) && pcs.display !== "inline") {
-        var scrolls = pcs.overflowX === "auto" || pcs.overflowX === "scroll";
-        var ellipsis = pcs.textOverflow === "ellipsis" && pcs.overflowX === "hidden";
-        var hiddenText = pcs.clip !== "auto" || parent.clientWidth <= 2;
-        if (!scrolls && !ellipsis && !hiddenText && parent !== document.documentElement && parent !== document.body) {
-          var key2 = describe(parent) + " content";
-          if (!found.overflows[key2]) found.overflows[key2] = { el: describe(parent), container: "(its own content)", by: (parent.scrollWidth - parent.clientWidth) + " px sideways" };
+        if (!block(k, cs) || cs.position === "sticky" || k.hasAttribute("data-sticky-bar")) continue;
+        var r = k.getBoundingClientRect();
+        if (r.bottom > pr.bottom + tolerance + 1) {
+          var key = describe(k) + " below " + describe(parent);
+          if (!found.overflows[key]) found.overflows[key] = { el: describe(k), container: describe(parent), by: Math.round(r.bottom - pr.bottom) + " px downwards" };
         }
       }
     });
@@ -140,7 +109,7 @@
         if (!top || top === el || el.contains(top) || top.contains(el)) continue;
         if (bar(top)) continue;
         // A drawn control sits on its own input: both live in one label or one control wrapper.
-        var wrap = el.closest("label, [data-ctl]");
+        var wrap = el.closest("[data-ctl]") || el.closest("label");
         if (wrap && wrap.contains(top)) continue;
         var key = describe(el) + " under " + describe(top);
         if (!found.hidden[key]) found.hidden[key] = { el: describe(el), under: describe(top), scrollY: Math.round(scrollY) };
@@ -152,7 +121,9 @@
   function covered(root, found) {
     var bars = Array.prototype.filter.call(document.querySelectorAll("body *"), function (el) {
       var cs = getComputedStyle(el);
-      return cs.position === "fixed" && shown(el, cs) && el.getBoundingClientRect().width > innerWidth * 0.6;
+      var r = el.getBoundingClientRect();
+      // A bar, not the backdrop of an open sheet or dialog (that one is meant to cover the page).
+      return cs.position === "fixed" && shown(el, cs) && r.width > innerWidth * 0.6 && r.height < innerHeight * 0.5;
     });
     if (!bars.length) return;
     var controls = root.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]");
@@ -166,7 +137,10 @@
         var br = bar.getBoundingClientRect();
         var y = Math.min(r.bottom, br.bottom) - Math.max(r.top, br.top);
         var x = Math.min(r.right, br.right) - Math.max(r.left, br.left);
-        if (x > 2 && y > 2) found.covered[describe(el)] = { el: describe(el), under: describe(bar) };
+        if (x <= 2 || y <= 2) return;
+        // Covered only if the bar is what is drawn there (a sheet above the bar is not under it).
+        var top = document.elementFromPoint(Math.max(r.left, br.left) + x / 2, Math.max(r.top, br.top) + y / 2);
+        if (top && bar.contains(top)) found.covered[describe(el)] = { el: describe(el), under: describe(bar) };
       });
     });
   }
@@ -177,7 +151,7 @@
     options = options || {};
     var root = document.querySelector(options.root || "main") || document.body;
     var tolerance = options.tolerance == null ? 1.5 : options.tolerance;
-    var found = { overlaps: {}, overflows: {}, hidden: {}, covered: {} };
+    var found = { overflows: {}, hidden: {}, covered: {} };
     var start = scrollY;
     var max = document.documentElement.scrollHeight - innerHeight;
     var step = Math.max(120, Math.round(innerHeight * 0.4));
@@ -193,8 +167,6 @@
     var values = function (o) { return Object.keys(o).map(function (k) { return o[k]; }); };
     return {
       width: innerWidth,
-      hscroll: document.documentElement.scrollWidth > innerWidth + 1 ? document.documentElement.scrollWidth - innerWidth : 0,
-      overlaps: values(found.overlaps),
       overflows: values(found.overflows),
       hidden: values(found.hidden),
       covered: values(found.covered)

@@ -11,8 +11,9 @@
 //   SigilControls.enhance(root) upgrade once
 //   SigilControls.sync(root)    after setting .value from script: redraw labels and slider fills
 //
-// Segmented controls, checkboxes, switches and radio cards are native inputs drawn by CSS, so
-// they need nothing from here. Sliders get their filled part, colour swatches their hex field.
+// Segmented controls (the site's .seg over native radios), checkboxes, switches and radio cards
+// are native inputs drawn by CSS, so they need nothing from here. Sliders get their filled
+// part, colour swatches their hex field.
 (function () {
   "use strict";
 
@@ -314,6 +315,8 @@
   });
   document.addEventListener("change", function (e) {
     var t = e.target;
+    // A select changed from script keeps its button's label right.
+    if (t && t._ctl) redraw(t);
     if (!t || !t.classList || !t.classList.contains("ctl-color__hex")) return;
     var swatch = t.parentNode.querySelector('input[type="color"]');
     var v = t.value.trim();
@@ -378,13 +381,14 @@
           return "<option" + attrs({ value: opt[0], selected: String(opt[0]) === String(o.value), "data-note": opt[2] }) + ">" + esc(opt[1]) + "</option>";
         }).join("") + "</select>";
     },
-    // A segmented control: one of a few. o: { name, value, label, attrs (on every input), fill }
+    // A segmented control: one of a few, as radios inside the site's .seg.
+    // o: { name, value, label, labelledby, attrs (on every input), fill }
     seg: function (options, o) {
       o = o || {};
-      return '<span class="ctl-seg' + (o.fill ? " ctl-seg--fill" : "") + '" role="radiogroup"' + attrs({ "aria-label": o.label, "aria-labelledby": o.labelledby }) + ">" +
+      return '<span class="seg' + (o.fill ? " seg--fill" : "") + '" role="radiogroup"' + attrs({ "aria-label": o.label, "aria-labelledby": o.labelledby }) + ">" +
         options.map(function (opt) {
-          return '<label class="ctl-seg__opt"><input type="radio"' + attrs({ name: o.name, value: opt[0], checked: String(opt[0]) === String(o.value) }) + attrs(o.attrs) +
-            "><span>" + esc(opt[1]) + "</span></label>";
+          return '<label class="seg__b"' + attrs({ "data-label": opt[1] }) + '><input type="radio" class="seg__in"' +
+            attrs({ name: o.name, value: opt[0], checked: String(opt[0]) === String(o.value) }) + attrs(o.attrs) + ">" + esc(opt[1]) + "</label>";
         }).join("") + "</span>";
     },
     // o: { checked, attrs, id }. `label` is text; `extra` is trusted markup after it.

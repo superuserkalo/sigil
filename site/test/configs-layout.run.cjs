@@ -1,10 +1,14 @@
-// Runs configs-layout.probe.js on every step of /deadlock-config at several widths, in headless
-// Chrome, and fails when a box overlaps a sibling, sticks out of its container or the page scrolls
-// sideways. No dependencies: Chrome's DevTools protocol over Node's own WebSocket.
+// Walks every state of /deadlock-config (each step, open groups, a build from a shared link, the
+// sheet, Server mode) at several widths in headless Chrome and runs two probes in each:
+// layout-probe.js, the site's own (overflow, overlap, clipped text, small touch targets, headings),
+// and configs-layout.probe.js, which scrolls the page for things drawn over other things.
+// layout-run.mjs loads a page as it opens; this one presses its way into the states behind that.
+// No dependencies: Chrome's DevTools protocol over Node's own WebSocket.
 //
 //   node site/test/configs-layout.run.cjs                 serves site/ itself and probes it
 //   node site/test/configs-layout.run.cjs http://host     probes a server that is already running
 //   CHROME=/path/to/chrome WIDTHS=1440,1024,390 node ...
+//   SHOTS=dir node ...                                     also saves a full-page picture of every state
 //
 // Other scripts can require this file for `launch` and `serve` (screenshots, interaction checks).
 "use strict";
@@ -176,40 +180,69 @@ async function launch() {
 }
 
 const PROBE = fs.readFileSync(path.join(__dirname, "configs-layout.probe.js"), "utf8");
+// The site's probe, when this checkout has it.
+const SITE_PROBE = fs.existsSync(path.join(__dirname, "layout-probe.js")) ? fs.readFileSync(path.join(__dirname, "layout-probe.js"), "utf8") : "";
 
-// The states to probe: [name, hash, script run in the page before probing].
+// The states to probe: [name, hash, script run in the page before probing]. `link` is a build from
+// a shared link with a dropped line and a suggested change.
+const LINK = Buffer.from(JSON.stringify({
+  p: { i: "optilock-ultra-potato", e: { cl_ragdoll_limit: "5", sv_cheats: "1" }, v: 1 },
+  x: { dotSize: 8, pipGap: 2 },
+  s: { fps_max: "240", citadel_camera_hero_fov: "85", rcon_password: "x" },
+  b: [["F5", "toggleconsole"], ["MOUSE4", "citadel_purchase_quickbuy"]],
+  l: { novid: true, api: "vulkan" }
+})).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const GB = Buffer.from(JSON.stringify({ p: { i: "gb-dyson" } })).toString("base64").replace(/=+$/, "");
+const click = (sel) => "document.querySelector('" + sel + "').click()";
 const STATES = [
   ["config", "#performance", ""],
-  ["config-tune", "#performance", "document.querySelector('[data-tune-open]') && document.querySelector('[data-tune-open]').click()"],
+  ["config-more", "#performance", click("[data-more] summary")],
+  ["config-gamebanana", "#performance~" + GB, ""],
+  ["tune", "#tune", ""],
+  ["tune-group-and-row", "#tune", click("#area-shadows") + "; await new Promise((r) => setTimeout(r, 150)); " + click("[data-row]")],
+  ["tune-search", "#tune", "var i = document.querySelector('[data-filter]'); i.value = 'fov'; i.dispatchEvent(new Event('input', { bubbles: true }))"],
+  ["tune-compare", "#tune", "var s = document.querySelector('#tune-cmp'); s.selectedIndex = 2; s.dispatchEvent(new Event('change', { bubbles: true }))"],
+  ["tune-gamebanana", "#tune~" + GB, ""],
   ["crosshair", "#crosshair", ""],
+  ["crosshair-community", "#crosshair", click("[data-xh-disc=community] summary") + "; " + click("[data-xh-disc=console] summary")],
   ["binds", "#binds", ""],
+  ["binds-added", "#binds", click("#bind-add") + "; " + click("#bind-add")],
   ["settings", "#settings", ""],
+  ["settings-all-open", "#settings", click("#grp-launch") + "; " + click("#grp-Audio") + "; await new Promise((r) => setTimeout(r, 150)); " + click("#set-citadel_camera_overrides_enabled")],
   ["hud", "#hud", ""],
+  ["hud-all-open", "#hud", "document.querySelectorAll('#p-hud details:not([open]) > summary').forEach((s) => s.click())"],
   ["files", "#files", ""],
-  ["server", "#server", ""]
+  ["files-from-link", "#files~" + LINK, "document.querySelectorAll('#p-files details > summary').forEach((s) => s.click())"],
+  ["link-review", "#tune~" + LINK, click("#notice-review")],
+  ["sheet", "#crosshair", "var b = document.querySelector('[data-sheet-open]'); if (b && b.offsetParent) b.click()"],
+  ["server", "#server", ""],
+  ["server-docker-rcon", "#server", click("[data-srv=how][value=docker]") + "; await new Promise((r) => setTimeout(r, 150)); " + click("#srv-rcon")]
 ];
 
-async function probeAll(base, widths) {
+async function probeAll(base, widths, shots) {
   const browser = await launch();
   const failures = [];
   try {
     const p = await browser.page();
     for (const width of widths) {
+      // Touch emulation at phone widths, so the touch sizes are what gets measured.
       await p.size(width, width < 700 ? 844 : 900, width < 700);
       for (const [name, hash, script] of STATES) {
         await p.goto("about:blank");
         await p.goto(base + "/deadlock-config" + hash);
-        await p.until("document.querySelector('.cb.is-ready') || document.querySelector('[data-mount=build] > *')");
+        await p.until("document.querySelector('.cb.is-ready')");
         await p.wait(250);
-        if (script) { await p.eval(script); await p.wait(250); }
+        if (script) { await p.eval("(async () => { " + script + " })()"); await p.wait(300); }
+        if (shots) await p.shot(path.join(shots, width + "-" + name + ".png"), true);
         await p.eval(PROBE);
         const r = await p.eval("window.cbLayoutProbe()");
-        const n = r.overlaps.length + r.overflows.length + r.hidden.length + r.covered.length + (r.hscroll ? 1 : 0);
-        console.log((n ? "FAIL " : "ok   ") + width + " " + name + (n ? "" : ""));
+        // The anchor check scrolls to every in-page target: once per width is enough.
+        const site = SITE_PROBE ? (await p.eval(SITE_PROBE), await p.eval("window.layoutProbe({ anchors: " + (name === "config") + " })")) : [];
+        const n = r.overflows.length + r.hidden.length + r.covered.length + site.length;
+        console.log((n ? "FAIL " : "ok   ") + width + " " + name);
         if (n) {
-          failures.push({ width, name, r });
-          if (r.hscroll) console.log("       page scrolls sideways by " + r.hscroll + " px");
-          r.overlaps.forEach((o) => console.log("       overlap " + o.by + " at scroll " + o.scrollY + ": " + o.a + "  /  " + o.b));
+          failures.push({ width, name, r, site });
+          site.forEach((f) => console.log("       " + f.kind + ": " + f.where + "  " + f.detail));
           r.overflows.forEach((o) => console.log("       overflow " + o.by + ": " + o.el + "  in  " + o.container));
           r.hidden.forEach((o) => console.log("       hidden at scroll " + o.scrollY + ": " + o.el + "  under  " + o.under));
           r.covered.forEach((o) => console.log("       covered: " + o.el + "  under  " + o.under));
@@ -231,9 +264,9 @@ if (require.main === module) {
     let base = process.argv[2];
     let server = null;
     if (!base) { server = await serve(path.join(__dirname, "..")); base = server.url; }
-    const failures = await probeAll(base.replace(/\/$/, ""), widths);
+    const failures = await probeAll(base.replace(/\/$/, ""), widths, process.env.SHOTS || "");
     if (server) server.close();
     if (failures.length) { console.log("\n" + failures.length + " state(s) with layout problems."); process.exit(1); }
-    console.log("\nNo overlaps, no overflow, no sideways scroll.");
+    console.log("\nNothing found" + (SITE_PROBE ? "." : " (layout-probe.js is not in this checkout: only the scrolling checks ran)."));
   })().catch((err) => { console.error(err); process.exit(1); });
 }

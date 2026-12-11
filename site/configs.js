@@ -76,7 +76,7 @@
   }
 
   var live = document.createElement("p");
-  live.className = "cb-sr";
+  live.className = "vh";
   live.setAttribute("aria-live", "polite");
   root.appendChild(live);
   function say(text) { live.textContent = ""; setTimeout(function () { live.textContent = text; }, 30); }
@@ -370,7 +370,7 @@
     var out = [];
     out.push(prev ? '<button type="button" class="cb-btn" id="nav-prev" data-go="prev">Back</button>' : "<span></span>");
     out.push('<span class="cb-nav__end">');
-    if (next && next !== "files") out.push('<button type="button" class="cb-link" id="nav-files" data-go="files">Skip to files</button>');
+    if (next && next !== "files") out.push('<button type="button" class="linkbtn" id="nav-files" data-go="files">Skip to files</button>');
     if (next) out.push('<button type="button" class="btn btn--small" id="nav-next" data-go="next">' + (next === "files" ? "Get your files" : "Next: " + h(STEP_NAME[next])) + "</button>");
     out.push("</span>");
     redraw(function () { navMount.innerHTML = out.join(""); });
@@ -397,7 +397,7 @@
     if (S.tab === "server" || S.tab === "files") { barMount.innerHTML = ""; return; }
     redraw(function () {
       barMount.innerHTML =
-        '<button type="button" class="cb-bar__build" id="bar-build" data-sheet-open aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
+        '<button type="button" class="cb-bar__build" id="bar-build" data-sheet-open data-probe-ok="clipped" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
         '<span class="cb-bar__label">Your build</span><span class="cb-bar__sum">' + h(buildLine()) + "</span></button>" +
         (next ? '<button type="button" class="btn btn--small" id="bar-next" data-go="next">' + (next === "files" ? "Get files" : "Next") + "</button>" : "");
     });
@@ -690,12 +690,12 @@
     var lo = c ? null : linkOnlyById(S.perf.id);
     if (lo) {
       return '<h3 class="cb-detail__name">' + h(lo.name) + "</h3>" +
-        '<p class="cb-detail__note">Hosted on GameBanana without a licence that allows copying it, so its settings are not shown here. Sigil downloads it on your PC, shows you the file and applies it.</p>' +
-        '<p class="cb-detail__facts"><a class="cb-link" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a><a class="cb-link" href="#get-sigil">Get Sigil</a></p>';
+        '<p class="cb-detail__note">' + h(lo.note) + " On GameBanana only: Sigil applies it.</p>" +
+        '<p class="cb-detail__facts"><a class="linkbtn" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a><a class="linkbtn" href="#get-sigil">Get Sigil</a></p>';
     }
     if (!c) return "";
-    var facts = ['<span>' + h(metaLine(c)) + "</span>", '<a class="cb-link" href="' + h(c.link) + '" rel="noopener">Source</a>'];
-    if (c.source.license === "GPL-3.0") facts.push('<a class="cb-link" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>');
+    var facts = ['<span>' + h(metaLine(c)) + "</span>", '<a class="linkbtn" href="' + h(c.link) + '" rel="noopener">Source</a>'];
+    if (c.source.license === "GPL-3.0") facts.push('<a class="linkbtn" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>');
     else facts.push("<span>" + h(c.source.license) + "</span>");
     return '<h3 class="cb-detail__name">' + h(c.name) + "</h3>" +
       '<p class="cb-detail__note">' + h(c.note) + " " + h(c.quality.line) + "</p>" +
@@ -713,8 +713,8 @@
     redraw(function () {
       perfMount.innerHTML =
         '<div class="cb-cfgs" role="radiogroup" aria-label="Config">' + first.map(function (c) { return cardHtml(c, "level"); }).join("") + "</div>" +
-        '<details class="ctl-disc cb-more-cfgs" data-more' + (open ? " open" : "") + '><summary><span class="ctl-disc__label">More configs</span><span class="ctl-disc__n">' + more.length + "</span></summary>" +
-        '<div class="ctl-disc__body"><div class="cb-toolbar">' + C.html.seg(levels, { name: "cb-level", value: levelFilter, label: "Level", attrs: { "data-level": true } }) + "</div>" +
+        '<details class="fold cb-fold cb-more-cfgs" data-more' + (open ? " open" : "") + '><summary><span class="cb-fold__label">More configs</span><span class="cb-fold__n">' + more.length + '</span><span class="qa__mark" aria-hidden="true"></span></summary>' +
+        '<div class="cb-fold__body"><div class="cb-toolbar">' + C.html.seg(levels, { name: "cb-level", value: levelFilter, label: "Level", attrs: { "data-level": true } }) + "</div>" +
         '<div class="cb-cfgs" role="radiogroup" aria-label="More configs" data-more-grid>' + moreGridHtml() + "</div></div></details>" +
         '<div class="cb-detail" data-detail aria-live="polite">' + detailHtml() + "</div>";
     });
@@ -787,12 +787,12 @@
         ctl = '<input type="text" inputmode="decimal" class="ctl-num" id="' + id + '" data-edit="' + h(key) + '" value="' + h(value == null ? "" : value) + '" aria-label="' + h(k[1]) + '" autocomplete="off" spellcheck="false">';
       }
       out.push('<div class="cb-keyrow' + (mine != null ? " is-mine" : "") + '">' +
-        '<span class="cb-keyrow__name"><span class="cb-keyrow__label">' + h(k[1]) + "</span>" +
-        '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(key) + '" title="' + h(key) + '">' + h(key) + "</button></span>" +
+        '<span class="cb-keyrow__name" data-ctl><span class="cb-keyrow__label">' + h(k[1]) + "</span>" +
+        '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(key) + '" title="' + h(key) + '" data-probe-ok="target clipped"><span>' + h(key) + "</span></button></span>" +
         '<span class="cb-val" data-label="Stock">' + h(stock == null ? "" : stock) + "</span>" +
         '<span class="cb-val is-config" data-label="Config">' + h(configValue == null ? "" : configValue) + "</span>" +
         '<span class="cb-keyrow__ctl">' + ctl + "</span>" +
-        '<span class="cb-keyrow__end">' + (mine != null ? '<button type="button" class="cb-link" id="' + id + '-reset" data-undo="' + h(key) + '" aria-label="Reset ' + h(k[1]) + ' to the config">Reset</button>' : "") + "</span></div>");
+        '<span class="cb-keyrow__end">' + (mine != null ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-undo="' + h(key) + '" aria-label="Reset ' + h(k[1]) + ' to the config">Reset</button>' : "") + "</span></div>");
     });
     return out.join("");
   }
@@ -806,6 +806,7 @@
     var mine = has(S.perf.edits, r.key) ? S.perf.edits[r.key] : "";
     var id = "edit-" + domId(r.key);
     var lines = [];
+    lines.push('<p class="cb-edit__key">' + h(r.key) + "</p>");
     lines.push('<p class="cb-edit__help">' + h(f ? (f.help || "Valve wrote no description for this setting.") : "Not in Valve's public list of settings.") + "</p>");
     if (f) {
       var facts = "Default " + (f.d === "" ? "empty" : f.d);
@@ -816,7 +817,7 @@
     }
     lines.push('<div class="cb-edit__ctl"><label class="cb-label" for="' + id + '">Your value</label>' +
       '<input class="ctl-input cb-mono" id="' + id + '" data-edit="' + h(r.key) + '" value="' + h(mine) + '" placeholder="' + h(configValue || stockOf(r.key) || "") + '" autocomplete="off" spellcheck="false">' +
-      (mine !== "" ? '<button type="button" class="cb-link" id="' + id + '-reset" data-undo="' + h(r.key) + '">Reset</button>' : "") + "</div>");
+      (mine !== "" ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-undo="' + h(r.key) + '">Reset</button>' : "") + "</div>");
     return '<div class="cb-edit">' + lines.join("") + "</div>";
   }
 
@@ -836,10 +837,12 @@
       (open ? editHtml(r, configValue) : "") + "</div>";
   }
 
-  // A closed group holds no rows: they are written when it is opened.
+  // A closed group holds no rows: they are written just before it opens (lazy holds how).
+  var lazy = {};
   function groupHtml(id, label, count, body, open) {
-    return '<details class="ctl-disc cb-area" data-area="' + h(id) + '"' + (open ? " open" : "") + '><summary id="area-' + h(id) + '"><span class="ctl-disc__label">' + h(label) +
-      '</span><span class="ctl-disc__n">' + count + '</span></summary><div class="ctl-disc__body">' + (open ? body() : "") + "</div></details>";
+    lazy[id] = body;
+    return '<details class="fold cb-fold cb-area" data-area="' + h(id) + '"' + (open ? " open" : "") + '><summary id="area-' + h(id) + '"><span class="cb-fold__label">' + h(label) +
+      '</span><span class="cb-fold__n">' + count + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body">' + (open ? body() : "") + "</div></details>";
   }
 
   function tableHtml(c) {
@@ -868,7 +871,9 @@
       if (r.kind === "switch") { switches.push(r); return; }
       (byArea[r.area] = byArea[r.area] || []).push(r);
     });
-    var narrowed = !!filter || show !== "config" || !!other;
+    // A search and "Yours" open every group they leave rows in; a comparison keeps them closed,
+    // each with its count of differences.
+    var narrowed = !!filter || show !== "config";
     var headHtml = function (cmp) {
       return '<div class="cb-row cb-row--head" aria-hidden="true"><span>Setting</span><span>Stock</span><span>Config</span>' +
         (cmp ? '<span title="' + h(cmp.name) + '">' + h(cmp.name) + "</span>" : "") + "<span>Yours</span></div>";
@@ -892,7 +897,7 @@
       var list = byArea[area];
       if (!list) return;
       out.push(groupHtml(area, AREA_LABEL[area], list.length, function () {
-        return '<div class="cb-rows' + (other ? " cb-rows--cmp" : "") + '">' + head + list.map(function (r) { return rowHtml(r, other, otherValues); }).join("") + "</div>";
+        return '<div class="cb-rows' + (other ? " cb-rows--cmp" : "") + '" data-probe-ok="clipped">' + head + list.map(function (r) { return rowHtml(r, other, otherValues); }).join("") + "</div>";
       }, isOpen(area, list)));
     });
     // A search also looks through every setting the game takes in gameinfo.gi, so one the config
@@ -906,13 +911,13 @@
         var some = extra.slice(0, 12).map(function (k) { return { key: k, value: null, kind: "valve", area: "valve" }; });
         shown += some.length;
         out.push(groupHtml("valve", "Not in this config", extra.length, function () {
-          return '<div class="cb-rows">' + headHtml(null) + some.map(function (r) { return rowHtml(r, null, {}); }).join("") + "</div>" +
+          return '<div class="cb-rows" data-probe-ok="clipped">' + headHtml(null) + some.map(function (r) { return rowHtml(r, null, {}); }).join("") + "</div>" +
             (extra.length > some.length ? '<p class="cb-note">' + (extra.length - some.length) + " more. Type more of the name.</p>" : "");
         }, true));
       }
     }
     if (!shown) {
-      out.push('<p class="cb-empty">' + (show === "mine" && !filter ? "You have not changed a setting yet. Open a group and pick a row." : "No setting matches.") + "</p>");
+      out.push('<p class="cb-empty">' + (show === "mine" && !filter ? "No changes yet." : "No setting matches.") + "</p>");
     }
     return out.join("");
   }
@@ -954,7 +959,7 @@
       var lo = linkOnlyById(S.perf.id);
       redraw(function () {
         tuneMount.innerHTML = '<div class="cb-blank"><p class="cb-blank__title">Nothing to tune here</p><p class="cb-note">' +
-          h(lo ? lo.name + " stays on GameBanana, so its settings are not on this page. Sigil shows and applies it." : "Pick a config first.") +
+          h(lo ? lo.name + " is on GameBanana only. Sigil applies it." : "Pick a config first.") +
           '</p><p><button type="button" class="cb-btn" id="tune-back" data-go="performance">Pick another config</button></p></div>';
       });
       return;
@@ -967,7 +972,8 @@
         '<section class="cb-sec" aria-labelledby="tune-keys"><h3 class="cb-sec__title" id="tune-keys">Key settings</h3><div class="cb-keys" data-keys>' + keysHtml(c) + "</div></section>" +
         '<section class="cb-sec" aria-labelledby="tune-all"><h3 class="cb-sec__title" id="tune-all">All settings</h3>' +
         '<div class="cb-toolbar cb-toolbar--tune">' +
-        '<input type="search" class="ctl-input" id="tune-find" data-filter placeholder="Search settings" aria-label="Search settings" value="' + h(S.filter || "") + '" autocomplete="off" spellcheck="false">' +
+        '<span class="field"><input type="search" class="field__in" id="tune-find" data-filter placeholder="Search settings" aria-label="Search settings" value="' + h(S.filter || "") + '" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="field__x" id="tune-find-clear" data-filter-clear aria-label="Clear the search"' + (S.filter ? "" : " hidden") + "></button></span>" +
         C.html.seg([["config", "All"], ["mine", "Yours"]], { name: "cb-show", value: S.show === "mine" ? "mine" : "config", label: "Show", attrs: { "data-show": true } }) +
         C.html.select(cmp, { id: "tune-cmp", value: S.cmp, label: "Compare with", attrs: { "data-cmp": true } }) +
         "</div>" +
@@ -1021,15 +1027,23 @@
   }
 
   function wireTune() {
-    track(tuneMount, "data-area", function (area, open) {
-      openAreas[area] = open;
-      var c = currentConfig();
-      if (!open || !c) return;
-      redraw(function () {
-        $("[data-table]", tuneMount).innerHTML = tableHtml(c);
-        $("[data-extras]", tuneMount).innerHTML = extrasHtml(c);
-      });
-    });
+    track(tuneMount, "data-area", function (area, open) { openAreas[area] = open; });
+    // A group's rows are written before it opens, so the opening shows them. A click on the
+    // summary comes first; anything else that opens it (find in page, a script) is caught after.
+    var fill = function (details) {
+      var body = $(".cb-fold__body", details);
+      var id = details.getAttribute("data-area");
+      if (body && !body.firstChild && lazy[id]) { body.innerHTML = lazy[id](); C.enhance(body); }
+    };
+    tuneMount.addEventListener("click", function (e) {
+      var summary = e.target.closest("summary");
+      var details = summary && summary.parentNode;
+      if (details && details.hasAttribute("data-area") && !details.open) fill(details);
+    }, true);
+    tuneMount.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (d.hasAttribute && d.hasAttribute("data-area") && d.open && !$(".cb-fold__body", d).firstChild) { openAreas[d.getAttribute("data-area")] = true; fill(d); }
+    }, true);
     tuneMount.addEventListener("click", function (e) {
       var t = e.target;
       var undo = t.closest("[data-undo]");
@@ -1037,6 +1051,13 @@
         delete S.perf.edits[undo.getAttribute("data-undo")];
         refreshTable();
         say("Back to the config's value.");
+        return;
+      }
+      if (t.closest("[data-filter-clear]")) {
+        var find = $("[data-filter]", tuneMount);
+        find.value = "";
+        find.dispatchEvent(new Event("input", { bubbles: true }));
+        find.focus();
         return;
       }
       var row = t.closest("[data-row]");
@@ -1062,6 +1083,7 @@
       var t = e.target;
       if (t.matches("[data-filter]")) {
         S.filter = t.value;
+        $("[data-filter-clear]", tuneMount).hidden = !t.value;
         var c = currentConfig();
         if (c) $("[data-table]", tuneMount).innerHTML = tableHtml(c);
       }
@@ -1140,7 +1162,7 @@
   function renderXh() {
     if (!xhMount || !X) return;
     var presets = (D.xhPresets || []).map(function (p) {
-      return '<button type="button" class="cb-chip" id="xhp-' + h(domId(p.id)) + '" data-xhp="b:' + h(p.id) + '">' + h(p.name) + "</button>";
+      return '<button type="button" class="chip" id="xhp-' + h(domId(p.id)) + '" data-xhp="b:' + h(p.id) + '">' + h(p.name) + "</button>";
     }).join("");
     var community = D.crosshairs.map(function (p, i) {
       return '<button type="button" class="cb-mini" id="xhc-' + i + '" data-xhp="c:' + i + '"><canvas width="44" height="44" data-mini="' + i + '" aria-hidden="true"></canvas><span>' + h(p.name) + "</span></button>";
@@ -1160,10 +1182,10 @@
         '<fieldset class="cb-fs"><legend>Start from</legend><div class="cb-chips">' + presets + "</div></fieldset>" +
         '<fieldset class="cb-fs"><legend>Colour</legend><div class="cb-colours">' + colourHtml("color", "Crosshair") + colourHtml("outlineColor", "Outline") + "</div></fieldset>" +
         groups + "</div></div>" +
-        (community ? '<details class="ctl-disc" data-xh-disc="community"' + (xhOpen.community ? " open" : "") + '><summary><span class="ctl-disc__label">Community crosshairs</span><span class="ctl-disc__n">' + D.crosshairs.length + '</span></summary><div class="ctl-disc__body"><div class="cb-minis">' + community + "</div></div></details>" : "") +
-        '<details class="ctl-disc" data-xh-disc="console"' + (xhOpen.console ? " open" : "") + '><summary><span class="ctl-disc__label">Console line</span></summary><div class="ctl-disc__body">' +
+        (community ? '<details class="fold cb-fold" data-xh-disc="community"' + (xhOpen.community ? " open" : "") + '><summary><span class="cb-fold__label">Community crosshairs</span><span class="cb-fold__n">' + D.crosshairs.length + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><div class="cb-minis">' + community + "</div></div></details>" : "") +
+        '<details class="fold cb-fold" data-xh-disc="console"' + (xhOpen.console ? " open" : "") + '><summary><span class="cb-fold__label">Console line</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body">' +
         '<pre class="cb-pre"><code data-xh-console></code></pre>' +
-        '<p class="cb-acts"><button type="button" class="cb-btn" id="xh-copy" data-xh-copy>Copy</button><span class="cb-note">Paste it into the game console to try it now.</span></p></div></details>';
+        '<p class="cb-acts"><button type="button" class="cb-btn" id="xh-copy" data-xh-copy>Copy</button><span class="cb-note">For the game console.</span></p></div></details>';
     });
     drawXh();
     drawMinis();
@@ -1354,7 +1376,7 @@
 
   function sumRow(name, what, step, action, empty) {
     return '<li class="cb-sum__row' + (empty ? " is-empty" : "") + '"><span class="cb-sum__name">' + h(name) + "</span>" +
-      '<button type="button" class="cb-link" id="sum-' + h(domId(name)) + '" data-go="' + step + '" aria-label="' + h(action + " " + name) + '">' + h(action) + "</button>" +
+      '<button type="button" class="linkbtn" id="sum-' + h(domId(name)) + '" data-go="' + step + '" aria-label="' + h(action + " " + name) + '">' + h(action) + "</button>" +
       '<span class="cb-sum__what">' + h(what) + "</span></li>";
   }
 
@@ -1433,7 +1455,7 @@
 
     if (suggestions.length) {
       var box = el("div", "cb-notice__suggest");
-      box.appendChild(el("h3", "cb-notice__sub", "Suggested by the link, not in any file until you apply it"));
+      box.appendChild(el("h3", "cb-notice__sub", "Suggested by the link. Not written until applied."));
       var list = el("ul", "cb-suggest");
       suggestions.forEach(function (sg, i) {
         var li = el("li");
@@ -1448,7 +1470,7 @@
         list.appendChild(li);
       });
       box.appendChild(list);
-      var ignore = el("button", "cb-link", "Ignore all");
+      var ignore = el("button", "linkbtn", "Ignore all");
       ignore.type = "button";
       ignore.id = "suggest-ignore";
       ignore.setAttribute("data-suggest-ignore", "");
@@ -1456,22 +1478,25 @@
       sec.appendChild(box);
     }
 
-    var details = el("details", "ctl-disc cb-notice__lines");
+    var details = el("details", "fold cb-fold cb-notice__lines");
     details.setAttribute("data-notice-lines", "");
     if (noticeOpen) details.open = true;
     var summary = el("summary");
     summary.id = "notice-review";
-    summary.appendChild(el("span", "ctl-disc__label", "Review every line"));
-    summary.appendChild(el("span", "ctl-disc__n", String(lines.length + dropped.length)));
+    summary.appendChild(el("span", "cb-fold__label", "Review every line"));
+    summary.appendChild(el("span", "cb-fold__n", String(lines.length + dropped.length)));
+    var mark = el("span", "qa__mark");
+    mark.setAttribute("aria-hidden", "true");
+    summary.appendChild(mark);
     details.appendChild(summary);
-    var body = el("div", "ctl-disc__body");
+    var body = el("div", "cb-fold__body");
     var pre = el("pre", "cb-pre cb-pre--lines");
     pre.tabIndex = 0;
     pre.setAttribute("aria-label", "Lines this build writes");
     pre.appendChild(el("code", "", lines.join("\n")));
     body.appendChild(pre);
     if (dropped.length) {
-      body.appendChild(el("p", "cb-warn", "Left out: a shared link may only set the config's own values and settings a player sets in game. Type any of these in yourself if you want them."));
+      body.appendChild(el("p", "cb-warn", "Left out. A link may only set the config's own values and player settings."));
       var ul = el("ul", "cb-dropped");
       dropped.slice(0, 40).forEach(function (t) { ul.appendChild(el("li", "", t.length > 120 ? t.slice(0, 120) + "..." : t)); });
       if (dropped.length > 40) ul.appendChild(el("li", "", (dropped.length - 40) + " more left out."));
@@ -1521,9 +1546,9 @@
     if (!P.looksLikeGameinfo(f.text)) return { ok: false, text: "This is not Deadlock's gameinfo.gi. Pick game/citadel/gameinfo.gi." };
     if (state.kind === "config") {
       var c = configById(state.id);
-      return { ok: true, text: "Holds " + (c ? c.name : state.id) + " v" + state.version.replace(/^v/, "") + " from Sigil. It is replaced; the original download is your file as it was.", applied: true };
+      return { ok: true, text: "Holds " + (c ? c.name : state.id) + " v" + state.version.replace(/^v/, "") + ". It is replaced.", applied: true };
     }
-    return { ok: true, text: "Read. No performance config in it yet." };
+    return { ok: true, text: "Read. No config in it yet." };
   }
 
   function exportText(c) {
@@ -1542,15 +1567,15 @@
 
   function dropHtml(kind, file, label, accept) {
     var id = "file-" + kind;
-    return '<div class="ctl-file" data-drop="' + kind + '"><input type="file" id="' + id + '" class="ctl-file__input" data-file="' + kind + '" accept="' + accept + ',text/plain">' +
+    return '<div class="ctl-file" data-ctl data-drop="' + kind + '"><input type="file" id="' + id + '" class="ctl-file__input" data-file="' + kind + '" accept="' + accept + ',text/plain">' +
       '<label for="' + id + '" class="ctl-file__label">' + (file
         ? '<span class="ctl-file__name">' + h(file.name) + '</span><span class="ctl-file__hint">' + Math.max(1, Math.round(file.text.length / 1024)) + ' KB</span><span class="ctl-file__act">Replace</span>'
         : '<span class="ctl-file__act">' + h(label) + '</span><span class="ctl-file__hint">or drop it here</span>') + "</label></div>";
   }
 
   function linesHtml(kind, count) {
-    return '<details class="ctl-disc cb-file__lines" data-lines-for="' + kind + '"' + (filesOpen[kind] ? " open" : "") + '><summary id="lines-' + kind + '"><span class="ctl-disc__label">Show lines</span><span class="ctl-disc__n">' + count +
-      '</span></summary><div class="ctl-disc__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code data-lines="' + kind + '"></code></pre></div></details>';
+    return '<details class="fold cb-fold cb-file__lines" data-lines-for="' + kind + '"' + (filesOpen[kind] ? " open" : "") + '><summary id="lines-' + kind + '"><span class="cb-fold__label">Show lines</span><span class="cb-fold__n">' + count +
+      '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code data-lines="' + kind + '"></code></pre></div></details>';
   }
 
   function fileHead(id, name, what) {
@@ -1577,7 +1602,7 @@
     if (c) {
       var facts = buildFacts(c);
       out.push(fileHead("f-gi", "gameinfo.gi", giLine(c)));
-      out.push('<p class="cb-file__where">Yours is in <code>steamapps/common/Deadlock/game/citadel/</code>. Put the patched file back there. A game update restores Valve\'s copy.</p>');
+      out.push('<p class="cb-file__where">In <code>steamapps/common/Deadlock/game/citadel/</code>. A game update restores Valve\'s copy.</p>');
       out.push(dropHtml("gi", gameinfoFile, "Choose your gameinfo.gi", ".gi"));
       if (gameinfoFile) {
         var st = fileStatus(gameinfoFile);
@@ -1586,22 +1611,22 @@
           try {
             var patched = P.applyText(gameinfoFile.text, c, gameinfoOptions(c));
             out.push('<p class="cb-acts">' + btn('data-dl="gi"', "dl-gi", "Download patched gameinfo.gi") +
-              '<button type="button" class="cb-link" id="dl-gi-orig" data-dl="gi-orig">Download your original</button>' +
-              (st.applied ? '<button type="button" class="cb-link" id="dl-gi-stock" data-dl="gi-stock">Download it without any config</button>' : "") + "</p>");
+              '<button type="button" class="linkbtn" id="dl-gi-orig" data-dl="gi-orig">Download your original</button>' +
+              (st.applied ? '<button type="button" class="linkbtn" id="dl-gi-stock" data-dl="gi-stock">Download it without any config</button>' : "") + "</p>");
             if (patched.skipped.length) out.push('<p class="cb-file__status">' + h(plural(patched.skipped.length, "engine edit") + " found no section in your file and were left out: " + patched.skipped.join(", ")) + "</p>");
           } catch (err) {
             out.push('<p class="cb-file__status is-bad" role="status">' + h(err.message) + "</p>");
           }
         }
       } else {
-        out.push('<p class="cb-acts"><button type="button" class="cb-link" id="dl-txt" data-dl="txt">Or download the settings as text</button></p>');
+        out.push('<p class="cb-acts"><button type="button" class="linkbtn" id="dl-txt" data-dl="txt">Or download the settings as text</button></p>');
       }
       lines.gi = facts.eff.map(function (kv) { return kv[0] + ' "' + kv[1] + '"'; })
         .concat(S.perf.engine ? c.sectionOps.map(function (op) { return op.path.join(" > ") + " > " + op.key + (op.remove ? " (commented out)" : ' "' + op.value + '"'); }) : []);
       out.push(linesHtml("gi", lines.gi.length));
     } else if (lo) {
       out.push(fileHead("f-gi", "gameinfo.gi", lo.name + ", applied by Sigil"));
-      out.push('<p class="cb-file__where">This config stays on GameBanana. Sigil downloads it on your PC, shows you the file and applies it.</p>' +
+      out.push('<p class="cb-file__where">On GameBanana only. Sigil applies it.</p>' +
         '<p class="cb-acts"><a class="cb-btn" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a></p>');
     } else {
       out.push(fileHead("f-gi", "gameinfo.gi", "No config picked"));
@@ -1612,16 +1637,16 @@
     if (c && c.video.length) {
       var set = c.video[Math.min(S.perf.video, c.video.length - 1)];
       out.push('<section class="cb-file" aria-labelledby="f-video">' + fileHead("f-video", "video.txt", plural(set.settings.length, "video setting") + (c.video.length > 1 ? ", " + set.label.toLowerCase() : "")) +
-        '<p class="cb-file__where">Yours is in <code>Steam/userdata/&lt;your id&gt;/1422450/local/cfg/</code>. The game rewrites it when you change a graphics setting.</p>');
+        '<p class="cb-file__where">In <code>Steam/userdata/&lt;your id&gt;/1422450/local/cfg/</code>. The game rewrites it when you change a graphics setting.</p>');
       out.push(dropHtml("video", videoFile, "Choose your video.txt", ".txt"));
       if (videoFile) {
         if (!P.looksLikeVideo(videoFile.text)) out.push('<p class="cb-file__status is-bad" role="status">This is not Deadlock\'s video.txt.</p>');
         else {
           try {
             var v = P.applyVideo(videoFile.text, set.settings);
-            out.push('<p class="cb-file__status" role="status">' + h(plural(v.written, "value") + " change. Your device lines stay as they are.") + "</p>" +
+            out.push('<p class="cb-file__status" role="status">' + h(plural(v.written, "value") + " change.") + "</p>" +
               '<p class="cb-acts">' + btn('data-dl="video"', "dl-video", "Download patched video.txt") +
-              '<button type="button" class="cb-link" id="dl-video-orig" data-dl="video-orig">Download your original</button></p>');
+              '<button type="button" class="linkbtn" id="dl-video-orig" data-dl="video-orig">Download your original</button></p>');
           } catch (err) {
             out.push('<p class="cb-file__status is-bad" role="status">' + h(err.message) + "</p>");
           }
@@ -1635,10 +1660,10 @@
     if (hasAutoexec()) {
       lines.auto = ourLines().concat(xhChanged() ? X.commands(S.xh) : []);
       out.push('<section class="cb-file" aria-labelledby="f-auto">' + fileHead("f-auto", "autoexec.cfg", autoexecParts().join(", ")) +
-        '<p class="cb-file__where">Goes in <code>steamapps/common/Deadlock/game/citadel/cfg/</code>. The game reads it when it starts.</p>' +
+        '<p class="cb-file__where">In <code>steamapps/common/Deadlock/game/citadel/cfg/</code>.</p>' +
         dropHtml("auto", autoexecFile, "Add to your own autoexec.cfg", ".cfg") +
         '<p class="cb-acts">' + btn('data-dl="auto"', "dl-auto", "Download autoexec.cfg") +
-        '<button type="button" class="cb-link" id="copy-auto" data-copy="auto">Copy</button></p>' +
+        '<button type="button" class="linkbtn" id="copy-auto" data-copy="auto">Copy</button></p>' +
         linesHtml("auto", lines.auto.length) + "</section>");
     } else missing.push(["autoexec.cfg", "crosshair"]);
 
@@ -1653,10 +1678,10 @@
 
     if (missing.length) {
       out.push('<p class="cb-note cb-file__missing">Not in this build: ' + missing.map(function (m) {
-        return '<button type="button" class="cb-link" id="miss-' + m[1] + '" data-go="' + m[1] + '">' + h(m[0]) + "</button>";
+        return '<button type="button" class="linkbtn" id="miss-' + m[1] + '" data-go="' + m[1] + '">' + h(m[0]) + "</button>";
       }).join(", ") + ".</p>");
     }
-    out.push('<section class="cb-file cb-file--share" aria-labelledby="f-share">' + fileHead("f-share", "Share this build", "The whole build in one link.") +
+    out.push('<section class="cb-file cb-file--share" aria-labelledby="f-share">' + fileHead("f-share", "Share this build", "One link holds it all.") +
       '<p class="cb-acts"><button type="button" class="cb-btn" id="files-share" data-copy="share">Copy share link</button></p></section>');
 
     redraw(function () {
@@ -1786,6 +1811,7 @@
 
   function failed() {
     root.classList.add("is-ready");
+    root.classList.add("is-failed");
     var html = '<div class="cb-blank" role="alert"><p class="cb-blank__title">The config data did not load</p>' +
       '<p class="cb-note">Check your connection and load the page again.</p>' +
       '<p><button type="button" class="cb-btn" data-reload>Reload</button></p></div>';
@@ -1823,7 +1849,7 @@
 
   function skeleton() {
     var card = '<div class="cb-skel"><span></span><span></span><span></span></div>';
-    return '<div class="cb-cfgs" aria-hidden="true">' + card + card + card + card + '</div><p class="cb-sr">Loading the configs.</p>';
+    return '<div class="cb-cfgs" aria-hidden="true">' + card + card + card + card + '</div><p class="vh">Loading the configs.</p>';
   }
 
   function start() {
@@ -1902,7 +1928,11 @@
       }
       showStep(S.tab);
     });
-    window.addEventListener("resize", function () { if (xhMount && S.tab === "crosshair" && D.perf) drawXh(); });
+    window.addEventListener("resize", function () {
+      if (xhMount && S.tab === "crosshair" && D.perf) drawXh();
+      // The sheet belongs to the narrow layout only.
+      if (sheetOpen && window.innerWidth >= 1000) closeSheet(false);
+    });
   }
 
   start();

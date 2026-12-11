@@ -55,7 +55,7 @@
       return '<li class="cb-bind"><kbd class="cb-kbd">' + h(b[0]) + "</kbd>" +
         '<span class="cb-bind__what">' + (name ? "<span>" + h(name) + "</span>" : "") + '<code class="cb-mono">' + h(b[1]) + "</code>" +
         (used[b[0]] > 1 ? '<span class="cb-warn">Key used twice: the last line wins.</span>' : "") + "</span>" +
-        '<button type="button" class="cb-link" id="bind-remove-' + i + '" data-bind-remove="' + i + '" aria-label="Remove the bind on ' + h(b[0]) + '">Remove</button></li>';
+        '<button type="button" class="linkbtn" id="bind-remove-' + i + '" data-bind-remove="' + i + '" aria-label="Remove the bind on ' + h(b[0]) + '">Remove</button></li>';
     }).join("");
     var actions = ACTIONS.filter(function (a) {
       var word = a[0].split(" ")[0];

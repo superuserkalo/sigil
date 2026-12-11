@@ -9,7 +9,7 @@ group: Tools
 related: performance, crosshair, autoexec
 kind: tool
 ---
-A Deadlock FPS config, crosshair, binds and FOV, built in your browser. Nothing is uploaded.
+A Deadlock FPS config, crosshair, binds and FOV. Nothing is uploaded.
 
 ## How it works
 

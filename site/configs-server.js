@@ -105,8 +105,8 @@
     return '<section class="cb-file" aria-labelledby="' + id + '"><header class="cb-file__head"><h3 class="cb-file__name" id="' + id + '">' + h(title) +
       '</h3><p class="cb-file__what">' + what + "</p></header>" + (where ? '<p class="cb-file__where">' + where + "</p>" : "") +
       '<p class="cb-acts">' + acts + "</p>" +
-      '<details class="ctl-disc cb-file__lines" data-srv-lines="' + id + '"' + (linesOpen[id] ? " open" : "") + '><summary id="' + id + '-lines"><span class="ctl-disc__label">Show lines</span><span class="ctl-disc__n">' +
-      text.trim().split("\n").length + '</span></summary><div class="ctl-disc__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code>' + h(text) + "</code></pre></div></details></section>";
+      '<details class="fold cb-fold cb-file__lines" data-srv-lines="' + id + '"' + (linesOpen[id] ? " open" : "") + '><summary id="' + id + '-lines"><span class="cb-fold__label">Show lines</span><span class="cb-fold__n">' +
+      text.trim().split("\n").length + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code>' + h(text) + "</code></pre></div></details></section>";
   }
 
   function line(id, title, what, text, copyKey) {
@@ -120,8 +120,8 @@
     var rules = RULES.filter(function (r) { var f = B.fact(r[0]); return f && f.flags.indexOf("cheat") === -1; }).map(function (r) {
       var f = B.fact(r[0]);
       var on = Object.prototype.hasOwnProperty.call(S.rules, r[0]) ? S.rules[r[0]] : /^(1|true)$/i.test(f.d);
-      return '<div class="cb-rule">' + C.html.check(r[1], { id: "srv-rule-" + B.domId(r[0]), checked: on, attrs: { "data-srv-rule": r[0] } }) +
-        '<button type="button" class="cb-key" id="srv-rule-' + h(B.domId(r[0])) + '-tip" data-key="' + h(r[0]) + '" title="' + h(r[0]) + '">' + h(r[0]) + "</button></div>";
+      return '<div class="cb-rule" data-ctl>' + C.html.check(r[1], { id: "srv-rule-" + B.domId(r[0]), checked: on, attrs: { "data-srv-rule": r[0] } }) +
+        '<button type="button" class="cb-key" id="srv-rule-' + h(B.domId(r[0])) + '-tip" data-key="' + h(r[0]) + '" title="' + h(r[0]) + '" data-probe-ok="target"><span>' + h(r[0]) + "</span></button></div>";
     }).join("");
     var connect = connectLine();
     var docker = S.how === "docker";
@@ -140,21 +140,20 @@
       '<fieldset class="cb-fs"><legend>Remote console (RCON)</legend>' +
       C.html.toggle("Allow remote console tools", { id: "srv-rcon", checked: S.rcon, attrs: { "data-srv-rcon": true } }) +
       (S.rcon ? '<p class="cb-inline"><code class="cb-secret">' + h(S.rconPassword) + '</code><button type="button" class="cb-btn" id="srv-rcon-new" data-srv-random="rcon">New password</button></p>' +
-        '<p class="cb-note">24 characters, made in your browser.</p>' : '<p class="cb-note">Off: no RCON password. The console still works on the machine itself.</p>') +
+        '<p class="cb-note">24 random characters.</p>' : '<p class="cb-note">Off: no RCON password.</p>') +
       "</fieldset>" +
-      (rules ? '<fieldset class="cb-fs"><legend>Game rules</legend>' + rules +
-        '<p class="cb-note">Cheat-protected settings reset when the map loads: type those into the server console.</p></fieldset>' : "");
+      (rules ? '<fieldset class="cb-fs"><legend>Game rules</legend>' + rules + "</fieldset>" : "");
     if (bad.length) html += '<p class="cb-file__status is-bad" role="status">' + h(bad.join(" ")) + "</p>";
     else {
       html += '<div class="cb-files">' +
         out("srv-cfg", "server.cfg", h(S.name.trim()) + ", " + h(S.map) + ", port " + h(port()) + (S.rcon ? ", RCON on" : ""),
-          docker ? "Goes in <code>./configs/</code> beside compose.yaml. Deadworks runs it on every start." : "Goes in <code>&lt;server folder&gt;/game/citadel/cfg/</code>.",
+          docker ? "In <code>./configs/</code> beside compose.yaml." : "In <code>&lt;server folder&gt;/game/citadel/cfg/</code>.",
           serverCfg(), '<button type="button" class="btn btn--small" id="srv-dl-cfg" data-srv-dl="cfg">Download server.cfg</button>') +
         (docker
-          ? out("srv-env", ".env", 'Then <code>docker compose up -d</code> with <a class="cb-link" href="https://deadworks.net" rel="noopener">Deadworks</a>\' compose.yaml.', "",
+          ? out("srv-env", ".env", 'Then <code>docker compose up -d</code> with <a class="linkbtn" href="https://deadworks.net" rel="noopener">Deadworks</a>\' compose.yaml.', "",
               envFile(), '<button type="button" class="cb-btn" id="srv-dl-env" data-srv-dl="env">Download .env</button>')
-          : line("srv-start", "Start line", 'Run it from the <a class="cb-link" href="https://deadworks.net" rel="noopener">Deadworks</a> folder. Friends need port ' + h(port()) + " (UDP and TCP) open.", windowsLine(), "line")) +
-        (connect ? line("srv-connect", "Connect line", "For friends: Deadlock's console, F7.", connect, "connect") : "") +
+          : line("srv-start", "Start line", 'Run it from the <a class="linkbtn" href="https://deadworks.net" rel="noopener">Deadworks</a> folder. Friends need port ' + h(port()) + " (UDP and TCP) open.", windowsLine(), "line")) +
+        (connect ? line("srv-connect", "Connect line", "Deadlock's console, F7.", connect, "connect") : "") +
         "</div>";
     }
     B.redraw(function () { mount.innerHTML = html; });

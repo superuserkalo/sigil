@@ -17,13 +17,13 @@ DATA = ROOT / "data" / "configs"
 # (id, name in the stepper, title, one line). The ids are the address hashes: the first five are
 # the tab names older links use.
 STEPS = [
-    ("performance", "Config", "Pick a config", "Choose how much of the game's look to trade for frame rate."),
+    ("performance", "Config", "Pick a config", "How much of the game's look to trade for frame rate."),
     ("tune", "Tune", "Tune it", "Optional. Change any setting the config writes."),
-    ("crosshair", "Crosshair", "Crosshair", "Optional. Drawn with the game's own geometry."),
+    ("crosshair", "Crosshair", "Crosshair", "Optional. Lines, dot, outline and colour."),
     ("binds", "Binds", "Binds", "Optional. Keys for console actions and single settings."),
     ("settings", "Settings", "Settings and FOV", "Optional. Field of view, mouse, frame rate, audio and launch options."),
     ("hud", "HUD", "HUD", "Optional. HUD, damage numbers, read-outs and minimap."),
-    ("files", "Files", "Get your files", "Made in your browser from your own copies. Nothing is uploaded."),
+    ("files", "Files", "Get your files", "Nothing is uploaded."),
 ]
 
 # Server is a mode of its own, not a step of the player flow.
@@ -108,7 +108,7 @@ def build_page(page, pages, b):
         })
 
     steps = "".join(
-        f'<li><a class="cb-step" href="#{sid}" data-step="{sid}"><span class="cb-step__n">{i + 1}</span>'
+        f'<li><a class="cb-step" href="#p-{sid}" data-step="{sid}"><span class="cb-step__n">{i + 1}</span>'
         f'<span class="cb-step__name">{esc(name)}</span></a></li>'
         for i, (sid, name, _, _) in enumerate(STEPS)
     )

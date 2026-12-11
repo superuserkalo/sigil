@@ -16,7 +16,7 @@
   var SETTINGS = [
     ["Field of view", [
       ["citadel_camera_hero_fov", "Field of view", "range", { step: 1 }],
-      ["citadel_camera_overrides_enabled", "Unlock the camera", "bool", { note: "Wider FOV and camera position. Not checked against matchmaking rules." }],
+      ["citadel_camera_overrides_enabled", "Unlock the camera", "bool", { note: "Not checked against matchmaking rules." }],
       ["citadel_camera_override_fov", "Field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_ads_fov", "Aim-down-sights field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_x_offset", "Camera distance behind the hero", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
@@ -105,11 +105,11 @@
 
   function rowShell(key, id, label, ctl, mine, hidden, note, tipKey, tipText, bool) {
     return '<div class="cb-set' + (bool ? " cb-set--bool" : "") + (mine ? " is-mine" : "") + '"' + (hidden ? " hidden" : "") + ' data-row="' + h(key) + '">' +
-      '<div class="cb-set__name"><label class="cb-label" for="' + id + '" id="' + id + '-l">' + h(label) + "</label>" +
+      '<div class="cb-set__name" data-ctl><label class="cb-label" for="' + id + '" id="' + id + '-l">' + h(label) + "</label>" +
       (note ? '<span class="cb-note">' + h(note) + "</span>" : "") +
-      '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(tipKey) + '" title="' + h(tipText) + '">' + h(tipText) + "</button></div>" +
+      '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(tipKey) + '" title="' + h(tipText) + '" data-probe-ok="target clipped"><span>' + h(tipText) + "</span></button></div>" +
       '<div class="cb-set__ctl">' + ctl + "</div>" +
-      '<div class="cb-set__end">' + (mine ? '<button type="button" class="cb-link" id="' + id + '-reset" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Reset</button>' : "") + "</div></div>";
+      '<div class="cb-set__end">' + (mine ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Reset</button>' : "") + "</div></div>";
   }
 
   function rowHtml(row) {
@@ -147,7 +147,7 @@
     } else {
       ctl = '<input type="number" class="ctl-num ctl-num--wide" id="' + id + '" data-set="' + h(key) + '"' +
         (min != null ? ' min="' + min + '"' : "") + (max != null ? ' max="' + max + '"' : "") + ' step="' + (x.step || "any") + '" value="' + h(v) + '">' +
-        (x.preset ? '<button type="button" class="cb-link" id="' + id + '-preset" data-set-preset="' + h(key) + '" data-value="' + h(x.preset[0]) + '">' + h(x.preset[1]) + "</button>" : "");
+        (x.preset ? '<button type="button" class="linkbtn" id="' + id + '-preset" data-set-preset="' + h(key) + '" data-value="' + h(x.preset[0]) + '">' + h(x.preset[1]) + "</button>" : "");
     }
     return rowShell(key, id, label, ctl, mine, hidden, x.note, key, key, kind === "bool");
   }
@@ -156,8 +156,8 @@
 
   function groupHtml(id, title, body, open, count) {
     var isOpen = Object.prototype.hasOwnProperty.call(openGroups, id) ? openGroups[id] : open;
-    return '<details class="ctl-disc cb-group" data-group="' + h(id) + '"' + (isOpen ? " open" : "") + '><summary id="grp-' + h(B.domId(id)) + '"><span class="ctl-disc__label">' + h(title) +
-      '</span><span class="ctl-disc__n">' + h(count || "") + '</span></summary><div class="ctl-disc__body">' + body + "</div></details>";
+    return '<details class="fold cb-fold cb-group" data-group="' + h(id) + '"' + (isOpen ? " open" : "") + '><summary id="grp-' + h(B.domId(id)) + '"><span class="cb-fold__label">' + h(title) +
+      '</span><span class="cb-fold__n">' + h(count || "") + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body">' + body + "</div></details>";
   }
 
   function groupsHtml(groups) {
@@ -198,7 +198,7 @@
       C.html.select([["", "Game default"], ["fullscreen", "Fullscreen"], ["windowed", "Windowed"], ["borderless", "Borderless"]], { id: "launch-mode", value: l.mode || "", attrs: { "data-launch": "mode" } }) + "</div>" +
       num("w", "Width", "1920") + num("h", "Height", "1080") + num("refresh", "Refresh rate", "144") +
       "</div>" +
-      (line ? '<pre class="cb-pre"><code>' + h(line) + "</code></pre>" : '<p class="cb-note">Nothing picked: no launch options line.</p>'),
+      (line ? '<pre class="cb-pre"><code>' + h(line) + "</code></pre>" : ""),
       false, count ? count + " set" : "");
   }
 
@@ -211,13 +211,13 @@
     if (!HUD_MODS || !HUD_MODS.length) return "";
     var list = allMods ? HUD_MODS : HUD_MODS.slice(0, 6);
     return groupHtml("mods", "HUD mods on GameBanana",
-      '<p class="cb-note">Moving or restyling HUD parts takes a mod. Install with Sigil opens the mod in Sigil.</p>' +
+      '<p class="cb-note">Moving HUD parts takes a mod.</p>' +
       '<ul class="cb-mods">' + list.map(function (m) {
         var id = String(Number(m.id));
         return '<li class="cb-mod"><span class="cb-mod__name">' + h(m.name) + '</span><span class="cb-mod__meta">' + h(m.author) +
           (m.category && m.category !== "HUD" ? ", " + h(m.category) : "") + "</span>" +
-          '<span class="cb-mod__acts"><a class="cb-link" href="sigil://install/mod/' + id + '">Install with Sigil</a>' +
-          '<a class="cb-link" href="https://gamebanana.com/mods/' + id + '" rel="noopener">GameBanana</a></span></li>';
+          '<span class="cb-mod__acts"><a class="linkbtn" href="sigil://install/mod/' + id + '">Install with Sigil</a>' +
+          '<a class="linkbtn" href="https://gamebanana.com/mods/' + id + '" rel="noopener">GameBanana</a></span></li>';
       }).join("") + "</ul>" +
       (HUD_MODS.length > list.length ? '<p><button type="button" class="cb-btn" id="mods-all" data-mods-all>Show all ' + HUD_MODS.length + "</button></p>" : ""),
       false, String(HUD_MODS.length));
