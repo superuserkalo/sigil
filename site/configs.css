@@ -391,7 +391,7 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
    Type: 22/600 step title, 15/600 group title, 15 body, 13 secondary, 13 mono.
    ========================================================================================== */
 
-.cb { padding-bottom: 96px; }
+.cb { padding-top: 40px; padding-bottom: 96px; }
 .cb [hidden] { display: none !important; }
 .cb .crumbs ol { margin-bottom: 32px; }
 .cb-mono { font-family: var(--ctl-mono); font-size: 0.8125rem; }
@@ -969,7 +969,7 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
 }
 
 @media (max-width: 640px) {
-  .cb { padding-bottom: 64px; }
+  .cb { padding-top: 16px; padding-bottom: 64px; }
   .cb-head { align-items: flex-start; gap: 16px; }
   .cb .crumbs ol { margin-bottom: 16px; }
   .cb-steps { margin-top: 16px; }

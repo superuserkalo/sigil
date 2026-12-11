@@ -155,7 +155,7 @@ def build_page(page, pages, b):
     out = [head, b["header"](pages)]
     out.append(f"""<main id="main" class="cb">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/{slug}" aria-current="page">{esc(page["nav"])}</a></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">{esc(page["nav"])}</span></li></ol></nav>
     <header class="cb-head">
       <div class="cb-head__text">
         <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
