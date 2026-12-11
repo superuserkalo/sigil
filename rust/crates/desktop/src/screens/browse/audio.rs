@@ -51,6 +51,8 @@ pub(crate) enum Command {
     Ready { generation: u64, id: u64, source: Stream },
     /// From a decode thread: the sample cannot play.
     Failed { generation: u64, message: String },
+    /// From a decode thread: the whole sample arrived and no decoder reads it.
+    Unsupported { generation: u64, id: u64 },
     /// From a download thread: the whole sample arrived.
     Fetched { url: String, bytes: Arc<[u8]> },
 }
@@ -62,7 +64,16 @@ pub(crate) enum Update {
     Ended(u64),
     Stopped,
     Failed(String),
+    /// The sample arrived but is in a format Sigil cannot play. Said once; the sample is
+    /// then left alone, so pressing it again neither downloads it nor repeats the message.
+    Unsupported(u64),
 }
+
+/// What a sample in a format no decoder reads says, once. Worded so the status line reads it
+/// as information, not as an error with a Report button: nothing is broken on the player's PC.
+pub(crate) const UNSUPPORTED: &str = "This sample's format is not supported. Open the mod page to hear it.";
+/// The play button's name once its sample proved unplayable: it opens the mod page instead.
+pub(crate) const SAMPLE_PAGE: &str = "Open the mod page to hear the sample";
 
 /// The sample player, owned by the Browse view. The worker starts on the first Play.
 pub struct Player {
@@ -79,6 +90,8 @@ pub struct Player {
     pub error: Option<String>,
     /// The last sample asked ahead, so a frame never asks twice.
     prefetched: Option<String>,
+    /// Samples (by submission id) in a format no decoder reads.
+    unsupported: std::collections::HashSet<u64>,
 }
 
 impl std::fmt::Debug for Player {
@@ -104,6 +117,7 @@ impl Default for Player {
             volume: 0.7,
             error: None,
             prefetched: None,
+            unsupported: Default::default(),
         }
     }
 }
@@ -147,13 +161,20 @@ impl Player {
         self.playing == Some(id) || self.loading == Some(id)
     }
 
+    /// True when this sample is in a format Sigil cannot play. Its button offers the mod
+    /// page instead.
+    pub fn unsupported(&self, id: u64) -> bool {
+        self.unsupported.contains(&id)
+    }
+
     /// Play one sample, or stop it when it is already the one playing or loading.
     pub fn toggle(&mut self, id: u64, url: String) {
         if self.stops(id) {
             self.stop();
             return;
         }
-        if rune::is_headless() {
+        // Already found unplayable: no second download and no second message.
+        if self.unsupported(id) || rune::is_headless() {
             return;
         }
         self.begin(id);
@@ -248,6 +269,12 @@ impl Player {
                 self.playing = None;
                 self.error = Some(message);
             }
+            Update::Unsupported(id) => {
+                self.loading = None;
+                self.playing = None;
+                self.unsupported.insert(id);
+                self.error = Some(super::tree::tr(UNSUPPORTED).to_string());
+            }
         }
     }
 }
@@ -337,7 +364,7 @@ impl Worker {
                 match plan(&mut self.memory, self.cache_dir.as_deref(), &self.downloads, &url) {
                     Plan::Cached(bytes) => {
                         self.memory.insert(&url, bytes.clone());
-                        self.play_bytes(id, bytes);
+                        self.play_bytes(id, bytes, true);
                     }
                     plan => {
                         let buf = match plan {
@@ -351,6 +378,9 @@ impl Worker {
                         };
                         let tx = self.tx.clone();
                         let hint = hint_of(&url);
+                        // The address's extension is only a hint: GameBanana keeps a preview
+                        // in the container its creator uploaded (WAV or MP4 under ".mp3", MP4
+                        // under ".ogg"), and the decoder reads the bytes to tell.
                         let spawned = std::thread::Builder::new()
                             .name("sigil-audio-decode".to_string())
                             .spawn(move || stream(generation, id, buf, hint, tx));
@@ -370,7 +400,7 @@ impl Worker {
                 self.volume = volume;
                 self.cancel_current();
                 self.report(Update::Loading(id));
-                self.play_bytes(id, Arc::from(bytes));
+                self.play_bytes(id, Arc::from(bytes), false);
             }
             Command::Prefetch { url } => {
                 if !matches!(plan(&mut self.memory, self.cache_dir.as_deref(), &self.downloads, &url), Plan::Download) {
@@ -418,6 +448,11 @@ impl Worker {
                     self.report(Update::Failed(message));
                 }
             }
+            Command::Unsupported { generation, id } => {
+                if generation == self.generation {
+                    self.report(Update::Unsupported(id));
+                }
+            }
             Command::Fetched { url, bytes } => {
                 self.downloads.retain(|d| d.url != url);
                 self.memory.insert(&url, bytes);
@@ -443,13 +478,15 @@ impl Worker {
         }
     }
 
-    fn play_bytes(&mut self, id: u64, bytes: Arc<[u8]>) {
+    /// Play a whole sample. `sample` is true for a GameBanana sample (from the cache), whose
+    /// unreadable format is remembered; a Locker game clip only says it failed.
+    fn play_bytes(&mut self, id: u64, bytes: Arc<[u8]>, sample: bool) {
         if let Err(message) = self.ensure_device() {
             self.report(Update::Failed(message));
             return;
         }
         let Some(player) = self.player.as_ref() else { return };
-        match rodio::Decoder::try_from(std::io::Cursor::new(bytes)) {
+        match whole(bytes) {
             Ok(source) => {
                 player.set_volume(self.volume);
                 player.append(source);
@@ -457,7 +494,8 @@ impl Worker {
                 self.playing = Some(id);
                 self.report(Update::Playing(id));
             }
-            Err(_) => self.report(Update::Failed("The sample could not be decoded.".to_string())),
+            Err(_) if sample => self.report(Update::Unsupported(id)),
+            Err(_) => self.report(Update::Failed("The sound could not be decoded.".to_string())),
         }
     }
 
@@ -806,21 +844,35 @@ fn stream(generation: u64, id: u64, buf: Arc<Shared>, hint: Option<String>, tx: 
     let fail = |message: String| {
         let _ = tx.send(Command::Failed { generation, message });
     };
+    let unsupported = || {
+        let _ = tx.send(Command::Unsupported { generation, id });
+    };
     let started = match builder.build() {
         Ok(decoder) => pump(decoder, generation, id, &tx),
         // Not readable from the front: wait for the whole sample and try once more.
         Err(_) => match buf.wait_all() {
-            Ok(bytes) => match rodio::Decoder::try_from(std::io::Cursor::new(bytes)) {
+            Ok(bytes) => match whole(bytes) {
                 Ok(decoder) => pump(decoder, generation, id, &tx),
-                Err(_) => return fail("The sample could not be decoded.".to_string()),
+                Err(_) => return unsupported(),
             },
             Err(message) => return fail(message),
         },
     };
     // A sample that played and then lost its download simply ends early.
     if !started {
-        fail(buf.error().unwrap_or_else(|| "The sample could not be decoded.".to_string()));
+        match buf.error() {
+            Some(message) => fail(message),
+            None => unsupported(),
+        }
     }
+}
+
+/// A decoder over a whole sample in memory. Its length makes it seekable, which an MP4 whose
+/// index (`moov`) comes after the audio needs: `Decoder::try_from` on the same bytes says it
+/// cannot seek, and such a sample then reads as an unknown format.
+fn whole(bytes: Arc<[u8]>) -> Result<rodio::Decoder<std::io::Cursor<Arc<[u8]>>>, rodio::decoder::DecoderError> {
+    let len = bytes.len() as u64;
+    rodio::Decoder::builder().with_data(std::io::Cursor::new(bytes)).with_byte_len(len).build()
 }
 
 /// Decode chunk by chunk into a bounded queue the output drains. False when nothing decoded.
@@ -1275,6 +1327,95 @@ mod tests {
             eprintln!("ahead {rest}ms {url}: {:?}", press(&tx, &rx, 30 + n as u64, url));
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A 16-bit PCM WAV of a short tone, as `hitsound_space_3b718.mp3` on GameBanana is.
+    fn wav_tone() -> Vec<u8> {
+        let (rate, frames) = (22_050u32, 2_205u32);
+        let data: Vec<u8> = (0..frames)
+            .flat_map(|n| (((n as f32 * 440.0 * std::f32::consts::TAU / rate as f32).sin() * 8_000.0) as i16).to_le_bytes())
+            .collect();
+        let mut wav = Vec::new();
+        wav.extend_from_slice(b"RIFF");
+        wav.extend_from_slice(&(36 + data.len() as u32).to_le_bytes());
+        wav.extend_from_slice(b"WAVEfmt ");
+        wav.extend_from_slice(&16u32.to_le_bytes());
+        wav.extend_from_slice(&1u16.to_le_bytes()); // PCM
+        wav.extend_from_slice(&1u16.to_le_bytes()); // mono
+        wav.extend_from_slice(&rate.to_le_bytes());
+        wav.extend_from_slice(&(rate * 2).to_le_bytes());
+        wav.extend_from_slice(&2u16.to_le_bytes());
+        wav.extend_from_slice(&16u16.to_le_bytes());
+        wav.extend_from_slice(b"data");
+        wav.extend_from_slice(&(data.len() as u32).to_le_bytes());
+        wav.extend_from_slice(&data);
+        wav
+    }
+
+    /// What a press's decode thread says first about these bytes at this address.
+    fn decode_first(bytes: &[u8], url: &str) -> Command {
+        let shared = Arc::new(Shared::default());
+        shared.push(bytes).unwrap();
+        shared.finish();
+        let (tx, rx) = mpsc::channel();
+        let hint = hint_of(url);
+        // Its own thread: a stream that starts blocks once its queue is full, until the
+        // first command (and the output in it) is dropped.
+        std::thread::spawn(move || stream(1, 7, shared, hint, tx));
+        rx.recv_timeout(Duration::from_secs(10)).expect("the decode thread answers")
+    }
+
+    /// SGL-7PHQ-8YGN, SGL-QZEG-CM4G, SGL-G4FX-63YJ: GameBanana keeps a sound preview in the
+    /// container its creator uploaded and only names it ".mp3" or ".ogg". Of 500 Deadlock
+    /// samples on 2026-12-11, 4 ".mp3" were WAV and 4 ".mp3" and 1 ".ogg" were MP4 (AAC), and
+    /// all 9 failed with "The sample could not be decoded." 4 of the MP4s keep their index
+    /// after the audio, which only a seekable decoder reads. The fixtures are tones generated
+    /// with ffmpeg's `sine` source (no third-party audio): `fixtures/audio/sine-aac.m4a`
+    /// (`-c:a aac`, index last as in those 4) and `sine-vorbis.ogg` (`-c:a vorbis`).
+    #[test]
+    fn samples_play_whatever_extension_their_address_has() {
+        const AAC: &[u8] = include_bytes!("../../../fixtures/audio/sine-aac.m4a");
+        const VORBIS: &[u8] = include_bytes!("../../../fixtures/audio/sine-vorbis.ogg");
+        let wav = wav_tone();
+        for (what, bytes, url) in [
+            ("WAV named .mp3", &wav[..], "https://files.gamebanana.com/preview/sounds/hitsound_space_3b718.mp3"),
+            ("MP4 named .mp3", AAC, "https://files.gamebanana.com/preview/sounds/into_the_fire_2_.mp3"),
+            ("MP4 named .ogg", AAC, "https://files.gamebanana.com/preview/sounds/simple_2_.ogg"),
+            ("Ogg Vorbis", VORBIS, "https://files.gamebanana.com/preview/sounds/bye.ogg"),
+        ] {
+            match decode_first(bytes, url) {
+                Command::Ready { id, .. } => assert_eq!(id, 7, "{what}"),
+                Command::Failed { message, .. } => panic!("{what}: {message}"),
+                Command::Unsupported { .. } => panic!("{what}: unsupported"),
+                _ => panic!("{what}: unexpected command"),
+            }
+        }
+    }
+
+    #[test]
+    fn an_unplayable_sample_is_said_once_and_then_left_alone() {
+        // Bytes no decoder reads (here a page of HTML) are a format, not a download, problem.
+        assert!(matches!(
+            decode_first(b"<!DOCTYPE html><html><body>Not a sound</body></html>", URL),
+            Command::Unsupported { generation: 1, id: 7 }
+        ));
+        let (mut worker, updates) = worker(None);
+        let generation = worker.generation;
+        worker.handle(Command::Unsupported { generation, id: 7 });
+        let Ok(update) = updates.try_recv() else { panic!("expected an update") };
+        let mut player = Player::default();
+        player.begin(7);
+        player.apply(update);
+        assert!(player.unsupported(7));
+        assert_eq!((player.loading, player.playing), (None, None));
+        assert_eq!(player.error.as_deref(), Some(UNSUPPORTED));
+        // The status line shows it as information: no error toast with a Report button.
+        assert_ne!(crate::notify::classify(UNSUPPORTED), crate::notify::Kind::Error);
+        // A second press neither loads nor says it again.
+        player.error = None;
+        player.toggle(7, URL.to_string());
+        assert_eq!((player.loading, player.error.as_deref()), (None, None));
+        assert!(!player.unsupported(8));
     }
 
     #[test]

@@ -257,8 +257,11 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
     let playing = s.browse_view.audio.playing == Some(id);
     // Shown on the frame after the press, so the button never feels dead while it loads.
     let loading = s.browse_view.audio.loading == Some(id);
+    // A sample in a format Sigil cannot play: the button opens the mod page instead.
+    let unplayable = s.browse_view.audio.unsupported(id);
     let sample = |size: f32, big: bool| {
         let url = card.audio_url.clone().unwrap_or_default();
+        let page = card.profile_url.clone();
         let mut button = if big {
             el().key(format!("sample-big-{id}"))
                 .size(size, size)
@@ -278,14 +281,18 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
             .press(u.press_fill())
             .focusable(true)
             .role("button")
-            .label(if playing || loading { "Stop the sample" } else { "Play the sample" })
+            .label(if unplayable { crate::screens::browse::audio::SAMPLE_PAGE } else if playing || loading { "Stop the sample" } else { "Play the sample" })
             .cursor(rune::Cursor::Pointer)
-            .on_press(move |st: &mut State| {
-                st.browse_view.audio.toggle(id, url.clone());
+            .on_press_tx(move |st: &mut State, tx: &mut Tx| {
+                if unplayable {
+                    open_url(st, tx, &page);
+                } else {
+                    st.browse_view.audio.toggle(id, url.clone());
+                }
             })
             .child(
                 icon(
-                    if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
+                    if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
                     if big { 20.0 } else { 14.0 },
                 )
                     // The small one sits on the image: white ink in every theme.

@@ -45,7 +45,8 @@ procwatch = { path = "../../../vendor/rune/crates/procwatch" }
 rune-kit = { path = "../../../vendor/rune/crates/rune-kit" }
 # Sound previews (screens/browse/audio.rs). Playback plus the MP3 decoder GameBanana serves
 # its samples in; no recording, no other formats.
-rodio = { version = "0.23", default-features = false, features = ["playback", "mp3"] }
+# MP3, Ogg Vorbis, WAV and MP4 (AAC): the containers GameBanana serves sound previews in.
+rodio = { version = "0.23", default-features = false, features = ["playback", "mp3", "vorbis", "wav", "mp4"] }
 
 # "Install with Sigil" links (src/deeplink.rs): the per-user HKCU\Software\Classes\sigil handler.
 # The same windows-sys Rune already links; no new crate. Diagnostics_Debug, Kernel, Storage,

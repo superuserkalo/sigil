@@ -149,6 +149,8 @@ const DE: &[(&str, &str)] = &[
     ("Link copied.", "Link kopiert."),
     ("Stop the sample", "Hörprobe stoppen"),
     ("Play the sample", "Hörprobe abspielen"),
+    ("This sample's format is not supported. Open the mod page to hear it.", "Das Format dieser Hörprobe wird nicht unterstützt. Öffne die Mod-Seite, um sie anzuhören."),
+    ("Open the mod page to hear the sample", "Mod-Seite öffnen, um die Hörprobe anzuhören"),
     ("This mod has no downloadable files.", "Dieser Mod hat keine herunterladbaren Dateien."),
     ("Archived files", "Archivierte Dateien"),
     ("{} download", "{} Download"),

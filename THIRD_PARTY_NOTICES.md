@@ -20,10 +20,15 @@ for redistribution.
 - Sources: https://github.com/RustAudio/rodio, https://github.com/RustAudio/cpal and
   https://github.com/pdeljanov/Symphonia
 - License: MIT or Apache-2.0 (rodio and cpal, Copyright (c) the RustAudio contributors); MPL-2.0
-  (Symphonia, Copyright (c) Philip Deljanov). Linked as ordinary crates from crates.io; the MP3
-  decoder is the only Symphonia feature enabled.
-- Use: `rust/crates/desktop/src/screens/browse/audio.rs` plays GameBanana sound samples in memory.
-  No sample is written to disk or redistributed.
+  (Symphonia, Copyright (c) Philip Deljanov). Linked as ordinary crates from crates.io, unmodified.
+  The Symphonia parts enabled are the MP3, Ogg Vorbis, WAV (PCM) and MP4 (AAC) readers and
+  decoders (rodio features `mp3`, `vorbis`, `wav` and `mp4`), the containers GameBanana serves
+  sound previews in; Rune also enables Symphonia's Ogg, Vorbis and Matroska parts for its own use.
+  Symphonia's WAV reader brings `extended` (https://github.com/depp/extended-rs, MIT, Copyright
+  2022 Dietrich Epp), which reads 80-bit floats.
+- Use: `rust/crates/desktop/src/screens/browse/audio.rs` plays GameBanana sound samples and keeps
+  recent ones in the app's own cache folder (`cache/sounds`, 64 MB at most). No sample is
+  redistributed.
 
 **Grimoire**
 - Source: https://github.com/Slush97/grimoire

@@ -448,16 +448,23 @@ fn install_block(s: &State, u: &Ui, d: &Details, profile: &ModProfile) -> El {
         let playing = s.browse_view.audio.playing == Some(d.id);
         let loading = s.browse_view.audio.loading == Some(d.id);
         let id = d.id;
+        // A sample in a format Sigil cannot play: the button opens the mod page instead.
+        let unplayable = s.browse_view.audio.unsupported(id);
+        let page = d.profile_url.clone();
         c = c.child(
             u.icon_action(
-                if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
-                super::tree::tr(if playing || loading { "Stop the sample" } else { "Play the sample" }),
+                if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
+                super::tree::tr(if unplayable { super::audio::SAMPLE_PAGE } else if playing || loading { "Stop the sample" } else { "Play the sample" }),
                 ActionKind::Secondary,
             )
             .key("details-sample")
             .cursor(rune::Cursor::Pointer)
-            .on_press(move |st: &mut State| {
-                st.browse_view.audio.toggle(id, url.clone());
+            .on_press_tx(move |st: &mut State, tx: &mut Tx| {
+                if unplayable {
+                    open_url(st, tx, &page);
+                } else {
+                    st.browse_view.audio.toggle(id, url.clone());
+                }
             }),
         );
     }
