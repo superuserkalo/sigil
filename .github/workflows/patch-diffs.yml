@@ -15,7 +15,15 @@ name: patch-diffs
 on:
   schedule:
     - cron: "11,41 * * * *"
+  # Also started by the patch watcher (services/patch-watch) as soon as the mirror has a new
+  # build, with that build number in wait_for_build. The schedule stays as the safety net.
   workflow_dispatch:
+    inputs:
+      wait_for_build:
+        description: "Optional build number: wait up to 10 minutes for its commit on the game file mirror first"
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -32,6 +40,43 @@ jobs:
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
+      # Only when started with wait_for_build: read the mirror's newest commit subjects (public
+      # API, this job's own read-only token) every 15 s until one starts with that build number,
+      # for at most 10 minutes, then go on either way. The input is checked to be digits only.
+      - name: Wait for the build on the game file mirror
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.wait_for_build != '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WAIT_FOR_BUILD: ${{ inputs.wait_for_build }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$WAIT_FOR_BUILD" =~ ^[0-9]{3,7}$ ]]; then
+            echo "::error::wait_for_build must be a build number."
+            exit 1
+          fi
+          url="https://api.github.com/repos/SteamTracking/GameTracking-Deadlock/commits?sha=master&per_page=10"
+          deadline=$(( $(date +%s) + 600 ))
+          while :; do
+            if curl -fsS --max-time 20 -H "Authorization: Bearer $GITHUB_TOKEN" \
+                -H "Accept: application/vnd.github+json" "$url" -o "$RUNNER_TEMP/commits.json" &&
+               python3 -I - "$RUNNER_TEMP/commits.json" "$WAIT_FOR_BUILD" <<'PY'
+          import json, re, sys
+          commits = json.load(open(sys.argv[1]))
+          build = sys.argv[2]
+          subjects = [str(c.get("commit", {}).get("message", "")).split("\n", 1)[0] for c in commits if isinstance(c, dict)]
+          sys.exit(0 if any(re.match(rf"{build}(?!\d)", s) for s in subjects) else 1)
+          PY
+            then
+              echo "Build $WAIT_FOR_BUILD is on the mirror."
+              break
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "Build $WAIT_FOR_BUILD is not on the mirror after 10 minutes; generating from what is there."
+              break
+            fi
+            sleep 15
+          done
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
