@@ -52,7 +52,7 @@ class Render(unittest.TestCase):
                 section_name="Weapon", item_tier=1, direction="nerf"),
         ])
         html, md = render(p)
-        self.assertIn("Valve posted no notes on Steam", html)
+        self.assertIn("No notes on Steam.", html)
         self.assertIn('id="abrams"', html)
         self.assertIn("1 internal value", html)          # technical rows are tucked away
         self.assertIn("pd-sw--weapon", html)             # items carry their category
@@ -111,6 +111,44 @@ class Render(unittest.TestCase):
         self.assertIn("heroes.vdata", html)
         self.assertIn('data-f="not_in_notes"', html)
         self.assertIn("## All heroes", md)
+
+    def test_upgrades_clusters_and_verdicts(self):
+        p = patch(
+            schema=2, notes={"title": "Update", "url": "https://example.invalid/p", "checked": True,
+                             "lines": ["Last Stand: T2 reworked"]},
+            ai={"model": "m", "headline": "Warden loses lifesteal", "summary": "One nerf.", "game_wide": "",
+                "heroes": [{"id": "hero_atlas", "hero": "Abrams", "verdict": "nerf", "size": "large",
+                            "rules": "mixed", "why": "Loses 20% lifesteal."}]},
+            changes=[
+                row(1, layer="value", label="DPS", old=70, new=65, direction="nerf", notes="in_notes", note="Last Stand: T2 reworked"),
+                row(2, layer="value", label="DPS", tier=2, is_bonus=True, old=50, new=40, notes="in_notes",
+                    note="Last Stand: T2 reworked", note_ref=1),
+                row(3, layer="value", label="Charge Delay", tier=3, is_bonus=True, old=14, new=None, unit="s"),
+                row(4, layer="value", label="Lifesteal", tier=1, is_bonus=True, old=None, new=20, unit="%"),
+                row(5, layer="mechanic", label="Drop stingers", old=None, new=None, section_icon="/img/abilities/none.webp",
+                    slot=3, children=[{"label": "m_flDrop1", "old": 5, "new": 6, "unit": "s"},
+                                      {"label": "m_flDrop2", "old": 6, "new": 7, "unit": "s"}]),
+            ])
+        html, _ = render(p)
+        self.assertIn(">▼</span> worse</span></p>", html)          # the legend says better and worse, no more
+        self.assertNotIn("leaves no doubt", html)
+        self.assertIn('data-t="2"', html)
+        self.assertIn("+50</td>", html)                            # an upgrade's value is a bonus, with its sign
+        self.assertIn("<b>+40</b>", html)
+        self.assertIn("bonus removed, was</span> +14s", html)      # never "14s removed"
+        self.assertIn("new bonus</span> <b>+20%</b>", html)
+        self.assertLess(html.index('id="row-1"'), html.index('id="row-4"'))   # base values, then T1, T2, T3
+        self.assertLess(html.index('id="row-4"'), html.index('id="row-2"'))
+        self.assertLess(html.index('id="row-2"'), html.index('id="row-3"'))
+        self.assertEqual(html.count("Last Stand: T2 reworked</td>"), 1)        # Valve's line once
+        self.assertIn("2 values", html)                             # a cluster is one row and a disclosure
+        self.assertIn("m_flDrop2", html)
+        self.assertIn("Ability 3", html)
+        self.assertNotIn("none.webp", html)
+        self.assertIn("Large nerf", html)                           # the analysis' verdict on the hero
+        self.assertIn("Loses 20% lifesteal.", html)
+        self.assertEqual(html.count(">Automatic analysis</p>"), 1)  # named once
+        self.assertIn("How this is made", html)
 
     def test_unchecked_post_claims_no_check(self):
         p = patch(notes={"title": "Update", "url": "https://example.invalid/post", "checked": False, "lines": ["One"]},

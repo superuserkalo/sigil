@@ -5,6 +5,8 @@
   var doc = document;
   var page = doc.querySelector(".pd");
   if (!page) return;
+  // site.js sets this too, but it loads after this file, and the filter row is measured below.
+  doc.documentElement.classList.add("js");
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
   var all = function (sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); };
 
@@ -148,13 +150,16 @@
         var eShown = 0;
         if (ok && !filtering) {
           eShown = ent.querySelectorAll(".pd-r").length;
-          if (dirty) each(ent.querySelectorAll(".pd-r, tbody, .pd-int"), function (x) { x.hidden = false; });
+          if (dirty) each(ent.querySelectorAll(".pd-r, .pd-kids, tbody, .pd-int"), function (x) { x.hidden = false; });
         } else if (ok) {
           var bodies = new Map();
           rowsOf(ent).forEach(function (r) {
             var hit = mode !== "not_in_notes" || r.n === "not_in_notes";
             for (var i = 0; hit && i < terms.length; i++) if (r.text.indexOf(terms[i]) === -1) hit = false;
             r.el.hidden = !hit;
+            // The values a row stands for go with it.
+            var kids = r.el.nextElementSibling;
+            if (kids && kids.classList.contains("pd-kids")) kids.hidden = !hit;
             bodies.set(r.body, (bodies.get(r.body) || 0) + (hit ? 1 : 0));
             if (hit) eShown++;
           });
@@ -176,7 +181,7 @@
       g.hidden = gShown === 0 && (!glob || glob.hidden);
       shown += gShown;
     });
-    each(doc.querySelectorAll(".pd-more"), function (m) { m.hidden = want; });
+    each(doc.querySelectorAll(".pd-more:not(.pd-made)"), function (m) { m.hidden = want; });
     dirty = filtering;
     if (!want && forced) { ents.forEach(function (d) { d.open = d._open; }); forced = false; }
     each(doc.querySelectorAll(".pd-who .chip[data-e]"), function (c) {
@@ -234,7 +239,7 @@
   }
   function buildPick() {
     if (pick.firstChild) return;
-    pick.appendChild(make("p", "pd-pick__h", "Pick the heroes you play. The choice stays in this browser."));
+    pick.appendChild(make("p", "pd-pick__h", "Pick your heroes."));
     var list = pick.appendChild(make("div", "pd-pick__l"));
     list.setAttribute("role", "group");
     list.setAttribute("aria-label", "Heroes");
@@ -255,7 +260,11 @@
     var h = tools.classList.contains("is-picking") && stuck === tools ? 0 : stuck.offsetHeight;
     page.style.setProperty("--pd-tools", h + "px");
   }
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(find.parentNode === tools ? tools : find);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(measure);
+    ro.observe(tools);
+    ro.observe(find);
+  }
   window.addEventListener("resize", measure);
 
   function showPick(open) {
