@@ -95,10 +95,25 @@ fn resource() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(
-            r"(?:panorama|scripts|models|materials|particles|soundevents|sounds)/[a-z0-9_./-]+?\.(?:vxml_c|vcss_c|vjs_c|vdata_c|vdata|vmdl_c|vmat_c|vtex_c|vpcf_c|vsnd_c|vsndevts_c|vanmgrph_c|vnmgraph_c)",
+            r"(?:panorama|scripts|models|materials|particles|soundevents|sounds)/[a-z0-9_./-]+?\.(?:vxml_c|vxml|xml|vcss_c|vcss|css|vjs_c|vjs|js|vdata_c|vdata|vmdl_c|vmdl|vmat_c|vmat|vtex_c|vtex|vpcf_c|vpcf|vsnd_c|vsnd|vsndevts_c|vsndevts|vanmgrph_c|vnmgraph_c)",
         )
         .unwrap()
     })
+}
+
+/// Normalize a source or uncompiled game resource path to the compiled `_c` path that VPKs ship.
+fn normalize_resource_path(path: &str) -> String {
+    if let Some(stem) = path.strip_suffix(".xml").or_else(|| path.strip_suffix(".vxml")) {
+        format!("{stem}.vxml_c")
+    } else if let Some(stem) = path.strip_suffix(".css").or_else(|| path.strip_suffix(".vcss")) {
+        format!("{stem}.vcss_c")
+    } else if let Some(stem) = path.strip_suffix(".js").or_else(|| path.strip_suffix(".vjs")) {
+        format!("{stem}.vjs_c")
+    } else if !path.ends_with("_c") {
+        format!("{path}_c")
+    } else {
+        path.to_string()
+    }
 }
 
 /// Every resource path a text names, in order, without repeats.
@@ -127,7 +142,7 @@ pub fn resources_in(text: &str) -> Vec<String> {
         if path.split('/').any(|segment| segment == "." || segment == ".." || segment.is_empty()) {
             continue;
         }
-        let path = if path.ends_with(".vdata") { format!("{path}_c") } else { path.to_string() };
+        let path = normalize_resource_path(path);
         if !out.contains(&path) {
             out.push(path);
         }
@@ -284,6 +299,14 @@ mod tests {
             vec!["models/heroes_wip/haze/haze.vmdl_c"]
         );
         assert_eq!(resources_in("file://{resources}/styles/hud.css"), vec!["panorama/styles/hud.vcss_c"]);
+        assert_eq!(
+            resources_in("FATAL ERROR: Unable to find child 'ChristmasPanel' in layout file panorama/layout/citadel_hud_top_bar_player.xml"),
+            vec!["panorama/layout/citadel_hud_top_bar_player.vxml_c"]
+        );
+        assert_eq!(
+            resources_in("Unable to load layout file 'panorama/layout/citadel_hud_top_bar_player.vxml'"),
+            vec!["panorama/layout/citadel_hud_top_bar_player.vxml_c"]
+        );
     }
 
     #[test]

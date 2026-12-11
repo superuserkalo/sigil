@@ -357,6 +357,7 @@ fn crash_card(s: &State, u: &Ui, crash: &Crash) -> El {
         .clone()
         .unwrap_or_else(|| tr("The game closed without an error code").to_string());
     let path = crash.path.clone();
+    let feedback_path = std::path::PathBuf::from(&crash.path);
     let dump = row()
         .key("launch-crash")
         .w_full()
@@ -384,6 +385,12 @@ fn crash_card(s: &State, u: &Ui, crash: &Crash) -> El {
                 .key("launch-crash-dump")
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| crate::data::reveal_path(st, path.clone())),
+        )
+        .child(
+            crate::notify::feedback::button_look(u, "launch-crash-feedback")
+                .on_press(move |st: &mut State| {
+                    crate::notify::feedback::open_crash_dump(st, Some(&feedback_path));
+                }),
         );
 
     // Row 3: the evidence, closed by default.

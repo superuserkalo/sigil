@@ -240,11 +240,45 @@ fn on_game_closed(st: &mut State) {
         if game_session::session_ending(new.len(), exit, clean, stopped) == game_session::Ending::Crash {
             st.settings.extra.watch.last_crash = new.iter().map(|d| d.path.clone()).collect();
             let newest = new.first().map(|d| d.path.clone());
-            super::log::info(format!("Deadlock crashed (dumps: {}, exit: {exit:?})", new.len()));
+            let dump_info = newest.as_deref().map(game_session::read_dump_info);
+            let abort = dump_info
+                .as_ref()
+                .and_then(|info| info.comment.as_deref())
+                .and_then(|c| deadlock_core::impact::crash_cause::parse_comment(c).abort);
+            let exc = dump_info
+                .as_ref()
+                .and_then(|info| info.exception)
+                .map(game_session::exception_label);
+            let dump_name = newest
+                .as_deref()
+                .and_then(|p| p.file_name())
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            let mut log_line = format!("Deadlock crashed (dumps: {}, exit: {exit:?})", new.len());
+            if !dump_name.is_empty() {
+                log_line.push_str(&format!(" file={dump_name}"));
+            }
+            if let Some(ref exc) = exc {
+                log_line.push_str(&format!(" exception={exc}"));
+            }
+            if let Some(ref abort) = abort {
+                let short: String = abort.lines().next().unwrap_or(abort).chars().take(300).collect();
+                log_line.push_str(&format!(" abort={short}"));
+            }
+            super::log::info(deadlock_core::telemetry::scrub(&log_line));
+            let toast_detail = if let Some(ref abort) = abort {
+                abort.lines().next().unwrap_or(abort).chars().take(180).collect()
+            } else if let Some(ref exc) = exc {
+                fill(tr("Crash dump: {}."), &[exc])
+            } else {
+                tr("A crash dump or crash exit code was found after the last launch.").to_string()
+            };
+            // Run the full launch read right away so suspect attribution and HUD checks land.
+            crate::data::start_launch_read(st);
             notify::push(
                 st,
                 Notice::warning(tr("Deadlock crashed"))
-                    .detail(tr("A crash dump or crash exit code was found after the last launch."))
+                    .detail(toast_detail)
                     .action(tr("Details"), move |st: &mut State| {
                         super::extra::open_on(st, super::Tab::Logs);
                         super::support::read_crashes(st);
