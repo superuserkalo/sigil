@@ -25,7 +25,8 @@ do not mention. It exists to bring Deadlock players to the site; it does not tou
 | `scripts/patches/ai.py` | Optional AI analysis of an update (only with `AI_GATEWAY_API_KEY`). |
 | `scripts/patches/hero_icons.py` | By hand only: copies hero portraits to `site/img/heroes/` and writes `hero_icons.json`. |
 | `scripts/patches/notify.py` | Optional Discord post, only with the `DISCORD_WEBHOOK_URL` secret. |
-| `site/patches.py`, `patches.css`, `patches.js` | The pages, feed, sitemap and llms entries; called from `site/build.py`. |
+| `scripts/patches/indexnow.py` | After a publish: sends the changed pages to IndexNow (no secret; see "Search engines"). |
+| `site/patches.py`, `patches.css`, `patches.js` | The pages (updates and heroes), feed, sitemap and llms entries; called from `site/build.py`. |
 | `.github/workflows/patch-diffs.yml` | Every 30 minutes, and when the patch watcher starts it: generate (read-only), publish (push to `main`), notify. |
 | `services/patch-watch/` | The patch watcher Worker: sees a new build within seconds and (with its token) starts this workflow with `wait_for_build`, which waits up to 10 minutes for that build's mirror commit. See [`patch-watch.md`](patch-watch.md). |
 
@@ -223,10 +224,33 @@ Valve's art as Grimoire distributes it; see `docs/provenance.md`), copied to
 also writes `scripts/patches/hero_icons.json` (hero id to path). Run it by hand when a hero is
 added; the scheduled job never writes images.
 
+## Search engines and hero pages
+
+- Titles and descriptions come from the data only, so two builds give the same text: the date, the
+  heroes the update changed (largest change first when the analysis sized them), the build;
+  the description leads with the stored `ai.headline` when there is one, else Valve's post title,
+  then the counts. The first line of a page is one plain sentence ("On 29 November 2026 Deadlock
+  build 6889 made 189 changes to 44 heroes.").
+- A `files-only` update with no Steam post and fewer than 5 `mechanic` rows
+  (`patches.THIN_MECHANIC`) is `noindex,follow` and left out of the sitemap: about 150 pages that
+  say only "a build changed these files". They stay linked from the index, the feed and the
+  neighbouring updates.
+- Hero pages, `/patches/hero/<slug>` (and `.md`): every update that changed one hero, newest first,
+  grouped by year, with the hero's own rows and the changes it shared with most heroes. The slug is
+  the hero's newest name; the index lists every hero under "Changes by hero", and each hero
+  section of an update links to its hero page. Internal values stay on the update's page.
+- JSON-LD: `TechArticle` and a `Dataset` (the patch JSON as its distribution) per update,
+  `CollectionPage` and `Dataset` (index JSON and feed) on `/patches`, `CollectionPage` per hero.
+- IndexNow: `site/<key>.txt` holds a public key (that is how the protocol proves the site asked).
+  The notify job, only after a publish, runs `indexnow.py`: it turns the published paths into
+  URLs (update pages, hero pages, `/patches`), drops pages marked noindex, waits up to 8 minutes
+  for the newest page to be live, and posts them to `api.indexnow.org` (Bing and the other
+  engines that take part; Google does not). A failure prints one line and never fails the job.
+
 ## Publishing
 
 The publish job has `contents: write`, applies the generate job's patch file, refuses any path
-outside `site/data/patches/` (this covers `builds.json`), `site/patches/`, `site/patches.{html,md}`,
+outside `site/data/patches/` (this covers `builds.json`), `site/patches/` (and `site/patches/hero/`), `site/patches.{html,md}`,
 `site/sitemap.xml` and `site/llms*.txt`, commits as `github-actions[bot]` and pushes to `main`.
 `site/img/heroes/` is not on the list on purpose. Pushes with the default token start no
 workflow, so it cannot loop. If a rule on `main` blocks the bot, the job fails with a clear
