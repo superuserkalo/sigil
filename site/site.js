@@ -1,4 +1,5 @@
-// Sigil site: the Features menu, the download for the visitor's system and the download count. The page works without this file.
+// Sigil site: the Features menu, the small-screen menu, the download for the visitor's system and
+// the download count. The page works without this file.
 (function () {
   document.documentElement.classList.add("js");
 
@@ -43,16 +44,37 @@
     });
   }
 
+  // The small-screen menu is a native details element. Script only adds the ways out a menu
+  // should have: Escape, a press outside it, and following one of its links.
+  var mnav = document.querySelector("[data-mnav]");
+  if (mnav) {
+    var mbtn = mnav.querySelector("summary");
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mnav.open) { mnav.open = false; mbtn.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (mnav.open && (!mnav.contains(e.target) || e.target.closest(".mnav__panel a"))) mnav.open = false;
+    });
+    // Back to a wide window with the menu open: close it, since it is no longer on screen.
+    if (window.matchMedia) {
+      var wide = window.matchMedia("(min-width: 901px)");
+      var onWide = function () { if (wide.matches) mnav.open = false; };
+      wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
+    }
+  }
+
   var menu = document.querySelector("[data-menu]");
   if (!menu) return;
   var trigger = menu.querySelector(".menu__trigger");
   var panel = menu.querySelector(".menu__panel");
   var links = function () { return Array.prototype.slice.call(panel.querySelectorAll("a")); };
 
-  function open(focusFirst) {
+  // A menu opened from the keyboard appears at once; opened with the pointer it eases in.
+  function open(fromKeyboard) {
+    menu.classList.toggle("is-keyboard", !!fromKeyboard);
     menu.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
-    if (focusFirst) links()[0].focus();
+    if (fromKeyboard) links()[0].focus();
   }
   function close(returnFocus) {
     menu.classList.remove("is-open");
@@ -61,20 +83,25 @@
   }
   function isOpen() { return menu.classList.contains("is-open"); }
 
-  trigger.addEventListener("click", function () { isOpen() ? close(false) : open(false); });
+  // event.detail is 0 when Enter or Space pressed the button.
+  trigger.addEventListener("click", function (e) {
+    if (isOpen()) close(false);
+    else { open(false); menu.classList.toggle("is-keyboard", e.detail === 0); }
+  });
   trigger.addEventListener("keydown", function (e) {
     if (e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); open(true); }
   });
   menu.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && isOpen()) { e.preventDefault(); close(true); return; }
+    if (e.key === "Escape" && isOpen()) { e.preventDefault(); menu.classList.add("is-keyboard"); close(true); return; }
     if (!isOpen() || (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End")) return;
     var items = links();
     var i = items.indexOf(document.activeElement);
     if (i === -1 && e.key !== "ArrowDown") return;
     e.preventDefault();
+    // The list stops at its ends: holding an arrow key does not wrap around.
     if (e.key === "Home") i = 0;
     else if (e.key === "End") i = items.length - 1;
-    else i = (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    else i = Math.max(0, Math.min(items.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
     items[i].focus();
   });
   menu.addEventListener("focusout", function (e) {

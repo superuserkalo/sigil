@@ -6,7 +6,12 @@ front page data below, then writes, from the same data:
 
 - one HTML file per page (index.html, browse.html, ...), served with clean URLs by Vercel,
 - a Markdown twin per page (index.md, browse.md, ...),
+- 404.html, the page for an address that does not exist,
 - llms.txt, llms-full.txt, sitemap.xml and robots.txt.
+
+Page layout: every running page is one grid (styles.css, .split): a rail with "On this page" in
+columns 1 to 3 and the content in columns 4 to 12. The download block, related pages and figures
+are as wide as the content column; only running text is narrower.
 
 No dependencies beyond Python 3. Run it from anywhere: python3 site/build.py
 The generated files are committed, so the host serves a plain static folder with no build step.
@@ -64,6 +69,17 @@ SUMMARY = (
 )
 
 GROUPS = ["Mods", "Play", "Customise", "Insight", "Tools"]
+# Every group of pages, as the home page lists them.
+ALL_GROUPS = GROUPS + ["Guides", "Help"]
+
+
+def group_links(pages, group):
+    """(href, name, one line) for each page of a group. Patch diffs is not a content page, so it
+    is added to Tools here."""
+    links = [("/" + p["slug"], p["nav"], p["line"]) for p in pages if p.get("group") == group]
+    if group == "Tools":
+        links.append(("/patches", "Patch diffs", "Every Deadlock update, read from the game files"))
+    return links
 
 HOME = {
     "title": "Sigil: free Deadlock mod manager",
@@ -210,7 +226,7 @@ def md_to_html(body, first_image_eager=True):
             flush()
             level = len(m.group(1))
             text = m.group(2)
-            hid = re.sub(r"[^a-z0-9]+", "-", plain(text).lower()).strip("-")
+            hid = slugify(text)
             out.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
         elif m := re.match(r"^!\[(.+)\]\((.+)\)$", line):
             flush()
@@ -266,15 +282,36 @@ def load_pages():
     return pages
 
 
-def faq_items(page):
-    """The FAQ page's questions: (question, answer markdown, on the front page)."""
-    items = []
-    for block in re.split(r"^## ", page["body"], flags=re.M)[1:]:
+def faq_groups(page):
+    """The FAQ page's questions by group: [(group, [(question, answer markdown, on the front page)])].
+    In the source a line starting with "# " opens a group and "## " a question."""
+    groups = []
+    for block in re.split(r"^(?=#{1,2} )", page["body"], flags=re.M):
         head, _, answer = block.partition("\n")
-        front = head.endswith(" {front}")
-        q = head.replace(" {front}", "").strip()
-        items.append((q, answer.strip(), front))
-    return items
+        if head.startswith("# "):
+            groups.append((head[2:].strip(), []))
+        elif head.startswith("## "):
+            if not groups:
+                groups.append(("", []))
+            front = head.endswith(" {front}")
+            q = head[3:].replace(" {front}", "").strip()
+            groups[-1][1].append((q, answer.strip(), front))
+    return groups
+
+
+def faq_items(page):
+    """Every question on the FAQ page, in order: (question, answer markdown, on the front page)."""
+    return [item for _, items in faq_groups(page) for item in items]
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", plain(text).lower()).strip("-")
+
+
+def toc_items(body_md):
+    """The page's h2 headings as (id, text), for the "On this page" rail."""
+    body = re.sub(r"```.*?```", "", body_md, flags=re.S)
+    return [(slugify(t), plain(t)) for t in re.findall(r"^## (.+)$", body, flags=re.M)]
 
 
 # ---------------------------------------------------------------- shared HTML
@@ -372,6 +409,17 @@ def header(pages):
             f'<div class="menu__group"><p class="menu__head" id="{gid}">{g}</p>'
             f'<ul aria-labelledby="{gid}">{links}</ul></div>'
         )
+    small = []
+    for g in GROUPS + ["Guides and help"]:
+        items = [(f'/{p["slug"]}', p["nav"]) for p in pages
+                 if p.get("group") == g or (g == "Guides and help" and p.get("group") in ("Guides", "Help"))]
+        if g == "Tools":
+            items.append(("/patches", "Patch diffs"))
+        sid = "mnav-" + g.lower().replace(" ", "-")
+        small.append(f'<p class="mnav__head" id="{sid}">{g}</p><ul aria-labelledby="{sid}">'
+                     + "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in items) + "</ul>")
+    small.append('<p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project">'
+                 f'<li><a href="{RELEASES}">Release notes</a></li><li><a href="{GITHUB}">GitHub</a></li></ul>')
     return f"""<header class="bar">
   <div class="wrap bar__in">
     <a class="brand" href="/" aria-label="Sigil home">
@@ -392,6 +440,10 @@ def header(pages):
       <a class="nav__link" href="{GITHUB}">GitHub</a>
     </nav>
     {dl_link("nav", "Download", "btn btn--small")}
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages">{"".join(small)}</nav>
+    </details>
   </div>
 </header>
 """
@@ -435,6 +487,15 @@ def cta_block(position, heading_tag="h2", heading="Download Sigil", hid="get-sig
   </div>
   <div class="getit__act">{dl_choice(position)}<a class="textlink" href="{href}">{text}</a></div>
 </section>"""
+
+
+def toc_rail(items):
+    """The left rail of a running page: its sections. Two or more, or the rail stays empty."""
+    if len(items) < 2:
+        return ""
+    lis = "".join(f'<li><a href="#{hid}">{esc(text)}</a></li>' for hid, text in items)
+    return (f'<aside class="rail"><nav class="toc" aria-labelledby="toc-title">'
+            f'<p class="toc__h" id="toc-title">On this page</p><ol>{lis}</ol></nav></aside>')
 
 
 def app_ld():
@@ -547,20 +608,19 @@ def build_home(pages):
     </div>
   </section>
 """)
-    cols = []
-    for g in GROUPS + ["Guides"]:
-        items = [p for p in pages if p.get("group") == g or (g == "Guides" and p.get("group") == "Help")]
+    rows = []
+    for g in ALL_GROUPS:
         gid = "all-" + g.lower()
-        lis = "".join(
-            f'<li><a href="/{p["slug"]}">{esc(p["nav"])}</a><span>{esc(p["line"])}</span></li>' for p in items
-        )
+        lis = "".join(f'<li><a href="{href}">{esc(nav)}</a><span>{esc(line)}</span></li>'
+                      for href, nav, line in group_links(pages, g))
         anchor = ' id="guides"' if g == "Guides" else ""
-        cols.append(f'<div class="all__col"{anchor}><h3 id="{gid}">{g}</h3><ul aria-labelledby="{gid}">{lis}</ul></div>')
+        rows.append(f'<div class="all__row split"{anchor}><h3 class="rail" id="{gid}">{g}</h3>'
+                    f'<ul class="col" aria-labelledby="{gid}">{lis}</ul></div>')
     safety = "".join(f"<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>" for t, d in HOME["safety"])
     out.append(f"""  <section class="all" id="everything" aria-labelledby="everything-title">
     <div class="wrap">
       <h2 id="everything-title" class="heading">Everything Sigil does</h2>
-      <div class="all__cols">{"".join(cols)}</div>
+      <div class="all__rows">{"".join(rows)}</div>
     </div>
   </section>
 
@@ -572,10 +632,10 @@ def build_home(pages):
   </section>
 
   <section class="faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq__in">
-      <h2 id="faq-title" class="heading">Questions</h2>
-      <div class="faq__list">{faq_html(front_faq)}
-        <p><a class="textlink" href="/faq">All questions and answers</a></p>
+    <div class="wrap split faq__in">
+      <h2 id="faq-title" class="heading rail">Questions</h2>
+      <div class="faq__list col">{faq_html(front_faq)}
+        <p class="faq__more"><a class="textlink" href="/faq">All questions and answers</a></p>
       </div>
     </div>
   </section>
@@ -598,9 +658,9 @@ def build_home(pages):
     for row in HOME["rows"]:
         md.append(f"## {row['heading']}\n\n{row['text']}\n\n[{row['more']}]({SITE}/{row['page']})\n")
     md.append("## Everything Sigil does\n")
-    for g in GROUPS + ["Guides"]:
-        items = [p for p in pages if p.get("group") == g or (g == "Guides" and p.get("group") == "Help")]
-        md.append(f"### {g}\n\n" + "\n".join(f"- [{p['nav']}]({SITE}/{p['slug']}): {p['line']}" for p in items) + "\n")
+    for g in ALL_GROUPS:
+        md.append(f"### {g}\n\n" + "\n".join(
+            f"- [{nav}]({SITE}{href}): {line}" for href, nav, line in group_links(pages, g)) + "\n")
     md.append("## How it keeps your game working\n")
     md.extend(f"### {t}\n\n{d}\n" for t, d in HOME["safety"])
     md.append("## Questions\n")
@@ -621,12 +681,20 @@ def build_page(page, pages):
     jsonld = [breadcrumb_ld(page)]
     body_md = page["body"]
     if page["kind"] == "faq":
+        groups = faq_groups(page)
         items = faq_items(page)
-        body_html = f'<div class="faq__list faq__list--page" id="questions">{faq_html(items, 2)}</div>'
+        toc = [(slugify(g), g) for g, _ in groups if g]
+        body_html = '<div class="faq__list faq__list--page" id="questions">' + "".join(
+            f'<section class="faq__group" aria-labelledby="{slugify(g)}"><h2 id="{slugify(g)}">{esc(g)}</h2>'
+            f'{faq_html(qs, 3)}</section>' if g else faq_html(qs, 2)
+            for g, qs in groups) + "</div>"
         jsonld.append(faq_ld(items, SITE + "/faq#questions"))
-        body_md = "\n".join(f"## {q}\n\n{a}\n" for q, a, _ in items)
+        body_md = "\n".join(
+            (f"## {g}\n\n" if g else "") + "\n".join(f"### {q}\n\n{a}\n" for q, a, _ in qs)
+            for g, qs in groups)
     else:
-        body_html = md_to_html(body_md)
+        toc = toc_items(body_md)
+        body_html = '<div class="doc__body">\n' + md_to_html(body_md) + "\n    </div>"
     if page["kind"] == "howto":
         lst = re.search(r"((?:^\d+\. .+\n)+)", body_md, re.M).group(1)
         steps = [plain(re.sub(r"^\d+\. ", "", s)) for s in lst.strip().split("\n")]
@@ -655,17 +723,18 @@ def build_page(page, pages):
     )
     out = [head(page["title"], page["description"], "/" + slug, f"/{slug}.md", jsonld), header(pages)]
     out.append(f"""<main id="main">
-  <article class="doc wrap" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><a href="/{slug}" aria-current="page">{esc(page["nav"])}</a></li></ol></nav>
-    <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
-    <div class="doc__body">
-{body_html}
+  <article class="doc wrap split" aria-labelledby="page-title">
+    {toc_rail(toc)}
+    <div class="col">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">{esc(page["nav"])}</span></li></ol></nav>
+      <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
+      {body_html}
+      {cta_block(slug)}
+      <nav class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="heading">Related pages</h2>
+        <ul>{rel_html}</ul>
+      </nav>
     </div>
-    {cta_block(slug)}
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul>{rel_html}</ul>
-    </nav>
   </article>
 </main>
 """)
@@ -679,6 +748,29 @@ def build_page(page, pages):
     text = "\n".join(md)
     (ROOT / f"{slug}.md").write_text(text)
     return text, word_count(body_md)
+
+
+def build_404(pages):
+    """The page a browser gets for an address that does not exist (the Markdown one is 404.md)."""
+    page = head("Page not found | Sigil", "There is no page at this address on the Sigil site.",
+                "/404", "/404.md", [])
+    page = page.replace('<link rel="canonical" href="' + SITE + '/404">\n', '<meta name="robots" content="noindex">\n', 1)
+    links = [("/", "Home", "What Sigil is, and the download"),
+             ("/#everything", "Every page", "All features and guides, one line each"),
+             ("/patches", "Patch diffs", "Every Deadlock update, read from the game files")]
+    lis = "".join(f'<li><a href="{h}">{esc(t)}</a><span>{esc(d)}</span></li>' for h, t, d in links)
+    (ROOT / "404.html").write_text(page + header(pages) + f"""<main id="main">
+  <article class="doc wrap split" aria-labelledby="page-title">
+    <div class="col">
+      <h1 id="page-title" class="display">Page not found</h1>
+      <div class="doc__body"><p>There is no page at this address.</p></div>
+      <nav class="related" aria-label="Where to go">
+        <ul>{lis}</ul>
+      </nav>
+    </div>
+  </article>
+</main>
+""" + footer(pages))
 
 
 def build_meta(pages, home_md, page_mds):
@@ -761,6 +853,7 @@ def main():
         flag = "" if p["kind"] == "faq" or 250 <= words <= 450 else "  <- outside 250 to 450"
         print(f"/{p['slug']:<42} {words:>4} words  {p['title']}{flag}")
     build_meta(pages, home_md, mds)
+    build_404(pages)
     patches.build_all(sys.modules[__name__], pages)
     print(f"built {len(pages) + 1} pages")
 
