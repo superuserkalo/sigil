@@ -313,6 +313,13 @@ def view(b, p):
             else:
                 who["adjusted"].append(e)
 
+    # With an analysis, the largest changes lead each row of chips.
+    size = {h.get("id"): {"large": 0, "medium": 1, "small": 2}.get(h.get("size"), 3)
+            for h in analysis(p).get("heroes") or [] if isinstance(h, dict)}
+    if size:
+        for k in who:
+            who[k].sort(key=lambda e: (size.get(e.get("key"), 3), e["name"].lower()))
+
     def names(ids):
         return [(by_id.get(x) or by_id.get(str(x).lower()) or {}).get("name") or pretty_id(x, meta)
                 for x in ids or []]
