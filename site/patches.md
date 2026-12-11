@@ -1,6 +1,6 @@
 # Deadlock patch diffs
 
-> Every Deadlock update, read from the game files: each hero, ability and item value that changed, old to new, and which changes Valve's notes do not mention. Free JSON and feed.
+> Every Deadlock update since 10 Aug 2024, read from the game files: each hero, ability and item value old to new, the changes Valve's notes do not mention, and each hero's history. Free JSON and feed.
 
 - [10 December 2026, build 6909](https://sigilmods.app/patches/2026-12-10-6909.md): 1 changes, no notes on Steam
 - [10 December 2026, build 6905](https://sigilmods.app/patches/2026-12-10-6905.md): 128 changes, 0 not in the official notes (Holiday Greetings from NYC)
@@ -422,6 +422,53 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 - One patch: https://sigilmods.app/data/patches/<id>.json
 - Atom feed: https://sigilmods.app/patches/feed.xml
 - Free, no key. Credit "Sigil (sigilmods.app)". The game data belongs to Valve.
+
+## Changes by hero
+
+- [Abrams](https://sigilmods.app/patches/hero/abrams.md): 62 updates
+- [Apollo](https://sigilmods.app/patches/hero/apollo.md): 32 updates
+- [Baba](https://sigilmods.app/patches/hero/baba.md): 12 updates
+- [Bebop](https://sigilmods.app/patches/hero/bebop.md): 83 updates
+- [Billy](https://sigilmods.app/patches/hero/billy.md): 46 updates
+- [Calico](https://sigilmods.app/patches/hero/calico.md): 58 updates
+- [Celeste](https://sigilmods.app/patches/hero/celeste.md): 35 updates
+- [Deadman Danny](https://sigilmods.app/patches/hero/deadman-danny.md): 8 updates
+- [Drifter](https://sigilmods.app/patches/hero/drifter.md): 49 updates
+- [Dynamo](https://sigilmods.app/patches/hero/dynamo.md): 67 updates
+- [Graves](https://sigilmods.app/patches/hero/graves.md): 36 updates
+- [Grey Talon](https://sigilmods.app/patches/hero/grey-talon.md): 73 updates
+- [Haze](https://sigilmods.app/patches/hero/haze.md): 73 updates
+- [Holliday](https://sigilmods.app/patches/hero/holliday.md): 62 updates
+- [Infernus](https://sigilmods.app/patches/hero/infernus.md): 73 updates
+- [Ivy](https://sigilmods.app/patches/hero/ivy.md): 74 updates
+- [Kelvin](https://sigilmods.app/patches/hero/kelvin.md): 73 updates
+- [Lady Geist](https://sigilmods.app/patches/hero/lady-geist.md): 67 updates
+- [Lash](https://sigilmods.app/patches/hero/lash.md): 62 updates
+- [McGinnis](https://sigilmods.app/patches/hero/mcginnis.md): 77 updates
+- [Mina](https://sigilmods.app/patches/hero/mina.md): 38 updates
+- [Mirage](https://sigilmods.app/patches/hero/mirage.md): 77 updates
+- [Mo & Krill](https://sigilmods.app/patches/hero/mo-krill.md): 65 updates
+- [Nurse Harrow](https://sigilmods.app/patches/hero/nurse-harrow.md): 5 updates
+- [Paige](https://sigilmods.app/patches/hero/paige.md): 50 updates
+- [Paradox](https://sigilmods.app/patches/hero/paradox.md): 76 updates
+- [Pocket](https://sigilmods.app/patches/hero/pocket.md): 67 updates
+- [Rat King](https://sigilmods.app/patches/hero/rat-king.md): 7 updates
+- [Rem](https://sigilmods.app/patches/hero/rem.md): 37 updates
+- [Seven](https://sigilmods.app/patches/hero/seven.md): 69 updates
+- [Shiv](https://sigilmods.app/patches/hero/shiv.md): 82 updates
+- [Silver](https://sigilmods.app/patches/hero/silver.md): 32 updates
+- [Sinclair](https://sigilmods.app/patches/hero/sinclair.md): 59 updates
+- [Solomon](https://sigilmods.app/patches/hero/solomon.md): 6 updates
+- [The Doorman](https://sigilmods.app/patches/hero/the-doorman.md): 49 updates
+- [Venator](https://sigilmods.app/patches/hero/venator.md): 30 updates
+- [Victor](https://sigilmods.app/patches/hero/victor.md): 45 updates
+- [Vindicta](https://sigilmods.app/patches/hero/vindicta.md): 73 updates
+- [Violet](https://sigilmods.app/patches/hero/violet.md): 6 updates
+- [Viscous](https://sigilmods.app/patches/hero/viscous.md): 75 updates
+- [Vyper](https://sigilmods.app/patches/hero/vyper.md): 52 updates
+- [Warden](https://sigilmods.app/patches/hero/warden.md): 73 updates
+- [Wraith](https://sigilmods.app/patches/hero/wraith.md): 66 updates
+- [Yamato](https://sigilmods.app/patches/hero/yamato.md): 73 updates
 
 ## Game updates break mods
 

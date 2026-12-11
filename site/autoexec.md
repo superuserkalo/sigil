@@ -37,9 +37,9 @@ A free, open-source mod manager for Deadlock.
 
 ## Related pages
 
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
 - [Crosshair](https://sigilmods.app/crosshair): Edit at true scale, share and import
 - [Performance](https://sigilmods.app/performance): Community configs, on and off
-- [Profiles and packs](https://sigilmods.app/profiles): Save a setup, switch, share as a code
 
 ---
 

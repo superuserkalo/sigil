@@ -2,7 +2,7 @@
 
 > Edit your Deadlock crosshair at true scale over a game scene, share it as a code, import a console line and pick crosshairs other players published.
 
-The Crosshair page draws your crosshair at true scale over a game scene while you edit it.
+Sigil's Crosshair page draws your Deadlock crosshair at true scale over a game scene while you edit it.
 
 ![The Crosshair editor: a cyan crosshair over a street scene, sliders for gap, length and thickness, and community crosshairs with their use counts below.](https://sigilmods.app/img/crosshair-v2.webp)
 
@@ -39,9 +39,9 @@ A free, open-source mod manager for Deadlock.
 
 ## Related pages
 
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
 - [Autoexec](https://sigilmods.app/autoexec): autoexec.cfg, commands and launch options
 - [Profiles and packs](https://sigilmods.app/profiles): Save a setup, switch, share as a code
-- [Locker](https://sigilmods.app/locker): Skins per hero, equip and shuffle
 
 ---
 

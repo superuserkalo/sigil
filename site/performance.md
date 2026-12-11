@@ -45,9 +45,9 @@ A free, open-source mod manager for Deadlock.
 
 ## Related pages
 
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
 - [Launching](https://sigilmods.app/launch): Modded or vanilla, with checks first
 - [Autoexec](https://sigilmods.app/autoexec): autoexec.cfg, commands and launch options
-- [Stats](https://sigilmods.app/stats): Rank, heroes, matches and items
 
 ---
 

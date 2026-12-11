@@ -2,7 +2,7 @@
 
 > See every Deadlock mod in your addons folder, switch them on and off, set the load order, find mods that replace the same files and check mods after a game update.
 
-Installed lists every mod in your game's addons folder, including mods you put there by hand or with another tool.
+Sigil's Installed page lists every mod in your Deadlock addons folder, including mods you put there by hand or with another tool.
 
 ![The Installed list: six enabled and four disabled mods, each with its category, size, slot number and on and off switch, and a note that five mods overlap.](https://sigilmods.app/img/installed-v2.webp)
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deadlock patch notes 29 January 2025: every change in build 5488</title>
-<meta name="description" content="What changed in Deadlock build 5488 on 29 January 2025, read from the game files: 2 changes to 1 hero, old value to new. Valve posted no notes on Steam for this build.">
+<title>Deadlock patch notes 29 Jan 2025: Haze changed (build 5488)</title>
+<meta name="description" content="Haze: Fixation loses its flat boss damage and scales much lower against bosses. Build 5488, 29 Jan 2025: 2 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.">
 <link rel="canonical" href="https://sigilmods.app/patches/2025-01-29-5488">
 <link rel="alternate" type="text/markdown" href="/patches/2025-01-29-5488.md" title="This page as Markdown">
 <meta name="theme-color" content="#161616">
@@ -12,18 +12,20 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Sigil">
-<meta property="og:title" content="Deadlock patch notes 29 January 2025: every change in build 5488">
-<meta property="og:description" content="What changed in Deadlock build 5488 on 29 January 2025, read from the game files: 2 changes to 1 hero, old value to new. Valve posted no notes on Steam for this build.">
+<meta property="og:title" content="Deadlock patch notes 29 Jan 2025: Haze changed (build 5488)">
+<meta property="og:description" content="Haze: Fixation loses its flat boss damage and scales much lower against bosses. Build 5488, 29 Jan 2025: 2 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.">
 <meta property="og:url" content="https://sigilmods.app/patches/2025-01-29-5488">
 <meta property="og:image" content="https://sigilmods.app/img/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deadlock patch notes 29 January 2025: every change in build 5488">
-<meta name="twitter:description" content="What changed in Deadlock build 5488 on 29 January 2025, read from the game files: 2 changes to 1 hero, old value to new. Valve posted no notes on Steam for this build.">
+<meta name="twitter:title" content="Deadlock patch notes 29 Jan 2025: Haze changed (build 5488)">
+<meta name="twitter:description" content="Haze: Fixation loses its flat boss damage and scales much lower against bosses. Build 5488, 29 Jan 2025: 2 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.">
 <meta name="twitter:image" content="https://sigilmods.app/img/og-v2.jpg">
 <meta name="twitter:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
 <link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -60,34 +62,78 @@
       ]
     },
     {
-      "@type": "Article",
-      "headline": "Deadlock patch, 29 January 2025 (build 5488)",
-      "description": "What changed in Deadlock build 5488 on 29 January 2025, read from the game files: 2 changes to 1 hero, old value to new. Valve posted no notes on Steam for this build.",
+      "@type": "TechArticle",
+      "headline": "Deadlock patch notes 29 Jan 2025: Haze changed (build 5488)",
+      "description": "Haze: Fixation loses its flat boss damage and scales much lower against bosses. Build 5488, 29 Jan 2025: 2 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.",
       "inLanguage": "en",
       "datePublished": "2025-01-30T00:58:35Z",
       "dateModified": "2025-01-30T00:58:35Z",
       "author": {
         "@type": "Organization",
+        "@id": "https://sigilmods.app/#org",
         "name": "Sigil",
         "url": "https://sigilmods.app/"
       },
       "publisher": {
         "@type": "Organization",
+        "@id": "https://sigilmods.app/#org",
         "name": "Sigil",
         "url": "https://sigilmods.app/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://sigilmods.app/img/mark.png"
+          "url": "https://sigilmods.app/apple-touch-icon.png"
         }
       },
       "image": "https://sigilmods.app/img/og-v2.jpg",
       "mainEntityOfPage": "https://sigilmods.app/patches/2025-01-29-5488",
       "isBasedOn": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/afe0fde55236...fe4be09d0476",
-      "about": {
-        "@type": "VideoGame",
-        "name": "Deadlock",
-        "publisher": "Valve"
-      }
+      "isPartOf": {
+        "@id": "https://sigilmods.app/patches#dataset"
+      },
+      "about": [
+        {
+          "@type": "VideoGame",
+          "name": "Deadlock",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Valve"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Deadlock build 5488 value changes (29 January 2025)",
+      "description": "Every value Deadlock build 5488 changed in the game's hero, ability and item data, compared with build 5487: old value, new value, unit, direction and whether Valve's notes mention it.",
+      "url": "https://sigilmods.app/patches/2025-01-29-5488",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "creator": {
+        "@id": "https://sigilmods.app/#org"
+      },
+      "isPartOf": {
+        "@id": "https://sigilmods.app/patches#dataset"
+      },
+      "creditText": "Sigil (sigilmods.app); game data by Valve",
+      "temporalCoverage": "2025-01-29",
+      "dateModified": "2025-01-30T00:58:35Z",
+      "about": [
+        {
+          "@type": "VideoGame",
+          "name": "Deadlock",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Valve"
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://sigilmods.app/data/patches/2025-01-29-5488.json"
+        }
+      ]
     }
   ]
 }
@@ -117,7 +163,7 @@
       <a class="nav__link" href="https://github.com/superuserkalo/sigil/releases">Release notes</a>
       <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
     </nav>
-    <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download Sigil for Windows (installer, .exe)">Download</a>
+    <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download for Windows (Sigil installer, .exe)">Download</a>
     <details class="mnav" data-mnav>
       <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
       <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
@@ -132,6 +178,7 @@
         <nav class="pd-steps" aria-label="Other updates"><a class="pd-step" href="/patches/2025-01-28-5481" rel="prev" aria-label="Older update, 28 Jan 2025"><span aria-hidden="true">‹</span></a><details class="pd-when" data-pop><summary>Other updates</summary><div class="pd-when__p"><ul><li><a href="/patches/2025-03-13-5510">13 Mar 2025<span>build 5510</span></a></li><li><a href="/patches/2025-02-25-5500">25 Feb 2025<span>build 5500</span></a></li><li><a href="/patches/2025-02-25-5497">25 Feb 2025<span>build 5497</span></a></li><li><a href="/patches/2025-02-25-5496">25 Feb 2025<span>build 5496</span></a></li><li><a href="/patches/2025-02-11-5491">11 Feb 2025<span>build 5491</span></a></li><li><a href="/patches/2025-02-05-5490">5 Feb 2025<span>build 5490</span></a></li><li><a href="/patches/2025-01-29-5488" aria-current="page">29 Jan 2025<span>build 5488</span></a></li><li><a href="/patches/2025-01-28-5481">28 Jan 2025<span>build 5481</span></a></li><li><a href="/patches/2025-01-27-5477">27 Jan 2025<span>build 5477</span></a></li><li><a href="/patches/2025-01-24-5475">24 Jan 2025<span>build 5475</span></a></li><li><a href="/patches/2025-01-19-5474">19 Jan 2025<span>build 5474</span></a></li><li><a href="/patches/2025-01-17-5467">17 Jan 2025<span>build 5467</span></a></li><li><a href="/patches/2025-01-17-5462">17 Jan 2025<span>build 5462</span></a></li></ul><a class="textlink" href="/patches">All updates</a></div></details><a class="pd-step" href="/patches/2025-02-05-5490" rel="next" aria-label="Newer update, 5 Feb 2025"><span aria-hidden="true">›</span></a></nav></div>
       <header class="pd-head">
         <h1 id="page-title" class="display">Deadlock patch, 29 January 2025</h1>
+        <p class="pd-lead">On 29 January 2025 Deadlock build 5488 made 2 changes to 1 hero.</p>
         <p class="pd-sub">Build 5488, compared with build 5487. No notes on Steam.</p>
         <section class="pd-ai" aria-labelledby="pd-ai-h"><p class="pd-ai__tag" id="pd-ai-h">Automatic analysis</p><p class="pd-ai__h">Haze: Fixation loses its flat boss damage and scales much lower against bosses</p><p class="pd-ai__s">Haze is the only hero changed here, and the change is a nerf to Fixation against bosses. The flat 20 boss damage bonus is removed, and the boss damage scale drops from 0.5 to 0.2. Fixation&#x27;s damage against hero targets is untouched.</p></section>
         <p class="pd-tallyline"><span><b>2 changes</b></span></p>
@@ -140,7 +187,7 @@
       <div class="pd-tools" role="search" aria-label="Filter changes" data-heroes="atlas:Abrams|fencer:Apollo|baba:Baba|bebop:Bebop|punkgoat:Billy|nano:Calico|unicorn:Celeste|deadpack:Deadman Danny|drifter:Drifter|dynamo:Dynamo|necro:Graves|orion:Grey Talon|haze:Haze|astro:Holliday|inferno:Infernus|tengu:Ivy|kelvin:Kelvin|ghost:Lady Geist|lash:Lash|forge:McGinnis|vampirebat:Mina|mirage:Mirage|krill:Mo &amp; Krill|nurse:Nurse Harrow|bookworm:Paige|chrono:Paradox|synth:Pocket|ratking:Rat King|familiar:Rem|gigawatt:Seven|shiv:Shiv|werewolf:Silver|magician:Sinclair|chessmaster:Solomon|doorman:The Doorman|priest:Venator|frank:Victor|hornet:Vindicta|artist:Violet|viscous:Viscous|viper:Vyper|warden:Warden|wraith:Wraith|yamato:Yamato"><div class="pd-bar"><div class="seg" role="group" aria-label="Show"><button type="button" class="seg__b" data-f="all" aria-pressed="true">All</button><button type="button" class="seg__b" data-f="mine" aria-pressed="false">My heroes</button></div><button type="button" class="linkbtn" data-pick aria-expanded="false" aria-controls="pd-pick">Choose heroes</button></div><div class="pd-find"><div class="field"><label class="vh" for="pd-q">Filter by hero, ability, item or stat</label><input class="field__in" id="pd-q" type="search" placeholder="Filter: hero, ability, item or stat" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="field__x" aria-label="Clear the filter" hidden></button></div><p class="pd-status" aria-live="polite"></p></div><div class="pd-pick" id="pd-pick" hidden></div></div>
       <div class="pd-main">
         <div class="pd-key"><p class="pd-legend"><span><span class="pd-buff" aria-hidden="true">▲</span> better</span><span><span class="pd-nerf" aria-hidden="true">▼</span> worse</span></p></div>
-        <section class="pd-group" id="pd-g-heroes" data-g="heroes" aria-labelledby="pd-g-heroes-h"><h2 class="pd-group__h" id="pd-g-heroes-h">Heroes<span class="pd-count">1 hero</span></h2><details class="pd-ent fold pd-ent--face" id="haze" data-g="heroes" data-e="haze" open><summary class="pd-ent__h"><img class="pd-face" src="/img/heroes/haze.webp" width="32" height="32" alt="" loading="lazy" decoding="async"><h3>Haze</h3><span class="pd-tally"><span class="pd-verdict pd-v-nerf"><span aria-hidden="true">▼</span> Medium nerf</span><span class="pd-count">2 changes</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><table class="pd-t"><caption class="vh">Haze: 2 changes</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-sec"><th scope="colgroup" colspan="3"><span class="pd-sec__in"><img class="pd-tile" src="/img/abilities/ability_stacking_damage.webp" width="28" height="28" alt="" loading="lazy" decoding="async"><span class="pd-sec__n">Fixation</span><span class="pd-slot">Ability 3</span></span></th></tr><tr class="pd-r" id="haze-fixation-bossdamagepct" data-n="no_notes"><th scope="row">Boss damage pct</th><td class="pd-old">20</td><td class="pd-new"><b><span class="pd-none">removed</span></b></td></tr><tr class="pd-r" id="haze-fixation-m-flbossdamagescale" data-n="no_notes"><th scope="row">Boss damage scale</th><td class="pd-old">0.5</td><td class="pd-new"><b>0.2</b></td></tr></tbody></table></div></details></section>
+        <section class="pd-group" id="pd-g-heroes" data-g="heroes" aria-labelledby="pd-g-heroes-h"><h2 class="pd-group__h" id="pd-g-heroes-h">Heroes<span class="pd-count">1 hero</span></h2><details class="pd-ent fold pd-ent--face" id="haze" data-g="heroes" data-e="haze" open><summary class="pd-ent__h"><img class="pd-face" src="/img/heroes/haze.webp" width="32" height="32" alt="" loading="lazy" decoding="async"><h3>Haze</h3><span class="pd-tally"><span class="pd-verdict pd-v-nerf"><span aria-hidden="true">▼</span> Medium nerf</span><span class="pd-count">2 changes</span></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-ent__b"><table class="pd-t"><caption class="vh">Haze: 2 changes</caption><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup><thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr class="pd-sec"><th scope="colgroup" colspan="3"><span class="pd-sec__in"><img class="pd-tile" src="/img/abilities/ability_stacking_damage.webp" width="28" height="28" alt="" loading="lazy" decoding="async"><span class="pd-sec__n">Fixation</span><span class="pd-slot">Ability 3</span></span></th></tr><tr class="pd-r" id="haze-fixation-bossdamagepct" data-n="no_notes"><th scope="row">Boss damage pct</th><td class="pd-old">20</td><td class="pd-new"><b><span class="pd-none">removed</span></b></td></tr><tr class="pd-r" id="haze-fixation-m-flbossdamagescale" data-n="no_notes"><th scope="row">Boss damage scale</th><td class="pd-old">0.5</td><td class="pd-new"><b>0.2</b></td></tr></tbody></table><p class="pd-hlink"><a class="textlink" href="/patches/hero/haze">Every Haze change, patch by patch</a></p></div></details></section>
         <details class="pd-more fold"><summary><h2>What changed in the files</h2><span class="pd-count">1 file</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-more__b"><ul class="pd-files"><li><code>abilities.vdata</code>: Abilities, weapons and shop items, changed</li></ul></div></details>
         <p class="pd-empty" hidden>No change matches the filter.</p>
         <details class="pd-more pd-made fold" id="made"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary><div class="pd-more__b"><dl class="pd-dl"><div><dt>Source</dt><dd>Valve's game files in <a href="https://github.com/SteamTracking/GameTracking-Deadlock">GameTracking-Deadlock</a>: <a href="https://github.com/SteamTracking/GameTracking-Deadlock/compare/afe0fde55236...fe4be09d0476">this build's file changes</a>, seen 30 Jan 2025, 00:58 UTC. <a href="/data/patches/2025-01-29-5488.json">Raw data</a>.</dd></div><div><dt>Official notes</dt><dd>Valve posted none on Steam for this build. They may be on the <a href="https://forums.playdeadlock.com/forums/changelog.10/">official forum</a>.</dd></div><div><dt>Better and worse</dt><dd>Marked only on stats with a clear direction, such as cooldown or damage.</dd></div><div><dt>Upgrades</dt><dd>T1 to T3 are an ability's upgrades. Their values are the upgrade's own bonus.</dd></div><div><dt>Automatic analysis</dt><dd>A language model (anthropic/claude-haiku-5.5) writes the headline, the summary and each hero's verdict from the changes on this page and Valve's notes. The numbers come from the game files.</dd></div><div><dt>My heroes</dt><dd>Your pick is kept in this browser and sent nowhere.</dd></div><div><dt>Valve</dt><dd>Deadlock, its data and names belong to Valve. Sigil is not affiliated with Valve.</dd></div></dl></div></details>
@@ -151,7 +198,7 @@
     <h2 id="pd-sigil-h" class="heading">Game updates break mods.</h2>
     <p class="getit__line">Sigil checks your installed mods after each Deadlock update and puts back the gameinfo.gi line that loads them.</p>
   </div>
-  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="patches" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download Sigil for Windows (installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="/deadlock-mods-not-working-after-update">Why mods stop working after an update</a></div>
+  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="patches" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download for Windows (Sigil installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="/deadlock-mods-not-working-after-update">Why mods stop working after an update</a></div>
 </section>
     </div>
   </article>

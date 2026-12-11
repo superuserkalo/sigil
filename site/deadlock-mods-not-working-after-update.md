@@ -2,7 +2,7 @@
 
 > Why Deadlock mods stop loading after a game update or a Steam file check, how to fix gameinfo.gi by hand, and what to do when a mod's files moved.
 
-Your mods worked yesterday and the game looks stock today: a Deadlock update is the usual cause. There are two different problems, and each has its own fix.
+Your mods worked yesterday and the game looks stock today: a Deadlock update is the usual cause. There are two different problems, and each has its own fix. [Deadlock patch diffs](https://sigilmods.app/patches) lists every game build with its date, so you can check whether one came out.
 
 ## Problem 1: the game no longer loads the addons folder
 

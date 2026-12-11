@@ -2,7 +2,7 @@
 
 > Build a Deadlock FPS config, crosshair, binds, FOV and HUD settings in your browser. Start from a community config, patch your own gameinfo.gi and video.txt; nothing is uploaded.
 
-A Deadlock FPS config, crosshair, binds and FOV. Nothing is uploaded.
+A free Deadlock config generator in your browser: start from a community FPS config, add a crosshair, binds and FOV, and patch your own gameinfo.gi. Nothing is uploaded.
 
 ## How it works
 

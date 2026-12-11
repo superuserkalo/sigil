@@ -2,7 +2,7 @@
 
 > Sigil's Locker lists every Deadlock hero with the skins and mods you have for them. Equip a skin, keep several and shuffle them on launch.
 
-The Locker shows your mods by hero: the skins and other mods you have for each one, in load order.
+Sigil's Locker shows your Deadlock mods by hero: the skins and other mods you have for each one, in load order.
 
 ![The Locker grid: a card for General, then one card per hero with the hero's art.](https://sigilmods.app/img/locker-v2.webp)
 
