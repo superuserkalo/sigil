@@ -1284,7 +1284,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 - [15 August 2024, build 5071](https://sigilmods.app/patches/2024-08-15-5071.md): 1 changes, no notes on Steam
 - [15 August 2024, build 5059](https://sigilmods.app/patches/2024-08-15-5059.md): 246 changes, no notes on Steam
 
-## How this works
+## How this is made
 
 Values are read from Valve's game files as published in GameTracking-Deadlock (https://github.com/SteamTracking/GameTracking-Deadlock) and compared build by build. Names come from the game's English text. The official notes are Valve's Steam posts. "Not in the official notes" is an automatic, cautious check: a change is marked only when no line of the notes names its hero, ability or item with that stat or new value, and no game-wide line covers it.
 
