@@ -122,6 +122,12 @@ file (maximum 1 MiB), scrubbed the same way. The Worker returns a support code s
 `SGL-7K4M-9QZT` so you can refer to the bundle without pasting it. The install id is not stored.
 Kept 30 days.
 
+Who reads them: the owner, and an AI assistant the owner runs on their own computer (Claude, made
+by Anthropic) that sorts new feedback, diagnostics and crash reports and prepares fixes
+(`docs/runbooks/feedback-factory.md`). So the scrubbed text and any screenshot you attach are also
+processed by Anthropic for that purpose. Nothing is posted publicly, and the assistant that reads
+reports cannot send mail, publish or reach the network.
+
 Unknown mod lookup (`GET /v1/identify`): the SHA-256 and size of a VPK file. The Worker looks it up
 in the hash index and answers with the GameBanana mods other players reported for it. It stores
 nothing about the caller and keeps no search history.

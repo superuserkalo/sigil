@@ -54,6 +54,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `runbooks/performance.md` | active | Startup, frame time, size and memory: method, measured results, remaining work. |
 | `runbooks/patch-diffs.md` | active | Deadlock patch diffs on sigilmods.app/patches: which builds get a page, rows and layers, the patch JSON schema, the notes check, hero pages, the undocumented changes page, search engines and IndexNow, the publishing workflow, backfill. |
 | `runbooks/patch-watch.md` | active | The patch watcher Worker (`services/patch-watch`): signals and intervals, the free plan arithmetic, switching on the dispatch and Discord, `/status`, what it stores, how to stop it. Deployed log-only. |
+| `runbooks/feedback-factory.md` | active | The feedback factory on the owner's Mac: a scheduled check for new feedback and crash reports, a locked-down fix agent that works on a local branch, and the email to the owner. |
 | `runbooks/acceptance.md` | historical | The 2026-11-16 CLI acceptance run. |
 | `design/3d-viewer.md` | active | 3D viewer: asset pipeline, the `sigil-viewer` renderer, the Rune viewport and where it appears. Real-game output unverified. |
 | `design/benchmark.md` | active | The in-game benchmark. Real game unverified. |
