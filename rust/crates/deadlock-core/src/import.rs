@@ -40,6 +40,8 @@ use crate::vpk::{ReadVpkOptions, VPK_DIRECTORY_ARCHIVE, read_vpk_directory_with}
 
 pub const LIBRARY_SCHEMA: u32 = 1;
 pub const LIBRARY_FILE_NAME: &str = "library.json";
+pub const LIBRARY_ARCHIVE_FILE_NAME: &str = "library-archive.json";
+const LIBRARY_ARCHIVE_LIMIT: usize = 2000;
 
 /// Grimoire's Electron userData folder name.
 pub const GRIMOIRE_DIR_NAME: &str = "grimoire";
@@ -132,9 +134,300 @@ pub fn record_meta(path: &Path, mut meta: ModMeta) -> Result<()> {
     }
     let mut library = read_library(path).unwrap_or_default();
     library.mods.retain(|existing| existing.slot != meta.slot);
-    library.mods.push(meta);
+    library.mods.push(meta.clone());
     library.mods.sort_by_key(|entry| entry.slot);
-    write_library(path, &library)
+    write_library(path, &library)?;
+    let _ = remember_in_archive(path, &[ArchivedMeta::from_meta(meta, None)]);
+    Ok(())
+}
+
+/// Persistent history of known mods beside `library.json`, keyed by file hash and size.
+/// Survives vanilla stashes, manual moves and accidental prunes so a returning VPK always
+/// keeps its name, author, preview image and GameBanana id.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ArchivedMeta {
+    pub slot: u16,
+    pub size_bytes: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256: Option<String>,
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub author: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gamebanana_id: Option<u64>,
+    pub source: String,
+    pub recorded_at: String,
+}
+
+impl ArchivedMeta {
+    pub fn from_meta(meta: ModMeta, sha256: Option<String>) -> Self {
+        ArchivedMeta {
+            slot: meta.slot,
+            size_bytes: meta.size_bytes,
+            sha256: sha256.filter(|s| !s.is_empty()),
+            name: meta.name,
+            author: meta.author,
+            thumbnail_url: meta.thumbnail_url,
+            gamebanana_id: meta.gamebanana_id,
+            source: meta.source,
+            recorded_at: meta.recorded_at,
+        }
+    }
+
+    pub fn into_meta(self, slot: u16, size_bytes: u64) -> ModMeta {
+        ModMeta {
+            slot,
+            size_bytes,
+            name: self.name,
+            author: self.author,
+            thumbnail_url: self.thumbnail_url,
+            gamebanana_id: self.gamebanana_id,
+            source: self.source,
+            recorded_at: self.recorded_at,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LibraryArchive {
+    pub schema: u32,
+    pub mods: Vec<ArchivedMeta>,
+}
+
+impl Default for LibraryArchive {
+    fn default() -> Self {
+        LibraryArchive {
+            schema: LIBRARY_SCHEMA,
+            mods: Vec::new(),
+        }
+    }
+}
+
+impl LibraryArchive {
+    /// Look up a remembered mod by its exact bytes (`sha256` and `size_bytes`), or by
+    /// `(slot, size_bytes)` when no hash was saved for that entry.
+    pub fn find(&self, slot: u16, size_bytes: u64, sha256: Option<&str>) -> Option<&ArchivedMeta> {
+        if let Some(sha) = sha256.filter(|s| !s.is_empty())
+            && let Some(found) = self.mods.iter().rev().find(|entry| {
+                entry.size_bytes == size_bytes
+                    && entry.sha256.as_deref() == Some(sha)
+                    && !entry.name.trim().is_empty()
+            })
+        {
+            return Some(found);
+        }
+        // Without a hash match, fall back to an entry that had no hash recorded and matches
+        // the exact slot and non-trivial file size.
+        if size_bytes > 0 {
+            if let Some(found) = self.mods.iter().rev().find(|entry| {
+                entry.sha256.is_none()
+                    && entry.slot == slot
+                    && entry.size_bytes == size_bytes
+                    && !entry.name.trim().is_empty()
+            }) {
+                return Some(found);
+            }
+        }
+        None
+    }
+
+    pub fn remember(&mut self, entry: ArchivedMeta) {
+        if entry.name.trim().is_empty() {
+            return;
+        }
+        if let Some(sha) = entry.sha256.as_deref() {
+            self.mods.retain(|existing| {
+                !(existing.size_bytes == entry.size_bytes && existing.sha256.as_deref() == Some(sha))
+            });
+            // Upgrade any hashless entry for the same slot and size.
+            self.mods.retain(|existing| {
+                !(existing.sha256.is_none()
+                    && existing.slot == entry.slot
+                    && existing.size_bytes == entry.size_bytes
+                    && existing.name == entry.name)
+            });
+        } else {
+            self.mods.retain(|existing| {
+                !(existing.sha256.is_none()
+                    && existing.slot == entry.slot
+                    && existing.size_bytes == entry.size_bytes)
+            });
+        }
+        self.mods.push(entry);
+        if self.mods.len() > LIBRARY_ARCHIVE_LIMIT {
+            let drop = self.mods.len() - LIBRARY_ARCHIVE_LIMIT;
+            self.mods.drain(0..drop);
+        }
+    }
+}
+
+pub fn archive_path_for(library_path: &Path) -> PathBuf {
+    library_path.with_file_name(LIBRARY_ARCHIVE_FILE_NAME)
+}
+
+pub fn read_archive(library_path: &Path) -> LibraryArchive {
+    let path = archive_path_for(library_path);
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
+pub fn write_archive(library_path: &Path, archive: &LibraryArchive) -> Result<()> {
+    let path = archive_path_for(library_path);
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let text = serde_json::to_vec_pretty(archive)
+        .map_err(|error| Error::msg(format!("Could not encode the library archive: {error}")))?;
+    crate::util::write_atomic(&path, &text)
+}
+
+/// Save entries into `library-archive.json` beside `library_path`.
+pub fn remember_in_archive(library_path: &Path, entries: &[ArchivedMeta]) -> Result<()> {
+    if entries.is_empty() {
+        return Ok(());
+    }
+    let mut archive = read_archive(library_path);
+    for entry in entries {
+        archive.remember(entry.clone());
+    }
+    write_archive(library_path, &archive)
+}
+
+/// Snapshot every entry in `library.json` into `library-archive.json` with the current file's
+/// SHA-256 when it is on disk in `addons`. Called before stashing for vanilla so every mod can
+/// be recognised again even if the library file is later cleared or slots move.
+pub fn snapshot_library_to_archive(library_path: &Path, addons: &Path) -> Result<usize> {
+    let library = read_library(library_path).unwrap_or_default();
+    if library.mods.is_empty() {
+        return Ok(0);
+    }
+    let mut archived = Vec::with_capacity(library.mods.len());
+    for meta in library.mods {
+        let active = crate::addons::slot_path(addons, meta.slot, "_dir.vpk");
+        let disabled = crate::addons::slot_path(addons, meta.slot, &format!("_dir.vpk{DISABLED_SUFFIX}"));
+        let file = if active.is_file() {
+            Some(active)
+        } else if disabled.is_file() {
+            Some(disabled)
+        } else {
+            None
+        };
+        let sha = file
+            .as_deref()
+            .filter(|path| fs::metadata(path).map(|m| m.len()).unwrap_or(0) == meta.size_bytes)
+            .and_then(|path| crate::identify::sha256_file(path).ok());
+        archived.push(ArchivedMeta::from_meta(meta, sha));
+    }
+    let count = archived.len();
+    remember_in_archive(library_path, &archived)?;
+    Ok(count)
+}
+
+/// What offline metadata recovery found for an unknown slot file on disk.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RecoveredSlot {
+    /// Complete library metadata ready to restore into `library.json` (no network needed).
+    Full {
+        meta: ModMeta,
+        sha256: Option<String>,
+    },
+    /// A known GameBanana mod id whose full title, author and preview can be fetched online.
+    NeedsProfile {
+        gamebanana_id: u64,
+        file_id: Option<u64>,
+        name: Option<String>,
+        author: Option<String>,
+        source: String,
+        sha256: Option<String>,
+    },
+}
+
+/// Try to recover metadata for a slot on disk that `library.json` does not know, using only
+/// local sources: `library-archive.json`, embedded VPK metadata (`addoninfo.txt` /
+/// `modinfo.json`), DMM stamps, `library-extra.json`, `mod-identity.json` and the install
+/// journal (`installs.jsonl`).
+pub fn recover_slot_offline(
+    slot: u16,
+    vpk_path: &Path,
+    size_bytes: u64,
+    archive: &LibraryArchive,
+    extras: &crate::mod_extras::Extras,
+    identities: &crate::identify::Identities,
+    journal: &[crate::install::InstallJournalEntry],
+) -> Option<RecoveredSlot> {
+    let sha256 = crate::identify::sha256_file(vpk_path).ok();
+
+    // 1. Sigil's own archive: exact hash + size, or hashless (slot, size).
+    if let Some(hit) = archive.find(slot, size_bytes, sha256.as_deref()) {
+        // When the archived entry already has a name (and either a thumbnail or no GB id),
+        // restore it immediately without waiting for the network.
+        if hit.gamebanana_id.is_none() || hit.thumbnail_url.is_some() {
+            return Some(RecoveredSlot::Full {
+                meta: hit.clone().into_meta(slot, size_bytes),
+                sha256,
+            });
+        }
+        if let Some(id) = hit.gamebanana_id {
+            return Some(RecoveredSlot::NeedsProfile {
+                gamebanana_id: id,
+                file_id: None,
+                name: Some(hit.name.clone()),
+                author: hit.author.clone(),
+                source: hit.source.clone(),
+                sha256,
+            });
+        }
+    }
+
+    // 2. Embedded metadata, DMM stamp, mod-identity.json, or install journal (by VPK sha256).
+    let matched = crate::identify::identify(vpk_path, identities, journal);
+    if let Some(id) = matched.gamebanana_id {
+        return Some(RecoveredSlot::NeedsProfile {
+            gamebanana_id: id,
+            file_id: matched.file_id,
+            name: matched.name,
+            author: matched.author,
+            source: "browse".to_string(),
+            sha256,
+        });
+    }
+    if let Some(name) = matched.name.filter(|n| !n.trim().is_empty()) {
+        return Some(RecoveredSlot::Full {
+            meta: ModMeta {
+                slot,
+                size_bytes,
+                name,
+                author: matched.author,
+                thumbnail_url: None,
+                gamebanana_id: None,
+                source: matched.source,
+                recorded_at: now_iso(),
+            },
+            sha256,
+        });
+    }
+
+    // 3. library-extra.json: kept even after library.json was pruned, keyed by (slot, size_bytes).
+    if let Some(extra) = extras.find(slot, size_bytes)
+        && let Some(id) = extra.gamebanana_id
+    {
+        return Some(RecoveredSlot::NeedsProfile {
+            gamebanana_id: id,
+            file_id: None,
+            name: None,
+            author: None,
+            source: "browse".to_string(),
+            sha256,
+        });
+    }
+
+    None
 }
 
 /// Fill in a missing preview for the mod in `slot`, only when that slot still holds the same mod
@@ -165,10 +458,15 @@ pub fn slot_on_disk(addons: &Path, slot: u16) -> bool {
 /// or by a path that did not drop its entry. A gone entry would keep the mod "installed" in
 /// Browse and would name the next unknown file put in that slot. What an Undo needs lives in
 /// the trash record, not here. Nothing is written when the addon folder itself is missing (an
-/// unplugged drive or a moved install), so a bad read never empties the store. Returns the
-/// dropped entries. App data only; the game folder is only read.
+/// unplugged drive or a moved install) or while a vanilla stash is pending beside the library, so
+/// a vanilla launch or a bad read never empties the store. Dropped entries are remembered in
+/// `library-archive.json` first. Returns the dropped entries. App data only; the game folder is
+/// only read.
 pub fn prune_missing(path: &Path, addons: &Path) -> Result<Vec<ModMeta>> {
     if !addons.is_dir() {
+        return Ok(Vec::new());
+    }
+    if path.parent().is_some_and(|dir| crate::launch::stash_manifest_path(dir).is_file()) {
         return Ok(Vec::new());
     }
     let mut library = read_library(path)?;
@@ -176,6 +474,12 @@ pub fn prune_missing(path: &Path, addons: &Path) -> Result<Vec<ModMeta>> {
         library.mods.into_iter().partition(|meta| slot_on_disk(addons, meta.slot));
     library.mods = kept;
     if !gone.is_empty() {
+        let archived: Vec<ArchivedMeta> = gone
+            .iter()
+            .cloned()
+            .map(|meta| ArchivedMeta::from_meta(meta, None))
+            .collect();
+        let _ = remember_in_archive(path, &archived);
         write_library(path, &library)?;
     }
     Ok(gone)
@@ -2168,5 +2472,90 @@ mod thumbnail_tests {
         let library = read_library(&path).unwrap();
         assert_eq!(library.mods[0].thumbnail_url.as_deref(), Some("https://images.gamebanana.com/a.jpg"));
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn vanilla_stash_never_prunes_library_and_archive_recovers_full_metadata() {
+        let root = std::env::temp_dir().join(format!("sigil-vanilla-meta-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let game = root.join("Deadlock");
+        let addons = addons_dir(&game);
+        let data = root.join("data");
+        fs::create_dir_all(&addons).unwrap();
+        fs::create_dir_all(&data).unwrap();
+        fs::write(game.join("game/citadel/gameinfo.gi"), "\"GameInfo\" {}\n").unwrap();
+
+        let vpk_bytes = b"simulated-yamato-vpk-content-0123456789";
+        fs::write(addons.join("pak02_dir.vpk"), vpk_bytes).unwrap();
+        let lib_path = library_path(&data);
+        let meta = ModMeta {
+            slot: 2,
+            size_bytes: vpk_bytes.len() as u64,
+            name: "Yamato Remodel".into(),
+            author: Some("Artist".into()),
+            thumbnail_url: Some("https://images.gamebanana.com/yamato.jpg".into()),
+            gamebanana_id: Some(715_100),
+            source: "browse".into(),
+            recorded_at: "2026-12-10T00:00:00Z".into(),
+        };
+        record_meta(&lib_path, meta.clone()).unwrap();
+
+        // Stash for vanilla: addons/ is now empty, but prune_missing must leave library.json intact.
+        crate::launch::stash_vanilla(&game, &data, true).unwrap();
+        assert!(!addons.join("pak02_dir.vpk").exists());
+        assert!(prune_missing(&lib_path, &addons).unwrap().is_empty());
+        assert_eq!(read_library(&lib_path).unwrap().mods.len(), 1);
+
+        // Even if library.json is wiped (e.g. from an older build), archive recovers full metadata
+        // by SHA-256 even if the mod lands in another slot.
+        crate::launch::restore_vanilla(&data, true).unwrap();
+        write_library(&lib_path, &Library::default()).unwrap();
+        let moved = addons.join("pak09_dir.vpk");
+        fs::rename(addons.join("pak02_dir.vpk"), &moved).unwrap();
+
+        let archive = read_archive(&lib_path);
+        let recovered = recover_slot_offline(
+            9,
+            &moved,
+            vpk_bytes.len() as u64,
+            &archive,
+            &crate::mod_extras::Extras::default(),
+            &crate::identify::Identities::default(),
+            &[],
+        )
+        .expect("archive recovers exact bytes");
+        match recovered {
+            RecoveredSlot::Full { meta: got, .. } => {
+                assert_eq!(got.slot, 9);
+                assert_eq!(got.name, "Yamato Remodel");
+                assert_eq!(got.author.as_deref(), Some("Artist"));
+                assert_eq!(got.thumbnail_url.as_deref(), Some("https://images.gamebanana.com/yamato.jpg"));
+                assert_eq!(got.gamebanana_id, Some(715_100));
+            }
+            other => panic!("expected full archive recovery, got {other:?}"),
+        }
+
+        // Without an archive, library-extra.json still supplies the GameBanana id for online recovery.
+        let mut extras = crate::mod_extras::Extras::default();
+        extras.entry(crate::mod_extras::SlotKey {
+            slot: 9,
+            size_bytes: vpk_bytes.len() as u64,
+            gamebanana_id: Some(715_100),
+        });
+        let from_extras = recover_slot_offline(
+            9,
+            &moved,
+            vpk_bytes.len() as u64,
+            &LibraryArchive::default(),
+            &extras,
+            &crate::identify::Identities::default(),
+            &[],
+        )
+        .expect("extras recovers GameBanana id");
+        assert!(matches!(
+            from_extras,
+            RecoveredSlot::NeedsProfile { gamebanana_id: 715_100, .. }
+        ));
+        let _ = fs::remove_dir_all(&root);
     }
 }

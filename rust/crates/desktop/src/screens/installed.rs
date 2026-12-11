@@ -76,6 +76,10 @@ pub struct View {
     pub library_sig: Option<Vec<(u16, u64)>>,
     /// The scan the store was last checked against for entries whose files are gone.
     pub pruned_sig: Option<Vec<(u16, u64)>>,
+    /// Automatic recovery of unknown slots from Sigil's archive, extras, journal and GameBanana.
+    pub recover_job: Job<usize>,
+    /// The unknown `(slot, size)` set `recover_job` last ran for.
+    pub recover_sig: Option<Vec<(u16, u64)>>,
     pub thumbs: ThumbCrew,
     /// URLs in the current thumbnail batch, and ones that failed (never asked again).
     pub batch: HashSet<String>,
@@ -3109,6 +3113,7 @@ pub fn poll(st: &mut State) -> bool {
         if !cfg!(test) && !rune::is_headless() && st.installed.pruned_sig.as_ref() != Some(&sig) {
             changed |= prune_gone(st, &library_file(), sig);
         }
+        changed |= poll_recover(st);
     }
 
     if st.screen == Screen::Installed
@@ -3175,8 +3180,19 @@ pub(crate) fn prune_gone(st: &mut State, library: &std::path::Path, sig: Vec<(u1
         || st.install_job.is_running()
         || st.browse_view.installs.job.is_running()
         || st.installed.trash_job.is_running()
-        || st.installed.updates.job.is_running();
+        || st.installed.updates.job.is_running()
+        || st.launch.progress.is_some()
+        || st.launch.step.is_running()
+        || st.launch.precheck.is_running()
+        || st.launch.restore.job.is_running();
     if busy {
+        return false;
+    }
+    // Never prune while a vanilla launch has stashed the mods aside: addons/ is intentionally empty.
+    if library
+        .parent()
+        .is_some_and(|dir| deadlock_core::launch::stash_status(dir).is_some())
+    {
         return false;
     }
     st.installed.pruned_sig = Some(sig);
@@ -3189,6 +3205,218 @@ pub(crate) fn prune_gone(st: &mut State, library: &std::path::Path, sig: Vec<(u1
         .mods
         .retain(|meta| !gone.iter().any(|g| g.slot == meta.slot));
     true
+}
+
+/// Automatically recover metadata for any slot on disk that `library.json` does not know, from
+/// `library-archive.json`, `library-extra.json`, `mod-identity.json`, `installs.jsonl`, embedded
+/// VPK metadata, DMM stamps, and (when online) GameBanana / optional unknown-mod hash lookup.
+fn poll_recover(st: &mut State) -> bool {
+    let mut changed = false;
+    if let Some(result) = st.installed.recover_job.try_take() {
+        if let Ok(count) = result
+            && count > 0
+        {
+            st.installed.library_sig = None;
+            st.installed.notes.sig = None;
+            st.installed.preview_tried.clear();
+            changed = true;
+        }
+    }
+    if cfg!(test) || rune::is_headless() || st.demo || st.installed.recover_job.is_running() {
+        return changed;
+    }
+    let Some(game_root) = st.game_root.clone() else {
+        return changed;
+    };
+    let unknown: Vec<(u16, String, u64)> = st
+        .addons
+        .addons
+        .iter()
+        .filter(|addon| meta_for(st, addon).is_none())
+        .map(|addon| (addon.slot, addon.file.clone(), addon.size_bytes))
+        .collect();
+    let sig: Vec<(u16, u64)> = unknown.iter().map(|(slot, _, size)| (*slot, *size)).collect();
+    if unknown.is_empty() || st.installed.recover_sig.as_ref() == Some(&sig) {
+        return changed;
+    }
+    st.installed.recover_sig = Some(sig);
+    let data = crate::data::data_dir();
+    let workspace = crate::data::workspace_dir();
+    let offline = st.prefs.offline;
+    let c = st.settings.telemetry.consent;
+    let hash_lookup = c.asked && c.hash_lookup;
+    let wake = st.wake.clone();
+    st.installed.recover_job.start(wake, move || {
+        Ok(recover_unknown_slots(
+            &game_root,
+            &data,
+            &workspace,
+            &unknown,
+            offline,
+            hash_lookup,
+        ))
+    });
+    changed
+}
+
+fn recover_unknown_slots(
+    game_root: &std::path::Path,
+    data: &std::path::Path,
+    workspace: &std::path::Path,
+    unknown: &[(u16, String, u64)],
+    offline: bool,
+    hash_lookup: bool,
+) -> usize {
+    use deadlock_core::{gamebanana, identify, mod_extras};
+
+    let addons = deadlock_core::deploy::addons_dir(game_root);
+    let library_path = import::library_path(data);
+    let extras_path = mod_extras::extras_path(data);
+    let identities_path = identify::identities_path(data);
+
+    let archive = import::read_archive(&library_path);
+    let extras = mod_extras::read_extras(&extras_path).unwrap_or_default();
+    let mut identities = identify::read_identities(&identities_path);
+    let journal = deadlock_core::install::read_journal(workspace).unwrap_or_default();
+    let heroes = mod_extras::known_heroes(&extras);
+
+    let mut recovered = 0usize;
+    let mut identities_dirty = false;
+    let mut archived_entries: Vec<import::ArchivedMeta> = Vec::new();
+    let mut profile_cache: std::collections::HashMap<u64, Option<gamebanana::ModProfile>> =
+        std::collections::HashMap::new();
+
+    for (slot, file, size_bytes) in unknown {
+        let folder = deadlock_core::addons::slot_folder(&addons, *slot);
+        let path = folder.join(file);
+        if !path.is_file() {
+            continue;
+        }
+        let found = import::recover_slot_offline(
+            *slot,
+            &path,
+            *size_bytes,
+            &archive,
+            &extras,
+            &identities,
+            &journal,
+        )
+        .or_else(|| {
+            if offline || !hash_lookup {
+                return None;
+            }
+            let sha = identify::sha256_file(&path).ok()?;
+            let best = deadlock_core::telemetry::identify(&sha, *size_bytes)
+                .ok()?
+                .into_iter()
+                .next()?;
+            Some(import::RecoveredSlot::NeedsProfile {
+                gamebanana_id: best.gamebanana_mod_id,
+                file_id: Some(best.file_id),
+                name: None,
+                author: None,
+                source: "browse".to_string(),
+                sha256: Some(sha),
+            })
+        });
+
+        let Some(found) = found else { continue };
+        match found {
+            import::RecoveredSlot::Full { meta, sha256 } => {
+                if import::record_meta(&library_path, meta.clone()).is_ok() {
+                    archived_entries.push(import::ArchivedMeta::from_meta(meta, sha256));
+                    recovered += 1;
+                }
+            }
+            import::RecoveredSlot::NeedsProfile {
+                gamebanana_id,
+                file_id,
+                name,
+                author,
+                source,
+                sha256,
+            } => {
+                let profile = if offline {
+                    None
+                } else {
+                    profile_cache
+                        .entry(gamebanana_id)
+                        .or_insert_with(|| gamebanana::fetch_mod_profile(gamebanana_id).ok())
+                        .clone()
+                };
+                let meta = if let Some(ref profile) = profile {
+                    let title = if profile.name.trim().is_empty() {
+                        name.unwrap_or_else(|| format!("Mod {gamebanana_id}"))
+                    } else {
+                        profile.name.clone()
+                    };
+                    ModMeta {
+                        slot: *slot,
+                        size_bytes: *size_bytes,
+                        name: title,
+                        author: profile
+                            .submitter
+                            .as_ref()
+                            .map(|m| m.name.clone())
+                            .or(author),
+                        thumbnail_url: profile.images.first().map(|img| img.url.clone()),
+                        gamebanana_id: Some(gamebanana_id),
+                        source,
+                        recorded_at: String::new(),
+                    }
+                } else if let Some(title) = name.filter(|t| !t.trim().is_empty()) {
+                    ModMeta {
+                        slot: *slot,
+                        size_bytes: *size_bytes,
+                        name: title,
+                        author,
+                        thumbnail_url: None,
+                        gamebanana_id: Some(gamebanana_id),
+                        source,
+                        recorded_at: String::new(),
+                    }
+                } else {
+                    continue;
+                };
+
+                if import::record_meta(&library_path, meta.clone()).is_ok() {
+                    archived_entries.push(import::ArchivedMeta::from_meta(meta.clone(), sha256.clone()));
+                    if let Some(sha) = sha256 {
+                        identities.remember(identify::IdentityEntry {
+                            sha256: sha,
+                            size_bytes: *size_bytes,
+                            gamebanana_id: Some(gamebanana_id),
+                            file_id,
+                            name: Some(meta.name.clone()),
+                            source: "recovered".to_string(),
+                        });
+                        identities_dirty = true;
+                    }
+                    if let Some(ref profile) = profile {
+                        let key = mod_extras::SlotKey {
+                            slot: *slot,
+                            size_bytes: *size_bytes,
+                            gamebanana_id: Some(gamebanana_id),
+                        };
+                        let _ = mod_extras::edit_extras(&extras_path, |store| {
+                            let entry = store.entry(key);
+                            entry.gamebanana_id = Some(gamebanana_id);
+                            notes::apply_profile(entry, profile, &heroes);
+                        });
+                    }
+                    recovered += 1;
+                }
+            }
+        }
+    }
+
+    if !archived_entries.is_empty() {
+        let _ = import::remember_in_archive(&library_path, &archived_entries);
+    }
+    if identities_dirty {
+        let _ = identify::write_identities(&identities_path, &identities);
+    }
+    recovered
 }
 
 /// Previews come from GameBanana's image hosts only, the one image source on the network

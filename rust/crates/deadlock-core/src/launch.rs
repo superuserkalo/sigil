@@ -207,6 +207,10 @@ pub fn stash_vanilla(game_root: &Path, data_dir: &Path, approve: bool) -> Result
         )));
     }
 
+    // Snapshot known mod metadata + file hashes before moving anything out of the addon folder,
+    // so every mod keeps its name, preview and GameBanana id even if library.json is later cleared.
+    let _ = crate::import::snapshot_library_to_archive(&crate::import::library_path(data_dir), &addons);
+
     let (names, ignored) = collect_addon_files(&addons)?;
     let stash_dir = unique_stash_dir(data_dir);
     fs::create_dir_all(&stash_dir)?;
