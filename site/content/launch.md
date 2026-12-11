@@ -8,28 +8,42 @@ line: Modded or vanilla, with checks first
 group: Play
 related: installed, performance, deadlock-mods-not-working-after-update
 ---
-Sigil has two buttons at the foot of the sidebar: Launch modded and Launch vanilla. Both start Deadlock through Steam.
+Sigil has two buttons at the foot of its sidebar, Launch modded and Launch vanilla. Both start Deadlock through Steam.
 
 ![The Before you launch checklist: mods will not load, two mods replace the same files, and mods to check after the update.](/img/launch-v2.webp)
 
 ## Launch modded
 
-Before a modded start, Sigil checks that your enabled mods still have their files, that `gameinfo.gi` still tells the game to load the addons folder, which mods overlap and which mods need a look after a game update. Anything that needs attention appears in a short checklist with a button to fix it, and you can still choose Launch anyway.
+Before a modded start, Sigil checks four things:
+
+- your enabled mods still have their files,
+- `gameinfo.gi` still tells the game to load the addons folder,
+- which mods overlap,
+- which mods need a look after a game update.
+
+Anything that needs attention appears in a checklist with a button to fix it. You can still choose Launch anyway.
 
 Sigil also writes the Steam launch options you saved on the Autoexec page, and can ask about map mods first.
 
 ## Launch vanilla
 
-Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play without mods for a while. Your mods come back by themselves when Deadlock closes, or the next time Sigil starts if you closed it meanwhile, so there is nothing to remember. A file that is already in the addons folder is kept, never overwritten. If they cannot be put back, Sigil says so with Try again and shows a banner on Installed until it works.
+Launch vanilla moves your mods aside and starts the game without them. Use it to check whether a problem comes from a mod, or to play a match unmodded.
+
+Your mods come back when Deadlock closes, or the next time Sigil starts if you closed it meanwhile. A file already in the addons folder is kept, never overwritten. If the mods cannot be put back, Sigil says so, offers Try again, and shows a banner on Installed until it works.
 
 ## The gameinfo.gi fix
 
-Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods quietly stop loading. When that happens Sigil shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first and leaves alone the search paths another tool added.
+Deadlock only reads the addons folder when `game/citadel/gameinfo.gi` lists it in its search paths. Every game update and every Steam file verification puts Valve's own file back, and your mods stop loading without an error.
+
+Sigil then shows a banner on every page with a Fix button. The fix adds back the line that loads mods, keeps a copy of the file first, and leaves search paths another tool added alone.
 
 ![A banner over the Installed page: mods are off because a game update or a Steam file check reset gameinfo.gi, with Details and Fix.](/img/gameinfo-banner-v2.webp)
 
 ## When the game will not start
 
-While Deadlock runs, Launch modded becomes Stop Deadlock, which closes the game after you confirm. If the game crashes, Sigil reads the crash dump and the console log around it and, when it can, names the mod file that was loading. The last crash, with Turn off for that mod and Show dump, is in Settings, Logs and support. Installed, More, Find a broken mod halves your enabled mods across launches until it finds the one that breaks the game. If the game still fails with every mod off, verify Deadlock's files in Steam, start it once, and let Sigil fix `gameinfo.gi` again.
+- **Stop Deadlock**: while the game runs, Launch modded becomes Stop Deadlock, which closes it after you confirm.
+- **Crashes**: Sigil reads the crash dump and the console log around it and, when it can, names the mod file that was loading. Settings, Logs and support shows the last crash, with Turn off for that mod and Show dump.
+- **Find a broken mod** (Installed, More) halves your enabled mods across launches until it finds the one that breaks the game.
+- **Still failing with every mod off?** Verify Deadlock's files in Steam, start the game once, and let Sigil fix `gameinfo.gi` again.
 
-Launching and restoring on a Windows install is the newest part of Sigil; if something goes wrong, use Send feedback on the error so it can be fixed.
+Launching and restoring on a Windows install is the newest part of Sigil. If something goes wrong, use Send feedback on the error.

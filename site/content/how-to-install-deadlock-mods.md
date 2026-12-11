@@ -9,13 +9,13 @@ group: Guides
 kind: howto
 related: deadlock-mods-not-working-after-update, browse, installed
 ---
-Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way step by step, then how Sigil does the same for you. You do not need Sigil to follow it.
+Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way, then how Sigil does the same. You do not need Sigil to follow it.
 
 ## Before you start
 
-Find Deadlock's install folder. In Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the `game/citadel` folder there. The game's internal name is `citadel`.
+Find Deadlock's install folder: in Steam, right-click Deadlock in your library and choose Manage, then Browse local files. Everything below happens inside the `game/citadel` folder there (`citadel` is the game's internal name).
 
-A mod you download from GameBanana usually comes as an archive with one or more `.vpk` files inside. Those are what the game reads.
+A mod from GameBanana usually comes as an archive with one or more `.vpk` files inside. Those are what the game reads.
 
 ## Install a mod by hand
 
@@ -48,8 +48,11 @@ SearchPaths
 
 ## The same thing with Sigil
 
-Sigil does each of these steps for you. The first time it starts, it finds the game and offers to add the `gameinfo.gi` line, keeping a backup of the file first. In Browse, Install downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot with the right name. It switches mods on and off by renaming, changes the load order when you drag a card, and adds extra folders when you go past 99 mods.
+Sigil does each of these steps for you:
+
+- **First start**: it finds the game and offers to add the `gameinfo.gi` line, backing the file up first.
+- **Install** in Browse downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot under the right name.
+- **On and off** is a switch (Sigil renames the file), **load order** is dragging a card, and extra folders appear when you go past 99 mods.
+- **After an update** resets `gameinfo.gi`, a banner offers to fix it again.
 
 ![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](/img/installed-v2.webp)
-
-When an update resets `gameinfo.gi`, a banner offers to fix it again.

@@ -9,6 +9,8 @@ group: Help
 kind: faq
 related: privacy, deadlock-mods-not-working-after-update, how-to-install-deadlock-mods
 ---
+# About Sigil
+
 ## Is Sigil free? {front}
 
 Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
@@ -21,25 +23,23 @@ Sigil puts mod files in the game's addons folder, the same place a manual instal
 
 From GameBanana. Sigil browses and downloads them from there, and every mod belongs to its creator.
 
-## My mods stopped working after a Deadlock update. What now? {front}
-
-A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](/deadlock-mods-not-working-after-update) explains both cases.
-
 ## Does it work on Linux, Mac or Steam Deck? {front}
 
 There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and Linux (an AppImage for x86_64). Windows is where Sigil has been used most; the Linux build is newer, so please report anything that does not work. Deadlock itself runs on Windows, and on Linux through Proton. There is no Mac build, because Deadlock has no macOS version, and no separate Steam Deck build.
+
+## Do I need an account?
+
+No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC.
+
+# Installing and updating
 
 ## Why does Windows warn me when I run the installer? {front}
 
 The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
 
-## What does Sigil send over the internet? {front}
+## My mods stopped working after a Deadlock update. What now? {front}
 
-It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The [privacy page](/privacy) lists every host.
-
-## Do I need an account?
-
-No. Sigil has no account and no sign-in. Your favourites, profiles and settings are kept on your PC.
+A game update or a Steam file check resets gameinfo.gi, so the game stops loading your mods. Sigil shows a banner with a Fix button. Mods made for an older build may also need an update from their creator; the guide [Deadlock mods not working after an update](/deadlock-mods-not-working-after-update) explains both cases.
 
 ## Can I use it with mods I installed by hand or with another manager?
 
@@ -56,6 +56,12 @@ If you allow update checks, Sigil looks at its GitHub releases and shows a banne
 ## How do I uninstall it?
 
 Open Windows Settings, then Apps, then Installed apps, and uninstall Sigil. Your mods stay in the game's addons folder and Sigil's settings folder is left in place. If you used Launch vanilla, start Sigil once with the game closed first: it puts the mods it set aside back where the game expects them.
+
+# Privacy and support
+
+## What does Sigil send over the internet? {front}
+
+It talks to GameBanana for mods and, if you allow it, to GitHub for app updates. Usage events, crash reports and product data are each off until you agree, and there is no third-party analytics. The [privacy page](/privacy) lists every host.
 
 ## Where do I report a bug?
 
