@@ -239,11 +239,22 @@ added; the scheduled job never writes images.
   grouped by year, with the hero's own rows and the changes it shared with most heroes. The slug is
   the hero's newest name; the index lists every hero under "Changes by hero", and each hero
   section of an update links to its hero page. Internal values stay on the update's page.
+- Undocumented changes, `/patches/undocumented` (and `.md`, built 2026-12-11 at the owner's
+  request): every row marked `not_in_notes` in an update whose post was checked, each linking to
+  its row on the update's page, and every update with no Steam post that changed a hero or item
+  value (`value` layer), newest first by month, the newest 3 months open (`UNDOC_OPEN_MONTHS`).
+  Wording rule (owner's decision): "undocumented" appears only in the page's title, h1 and the
+  one link from `/patches`, and means "not in Valve's published notes"; the page names "hidden,
+  stealth or shadow changes" once in running text as players' words and never implies intent.
+  Its context line is counted from the data (how many of these updates changed five values or
+  fewer, how many builds have no Steam post). The forum is not read, and the page says so. Rows on
+  the patch pages keep "Not in notes".
 - JSON-LD: `TechArticle` and a `Dataset` (the patch JSON as its distribution) per update,
-  `CollectionPage` and `Dataset` (index JSON and feed) on `/patches`, `CollectionPage` per hero.
+  `CollectionPage` and `Dataset` (index JSON and feed) on `/patches`, `CollectionPage` per hero
+  and on `/patches/undocumented`.
 - IndexNow: `site/<key>.txt` holds a public key (that is how the protocol proves the site asked).
   The notify job, only after a publish, runs `indexnow.py`: it turns the published paths into
-  URLs (update pages, hero pages, `/patches`), drops pages marked noindex, waits up to 8 minutes
+  URLs (update pages, hero pages, `/patches`, `/patches/undocumented`), drops pages marked noindex, waits up to 8 minutes
   for the newest page to be live, and posts them to `api.indexnow.org` (Bing and the other
   engines that take part; Google does not). A failure prints one line and never fails the job.
 
