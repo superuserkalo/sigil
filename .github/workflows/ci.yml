@@ -1,8 +1,8 @@
 name: CI
 
-# Tests every pull request and every push to main: the Rust domain core, the desktop app and the
-# telemetry Worker. Nothing is built for release and nothing is published; linux-build.yml and
-# build-windows.yml do that.
+# Tests every pull request and every push to main: the Rust domain core, the desktop app, the
+# telemetry Worker and the patch watcher Worker. Nothing is built for release and nothing is
+# published; linux-build.yml and build-windows.yml do that.
 #
 # The desktop job is allowed to fail until it is verified on a GitHub runner: its integration
 # tests render real headless frames (`--snap`) through wgpu, and a runner has no GPU, only the
@@ -109,7 +109,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: services/telemetry/package-lock.json
+          cache-dependency-path: |
+            services/telemetry/package-lock.json
+            services/patch-watch/package-lock.json
 
       - name: Test the telemetry Worker
         run: cd services/telemetry && npm ci && npm test
+
+      - name: Test the patch watcher Worker
+        run: cd services/patch-watch && npm ci && npm test
