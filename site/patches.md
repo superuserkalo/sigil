@@ -470,6 +470,8 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 - [Wraith](https://sigilmods.app/patches/hero/wraith.md): 66 updates
 - [Yamato](https://sigilmods.app/patches/hero/yamato.md): 73 updates
 
+[Undocumented changes](https://sigilmods.app/patches/undocumented.md): what Valve's notes on Steam do not mention, in one list.
+
 ## Game updates break mods
 
 Sigil checks your installed mods after each Deadlock update and repairs what it can. [Why mods stop working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update)

@@ -35,8 +35,11 @@ Windows is the platform Sigil has been used on most. The Linux build is newer; D
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods.md): The addons folder, VPK names and gameinfo.gi
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update.md): gameinfo.gi resets and moved game files
+- [gameinfo.gi explained](https://sigilmods.app/deadlock-gameinfo-gi.md): Where it is, the lines mods need, and why updates reset it
+- [Crosshair codes](https://sigilmods.app/deadlock-crosshair-codes.md): Ready crosshairs: console lines and share codes
 - [Questions and answers](https://sigilmods.app/faq.md): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact.md): Report a bug, ask a question, suggest a change
+- [About](https://sigilmods.app/about.md): Who makes it, the licence, data sources and credits
 
 ## Deadlock patch diffs
 
@@ -53,6 +56,7 @@ Every Deadlock game build since 10 August 2024 that changed a tracked game data 
 - [27 November 2026, build 6882](https://sigilmods.app/patches/2026-11-27-6882.md)
 - [27 November 2026, build 6880](https://sigilmods.app/patches/2026-11-27-6880.md)
 - [27 November 2026, build 6877](https://sigilmods.app/patches/2026-11-27-6877.md)
+- [Undocumented changes](https://sigilmods.app/patches/undocumented.md): changes Valve's Steam notes do not mention, and updates that changed hero or item values with no notes on Steam (an automatic check of wording)
 
 ### Changes by hero
 

@@ -72,11 +72,14 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
+- [gameinfo.gi explained](https://sigilmods.app/deadlock-gameinfo-gi): Where it is, the lines mods need, and why updates reset it
+- [Crosshair codes](https://sigilmods.app/deadlock-crosshair-codes): Ready crosshairs: console lines and share codes
 
 ### Help
 
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
+- [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
 
 ## How it keeps your game working
 

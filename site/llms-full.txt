@@ -77,11 +77,14 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
+- [gameinfo.gi explained](https://sigilmods.app/deadlock-gameinfo-gi): Where it is, the lines mods need, and why updates reset it
+- [Crosshair codes](https://sigilmods.app/deadlock-crosshair-codes): Ready crosshairs: console lines and share codes
 
 ### Help
 
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
+- [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
 
 ## How it keeps your game working
 
@@ -498,7 +501,7 @@ Set the lines, gap, dot, colour, outline and thickness; the preview follows each
 
 ## Sharing and importing
 
-Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config.
+Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config. [Deadlock crosshair codes](https://sigilmods.app/deadlock-crosshair-codes) has ready crosshairs with their codes and console lines.
 
 ## The community library
 
@@ -821,6 +824,8 @@ SearchPaths
 }
 ```
 
+[Deadlock gameinfo.gi](https://sigilmods.app/deadlock-gameinfo-gi) explains the file, the other lines a modded game needs and the usual mistakes.
+
 ## Rules that trip people up
 
 - **Names must be exact.** The game loads `pak01_dir.vpk` through `pak99_dir.vpk`. Other names, such as `pak1_dir.vpk`, `pak00_dir.vpk`, `pak100_dir.vpk` or the mod's own name, are ignored without an error.
@@ -879,7 +884,7 @@ Deadlock only reads mods when `game/citadel/gameinfo.gi` lists `citadel/addons` 
 3. In the `SearchPaths` block, add `Game citadel/addons` directly above `Game citadel`.
 4. Save, and start the game.
 
-Only change the `SearchPaths` block: editing other parts of the file can block matchmaking. You will need to do this again after the next update.
+Only change the `SearchPaths` block: editing other parts of the file can block matchmaking. You will need to do this again after the next update. [Deadlock gameinfo.gi](https://sigilmods.app/deadlock-gameinfo-gi) shows the whole block and what to do if the game then stops at launch.
 
 ### Fix it with Sigil
 
@@ -921,6 +926,482 @@ A free, open-source mod manager for Deadlock.
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 - [Launching](https://sigilmods.app/launch): Modded or vanilla, with checks first
 - [Installed mods](https://sigilmods.app/installed): On and off, load order and overlaps
+
+---
+
+Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
+
+
+# Deadlock gameinfo.gi
+
+> Where Deadlock's gameinfo.gi is, the exact SearchPaths lines that make mods load, why game updates reset it, and how to check and fix it by hand.
+
+gameinfo.gi is the text file that tells Deadlock which folders to load its files from. Mods load only when it lists the addons folder above the game's own folder, and every game update puts Valve's copy back.
+
+## Where it is
+
+- In your Steam library: `steamapps/common/Deadlock/game/citadel/gameinfo.gi`.
+- To get there, right-click Deadlock in Steam and choose Manage, then Browse local files, then open `game/citadel`.
+- On Linux the path inside the Steam library is the same.
+
+## The lines mods need
+
+The part that matters for mods is the `SearchPaths` block inside `FileSystem`. The game reads folders from the top of the list down, and the first folder that has a file wins. Mods live in `game/citadel/addons`, so the line `Game citadel/addons` has to sit directly above `Game citadel`.
+
+This is Valve's block as of December 2026 after Sigil's fix, with the comments left out:
+
+```
+SearchPaths
+{
+    Game_UILanguage    citadel_*LANGUAGE*
+    Game_LowViolence   citadel_lv
+    Game               citadel/addons
+    Game               citadel
+    Game               core
+    Mod                citadel
+    Write              citadel
+    Mod                core
+    Write              core
+}
+```
+
+- `Game citadel/addons` is the line that loads mods. Valve's file does not have it.
+- The `Mod` and `Write` lines are missing from Valve's file too. With a mods folder listed first and no `Mod citadel`, the game can stop at launch with "Unable to read default keybinding configuration". Sigil, Grimoire and Deadlock Mod Manager all add them.
+- Leave the language and low-violence lines where Valve put them, above `Game citadel`.
+
+## Why updates reset it
+
+gameinfo.gi is one of the game's own files. A Deadlock update replaces it with Valve's copy, and Steam's "Verify integrity of game files" treats your edited copy as a changed file and downloads Valve's again. Your mods stay on disk, but the game stops reading the addons folder and shows no error. [Deadlock patch diffs](https://sigilmods.app/patches) lists every build, so you can see whether one came out.
+
+## Check and fix it by hand
+
+Open the file and look for `Game citadel/addons` directly above `Game citadel`. If it is there, the file is fine. If not:
+
+1. Close Deadlock. The game reads the file when it starts.
+2. Make a copy of `game/citadel/gameinfo.gi` somewhere safe.
+3. Open it in a plain text editor such as Notepad and find `SearchPaths`.
+4. Add `Game citadel/addons` on its own line directly above `Game citadel`.
+5. If the game stopped at launch with the keybinding error before, also add `Mod citadel`, `Write citadel`, `Mod core` and `Write core` above the closing brace of the block.
+6. Save the file under the same name, gameinfo.gi, as plain text.
+7. Start Deadlock.
+
+## What performance configs add
+
+The same file has a `ConVars` block of engine settings; Valve's file already sets some there, such as `fps_max`. Community FPS configs change values in that block, such as draw distance, model detail and textures, so a game update resets them along with the mod line.
+
+- The [config builder](https://sigilmods.app/deadlock-config) patches your own gameinfo.gi in your browser and changes only the lines a config sets.
+- Sigil's [Performance page](https://sigilmods.app/performance) applies a config, keeps your own changes apart, and puts the config back after an update.
+
+## Common mistakes
+
+- **Wrong folder.** Mods go straight into `game/citadel/addons` as `pak01_dir.vpk` to `pak99_dir.vpk`, not into a subfolder. See [how to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods).
+- **Wrong order.** Below `Game citadel` the line is read, but the game's own files win, so mods look like they do nothing.
+- **A typo.** The line must read exactly `Game citadel/addons`. One wrong letter points the game at a folder that does not exist, and it says nothing.
+- **Editing while the game runs.** The change does nothing until the next start. Close the game first.
+- **A renamed file.** Some editors add .txt when saving. The name must stay gameinfo.gi.
+- **A downloaded gameinfo.gi.** A whole file from someone else drops what the last update changed. Edit your own copy instead, and only `SearchPaths` and the settings a config you trust sets: editing other parts of the file can block matchmaking.
+
+## How Sigil does it for you
+
+When Sigil sees that an update has reset gameinfo.gi, a banner on every page offers Fix: Sigil copies the file aside as `gameinfo.gi.dah-backup-` with the time, adds only the missing lines, and keeps search paths another tool added. Launch modded checks the file again before it starts the game. See [Launch modded and vanilla](https://sigilmods.app/launch).
+
+![The Fix gameinfo.gi dialog: Sigil adds back the line that tells Deadlock to load mods, and copies the current file aside first.](https://sigilmods.app/img/gameinfo-fix-v2.webp)
+
+## Questions
+
+### Do I have to fix gameinfo.gi after every update?
+
+After every update that replaces the file, and after every Steam file check. The fix is the same each time: add the addons line back above `Game citadel`.
+
+### Does a stock gameinfo.gi load mods?
+
+No. Valve's copy has no `Game citadel/addons` line, so the game ignores the addons folder until you add it.
+
+### Can I undo the change?
+
+Yes. Put your copy back, or run Steam's "Verify integrity of game files", which restores Valve's file. Sigil keeps its own backup beside the file.
+
+## Download Sigil
+
+- [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
+- [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
+
+A free, open-source mod manager for Deadlock.
+
+## Related pages
+
+- [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
+- [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
+- [Launching](https://sigilmods.app/launch): Modded or vanilla, with checks first
+
+---
+
+Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
+
+
+# Deadlock crosshair codes
+
+> Ready Deadlock crosshairs with a preview of each, the console line to paste and the DL share code, plus every crosshair setting and how to apply one.
+
+Deadlock's crosshair is a set of twenty console settings. Paste a crosshair's console line into your autoexec or the game's console, or paste its share code into Sigil.
+
+## How crosshairs work in Deadlock
+
+- Each setting starts with `citadel_crosshair_`. The game reads them at launch and after a change in its own crosshair editor.
+- Set the whole set at once. A partial set leaves the rest of your old crosshair in place.
+- A share code starts with `DL.` and carries the same values as one line of text. Sigil makes and reads codes through deadlock-api.
+
+The settings, each with the `citadel_crosshair_` prefix:
+
+- `pip_gap` (0 to 64) and `pip_gap_static` (true or false): the distance of the four lines from the centre, and whether it stays fixed while you move.
+- `pip_height` and `pip_width` (0 to 64): the length and thickness of the lines.
+- `pip_opacity` (0 to 1): how solid the lines are.
+- `pip_outline_border`, `pip_outline_gap` (0 to 16) and `pip_outline_opacity` (0 to 1): the outline around the lines.
+- `dot_size` (0 to 64), `dot_opacity` (0 to 1), and `dot_outline_border`, `dot_outline_gap`, `dot_outline_opacity`: the centre dot and its outline.
+- `color_r`, `color_g`, `color_b` and `outline_color_r`, `outline_color_g`, `outline_color_b` (0 to 255): the colour, and the outline colour.
+- `disable_hero_specific_crosshairs` (true or false): one crosshair for every hero.
+
+## Ready crosshairs
+
+These are the crosshairs Sigil ships in its community library. Sigil Default and Game Default carry the default values from Grimoire's crosshair code (MIT); Game Default is what a fresh install of the game uses. Each preview is drawn from the same numbers as the config builder, at 1080p scale and twice the size. None is ranked, and none is a pro player's.
+
+### Big Dot No Outline
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 6; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 0; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 0; citadel_crosshair_color_g 255; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQBnbfXiAQK4NAL5AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgEwAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgE2AgkBBNXlh3kCATECCgEFnbr69w8CATACCgEF3OCm0A8CATACCgEF2bKFqQgCATACCgEFnMH9hgECATACDAEFgYiAmQcCAzI1NQIKAQWzmvLjBAIBMAIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+### Bold
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 6; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 12; citadel_crosshair_pip_width 4; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 60; citadel_crosshair_color_b 60; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQD6ABFtAQK4NAL7AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATQCCwEFtMTW8wwCAjEyAgoBBcuk0ekHAgE2AgoBBeXdmdIEAgExAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgExAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACDAEFnMH9hgECAzI1NQILAQWBiICZBwICNjACCwEFs5ry4wQCAjYwAgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Boxed Dot
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 2; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 8; citadel_crosshair_dot_outline_opacity 1.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 255; citadel_crosshair_outline_color_g 255; citadel_crosshair_outline_color_b 255; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQDyYAgiAQK4NAKDAgIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgEwAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgEyAgkBBNXlh3kCATECCgEFnbr69w8CATECCgEF3OCm0A8CATgCCgEF2bKFqQgCATECDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCDAEFmajT9wcCAzI1NQIMAQXb0OChAwIDMjU1AgwBBezPi.gFAgMyNTU=
+```
+
+### Clean Green
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 0; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 0; citadel_crosshair_color_g 255; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQDfmSttAQK4NAL5AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgExAgoBBfOHp7YDAgEwAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACCgEFnMH9hgECATACDAEFgYiAmQcCAzI1NQIKAQWzmvLjBAIBMAIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+### Cross and Dot
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 4; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 8; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 2; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 1.00; citadel_crosshair_color_r 0; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQBjzOd7AQK4NAL6AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCgEFtMTW8wwCATgCCgEFy6TR6QcCATQCCgEF5d2Z0gQCATECCgEF84entgMCATECCgEF9_HUoAUCATACCgEF1sHdvgwCATECCgEFksLJ8AkCATICCQEE1eWHeQIBMQIKAQWduvr3DwIBMQIKAQXc4KbQDwIBMAIKAQXZsoWpCAIBMQIKAQWcwf2GAQIBMAIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Sigil Default
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 0; citadel_crosshair_color_g 255; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAiFvB_AQK4NAL5AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgExAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgExAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACCgEFnMH9hgECATACDAEFgYiAmQcCAzI1NQIKAQWzmvLjBAIBMAIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+### Dot
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 4; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 1.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQCfNnV6AQK4NAL9AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgEwAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgE0AgkBBNXlh3kCATECCgEFnbr69w8CATECCgEF3OCm0A8CATACCgEF2bKFqQgCATECDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Dynamic Spread
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 4; citadel_crosshair_pip_gap_static false; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 100; citadel_crosshair_color_g 200; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQCsxy3aAQK4NAL.AQIOAQWik5vGAgIFZmFsc2UCDgEFxvj3.gYCBWZhbHNlAgoBBe2f6qYGAgEyAgsBBbTE1vMMAgIxMAIKAQXLpNHpBwIBNAIKAQXl3ZnSBAIBMQIKAQXzh6e2AwIBMQIKAQX38dSgBQIBMAIKAQXWwd2.DAIBMQIKAQWSwsnwCQIBOAIJAQTV5Yd5AgEwAgoBBZ26.vcPAgEyAgoBBdzgptAPAgEwAgoBBdmyhakIAgEwAgwBBZzB_YYBAgMxMDACDAEFgYiAmQcCAzIwMAIMAQWzmvLjBAIDMjU1AgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Game Default
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 4; citadel_crosshair_pip_gap_static false; citadel_crosshair_pip_height 16; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.50; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 1; citadel_crosshair_pip_outline_opacity 0.70; citadel_crosshair_dot_size 4; citadel_crosshair_dot_opacity 0.70; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 2; citadel_crosshair_dot_outline_opacity 0.70; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQC2j0ihAQK4NAKGAgIOAQWik5vGAgIFZmFsc2UCDgEFxvj3.gYCBWZhbHNlAgoBBe2f6qYGAgEyAgsBBbTE1vMMAgIxNgIKAQXLpNHpBwIBNAIMAQXl3ZnSBAIDMC41AgoBBfOHp7YDAgExAgoBBffx1KAFAgExAgwBBdbB3b4MAgMwLjcCCgEFksLJ8AkCATQCCwEE1eWHeQIDMC43AgoBBZ26.vcPAgEyAgoBBdzgptAPAgEyAgwBBdmyhakIAgMwLjcCDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Hairline
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 3; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 8; citadel_crosshair_pip_width 1; citadel_crosshair_pip_opacity 0.90; citadel_crosshair_pip_outline_border 0; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAq6dLzAQK4NAL.AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATECCgEFtMTW8wwCATgCCgEFy6TR6QcCATMCDAEF5d2Z0gQCAzAuOQIKAQXzh6e2AwIBMAIKAQX38dSgBQIBMAIKAQXWwd2.DAIBMAIKAQWSwsnwCQIBOAIJAQTV5Yd5AgEwAgoBBZ26.vcPAgEyAgoBBdzgptAPAgEwAgoBBdmyhakIAgEwAgwBBZzB_YYBAgMyNTUCDAEFgYiAmQcCAzI1NQIMAQWzmvLjBAIDMjU1AgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Heavy Outline
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 2; citadel_crosshair_pip_outline_gap 1; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQBXO9K3AQK4NAL9AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgExAgoBBfOHp7YDAgEyAgoBBffx1KAFAgExAgoBBdbB3b4MAgExAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Long Lines
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 8; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 24; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 140; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAnx99DAQK4NAL7AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjI0AgoBBcuk0ekHAgE4AgoBBeXdmdIEAgExAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgExAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMTQwAgoBBbOa8uMEAgEwAgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Micro Dot
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 2; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 1.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAEV8BGAQK4NAL9AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgEwAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgEyAgkBBNXlh3kCATECCgEFnbr69w8CATECCgEF3OCm0A8CATACCgEF2bKFqQgCATECDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Red Dot
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 5; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 4; citadel_crosshair_dot_opacity 1.00; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 1.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 40; citadel_crosshair_color_b 40; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQDPyZY8AQK4NAL7AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgoBBcuk0ekHAgE1AgoBBeXdmdIEAgEwAgoBBfOHp7YDAgExAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgE0AgkBBNXlh3kCATECCgEFnbr69w8CATECCgEF3OCm0A8CATACCgEF2bKFqQgCATECDAEFnMH9hgECAzI1NQILAQWBiICZBwICNDACCwEFs5ry4wQCAjQwAgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Small Cross
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 2; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 6; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQCUGX1.AQK4NAL8AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCgEFtMTW8wwCATYCCgEFy6TR6QcCATICCgEF5d2Z0gQCATECCgEF84entgMCATECCgEF9_HUoAUCATACCgEF1sHdvgwCATECCgEFksLJ8AkCATgCCQEE1eWHeQIBMAIKAQWduvr3DwIBMgIKAQXc4KbQDwIBMAIKAQXZsoWpCAIBMAIMAQWcwf2GAQIDMjU1AgwBBYGIgJkHAgMyNTUCDAEFs5ry4wQCAzI1NQIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+### Soft Pink
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 4; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 8; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 0.80; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.60; citadel_crosshair_dot_size 2; citadel_crosshair_dot_opacity 0.80; citadel_crosshair_dot_outline_border 1; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.60; citadel_crosshair_color_r 255; citadel_crosshair_color_g 130; citadel_crosshair_color_b 200; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQCbCpyiAQK4NAKEAgIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCgEFtMTW8wwCATgCCgEFy6TR6QcCATQCDAEF5d2Z0gQCAzAuOAIKAQXzh6e2AwIBMQIKAQX38dSgBQIBMAIMAQXWwd2.DAIDMC42AgoBBZLCyfAJAgEyAgsBBNXlh3kCAzAuOAIKAQWduvr3DwIBMQIKAQXc4KbQDwIBMAIMAQXZsoWpCAIDMC42AgwBBZzB_YYBAgMyNTUCDAEFgYiAmQcCAzEzMAIMAQWzmvLjBAIDMjAwAgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Thick
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 6; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 14; citadel_crosshair_pip_width 6; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 2; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAD7AAmAQK4NAL9AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATYCCwEFtMTW8wwCAjE0AgoBBcuk0ekHAgE2AgoBBeXdmdIEAgExAgoBBfOHp7YDAgEyAgoBBffx1KAFAgEwAgoBBdbB3b4MAgExAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACDAEFnMH9hgECAzI1NQIMAQWBiICZBwIDMjU1AgwBBbOa8uMEAgMyNTUCCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Thin
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 4; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 12; citadel_crosshair_pip_width 1; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 0; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 0.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 60; citadel_crosshair_color_b 220; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQBB1tHlAQK4NAL8AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATECCwEFtMTW8wwCAjEyAgoBBcuk0ekHAgE0AgoBBeXdmdIEAgExAgoBBfOHp7YDAgEwAgoBBffx1KAFAgEwAgoBBdbB3b4MAgEwAgoBBZLCyfAJAgE4AgkBBNXlh3kCATACCgEFnbr69w8CATICCgEF3OCm0A8CATACCgEF2bKFqQgCATACDAEFnMH9hgECAzI1NQILAQWBiICZBwICNjACDAEFs5ry4wQCAzIyMAIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+### Tight Plus
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 0; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 8; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQC.5HcBAQK4NAL6AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCgEFtMTW8wwCATgCCgEFy6TR6QcCATACCgEF5d2Z0gQCATECCgEF84entgMCATECCgEF9_HUoAUCATACCgEF1sHdvgwCATECCgEFksLJ8AkCATgCCQEE1eWHeQIBMAIKAQWduvr3DwIBMgIKAQXc4KbQDwIBMAIKAQXZsoWpCAIBMAIMAQWcwf2GAQIDMjU1AgwBBYGIgJkHAgMyNTUCCgEFs5ry4wQCATACCgEFmajT9wcCATACCgEF29DgoQMCATACCgEF7M.L6AUCATA=
+```
+
+### Wide Cross
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 10; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 16; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 255; citadel_crosshair_color_b 255; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQDXgR87AQK4NAL.AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjE2AgsBBcuk0ekHAgIxMAIKAQXl3ZnSBAIBMQIKAQXzh6e2AwIBMQIKAQX38dSgBQIBMAIKAQXWwd2.DAIBMQIKAQWSwsnwCQIBOAIJAQTV5Yd5AgEwAgoBBZ26.vcPAgEyAgoBBdzgptAPAgEwAgoBBdmyhakIAgEwAgwBBZzB_YYBAgMyNTUCDAEFgYiAmQcCAzI1NQIMAQWzmvLjBAIDMjU1AgoBBZmo0_cHAgEwAgoBBdvQ4KEDAgEwAgoBBezPi.gFAgEw
+```
+
+### Wide Gap
+
+Console line:
+
+```
+citadel_crosshair_pip_gap 14; citadel_crosshair_pip_gap_static true; citadel_crosshair_pip_height 10; citadel_crosshair_pip_width 2; citadel_crosshair_pip_opacity 1.00; citadel_crosshair_pip_outline_border 1; citadel_crosshair_pip_outline_gap 0; citadel_crosshair_pip_outline_opacity 1.00; citadel_crosshair_dot_size 8; citadel_crosshair_dot_opacity 0.00; citadel_crosshair_dot_outline_border 2; citadel_crosshair_dot_outline_gap 0; citadel_crosshair_dot_outline_opacity 0.00; citadel_crosshair_color_r 255; citadel_crosshair_color_g 190; citadel_crosshair_color_b 0; citadel_crosshair_outline_color_r 0; citadel_crosshair_outline_color_g 0; citadel_crosshair_outline_color_b 0; citadel_crosshair_disable_hero_specific_crosshairs false
+```
+
+Share code:
+
+```
+DL.AQAUSej.AQK4NAL8AQIOAQWik5vGAgIFZmFsc2UCDQEFxvj3.gYCBHRydWUCCgEF7Z_qpgYCATICCwEFtMTW8wwCAjEwAgsBBcuk0ekHAgIxNAIKAQXl3ZnSBAIBMQIKAQXzh6e2AwIBMQIKAQX38dSgBQIBMAIKAQXWwd2.DAIBMQIKAQWSwsnwCQIBOAIJAQTV5Yd5AgEwAgoBBZ26.vcPAgEyAgoBBdzgptAPAgEwAgoBBdmyhakIAgEwAgwBBZzB_YYBAgMyNTUCDAEFgYiAmQcCAzE5MAIKAQWzmvLjBAIBMAIKAQWZqNP3BwIBMAIKAQXb0OChAwIBMAIKAQXsz4voBQIBMA==
+```
+
+## Apply a crosshair by hand
+
+1. Close Deadlock: the game may overwrite `autoexec.cfg` when it exits.
+2. Open `game/citadel/cfg/autoexec.cfg` in a text editor, or create it.
+3. Paste the console line on a line of its own and save.
+4. Start the game. It reads the autoexec when it starts.
+
+To try one first, paste the line into the game's console. The console runs only the first line of a paste, which is why each crosshair is one line.
+
+## Apply a code with Sigil
+
+On Sigil's [Crosshair page](https://sigilmods.app/crosshair), press Import and paste a share code or a console line. Apply writes it into a marked block of `autoexec.cfg` and backs the file up first; Apply to hero settings writes it into the settings the game keeps itself.
+
+## Make your own
+
+The [config builder's crosshair step](https://sigilmods.app/deadlock-config#crosshair) draws your crosshair at true scale in the browser, at 1080p, 1440p or 4K, and gives you its console line. Sigil's editor does the same over a game scene and also makes a share code.
+
+## Questions
+
+### Which Deadlock crosshair is best?
+
+None is ranked here. Paste a few console lines into the console, look at each in a match, and keep the one you can see on every map.
+
+### Does a share code include the hero-specific setting?
+
+No. A code carries the lines, gap, dot, outlines and colours. `disable_hero_specific_crosshairs` is not part of it, so only the console line has the full set.
+
+### Why does my crosshair change back?
+
+The game also keeps a crosshair in its own hero settings, and values saved there by the in-game editor can win over your autoexec. Set the same crosshair there too, or use Apply to hero settings in Sigil.
+
+## Download Sigil
+
+- [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
+- [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
+
+A free, open-source mod manager for Deadlock.
+
+## Related pages
+
+- [Crosshair](https://sigilmods.app/crosshair): Edit at true scale, share and import
+- [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
+- [Autoexec](https://sigilmods.app/autoexec): autoexec.cfg, commands and launch options
 
 ---
 
@@ -1052,6 +1533,69 @@ A free, open-source mod manager for Deadlock.
 
 Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
 
+
+# About Sigil
+
+> Who makes Sigil, its licence and privacy stance, where the site's patch and config data come from, the projects it builds on, and how to reach it.
+
+Sigil is a free, open-source mod manager for Deadlock, made by one independent developer who publishes as superuserkalo on GitHub. It is a fan project and is not affiliated with Valve.
+
+## What Sigil is
+
+- A desktop app that browses and installs mods from GameBanana, keeps load order and overlapping mods in view, fixes `gameinfo.gi` after game updates and launches the game modded or vanilla. The [home page](https://sigilmods.app/) lists everything it does.
+- Built for Windows 10 and 11, 64-bit. Each release also has a Linux AppImage, built automatically and not yet checked against a real game install. There is no macOS download, because Deadlock has no macOS version.
+- Work started on 16 November 2026 and the first release, 0.1.1, came out on 17 November 2026. Every release and its notes are on [GitHub Releases](https://github.com/superuserkalo/sigil/releases).
+
+## Free, with nothing attached
+
+- Free to download and use, with the source on [GitHub](https://github.com/superuserkalo/sigil) under the [MIT licence](https://github.com/superuserkalo/sigil/blob/main/LICENSE).
+- No ads and no account.
+- No third-party analytics in the app. Usage events, crash reports, match data sharing and product data are each off until you agree. [Privacy](https://sigilmods.app/privacy) lists what can be sent and where.
+- This website sets no cookies and counts page views with Vercel Web Analytics, which keeps no visitor id.
+
+## Who makes it
+
+One independent developer, who publishes as [superuserkalo](https://github.com/superuserkalo) on GitHub. There is no company and no support desk behind Sigil; the code, the issues and the release notes are all public.
+
+## Where the site's data comes from
+
+- **Patch diffs.** [Every update](https://sigilmods.app/patches) is read from Valve's game files as published in GameTracking-Deadlock, compared with the build before, and checked against Valve's patch notes on Steam by an automatic word match.
+- **Config builder.** The [FPS configs](https://sigilmods.app/deadlock-config) are community configs, each named with its author, its licence and a link to its source: the OptimizationLock and OptiLock collections by Sqooky, dacooder and other contributors (GPL-3.0), and Deadlock Max FPS by Sigil's developer. GameBanana configs are linked, not copied. Setting descriptions are Valve's own, from the game's data.
+- **Crosshair codes.** The [ready crosshairs](https://sigilmods.app/deadlock-crosshair-codes) are Sigil's own; their share codes are made through deadlock-api.
+- **Mods.** Sigil hosts none. Every mod comes from GameBanana and belongs to its creator.
+
+## What it builds on
+
+- **Rune**, the native Rust interface framework the app is drawn with (MIT).
+- **GameBanana**, the mod catalog Browse reads.
+- **deadlock-api**, for player stats and crosshair share codes, when you turn them on.
+- **GameTracking-Deadlock**, the public history of the game's files.
+- **vpkmerge**, linked for repairs after game updates (MIT).
+- **Grimoire** and **Deadlock Mod Manager**, two other Deadlock mod managers whose behaviour Sigil studied. Grimoire's MIT code is credited where Sigil ports from it; no Deadlock Mod Manager code is used.
+
+The full list, with every licence, is in [THIRD_PARTY_NOTICES.md](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md).
+
+## Get in touch
+
+Bugs, questions and ideas go to [GitHub issues](https://github.com/superuserkalo/sigil/issues). [Contact and support](https://sigilmods.app/contact) says what to include, and how to report a security problem privately.
+
+## Download Sigil
+
+- [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
+- [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
+
+A free, open-source mod manager for Deadlock.
+
+## Related pages
+
+- [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
+- [Privacy and safety](https://sigilmods.app/privacy): What it sends, and how it checks mods
+- [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
+
+---
+
+Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
+
 # Deadlock patch diffs
 
 Every Deadlock game build since 10 August 2024 that changed a tracked game data file, read from Valve's game files (GameTracking-Deadlock): each hero, ability and item value old to new, and an automatic check of which changes Valve's Steam notes do not mention. A job checks for new builds every 30 minutes.
@@ -1067,6 +1611,7 @@ Every Deadlock game build since 10 August 2024 that changed a tracked game data 
 - [27 November 2026, build 6882](https://sigilmods.app/patches/2026-11-27-6882.md)
 - [27 November 2026, build 6880](https://sigilmods.app/patches/2026-11-27-6880.md)
 - [27 November 2026, build 6877](https://sigilmods.app/patches/2026-11-27-6877.md)
+- [Undocumented changes](https://sigilmods.app/patches/undocumented.md): changes Valve's Steam notes do not mention, and updates that changed hero or item values with no notes on Steam (an automatic check of wording)
 
 ### Changes by hero
 

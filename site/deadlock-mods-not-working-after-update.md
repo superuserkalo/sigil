@@ -17,7 +17,7 @@ Deadlock only reads mods when `game/citadel/gameinfo.gi` lists `citadel/addons` 
 3. In the `SearchPaths` block, add `Game citadel/addons` directly above `Game citadel`.
 4. Save, and start the game.
 
-Only change the `SearchPaths` block: editing other parts of the file can block matchmaking. You will need to do this again after the next update.
+Only change the `SearchPaths` block: editing other parts of the file can block matchmaking. You will need to do this again after the next update. [Deadlock gameinfo.gi](https://sigilmods.app/deadlock-gameinfo-gi) shows the whole block and what to do if the game then stops at launch.
 
 ### Fix it with Sigil
 

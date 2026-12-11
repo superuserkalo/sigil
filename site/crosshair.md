@@ -18,7 +18,7 @@ Set the lines, gap, dot, colour, outline and thickness; the preview follows each
 
 ## Sharing and importing
 
-Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config.
+Copy code gives a share code for the current crosshair. Import takes a share code, a single console line or a whole pasted config. [Deadlock crosshair codes](https://sigilmods.app/deadlock-crosshair-codes) has ready crosshairs with their codes and console lines.
 
 ## The community library
 
