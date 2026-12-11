@@ -1,7 +1,7 @@
 # Sigil telemetry Worker
 
 Status: deployed at `https://sigil-telemetry.gantchevkaloyan.workers.dev` with every route below,
-migrations 0001 to 0011 applied (2026-12-11). Check `npx wrangler d1 migrations list sigil --remote`
+migrations 0001 to 0012 applied (2026-12-11). Check `npx wrangler d1 migrations list sigil --remote`
 before deploying code that reads a new migration's columns. The
 desktop client is `deadlock_core::telemetry` (plus `product_data`, `catalog_index` and
 `crosshair_library`); it sends only behind the Settings > Privacy switches or a press, except the
@@ -121,7 +121,7 @@ src/site.ts         the website's download counter
 src/site-rating.ts  the website's star ratings
 src/catalog/        the catalog search index: upkeep, judgments, publish, routes (ADR 0018)
 src/crosshairs/     the community crosshair library (ADR 0019)
-migrations/         D1 schema, 0001 to 0011 (see Migrations)
+migrations/         D1 schema, 0001 to 0012 (see Migrations)
 test/               Workers runtime tests
 ```
 
@@ -185,6 +185,7 @@ the SQL API.
 | `0009_site_downloads.sql` | `site_downloads`, the website's per-day download counter |
 | `0010_diagnostic_attachments.sql` | `diagnostic_attachments`, screenshots sent with feedback (30 days) |
 | `0011_site_ratings.sql` | `site_ratings`, the website's star ratings: stars, day, network marker |
+| `0012_site_rating_created_day.sql` | `site_ratings.created_day`: the day a rating was first counted, for the daily cap on new ratings |
 
 ### Site ratings
 

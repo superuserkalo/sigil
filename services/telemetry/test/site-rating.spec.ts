@@ -59,7 +59,7 @@ describe("site ratings: what is stored", () => {
 
     const stored = await rows();
     expect(stored).toHaveLength(1);
-    expect(Object.keys(stored[0] ?? {}).sort()).toEqual(["day", "network", "stars"]);
+    expect(Object.keys(stored[0] ?? {}).sort()).toEqual(["created_day", "day", "network", "stars"]);
     expect(stored[0]?.stars).toBe(4);
     expect(String(stored[0]?.day)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const marker = String(stored[0]?.network);
@@ -247,19 +247,31 @@ describe("site ratings: the public summary", () => {
 });
 
 describe("site ratings: the daily cap on new ratings", () => {
-  it("refuses new networks past the cap for the day, still lets a counted network change its rating", async () => {
+  it("counts each network once: changing a rating never uses the cap, new networks past it are refused", async () => {
     await clear();
     const net = (n: number): string => `203.0.${n}.7`;
-    const first = net(0);
-    expect((await post({ stars: 5 }, { ip: first })).status).toBe(200);
-    for (let i = 1; i < RATING_DAILY_NEW_CAP; i++) {
+    for (let i = 0; i < RATING_DAILY_NEW_CAP - 1; i++) {
       expect((await post({ stars: 5 }, { ip: net(i) })).status).toBe(200);
     }
+    // The same networks change their minds, several times: still only cap - 1 counted today.
+    for (let i = 0; i < 5; i++) expect((await post({ stars: 2 }, { ip: net(i) })).status).toBe(200);
+    expect((await post({ stars: 4 }, { ip: net(200) })).status).toBe(200);
+    expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
     const refused = await post({ stars: 5 }, { ip: net(240) });
     expect(refused.status).toBe(429);
     expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
-    const changed = await post({ stars: 1 }, { ip: first });
-    expect(changed.status).toBe(200);
+    // A counted network can still change its rating after the cap is reached.
+    expect((await post({ stars: 1 }, { ip: net(0) })).status).toBe(200);
+    expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
+  });
+
+  it("holds under parallel requests from many networks", async () => {
+    await clear();
+    const answers = await Promise.all(
+      Array.from({ length: RATING_DAILY_NEW_CAP + 15 }, (_, i) => post({ stars: 5 }, { ip: `192.0.${i}.9` })),
+    );
+    expect(answers.filter((r) => r.status === 200).length).toBe(RATING_DAILY_NEW_CAP);
+    expect(answers.filter((r) => r.status === 429).length).toBe(15);
     expect((await rows()).length).toBe(RATING_DAILY_NEW_CAP);
   });
 });

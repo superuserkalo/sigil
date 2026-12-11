@@ -317,10 +317,13 @@ gave there. Added 2026-12-11 at the owner's request.
   to rate it".
 - Sending: only when the visitor presses a star, the page sends `{"stars": N}` (`POST
   /v1/site/rating`, an integer from 1 to 5, JSON, admitted only from the site's Origin).
-- Stored: one row per counted rating with the stars, the UTC day, and a network marker: an HMAC under
+- Stored: one row per counted rating with the stars, the UTC day, the UTC day it was first counted
+  (so changing a rating is not counted as a new one), and a network marker: an HMAC under
   the existing `PRODUCT_BUCKET_KEY` secret of the caller's IPv4 /24 or IPv6 /48 with its own label,
   so it matches no crosshair or product row. No address, user agent, page, text, cookie or visitor id
-  (`services/telemetry/migrations/0011_site_ratings.sql`).
+  (`services/telemetry/migrations/0011_site_ratings.sql`, `0012_site_rating_created_day.sql`).
+- At most 20 new ratings are counted per UTC day from all networks together; past that a new
+  rating is refused until the next day. Changing a rating is never refused.
 - While a row's marker is set, a second rating from the same network replaces that row (stars and
   day) instead of adding one. The daily job clears the marker 30 days after the row's day; the stars
   and the day stay and keep counting. A rating from that network after the window adds a new row.

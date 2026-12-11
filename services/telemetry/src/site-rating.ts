@@ -152,26 +152,23 @@ export async function handleSiteRating(request: Request, env: Env, now: number):
   const stars = parseRating(body.value);
   if (stars === null) return answer(400, { error: "bad_rating" }, true);
 
-  // A new rating (this network has none inside the window) is refused once today's ratings reach
-  // the cap; replacing one's own rating always goes through.
-  const mine = await env.DB.prepare("SELECT 1 AS x FROM site_ratings WHERE network = ?1 AND day >= ?2")
-    .bind(marker, windowStart(now))
-    .first<{ x: number }>();
-  if (mine === null) {
-    const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM site_ratings WHERE day = ?1")
-      .bind(utcDay(now))
-      .first<{ n: number }>();
-    if ((today?.n ?? 0) >= RATING_DAILY_NEW_CAP) return answer(429, { error: "try_later" }, true);
-  }
-
-  // A marker older than the window is let go first (the daily job may not have run yet), so a
-  // rating after the window adds a row; inside the window the upsert replaces this network's row.
-  await env.DB.batch([
+  // One batch (D1 runs it as a transaction), so the cap cannot be raced:
+  // 1. A marker older than the window is let go (the daily job may not have run yet), so a rating
+  //    after the window adds a row.
+  // 2. The upsert writes only when this network already has a rating inside the window (it then
+  //    replaces it and keeps the day it was first counted), or when fewer than the cap of NEW
+  //    ratings were first counted today. Changing a rating never uses up the cap.
+  const day = utcDay(now);
+  const results = await env.DB.batch([
     env.DB.prepare("UPDATE site_ratings SET network = NULL WHERE network = ?1 AND day < ?2").bind(marker, windowStart(now)),
     env.DB.prepare(
-      `INSERT INTO site_ratings (stars, day, network) VALUES (?1, ?2, ?3)
+      `INSERT INTO site_ratings (stars, day, network, created_day)
+       SELECT ?1, ?2, ?3, ?2
+       WHERE EXISTS (SELECT 1 FROM site_ratings WHERE network = ?3)
+          OR (SELECT COUNT(*) FROM site_ratings WHERE created_day = ?2) < ?4
        ON CONFLICT(network) DO UPDATE SET stars = excluded.stars, day = excluded.day`,
-    ).bind(stars, utcDay(now), marker),
+    ).bind(stars, day, marker, RATING_DAILY_NEW_CAP),
   ]);
+  if ((results[1]?.meta.changes ?? 0) === 0) return answer(429, { error: "try_later" }, true);
   return answer(200, { stars, ...(await ratingSummary(env.DB)) }, true);
 }
