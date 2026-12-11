@@ -78,53 +78,92 @@ pub(crate) fn files_section(s: &State, u: &Ui, d: &Details, profile: &ModProfile
     c
 }
 
-/// One file row, 52 high: what it is (its description, or its name), then name, size,
-/// downloads and date in one quiet line, and its own Install. Rows share one bordered list.
+/// One file row: what it is (its description, or its archive name) in full, wrapping over as
+/// many lines as it needs, since that is what tells a mod's variants apart; then size,
+/// downloads and date in one quiet line; then the archive name when it says something the
+/// description does not. Its own Install sits at the right and never narrows the text to a
+/// column. Rows share one bordered list.
 pub(crate) fn file_card(s: &State, u: &Ui, d: &Details, file: &ModFile, _only: bool) -> El {
-    let lead = if file.description.trim().is_empty() { file.name.clone() } else { file.description.clone() };
-    // Size, downloads and date first, so a long file name is what truncates.
-    let mut meta = vec![crate::model::format_size(file.size_bytes)];
+    let described = !file.description.trim().is_empty();
+    let lead = if described { file.description.trim().to_string() } else { file.name.clone() };
     let downloads = crate::screens::settings::i18n::fill(super::super::tree::tr(if file.downloads == 1 { "{} download" } else { "{} downloads" }), &[&group_digits(file.downloads)]);
-    // The date has its own column before the button, so it is never what truncates.
-    let date = if file.added_ts > 0 { crate::prefs::show_local_date(file.added_ts) } else { String::new() };
-    if lead != file.name {
-        meta.push(file.name.clone());
-    }
+    let date = (file.added_ts > 0).then(|| crate::prefs::show_local_date(file.added_ts));
+    // The mod's own title heads the details, so its words count as said too.
+    let archive = (described && archive_adds(&file.name, &format!("{lead} {}", d.name))).then(|| file.name.clone());
     // This file's own state while it installs; the press installs it at once.
     let install = match d.profile.as_ref() {
         Some(profile) => super::super::replace::file_actions(s, u, d, profile, file),
         None => el(),
     };
+    let dot = || text("·").font(SMALL).color(u.faint);
     row()
         .key(format!("file-{}", file.id))
         .w_full()
-        .h(52.0)
         .px(12.0)
+        .py(10.0)
         .gap(12.0)
         .center_y()
         .child(
             col()
                 .grow(1.0)
+                .shrink()
                 .min_w(0.0)
-                .gap(2.0)
-                .child(text(lead).font(BODY_MED).color(if file.archived { u.muted } else { u.ink }).truncate())
-                // Size, then the download count as a glyph and a number, so the line stays short.
+                .gap(3.0)
+                .child(
+                    text(lead)
+                        .font(BODY_MED)
+                        .color(if file.archived { u.muted } else { u.ink })
+                        .wrap_anywhere()
+                        .w_full(),
+                )
+                // Size, the download count as a glyph and a number, and the date: short, so
+                // it fits beside nothing and is never what is cut.
                 .child(
                     row()
                         .w_full()
                         .h(16.0)
                         .gap(4.0)
                         .center_y()
-                        .min_w(0.0)
-                        .child(text(meta.remove(0)).font(crate::ui::SMALL_NUM).color(u.muted))
-                        .child(text("·").font(SMALL).color(u.faint))
+                        .child(text(crate::model::format_size(file.size_bytes)).font(crate::ui::SMALL_NUM).color(u.muted))
+                        .child(dot())
                         .child(row().gap(3.0).center_y().label(downloads).child(icon(&icons::DOWNLOAD, 12.0).color(u.faint).a11y_hidden()).child(text(card_count(file.downloads)).font(crate::ui::SMALL_NUM).color(u.muted).a11y_hidden()))
-                        .children((!meta.is_empty()).then(|| text("·").font(SMALL).color(u.faint)))
-                        .child(text(meta.join(" · ")).font(crate::ui::SMALL_NUM).color(u.muted).truncate().min_w(0.0).shrink()),
-                ),
+                        .children(date.as_ref().map(|_| dot()))
+                        .children(date.map(|date| text(date).font(crate::ui::SMALL_NUM).color(u.muted))),
+                )
+                .children(archive.map(|name| {
+                    text(name).font(SMALL).color(u.faint).wrap_anywhere().w_full()
+                })),
         )
-        .child(text(date).font(crate::ui::SMALL_NUM).color(u.muted).w(88.0).align(rune::Align::End))
         .child(install)
+}
+
+/// Whether a file's archive name says anything its description does not. GameBanana names an
+/// upload after the archive the creator sent, lower-cased with a short hash added
+/// (`holliday_duststorm_ranger_7670a.rar`), so it often only repeats the description; when it
+/// does, the row leaves it out.
+pub(crate) fn archive_adds(archive: &str, description: &str) -> bool {
+    fn words(text: &str) -> Vec<String> {
+        text.split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(|w| {
+                let w = w.to_lowercase();
+                // "colors" repeats "color".
+                w.strip_suffix('s').filter(|stem| stem.len() > 2).map(str::to_string).unwrap_or(w)
+            })
+            .collect()
+    }
+    let stem = match archive.rsplit_once('.') {
+        Some((stem, ext)) if !stem.is_empty() && ext.len() <= 4 => stem,
+        _ => archive,
+    };
+    let mut parts = words(stem);
+    // The hash GameBanana adds on a name clash: five hex characters at the end.
+    if parts.len() > 1 && parts.last().is_some_and(|w| w.len() == 5 && w.chars().all(|c| c.is_ascii_hexdigit())) {
+        parts.pop();
+    }
+    let known = words(description);
+    let joined: String = known.concat();
+    parts.iter().any(|part| !known.contains(part) && !joined.contains(part.as_str()))
 }
 
 /// Rows in one bordered list with hairlines between them.
@@ -590,3 +629,23 @@ pub(crate) fn comments_section(s: &State, u: &Ui, d: &Details, profile: &ModProf
     c
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::archive_adds;
+
+    /// SGL-S4MS-LQMD: "Holliday Remodel" (GameBanana 656006) names its variants only in the
+    /// file descriptions; the archive name after them was cut to "h..." in the Files list.
+    #[test]
+    fn an_archive_name_shows_only_when_it_says_more_than_the_description() {
+        let title = "Holliday Remodel";
+        let said = |description: &str| format!("{description} {title}");
+        // It only repeats the description and the mod's title (and a clash hash): left out.
+        assert!(!archive_adds("holliday_duststorm_ranger_7670a.rar", &said("Duststorm Ranger color scheme")));
+        assert!(!archive_adds("holliday_winter_frontier_fddd1.rar", &said("Winter Frontier color scheme")));
+        assert!(!archive_adds("kurumi_over_paradox_spiritdress_7bd80.zip", "Spirit Dress Kurumi Tokisaki over Paradox"));
+        // "basic" is nowhere else on the row: shown on its own line.
+        assert!(archive_adds("holliday_basic_colors_791e6.rar", &said("Original Holliday color scheme")));
+        assert!(archive_adds("holliday_v2_no_hat.7z", &said("Holliday without the hat")));
+    }
+}

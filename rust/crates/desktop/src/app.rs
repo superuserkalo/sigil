@@ -3127,6 +3127,7 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("browse-details-about-open", screens::browse::scenes::scene_details_about_open),
         ("browse-details-long-name", screens::browse::scenes::scene_details_long_name),
         ("browse-details-bare", screens::browse::scenes::scene_details_bare),
+        ("browse-details-files-long", screens::browse::scenes::scene_details_files_long),
         ("browse-docked-long", screens::browse::scenes::scene_docked_long),
         ("browse-creator-loading", screens::browse::creator_page::scene_creator_loading),
         ("browse-creator-error", screens::browse::creator_page::scene_creator_error),

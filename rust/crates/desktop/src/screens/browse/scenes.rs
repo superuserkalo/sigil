@@ -1109,6 +1109,33 @@ pub fn scene_details_long_name(s: &mut State) {
     }
 }
 
+/// A mod whose variants differ only in their file descriptions: the four real files of
+/// "Holliday Remodel" (GameBanana 656006), whose names were cut in the narrow Files list
+/// (support code SGL-S4MS-LQMD), plus one file with no description and a long archive name.
+pub fn scene_details_files_long(s: &mut State) {
+    scene_details(s);
+    let Some(details) = s.browse_view.details.as_mut() else { return };
+    details.name = "Holliday Remodel".into();
+    let Some(profile) = details.profile.as_mut() else { return };
+    profile.name = "Holliday Remodel".into();
+    let file = |id: u64, name: &str, description: &str, size_bytes: u64, downloads: u64, added_ts: i64| gamebanana::ModFile {
+        id,
+        name: name.into(),
+        size_bytes,
+        downloads,
+        added_ts,
+        description: description.into(),
+        ..Default::default()
+    };
+    profile.files = vec![
+        file(1, "holliday_basic_colors_791e6.rar", "Original Holliday color scheme", 36_473_072, 112_858, 1_792_374_698),
+        file(2, "holliday_duststorm_ranger_7670a.rar", "Duststorm Ranger color scheme", 64_409_882, 49_486, 1_792_374_770),
+        file(3, "holliday_midnight_marshal_fe538.rar", "Midnight Marshal color scheme", 68_437_277, 59_488, 1_792_374_781),
+        file(4, "holliday_winter_frontier_fddd1.rar", "Winter Frontier color scheme", 70_122_396, 58_394, 1_792_374_784),
+        file(5, "holliday_winter_frontier_no_hat_no_scarf_alt_lighting_v2.rar", "", 70_000_000, 1_204, 1_792_374_790),
+    ];
+}
+
 /// A mod with no change log and no comments yet.
 pub fn scene_details_bare(s: &mut State) {
     scene_details(s);
