@@ -64,6 +64,12 @@ TAIL_LIMIT = 3
 # Months of the index that start open: enough to show the newest updates without scrolling far.
 OPEN_MONTHS = 2
 CHIP_LIMIT = 8
+# One page per hero with every change to it: /patches/hero/<slug>. build_all fills HERO_SLUGS
+# (hero id to slug) before any page is written, so patch pages can link to them.
+HERO_PATH = "/patches/hero"
+HERO_SLUGS = {}
+# Updates on a hero page that start open; older ones start closed (their rows are in the HTML).
+HERO_OPEN = 5
 # The entry in the Features menu's Tools group (build.py adds it after the tool pages).
 MENU_ITEM = ('<li><a href="/patches"><span class="menu__name">Patch diffs</span>'
              '<span class="menu__line">Every Deadlock update, read from the game files</span></a></li>')
@@ -229,6 +235,14 @@ def sections(rows):
 
 
 def view(b, p):
+    """The update as the pages show it, worked out once per loaded patch (kept on the dict under
+    a private key; nothing writes the patch back)."""
+    if "_view" not in p:
+        p["_view"] = _view(b, p)
+    return p["_view"]
+
+
+def _view(b, p):
     """The update as the pages show it: entities by group, the glance summary, global changes."""
     meta = p.get("entities") if isinstance(p.get("entities"), dict) else {}
     ents = OrderedDict()
@@ -285,7 +299,9 @@ def view(b, p):
             used.add(eid)
             e["id"] = eid
             e["count"] = len(e["rows"]) + len(e["internal"])
-    # Entities whose every row was folded into a global change have nothing of their own to show.
+    # Entities whose every row was folded into a global change have nothing of their own to show
+    # on the update's page; the hero pages still list those shared changes.
+    shared_only = [e for e in groups.get("heroes", []) if not e["count"] and e["folded"]]
     for g in list(groups):
         groups[g] = [e for e in groups[g] if e["count"]]
 
@@ -359,7 +375,7 @@ def view(b, p):
                      "value": value, "scope": scope, "direction": g.get("direction"),
                      "id": anchor(g.get("id") or "global-" + label)})
     shown = sum(len(e["rows"]) for es in groups.values() for e in es)
-    return {"groups": groups, "who": who, "global": glob, "shown": shown,
+    return {"groups": groups, "who": who, "global": glob, "shown": shown, "shared_only": shared_only,
             "internal": sum(len(e["internal"]) for es in groups.values() for e in es)}
 
 
@@ -595,6 +611,9 @@ def entity_html(b, p, e, has_notes, is_open):
         if rows:
             inner = table_html(b, p, e, rows, has_notes, f'{e["name"]}: {word}s')
             body += f'<details class="pd-int fold"><summary><span>{count(len(rows), word)}</span></summary>{inner}</details>'
+    if e["group"] == "heroes" and HERO_SLUGS.get(e["key"]):
+        body += (f'<p class="pd-hlink"><a class="textlink" href="{HERO_PATH}/{HERO_SLUGS[e["key"]]}">'
+                 f'Every {esc(e["name"])} change, patch by patch</a></p>')
     key = f' data-e="{esc(short_key(e["key"]))}"' if e["group"] == "heroes" else ""
     # The reason shows under the name while the section is closed, and above the rows once it is
     # open, so the name row that stays in view while scrolling is one line.
@@ -630,13 +649,12 @@ def sigil_block(dl_choice):
 </section>"""
 
 
-def page_head(b, title, description, path, md_path, jsonld, noindex=False):
-    out = b.head(title, description, path, md_path, jsonld)
+def page_head(b, title, description, path, md_path, jsonld, noindex=False, og_type="website"):
+    out = b.head(title, description, path, md_path, jsonld, og_type=og_type,
+                 robots="noindex,follow" if noindex else "index")
     extra = (f'<link rel="stylesheet" href="/patches.css">\n'
              f'<link rel="alternate" type="application/atom+xml" title="Deadlock patch diffs" href="{FEED_PATH}">\n'
              f'<script defer src="/patches.js"></script>\n')
-    if noindex:
-        extra += '<meta name="robots" content="noindex">\n'
     return out.replace('<link rel="stylesheet" href="/styles.css">\n',
                        '<link rel="stylesheet" href="/styles.css">\n' + extra, 1)
 
@@ -672,23 +690,110 @@ def filter_bar(heroes, flagged=0, what="changes", search=True):
 
 # ---------------------------------------------------------------- one patch
 
-def patch_title(p):
-    return f"Deadlock patch notes {long_date(p['date'])}: every change in build {p['build']}"
+# A files-only update with fewer structural rows than this, and no post from Valve, has too little
+# on its page to be worth a search result: it stays linked and crawlable, but is "noindex,follow"
+# and left out of the sitemap.
+THIN_MECHANIC = 5
 
 
-def patch_description(p):
+def indexable(p):
+    """Whether a patch page should be in search results (see THIN_MECHANIC)."""
+    if p.get("kind") != "files-only" or official(p):
+        return True
+    return (p.get("counts") or {}).get("mechanic", 0) >= THIN_MECHANIC
+
+
+def lead_heroes(p, v):
+    """The heroes an update changed, the largest change first when the analysis sized them, else
+    in the order new, removed, buffed, nerfed, adjusted. Names only, each once."""
+    size = {h.get("id"): {"large": 0, "medium": 1, "small": 2}.get(h.get("size"), 3)
+            for h in analysis(p).get("heroes") or [] if isinstance(h, dict)}
+    order = {"added": 0, "removed": 1, "buffed": 2, "nerfed": 3, "adjusted": 4}
+    seen, out = set(), []
+    for k, _, _ in WHO:
+        for e in v["who"].get(k) or []:
+            if e["name"] not in seen:
+                seen.add(e["name"])
+                out.append((size.get(e.get("key"), 3), order[k], e["name"]))
+    return [n for _, _, n in sorted(out, key=lambda t: (t[0], t[1]))]
+
+
+def _post_title(p):
+    t = str((official(p) or {}).get("title") or "").strip()
+    return re.sub(r"\s+", " ", t)
+
+
+def patch_title(p, v=None):
+    """The <title>: the date, then what the update did (from the data only), then the build."""
+    v = v or {"who": {}, "groups": {}}
+    day = short_date(p["date"])
+    names = lead_heroes(p, v)
+    items = len((v.get("groups") or {}).get("items") or [])
+    post = _post_title(p)
+    if p.get("kind") == "notes-only":
+        return f"Deadlock update {day}: {post or 'post from Valve'} (build {p['build']})"
+    if p.get("kind") == "files-only":
+        return f"Deadlock build {p['build']}, {day}: game file changes, no value changes"
+    if len(names) > 3:
+        lead = f"{names[0]}, {names[1]} and {len(names) - 2} more heroes"
+    elif names:
+        lead = (names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]) + " changed"
+    elif post:
+        lead = post
+    elif items:
+        lead = f"{count(items, 'item')} changed"
+    else:
+        lead = "game value changes"
+    return f"Deadlock patch notes {day}: {lead} (build {p['build']})"
+
+
+def patch_description(p, v=None):
+    """The meta description: the analysis headline (when stored) or Valve's post title, then the
+    counts. Built from the data only, so two builds give the same text."""
     c = p["counts"]
-    parts = [f"{c['changes']} change{'s' if c['changes'] != 1 else ''}"]
+    head = str(analysis(p).get("headline") or "").strip().rstrip(".")
+    post = _post_title(p)
+    lead = f"{head}. " if head else (f"Valve's post: {post}. " if post else "")
+    if p.get("kind") == "notes-only":
+        return (f"{lead}Deadlock update of {long_date(p['date'])} (build {p['build']}): Valve's post, "
+                f"with no change to the hero, ability or item values in the game files.")
+    if p.get("kind") == "files-only":
+        return (f"{lead}Deadlock build {p['build']} on {long_date(p['date'])} changed game data files "
+                f"but no hero, ability or item values. The changed files and entries, read from the game files.")
     who = []
     if c.get("heroes"):
-        who.append(f"{c['heroes']} hero{'es' if c['heroes'] != 1 else ''}")
+        who.append(count(c["heroes"], "hero", "heroes"))
     if c.get("items"):
-        who.append(f"{c['items']} item{'s' if c['items'] != 1 else ''}")
+        who.append(count(c["items"], "item"))
     tail = f" to {' and '.join(who)}" if who else ""
-    check = (" Checked against Valve's notes." if checked(p)
-             else "" if official(p) else " Valve posted no notes on Steam for this build.")
-    return (f"What changed in Deadlock build {p['build']} on {long_date(p['date'])}, read from the "
-            f"game files: {parts[0]}{tail}, old value to new.{check}")
+    if checked(p):
+        check = (f"; {count(c['not_in_notes'], 'change')} not in Valve's notes." if c.get("not_in_notes")
+                 else ", checked against Valve's notes.")
+    else:
+        check = "." if official(p) else ". No patch notes on Steam for this build."
+    return (f"{lead}Build {p['build']}, {short_date(p['date'])}: {count(c['changes'], 'change')}{tail}, "
+            f"old to new from the game files{check}")
+
+
+def lead_sentence(p):
+    """The page's first line: a plain, quotable statement of what the update did."""
+    c = p["counts"]
+    day = long_date(p["date"])
+    if p.get("kind") == "notes-only":
+        post = _post_title(p)
+        return (f"On {day} Valve posted {chr(8220)}{post}{chr(8221)} for Deadlock; build {p['build']} "
+                "changed no hero, ability or item value in the game files." if post else
+                f"On {day} Valve posted about Deadlock; build {p['build']} changed no hero, ability or item value.")
+    if p.get("kind") == "files-only" or not p.get("changes"):
+        return (f"On {day} Deadlock build {p['build']} changed game data files but no hero, ability or "
+                "item value.")
+    who = []
+    if c.get("heroes"):
+        who.append(count(c["heroes"], "hero", "heroes"))
+    if c.get("items"):
+        who.append(count(c["items"], "item"))
+    tail = f" to {' and '.join(who)}" if who else ""
+    return f"On {day} Deadlock build {p['build']} made {count(c['changes'], 'change')}{tail}."
 
 
 def tally_line(p, v):
@@ -849,24 +954,38 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
     if newer:
         pager.append(f'<a class="pd-pager__a pd-pager__a--next" href="/patches/{newer["id"]}" rel="next"><span>Newer</span>{esc(short_date(newer["date"]))}, build {newer["build"]}</a>')
 
-    title = patch_title(p)
-    desc = patch_description(p)
+    title = patch_title(p, v)
+    desc = patch_description(p, v)
     modified = max(p["time"], (on or {}).get("posted") or p["time"])
+    about = [{"@type": "VideoGame", "name": "Deadlock", "publisher": {"@type": "Organization", "name": "Valve"}}]
     jsonld = [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Sigil", "item": b.SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Deadlock patch diffs", "item": b.SITE + "/patches"},
             {"@type": "ListItem", "position": 3, "name": long_date(p["date"]), "item": b.SITE + path}]},
-        {"@type": "Article", "headline": f"Deadlock patch, {long_date(p['date'])} (build {p['build']})",
+        {"@type": "TechArticle", "headline": title[:110],
          "description": desc, "inLanguage": "en", "datePublished": p["time"], "dateModified": modified,
-         "author": {"@type": "Organization", "name": "Sigil", "url": b.SITE + "/"},
-         "publisher": {"@type": "Organization", "name": "Sigil", "url": b.SITE + "/",
-                       "logo": {"@type": "ImageObject", "url": b.SITE + "/img/mark.png"}},
+         "author": {"@type": "Organization", "@id": b.SITE + "/#org", "name": "Sigil", "url": b.SITE + "/"},
+         "publisher": {"@type": "Organization", "@id": b.SITE + "/#org", "name": "Sigil", "url": b.SITE + "/",
+                       "logo": {"@type": "ImageObject", "url": b.SITE + "/apple-touch-icon.png"}},
          "image": b.SITE + "/img/og-v2.jpg",
          "mainEntityOfPage": b.SITE + path,
          "isBasedOn": p["source"]["compare"],
-         "about": {"@type": "VideoGame", "name": "Deadlock", "publisher": "Valve"}},
+         "isPartOf": {"@id": b.SITE + "/patches#dataset"},
+         "about": about},
     ]
+    if p.get("changes"):
+        jsonld.append({
+            "@type": "Dataset", "name": f"Deadlock build {p['build']} value changes ({long_date(p['date'])})",
+            "description": f"Every value Deadlock build {p['build']} changed in the game's hero, ability and item "
+                           f"data, compared with build {p['previous_build']}: old value, new value, unit, "
+                           "direction and whether Valve's notes mention it.",
+            "url": b.SITE + path, "isAccessibleForFree": True, "inLanguage": "en",
+            "creator": {"@id": b.SITE + "/#org"}, "isPartOf": {"@id": b.SITE + "/patches#dataset"},
+            "creditText": "Sigil (sigilmods.app); game data by Valve",
+            "temporalCoverage": p["date"], "dateModified": modified, "about": about,
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                              "contentUrl": f"{b.SITE}{DATA_URL}/{p['id']}.json"}]})
     who = who_html(v)
     items_n = len(v["groups"].get("items") or [])
     if who and items_n:
@@ -877,7 +996,8 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
     bar = filter_bar(heroes, c.get("not_in_notes", 0) if has_notes else 0) if p.get("changes") else ""
     toggle = ('<button type="button" class="linkbtn pd-all" data-all hidden>Open all</button>'
               if len(body) and not is_open else "")
-    out = [page_head(b, title, desc, path, f"{path}.md", jsonld), pages_header]
+    out = [page_head(b, title, desc, path, f"{path}.md", jsonld, noindex=not indexable(p), og_type="article"),
+           pages_header]
     out.append(f"""<main id="main">
   <article class="pd wrap split" aria-labelledby="page-title">
     <aside class="rail">{f'<nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">In this update</p><ul>{"".join(rail)}</ul></nav>' if rail else ""}</aside>
@@ -886,6 +1006,7 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
         <nav class="pd-steps" aria-label="Other updates">{"".join(step)}</nav></div>
       <header class="pd-head">
         <h1 id="page-title" class="display">Deadlock patch, {esc(long_date(p["date"]))}</h1>
+        <p class="pd-lead">{esc(lead_sentence(p))}</p>
         <p class="pd-sub">Build {p["build"]}, compared with build {p["previous_build"]}. {notes_line}</p>
         {none_line}{ai_html}
         {tally_line(p, v) if p.get("changes") else ""}
@@ -911,7 +1032,8 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
 
 def patch_md(b, p, v, title, desc):
     on = official(p)
-    lines = [f"# Deadlock patch, {long_date(p['date'])} (build {p['build']})", "", f"> {desc}", ""]
+    lines = [f"# Deadlock patch, {long_date(p['date'])} (build {p['build']})", "", f"> {desc}", "",
+             lead_sentence(p), ""]
     lines.append(f"Compared with build {p['previous_build']}. Data seen {utc_time(p['time'])}.")
     if on:
         lines.append(f"Official notes: [{on.get('title') or 'on Steam'}]({on.get('url') or FORUM})")
@@ -1024,7 +1146,7 @@ def index_row(b, p):
         f'<td class="pd-up__w">{who}</td></tr>')
 
 
-def build_index(b, patches, heroes, pages_header, pages_footer):
+def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=()):
     by_month = OrderedDict()
     for p in patches:
         by_month.setdefault(p["date"][:7], []).append(p)
@@ -1046,9 +1168,10 @@ def build_index(b, patches, heroes, pages_header, pages_footer):
             f'<thead class="vh"><tr><th scope="col">Update</th><th scope="col">Summary</th><th scope="col">Hero changes</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></details>')
     latest = patches[0] if patches else None
-    title = "Deadlock patch notes, read from the game files: every change per update"
-    desc = ("Every Deadlock update, read from the game files: each hero, ability and item value "
-            "that changed, old to new, and which changes Valve's notes do not mention. Free JSON and feed.")
+    title = "Deadlock patch notes for every update, with changes not in Valve's notes"
+    desc = ("Every Deadlock update since " + (short_date(patches[-1]["date"]) if patches else "2024")
+            + ", read from the game files: each hero, ability and item value old to new, the changes "
+            "Valve's notes do not mention, and each hero's history. Free JSON and feed.")
     total = sum(p["counts"]["changes"] for p in patches)
     first = patches[-1]["date"] if patches else ""
     jsonld = [
@@ -1058,17 +1181,23 @@ def build_index(b, patches, heroes, pages_header, pages_footer):
         {"@type": "CollectionPage", "name": "Deadlock patch diffs", "url": b.SITE + "/patches",
          "description": desc, "inLanguage": "en",
          "dateModified": latest["time"] if latest else None},
-        {"@type": "Dataset", "name": "Deadlock patch diffs",
+        {"@type": "Dataset", "@id": b.SITE + "/patches#dataset", "name": "Deadlock patch diffs",
          "description": "Changes to Deadlock hero, ability and item values per game build, read from "
                         "the game files, with a check against Valve's patch notes.",
          "url": b.SITE + "/patches", "isAccessibleForFree": True,
          "creditText": "Sigil (sigilmods.app); game data by Valve",
-         "creator": {"@type": "Organization", "name": "Sigil", "url": b.SITE + "/"},
+         "creator": {"@type": "Organization", "@id": b.SITE + "/#org", "name": "Sigil", "url": b.SITE + "/"},
+         "inLanguage": "en", "dateModified": latest["time"] if latest else None,
+         "about": {"@type": "VideoGame", "name": "Deadlock", "publisher": {"@type": "Organization", "name": "Valve"}},
          "temporalCoverage": f"{first}/{latest['date']}" if latest else None,
          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
-                           "contentUrl": b.SITE + DATA_URL + "/index.json"}]},
+                           "contentUrl": b.SITE + DATA_URL + "/index.json"},
+                          {"@type": "DataDownload", "encodingFormat": "application/atom+xml",
+                           "contentUrl": b.SITE + FEED_PATH}]},
     ]
-    facts = (f'{count(len(patches), "update")} since {esc(short_date(first))}.' if patches else "")
+    facts = (f'{count(len(patches), "update")} since {esc(short_date(first))}. Newest: '
+             f'<a href="/patches/{latest["id"]}">build {latest["build"]}, {esc(short_date(latest["date"]))}</a>.'
+             if patches else "")
     sample = f"{DATA_URL}/{latest['id']}.json" if latest else ""
     has_ai = any(analysis(p) for p in patches)
     ai_tag = '<p class="pd-ai__tag">Headlines and hero verdicts: automatic analysis</p>' if has_ai else ""
@@ -1084,7 +1213,7 @@ def build_index(b, patches, heroes, pages_header, pages_footer):
     out.append(f"""<main id="main">
   <article class="pd wrap split" aria-labelledby="page-title">
     <aside class="rail"><nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">On this page</p>
-      <ul>{year_links}<li class="pd-toc__g"><a href="#method">How this is made</a></li><li><a href="#data">Use this data</a></li><li><a href="{FEED_PATH}">Atom feed</a></li></ul></nav></aside>
+      <ul>{year_links}<li class="pd-toc__g"><a href="#heroes">Changes by hero</a></li><li class="pd-toc__g"><a href="#method">How this is made</a></li><li><a href="#data">Use this data</a></li><li><a href="{FEED_PATH}">Atom feed</a></li></ul></nav></aside>
     <div class="col">
       {crumbs([("/", "Sigil"), ("/patches", "Patches")])}
       <header class="pd-head">
@@ -1097,6 +1226,7 @@ def build_index(b, patches, heroes, pages_header, pages_footer):
         {ai_tag}{"".join(blocks)}
         <p class="pd-empty" hidden>None of your heroes changed in any update listed here.</p>
       </div>
+      {hero_hub_html(b, hero_index)}
       <details class="pd-more pd-made fold" id="method"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary>
         <div class="pd-more__b"><dl class="pd-dl">
           <div><dt>Source</dt><dd>Valve's game files, published minutes after each update in <a href="{GAME_REPO}">GameTracking-Deadlock</a>. A job checks for a new build every 30 minutes and compares hero stats, weapons, abilities with their upgrades, and items with the build before.</dd></div>
@@ -1138,10 +1268,217 @@ def build_index(b, patches, heroes, pages_header, pages_footer):
            f"- One patch: {b.SITE}{DATA_URL}/<id>.json",
            f"- Atom feed: {b.SITE}{FEED_PATH}",
            "- Free, no key. Credit \"Sigil (sigilmods.app)\". The game data belongs to Valve.", "",
+           "## Changes by hero", "",
+           *[f"- [{h['name']}]({b.SITE}{HERO_PATH}/{h['slug']}.md): {count(len(h['updates']), 'update')}"
+             for h in hero_index], "",
            "## Game updates break mods", "",
            f"Sigil checks your installed mods after each Deadlock update and repairs what it can. [Why mods stop working after an update]({b.SITE}{AFTER_UPDATE})",
            "", b.dl_markdown(), "", "---", "", NOT_AFFILIATED, ""]
     return "".join(out), "\n".join(md)
+
+
+# ---------------------------------------------------------------- one hero
+
+WHO_WORD = {"buffed": "buffed", "nerfed": "nerfed", "adjusted": "adjusted", "added": "added", "removed": "removed",
+            "shared": "changed"}
+
+
+def hero_index(b, patches):
+    """Every playable hero the updates changed, newest name first:
+    [{key, name, slug, icon, updates: [(patch, entity, who key)]}], by name. An update where the
+    hero only had internal values is left out; one where it only had changes shared with most
+    heroes is in, as "shared"."""
+    found = OrderedDict()
+    for p in patches:  # newest first
+        v = view(b, p)
+        where = {}
+        for k, _, _ in WHO:
+            for e in v["who"].get(k) or []:
+                where.setdefault(e.get("key"), k)
+        for e in (v["groups"].get("heroes") or []) + v.get("shared_only", []):
+            if not e["rows"] and not e["folded"]:
+                continue
+            h = found.get(e["key"])
+            if h is None:
+                slug = anchor(e["name"])
+                icon = e["icon"] or icon_src(b, f"{slug}.webp")
+                h = found[e["key"]] = {"key": e["key"], "name": e["name"], "slug": slug, "icon": icon, "updates": []}
+            h["updates"].append((p, e, where.get(e["key"], "adjusted" if e["rows"] else "shared")))
+    used, out = set(), []
+    for h in sorted(found.values(), key=lambda h: (h["name"].lower(), h["key"])):
+        if h["slug"] in used:
+            h["slug"] = anchor(short_key(h["key"]))
+        used.add(h["slug"])
+        out.append(h)
+    return out
+
+
+def hero_hub_html(b, heroes):
+    if not heroes:
+        return ""
+    lis = "".join(
+        f'<li><a class="chip" href="{HERO_PATH}/{h["slug"]}">'
+        + (f'<img src="{esc(h["icon"])}" width="20" height="20" alt="" loading="lazy" decoding="async">' if h["icon"] else "")
+        + f'{esc(h["name"])}</a></li>' for h in heroes)
+    return (f'<section class="pd-heroes" id="heroes" aria-labelledby="pd-heroes-h">'
+            f'<h2 id="pd-heroes-h" class="pd-heroes__h">Changes by hero</h2>'
+            f'<p class="pd-method">Every change to one hero across all updates, newest first.</p>'
+            f'<ul class="pd-heroes__l">{lis}</ul></section>')
+
+
+def hero_counts(h):
+    n = {k: 0 for k in WHO_WORD}
+    for _, _, k in h["updates"]:
+        n[k] = n.get(k, 0) + 1
+    return n
+
+
+def hero_title(h):
+    return f"{h['name']} changes in every Deadlock patch: buffs and nerfs"
+
+
+def hero_description(h):
+    ups = h["updates"]
+    n = hero_counts(h)
+    latest, first = ups[0][0], ups[-1][0]
+    return (f"Every Deadlock update that changed {h['name']}, newest first: {count(len(ups), 'update')} since "
+            f"{short_date(first['date'])}, each value old to new from the game files. Buffed in {n['buffed']}, "
+            f"nerfed in {n['nerfed']}. Latest: {short_date(latest['date'])}.")
+
+
+def hero_lead(h):
+    ups = h["updates"]
+    p, _, k = ups[0]
+    first = ups[-1][0]
+    span = (f"between {long_date(first['date'])} and {long_date(p['date'])}" if len(ups) > 1
+            else f"on {long_date(p['date'])}")
+    return (f"{count(len(ups), 'Deadlock update')} changed {h['name']} {span}, read from the game files. "
+            f"The latest, build {p['build']}, {WHO_WORD[k]} {h['name']}.")
+
+
+def build_hero(b, h, pages_header, pages_footer):
+    path = f"{HERO_PATH}/{h['slug']}"
+    n = hero_counts(h)
+    years = OrderedDict()
+    for i, (p, e, k) in enumerate(h["updates"]):
+        years.setdefault(p["date"][:4], []).append((i, p, e, k))
+    body, rail = [], []
+    for y, ups in years.items():
+        parts = []
+        for i, p, e, k in ups:
+            ent = dict(e, count=len(e["rows"]) + len(e["folded"]), _seen=set(), id=f"b{p['build']}")
+            rows = [dict(ch, id=f"b{p['build']}-{ch['id']}") for ch in e["rows"]]
+            verdict = verdict_of(p, e)
+            if not verdict and k in ("buffed", "nerfed", "adjusted"):
+                kind = {"buffed": "buff", "nerfed": "nerf", "adjusted": "mixed"}[k]
+                verdict = (kind, WHO_WORD[k].capitalize(), "")
+            why = verdict[2] if verdict else ""
+            inner = f'<p class="pd-why">{esc(why)}</p>' if why else ""
+            if rows:
+                inner += table_html(b, p, ent, rows, checked(p), f'{h["name"]}, build {p["build"]}: {count(len(rows), "change")}')
+            shared = [dict(ch, id=f"b{p['build']}-{ch['id']}") for ch in e["folded"]]
+            if shared:
+                t = table_html(b, p, ent, shared, checked(p), f'{h["name"]}, build {p["build"]}: shared changes')
+                word = count(len(shared), "change") + " shared with most heroes"
+                if rows:
+                    inner += f'<details class="pd-int fold"><summary><span>{word}</span></summary>{t}</details>'
+                else:
+                    inner += f'<p class="pd-why">{word[:1].upper() + word[1:]}.</p>{t}'
+            more = (f'{count(len(e["internal"]), "internal value")} on the update\'s page. ' if e["internal"] else "")
+            target = f'#{esc(e["id"])}' if e["count"] else "#pd-glob"
+            inner += (f'<p class="pd-hlink">{esc(more)}<a class="textlink" href="/patches/{p["id"]}{target}">'
+                      f'{esc(h["name"])} in the {esc(short_date(p["date"]))} update</a></p>')
+            post = _post_title(p)
+            meta = f'<span class="pd-meta-i">{esc(post)}</span>' if post else ""
+            if k == "added":
+                meta = '<span class="pd-meta-i">New hero</span>'
+            parts.append(
+                f'<details class="pd-ent fold" id="b{p["build"]}"{" open" if i < HERO_OPEN else ""}>'
+                f'<summary class="pd-ent__h"><h3>{esc(short_date(p["date"]))}, build {p["build"]}</h3>{meta}'
+                f'{tally_html(ent, verdict)}<span class="qa__mark" aria-hidden="true"></span></summary>'
+                f'<div class="pd-ent__b">{inner}</div></details>')
+        body.append(f'<section class="pd-group" id="y{y}" aria-labelledby="y{y}-h">'
+                    f'<h2 class="pd-group__h" id="y{y}-h">{y}<span class="pd-count">{count(len(ups), "update")}</span></h2>'
+                    f'{"".join(parts)}</section>')
+        rail.append(f'<li><a href="#y{y}">{y}</a><span>{len(ups)}</span></li>')
+
+    title, desc = hero_title(h), hero_description(h)
+    latest = h["updates"][0][0]
+    jsonld = [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Sigil", "item": b.SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Deadlock patch diffs", "item": b.SITE + "/patches"},
+            {"@type": "ListItem", "position": 3, "name": h["name"], "item": b.SITE + path}]},
+        {"@type": "CollectionPage", "name": title, "url": b.SITE + path, "description": desc, "inLanguage": "en",
+         "dateModified": latest["time"], "isPartOf": {"@id": b.SITE + "/#website"},
+         "about": [{"@type": "Thing", "name": f"{h['name']} (Deadlock hero)"},
+                   {"@type": "VideoGame", "name": "Deadlock", "publisher": {"@type": "Organization", "name": "Valve"}}]},
+    ]
+    face = (f'<img class="pd-face" src="{esc(h["icon"])}" width="32" height="32" alt="">' if h["icon"] else "")
+    toggle = '<button type="button" class="linkbtn pd-all" data-all hidden>Open all</button>'
+    legend = ('<p class="pd-legend"><span><span class="pd-buff" aria-hidden="true">▲</span> better</span>'
+              '<span><span class="pd-nerf" aria-hidden="true">▼</span> worse</span></p>')
+    others = "".join(f'<li><a href="{HERO_PATH}/{o["slug"]}">{esc(o["name"])}</a></li>'
+                     for o in HERO_LIST if o["key"] != h["key"])
+    out = [page_head(b, title, desc, path, f"{path}.md", jsonld), pages_header]
+    out.append(f"""<main id="main">
+  <article class="pd wrap split" aria-labelledby="page-title">
+    <aside class="rail"><nav class="pd-toc" aria-labelledby="pd-toc-h"><p class="toc__h" id="pd-toc-h">On this page</p><ul>{"".join(rail)}<li class="pd-toc__g"><a href="#made">How this is made</a></li></ul></nav></aside>
+    <div class="col">
+      {crumbs([("/", "Sigil"), ("/patches", "Patches"), (path, h["name"])])}
+      <header class="pd-head">
+        <div class="pd-hero">{face}<h1 id="page-title" class="display">{esc(h["name"])} changes, patch by patch</h1></div>
+        <p class="pd-lead">{esc(hero_lead(h))}</p>
+        <p class="pd-sub">Buffed in {count(n["buffed"], "update")}, nerfed in {n["nerfed"]}, adjusted in {n["adjusted"]}{f', changed with most heroes in {n["shared"]}' if n["shared"] else ""}. <a class="textlink" href="/patches">All updates</a></p>
+      </header>
+      <div class="pd-main">
+        <div class="pd-key">{legend}{toggle}</div>
+        {"".join(body)}
+        <details class="pd-more pd-made fold" id="made"><summary><h2>How this is made</h2><span class="qa__mark" aria-hidden="true"></span></summary>
+          <div class="pd-more__b"><dl class="pd-dl">
+            <div><dt>Source</dt><dd>Valve's game files in <a href="{GAME_REPO}">GameTracking-Deadlock</a>, compared build by build. Each update links to its own page with every change and the raw data.</dd></div>
+            <div><dt>What is listed</dt><dd>Every change to {esc(h["name"])}: stats, weapon, abilities and their upgrades, and changes made to most heroes at once. Internal values are on each update's page.</dd></div>
+            <div><dt>Buffed and nerfed</dt><dd>Per update, from the automatic analysis where there is one, else from the stats with a clear direction. Grey text beside a change is Valve's own line for it.</dd></div>
+            <div><dt>Valve</dt><dd>Deadlock, its data and names belong to Valve. Sigil is not affiliated with Valve.</dd></div>
+          </dl></div>
+        </details>
+        <nav class="related" aria-labelledby="pd-others-h"><h2 id="pd-others-h" class="heading">Other heroes</h2><ul class="pd-heroes__l pd-heroes__l--text">{others}</ul></nav>
+      </div>
+      {sigil_block(b.dl_choice)}
+    </div>
+  </article>
+</main>
+""")
+    out.append(pages_footer)
+    return "".join(out), hero_md(b, h, title, desc)
+
+
+def hero_md(b, h, title, desc):
+    lines = [f"# {h['name']} changes in every Deadlock patch", "", f"> {desc}", "", hero_lead(h), ""]
+    for p, e, k in h["updates"]:
+        lines.append(f"## {long_date(p['date'])}, build {p['build']} ({WHO_WORD[k]})\n")
+        v = verdict_of(p, e)
+        if v and v[2]:
+            lines += [v[2], ""]
+        for sname, srows in sections(e["rows"]) + ([("Shared with most heroes", e["folded"])] if e["folded"] else []):
+            if sname:
+                lines.append(f"{sname}:\n")
+            for ch in srows:
+                t = f" (upgrade {ch['tier']})" if ch.get("tier") else ""
+                if is_counted(ch) or row_op(ch) != "changed":
+                    val = ""
+                else:
+                    val = (f": {fmt(ch.get('old'), ch.get('unit', '')) or 'none'} to "
+                           f"{fmt(ch.get('new'), ch.get('unit', '')) or 'removed'}").replace("−", "-")
+                flag = " (not in the official notes)" if status(ch) == "not_in_notes" else ""
+                lines.append(f"- {ch.get('label', '')}{t}{val}{flag}")
+            lines.append("")
+        lines += [f"Update page: {b.SITE}/patches/{p['id']}", ""]
+    lines += [f"All updates: {b.SITE}/patches", "", "---", "", NOT_AFFILIATED, ""]
+    return "\n".join(lines)
+
+
+HERO_LIST = []
 
 
 # ---------------------------------------------------------------- feed
@@ -1154,8 +1491,7 @@ def feed(b, patches):
     for p in patches[:FEED_SIZE]:
         c = p["counts"]
         on = official(p)
-        title = (f"Deadlock patch {long_date(p['date'])} (build {p['build']}): {c['changes']} changes"
-                 + (f", {c.get('not_in_notes', 0)} not in the notes" if on else ", no notes on Steam"))
+        title = patch_title(p, view(b, p))
         items = "".join(f"<li>{html.escape(ch.get('text') or ch.get('label', ''))}"
                         + (" (not in the official notes)" if status(ch) == "not_in_notes" else "")
                         + "</li>" for ch in p["changes"][:60] if row_class(ch) != "internal")
@@ -1199,6 +1535,32 @@ def hero_list(patches):
     return sorted(((k, n.replace("|", " ").replace(":", " ")) for k, n in names.items()), key=lambda kn: kn[1].lower())
 
 
+def llms_section(b, patches, hindex):
+    """The patch diffs part of llms.txt: what it is, where the data is, the newest updates and
+    the hero pages."""
+    latest = patches[0] if patches else None
+    out = ["## Deadlock patch diffs", "",
+           "Every Deadlock game build since " + (long_date(patches[-1]["date"]) if patches else "2024")
+           + " that changed a tracked game data file, read from Valve's game files (GameTracking-Deadlock): "
+           "each hero, ability and item value old to new, and an automatic check of which changes Valve's "
+           "Steam notes do not mention. A job checks for new builds every 30 minutes.", "",
+           f"- [Every Deadlock update]({b.SITE}/patches.md): the list, newest first, with counts per update",
+           f"- [Data as JSON]({b.SITE}{DATA_URL}/index.json): every patch (id, build, date, kind, counts, url); "
+           f"one file per patch at {b.SITE}{DATA_URL}/<id>.json with every change (entity_name, section_name, "
+           "label, tier, old, new, unit, direction, notes status, stable id). Free, no key; credit "
+           "\"Sigil (sigilmods.app)\".",
+           f"- [Atom feed]({b.SITE}{FEED_PATH}): the latest {FEED_SIZE} updates"]
+    if latest:
+        out.append(f"- [Latest update: {long_date(latest['date'])}, build {latest['build']}]({b.SITE}/patches/{latest['id']}.md)")
+    out += [f"- [{long_date(p['date'])}, build {p['build']}]({b.SITE}/patches/{p['id']}.md)"
+            for p in patches[1:8]]
+    if hindex:
+        out += ["", "### Changes by hero", "",
+                "One page per hero with every change to that hero across all updates, newest first:", ""]
+        out += [f"- [{h['name']}]({b.SITE}{HERO_PATH}/{h['slug']}.md)" for h in hindex]
+    return out
+
+
 def build_all(b, pages):
     """Write the section and add it to the sitemap and llms files build.py wrote."""
     root = b.ROOT
@@ -1207,6 +1569,10 @@ def build_all(b, pages):
     folder = root / "patches"
     folder.mkdir(exist_ok=True)
     heroes = hero_list(patches)
+    hindex = hero_index(b, patches)
+    HERO_SLUGS.clear()
+    HERO_SLUGS.update({h["key"]: h["slug"] for h in hindex})
+    HERO_LIST[:] = hindex
     keep = set()
     for i, p in enumerate(patches):
         page, md = build_patch(b, p, patches, i, heroes, hdr, ftr)
@@ -1216,7 +1582,18 @@ def build_all(b, pages):
     for f in folder.iterdir():
         if f.suffix in (".html", ".md") and f.name not in keep and _ID.match(f.stem):
             f.unlink()
-    index_html, index_md = build_index(b, patches, heroes, hdr, ftr)
+    hfolder = folder / "hero"
+    hfolder.mkdir(exist_ok=True)
+    hkeep = set()
+    for h in hindex:
+        page, md = build_hero(b, h, hdr, ftr)
+        (hfolder / f"{h['slug']}.html").write_text(page)
+        (hfolder / f"{h['slug']}.md").write_text(md)
+        hkeep |= {f"{h['slug']}.html", f"{h['slug']}.md"}
+    for f in hfolder.iterdir():
+        if f.suffix in (".html", ".md") and f.name not in hkeep:
+            f.unlink()
+    index_html, index_md = build_index(b, patches, heroes, hdr, ftr, hindex)
     (root / "patches.html").write_text(index_html)
     (root / "patches.md").write_text(index_md)
     (folder / "feed.xml").write_text(feed(b, patches))
@@ -1226,23 +1603,22 @@ def build_all(b, pages):
     if "/patches</loc>" not in sm:
         last = patches[0]["time"][:10] if patches else b.TODAY
         urls = [f"  <url><loc>{b.SITE}/patches</loc><lastmod>{last}</lastmod></url>"]
+        urls += [f"  <url><loc>{b.SITE}{HERO_PATH}/{h['slug']}</loc><lastmod>{h['updates'][0][0]['time'][:10]}</lastmod></url>"
+                 for h in hindex]
+        # Thin files-only updates stay out (they are "noindex,follow"; see indexable()).
         urls += [f"  <url><loc>{b.SITE}/patches/{p['id']}</loc><lastmod>{p['time'][:10]}</lastmod></url>"
-                 for p in patches]
+                 for p in patches if indexable(p)]
         sm = sm.replace("</urlset>", "\n".join(urls) + "\n</urlset>", 1)
         (root / "sitemap.xml").write_text(sm)
     llms = (root / "llms.txt").read_text()
     if "## Deadlock patch diffs" not in llms:
-        section = ["## Deadlock patch diffs", "",
-                   f"- [Every Deadlock update]({b.SITE}/patches.md): each value that changed per game build, "
-                   "read from the game files, with a check against Valve's notes",
-                   f"- [Data as JSON]({b.SITE}{DATA_URL}/index.json): every patch; one file per patch at {DATA_URL}/<id>.json",
-                   f"- [Atom feed]({b.SITE}{FEED_PATH}): the latest patches"]
-        section += [f"- [{long_date(p['date'])}, build {p['build']}]({b.SITE}/patches/{p['id']}.md)"
-                    for p in patches[:10]]
+        section = llms_section(b, patches, hindex)
         marker = "\n## Project\n"
         llms = llms.replace(marker, "\n" + "\n".join(section) + "\n" + marker, 1)
         (root / "llms.txt").write_text(llms)
+    # llms-full.txt gets the section's description and the links, not one line per update: the
+    # full list is in patches.md and the JSON.
     full = (root / "llms-full.txt").read_text()
     if "# Deadlock patch diffs" not in full:
-        (root / "llms-full.txt").write_text(full + "\n" + index_md.strip() + "\n")
+        (root / "llms-full.txt").write_text(full + "\n# Deadlock patch diffs\n\n" + "\n".join(section[2:]) + "\n")
     print(f"/patches: {len(patches)} patches")

@@ -29,6 +29,19 @@
 .pd-sub, .pd-lede, .pd-method { margin-top: 12px; color: var(--muted); max-width: var(--measure); }
 .pd-lede { font-size: var(--size-lead); line-height: 1.4; letter-spacing: -0.01em; max-width: 44ch; }
 .pd-sub, .pd-method { font-size: var(--size-fine); }
+/* The first line of an update or hero page: one plain sentence saying what happened. */
+.pd-lead { margin-top: 12px; max-width: var(--measure); }
+.pd-lead + .pd-sub { margin-top: 4px; }
+.pd-hero { display: flex; align-items: center; gap: 14px; }
+.pd-hero .pd-face { width: 40px; height: 40px; }
+/* A link from a hero's rows on an update to the hero's own page, and back. */
+.pd-hlink { margin-top: 12px; font-size: var(--size-fine); color: var(--muted); }
+/* Changes by hero: every hero page, as chips (the index) or plain links (a hero page). */
+.pd-heroes { margin-top: 48px; }
+.pd-heroes__h { font-size: 1.125rem; }
+.pd-heroes__l { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.related .pd-heroes__l--text { display: grid; gap: 0 var(--gap); }
+.related .pd-heroes__l--text li { margin-bottom: 8px; }
 .pd-method { margin-top: 4px; }
 .pd-sub a, .pd-method a, .pd-dl a, .pd-more__src a {
   color: var(--ink);
@@ -474,6 +487,7 @@
 
 .pd-months + .pd-made { margin-top: var(--s8); }
 .pd-made { scroll-margin-top: var(--pd-tools); }
+.pd-heroes { scroll-margin-top: var(--pd-tools); }
 .pd-dl { margin: 0; border-bottom: 1px solid var(--line); font-size: var(--size-fine); }
 .pd-dl > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px var(--gap); padding: 14px 0; border-top: 1px solid var(--line); }
 .pd-dl dt { color: var(--ink); font-weight: 600; }
@@ -494,6 +508,7 @@
   .pd-step, .pd-when > summary { height: 40px; min-width: 40px; }
   .pd-when__p { left: 0; right: auto; }
   .pd-when__p li a, .pd-when__p > .textlink { min-height: 44px; }
+  .pd-hlink .textlink { display: inline-flex; align-items: center; min-height: 40px; }
   .pd-who__g { grid-template-columns: 1fr; padding: 8px 0 12px; }
   .pd-who__l { line-height: 32px; }
   /* The choice of what to show scrolls away; the search stays, as one row. */

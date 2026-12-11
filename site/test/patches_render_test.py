@@ -174,6 +174,44 @@ class Render(unittest.TestCase):
         self.assertEqual(patches.update_lines(files_only, patches.view(build, files_only)),
                          ["1 file changed, no hero or item values"])
 
+    def test_search_text_comes_from_the_data(self):
+        p = patch(changes=[row(1, direction="buff"),
+                           row(2, entity="hero_kelvin", entity_name="Kelvin", direction="nerf")],
+                  counts={"changes": 2, "heroes": 2, "items": 0},
+                  ai={"headline": "Kelvin takes a nerf", "heroes": []})
+        v = patches.view(build, p)
+        title, desc = patches.patch_title(p, v), patches.patch_description(p, v)
+        self.assertEqual(title, "Deadlock patch notes 2 Jan 2026: Abrams and Kelvin changed (build 6000)")
+        self.assertTrue(desc.startswith("Kelvin takes a nerf. Build 6000, 2 Jan 2026: 2 changes to 2 heroes"))
+        html, _ = render(p)
+        self.assertIn(f"<title>{title}</title>", html)
+        self.assertIn('"@type": "TechArticle"', html)
+        self.assertIn('"@type": "Dataset"', html)
+        self.assertIn("On 2 January 2026 Deadlock build 6000 made 2 changes to 2 heroes.", html)
+
+    def test_thin_files_only_update_is_noindex(self):
+        thin = patch(kind="files-only", counts={"changes": 1, "mechanic": 1},
+                     files=[{"file": "a.vdata", "about": "Abilities", "status": "changed"}])
+        self.assertFalse(patches.indexable(thin))
+        html, _ = render(thin)
+        self.assertIn('<meta name="robots" content="noindex,follow">', html)
+        self.assertTrue(patches.indexable(dict(thin, counts={"changes": 9, "mechanic": 9})))
+        self.assertTrue(patches.indexable(dict(thin, notes={"title": "Update", "url": "https://example.invalid/p"})))
+        self.assertTrue(patches.indexable(patch(changes=[row(1)])))
+
+    def test_hero_page_lists_every_update_newest_first(self):
+        old = patch(id="2026-01-02-6000", changes=[row(1, direction="buff")])
+        new = patch(id="2026-02-03-6100", build=6100, date="2026-02-03", time="2026-02-03T10:00:00Z",
+                    changes=[row(2, direction="nerf")])
+        heroes = patches.hero_index(build, [new, old])
+        self.assertEqual([(h["name"], h["slug"], len(h["updates"])) for h in heroes], [("Abrams", "abrams", 2)])
+        pages = build.load_pages()
+        html, md = patches.build_hero(build, heroes[0], build.header(pages), build.footer(pages))
+        self.assertLess(html.index('id="b6100"'), html.index('id="b6000"'))
+        self.assertIn("2 Deadlock updates changed Abrams", html)
+        self.assertIn("/patches/2026-02-03-6100#abrams", html)
+        self.assertIn("Stat 2: 1 to 2", md)
+
 
 if __name__ == "__main__":
     unittest.main()
