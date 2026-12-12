@@ -4,9 +4,9 @@
  "source": "https://github.com/SteamTracking/GameTracking-Deadlock",
  "updated": "2026-12-11T01:03:59Z",
  "checked": {
-  "commit": "ddfb25af194da8cad0328db996d842e45e3d9688",
-  "time": "2026-12-11T01:03:59Z",
-  "build": 6909
+  "commit": "74d348a4dfdcf9d3d382a77989992f34ca3fcfab",
+  "time": "2026-12-11T23:38:12Z",
+  "build": 6912
  },
  "patches": [
   {
