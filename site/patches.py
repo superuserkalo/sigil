@@ -95,6 +95,31 @@ def utc_time(iso):
     return f"{dt.day} {MONTHS[dt.month - 1][:3]} {dt.year}, {dt:%H:%M} UTC"
 
 
+def when_html(iso, cls="pd-up__w2"):
+    """When a build went out. The text is UTC; the page script rewrites it in the reader's own time
+    zone, because an update's day (Valve's, Pacific) is the day before for much of the world."""
+    if not iso:
+        return ""
+    return f'<time class="{cls}" datetime="{esc(iso)}" data-local>{esc(utc_time(iso))}</time>'
+
+
+def later_builds(root, patches):
+    """Builds newer than the newest update that changed nothing we track, newest first. They get
+    no page, but the index says they were seen, so it is plain how current the page is."""
+    path = root / "data" / "patches" / "builds.json"
+    if not patches or not path.exists():
+        return []
+    try:
+        builds = json.loads(path.read_text()).get("builds", [])
+    except (ValueError, AttributeError):
+        return []
+    newest = patches[0]["time"]
+    out = [x for x in builds if isinstance(x, dict) and not x.get("patch")
+           and isinstance(x.get("build"), int) and str(x.get("time", "")) > newest]
+    out.sort(key=lambda x: x["time"], reverse=True)
+    return out[:6]
+
+
 def count(n, one, many=None):
     return f"{n:,} {one if n == 1 else (many or one + 's')}"
 
@@ -1141,12 +1166,12 @@ def index_row(b, p):
     return (
         f'<tr class="pd-up" data-h="{esc(heroes)}">'
         f'<th scope="row"><a class="pd-up__d" href="{href}">{esc(short_date(p["date"]))}</a>'
-        f'<span class="pd-up__b">Build {p["build"]}</span></th>'
+        f'<span class="pd-up__b">Build {p["build"]}</span>{when_html(p.get("time"))}</th>'
         f'<td class="pd-up__s"><p class="pd-up__t">{title}{post}</p><ul>{lines}</ul></td>'
         f'<td class="pd-up__w">{who}</td></tr>')
 
 
-def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=()):
+def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=(), later=()):
     by_month = OrderedDict()
     for p in patches:
         by_month.setdefault(p["date"][:7], []).append(p)
@@ -1198,6 +1223,12 @@ def build_index(b, patches, heroes, pages_header, pages_footer, hero_index=()):
     facts = (f'{count(len(patches), "update")} since {esc(short_date(first))}. Newest: '
              f'<a href="/patches/{latest["id"]}">build {latest["build"]}, {esc(short_date(latest["date"]))}</a>.'
              if patches else "")
+    if later:
+        seen = "".join(
+            f'<li><span class="pd-seen__b">Build {x["build"]}</span>{when_html(x["time"], "pd-seen__t")}'
+            f'<span class="pd-seen__r">checked, no page</span></li>' for x in later)
+        facts += (f'</p><div class="pd-seen"><p class="pd-seen__h">Newer builds with no value changes</p>'
+                  f'<ul>{seen}</ul></div><p class="pd-method pd-method--end">')
     sample = f"{DATA_URL}/{latest['id']}.json" if latest else ""
     has_ai = any(analysis(p) for p in patches)
     ai_tag = '<p class="pd-ai__tag">Headlines and hero verdicts: automatic analysis</p>' if has_ai else ""
@@ -1797,7 +1828,7 @@ def build_all(b, pages):
     undoc_html, undoc_md, undoc_day = build_undocumented(b, patches, hdr, ftr)
     (folder / "undocumented.html").write_text(undoc_html)
     (folder / "undocumented.md").write_text(undoc_md)
-    index_html, index_md = build_index(b, patches, heroes, hdr, ftr, hindex)
+    index_html, index_md = build_index(b, patches, heroes, hdr, ftr, hindex, later_builds(root, patches))
     (root / "patches.html").write_text(index_html)
     (root / "patches.md").write_text(index_md)
     (folder / "feed.xml").write_text(feed(b, patches))

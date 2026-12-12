@@ -10,6 +10,18 @@
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
   var all = function (sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); };
 
+  // Build times are written in UTC; show them in the reader's own time zone instead.
+  each(doc.querySelectorAll("time[data-local]"), function (t) {
+    var d = new Date(t.getAttribute("datetime"));
+    if (isNaN(d.getTime())) return;
+    try {
+      var day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      var hour = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      t.title = t.textContent;
+      t.textContent = day + ", " + hour;
+    } catch (e) { /* keep the UTC text */ }
+  });
+
   // Small menus built on <details data-pop> close like a menu: Escape, or a press outside.
   doc.addEventListener("click", function (e) {
     each(doc.querySelectorAll("details[data-pop][open]"), function (d) {
