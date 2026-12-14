@@ -29,7 +29,8 @@ refused; that is expected, not a fault.
 3. For bugs in Sigil that you can find in the code: find the cause, fix it in the smallest
    reasonable change, add or extend a test that fails without the fix, and run
    `cargo test --offline --manifest-path rust/Cargo.toml -p deadlock-core -p dah-desktop` (the only
-   test command you need; it is slow on first run). Follow the repository's rules: the app's existing look, no em
+   test command you need; a cold build takes well over ten minutes, so run it in the foreground
+   with the longest timeout your shell tool allows and run it again if it is cut off). Follow the repository's rules: the app's existing look, no em
    dashes, product words from `CONTEXT.md`.
 4. Commit each fix on the current branch with explicit paths (`git add <paths>`, never `-A`), a
    conventional subject that names the support code, for example

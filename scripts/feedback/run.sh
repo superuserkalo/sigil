@@ -75,9 +75,12 @@ BASE_SHA="$(git -C "$CLONE" rev-parse HEAD)"
 
 SETTINGS="$BASE/work/$RUN.settings.json"
 GITDIR="$(cd "$REPO" && cd "$(git rev-parse --git-common-dir)" && pwd)"
-python3 - "$CLONE" "$TARGET" "$INBOX" "$REPO" "$GITDIR" > "$SETTINGS" <<'PY'
+# Tests write temporary files and sockets. The system temp folder is outside the sandbox, so the
+# agent gets its own (a short path: a Unix socket's path may be at most about 100 characters).
+TMP="$BASE/t"; rm -rf "$TMP"; mkdir -p "$TMP"
+python3 - "$CLONE" "$TARGET" "$INBOX" "$REPO" "$GITDIR" "$TMP" > "$SETTINGS" <<'PY'
 import json, os, sys
-clone, target, inbox, repo, gitdir = sys.argv[1:6]
+clone, target, inbox, repo, gitdir, tmp = sys.argv[1:7]
 home = os.path.expanduser("~")
 secrets = [".config", ".ssh", ".cli-proxy-api", ".aws", ".claude", ".claude.json", ".wrangler", ".npmrc", ".netrc",
            ".gnupg", ".docker", ".kube", ".zsh_history", ".bash_history", "Library/Keychains",
@@ -98,10 +101,10 @@ print(json.dumps({
         # No outside host at all. Tests may open a port on this machine only (some start a local server).
         "network": {"allowedDomains": [], "allowLocalBinding": True},
         "filesystem": {
-            "allowWrite": [clone, target, inbox],
+            "allowWrite": [clone, target, inbox, tmp],
             # What the tools need to read and nothing else under the home folder: the main
             # repository's objects (the clone shares them) and the Rust toolchain. All read-only: none of them is in allowWrite.
-            "allowRead": [clone, target, inbox, gitdir,
+            "allowRead": [clone, target, inbox, tmp, gitdir,
                           os.path.join(home, ".cargo"), os.path.join(home, ".rustup")],
             "denyRead": [os.path.join(home, s) for s in secrets],
         },
@@ -116,7 +119,7 @@ LOG="$BASE/inbox/$RUN/agent.json"
 mkdir -p "$BASE/xdg"
 export GIT_AUTHOR_NAME="$(git -C "$REPO" config user.name)" GIT_AUTHOR_EMAIL="$(git -C "$REPO" config user.email)"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-( cd "$CLONE" && XDG_CONFIG_HOME="$BASE/xdg" GIT_CONFIG_GLOBAL=/dev/null CARGO_TARGET_DIR="$TARGET" CARGO_NET_OFFLINE=true CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 \
+( cd "$CLONE" && TMPDIR="$TMP" XDG_CONFIG_HOME="$BASE/xdg" GIT_CONFIG_GLOBAL=/dev/null CARGO_TARGET_DIR="$TARGET" CARGO_NET_OFFLINE=true CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 \
   nice -n 10 claude -p "$(cat "$PROMPT")
 
 Inbox folder: $INBOX" \
