@@ -3537,6 +3537,10 @@ pub fn apply_launch(state: &mut State, result: Result<crate::screens::launch::Re
             state.launch.error = None;
             crate::screens::settings::product::crash_suspect(state);
             tell_crash(state);
+            // A crash from the game a launch is still waiting for ends that wait.
+            if let Some(at) = state.launch.read.as_ref().and_then(|read| read.crash.as_ref()).map(|crash| crash.at_secs) {
+                crate::screens::launch_progress::crash_found(state, at);
+            }
             if stashed {
                 state.status =
                     "A vanilla stash is pending. Restore it before editing addons.".to_string();

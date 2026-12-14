@@ -157,9 +157,8 @@ pub fn plan(vanilla: bool, stashed: bool, page: bool, repair: bool) -> Vec<Step>
 /// (`launch_extras::ask_first`); the answer starts it through [`begin_checked`].
 pub fn begin(st: &mut State, vanilla: bool, page: bool) {
     // A second launch while one runs would set mods aside under a starting game: the buttons
-    // are off then, and a press that still gets here (a shortcut, a dialog) says why.
-    if let Some((title, detail)) = busy(st) {
-        crate::notify::push(st, crate::notify::Notice::warning(tr(title)).detail(tr(detail)));
+    // are dimmed then, and a press that still gets here (the dimmed button, a dialog) says why.
+    if refuse(st) {
         return;
     }
     // Every launch passes the gate first: a gameinfo.gi that would crash the game stops here.
@@ -180,8 +179,7 @@ pub fn begin(st: &mut State, vanilla: bool, page: bool) {
 
 /// Continue a launch after the crash modal answered (Turn off & launch, or Launch anyway).
 pub fn begin_after_crash(st: &mut State, vanilla: bool, page: bool) {
-    if let Some((title, detail)) = busy(st) {
-        crate::notify::push(st, crate::notify::Notice::warning(tr(title)).detail(tr(detail)));
+    if refuse(st) {
         return;
     }
     if crate::screens::launch_gate::blocked(st, vanilla, page) {
@@ -196,20 +194,175 @@ pub fn begin_after_crash(st: &mut State, vanilla: bool, page: bool) {
     begin_checked(st, vanilla, page);
 }
 
+const STARTING: (&str, &str) = ("Deadlock is already starting", "Wait for it, or stop the launch first.");
+const RUNNING: (&str, &str) = ("Deadlock is already running", "Close the game first, then launch again.");
+
 /// Why a launch cannot start now, as a title and what to do: a launch is under way, or the
 /// game is already up. `None` when a launch may start.
 pub fn busy(st: &State) -> Option<(&'static str, &'static str)> {
     // A step still on its worker after a Cancel is still writing: the next launch waits for it.
     if st.launch.progress.is_some() || st.launch.step.is_running() {
-        Some(("Deadlock is already starting", "Wait for it, or stop the launch first."))
+        Some(STARTING)
     } else if crate::screens::launch_restore::running(st) {
         // Mods a vanilla launch set aside are moving back (`launch_restore`); a launch would
         // plan around a stash that is half gone.
         Some(("Putting your mods back", "Wait a moment, then try again."))
     } else if st.launch.monitor.running() {
-        Some(("Deadlock is already running", "Close the game first, then launch again."))
+        Some(RUNNING)
     } else {
         None
+    }
+}
+
+/// The guard every launch press passes. True when the press stops here; the toast says why
+/// and, when there is one, carries the way out: Stop the launch for a launch under way, Stop
+/// Deadlock for a running game.
+///
+/// The guard exists so a second launch never sets mods aside, rolls them or rewrites launch
+/// options under a game that is starting. It still refuses for as long as that can happen: a
+/// launch before Steam has the game, a launch Steam has whose game has not shown up, a game
+/// that is up. What it no longer does is keep refusing after the game that launch started is
+/// gone again: [`settle_wait`] looks once, on the press, instead of trusting the last tick of
+/// the process monitor, and ends a wait whose game came and went.
+fn refuse(st: &mut State) -> bool {
+    let alive = settle_wait(st);
+    let Some(reason) = busy(st).or(alive.then_some(RUNNING)) else {
+        return false;
+    };
+    let mut notice = crate::notify::Notice::warning(tr(reason.0)).detail(tr(reason.1));
+    if reason == STARTING
+        && st
+            .launch
+            .progress
+            .as_ref()
+            .is_some_and(|p| !p.closing && !p.stopping && p.cancel_error.is_none())
+    {
+        // The overlay's Cancel launch: before Steam has the game nothing starts; after, the game
+        // closes as soon as it is up.
+        notice = notice.action(tr("Stop the launch"), cancel);
+    } else if reason == RUNNING {
+        // The sidebar's Stop Deadlock, with its confirm.
+        notice = notice.action(tr("Stop Deadlock"), |st: &mut State| st.launch.dialog = Dialog::StopGame);
+    }
+    crate::notify::push(st, notice);
+    true
+}
+
+/// What one look at the system finds while a launch waits for the game.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Probe {
+    /// A Deadlock process is up now.
+    pub alive: bool,
+    /// The game wrote a crash dump after the wait began.
+    pub dumped: bool,
+}
+
+/// When the launch's wait for the game began, while it is only waiting: not on a step's
+/// worker, not closing the game for a Cancel, not showing a Cancel error.
+fn waiting_from(progress: &Progress) -> Option<Instant> {
+    (progress.steps.get(progress.at) == Some(&Step::Waiting)
+        && !progress.running
+        && !progress.stopping
+        && progress.cancel_error.is_none())
+    .then(|| progress.waiting_since.unwrap_or_else(Instant::now))
+}
+
+/// A launch press while a launch waits for the game: look now rather than trust the last
+/// monitor tick (two seconds old at most, and blind to a game that lived less than that).
+/// A game that came and went, or left a crash dump since the wait began, ends the wait so the
+/// press goes ahead; a game that is up ends it as [`wait`] would. True when a Deadlock process
+/// is up now, so the press is refused as "already running" even before the monitor says so.
+fn settle_wait(st: &mut State) -> bool {
+    let Some(since) = st.launch.progress.as_ref().and_then(waiting_from) else {
+        return false;
+    };
+    if st.launch.monitor.came_and_went(since) {
+        end_wait(st, false);
+        return false;
+    }
+    let found = probe(st, since);
+    if found.alive {
+        if st.launch.progress.as_ref().is_some_and(|p| p.closing) {
+            close_for_cancel(st);
+        } else {
+            st.launch.progress = None;
+        }
+        return true;
+    }
+    if found.dumped {
+        end_wait(st, true);
+        // The crash card and its suspect follow from the launch read.
+        if !st.demo && !rune::is_headless() {
+            crate::data::start_launch_read(st);
+        }
+    }
+    false
+}
+
+#[cfg(test)]
+thread_local! {
+    /// A test's stand-in for [`probe`]: what the process list and the dump folders say.
+    static FAKE_PROBE: std::cell::Cell<Probe> = const { std::cell::Cell::new(Probe { alive: false, dumped: false }) };
+}
+
+/// One process check and, when no game is up, one look for a crash dump written since `since`.
+/// Runs on the UI thread, but only on a launch press while a launch waits.
+#[cfg(not(test))]
+fn probe(st: &State, since: Instant) -> Probe {
+    if st.demo || rune::is_headless() {
+        return Probe::default();
+    }
+    let alive = deadlock_core::launch::read_game_process().running;
+    let dumped = !alive && {
+        let since = std::time::SystemTime::now()
+            .checked_sub(since.elapsed())
+            .unwrap_or(std::time::UNIX_EPOCH);
+        crate::screens::settings::watch::game_dumped_since(st, since)
+    };
+    Probe { alive, dumped }
+}
+
+#[cfg(test)]
+fn probe(_st: &State, _since: Instant) -> Probe {
+    FAKE_PROBE.get()
+}
+
+/// The game this launch handed to Steam started and is gone again, or crashed before the
+/// monitor saw it: the launch is over, and Launch works again at once. Says so, unless the
+/// crash check's own "Deadlock crashed" toast already does.
+fn end_wait(st: &mut State, dumped: bool) {
+    let Some(progress) = st.launch.progress.take() else { return };
+    if progress.closing {
+        // Cancel asked for exactly this.
+        crate::notify::push(
+            st,
+            crate::notify::Notice::info(tr("Launch cancelled")).detail(tr("Deadlock was closed.")),
+        );
+        return;
+    }
+    let crashed = tr("Deadlock crashed");
+    if st.notices.visible().any(|toast| toast.notice.title == crashed) {
+        return;
+    }
+    let title = if dumped { "Deadlock crashed while starting" } else { "Deadlock closed while starting" };
+    crate::notify::push(
+        st,
+        crate::notify::Notice::warning(tr(title)).detail(tr("The launch is over. You can launch again.")),
+    );
+}
+
+/// The launch read found a crash at `at_secs` (Unix seconds): a crash from after the wait began
+/// is this launch's game, so the wait ends (the read's own toast says it crashed).
+pub fn crash_found(st: &mut State, at_secs: i64) {
+    let Some(since) = st.launch.progress.as_ref().and_then(waiting_from) else {
+        return;
+    };
+    let began = std::time::SystemTime::now()
+        .checked_sub(since.elapsed())
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map_or(i64::MAX, |d| d.as_secs() as i64);
+    if at_secs >= began {
+        end_wait(st, true);
     }
 }
 
@@ -509,6 +662,12 @@ fn wait(st: &mut State, tx: &mut Tx, progress: &Progress) -> bool {
         return true;
     }
     let since = progress.waiting_since.unwrap_or_else(Instant::now);
+    // The game started and is already gone (it crashed or closed between two frames): the
+    // launch is over now, not after the three minutes below.
+    if st.launch.monitor.came_and_went(since) {
+        end_wait(st, false);
+        return true;
+    }
     if since.elapsed() >= WAIT_FOR_GAME {
         st.launch.progress = None;
         if !progress.closing {
@@ -837,6 +996,103 @@ mod tests {
         assert!(busy(&st).is_none());
         assert_eq!(calls.lock().unwrap().len(), 2, "nothing ran after the cancel");
         FAKE_WORK.with_borrow_mut(|fake| *fake = None);
+    }
+
+    /// SGL-DQYH-4S8Z: a launch handed to Steam, its overlay hidden, waiting for the game.
+    fn waiting() -> State {
+        let mut st = State::default();
+        st.demo = true;
+        stage_waiting(&mut st, false);
+        st
+    }
+
+    fn toast<'a>(st: &'a State, title: &str) -> Option<&'a crate::notify::Toast<State>> {
+        st.notices.visible().find(|toast| toast.notice.title == title)
+    }
+
+    fn with_probe<T>(probe: Probe, run: impl FnOnce() -> T) -> T {
+        FAKE_PROBE.set(probe);
+        let out = run();
+        FAKE_PROBE.set(Probe::default());
+        out
+    }
+
+    #[test]
+    fn a_crash_during_the_wait_ends_the_launch() {
+        let mut st = waiting();
+        let mut tx = Tx::default();
+        // The game came up and crashed between two frames; the crash check said so.
+        st.launch.monitor.fake(true);
+        st.launch.monitor.fake(false);
+        crate::notify::push(&mut st, crate::notify::Notice::warning("Deadlock crashed"));
+        poll(&mut st, &mut tx);
+        assert!(st.launch.progress.is_none(), "the wait ends at once, not after {WAIT_FOR_GAME:?}");
+        assert!(busy(&st).is_none(), "Launch works again");
+        assert_eq!(st.notices.visible().count(), 1, "the crash toast says it; nothing on top");
+
+        // A crash the launch read found, from after the wait began, ends it too.
+        let mut st = waiting();
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() as i64;
+        crash_found(&mut st, now - 3600);
+        assert!(st.launch.progress.is_some(), "an older crash is not this launch's");
+        crash_found(&mut st, now + 1);
+        assert!(st.launch.progress.is_none());
+    }
+
+    #[test]
+    fn an_exit_during_the_wait_ends_the_launch() {
+        let mut st = waiting();
+        let mut tx = Tx::default();
+        st.launch.monitor.fake(true);
+        st.launch.monitor.fake(false);
+        poll(&mut st, &mut tx);
+        assert!(st.launch.progress.is_none());
+        assert!(busy(&st).is_none());
+        assert!(toast(&st, "Deadlock closed while starting").is_some(), "the end is said honestly");
+    }
+
+    #[test]
+    fn a_press_after_the_game_is_gone_launches() {
+        // The monitor saw the game come and go, and no frame has polled since.
+        let mut st = waiting();
+        st.launch.monitor.fake(true);
+        st.launch.monitor.fake(false);
+        begin(&mut st, false, false);
+        let progress = st.launch.progress.as_ref().expect("the press starts a new launch");
+        assert!(progress.at == 0 && !progress.hidden, "{progress:?}");
+        assert!(toast(&st, "Deadlock is already starting").is_none());
+
+        // The game crashed before the monitor ever saw it: the press finds the dump.
+        let mut st = waiting();
+        with_probe(Probe { alive: false, dumped: true }, || begin(&mut st, false, false));
+        assert!(st.launch.progress.as_ref().is_some_and(|p| p.at == 0 && !p.hidden));
+        assert!(toast(&st, "Deadlock crashed while starting").is_some());
+        assert!(toast(&st, "Deadlock is already starting").is_none());
+    }
+
+    #[test]
+    fn a_press_while_the_game_starts_is_refused_with_the_way_out() {
+        // Steam has the launch and no game is up yet: refused, with Stop the launch on the toast.
+        let mut st = waiting();
+        begin(&mut st, true, false);
+        let progress = st.launch.progress.clone().expect("the running launch is kept");
+        assert!(!progress.vanilla && progress.steps.last() == Some(&Step::Waiting));
+        let id = toast(&st, "Deadlock is already starting").expect("refused").id;
+        assert_eq!(st.notices.get(id).and_then(|t| t.notice.action_label()), Some("Stop the launch"));
+        let stop = st.notices.take_action(id).expect("the action");
+        stop(&mut st);
+        assert!(st.launch.progress.as_ref().is_some_and(|p| p.closing), "the game closes as soon as it is up");
+
+        // A game process is up although the monitor has not said so yet: refused as running,
+        // with Stop Deadlock, and the wait is over.
+        let mut st = waiting();
+        with_probe(Probe { alive: true, dumped: false }, || begin(&mut st, true, false));
+        assert!(st.launch.progress.is_none(), "the game is up: the wait is over");
+        let id = toast(&st, "Deadlock is already running").expect("refused").id;
+        assert_eq!(st.notices.get(id).and_then(|t| t.notice.action_label()), Some("Stop Deadlock"));
+        let stop = st.notices.take_action(id).expect("the action");
+        stop(&mut st);
+        assert!(st.launch.dialog == Dialog::StopGame, "the sidebar's Stop Deadlock confirm");
     }
 
     #[test]

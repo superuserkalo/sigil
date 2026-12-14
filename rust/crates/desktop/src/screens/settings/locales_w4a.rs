@@ -9,6 +9,10 @@ pub const DE: &[(&str, &str)] = &[
     ("Wait for it, or stop the launch first.", "Warte darauf oder brich den Start zuerst ab."),
     ("Deadlock is already running", "Deadlock läuft bereits"),
     ("Close the game first, then launch again.", "Schließe zuerst das Spiel und starte dann neu."),
+    ("Stop the launch", "Start abbrechen"),
+    ("Deadlock crashed while starting", "Deadlock ist beim Starten abgestürzt"),
+    ("Deadlock closed while starting", "Deadlock wurde beim Starten geschlossen"),
+    ("The launch is over. You can launch again.", "Der Start ist vorbei. Du kannst wieder starten."),
     ("Deadlock is using the mod files", "Deadlock nutzt gerade die Mod-Dateien"),
     ("Close the game, then launch vanilla again.", "Schließe das Spiel und starte dann erneut ohne Mods."),
     // Send feedback (issue #5)

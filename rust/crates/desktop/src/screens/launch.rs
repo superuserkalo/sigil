@@ -10,7 +10,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use deadlock_core::impact::{Change, Suspect};
 use deadlock_core::launch::GameProcess;
@@ -140,6 +140,9 @@ pub struct Monitor {
     started: bool,
     /// Set once the thread has read the process list, so "not running" is an answer.
     checked: Arc<AtomicBool>,
+    /// When the thread last saw Deadlock. Kept by the thread itself, so a game that came and went
+    /// between two frames still counts as seen (`launch_progress` ends its wait on it).
+    seen: Arc<Mutex<Option<Instant>>>,
 }
 
 impl Default for Monitor {
@@ -149,6 +152,7 @@ impl Default for Monitor {
             stop: None,
             started: false,
             checked: Arc::new(AtomicBool::new(false)),
+            seen: Arc::new(Mutex::new(None)),
         }
     }
 }
@@ -163,6 +167,7 @@ impl Monitor {
         self.started = true;
         let shared = Arc::clone(&self.shared);
         let checked = Arc::clone(&self.checked);
+        let seen = Arc::clone(&self.seen);
         let stop = Arc::new(AtomicBool::new(false));
         self.stop = Some(Arc::clone(&stop));
         let wake: Option<Arc<dyn Fn() + Send + Sync>> = wake.map(|wake| {
@@ -177,6 +182,7 @@ impl Monitor {
                         return;
                     }
                     let now = deadlock_core::launch::read_game_process();
+                    let running = now.running;
                     let changed = shared
                         .lock()
                         .map(|mut slot| {
@@ -185,6 +191,11 @@ impl Monitor {
                             changed
                         })
                         .unwrap_or(false);
+                    // After the answer above, never before: `came_and_went` reads this first, so
+                    // a sighting it finds always has its "running" already in place.
+                    if running && let Ok(mut slot) = seen.lock() {
+                        *slot = Some(Instant::now());
+                    }
                     let first = !checked.swap(true, Ordering::SeqCst);
                     if (changed || first) && let Some(wake) = &wake {
                         wake();
@@ -218,6 +229,36 @@ impl Monitor {
     /// True once the thread has read the process list at least once.
     pub fn has_checked(&self) -> bool {
         self.checked.load(Ordering::SeqCst)
+    }
+
+    /// True when the thread saw Deadlock at `since` or later, running now or not.
+    pub fn seen_since(&self, since: Instant) -> bool {
+        self.seen
+            .lock()
+            .ok()
+            .and_then(|seen| *seen)
+            .is_some_and(|seen| seen >= since)
+    }
+
+    /// The game was seen at `since` or later and is not running now: it started and is gone
+    /// again (a crash, or a close) even if no frame drew while it ran. The sighting is read
+    /// before the answer, the reverse of the order the thread writes them, so a game that just
+    /// appeared never reads as gone.
+    pub fn came_and_went(&self, since: Instant) -> bool {
+        self.seen_since(since) && !self.running()
+    }
+
+    /// A test's stand-in for the thread: the process list now reads `running`.
+    #[cfg(test)]
+    pub fn fake(&self, running: bool) {
+        if let Ok(mut slot) = self.shared.lock() {
+            slot.running = running;
+            slot.pids = if running { vec![4242] } else { Vec::new() };
+        }
+        if running && let Ok(mut seen) = self.seen.lock() {
+            *seen = Some(Instant::now());
+        }
+        self.checked.store(true, Ordering::SeqCst);
     }
 }
 

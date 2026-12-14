@@ -176,6 +176,19 @@ fn dumps_now(st: &State) -> std::collections::BTreeSet<PathBuf> {
     game_session::dump_snapshot(&game_session::list_dumps(&folders))
 }
 
+/// True when the game wrote a crash dump at `since` or later that was not on disk when the
+/// session began: the game a launch handed to Steam crashed, even when the process check never
+/// saw it run (`launch_progress` asks on a launch press while it still waits for the game).
+pub fn game_dumped_since(st: &State, since: SystemTime) -> bool {
+    let folders = game_session::dump_folders(st.game_root.as_deref(), &steam_roots(st));
+    let before = st.settings.extra.watch.dumps_before.as_ref();
+    game_session::list_dumps(&folders).iter().any(|dump| {
+        game_session::is_game_dump(&dump.path)
+            && before.is_none_or(|before| !before.contains(&dump.path))
+            && dump.written().is_some_and(|written| written >= since)
+    })
+}
+
 /// The player pressed Stop in Sigil: the session that ends next is not a crash. A stop that
 /// failed takes it back (`stop_failed`).
 pub fn stop_asked(st: &mut State) {
