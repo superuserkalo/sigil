@@ -117,11 +117,23 @@ pub fn region_for_country(country: Option<&str>) -> Option<&'static str> {
     }
 }
 
-/// Parse one leaderboard response body into rows ordered by place.
+/// Parse one leaderboard response body into rows ordered by place. The API
+/// answers with `{"entries": [...]}`; a bare list of rows is read too.
 pub(crate) fn parse_entries(json: &str) -> Result<Vec<LeaderboardEntry>> {
-    let rows: Vec<RawEntry> = serde_json::from_str(json)
+    let body: RawBoardBody = serde_json::from_str(json)
         .map_err(|error| Error::msg(format!("The leaderboard did not parse: {error}")))?;
+    let rows = match body {
+        RawBoardBody::Rows(rows) => rows,
+        RawBoardBody::Board { entries } => entries,
+    };
     Ok(entries_from_rows(rows))
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum RawBoardBody {
+    Rows(Vec<RawEntry>),
+    Board { entries: Vec<RawEntry> },
 }
 
 fn entries_from_rows(rows: Vec<RawEntry>) -> Vec<LeaderboardEntry> {
@@ -296,5 +308,20 @@ mod tests {
         assert_eq!(entries[0].rank, Some(1));
         assert_eq!(entries[1].possible_account_ids, vec![138006262]);
         assert!(parse_entries("{}").is_err());
+    }
+
+    #[test]
+    fn the_api_board_object_parses() {
+        // SGL-DUP2-ACLY: the live endpoint wraps the rows in an `entries` object.
+        let body = r#"{"entries": [
+            {"rank": 2, "account_name": "Second", "possible_account_ids": [5], "top_hero_ids": [1],
+             "badge_level": 116, "ranked_rank": 11, "ranked_subrank": 6},
+            {"rank": 1, "account_name": "First", "possible_account_ids": [4]}
+        ]}"#;
+        let entries = parse_entries(body).expect("entries");
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].account_name.as_deref(), Some("First"));
+        assert_eq!(entries[1].possible_account_ids, vec![5]);
+        assert!(parse_entries(r#"{"error": "nope"}"#).is_err());
     }
 }
