@@ -122,24 +122,44 @@
     return Math.tan(rad(fov) / 2) / Math.tan(rad(base) / 2) - 1;
   }
 
+  // The value the game uses for a number setting: it clamps a convar to its range on every set,
+  // gameinfo.gi included. `min` or `max` null is no bound. { value, capped } (capped: the value
+  // asked for lies outside the range); a text that is not a number comes back as it is.
+  function clamp(value, min, max) {
+    var text = String(value == null ? "" : value).trim().replace(/^"|"$/g, "");
+    var n = Number(text);
+    if (text === "" || isNaN(n)) return { value: text, capped: false };
+    var out = n;
+    if (min != null && out < min) out = min;
+    if (max != null && out > max) out = max;
+    return { value: out === n ? text : String(out), capped: out !== n };
+  }
+
   // The field of view a build ends up with, from the three places that can set it: the visitor's
   // autoexec.cfg (`set`), the config's gameinfo.gi (`fromConfig(key)`, null when it does not set
   // the key) and the game's default (`dflt(key)`). With the camera unlocked the override is used.
-  // { stock, fov, key, from: "autoexec" | "gameinfo" | "default", unlocked }
-  function buildFov(set, fromConfig, dflt) {
+  // `range(key)` gives Valve's [min, max]; the value is clamped to it as the game does.
+  // { stock, fov, asked, capped, key, from: "autoexec" | "gameinfo" | "default", unlocked }
+  function buildFov(set, fromConfig, dflt, range) {
     var pick = function (key) {
       if (Object.prototype.hasOwnProperty.call(set, key) && set[key] !== "") return [set[key], "autoexec"];
       var c = fromConfig(key);
       if (c != null && c !== "") return [c, "gameinfo"];
       return [dflt(key), "default"];
     };
+    var bounded = function (key, v) {
+      var r = (range && range(key)) || [null, null];
+      return clamp(v, r[0], r[1]);
+    };
     var unlocked = isTrue(pick("citadel_camera_overrides_enabled")[0]);
     var key = unlocked ? "citadel_camera_override_fov" : "citadel_camera_hero_fov";
     var v = pick(key);
-    var stock = Number(dflt("citadel_camera_hero_fov"));
-    var fov = Number(String(v[0]).replace(/^"|"$/g, ""));
-    if (!(fov > 0 && fov < 180)) { fov = stock; v[1] = "default"; }
-    return { stock: stock, fov: fov, key: key, from: v[1], unlocked: unlocked };
+    var stock = Number(bounded("citadel_camera_hero_fov", dflt("citadel_camera_hero_fov")).value);
+    var asked = Number(String(v[0]).trim().replace(/^"|"$/g, ""));
+    var c = bounded(key, v[0]);
+    var fov = Number(c.value);
+    if (!(fov > 0 && fov < 180)) return { stock: stock, fov: stock, asked: stock, capped: false, key: key, from: "default", unlocked: unlocked };
+    return { stock: stock, fov: fov, asked: asked, capped: c.capped, key: key, from: v[1], unlocked: unlocked };
   }
 
   // A screenshot taken at `shotFov`, shown as the wider of the two views, with the narrower one
@@ -238,6 +258,7 @@
     historyUrl: historyUrl,
     newest: newest,
     widthGain: widthGain,
+    clamp: clamp,
     buildFov: buildFov,
     shotView: shotView,
     coneSvg: coneSvg,

@@ -169,7 +169,7 @@ const dflt = (k) => facts[k];
 const none = () => null;
 
 check("build fov: the game's default when nothing sets it", () => {
-  assert.deepStrictEqual(plainCopy(SC.buildFov({}, none, dflt)), { stock: 90, fov: 90, key: "citadel_camera_hero_fov", from: "default", unlocked: false });
+  assert.deepStrictEqual(plainCopy(SC.buildFov({}, none, dflt)), { stock: 90, fov: 90, asked: 90, capped: false, key: "citadel_camera_hero_fov", from: "default", unlocked: false });
 });
 
 check("build fov: the config's gameinfo.gi value, then the visitor's autoexec.cfg value", () => {
@@ -196,12 +196,60 @@ check("build fov: a value that is not a number falls back to stock", () => {
   assert.strictEqual(SC.buildFov({ citadel_camera_hero_fov: "wide" }, none, dflt).fov, 90);
 });
 
-check("build fov matches the builder's own default config (Deadlock Max FPS sets 100)", () => {
+// Valve's ranges, as the page reads them (site/data/configs/convars.json: [default, min, max, ...]).
+const convars = JSON.parse(fs.readFileSync(path.join(site, "data", "configs", "convars.json"), "utf8")).convars;
+const valveRange = (k) => (convars[k] ? [convars[k][1], convars[k][2]] : [null, null]);
+const valveDefault = (k) => (convars[k] ? convars[k][0] : "");
+
+check("clamp: the value the game uses, inside the convar's range", () => {
+  assert.deepStrictEqual(plainCopy(SC.clamp("100", 75, 90)), { value: "90", capped: true });
+  assert.deepStrictEqual(plainCopy(SC.clamp("60", 75, 90)), { value: "75", capped: true });
+  assert.deepStrictEqual(plainCopy(SC.clamp("85", 75, 90)), { value: "85", capped: false });
+  assert.deepStrictEqual(plainCopy(SC.clamp('"90"', 75, 90)), { value: "90", capped: false });
+  assert.deepStrictEqual(plainCopy(SC.clamp("200", 50, 150)), { value: "150", capped: true });
+  assert.deepStrictEqual(plainCopy(SC.clamp("5000", null, null)), { value: "5000", capped: false });
+  assert.deepStrictEqual(plainCopy(SC.clamp("-1", 0, null)), { value: "0", capped: true });
+  assert.deepStrictEqual(plainCopy(SC.clamp("true", 0, 1)), { value: "true", capped: false }, "text is left as it is");
+});
+
+check("Valve's ranges for the field of view settings are the ones the clamp relies on", () => {
+  assert.deepStrictEqual(valveRange("citadel_camera_hero_fov"), [75, 90]);
+  assert.deepStrictEqual(valveRange("citadel_camera_override_fov"), [50, 150]);
+});
+
+check("build fov: a config's 100 for the base field of view takes effect as 90", () => {
   const c = perf.configs.find((x) => x.id === perf.defaultId);
   const opt = c.optIns.find((o) => o.key === "citadel_camera_hero_fov");
   assert.ok(opt && opt.on, "the default config sets the field of view, switched on");
-  const st = SC.buildFov({}, (k) => (k === opt.key ? opt.value : null), dflt);
-  assert.strictEqual(st.fov, Number(opt.value));
+  assert.ok(Number(opt.value) > 90, "it asks for more than the range allows");
+  const st = SC.buildFov({}, (k) => (k === opt.key ? opt.value : null), valveDefault, valveRange);
+  assert.strictEqual(st.fov, 90);
+  assert.strictEqual(st.asked, Number(opt.value));
+  assert.strictEqual(st.capped, true);
+  assert.strictEqual(st.from, "gameinfo");
+  assert.strictEqual(Math.round(SC.widthGain(st.stock, st.fov) * 100), 0, "no wider than stock");
+});
+
+check("build fov: every config's base field of view is clamped to 75..90", () => {
+  perf.configs.forEach((c) => {
+    const values = Object.fromEntries(c.convars.concat(c.optIns.filter((o) => o.on).map((o) => [o.key, o.value])));
+    const st = SC.buildFov({}, (k) => (k in values ? values[k] : null), valveDefault, valveRange);
+    assert.ok(st.fov >= 75 && st.fov <= 90, c.id + " " + st.fov);
+  });
+});
+
+check("build fov: the unlocked camera is clamped to 50..150, and only it goes past 90", () => {
+  let st = SC.buildFov({ citadel_camera_overrides_enabled: "true", citadel_camera_override_fov: "200" }, none, valveDefault, valveRange);
+  assert.strictEqual(st.fov, 150);
+  assert.ok(st.capped);
+  assert.strictEqual(st.from, "autoexec");
+  st = SC.buildFov({ citadel_camera_overrides_enabled: "true", citadel_camera_override_fov: "20" }, none, valveDefault, valveRange);
+  assert.strictEqual(st.fov, 50);
+  st = SC.buildFov({ citadel_camera_overrides_enabled: "true", citadel_camera_override_fov: "120" }, none, valveDefault, valveRange);
+  assert.strictEqual(st.fov, 120);
+  assert.strictEqual(st.capped, false);
+  st = SC.buildFov({ citadel_camera_hero_fov: "120" }, none, valveDefault, valveRange);
+  assert.strictEqual(st.fov, 90, "the base field of view never passes 90");
 });
 
 check("screenshot frames: the wider view fills the box, the narrower is framed in it", () => {

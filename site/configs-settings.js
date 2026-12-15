@@ -98,10 +98,18 @@
   // What the build's gameinfo.gi sets, read once per draw.
   var cfgNow = Object.create(null);
 
+  // Valve's range for a convar, [min, max] (null is no bound).
+  function range(key) { var f = B.fact(key); return f ? [f.min, f.max] : [null, null]; }
+  // The value the game uses: it clamps every set to the range, gameinfo.gi included.
+  function inGame(key, value) {
+    var r = range(key);
+    return SC ? SC.clamp(value, r[0], r[1]) : { value: String(value), capped: false };
+  }
+
   // ---------------------------------------------------------------- the field of view picture
 
   function fovState() {
-    return SC.buildFov(B.S.set, function (k) { return k in cfgNow ? cfgNow[k] : null; }, dflt);
+    return SC.buildFov(B.S.set, function (k) { return k in cfgNow ? cfgNow[k] : null; }, dflt, range);
   }
 
   // The stock view against the build's, from the same tan(fov / 2) maths either way: a view cone
@@ -124,9 +132,11 @@
       pct === 0 ? "About as wide as stock " + st.stock + "." :
       Math.abs(pct) + "% " + (pct > 0 ? "wider" : "narrower") + " than stock " + st.stock + " at any distance.";
     var from = st.from === "autoexec" ? "your autoexec.cfg" : st.from === "gameinfo" ? "the config's gameinfo.gi" : "the game's default";
+    var capped = st.capped ? (st.from === "gameinfo" ? "The config sets " : "This build sets ") + st.asked + ". The game caps this at " + st.fov + "." : "";
     return '<p class="fov__num">' + h(st.fov) + '<span class="fov__deg">&deg;</span></p>' +
       '<p class="fov__gain">' + h(line) + "</p>" +
       '<p class="fov__src"><code>' + h(st.key) + " " + h(st.fov) + "</code> from " + h(from) + "</p>" +
+      (capped ? '<p class="cb-compat">' + h(capped) + "</p>" : "") +
       '<p class="fov__legend" aria-hidden="true"><span class="fov__sw fov__sw--stock"></span>Stock ' + h(st.stock) + '<span class="fov__sw fov__sw--yours"></span>Yours ' + h(st.fov) + "</p>";
   }
 
@@ -163,9 +173,13 @@
       lines.push(["compat", "Not used while the camera is unlocked: the unlocked field of view is."]);
     }
     if (key in cfgNow) {
-      var cv = cfgNow[key];
-      if (has(key) && !sameValue(B.S.set[key], cv)) lines.push(["compat", "The config sets " + cv + " in gameinfo.gi too. Keep one of the two."]);
-      else if (!has(key)) lines.push(["note", "The config sets " + cv + " in gameinfo.gi."]);
+      var cv = inGame(key, cfgNow[key]);
+      var clash = has(key) && !sameValue(B.S.set[key], cv.value);
+      // A value outside Valve's range is clamped by the game: say what it really uses.
+      // (The field of view picture above already says it for the setting it shows.)
+      if (cv.capped && !(SC && fovState().key === key)) lines.push(["compat", "The config sets " + String(cfgNow[key]).replace(/^"|"$/g, "") + ". The game caps this at " + cv.value + "."]);
+      if (clash) lines.push(["compat", cv.capped ? "Your autoexec.cfg sets it too. Keep one of the two." : "The config sets " + cv.value + " in gameinfo.gi too. Keep one of the two."]);
+      else if (!has(key) && !cv.capped) lines.push(["note", "The config sets " + cv.value + " in gameinfo.gi."]);
     }
     if (key === "citadel_hud_visible" && has(key) && !isTrue(B.S.set[key])) lines.push(["compat", "Hides the whole HUD, these settings included."]);
     return lines.map(function (l) { return '<p class="cb-set__more ' + (l[0] === "compat" ? "cb-compat" : "cb-note") + '">' + h(l[1]) + "</p>"; }).join("");
@@ -176,7 +190,7 @@
     var same = value === def || (value !== "" && def !== "" && !isNaN(Number(value)) && Number(value) === Number(def)) ||
       (/^(true|false|0|1)$/i.test(value) && /^(true|false|0|1)$/i.test(def) && isTrue(value) === isTrue(def));
     // The game's default is still written when the config's gameinfo.gi sets something else.
-    if (same && key in cfgNow && !sameValue(value, cfgNow[key])) same = false;
+    if (same && key in cfgNow && !sameValue(value, inGame(key, cfgNow[key]).value)) same = false;
     if (same || value === "") delete B.S.set[key];
     else B.S.set[key] = value;
   }

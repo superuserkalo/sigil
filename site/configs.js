@@ -1401,8 +1401,15 @@
       var m = /^(\S+) (\S+)$/.exec(l);
       if (m) set[m[1]] = m[2];
     });
-    var fov = isTrue(set.citadel_camera_overrides_enabled) && set.citadel_camera_override_fov ? set.citadel_camera_override_fov : set.citadel_camera_hero_fov;
-    if (fov != null) { parts.push("FOV " + fov); settings--; }
+    var fovKey = isTrue(set.citadel_camera_overrides_enabled) && set.citadel_camera_override_fov ? "citadel_camera_override_fov" : "citadel_camera_hero_fov";
+    var fov = set[fovKey];
+    if (fov != null) {
+      // The value the game uses: it clamps the setting to Valve's range.
+      var f = fact(fovKey);
+      if (SC && f) fov = SC.clamp(fov, f.min, f.max).value;
+      parts.push("FOV " + fov);
+      settings--;
+    }
     if (settings > 0) parts.push(plural(settings, "setting"));
     if (binds) parts.push(plural(binds, "bind"));
     return parts;
