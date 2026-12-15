@@ -647,7 +647,7 @@ A free Deadlock config generator in your browser: start from a community FPS con
 
 1. Pick a community FPS config by how much of the game's look it trades, and change any setting it writes.
 2. Add a crosshair, binds, field of view and HUD settings. Each step is optional.
-3. Choose your own `gameinfo.gi`. The page patches it in your browser and gives the original back as a backup.
+3. Choose your own `gameinfo.gi`. The page patches it in your browser and gives the original back as a backup, with every file of the build in one zip.
 
 ## Where the files go
 
@@ -689,18 +689,18 @@ OptimizationLock (Sqooky, Eskay, Piggy, boot, kaizuchanerus) and OptiLock (dacoo
 
 ## Configs on the page
 
-- [Piggy's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Piggy's%20config/gameinfo.gi) by Piggy: Light, GPL-3.0. Keeps draw distance, model detail, textures and colour.
-- [Eskay's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Eskay's%20config/gameinfo.gi) by Eskay: Balanced, GPL-3.0. Lowers model detail and textures. Keeps draw distance and colour.
-- [OptiLock FPS](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20FPS%20Config%20(Recommended)/gameinfo.gi) by dacooder: Balanced, GPL-3.0. Lowers draw distance, model detail and textures. Keeps colour.
-- [Sqooky's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky's%20.gi/gameinfo.gi) by Sqooky: Max FPS, GPL-3.0. Cuts draw distance. Lowers model detail and textures. Keeps colour.
-- [boot's Max FPS](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/boot's%20maxium%20fps%20config/gameinfo.gi) by boot: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour.
-- [Sqooky's Max FPS](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/maximumfps%20or%20minimum%20spec%20config%20and%20resources%20here/gameinfo.gi) by Sqooky: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour.
-- [kaizuchanerus Minimum Spec](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/kaizuchanerus%20minimum%20spec/gameinfo.gi) by kaizuchanerus: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour.
-- [kaizuchanerus Extreme Low](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/kaizuchanerus%20minimum%20spec/gameinfo-EXTREME-LOW.gi) by kaizuchanerus: Potato, GPL-3.0. Cuts draw distance, model detail and colour. Lowers textures.
-- [OptiLock Community](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Community%20Config/gameinfo.gi) by OptiLock community: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures.
-- [OptiLock Potato](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Potato%20Config/gameinfo.gi) by dacooder: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures.
-- [OptiLock Ultra Potato](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Ultra%20Potato%20Config/gameinfo.gi) by dacooder: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures.
-- [Deadlock Max FPS (gun fix)](https://github.com/superuserkalo/deadlock-max-fps/blob/369985d2292034e1db2baee8e8a801ea7b18ce9a/gameinfo.gi) by superuserkalo: Potato, No licence stated. Cuts draw distance, model detail and colour. Lowers textures.
+- [Piggy's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Piggy's%20config/gameinfo.gi) by Piggy: Light, GPL-3.0. Keeps draw distance, model detail, textures and colour. Updated 5 Oct 2026.
+- [Eskay's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Eskay's%20config/gameinfo.gi) by Eskay: Balanced, GPL-3.0. Lowers model detail and textures. Keeps draw distance and colour. Updated 30 Nov 2026.
+- [OptiLock FPS](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20FPS%20Config%20(Recommended)/gameinfo.gi) by dacooder: Balanced, GPL-3.0. Lowers draw distance, model detail and textures. Keeps colour. Updated 1 Nov 2026.
+- [Sqooky's config](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky's%20.gi/gameinfo.gi) by Sqooky: Max FPS, GPL-3.0. Cuts draw distance. Lowers model detail and textures. Keeps colour. Updated 30 Nov 2026.
+- [boot's Max FPS](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/boot's%20maxium%20fps%20config/gameinfo.gi) by boot: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour. Updated 4 Sep 2026.
+- [Sqooky's Max FPS](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/maximumfps%20or%20minimum%20spec%20config%20and%20resources%20here/gameinfo.gi) by Sqooky: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour. Updated 30 Nov 2026.
+- [kaizuchanerus Minimum Spec](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/kaizuchanerus%20minimum%20spec/gameinfo.gi) by kaizuchanerus: Potato, GPL-3.0. Cuts draw distance and model detail. Lowers textures. Keeps colour. Updated 21 Nov 2026.
+- [kaizuchanerus Extreme Low](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/kaizuchanerus%20minimum%20spec/gameinfo-EXTREME-LOW.gi) by kaizuchanerus: Potato, GPL-3.0. Cuts draw distance, model detail and colour. Lowers textures. Updated 21 Nov 2026.
+- [OptiLock Community](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Community%20Config/gameinfo.gi) by OptiLock community: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures. Updated 1 Nov 2026.
+- [OptiLock Potato](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Potato%20Config/gameinfo.gi) by dacooder: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures. Updated 1 Nov 2026.
+- [OptiLock Ultra Potato](https://github.com/dacooderr/OptiLock/blob/77489664c3e2367c486a81ffd62b0f3f28d3454d/OptiLock%20Ultra%20Potato%20Config/gameinfo.gi) by dacooder: Potato, GPL-3.0. Cuts model detail and colour. Lowers draw distance and textures. Updated 1 Nov 2026.
+- [Deadlock Max FPS (gun fix)](https://github.com/superuserkalo/deadlock-max-fps/blob/369985d2292034e1db2baee8e8a801ea7b18ce9a/gameinfo.gi) by superuserkalo: Potato, No licence stated. Cuts draw distance, model detail and colour. Lowers textures. Updated 1 Dec 2026.
 
 - [Dyson's config](https://gamebanana.com/mods/616141) by Dyson: on GameBanana. A long-running config kept in several languages. The archive holds other files too.
 - [OptimizationDL](https://gamebanana.com/mods/671812) by back3p: on GameBanana. A competitive config. Its archive also holds mods, which Sigil leaves alone.

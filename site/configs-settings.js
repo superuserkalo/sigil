@@ -81,15 +81,102 @@
     ]]
   ];
 
+  var SC = window.SigilShowcase;
+
   function isTrue(v) { return /^(1|true)$/i.test(String(v).trim()); }
   function dflt(key) { var f = B.fact(key); return f ? f.d : ""; }
   function has(key) { return Object.prototype.hasOwnProperty.call(B.S.set, key); }
   function current(key) { return has(key) ? B.S.set[key] : dflt(key); }
+  function sameValue(a, b) {
+    a = String(a).trim().replace(/^"|"$/g, "");
+    b = String(b).trim().replace(/^"|"$/g, "");
+    if (a.toLowerCase() === b.toLowerCase()) return true;
+    if (/^(true|false|0|1)$/i.test(a) && /^(true|false|0|1)$/i.test(b)) return isTrue(a) === isTrue(b);
+    return a !== "" && b !== "" && !isNaN(Number(a)) && Number(a) === Number(b);
+  }
+
+  // What the build's gameinfo.gi sets, read once per draw.
+  var cfgNow = Object.create(null);
+
+  // ---------------------------------------------------------------- the field of view picture
+
+  function fovState() {
+    return SC.buildFov(B.S.set, function (k) { return k in cfgNow ? cfgNow[k] : null; }, dflt);
+  }
+
+  // The stock view against the build's, from the same tan(fov / 2) maths either way: a view cone
+  // drawn here, or the wide screenshot from the manifest with the narrower view framed inside it.
+  function fovPic(st) {
+    var shot = B.showcase() && SC.lookup(B.showcase(), ["fov"]);
+    if (!shot) return SC.coneSvg(st.stock, st.fov);
+    var v = SC.shotView(shot.shotFov, st.stock, st.fov);
+    var pct = (v.frame * 100).toFixed(2) + "%";
+    return '<div class="fov__shot" style="aspect-ratio:' + shot.w + " / " + shot.h + '">' +
+      '<img src="' + h(shot.poster) + '" alt="' + h(shot.alt) + '" width="' + shot.w + '" height="' + shot.h + '" loading="lazy" decoding="async" style="transform:scale(' + v.imgScale.toFixed(4) + ')">' +
+      '<span class="fov__frame"' + (v.frame > 0.995 ? " hidden" : "") + ' style="width:' + pct + ";height:" + pct + '"><span class="fov__tag">' + (v.innerIs === "stock" ? "Stock" : "Yours") + "</span></span>" +
+      '<span class="fov__tag fov__tag--outer">' + (v.innerIs === "stock" ? "Yours" : "Stock") + "</span></div>" +
+      (v.clamped ? '<p class="cb-note">The picture was taken at ' + h(shot.shotFov) + ": a wider view is cut there.</p>" : "");
+  }
+
+  function fovFacts(st) {
+    var pct = Math.round(SC.widthGain(st.stock, st.fov) * 100);
+    var line = st.fov === st.stock ? "The game's stock view." :
+      pct === 0 ? "About as wide as stock " + st.stock + "." :
+      Math.abs(pct) + "% " + (pct > 0 ? "wider" : "narrower") + " than stock " + st.stock + " at any distance.";
+    var from = st.from === "autoexec" ? "your autoexec.cfg" : st.from === "gameinfo" ? "the config's gameinfo.gi" : "the game's default";
+    return '<p class="fov__num">' + h(st.fov) + '<span class="fov__deg">&deg;</span></p>' +
+      '<p class="fov__gain">' + h(line) + "</p>" +
+      '<p class="fov__src"><code>' + h(st.key) + " " + h(st.fov) + "</code> from " + h(from) + "</p>" +
+      '<p class="fov__legend" aria-hidden="true"><span class="fov__sw fov__sw--stock"></span>Stock ' + h(st.stock) + '<span class="fov__sw fov__sw--yours"></span>Yours ' + h(st.fov) + "</p>";
+  }
+
+  function fovHtml() {
+    if (!SC) return "";
+    var st = fovState();
+    return '<div class="fov" data-fov data-sc-host><div class="fov__pic" data-fov-pic>' + fovPic(st) + '</div><div class="fov__facts" data-fov-facts aria-live="polite">' + fovFacts(st) + "</div></div>";
+  }
+
+  // While a slider moves: the numbers and the picture follow without a redraw of the rows.
+  function updateFov(mount) {
+    var box = mount.querySelector("[data-fov]");
+    if (!box || !SC) return;
+    var st = fovState();
+    box.querySelector("[data-fov-facts]").innerHTML = fovFacts(st);
+    var shot = B.showcase() && SC.lookup(B.showcase(), ["fov"]);
+    var img = box.querySelector(".fov__shot img");
+    if (!shot || !img) { box.querySelector("[data-fov-pic]").innerHTML = fovPic(st); return; }
+    var v = SC.shotView(shot.shotFov, st.stock, st.fov);
+    img.style.transform = "scale(" + v.imgScale.toFixed(4) + ")";
+    var frame = box.querySelector(".fov__frame");
+    frame.hidden = v.frame > 0.995;
+    frame.style.width = frame.style.height = (v.frame * 100).toFixed(2) + "%";
+    frame.querySelector(".fov__tag").textContent = v.innerIs === "stock" ? "Stock" : "Yours";
+    box.querySelector(".fov__tag--outer").textContent = v.innerIs === "stock" ? "Yours" : "Stock";
+  }
+
+  // ---------------------------------------------------------------- notes on a row
+
+  // A short line under a row: what else in the build sets the same thing, or what it overrides.
+  function compatHtml(key) {
+    var lines = [];
+    if (key === "citadel_camera_hero_fov" && SC && fovState().unlocked) {
+      lines.push(["compat", "Not used while the camera is unlocked: the unlocked field of view is."]);
+    }
+    if (key in cfgNow) {
+      var cv = cfgNow[key];
+      if (has(key) && !sameValue(B.S.set[key], cv)) lines.push(["compat", "The config sets " + cv + " in gameinfo.gi too. Keep one of the two."]);
+      else if (!has(key)) lines.push(["note", "The config sets " + cv + " in gameinfo.gi."]);
+    }
+    if (key === "citadel_hud_visible" && has(key) && !isTrue(B.S.set[key])) lines.push(["compat", "Hides the whole HUD, these settings included."]);
+    return lines.map(function (l) { return '<p class="cb-set__more ' + (l[0] === "compat" ? "cb-compat" : "cb-note") + '">' + h(l[1]) + "</p>"; }).join("");
+  }
 
   function setValue(key, value) {
     var def = dflt(key);
     var same = value === def || (value !== "" && def !== "" && !isNaN(Number(value)) && Number(value) === Number(def)) ||
       (/^(true|false|0|1)$/i.test(value) && /^(true|false|0|1)$/i.test(def) && isTrue(value) === isTrue(def));
+    // The game's default is still written when the config's gameinfo.gi sets something else.
+    if (same && key in cfgNow && !sameValue(value, cfgNow[key])) same = false;
     if (same || value === "") delete B.S.set[key];
     else B.S.set[key] = value;
   }
@@ -103,13 +190,19 @@
     return choices.length <= 4 && choices.reduce(function (n, c) { return n + c[1].length; }, 0) <= 30;
   }
 
-  function rowShell(key, id, label, ctl, mine, hidden, note, tipKey, tipText, bool) {
+  function rowShell(key, id, label, ctl, mine, hidden, note, tipKey, tipText, bool, more) {
     return '<div class="cb-set' + (bool ? " cb-set--bool" : "") + (mine ? " is-mine" : "") + '"' + (hidden ? " hidden" : "") + ' data-row="' + h(key) + '">' +
       '<div class="cb-set__name" data-ctl><label class="cb-label" for="' + id + '" id="' + id + '-l">' + h(label) + "</label>" +
       (note ? '<span class="cb-note">' + h(note) + "</span>" : "") +
       '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(tipKey) + '" title="' + h(tipText) + '" data-probe-ok="target clipped"><span>' + h(tipText) + "</span></button></div>" +
       '<div class="cb-set__ctl">' + ctl + "</div>" +
-      '<div class="cb-set__end">' + (mine ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Reset</button>' : "") + "</div></div>";
+      '<div class="cb-set__end">' + (mine ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-set-undo="' + h(key) + '" aria-label="Back to the default for ' + h(label) + '">Reset</button>' : "") + "</div>" +
+      (more || "") + "</div>";
+  }
+
+  // The showcase picture for a row: one for the value it has now, else one for the setting.
+  function rowMedia(key, value) {
+    return B.media(["set:" + key + "=" + String(value).replace(/[^A-Za-z0-9._-]/g, ""), "set:" + key], { cls: "cb-set__media" });
   }
 
   function rowHtml(row) {
@@ -149,7 +242,7 @@
         (min != null ? ' min="' + min + '"' : "") + (max != null ? ' max="' + max + '"' : "") + ' step="' + (x.step || "any") + '" value="' + h(v) + '">' +
         (x.preset ? '<button type="button" class="linkbtn" id="' + id + '-preset" data-set-preset="' + h(key) + '" data-value="' + h(x.preset[0]) + '">' + h(x.preset[1]) + "</button>" : "");
     }
-    return rowShell(key, id, label, ctl, mine, hidden, x.note, key, key, kind === "bool");
+    return rowShell(key, id, label, ctl, mine, hidden, x.note, key, key, kind === "bool", compatHtml(key) + rowMedia(key, v));
   }
 
   var openGroups = {};
@@ -164,6 +257,7 @@
     return groups.map(function (g) {
       var rows = g[1].map(rowHtml).join("");
       if (!rows) return "";
+      if (g[0] === "Field of view") rows = fovHtml() + rows;
       var mine = g[1].filter(function (r) {
         return r[2] === "color" ? ["_r", "_g", "_b"].some(function (s) { return has(r[0] + s); }) : has(r[0]);
       }).length;
@@ -212,6 +306,7 @@
     var list = allMods ? HUD_MODS : HUD_MODS.slice(0, 6);
     return groupHtml("mods", "HUD mods on GameBanana",
       '<p class="cb-note">Moving HUD parts takes a mod.</p>' +
+      '<p class="cb-compat">Two HUD mods that change the same file clash: the lower pak number wins.</p>' +
       '<ul class="cb-mods">' + list.map(function (m) {
         var id = String(Number(m.id));
         return '<li class="cb-mod"><span class="cb-mod__name">' + h(m.name) + '</span><span class="cb-mod__meta">' + h(m.author) +
@@ -224,6 +319,7 @@
   }
 
   function render(mount, groups, withLaunch, mods) {
+    cfgNow = B.configValues ? B.configValues() : Object.create(null);
     mount.innerHTML = groupsHtml(groups) + (withLaunch ? launchHtml() : "") + (mods ? hudModsHtml() : "");
   }
 
@@ -241,6 +337,7 @@
         B.$$('[data-set="' + key + '"]', mount).forEach(function (el) { if (el !== t) el.value = t.value; });
         C.sync(mount);
         setValue(key, t.value);
+        if (/^citadel_camera_(hero|override)_fov$/.test(key)) updateFov(mount);
         B.changed();
       }
     });

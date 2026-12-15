@@ -14,6 +14,8 @@
   var G = window.SigilGuard;
   var X = window.SigilCrosshair;
   var C = window.SigilControls;
+  var SC = window.SigilShowcase;
+  var Z = window.SigilZip;
 
   var SITE = "https://sigilmods.app/deadlock-config";
   var GROUPS = [["light", "Light"], ["balanced", "Balanced"], ["maxfps", "Max FPS"], ["potato", "Potato"]];
@@ -46,8 +48,8 @@
     return new TextDecoder().decode(bytes);
   }
 
-  function download(name, text) {
-    var blob = new Blob([text], { type: "application/octet-stream" });
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "application/octet-stream" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
@@ -90,6 +92,7 @@
     try { if (active && typeof active.selectionStart === "number") caret = active.selectionStart; } catch (_) { /* not a text field */ }
     fn();
     C.enhance(root);
+    if (SC) SC.watch(root);
     if (!id) return;
     var again = document.getElementById(id);
     if (!again || again === document.activeElement) return;
@@ -113,7 +116,15 @@
 
   // ---------------------------------------------------------------- data
 
-  var D = { perf: null, convars: {}, commands: {}, crosshairs: [] };
+  var D = { perf: null, convars: {}, commands: {}, crosshairs: [], showcase: null };
+
+  // Media for a choice (configs-showcase.js), or "" when the manifest has none for it.
+  function media(ids, o) {
+    if (!SC || !D.showcase) return "";
+    var entry = SC.lookup(D.showcase, ids);
+    if (!entry) return "";
+    return SC.mediaHtml(entry, Object.assign({ still: SC.reducedMotion() }, o || {}));
+  }
   var stockValues = {};
 
   function fact(key) {
@@ -310,6 +321,8 @@
     if (id === "tune") renderTune();
     else if (id === "files") renderFiles();
     else if (id === "crosshair" && xhMount && X && D.perf) drawXh();
+    // Their notes follow the config (the values its gameinfo.gi sets), which may have changed.
+    else if ((id === "settings" || id === "hud") && modulesReady) mountModule(id);
     var panel = $("#p-" + id, root);
     if (o.animate && from !== id && panel) {
       // Comes in from the side it lies on; nothing waits for it, so it cannot hold up a click.
@@ -642,8 +655,15 @@
     // A config without a stated version is known by its commit.
     if (/^[0-9a-f]{7,40}$/.test(c.version)) parts.push("commit " + c.version.slice(0, 7));
     else if (c.version) parts.push("v" + c.version.replace(/^v/, ""));
-    if (c.date) parts.push(c.date);
+    var when = SC ? SC.fmtDate(c.date) : c.date;
+    if (when) parts.push("updated " + when);
     return parts.join(", ");
+  }
+
+  // "Updated 1 Dec 2026": when the author last changed the config (its upstream commit).
+  function freshHtml(c) {
+    var when = SC ? SC.fmtDate(c.date) : "";
+    return when ? '<span class="cb-cfg__fresh">Updated ' + h(when) + "</span>" : "";
   }
 
   function cardHtml(c, kind) {
@@ -655,7 +675,7 @@
       body = '<span class="cb-cfg__title">' + h(level) + "</span>" +
         '<span class="cb-cfg__line">' + h(blurb) + "</span>" +
         '<span class="cb-cfg__name">' + h(c.name) + ' <span class="cb-cfg__by">by ' + h(c.author) + "</span></span>" +
-        '<span class="cb-cfg__meta"><span>' + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span></span>";
+        '<span class="cb-cfg__meta"><span>' + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span>" + freshHtml(c) + "</span>";
     } else if (kind === "link") {
       body = '<span class="cb-cfg__title">' + h(c.name) + "</span>" +
         '<span class="cb-cfg__by">by ' + h(c.author) + "</span>" +
@@ -665,10 +685,22 @@
       body = '<span class="cb-cfg__title">' + h(c.name) + (c.testing ? ' <span class="cb-tag">Testing</span>' : "") + "</span>" +
         '<span class="cb-cfg__by">by ' + h(c.author) + "</span>" +
         '<span class="cb-cfg__line">' + h(c.quality.line) + "</span>" +
-        '<span class="cb-cfg__meta"><span>' + h(level) + "</span><span>" + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span></span>";
+        '<span class="cb-cfg__meta"><span>' + h(level) + "</span><span>" + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span>" + freshHtml(c) + "</span>";
     }
-    return '<label class="ctl-card cb-cfg"><input type="radio" name="cb-config" id="cfg-' + h(domId(c.id)) + '" value="' + h(c.id) + '" data-pick' + (on ? " checked" : "") + ">" +
-      '<span class="ctl-card__body">' + body + '<span class="ctl-card__mark" aria-hidden="true"></span></span></label>';
+    var pic = media(["config:" + c.id], { tag: "span", cls: "cb-cfg__media" });
+    return '<label class="ctl-card cb-cfg' + (pic ? " cb-cfg--media" : "") + '"><input type="radio" name="cb-config" id="cfg-' + h(domId(c.id)) + '" value="' + h(c.id) + '" data-pick' + (on ? " checked" : "") + ">" +
+      '<span class="ctl-card__body">' + pic + body + '<span class="ctl-card__mark" aria-hidden="true"></span></span></label>';
+  }
+
+  // One line over the cards: the config its author changed last, linked to that file's history.
+  function recentHtml() {
+    if (!SC) return "";
+    var c = SC.newest(D.perf.configs);
+    if (!c) return "";
+    var url = SC.historyUrl(c.link);
+    var name = url ? '<a class="textlink" href="' + h(url) + '" rel="noopener">' + h(c.name) + "</a>" : h(c.name);
+    return '<p class="cb-recent"><span class="cb-recent__k">Recently updated</span><span class="cb-recent__v">' + name +
+      ' <span class="cb-recent__when">' + h(SC.fmtDate(c.date)) + "</span></span></p>";
   }
 
   function moreList() {
@@ -700,7 +732,9 @@
     return '<h3 class="cb-detail__name">' + h(c.name) + "</h3>" +
       '<p class="cb-detail__note">' + h(c.note) + " " + h(c.quality.line) + "</p>" +
       (c.basedOn ? '<p class="cb-detail__note">Built on ' + h(c.basedOn.join(", ")) + ".</p>" : "") +
-      '<p class="cb-detail__facts">' + facts.join("") + "</p>";
+      '<p class="cb-detail__facts">' + facts.join("") + "</p>" +
+      // Files step: fileStatus replaces a config Sigil wrote and refuses a Grimoire one.
+      '<p class="cb-compat">One config per gameinfo.gi: this replaces one Sigil applied. Turn a Grimoire config off first.</p>';
   }
 
   function renderPerf() {
@@ -711,7 +745,7 @@
     var open = moreOpen == null ? inMore : moreOpen || inMore;
     var levels = [["all", "All"]].concat(GROUPS);
     redraw(function () {
-      perfMount.innerHTML =
+      perfMount.innerHTML = recentHtml() +
         '<div class="cb-cfgs" role="radiogroup" aria-label="Config">' + first.map(function (c) { return cardHtml(c, "level"); }).join("") + "</div>" +
         '<details class="fold cb-fold cb-more-cfgs" data-more' + (open ? " open" : "") + '><summary><span class="cb-fold__label">More configs</span><span class="cb-fold__n">' + more.length + '</span><span class="qa__mark" aria-hidden="true"></span></summary>' +
         '<div class="cb-fold__body"><div class="cb-toolbar">' + C.html.seg(levels, { name: "cb-level", value: levelFilter, label: "Level", attrs: { "data-level": true } }) + "</div>" +
@@ -1169,7 +1203,8 @@
       return '<button type="button" class="cb-mini" id="xhc-' + i + '" data-xhp="c:' + i + '"><canvas width="44" height="44" data-mini="' + i + '" aria-hidden="true"></canvas><span>' + h(p.name) + "</span></button>";
     }).join("");
     var groups = XH_GROUPS.map(function (g) {
-      return '<fieldset class="cb-fs"><legend>' + h(g[0]) + "</legend>" + g[1].map(function (f) { return xhControl(f[0], f[1]); }).join("") + "</fieldset>";
+      return '<fieldset class="cb-fs"><legend>' + h(g[0]) + "</legend>" + g[1].map(function (f) { return xhControl(f[0], f[1]); }).join("") +
+        (g[0] === "Heroes" ? '<p class="cb-compat" data-xh-hero-note' + (S.xh.disableHeroSpecificCrosshairs ? " hidden" : "") + ">Heroes you gave a crosshair of their own in game keep it.</p>" : "") + "</fieldset>";
     }).join("");
     redraw(function () {
       xhMount.innerHTML = '<div class="cb-xh">' +
@@ -1256,6 +1291,8 @@
       else if (el !== document.activeElement || el.type === "range") el.value = S.xh[name];
     });
     C.sync(xhMount);
+    var note = $("[data-xh-hero-note]", xhMount);
+    if (note) note.hidden = !!S.xh.disableHeroSpecificCrosshairs;
     drawXh();
     changed();
   }
@@ -1371,14 +1408,85 @@
     return parts;
   }
 
+  // ---------------------------------------------------------------- the whole build as one zip
+
+  function bytes(text) { return new TextEncoder().encode(text).length; }
+  function fmtBytes(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB"; }
+  function videoSet(c) { return c.video[Math.min(S.perf.video, c.video.length - 1)]; }
+
+  // The patched copies of the visitor's own files, when they gave one that reads.
+  function patchedGameinfo(c) {
+    if (!gameinfoFile || !fileStatus(gameinfoFile).ok) return null;
+    try { return P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text; } catch (_) { return null; }
+  }
+  function patchedVideo(c) {
+    if (!videoFile || !c.video.length || !P.looksLikeVideo(videoFile.text)) return null;
+    try { return P.applyVideo(videoFile.text, videoSet(c).settings).text; } catch (_) { return null; }
+  }
+
+  var WHERE = {
+    "gameinfo.gi": "steamapps/common/Deadlock/game/citadel/. gameinfo.gi.original is your file as it was. A game update or Steam's file check puts Valve's copy back: apply it again after an update.",
+    "gameinfo-settings.txt": "the lines to paste into the ConVars section of steamapps/common/Deadlock/game/citadel/gameinfo.gi. Or choose your own gameinfo.gi on the page's Files step and get it back patched.",
+    "video.txt": "Steam/userdata/<your id>/1422450/local/cfg/, or game/citadel/cfg/ when that one does not exist. video.txt.original is your file as it was.",
+    "video-settings.txt": "the values to set in Steam/userdata/<your id>/1422450/local/cfg/video.txt.",
+    "autoexec.cfg": "steamapps/common/Deadlock/game/citadel/cfg/. The game reads it when it starts.",
+    "launch-options.txt": "paste the line into Steam, Deadlock, Properties, Launch Options."
+  };
+
+  function readme(names) {
+    var link = shareLink("files");
+    var out = ["Deadlock config built at " + SITE];
+    if (link.length <= 1500) out.push("Edit this build: " + link);
+    out.push("", "Where the files go");
+    names.forEach(function (n) { if (WHERE[n]) out.push("- " + n + ": " + WHERE[n]); });
+    out.push("", "Sigil applies all of this for you and puts it back after game updates: https://sigilmods.app", "");
+    return out.join("\n");
+  }
+
+  // Every file of the build: { files: [{ name, data }], patched: the visitor's gameinfo.gi is in it }.
+  // Without their own gameinfo.gi or video.txt, the lines to add go in instead of a patched copy.
+  function bundle() {
+    var c = currentConfig();
+    var files = [];
+    var patched = null;
+    if (c) {
+      patched = patchedGameinfo(c);
+      if (patched) files.push({ name: "gameinfo.gi", data: patched }, { name: "gameinfo.gi.original", data: gameinfoFile.text });
+      else files.push({ name: "gameinfo-settings.txt", data: exportText(c) });
+      if (c.video.length) {
+        var v = patchedVideo(c);
+        if (v) files.push({ name: "video.txt", data: v }, { name: "video.txt.original", data: videoFile.text });
+        else files.push({ name: "video-settings.txt", data: videoSet(c).settings.map(function (kv) { return kv[0] + " " + kv[1]; }).join("\n") + "\n" });
+      }
+    }
+    if (hasAutoexec()) files.push({ name: "autoexec.cfg", data: autoexecText() });
+    var launch = launchText();
+    if (launch) files.push({ name: "launch-options.txt", data: launch + "\n" });
+    if (files.length) files.push({ name: "README.txt", data: readme(files.map(function (f) { return f.name; })) });
+    return { files: files, patched: !!patched, config: c };
+  }
+
+  function packLine(b) {
+    return plural(b.files.length, "file") + ", " + fmtBytes(Z ? Z.size(b.files) : b.files.reduce(function (n, f) { return n + bytes(f.data); }, 0));
+  }
+
+  function downloadZip() {
+    var b = bundle();
+    if (!b.files.length || !Z) { say("Nothing to download yet."); return; }
+    download("deadlock-config-" + (b.config ? b.config.id : "build") + ".zip", Z.zip(b.files), "application/zip");
+    say("Zip with " + plural(b.files.length, "file") + " made.");
+  }
+
   // ---------------------------------------------------------------- your build (the summary)
 
   var buildMount = null;
 
-  function sumRow(name, what, step, action, empty) {
+  // A piece of the build: its name and size or count, what it holds, and the step that changes it.
+  function sumRow(name, size, what, step, action, empty) {
     return '<li class="cb-sum__row' + (empty ? " is-empty" : "") + '"><span class="cb-sum__name">' + h(name) + "</span>" +
-      '<button type="button" class="linkbtn" id="sum-' + h(domId(name)) + '" data-go="' + step + '" aria-label="' + h(action + " " + name) + '">' + h(action) + "</button>" +
-      '<span class="cb-sum__what">' + h(what) + "</span></li>";
+      '<span class="cb-sum__size">' + h(size) + "</span>" +
+      '<span class="cb-sum__what">' + h(what) + "</span>" +
+      '<button type="button" class="linkbtn" id="sum-' + h(domId(name)) + '" data-go="' + step + '" aria-label="' + h(action + " " + name) + '">' + h(action) + "</button></li>";
   }
 
   function renderBuild() {
@@ -1387,20 +1495,28 @@
     var c = currentConfig();
     var lo = c ? null : linkOnlyById(S.perf.id);
     var out = ['<ul class="cb-sum">'];
-    if (c) out.push(sumRow("gameinfo.gi", giLine(c), "performance", "Change"));
-    else if (lo) out.push(sumRow("gameinfo.gi", lo.name + ", applied by Sigil", "performance", "Change"));
-    else out.push(sumRow("gameinfo.gi", "No config picked", "performance", "Pick", true));
+    if (c) {
+      var f = buildFacts(c);
+      out.push(sumRow("gameinfo.gi", plural(f.count, "setting"), c.name + (f.edits ? ", " + f.edits + " yours" : ""), "performance", "Change"));
+    } else if (lo) out.push(sumRow("gameinfo.gi", "", lo.name + ", applied by Sigil", "performance", "Change"));
+    else out.push(sumRow("gameinfo.gi", "", "No config picked", "performance", "Pick", true));
     if (c && c.video.length) {
-      var set = c.video[Math.min(S.perf.video, c.video.length - 1)];
-      out.push(sumRow("video.txt", plural(set.settings.length, "video setting") + (c.video.length > 1 ? ", " + set.label.toLowerCase() : ""), "tune", "Change"));
-    } else out.push(sumRow("video.txt", "Not part of this config", "performance", "Change", true));
+      var set = videoSet(c);
+      out.push(sumRow("video.txt", plural(set.settings.length, "setting"), c.video.length > 1 ? set.label : "From the config", "tune", "Change"));
+    } else out.push(sumRow("video.txt", "", "Not part of this config", "performance", "Change", true));
     var parts = autoexecParts();
-    if (parts.length) out.push(sumRow("autoexec.cfg", parts.join(", "), "crosshair", "Edit"));
-    else out.push(sumRow("autoexec.cfg", "Nothing yet", "crosshair", "Add", true));
+    if (parts.length) out.push(sumRow("autoexec.cfg", fmtBytes(bytes(autoexecText())), parts.join(", "), "crosshair", "Edit"));
+    else out.push(sumRow("autoexec.cfg", "", "Nothing yet", "crosshair", "Add", true));
     var launch = launchText();
-    if (launch) out.push(sumRow("Launch options", launch, "settings", "Edit"));
-    else out.push(sumRow("Launch options", "None", "settings", "Add", true));
+    if (launch) out.push(sumRow("Launch options", plural(launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length, "option"), launch, "settings", "Edit"));
+    else out.push(sumRow("Launch options", "", "None", "settings", "Add", true));
     out.push("</ul>");
+    var b = bundle();
+    if (b.files.length) {
+      out.push('<div class="cb-pack"><p class="cb-pack__total"><span>Download</span><span class="cb-pack__size">' + h(packLine(b)) + "</span></p>" +
+        '<button type="button" class="btn btn--small cb-pack__btn" id="sum-zip" data-zip>Download all (.zip)</button>' +
+        (c && !b.patched ? '<p class="cb-note">gameinfo.gi comes as lines to paste. <button type="button" class="linkbtn" id="sum-patch" data-go="files">Patch your own file</button></p>' : "") + "</div>");
+    }
     out.push('<p class="cb-sum__acts"><button type="button" class="cb-btn" id="sum-files" data-go="files">Get your files</button>' +
       '<button type="button" class="cb-btn" id="sum-share" data-copy="share">Copy share link</button></p>');
     out.push('<button type="button" class="cb-sheet-close" id="sum-close" data-sheet-close>Close</button>');
@@ -1597,6 +1713,16 @@
       return '<button type="button" class="' + cls + '" id="' + id + '" ' + attr + ">" + h(label) + "</button>";
     };
     var missing = [];
+
+    // Everything in one zip, made here. The files below can still be taken one by one.
+    var b = bundle();
+    if (b.files.length && Z) {
+      out.push('<section class="cb-file cb-file--all" aria-labelledby="f-all">' +
+        fileHead("f-all", "Everything in one zip", b.files.map(function (f) { return f.name; }).join(", ")) +
+        '<p class="cb-acts">' + btn("data-zip", "dl-zip", "Download all (.zip)") + '<span class="cb-note">' + h(packLine(b)) + ". Made in your browser.</span></p>" +
+        (c && !b.patched ? '<p class="cb-file__status">Choose your gameinfo.gi below to get it patched in the zip. Without it, the zip holds the lines to paste.</p>' : "") +
+        "</section>");
+    }
 
     // gameinfo.gi
     out.push('<section class="cb-file" aria-labelledby="f-gi">');
@@ -1798,6 +1924,17 @@
     soon: soon,
     domId: domId,
     creditLines: function () { return creditLines(); },
+    // What the build's gameinfo.gi writes (the config, its switches and the visitor's edits):
+    // key -> value, empty without a config.
+    configValues: function () {
+      var out = Object.create(null);
+      var c = currentConfig();
+      if (c) buildFacts(c).eff.forEach(function (kv) { out[kv[0]] = kv[1]; });
+      return out;
+    },
+    configName: function () { var c = currentConfig(); return c ? c.name : ""; },
+    media: media,
+    showcase: function () { return D.showcase; },
     guard: G
   };
 
@@ -1823,8 +1960,9 @@
 
   function wireRoot() {
     root.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-go], [data-copy='share'], [data-sheet-open], [data-sheet-close], [data-reload], .cb-step");
+      var t = e.target.closest("[data-go], [data-copy='share'], [data-zip], [data-sheet-open], [data-sheet-close], [data-reload], .cb-step");
       if (!t || !root.contains(t)) return;
+      if (t.hasAttribute("data-zip")) { downloadZip(); return; }
       if (t.classList.contains("cb-step")) { e.preventDefault(); showStep(t.getAttribute("data-step"), { push: true, animate: e.detail !== 0 }); return; }
       if (t.hasAttribute("data-reload")) { location.reload(); return; }
       if (t.hasAttribute("data-sheet-open")) { if (sheetOpen) closeSheet(true); else openSheet(); return; }
@@ -1875,9 +2013,13 @@
     showStep(S.tab);
     Promise.all([
       load("/data/configs/perf.json"),
-      X ? load("/data/configs/crosshairs.json").catch(function () { return { crosshairs: [] }; }) : Promise.resolve({ crosshairs: [] })
+      X ? load("/data/configs/crosshairs.json").catch(function () { return { crosshairs: [] }; }) : Promise.resolve({ crosshairs: [] }),
+      // Media is optional: without the manifest every card is drawn without it.
+      SC ? load("/data/showcase.json").catch(function () { return null; }) : Promise.resolve(null)
     ]).then(function (res) {
       D.perf = res[0];
+      D.showcase = SC && res[2] ? SC.parse(res[2]) : null;
+      if (D.showcase && D.showcase.dropped.length && window.console) console.warn("showcase.json: left out " + D.showcase.dropped.join("; "));
       stockValues = D.perf.stockConvars || {};
       D.crosshairs = (res[1].crosshairs || []).slice(0, 24);
       D.xhPresets = X ? X.presets() : [];

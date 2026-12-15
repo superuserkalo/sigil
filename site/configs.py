@@ -2,8 +2,9 @@
 
 build.py hands a page with `kind: tool` to `build_page` here. The tool itself runs in the browser
 (controls.js, configs.js and its step scripts, configs-patch.js, configs-crosshair.js, configs.css)
-and reads site/data/configs/*.json. The HTML written here holds every step's title and one line, the
-list of configs and where each file goes, so the page reads as a guide without script and for search
+and reads site/data/configs/*.json. configs-showcase.js reads the media manifest
+(site/data/showcase.json) and holds the dates and field of view maths; configs-zip.js writes the
+one-zip download. The HTML written here holds every step's title and one line, the list of configs and where each file goes, so the page reads as a guide without script and for search
 and agents. With script the page is a flow: one step on screen, the files last.
 """
 
@@ -44,6 +45,21 @@ def _perf():
     return json.loads(path.read_text()) if path.exists() else None
 
 
+def _date(iso):
+    """"2026-12-01" as "1 Dec 2026", the way the page writes it (configs-showcase.js fmtDate)."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return ""
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return f"{int(m.group(3))} {months[int(m.group(2)) - 1]} {m.group(1)}"
+
+
+def _updated(c):
+    """When the author last changed the config, from its upstream commit."""
+    d = _date(c.get("date"))
+    return f" Updated {d}." if d else ""
+
+
 def _config_list(esc, perf):
     """The configs as plain HTML: the no-script view and what search engines read."""
     if not perf:
@@ -53,7 +69,7 @@ def _config_list(esc, perf):
     for c in configs:
         rows.append(
             f'<li><a href="{esc(c["link"])}">{esc(c["name"])}</a> by {esc(c["author"])}, '
-            f'{esc(GROUP_LABELS[c["group"]])}, {esc(c["source"]["license"])}. {esc(c["quality"]["line"])}</li>'
+            f'{esc(GROUP_LABELS[c["group"]])}, {esc(c["source"]["license"])}. {esc(c["quality"]["line"])}{esc(_updated(c))}</li>'
         )
     for c in perf.get("linkOnly", []):
         rows.append(
@@ -150,6 +166,7 @@ def build_page(page, pages, b):
         "</head>",
         '<script defer src="/controls.js"></script>\n<script defer src="/configs-patch.js"></script>\n'
         '<script defer src="/configs-guard.js"></script>\n<script defer src="/configs-crosshair.js"></script>\n'
+        '<script defer src="/configs-showcase.js"></script>\n<script defer src="/configs-zip.js"></script>\n'
         '<script defer src="/configs.js"></script>\n'
         + "".join(f'<script defer src="/{name}"></script>\n' for name in STEP_SCRIPTS)
         + "</head>",
@@ -214,7 +231,7 @@ def build_page(page, pages, b):
     if perf:
         lines.append("## Configs on the page\n")
         lines.append("\n".join(
-            f"- [{c['name']}]({c['link']}) by {c['author']}: {GROUP_LABELS[c['group']]}, {c['source']['license']}. {c['quality']['line']}"
+            f"- [{c['name']}]({c['link']}) by {c['author']}: {GROUP_LABELS[c['group']]}, {c['source']['license']}. {c['quality']['line']}{_updated(c)}"
             for c in perf["configs"]
         ) + "\n")
         lines.append("\n".join(

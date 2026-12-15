@@ -28,7 +28,7 @@ const CHROME = process.env.CHROME || [
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".png": "image/png", ".jpg": "image/jpeg", ".woff": "font/woff", ".woff2": "font/woff2", ".ico": "image/x-icon",
-  ".md": "text/markdown", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml" };
+  ".md": "text/markdown", ".webp": "image/webp", ".webm": "video/webm", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml" };
 
 // A static server for site/: /name serves name.html, as the deployed site does.
 function serve(dir) {
@@ -192,6 +192,9 @@ const LINK = Buffer.from(JSON.stringify({
   b: [["F5", "toggleconsole"], ["MOUSE4", "citadel_purchase_quickbuy"]],
   l: { novid: true, api: "vulkan" }
 })).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// The camera unlocked at 120 and the HUD hidden: the field of view picture and the notes on rows.
+const WIDE = Buffer.from(JSON.stringify({ s: { citadel_camera_overrides_enabled: "true", citadel_camera_override_fov: "120", citadel_camera_hero_fov: "80", citadel_hud_visible: "false" } }))
+  .toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const GB = Buffer.from(JSON.stringify({ p: { i: "gb-dyson" } })).toString("base64").replace(/=+$/, "");
 const click = (sel) => "document.querySelector('" + sel + "').click()";
 const STATES = [
@@ -209,7 +212,9 @@ const STATES = [
   ["binds-added", "#binds", click("#bind-add") + "; " + click("#bind-add")],
   ["settings", "#settings", ""],
   ["settings-all-open", "#settings", click("#grp-launch") + "; " + click("#grp-Audio") + "; await new Promise((r) => setTimeout(r, 150)); " + click("#set-citadel_camera_overrides_enabled")],
+  ["settings-fov-unlocked", "#settings~" + WIDE, ""],
   ["hud", "#hud", ""],
+  ["hud-hidden", "#hud~" + WIDE, ""],
   ["hud-all-open", "#hud", "document.querySelectorAll('#p-hud details:not([open]) > summary').forEach((s) => s.click())"],
   ["files", "#files", ""],
   ["files-from-link", "#files~" + LINK, "document.querySelectorAll('#p-files details > summary').forEach((s) => s.click())"],

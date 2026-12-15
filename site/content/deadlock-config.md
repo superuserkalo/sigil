@@ -9,7 +9,7 @@ group: Tools
 related: performance, crosshair, autoexec
 kind: tool
 published: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-15
 ---
 A free Deadlock config generator in your browser: start from a community FPS config, add a crosshair, binds and FOV, and patch your own gameinfo.gi. Nothing is uploaded.
 
@@ -17,7 +17,7 @@ A free Deadlock config generator in your browser: start from a community FPS con
 
 1. Pick a community FPS config by how much of the game's look it trades, and change any setting it writes.
 2. Add a crosshair, binds, field of view and HUD settings. Each step is optional.
-3. Choose your own `gameinfo.gi`. The page patches it in your browser and gives the original back as a backup.
+3. Choose your own `gameinfo.gi`. The page patches it in your browser and gives the original back as a backup, with every file of the build in one zip.
 
 ## Where the files go
 
