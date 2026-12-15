@@ -722,7 +722,7 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
 .cb-edit { display: grid; gap: 8px; padding: 12px 8px 16px; background: rgb(255 255 255 / 0.03); }
 .cb-edit p { margin: 0; }
 .cb-edit__key { color: var(--ink); font-family: var(--ctl-mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
-.cb-edit__key a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.cb-edit__key a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); display: inline-flex; align-items: center; min-height: 40px; }
 @media (hover: hover) { .cb-edit__key a:hover { text-decoration-color: var(--ink); } }
 .cb-edit__help { color: var(--prose); max-width: 72ch; }
 .cb-edit__facts { color: var(--muted); font-size: 0.8125rem; }
