@@ -230,6 +230,10 @@ for redistribution.
   `site/data/configs/convars.json`, each retail convar's name, default, range, flags and Valve's
   one-line description, as facts read from that public dump of the game's data and credited to
   Valve on the page. The dump file itself is not published.
+  The console command index at sigilmods.app/deadlock-console-commands publishes, in
+  `site/data/cvars.json`, every convar's and console command's name, default, range, flags and
+  Valve's help text from `DumpSource2/convars.txt` and `commands.txt`, with the build each first
+  appeared in, read from the mirror's commit history. The dump files are not published.
 
 **OptimizationLock and OptiLock (performance configs)**
 - Source: https://github.com/Sqooky/OptimizationLock and https://github.com/dacooderr/OptiLock

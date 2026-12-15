@@ -262,10 +262,24 @@ added; the scheduled job never writes images.
 
 The publish job has `contents: write`, applies the generate job's patch file, refuses any path
 outside `site/data/patches/` (this covers `builds.json`), `site/patches/` (and `site/patches/hero/`), `site/patches.{html,md}`,
-`site/sitemap.xml` and `site/llms*.txt`, commits as `github-actions[bot]` and pushes to `main`.
+`site/sitemap.xml`, `site/llms*.txt`, and the console command index (`site/data/cvars.json`,
+`site/deadlock-console-commands.{html,md}`), commits as `github-actions[bot]` and pushes to `main`.
 `site/img/heroes/` is not on the list on purpose. Pushes with the default token start no
 workflow, so it cannot loop. If a rule on `main` blocks the bot, the job fails with a clear
 error and nothing is published.
+
+## Console command index (sigilmods.app/deadlock-console-commands)
+
+The same generate job runs `scripts/cvars/generate.py` (tests: `cd scripts/cvars && python3 -m
+unittest`). It reads `DumpSource2/convars.txt` and `DumpSource2/commands.txt` at every mirror
+commit that touched them since the last run (`history` in `site/data/cvars.json`) and keeps each
+entry's name, default, range, flags and Valve's help text, plus `added` (first build whose dump
+lists it) and `changed` (last build that changed its default, range, flags or help; `was` holds
+the old default). The dumps start at build 6395 (March 2026); entries already there have no
+`added`. The step has `continue-on-error`: a list that does not parse keeps the old index and the
+patch diffs still publish. `python3 scripts/cvars/generate.py --rebuild` reads the whole history
+again (about 80 files, under a minute). The page is `site/console_index.py`, `console.js` and
+`console.css`.
 
 ## Backfill
 

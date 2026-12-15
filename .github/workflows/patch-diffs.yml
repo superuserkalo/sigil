@@ -3,8 +3,10 @@ name: patch-diffs
 # Deadlock patch diffs for sigilmods.app/patches. Every 30 minutes, read new game builds from
 # SteamTracking/GameTracking-Deadlock (public data, nothing from it is run), compare the hero,
 # ability and item values with the build before, check them against Valve's notes on Steam, and
-# render the pages. When something changed, a separate job with write access commits only the
-# generated files under site/ to main; Vercel deploys main.
+# render the pages. The same run refreshes the console command index
+# (sigilmods.app/deadlock-console-commands, scripts/cvars) from the game's console lists. When
+# something changed, a separate job with write access commits only the generated files under
+# site/ to main; Vercel deploys main.
 #
 # The generate job is read-only and does all the parsing. The publish job runs no fetched code:
 # it applies a patch file, refuses any path the generator does not own, commits as
@@ -85,6 +87,18 @@ jobs:
         working-directory: scripts/patches
         run: python3 -m unittest
 
+      - name: Test the console command index
+        working-directory: scripts/cvars
+        run: python3 -m unittest
+
+      # Its own step: a console list that does not parse leaves the old index in place and the
+      # patch diffs still publish.
+      - name: Refresh the console command index
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/cvars/generate.py
+
       - name: Read new builds and write the patch data
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -100,7 +114,8 @@ jobs:
         run: |
           set -euo pipefail
           git add -- site/data/patches site/patches site/patches.html site/patches.md \
-            site/sitemap.xml site/llms.txt site/llms-full.txt
+            site/sitemap.xml site/llms.txt site/llms-full.txt \
+            site/data/cvars.json site/deadlock-console-commands.html site/deadlock-console-commands.md
           mkdir -p out
           git diff --cached --binary > out/changes.patch
           cp "$RUNNER_TEMP/new-ids.txt" out/new-ids.txt
@@ -148,7 +163,7 @@ jobs:
             echo "::error::The generated change is ${size} bytes, over the 50 MB cap. Not publishing."
             exit 1
           fi
-          owned='^site/(data/patches/[a-z0-9-]+\.json|patches/(hero/)?[a-z0-9-]+\.(html|md)|patches/feed\.xml|patches\.(html|md)|sitemap\.xml|llms\.txt|llms-full\.txt)$'
+          owned='^site/(data/cvars\.json|deadlock-console-commands\.(html|md)|data/patches/[a-z0-9-]+\.json|patches/(hero/)?[a-z0-9-]+\.(html|md)|patches/feed\.xml|patches\.(html|md)|sitemap\.xml|llms\.txt|llms-full\.txt)$'
           git apply --numstat -z "$PATCH" | tr '\0' '\n' | awk -F'\t' 'NF>=3 {print $3}' > "$RUNNER_TEMP/paths.txt"
           if grep -Ev "$owned" "$RUNNER_TEMP/paths.txt"; then
             echo "::error::The generated change touches files the patch generator does not own (listed above). Not publishing."
