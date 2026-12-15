@@ -222,16 +222,20 @@ fn clean_default(raw: &str) -> String {
 }
 
 /// Parse a DumpSource2 convar list. Entries flagged `developmentonly` or `hidden` are dropped:
-/// a retail game ignores them.
+/// a retail game ignores them. A description line belongs to the header right above it: the
+/// lines under a dropped or unreadable header are dropped with it, never joined onto the last
+/// kept convar.
 pub fn parse_dump(text: &str) -> Vec<Convar> {
     let mut out: Vec<Convar> = Vec::new();
+    // Whether the latest header line became the last entry of `out`.
+    let mut kept = false;
     for line in text.split('\n') {
         let line = line.trim_end_matches('\r');
         if line.trim().is_empty() {
             continue;
         }
         if line.starts_with(char::is_whitespace) {
-            if let Some(last) = out.last_mut() {
+            if let Some(last) = out.last_mut().filter(|_| kept) {
                 let words = line.trim();
                 if words != "<no description>" {
                     if !last.description.is_empty() {
@@ -242,6 +246,7 @@ pub fn parse_dump(text: &str) -> Vec<Convar> {
             }
             continue;
         }
+        kept = false;
         let Some(open) = line.rfind('(') else { continue };
         let head = line[..open].trim_end();
         let inside = line[open + 1..].trim_end().trim_end_matches(')');
@@ -281,6 +286,7 @@ pub fn parse_dump(text: &str) -> Vec<Convar> {
             flags,
             description: String::new(),
         });
+        kept = true;
     }
     out.sort_by(|a, b| a.name.cmp(&b.name));
     out.dedup_by(|a, b| a.name == b.name);
@@ -558,6 +564,24 @@ mod tests {
         assert!(list[4].cheat() && list[4].server_only());
         assert_eq!(list[0].group(), "HUD");
         assert_eq!(list[1].group(), "Performance");
+    }
+
+    /// Regression: `adsp_debug` (no description) carried the help text of every `developmentonly`
+    /// `ai_*` and `anim*` convar listed after it, because the lines under a dropped header were
+    /// joined onto the last kept one.
+    #[test]
+    fn a_dropped_convar_takes_its_description_with_it() {
+        let dump = "adsp_debug 0 (archive)\n\t<no description>\n\n\
+            adsp_door_height 112 (developmentonly defensive)\n\t<no description>\n\n\
+            ai_async_dump_jobs 0 (developmentonly gamedll)\n\tDump the ai async work queue jobs each tick.\n\n\
+            anim_pose_cache 64 (hidden clientdll)\n\tCache size for recently-used pose recipe shapes.\n\n\
+            not a header line\n\tStray text.\n\n\
+            fps_max 400 (min: 0, max: 1000 release)\n\tFrame rate limiter.\n";
+        let list = parse_dump(dump);
+        let names: Vec<&str> = list.iter().map(|convar| convar.name.as_str()).collect();
+        assert_eq!(names, vec!["adsp_debug", "fps_max"]);
+        assert_eq!(list[0].description, "", "Valve gives adsp_debug no description");
+        assert_eq!(list[1].description, "Frame rate limiter.");
     }
 
     #[test]
