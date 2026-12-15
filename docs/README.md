@@ -34,6 +34,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `architecture.md` | active in part | Processes, agent runtime, safety model and network allowlist are maintained; the capability ladder, CLI list and roadmap are a 2026-11-17 record. |
 | `research/deadlock-modding.md` | active | Domain facts with sources. Verify after a game update. |
 | `research/vpk-format.md` | active | VPK v1/v2 layout used by the game index. |
+| `research/deadlock-hitsounds.md` | active | Hit sound events and paths, the `.vsnd_c` layout, and what the site's hitsound builder writes. Not yet heard in game. |
 | `research/patch-feeds.md` | active | Official Deadlock patch feed and file-change sources. |
 | `research/crosshair.md` | active | Reticle convars, HUD geometry, the managed autoexec block, share codes and the community library. |
 | `research/stats.md` | active | Deadlock API endpoints, derived metrics, the Stats page and its cache. |

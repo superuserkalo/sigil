@@ -136,6 +136,11 @@ Players run every release on Windows and report problems, but none of these has 
   on Windows 10 has no 1 px system border along its top; that is expected (`platform/frame_math.rs`
   in Rune says why).
 - Code signing: there is no signing identity.
+- The site's hitsound builder (`/deadlock-hitsound`, `site/hitsound-core.js`): a mod it makes
+  (PCM16 clips with a KV3 v4 CTRL block, at `sounds/hit_indicators/...`) has not been heard in a
+  match. Check that Hit, Headshot, Kill and Immune hit each play the new sound, that a clip longer
+  than the stock one plays to its end, and that a stereo clip plays. The file layout is checked by
+  `node site/test/hitsound.test.mjs`; see `docs/research/deadlock-hitsounds.md`.
 
 `scripts/acceptance.sh` is macOS and Linux oriented; on Windows, use Git Bash and check the same
 steps by hand.
