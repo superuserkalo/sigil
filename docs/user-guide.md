@@ -282,7 +282,9 @@ The built-in configs are OptimizationLock's (Sqooky, Eskay, Piggy, boot, kaizuch
 OptiLock's (dacooder), Deadlock Max FPS (gun fix) from `superuserkalo/deadlock-max-fps` and a set
 from GameBanana. The same GitHub configs, with their settings, are on the website's config builder
 (sigilmods.app/deadlock-config), which patches a `gameinfo.gi` the visitor picks exactly as Sigil
-would; Sigil recognises such a file as its own and can update it or turn it off.
+would; Sigil recognises such a file as its own and can update it or turn it off. The builder also
+gives the whole build (patched files, autoexec.cfg, launch options and a README) as one zip made in
+the browser.
 
 Apply works as Deadlock Mod Manager does: it writes `gameinfo.gi` and, when the config ships video
 settings and the game has made `video.txt`, those too. Every setting is written as the author wrote

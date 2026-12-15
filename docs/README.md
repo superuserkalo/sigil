@@ -54,6 +54,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `runbooks/releasing.md` | active | Signing key, manifest, the release steps with the installer and stable-name assets, the self-updater. |
 | `runbooks/performance.md` | active | Startup, frame time, size and memory: method, measured results, remaining work. |
 | `runbooks/patch-diffs.md` | active | Deadlock patch diffs on sigilmods.app/patches: which builds get a page, rows and layers, the patch JSON schema, the notes check, hero pages, the undocumented changes page, search engines and IndexNow, the publishing workflow, backfill, and the console command index it also refreshes. |
+| `runbooks/showcase-captures.md` | active | The pictures and clips for the config builder's cards and rows: the capture list, the ffmpeg encoding, the `site/data/showcase.json` entry. None captured yet. |
 | `runbooks/patch-watch.md` | active | The patch watcher Worker (`services/patch-watch`): signals and intervals, the free plan arithmetic, switching on the dispatch and Discord, `/status`, what it stores, how to stop it. Deployed log-only. |
 | `runbooks/feedback-factory.md` | active | The feedback factory on the owner's Mac: a scheduled check for new feedback and crash reports, a locked-down fix agent that works on a local branch, and the email to the owner. |
 | `runbooks/acceptance.md` | historical | The 2026-11-16 CLI acceptance run. |
