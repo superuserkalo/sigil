@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock hitsound maker: custom hit, headshot and kill sounds | Sigil</title>
+<meta name="description" content="Make a custom hit sound for Deadlock in your browser. Drop your own sounds for hits, headshots and kills and download a ready mod VPK. Nothing is uploaded.">
+<link rel="canonical" href="https://sigilmods.app/deadlock-hitsound">
+<link rel="alternate" type="text/markdown" href="/deadlock-hitsound.md" title="This page as Markdown">
+<meta name="theme-color" content="#161616">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sigil">
+<meta property="og:title" content="Deadlock hitsound maker: custom hit, headshot and kill sounds | Sigil">
+<meta property="og:description" content="Make a custom hit sound for Deadlock in your browser. Drop your own sounds for hits, headshots and kills and download a ready mod VPK. Nothing is uploaded.">
+<meta property="og:url" content="https://sigilmods.app/deadlock-hitsound">
+<meta property="og:image" content="https://sigilmods.app/img/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deadlock hitsound maker: custom hit, headshot and kill sounds | Sigil">
+<meta name="twitter:description" content="Make a custom hit sound for Deadlock in your browser. Drop your own sounds for hits, headshots and kills and download a ready mod VPK. Nothing is uploaded.">
+<meta name="twitter:image" content="https://sigilmods.app/img/og-v2.jpg">
+<meta name="twitter:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
+<link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/configs.css">
+<link rel="stylesheet" href="/hitsound.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Sigil",
+          "item": "https://sigilmods.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Deadlock hitsound builder",
+          "item": "https://sigilmods.app/deadlock-hitsound"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://sigilmods.app/deadlock-hitsound#tool",
+      "name": "Deadlock hitsound builder",
+      "description": "Make a custom hit sound for Deadlock in your browser. Drop your own sounds for hits, headshots and kills and download a ready mod VPK. Nothing is uploaded.",
+      "url": "https://sigilmods.app/deadlock-hitsound",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sigilmods.app/deadlock-hitsound#questions",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which sounds can I change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hit (every shot that lands, and damage over time), Headshot, Kill (the hit that kills, and your last hits on troopers) and Immune hit (a hit on a target that takes no damage). The game uses the headshot file when you get headshot too, so that one changes as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the load order number matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When two mods replace the same file, the one with the lower number wins. Use a number no other mod in your addons folder has. To beat another hitsound mod, give this one a lower number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe for my account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mod only replaces sound files, as every sound mod on GameBanana does. It changes nothing about how the game plays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What sound works best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Short and dry: under half a second for hits and headshots. The game stops the previous hit sound when a new one starts, so a long tail gets cut off on fast weapons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What format does the mod use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uncompressed 16-bit audio at 44.1 kHz, mono unless you keep stereo. Sounds are converted in your browser, so nothing needs installing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has it been tested in game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The files are read back by Sigil's own VPK and sound decoders in our tests. A check in a live match on Windows is still on our list; if a sound stays silent, tell us on GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need Sigil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sigil installs the file for you, keeps the load order in view, turns it off and on, and fixes gameinfo.gi after updates."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/controls.js"></script>
+<script defer src="/hitsound-core.js"></script>
+<script defer src="/hitsound.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="brand" href="/" aria-label="Sigil home">
+      <img src="/img/mark.png" width="28" height="28" alt="">
+      <img src="/img/wordmark.png" width="56" height="25" alt="" class="brand__word">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <div class="menu" data-menu>
+        <button class="nav__link menu__trigger" type="button" aria-expanded="false" aria-controls="features-menu">Features</button>
+        <div class="menu__panel" id="features-menu">
+          <div class="menu__group"><p class="menu__head" id="menu-mods">Mods</p><ul aria-labelledby="menu-mods"><li><a href="/browse"><span class="menu__name">Browse and search</span><span class="menu__line">Find and install mods from GameBanana</span></a></li><li><a href="/installed"><span class="menu__name">Installed mods</span><span class="menu__line">On and off, load order and overlaps</span></a></li><li><a href="/profiles"><span class="menu__name">Profiles and packs</span><span class="menu__line">Save a setup, switch, share as a code</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-play">Play</p><ul aria-labelledby="menu-play"><li><a href="/launch"><span class="menu__name">Launching</span><span class="menu__line">Modded or vanilla, with checks first</span></a></li><li><a href="/performance"><span class="menu__name">Performance</span><span class="menu__line">Community configs, on and off</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-customise">Customise</p><ul aria-labelledby="menu-customise"><li><a href="/locker"><span class="menu__name">Locker</span><span class="menu__line">Skins per hero, equip and shuffle</span></a></li><li><a href="/crosshair"><span class="menu__name">Crosshair</span><span class="menu__line">Edit at true scale, share and import</span></a></li><li><a href="/autoexec"><span class="menu__name">Autoexec</span><span class="menu__line">autoexec.cfg, commands and launch options</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-insight">Insight</p><ul aria-labelledby="menu-insight"><li><a href="/stats"><span class="menu__name">Stats</span><span class="menu__line">Rank, heroes, matches and items</span></a></li><li><a href="/privacy"><span class="menu__name">Privacy and safety</span><span class="menu__line">What it sends, and how it checks mods</span></a></li></ul></div><div class="menu__group"><p class="menu__head" id="menu-tools">Tools</p><ul aria-labelledby="menu-tools"><li><a href="/deadlock-config"><span class="menu__name">Config builder</span><span class="menu__line">FPS configs, crosshair, binds and FOV in your browser</span></a></li><li><a href="/deadlock-hitsound"><span class="menu__name">Hitsound builder</span><span class="menu__line">Your own hit, headshot and kill sounds as a mod</span></a></li><li><a href="/patches"><span class="menu__name">Patch diffs</span><span class="menu__line">Every Deadlock update, read from the game files</span></a></li></ul></div>
+        </div>
+      </div>
+      <a class="nav__link" href="/deadlock-config">Config builder</a>
+      <a class="nav__link" href="/patches">Patches</a>
+      <a class="nav__link" href="/#guides">Guides</a>
+      <a class="nav__link" href="https://github.com/superuserkalo/sigil/releases">Release notes</a>
+      <a class="nav__link" href="https://github.com/superuserkalo/sigil">GitHub</a>
+    </nav>
+    <a class="btn btn--small" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="nav" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main aria-label="Download for Windows (Sigil installer, .exe)">Download</a>
+    <details class="mnav" data-mnav>
+      <summary class="mnav__btn" aria-label="Menu"><span class="mnav__icon" aria-hidden="true"></span></summary>
+      <nav class="mnav__panel" aria-label="All pages"><p class="mnav__head" id="mnav-mods">Mods</p><ul aria-labelledby="mnav-mods"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li></ul><p class="mnav__head" id="mnav-play">Play</p><ul aria-labelledby="mnav-play"><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li></ul><p class="mnav__head" id="mnav-customise">Customise</p><ul aria-labelledby="mnav-customise"><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li></ul><p class="mnav__head" id="mnav-insight">Insight</p><ul aria-labelledby="mnav-insight"><li><a href="/stats">Stats</a></li><li><a href="/privacy">Privacy and safety</a></li></ul><p class="mnav__head" id="mnav-tools">Tools</p><ul aria-labelledby="mnav-tools"><li><a href="/deadlock-config">Config builder</a></li><li><a href="/deadlock-hitsound">Hitsound builder</a></li><li><a href="/patches">Patch diffs</a></li></ul><p class="mnav__head" id="mnav-guides-and-help">Guides and help</p><ul aria-labelledby="mnav-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/deadlock-gameinfo-gi">gameinfo.gi explained</a></li><li><a href="/deadlock-crosshair-codes">Crosshair codes</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li><li><a href="/about">About</a></li></ul><p class="mnav__head" id="mnav-project">Project</p><ul aria-labelledby="mnav-project"><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil">GitHub</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="cb hs" data-hs>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">Hitsound builder</span></li></ol></nav>
+    <header class="cb-head">
+      <div class="cb-head__text">
+        <h1 id="page-title" class="display">Deadlock hitsound builder</h1>
+        <p class="cb-lede">Swap Deadlock&#x27;s hit, headshot and kill sounds for your own. Drop a sound, hear it, download a mod. Your files never leave your browser.</p>
+      </div>
+    </header>
+    <div class="cb-grid hs-grid">
+      <section class="hs-sounds" aria-labelledby="hs-sounds-title">
+        <h2 class="vh" id="hs-sounds-title">Sounds</h2>
+        <ol class="hs-list"><li class="hs-slot" data-slot="hit"><div class="hs-slot__text"><h3 class="hs-slot__name" id="hs-hit">Hit</h3><p class="hs-slot__line">Every hit you land. Also damage over time ticks.</p><p class="hs-slot__files"><code>damage_send_default_01 to 06</code></p></div><div class="hs-slot__act" data-mount="hit"><label class="ctl-file hs-drop"><input class="ctl-file__input" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.webm" aria-describedby="hs-hit" data-file="hit"><span class="ctl-file__label"><span class="ctl-file__hint">Drop a sound</span><span class="ctl-file__act">Choose file</span></span></label></div></li><li class="hs-slot" data-slot="headshot"><div class="hs-slot__text"><h3 class="hs-slot__name" id="hs-headshot">Headshot</h3><p class="hs-slot__line">A headshot you land. Also plays when you take one.</p><p class="hs-slot__files"><code>damage_send_crit_01 to 06</code></p></div><div class="hs-slot__act" data-mount="headshot"><label class="ctl-file hs-drop"><input class="ctl-file__input" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.webm" aria-describedby="hs-headshot" data-file="headshot"><span class="ctl-file__label"><span class="ctl-file__hint">Drop a sound</span><span class="ctl-file__act">Choose file</span></span></label></div></li><li class="hs-slot" data-slot="kill"><div class="hs-slot__text"><h3 class="hs-slot__name" id="hs-kill">Kill</h3><p class="hs-slot__line">The hit that kills. Also your last hits on troopers.</p><p class="hs-slot__files"><code>damage_send_lethal_01 to 06</code></p></div><div class="hs-slot__act" data-mount="kill"><label class="ctl-file hs-drop"><input class="ctl-file__input" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.webm" aria-describedby="hs-kill" data-file="kill"><span class="ctl-file__label"><span class="ctl-file__hint">Drop a sound</span><span class="ctl-file__act">Choose file</span></span></label></div></li><li class="hs-slot" data-slot="immune"><div class="hs-slot__text"><h3 class="hs-slot__name" id="hs-immune">Immune hit</h3><p class="hs-slot__line">A hit on a target that takes no damage.</p><p class="hs-slot__files"><code>shield/default</code></p></div><div class="hs-slot__act" data-mount="immune"><label class="ctl-file hs-drop"><input class="ctl-file__input" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.webm" aria-describedby="hs-immune" data-file="immune"><span class="ctl-file__label"><span class="ctl-file__hint">Drop a sound</span><span class="ctl-file__act">Choose file</span></span></label></div></li></ol>
+        <p class="hs-err" data-mount="error" role="alert" hidden></p>
+      </section>
+      <aside class="cb-rail hs-rail" aria-label="Options and download">
+        <div class="cb-rail__box hs-box">
+          <h2 class="cb-rail__title" id="hs-options">Options</h2>
+          <label class="ctl-check"><input type="checkbox" data-opt="trim" checked><span class="ctl-check__box" aria-hidden="true"></span><span class="ctl-check__text">Trim silence</span></label>
+          <label class="ctl-check"><input type="checkbox" data-opt="normalize" checked><span class="ctl-check__box" aria-hidden="true"></span><span class="ctl-check__text">Even out the level</span></label>
+          <label class="ctl-check"><input type="checkbox" data-opt="stereo"><span class="ctl-check__box" aria-hidden="true"></span><span class="ctl-check__text">Keep stereo</span></label>
+          <div class="hs-field">
+            <label class="cb-label" for="hs-gain">Volume</label>
+            <div class="hs-range"><input class="ctl-range" id="hs-gain" type="range" min="-12" max="6" step="1" value="0" data-opt="gain"><output class="hs-range__val" for="hs-gain" data-out="gain">0 dB</output></div>
+          </div>
+          <div class="hs-field">
+            <label class="cb-label" for="hs-cut">Longest sound</label>
+            <select class="ctl-select" id="hs-cut" data-opt="cut">
+              <option value="0" selected>Full length</option>
+              <option value="250">0.25 s</option>
+              <option value="500">0.5 s</option>
+              <option value="1000">1 s</option>
+              <option value="2000">2 s</option>
+            </select>
+          </div>
+        </div>
+        <div class="cb-rail__box hs-box">
+          <h2 class="cb-rail__title" id="hs-mod">Your mod</h2>
+          <div class="hs-field">
+            <label class="cb-label" for="hs-slot">Load order</label>
+            <select class="ctl-select" id="hs-slot" data-opt="slot" data-search><option value="1">pak01</option><option value="2">pak02</option><option value="3">pak03</option><option value="4">pak04</option><option value="5">pak05</option><option value="6">pak06</option><option value="7">pak07</option><option value="8">pak08</option><option value="9">pak09</option><option value="10">pak10</option><option value="11">pak11</option><option value="12">pak12</option><option value="13">pak13</option><option value="14">pak14</option><option value="15">pak15</option><option value="16">pak16</option><option value="17">pak17</option><option value="18">pak18</option><option value="19">pak19</option><option value="20">pak20</option><option value="21">pak21</option><option value="22">pak22</option><option value="23">pak23</option><option value="24">pak24</option><option value="25">pak25</option><option value="26">pak26</option><option value="27">pak27</option><option value="28">pak28</option><option value="29">pak29</option><option value="30">pak30</option><option value="31">pak31</option><option value="32">pak32</option><option value="33">pak33</option><option value="34">pak34</option><option value="35">pak35</option><option value="36">pak36</option><option value="37">pak37</option><option value="38">pak38</option><option value="39">pak39</option><option value="40">pak40</option><option value="41">pak41</option><option value="42">pak42</option><option value="43">pak43</option><option value="44">pak44</option><option value="45">pak45</option><option value="46">pak46</option><option value="47">pak47</option><option value="48">pak48</option><option value="49">pak49</option><option value="50">pak50</option><option value="51">pak51</option><option value="52">pak52</option><option value="53">pak53</option><option value="54">pak54</option><option value="55">pak55</option><option value="56">pak56</option><option value="57">pak57</option><option value="58">pak58</option><option value="59">pak59</option><option value="60">pak60</option><option value="61">pak61</option><option value="62">pak62</option><option value="63">pak63</option><option value="64">pak64</option><option value="65">pak65</option><option value="66">pak66</option><option value="67">pak67</option><option value="68">pak68</option><option value="69">pak69</option><option value="70">pak70</option><option value="71">pak71</option><option value="72">pak72</option><option value="73">pak73</option><option value="74">pak74</option><option value="75">pak75</option><option value="76">pak76</option><option value="77">pak77</option><option value="78">pak78</option><option value="79">pak79</option><option value="80">pak80</option><option value="81">pak81</option><option value="82">pak82</option><option value="83">pak83</option><option value="84">pak84</option><option value="85">pak85</option><option value="86">pak86</option><option value="87">pak87</option><option value="88">pak88</option><option value="89">pak89</option><option value="90" selected>pak90</option><option value="91">pak91</option><option value="92">pak92</option><option value="93">pak93</option><option value="94">pak94</option><option value="95">pak95</option><option value="96">pak96</option><option value="97">pak97</option><option value="98">pak98</option><option value="99">pak99</option></select>
+            <p class="cb-note">Lower numbers win when two mods change the same file. Pick one no other mod uses.</p>
+          </div>
+          <p class="hs-sum" data-mount="sum" aria-live="polite">The builder needs JavaScript.</p>
+          <button class="btn hs-get" type="button" data-get disabled>Download pak90_dir.vpk</button>
+          <p class="cb-note">Made in your browser. Nothing is uploaded.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="wrap cb-more">
+    <div class="hs-guide"><section class="hs-guide__part" aria-labelledby="how"><h2 class="hs-guide__title" id="how">How it works</h2><ol><li>Drop a WAV, MP3, OGG or FLAC on each sound you want to replace. Leave the others empty and the game keeps its own.</li><li>Press play to hear the result. Silence at the ends is trimmed and the level is evened out; turn either off under Options.</li><li>Pick a load order number and download the <code>pakNN_dir.vpk</code>.</li></ol></section><section class="hs-guide__part" aria-labelledby="install"><h2 class="hs-guide__title" id="install">Install it</h2><ol><li>Close Deadlock.</li><li>Put the file in <code>steamapps/common/Deadlock/game/citadel/addons</code>. Make the <code>addons</code> folder if it is missing.</li><li>The game loads that folder only when <code>gameinfo.gi</code> lists it. A game update resets that file, so check it after every patch: <a href="/deadlock-gameinfo-gi">the gameinfo.gi fix</a>.</li><li>Start a bot match and hit a trooper.</li></ol></section></div>
+    <section class="faq cb-faq" id="questions" aria-labelledby="questions-title">
+      <div class="faq__in">
+        <h2 id="questions-title" class="heading">Questions</h2>
+        <div class="faq__list"><details class="qa"><summary><h3>Which sounds can I change?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Hit (every shot that lands, and damage over time), Headshot, Kill (the hit that kills, and your last hits on troopers) and Immune hit (a hit on a target that takes no damage). The game uses the headshot file when you get headshot too, so that one changes as well.</p></details><details class="qa"><summary><h3>Why does the load order number matter?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>When two mods replace the same file, the one with the lower number wins. Use a number no other mod in your addons folder has. To beat another hitsound mod, give this one a lower number.</p></details><details class="qa"><summary><h3>Is it safe for my account?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>The mod only replaces sound files, as every sound mod on GameBanana does. It changes nothing about how the game plays.</p></details><details class="qa"><summary><h3>What sound works best?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Short and dry: under half a second for hits and headshots. The game stops the previous hit sound when a new one starts, so a long tail gets cut off on fast weapons.</p></details><details class="qa"><summary><h3>What format does the mod use?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>Uncompressed 16-bit audio at 44.1 kHz, mono unless you keep stereo. Sounds are converted in your browser, so nothing needs installing.</p></details><details class="qa"><summary><h3>Has it been tested in game?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>The files are read back by Sigil&#x27;s own VPK and sound decoders in our tests. A check in a live match on Windows is still on our list; if a sound stays silent, tell us on GitHub.</p></details><details class="qa"><summary><h3>Do I need Sigil?</h3><span class="qa__mark" aria-hidden="true"></span></summary><p>No. Sigil installs the file for you, keeps the load order in view, turns it off and on, and fixes <code>gameinfo.gi</code> after updates.</p></details></div>
+      </div>
+    </section>
+    <section class="getit" aria-labelledby="get-sigil">
+  <div class="getit__main">
+    <h2 id="get-sigil" class="heading">Sigil installs it for you</h2>
+    <p class="getit__line">A free, open-source mod manager for Deadlock.</p>
+  </div>
+  <div class="getit__act"><div class="dl" data-dl><a class="btn" href="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe" data-download="deadlock-hitsound" data-os="windows" data-os-name="Windows" data-os-kind="installer, .exe" data-dl-main data-href-linux="https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage" data-name-linux="Linux" data-kind-linux="AppImage, x86_64" aria-label="Download for Windows (Sigil installer, .exe)">Download for Windows</a><a class="dl__all" href="https://github.com/superuserkalo/sigil/releases/latest">All downloads</a></div><a class="textlink" href="https://github.com/superuserkalo/sigil">View the source on GitHub</a></div>
+  <div class="rate" data-rate hidden><span class="rate__label" id="rate-label">Rate Sigil</span><div class="rate__stars" role="radiogroup" aria-labelledby="rate-label" aria-describedby="rate-line"><button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="1" tabindex="0" aria-label="1 star"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg></button><button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="2" tabindex="-1" aria-label="2 stars"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg></button><button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="3" tabindex="-1" aria-label="3 stars"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg></button><button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="4" tabindex="-1" aria-label="4 stars"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg></button><button type="button" class="rate__star" role="radio" aria-checked="false" data-stars="5" tabindex="-1" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6 12.29 7.44 18.56 7.82 13.71 11.81 15.29 17.88 10 14.5 4.71 17.88 6.29 11.81 1.44 7.82 7.71 7.44Z"/></svg></button></div><p class="rate__line" id="rate-line" aria-live="polite"></p></div>
+</section>
+    <nav class="related" aria-labelledby="related-title">
+      <h2 id="related-title" class="heading">Related pages</h2>
+      <ul><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a><span>The addons folder, VPK names and gameinfo.gi</span></li><li><a href="/deadlock-config">Config builder</a><span>FPS configs, crosshair, binds and FOV in your browser</span></li><li><a href="/installed">Installed mods</a><span>On and off, load order and overlaps</span></li></ul>
+    </nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__rows">
+      <div class="foot__row"><h2 class="foot__head" id="foot-features">Features</h2><ul aria-labelledby="foot-features"><li><a href="/browse">Browse and search</a></li><li><a href="/installed">Installed mods</a></li><li><a href="/profiles">Profiles and packs</a></li><li><a href="/launch">Launching</a></li><li><a href="/performance">Performance</a></li><li><a href="/locker">Locker</a></li><li><a href="/crosshair">Crosshair</a></li><li><a href="/autoexec">Autoexec</a></li><li><a href="/stats">Stats</a></li><li><a href="/deadlock-config">Config builder</a></li><li><a href="/deadlock-hitsound">Hitsound builder</a></li><li><a href="/privacy">Privacy and safety</a></li><li><a href="/patches">Patch diffs</a></li></ul></div>
+      <div class="foot__row"><h2 class="foot__head" id="foot-guides-and-help">Guides and help</h2><ul aria-labelledby="foot-guides-and-help"><li><a href="/how-to-install-deadlock-mods">How to install Deadlock mods</a></li><li><a href="/deadlock-mods-not-working-after-update">Mods not working after an update</a></li><li><a href="/deadlock-gameinfo-gi">gameinfo.gi explained</a></li><li><a href="/deadlock-crosshair-codes">Crosshair codes</a></li><li><a href="/faq">Questions and answers</a></li><li><a href="/contact">Contact and support</a></li><li><a href="/about">About</a></li></ul></div>
+      <div class="foot__row"><h2 class="foot__head" id="foot-project">Project</h2><ul aria-labelledby="foot-project"><li><a href="https://github.com/superuserkalo/sigil">Source on GitHub</a></li><li><a href="https://github.com/superuserkalo/sigil/releases">Release notes</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/docs/user-guide.md">Player guide</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/docs/privacy.md">Privacy notes</a></li><li><a href="https://github.com/superuserkalo/sigil/blob/main/LICENSE">MIT licence</a></li><li><a href="https://github.com/superuserkalo/sigil/issues">Report a bug</a></li></ul></div>
+    </div>
+    <div class="foot__base">
+      <a class="foot__brand" href="/" aria-label="Sigil home"><img src="/img/mark.png" width="20" height="20" alt=""><span>Sigil</span></a>
+      <p class="foot__fine">Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

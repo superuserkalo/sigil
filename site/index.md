@@ -66,6 +66,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 ### Tools
 
 - [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
+- [Hitsound builder](https://sigilmods.app/deadlock-hitsound): Your own hit, headshot and kill sounds as a mod
 - [Patch diffs](https://sigilmods.app/patches): Every Deadlock update, read from the game files
 
 ### Guides

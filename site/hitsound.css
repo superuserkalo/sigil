@@ -1,0 +1,110 @@
+/* The hitsound builder (/deadlock-hitsound). Loaded on this page only, after configs.css, whose
+   controls (ctl-*) and builder frame (cb-head, cb-grid, cb-rail, cb-more) it reuses. Follows the
+   system at the top of styles.css: 4 to 96 px spacing, hairlines, 2 px radius, greys only. */
+
+.hs-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.hs-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 16px 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 120ms ease;
+}
+.hs-slot.is-over { background: var(--ctl-tint); }
+.hs-slot__text { display: grid; gap: 4px; min-width: 0; }
+.hs-slot__name { margin: 0; font-size: var(--size-body); line-height: 1.3; color: var(--ink); font-weight: 600; }
+.hs-slot__line { margin: 0; color: var(--prose); font-size: var(--size-fine); }
+.hs-slot__files { margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.hs-slot__files code { font-family: var(--ctl-mono); font-size: inherit; color: inherit; background: none; padding: 0; overflow-wrap: anywhere; }
+.hs-slot__act { min-width: 0; }
+.hs-slot__err { margin: 8px 0 0; color: oklch(0.82 0.1 70); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.hs .hs-drop .ctl-file__label { min-height: 72px; justify-content: space-between; }
+.hs-slot.is-over .ctl-file__label { border-color: var(--ink); border-style: solid; }
+
+/* A loaded sound: play, the waveform with the name under it, then Replace and Remove. */
+.hs-clip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  min-height: 72px;
+  padding: 12px 16px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+.hs-clip__body { display: grid; gap: 6px; min-width: 0; }
+.hs-wave { display: block; width: 100%; height: 28px; color: var(--muted); }
+.hs-clip__meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: 0.8125rem; line-height: 1.4; min-width: 0; }
+.hs-clip__name { color: var(--ink); font-family: var(--ctl-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.hs-clip__info { color: var(--muted); }
+.hs-clip__act { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+
+.hs-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms var(--ease-out);
+}
+.hs-play:active { transform: scale(0.96); }
+.hs-play:disabled { opacity: 0.4; cursor: default; }
+.hs-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* A triangle to play, a square to stop. */
+.hs-play__icon {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent currentColor;
+}
+.hs-play.is-playing .hs-play__icon { width: 12px; height: 12px; margin: 0; border: 0; background: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .hs-play:not(:disabled):hover { background: var(--accent-hover); }
+}
+
+/* Rail */
+.hs-rail { display: grid; gap: 16px; }
+.hs-box .ctl-check { min-height: 32px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .hs-box .ctl-check { min-height: 40px; }
+}
+.hs-field { display: grid; gap: 8px; padding-top: 4px; }
+.hs-field .ctl-select__btn, .hs-field select.ctl-select { width: 100%; }
+.hs-range { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
+.hs-range__val { color: var(--ink); font-family: var(--ctl-mono); font-size: 0.8125rem; text-align: right; font-variant-numeric: tabular-nums; }
+.hs-sum { margin: 4px 0 0; color: var(--prose); font-size: 0.8125rem; line-height: 1.5; }
+.hs .hs-get { width: 100%; min-height: 44px; }
+.hs .hs-get:disabled { opacity: 0.4; cursor: default; transform: none; }
+.hs:not(.is-live) .hs-get { display: none; }
+
+/* How it works and Install, side by side */
+.hs-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.hs-guide__title { margin: 0 0 16px; font-size: var(--size-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.hs-guide ol { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.hs-guide li { padding-left: 4px; }
+.hs-guide code { font-family: var(--ctl-mono); font-size: 0.875em; overflow-wrap: anywhere; }
+.hs-guide a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.hs .cb-more .faq { margin-top: 64px; }
+
+@media (max-width: 900px) {
+  .hs-guide { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+@media (max-width: 640px) {
+  .hs-slot { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 0; }
+  .hs-clip { grid-template-columns: auto minmax(0, 1fr); }
+  .hs-clip__act { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-play, .hs-play:active { transition: none; transform: none; }
+}
