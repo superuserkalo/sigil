@@ -806,7 +806,8 @@
     var mine = has(S.perf.edits, r.key) ? S.perf.edits[r.key] : "";
     var id = "edit-" + domId(r.key);
     var lines = [];
-    lines.push('<p class="cb-edit__key">' + h(r.key) + "</p>");
+    // The name links to its entry in the console command index.
+    lines.push('<p class="cb-edit__key"><a href="/deadlock-console-commands?q=' + encodeURIComponent("^" + r.key + "$") + '" title="Look it up in the console command index">' + h(r.key) + "</a></p>");
     lines.push('<p class="cb-edit__help">' + h(f ? (f.help || "Valve wrote no description for this setting.") : "Not in Valve's public list of settings.") + "</p>");
     if (f) {
       var facts = "Default " + (f.d === "" ? "empty" : f.d);

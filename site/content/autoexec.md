@@ -21,7 +21,7 @@ Save backs the file up first, and creates it if it does not exist yet. You can a
 
 ## The command library
 
-The library lists premade commands by category, such as matchmaking, and searches every console variable the game knows. Each entry says what it does, and one press adds it to your file. A premade command that replaces another says so: the matchmaking region settings, for example, all set the same variable.
+The library lists premade commands by category, such as matchmaking, and searches every console variable the game knows (the same list is on the site as [Deadlock console commands](/deadlock-console-commands)). Each entry says what it does, and one press adds it to your file. A premade command that replaces another says so: the matchmaking region settings, for example, all set the same variable.
 
 ## Launch options
 
