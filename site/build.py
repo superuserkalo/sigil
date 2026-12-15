@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ beside the served files
 import configs  # noqa: E402  the /deadlock-config builder page
+import console_index  # noqa: E402  the /deadlock-console-commands index
 import crosshair_codes  # noqa: E402  the crosshair gallery on /deadlock-crosshair-codes
 import hitsound  # noqa: E402  the /deadlock-hitsound builder page
 import patches  # noqa: E402  the /patches Deadlock patch diffs section
@@ -286,7 +287,8 @@ def load_pages():
         meta.setdefault("updated", meta["published"])
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
-             "autoexec", "stats", "deadlock-config", "deadlock-hitsound", "privacy", "how-to-install-deadlock-mods",
+             "autoexec", "stats", "deadlock-config", "deadlock-hitsound", "deadlock-console-commands", "privacy",
+             "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
              "faq", "contact", "about"]
     pages.sort(key=lambda p: order.index(p["slug"]) if p["slug"] in order else 99)
@@ -762,6 +764,8 @@ def build_page(page, pages):
         return configs.build_page(page, pages, globals())
     if page["kind"] == "hitsound":
         return hitsound.build_page(page, pages, globals())
+    if page["kind"] == "cvars":
+        return console_index.build_page(page, pages, globals())
     by_slug = {p["slug"]: p for p in pages}
     slug = page["slug"]
     jsonld = [breadcrumb_ld(page)]
