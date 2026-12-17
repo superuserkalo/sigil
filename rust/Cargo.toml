@@ -40,9 +40,87 @@ accesskit_macos = { path = "../vendor/rune/vendor/accesskit_macos" }
 valve_pak = { git = "https://github.com/Slush97/vpkmerge", rev = "df4158673f4e700b9dda4db76ed9f193440b24ba" }
 
 # Shipped builds: one codegen unit and fat LTO (docs/runbooks/performance.md).
+# Keep dah-desktop (which monomorphizes Rune's generic Runtime<State>) and the hot rendering,
+# layout, text, image-decode, and GPU crates at opt-level = 3 while compiling cold workspace
+# crates and cold dependencies at opt-level = "s".
 [profile.release]
+opt-level = 3
 codegen-units = 1
 lto = "fat"
+
+[profile.release.package."*"]
+opt-level = "s"
+[profile.release.package.deadlock-core]
+opt-level = "s"
+[profile.release.package.dah-rs]
+opt-level = "s"
+[profile.release.package.sigil-viewer]
+opt-level = "s"
+
+[profile.release.package.rune]
+opt-level = 3
+[profile.release.package.rune-kit]
+opt-level = 3
+[profile.release.package.rune-motion]
+opt-level = 3
+[profile.release.package.rune-taffy]
+opt-level = 3
+[profile.release.package.rune-staging]
+opt-level = 3
+[profile.release.package.taffy]
+opt-level = 3
+[profile.release.package.parley]
+opt-level = 3
+[profile.release.package.parley_engine]
+opt-level = 3
+[profile.release.package.swash]
+opt-level = 3
+[profile.release.package.skrifa]
+opt-level = 3
+[profile.release.package.harfrust]
+opt-level = 3
+[profile.release.package.read-fonts]
+opt-level = 3
+[profile.release.package.fontique]
+opt-level = 3
+[profile.release.package.zeno]
+opt-level = 3
+[profile.release.package.tiny-skia]
+opt-level = 3
+[profile.release.package.tiny-skia-path]
+opt-level = 3
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.image-webp]
+opt-level = 3
+[profile.release.package.zune-core]
+opt-level = 3
+[profile.release.package.zune-jpeg]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.flate2]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.yazi]
+opt-level = 3
+[profile.release.package.wgpu]
+opt-level = 3
+[profile.release.package.wgpu-core]
+opt-level = 3
+[profile.release.package.wgpu-hal]
+opt-level = 3
+[profile.release.package.hashbrown]
+opt-level = 3
+[profile.release.package.blake3]
+opt-level = 3
+[profile.release.package.bytemuck]
+opt-level = 3
+[profile.release.package.simd-adler32]
+opt-level = 3
+[profile.release.package.crc32fast]
+opt-level = 3
 
 # Release code without fat LTO, for measuring memory and frame behaviour quickly. Ship builds
 # use `release`.
