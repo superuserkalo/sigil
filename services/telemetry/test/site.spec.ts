@@ -60,6 +60,11 @@ describe("site download counter", () => {
     expect((await post({ ...click, position: "x".repeat(400) })).status).toBe(400);
     expect(await rows()).toHaveLength(0);
     expect(parseClick(click)).toEqual(click);
+    expect(parseClick({ os: "windows", position: "config-handoff", page: "/deadlock-config" })).toEqual({
+      os: "windows",
+      position: "config-handoff",
+      page: "/deadlock-config",
+    });
   });
 
   it("only takes a POST", async () => {

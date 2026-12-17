@@ -35,8 +35,8 @@ const SLUGS: readonly string[] = [
   "profiles",
   "stats",
 ];
-/** Where a Download button can sit: the header, the hero, the bottom panel, or a page's own panel. */
-const POSITIONS: ReadonlySet<string> = new Set(["nav", "hero", "footer", ...SLUGS]);
+/** Where a Download button can sit: the header, the hero, the bottom panel, the config builder handoff, or a page's own panel. */
+const POSITIONS: ReadonlySet<string> = new Set(["nav", "hero", "footer", "config-handoff", ...SLUGS]);
 const PAGES: ReadonlySet<string> = new Set(["/", ...SLUGS.map((slug) => `/${slug}`)]);
 const COUNTRY = /^[A-Z]{2}$/;
 
