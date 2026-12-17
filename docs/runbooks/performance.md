@@ -2,7 +2,7 @@
 
 Status: active. Measured on macOS 26.0 (Apple silicon) only; the Windows exe size is measured from
 a cross build, its run time is not.
-Updated: 2026-12-01
+Updated: 2026-12-17
 
 How Sigil is measured, what changed in the 2026-11-17 pass and what is left. The method follows
 the Rust Performance Book as bundled in the `rust-performance` skill: one falsifiable experiment at
@@ -587,6 +587,137 @@ second when it leaves. Hold the button on a switch or row: it should darken befo
 switch should flip on release with no wait. Whether 0.08 white is enough of a press on the light
 theme and on glass is a judgement only a real screen can make.
 
+## End-to-end pass (2026-12-17)
+
+Full-stack optimization pass on branch `neon/perf` (macOS 26, Apple silicon, Rust 1.99.1,
+`aarch64-apple-darwin`) targeting startup latency, per-frame CPU and GPU cost, peak RSS and
+physical footprint, and release binary size.
+
+### Method notes
+
+- **Isolated data dir**: every headless and live measurement ran with a fresh `SIGIL_DATA_DIR` so
+  disk caches and prefs stayed identical across binaries.
+- **Paired alternated A/B harness** (`.scratch/perf/ab.py`): each iteration runs baseline (A) then
+  candidate (B) back-to-back (and alternates order on live runs) to cancel Apple silicon thermal
+  drift and background OS jitter. Reports medians across runs plus the median paired delta
+  (`B - A`).
+- **Two build tiers**: incremental experiments were A/B-tested on a fast profile (`fastrel`:
+  `opt-level = 3`, thin LTO, `codegen-units = 16`) with `--features rune/frame-profile` (`upd`,
+  `pnt`, `cpu`, `allocs/fr`) and 2x headless snapshot parity checks (`--snap`). The final comparison
+  below runs paired A/B on full `--release` (fat LTO, `codegen-units = 1`) binaries built from
+  `origin/main` vs final `neon/perf`.
+- **Profiling tools**: `xctrace` Time Profiler on release-with-symbols builds, Rune's
+  `RUNE_COMMIT_BUDGET_MS=2` commit phase logs, `rune/frame-profile` per-frame phase breakdown, and
+  `/usr/bin/time -l` (`maximum resident set size`, `peak memory footprint`, `instructions retired`).
+- **Metal in-flight ring note**: in headless 240-frame runs, Metal's 64-frame in-flight ring
+  throttles `queue.submit()` to GPU completion speed. As a result, `mean` and `p50` track GPU frame
+  time (moving most when offscreen `clip_rounded` layers are removed), while UI-thread CPU work is
+  captured directly by `rune/frame-profile` (`upd`/`pnt`/`cpu`) and retired instructions (`inst`).
+
+### Baseline vs final (`--release`, fat LTO, paired A/B)
+
+| Metric | Baseline (`origin/main`) | Final (`neon/perf`) | Delta |
+| --- | ---: | ---: | ---: |
+| Release binary (`dah-desktop`, macOS arm64) | 84,955,984 B (81.02 MiB) | 75,806,272 B (72.29 MiB) | -9,149,712 B (-10.77%) |
+| Headless startup wall (n=30, `--frames 1`) | 57.06 ms | 53.63 ms | -3.27 ms (-6.0%) |
+| Headless startup first frame (n=30) | 7.54 ms | 7.55 ms | +0.02 ms (+0.2%) |
+| Headless startup peak RSS (n=30) | 39.81 MB | 39.02 MB | -0.82 MB (-2.0%) |
+| Headless startup footprint (n=30) | 148.61 MB | 148.34 MB | -0.29 MB (-0.2%) |
+| Headless startup instructions (n=30) | 224.44M | 213.47M | -11.11M (-4.9%) |
+| Live startup `ready_ms` (n=10, `RUNE_READY_DIR`) | 191.0 ms | 192.0 ms | -0.5 ms paired (flat) |
+| Live startup peak RSS (n=10) | 114.2 MB | 114.1 MB | -0.1 MB (-0.1%) |
+| `stats-profile` initial commit (`--frames 1`, n=5) | 102.30 ms | 9.90 ms | -92.40 ms (-90.3%) |
+| `stats-profile` first frame (`--frames 1`, n=5) | 111.59 ms | 18.53 ms | -93.06 ms (-83.4%) |
+
+All 11 scenes under `wheel.json` (240 frames, 60 fps, 2x scale, `1360x860`, n=5 paired):
+
+| Scene | First (ms) | Mean (ms) | p50 (ms) | p95 (ms) | Max (ms) | Peak RSS (MB) | Footprint (MB) | Instructions (M) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `browse-fixture` | 2.73 -> 2.58 (-5.5%) | 3.92 -> 3.89 (-0.9%) | 4.08 -> 4.10 | 7.82 -> 7.67 (-1.9%) | 14.28 -> 15.02 | 103.22 -> 103.09 (-0.1%) | 401.34 -> 399.78 (-0.4%) | 1680.6 -> 1570.5 (-6.5%) |
+| `browse-dashboard` | 8.87 -> 8.02 (-9.6%) | 6.01 -> 5.89 (-2.0%) | 5.01 -> 5.72 | 14.60 -> 13.81 (-5.5%) | 21.90 -> 19.76 (-9.8%) | 189.78 -> 173.47 (-8.6%) | 510.75 -> 481.30 (-5.8%) | 4228.7 -> 3413.2 (-19.3%) |
+| `stats-profile` | 2.23 -> 1.75 (-21.5%) | 5.04 -> 5.11 (+1.3%) | 4.20 -> 4.16 | 13.00 -> 12.40 (-4.7%) | 16.81 -> 18.09 | 80.14 -> 77.92 (-2.8%) | 320.11 -> 318.45 (-0.5%) | 2228.3 -> 976.0 (-56.2%) |
+| `locker` | 4.50 -> 5.00 (+11.1%) | 7.55 -> 6.55 (-13.3%) | 9.44 -> 8.08 (-14.4%) | 12.93 -> 12.28 (-5.0%) | 17.49 -> 16.13 (-7.8%) | 93.02 -> 92.25 (-0.8%) | 335.55 -> 335.20 (-0.1%) | 1362.7 -> 1259.2 (-7.6%) |
+| `installed` | 1.37 -> 1.32 (-3.6%) | 1.86 -> 1.84 (-0.9%) | 2.23 -> 2.23 | 2.88 -> 2.87 (-0.2%) | 3.09 -> 3.35 | 56.47 -> 55.72 (-1.3%) | 314.74 -> 314.39 (-0.1%) | 469.7 -> 444.2 (-5.4%) |
+| `installed-stress` | 4.23 -> 4.06 (-4.0%) | 4.71 -> 4.77 (+1.2%) | 6.06 -> 6.19 | 7.52 -> 8.17 (+8.6%) | 10.26 -> 10.64 | 112.36 -> 111.41 (-0.8%) | 359.00 -> 359.52 (+0.1%) | 3175.4 -> 2760.1 (-13.1%) |
+| `installed-list-stress` | 3.30 -> 3.18 (-3.6%) | 3.73 -> 3.60 (-3.4%) | 4.81 -> 4.58 (-4.8%) | 6.46 -> 5.53 (-14.4%) | 8.65 -> 8.40 (-2.9%) | 103.78 -> 103.17 (-0.6%) | 345.44 -> 344.05 (-0.4%) | 3200.6 -> 2832.8 (-11.5%) |
+| `performance` | 1.77 -> 1.60 (-9.6%) | 3.16 -> 3.18 (+0.7%) | 3.94 -> 3.93 | 4.90 -> 4.90 (+0.1%) | 5.53 -> 5.75 | 72.92 -> 72.44 (-0.7%) | 319.39 -> 318.89 (-0.2%) | 836.5 -> 765.1 (-8.5%) |
+| `servers` | 1.89 -> 1.77 (-6.3%) | 3.18 -> 3.22 (+1.3%) | 3.83 -> 3.97 | 4.77 -> 4.80 (+0.5%) | 5.99 -> 7.92 | 61.88 -> 61.16 (-1.2%) | 310.59 -> 309.16 (-0.5%) | 722.2 -> 660.4 (-8.6%) |
+| `autoexec` | 1.64 -> 1.51 (-7.9%) | 1.88 -> 1.89 (+0.8%) | 2.25 -> 2.24 | 2.91 -> 2.91 (-0.1%) | 3.42 -> 5.25 | 56.66 -> 56.05 (-1.1%) | 308.31 -> 308.06 (-0.1%) | 512.8 -> 486.4 (-5.1%) |
+| `crosshair` | 4.30 -> 3.36 (-21.9%) | 5.21 -> 5.26 (+1.2%) | 6.66 -> 6.74 | 8.25 -> 8.01 (-2.9%) | 10.86 -> 10.75 (-1.0%) | 137.31 -> 116.95 (-14.8%) | 377.03 -> 356.59 (-5.4%) | 2727.0 -> 1570.2 (-42.4%) |
+
+### Changes kept (12 commits)
+
+1. **`144ecc1` Disable unused `rune` and `zip` default features**: set `default-features = false`
+   on `rune` (dropping unused `ogg-audio` and `svg`) and `zip` in `dah-rs` (keeping `deflate`).
+   Dropped 265 lines of dead transitive crates (`aes`, `cipher`, `opuscule`, `resvg`) and cut binary
+   size by 1.69 MB in `fastrel`.
+2. **`a12e7ab` Lazy Crosshair scene art and release on page leave**: decode only the active scene's
+   2560x1440 WebP backdrop on demand instead of queuing all backdrops eagerly, and call
+   `release_art` on page navigation (`State::go`). Cut `crosshair` peak RSS by 20.4 MB (-14.8%) and
+   retired instructions by 42.4%.
+3. **`6513a47` Trim startup disk scans, duplicate prefs load, and brand decodes**: reuse `Prefs`
+   loaded in `main()` inside `init_state()`, skip agent-only disk scans when `!prefs::AGENT`, skip
+   `all_scenes()` unless headless or `--scene`/`--list-scenes`, queue only the active theme's two
+   brand PNGs (loading the opposite pair on theme switch), and defer macOS Dock icon decode until
+   after the first frame. Cut headless startup wall time by 3.3 ms (-6.0%) and instructions by 4.9%.
+4. **`bd08726` Skip platform font fallback scan when symbol families cover glyph** (Rune patch
+   `0022`): before calling `platform::fallback_family_files()` on non-Windows, check whether
+   already-loaded `symbol_families` cover the missing characters (avoiding a 90 ms CoreText full
+   system font enumeration on arrows/dingbats). Cut `stats-profile` initial commit from 102.3 ms to
+   9.9 ms (-90.3%) and 240-frame instructions by 56.2%.
+5. **`b94ecf9` Trim rounded clip against hard rect to avoid offscreen layers** (Rune patch `0023`):
+   geometrically trim an outer rounded clip when a hard clip clears the affected corner squares
+   (when `fade == [0.0; 4]`), and drop an ancestor rounded clip when a child's own rounded clip
+   misses all four ancestor corners. Cut `browse-dashboard` RSS by 7.3 MB and `crosshair` UI-thread
+   CPU by 24.4% (allocs/fr -55.6%).
+6. **`c8f3604` Crop Locker cards via UV focus instead of `clip_rounded` layers** (Rune patch
+   `0024`): added `El::surface_focus(x, y)` fractional anchor on `SurfacePlace` and cropped Locker
+   `cover_at` cards via `pixels_fit(..., Fill).surface_focus(...)` with direct `.radius(...)` on the
+   image and scrim, eliminating 46 offscreen `clip_rounded` layers per frame. Cut `locker` mean
+   frame time from 7.55 ms to 6.55 ms (-13.3%) and p50 from 9.44 ms to 8.08 ms (-14.4%).
+7. **`74ec101` Avoid `clip_rounded` offscreen layers on Browse tiles and cards**: round top corners
+   directly on carousel tile artwork and attach `clip_corners` on Browse tiles and grid cards only
+   when NSFW `veil` needs blur clipping. Cut `browse-dashboard` peak RSS by another 7.2 MB (total
+   -16.2 MB, -8.6%), footprint by 29.6 MB (-5.8%), and UI-thread CPU by 19.3%.
+8. **`82bcbba` Pre-index hover and press nodes and skip unneeded checks** (Rune patch `0025`):
+   maintain `interaction_nodes` and hover-mode flags during commit/prune, skip `within_next` and
+   `primary_target` when no hover-active node exists, short-circuit `node_contains` on own rect
+   before parent clips, and defer `allowed()` walks in `hover_flip`. Cut instructions by 4.2% to
+   8.1% across `installed-stress`, `installed-list-stress`, `locker`, and `stats-profile`.
+9. **`1620668` Add property bitmasks to `AnimationStore` and guard build lookups** (Rune patch
+   `0026`): 64-bit `prop_mask` and `active_prop_mask` with per-bucket counts in `AnimationStore` so
+   `is_animating`/`has`/`get`/`target`/`sample` skip `FxMap` lookups in one bit test, plus guards on
+   `group_factor`, `loops`, `static_scales`, and `P_BORDER_BOTTOM` in `Runtime::build`. Cut
+   UI-thread `upd`/`pnt` by 8% to 11.5% on dense scenes.
+10. **`5967079` Pre-index scroll, layout, and virtual-row passes and deduplicate `PaintKeep`** (Rune
+    patch `0027`): maintain pre-indexed lists for `scroll_nodes` (with direct child lists),
+    `scroll_watch_nodes`, `at_bottom_nodes`, `visible_row_nodes`, `layout_nodes`,
+    `screen_layout_nodes`, and `drawn_layout_nodes`, and cache `own_keys` + `dyn_ok` in
+    `PaintKeep::keep_begin` (with a `!any_dyn` fast path). Cut `locker` UI-thread CPU by 12.4% and
+    `installed-list-stress` p95 by 10.5% in `fastrel`.
+11. **`95b1e8d` Use O(1) index lookups in Installed cards, list rows, and filters**: route
+    `card_view`, `list_row`, `groups_in`, `card_marks`, `update_chip`, `install_date`, `notes`, and
+    `hero_guess` through `Index` with borrowed `idx.extra_ref` instead of linear scans and cloning
+    300 `ModExtra` structs per commit; drop redundant `.clip_corners` on childless list-row
+    thumbnails. Cut `installed-stress` allocs/fr by 4.8% and UI-thread CPU by 5.2% to 6.2%.
+12. **`0c8a9e5` Compile cold crates with `opt-level = "s"` while keeping hot UI crates at 3**:
+    set `[profile.release.package."*"]` plus `deadlock-core`, `dah-rs`, and `sigil-viewer` to
+    `opt-level = "s"`, while keeping `[profile.release]` (`dah-desktop`, which monomorphizes
+    `Runtime<State>`) and 32 hot rendering, layout, text, image, and GPU crates at `opt-level = 3`.
+    Cut release binary size by 7.88 MB (-9.42%) with zero frame-time or instruction regression.
+
+### Experiments tried and reverted
+
+- **CoreText `kCTFontFamilyNameAttribute` filter** (`core_text.rs`): narrowing the CoreText font
+  descriptor query only moved `stats-profile` initial commit from 111.4 ms to 108.6 ms because
+  CoreText still enumerates all system descriptors. Reverted and replaced with patch `0022`
+  (checking `symbol_families` before calling CoreText, cutting initial commit to 9.9 ms).
+- **Global `[profile.release] opt-level = "s"` with hot dependency overrides**: setting
+  `opt-level = "s"` on `dah-desktop` itself shrank the release binary by 15.65 MB, but regressed
+  retired instructions by +8.2% to +12.2% across all scenes and `installed-stress`/`installed-list-stress`
+  p95 by +6.1% to +6.7% because Rune's generic `Runtime<dah_desktop::app::State>` monomorphizes in
+  `dah-desktop`. Reverted and replaced with commit `0c8a9e5`.
+
 ## Remaining opportunities
 
 - Locker visits commit several times while its art lands (12 to 24 ms each in `fastrel` here)
@@ -599,21 +730,18 @@ theme and on glass is a judgement only a real screen can make.
 - Windows: measure the launch steps and a toggle on a real install with antivirus; the numbers above
   are from a Mac with no Deadlock install.
 
-- Send the traffic-lights fix upstream to Rune, then drop the local patch. Measure real time to
-  first presented frame with `RUNE_READY_DIR` (`ready_ms`).
+- Send the local Rune patches (`0001` through `0027` in `scripts/patches/rune/`) upstream to Rune,
+  then drop them when bumping the vendored revision.
 - Memory: dropping the main window's D3D12 device while it is minimized (step 3 above says what
-  it needs and why it waits for a Windows machine). The duplicate codec stacks, `opt-level = "s"`
-  for dependencies and `panic = "abort"` remain owner calls.
+  it needs and why it waits for a Windows machine). The duplicate codec stacks and `panic = "abort"`
+  remain owner calls (cold dependencies now use `opt-level = "s"` as of `0c8a9e5`).
 - Size: `rust/crates/tinyagent` pulls reqwest with default features (native-tls, HTTP/2) next to
   ureq's rustls; moving reqwest onto rustls and HTTP/1 would drop one TLS stack and h2. It changes
   the provider transport, so it needs its own decision and a provider test.
 - Size: the `tooling` Rune feature (headless `--snap`, `--tree`, `--script`) is on in release
   builds; Rune documents about 3.4 MB for it. Sigil's own measurement loop uses it, so turning it off
   for the shipped exe only (a desktop cargo feature that packaging disables) is a product call.
-- Stats-profile max frame (about 30 ms) and Locker first frame (about 21 ms) come from first-frame
-  text shaping and GPU uploads; a frame profile (`--features rune/frame-profile`,
-  `RUNE_FRAME_LOG`) would split them by phase.
-- Startup does `init_state` work (game discovery, release refresh, subscriptions) before the
-  window on the UI thread. It is about 30 ms of the 47 ms proxy including process start and exit;
-  profile it on Windows, where Steam library discovery is real.
+- Startup still spends ~30 ms in process launch plus `init_state` work (game discovery, settings,
+  and initial GPU setup on macOS); profile `init_state` on Windows, where Steam library discovery
+  is real.
 - PGO (Build Configuration, "Profile-guided Optimization") is untested.
