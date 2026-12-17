@@ -9,6 +9,12 @@ Install Deadlock mods and keep them working. Sigil is a free open-source Deadloc
 
 Source code: https://github.com/superuserkalo/sigil
 
+## Every line a config changes
+
+Apply a community performance config and read the diff. Turn it off and the stock values come back.
+
+[Performance configs](https://sigilmods.app/performance) | [Build your config in the browser](https://sigilmods.app/deadlock-config)
+
 ## Load order you can read
 
 Every mod in the order the game loads it, with its slot number. A mark shows when two mods change the same file, and Overlap tells you which one the game uses.
@@ -20,12 +26,6 @@ Every mod in the order the game loads it, with its slot number. A mark shows whe
 Search GameBanana in Sigil, open a creator to see everything they made, and install from the card.
 
 [Browsing and search](https://sigilmods.app/browse)
-
-## Every line a config changes
-
-Apply a community performance config and read the diff. Turn it off and the stock values come back.
-
-[Performance configs](https://sigilmods.app/performance)
 
 ## Your last match
 

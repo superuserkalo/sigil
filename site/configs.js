@@ -1488,6 +1488,25 @@
 
   var buildMount = null;
 
+  // The app download the page already resolved for this system (site.js swaps it on Linux),
+  // counted by site.js with position "config-handoff".
+  function sigilDownload() {
+    var a = document.querySelector("a[data-dl-main]");
+    return {
+      href: (a && a.getAttribute("href")) || "https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe",
+      os: (a && a.getAttribute("data-os")) || "windows",
+      name: (a && a.getAttribute("data-os-name")) || "Windows",
+      kind: (a && a.getAttribute("data-os-kind")) || "installer, .exe"
+    };
+  }
+  function handoffHtml() {
+    var d = sigilDownload();
+    return '<p class="cb-note cb-handoff">Or <a class="cb-handoff__link" href="' + h(d.href) +
+      '" data-download="config-handoff" data-os="' + h(d.os) +
+      '" aria-label="Download Sigil for ' + h(d.name) + ' (' + h(d.kind) + ')">apply it with Sigil</a>' +
+      " instead: switch configs on and off to restore stock values, and put them back after a game update resets gameinfo.gi.</p>";
+  }
+
   // A piece of the build: its name and size or count, what it holds, and the step that changes it.
   function sumRow(name, size, what, step, action, empty) {
     return '<li class="cb-sum__row' + (empty ? " is-empty" : "") + '"><span class="cb-sum__name">' + h(name) + "</span>" +
@@ -1522,6 +1541,7 @@
     if (b.files.length) {
       out.push('<div class="cb-pack"><p class="cb-pack__total"><span>Download</span><span class="cb-pack__size">' + h(packLine(b)) + "</span></p>" +
         '<button type="button" class="btn btn--small cb-pack__btn" id="sum-zip" data-zip>Download all (.zip)</button>' +
+        handoffHtml() +
         (c && !b.patched ? '<p class="cb-note">gameinfo.gi comes as lines to paste. <button type="button" class="linkbtn" id="sum-patch" data-go="files">Patch your own file</button></p>' : "") + "</div>");
     }
     out.push('<p class="cb-sum__acts"><button type="button" class="cb-btn" id="sum-files" data-go="files">Get your files</button>' +
@@ -1727,6 +1747,7 @@
       out.push('<section class="cb-file cb-file--all" aria-labelledby="f-all">' +
         fileHead("f-all", "Everything in one zip", b.files.map(function (f) { return f.name; }).join(", ")) +
         '<p class="cb-acts">' + btn("data-zip", "dl-zip", "Download all (.zip)") + '<span class="cb-note">' + h(packLine(b)) + ". Made in your browser.</span></p>" +
+        handoffHtml() +
         (c && !b.patched ? '<p class="cb-file__status">Choose your gameinfo.gi below to get it patched in the zip. Without it, the zip holds the lines to paste.</p>' : "") +
         "</section>");
     }

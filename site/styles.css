@@ -583,7 +583,7 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
 /* Features: one part of the app per panel, cropped so its text reads at screen size. The crop
    starts inside the panel and runs off its right and bottom edges. */
 .feat { padding-top: var(--section); }
-.feat--tiles { padding-top: var(--gap); }
+.feat--next, .feat--tiles { padding-top: var(--gap); }
 .lead, .tile {
   min-width: 0;
   display: flex;
@@ -592,6 +592,13 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   border: 1px solid var(--line);
   overflow: hidden;
 }
+.lead--split, .tile--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  column-gap: clamp(24px, 4vw, 48px);
+  align-items: stretch;
+}
+.tile--wide { grid-column: 1 / -1; }
 .lead__text, .tile__text { padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; }
 .lead__text {
   display: grid;
@@ -599,12 +606,23 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   gap: 12px clamp(32px, 6vw, 96px);
   align-items: end;
 }
+.lead--split .lead__text, .tile--wide .tile__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px);
+}
 .lead__text .feat__title { font-size: var(--size-heading); line-height: 1.25; letter-spacing: -0.012em; grid-row: span 2; align-self: start; }
+.lead--split .lead__text .feat__title { grid-row: auto; align-self: auto; }
 .feat__title { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.008em; }
 .lead__text p, .tile__text p { color: var(--muted); max-width: 52ch; }
 .tile__text p:first-of-type { margin-top: 6px; }
 .tile__text p + p { margin-top: 10px; }
 .lead__text p + p { margin-top: -4px; }
+.lead--split .lead__text p:first-of-type, .tile--wide .tile__text p:first-of-type { margin-top: 12px; }
+.lead--split .lead__text p + p, .tile--wide .tile__text p + p { margin-top: 16px; }
+.feat__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .feat__media {
   margin-top: clamp(24px, 3vw, 36px);
   padding-left: clamp(20px, 3vw, 40px);
@@ -614,6 +632,10 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   align-items: flex-end;
 }
 .lead .feat__media { margin-top: clamp(28px, 3.5vw, 48px); }
+.lead--split .feat__media, .tile--wide .feat__media {
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-left: 0;
+}
 .feat__media .shot {
   min-width: 0;
   border-right: 0;
@@ -788,6 +810,79 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
 @media (hover: hover) {
   .xh__more > summary:hover { color: var(--ink); }
 }
+/* Starter performance configs comparison (/performance): four cards matching the builder's levels. */
+.doc__body > .perf-cmp { max-width: none; margin-top: 12px; }
+.perf-cmp__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+.perf-cmp__line { font-size: var(--size-fine); color: var(--muted); max-width: 56ch; }
+.perf-cmp__try { font-size: var(--size-fine); flex: none; }
+.doc__body .perf-grid {
+  max-width: none;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.doc__body .perf-card + .perf-card { margin-top: 0; }
+.perf-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+.doc__body .perf-card__level {
+  margin: 0;
+  font-size: var(--size-small);
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.perf-card__name {
+  margin-top: 6px;
+  font-size: var(--size-fine);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.perf-card__by { font-weight: 400; color: var(--muted); }
+.perf-card__trade {
+  margin-top: 8px;
+  font-size: var(--size-small);
+  color: var(--prose);
+  line-height: 1.45;
+}
+.perf-card__meta {
+  margin: auto 0 0;
+  padding-top: 14px;
+  display: grid;
+  gap: 4px;
+  font-size: var(--size-small);
+}
+.perf-card__meta > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 4px;
+}
+.perf-card__meta > div:first-child { padding-top: 12px; border-top: 1px solid var(--line); }
+.perf-card__meta dt { color: var(--muted); }
+.perf-card__meta dd { margin: 0; color: var(--prose); font-variant-numeric: tabular-nums; text-align: right; }
+.perf-card__link {
+  margin-top: 14px;
+  font-size: var(--size-fine);
+  align-self: flex-start;
+}
 /* The questions page: groups with a title, each a list of closed questions. */
 .faq__group + .faq__group { margin-top: 48px; }
 .faq__group > h2 { font-size: var(--size-title); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 16px; }
@@ -836,6 +931,7 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
 /* Medium widths */
 @media (max-width: 1100px) {
   .cols { grid-template-columns: repeat(2, 1fr); }
+  .doc__body .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 @media (max-width: 900px) {
   /* The centred navigation needs about 890 px with the brand and the button beside it. Under
@@ -848,6 +944,9 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   .lead__text { grid-template-columns: minmax(0, 1fr); }
   .lead__text .feat__title { grid-row: auto; }
   .lead__text p + p { margin-top: 0; }
+  .lead--split, .tile--wide { display: flex; flex-direction: column; }
+  .lead--split .lead__text, .tile--wide .tile__text { padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; }
+  .lead--split .feat__media, .tile--wide .feat__media { margin-top: clamp(24px, 3vw, 36px); padding-left: clamp(20px, 3vw, 40px); }
   .tiles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .all__row { padding-top: 20px; }
   .all__row h3 { margin-bottom: 12px; }
@@ -867,6 +966,8 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
   .all__row span, .related span { margin-top: 0; }
   .cols { grid-template-columns: 1fr; gap: 24px; }
   .cols p { max-width: none; }
+  .doc__body .perf-grid { grid-template-columns: 1fr; gap: 12px; }
+  .perf-card__link, .perf-cmp__try { display: inline-flex; align-items: center; min-height: 40px; }
   .foot__row { grid-template-columns: 1fr; padding: 10px 0; }
   .foot__row ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .foot__base { flex-direction: column; align-items: flex-start; gap: 10px; }

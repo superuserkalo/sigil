@@ -8,6 +8,7 @@ one-zip download. The HTML written here holds every step's title and one line, t
 and agents. With script the page is a flow: one step on screen, the files last.
 """
 
+import base64
 import json
 import re
 from pathlib import Path
@@ -38,6 +39,9 @@ STEP_SCRIPTS = ["configs-binds.js", "configs-settings.js", "configs-server.js"]
 CODES_LINK = ' <a class="textlink" href="/deadlock-crosshair-codes">Ready crosshairs and codes</a>'
 
 GROUP_LABELS = {"light": "Light", "balanced": "Balanced", "maxfps": "Max FPS", "potato": "Potato"}
+GROUP_ORDER = ("light", "balanced", "maxfps", "potato")
+# Matches STARTERS in configs.js; potato uses perf.json's defaultId.
+STARTERS = {"light": "piggy", "balanced": "optilock-fps", "maxfps": "sqooky"}
 
 
 def _perf():
@@ -58,6 +62,108 @@ def _updated(c):
     """When the author last changed the config, from its upstream commit."""
     d = _date(c.get("date"))
     return f" Updated {d}." if d else ""
+
+
+def _default_count(c):
+    """Setting count matching configs.js defaultCount(c): unique convars, default-on opt-ins and section edits."""
+    seen = set()
+    for k, _ in c.get("convars", []):
+        seen.add(k)
+    for o in c.get("optIns", []):
+        if o.get("on"):
+            seen.add(o["key"])
+    return len(seen) + len(c.get("sectionOps", []))
+
+
+def _builder_href(c, default_id):
+    """Link to /deadlock-config with this config preselected, matching configs.js shareLink()."""
+    if c["id"] == default_id:
+        return "/deadlock-config#performance"
+    payload = json.dumps({"p": {"i": c["id"]}}, separators=(",", ":")).encode("utf-8")
+    code = base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
+    return f"/deadlock-config#performance~{code}"
+
+
+def _starter_configs(perf):
+    """The four starter configs used by configs.js starters(), in Light to Potato order."""
+    if not perf:
+        return []
+    by_id = {c["id"]: c for c in perf.get("configs", [])}
+    default_id = perf.get("defaultId")
+    out = []
+    for gid in GROUP_ORDER:
+        target = default_id if gid == "potato" else STARTERS.get(gid)
+        c = by_id.get(target)
+        if not c or c.get("group") != gid:
+            c = next((x for x in perf.get("configs", []) if x.get("group") == gid), None)
+        if c:
+            out.append(c)
+    return out
+
+
+def starter_configs_html(esc):
+    """Compact side-by-side comparison of the four starter configs for /performance."""
+    perf = _perf()
+    items = _starter_configs(perf)
+    if not items:
+        return ""
+    default_id = perf.get("defaultId")
+    cards = []
+    for c in items:
+        level = GROUP_LABELS[c["group"]]
+        href = _builder_href(c, default_id)
+        count = _default_count(c)
+        updated = _date(c.get("date")) or "Unknown"
+        lic = c["source"]["license"]
+        cards.append(
+            f'<li class="perf-card">'
+            f'<div class="perf-card__top">'
+            f'<h3 class="perf-card__level">{esc(level)}</h3>'
+            f'<p class="perf-card__name">{esc(c["name"])} <span class="perf-card__by">by {esc(c["author"])}</span></p>'
+            f'<p class="perf-card__trade">{esc(c["quality"]["line"])}</p>'
+            f'</div>'
+            f'<dl class="perf-card__meta">'
+            f'<div><dt>Settings</dt><dd>{count}</dd></div>'
+            f'<div><dt>Licence</dt><dd>{esc(lic)}</dd></div>'
+            f'<div><dt>Updated</dt><dd>{esc(updated)}</dd></div>'
+            f'</dl>'
+            f'<a class="perf-card__link textlink" href="{esc(href)}" '
+            f'aria-label="Open {esc(c["name"])} ({esc(level)}) in the config builder">Open in builder</a>'
+            f'</li>'
+        )
+    return (
+        '<div class="perf-cmp">'
+        '<div class="perf-cmp__head">'
+        '<p class="perf-cmp__line">Four starter configs from the browser builder, Light to Potato.</p>'
+        '<a class="textlink perf-cmp__try" href="/deadlock-config">Try it in your browser</a>'
+        '</div>'
+        f'<ul class="perf-grid">{"".join(cards)}</ul>'
+        '</div>'
+    )
+
+
+def starter_configs_md(site):
+    """Markdown twin for the starter configs comparison on /performance."""
+    perf = _perf()
+    items = _starter_configs(perf)
+    if not items:
+        return ""
+    default_id = perf.get("defaultId")
+    lines = [
+        f"Four starter configs from the browser builder ([Try it in your browser]({site}/deadlock-config)):\n",
+        "| Level | Config | Trades | Settings | Licence | Updated |",
+        "| --- | --- | --- | ---: | --- | --- |",
+    ]
+    for c in items:
+        level = GROUP_LABELS[c["group"]]
+        href = site + _builder_href(c, default_id)
+        count = _default_count(c)
+        updated = _date(c.get("date")) or "Unknown"
+        lic = c["source"]["license"]
+        lines.append(
+            f"| {level} | [{c['name']}]({href}) by {c['author']} | {c['quality']['line']} | {count} | {lic} | {updated} |"
+        )
+    return "\n".join(lines)
 
 
 def _config_list(esc, perf):

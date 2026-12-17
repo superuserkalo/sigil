@@ -102,8 +102,19 @@ HOME = {
         "Sigil's Browse page: GameBanana mods with a featured banner, a top ten for the week, and "
         "Launch modded in the sidebar."
     ),
-    # The first row is the lead: one wide crop. The rest are tiles, two to a row.
+    # Performance leads after the hero (split card), followed by Load order (wide crop), then
+    # Browse, Stats and Crosshair.
     "rows": [
+        {
+            "id": "performance",
+            "page": "performance",
+            "heading": "Every line a config changes",
+            "text": "Apply a community performance config and read the diff. Turn it off and the stock values come back.",
+            "img": "/img/home-v3-perf-diff.webp",
+            "alt": "The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green.",
+            "more": "Performance configs",
+            "also": ("deadlock-config", "Build your config in the browser"),
+        },
         {
             "id": "load-order",
             "page": "installed",
@@ -124,15 +135,6 @@ HOME = {
             "img": "/img/home-v3-creator.webp",
             "alt": "A creator in Browse: Wren's mods, likes and views, a link to their GameBanana page, and their mods with Install buttons.",
             "more": "Browsing and search",
-        },
-        {
-            "id": "performance",
-            "page": "performance",
-            "heading": "Every line a config changes",
-            "text": "Apply a community performance config and read the diff. Turn it off and the stock values come back.",
-            "img": "/img/home-v3-perf-diff.webp",
-            "alt": "The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green.",
-            "more": "Performance configs",
         },
         {
             "id": "stats",
@@ -670,22 +672,37 @@ def build_home(pages):
                 f'loading="lazy" decoding="async" alt="{esc(row["alt"])}"></figure>')
 
     def copy(row, tag):
+        links = f'<a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a>'
+        if row.get("also"):
+            also_page, also_label = row["also"]
+            links += f'<a class="textlink" href="/{also_page}">{esc(also_label)}</a>'
+            links_cls = ' class="feat__links"'
+        else:
+            links_cls = ""
         return (f'<{tag} id="{row["id"]}-title" class="feat__title">{esc(row["heading"])}</{tag}>'
                 f'<p>{esc(row["text"])}</p>'
-                f'<p><a class="textlink" href="/{row["page"]}">{esc(row["more"])}</a></p>')
+                f'<p{links_cls}>{links}</p>')
 
-    lead, tiles = HOME["rows"][0], HOME["rows"][1:]
+    first, wide, tiles = HOME["rows"][0], HOME["rows"][1], HOME["rows"][2:]
     tile_html = "".join(
         f"""
-      <article class="tile" id="{t["id"]}" aria-labelledby="{t["id"]}-title">
+      <article class="tile{" tile--wide" if i == len(tiles) - 1 and len(tiles) % 2 == 1 else ""}" id="{t["id"]}" aria-labelledby="{t["id"]}-title">
         <div class="tile__text">{copy(t, "h2")}</div>
         {media(t)}
-      </article>""" for t in tiles)
-    out.append(f"""  <section class="feat feat--lead" id="{lead["id"]}" aria-labelledby="{lead["id"]}-title">
+      </article>""" for i, t in enumerate(tiles))
+    out.append(f"""  <section class="feat feat--lead" id="{first["id"]}" aria-labelledby="{first["id"]}-title">
+    <div class="wrap">
+      <div class="lead lead--split">
+        <div class="lead__text">{copy(first, "h2")}</div>
+        {media(first)}
+      </div>
+    </div>
+  </section>
+  <section class="feat feat--next" id="{wide["id"]}" aria-labelledby="{wide["id"]}-title">
     <div class="wrap">
       <div class="lead">
-        <div class="lead__text">{copy(lead, "h2")}</div>
-        {media(lead)}
+        <div class="lead__text">{copy(wide, "h2")}</div>
+        {media(wide)}
       </div>
     </div>
   </section>
@@ -742,7 +759,11 @@ def build_home(pages):
           dl_markdown() + "\n",
           f"Source code: {GITHUB}\n"]
     for row in HOME["rows"]:
-        md.append(f"## {row['heading']}\n\n{row['text']}\n\n[{row['more']}]({SITE}/{row['page']})\n")
+        links_md = f"[{row['more']}]({SITE}/{row['page']})"
+        if row.get("also"):
+            also_page, also_label = row["also"]
+            links_md += f" | [{also_label}]({SITE}/{also_page})"
+        md.append(f"## {row['heading']}\n\n{row['text']}\n\n{links_md}\n")
     md.append("## Everything Sigil does\n")
     for g in ALL_GROUPS:
         md.append(f"### {g}\n\n" + "\n".join(
@@ -805,6 +826,9 @@ def build_page(page, pages):
         if page["kind"] == "codes":
             body_html = body_html.replace("<p>{{crosshair-gallery}}</p>", crosshair_codes.gallery_html(esc))
             body_md = body_md.replace("{{crosshair-gallery}}", crosshair_codes.gallery_md().strip())
+        if slug == "performance":
+            body_html = body_html.replace("<p>{{starter-configs}}</p>", configs.starter_configs_html(esc))
+            body_md = body_md.replace("{{starter-configs}}", configs.starter_configs_md(SITE).strip())
     if page["kind"] == "howto":
         lst = re.search(r"((?:^\d+\. .+\n)+)", body_md, re.M).group(1)
         steps = [plain(re.sub(r"^\d+\. ", "", s)) for s in lst.strip().split("\n")]

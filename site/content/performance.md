@@ -11,6 +11,10 @@ updated: 2026-12-11
 ---
 Community configs change engine settings in `gameinfo.gi` to trade looks for frames. Sigil's Performance page applies one for you and takes it off again cleanly.
 
+## Starter configs
+
+{{starter-configs}}
+
 ![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](/img/performance-v2.webp)
 
 ## Choosing a config
