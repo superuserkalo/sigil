@@ -1,0 +1,214 @@
+diff --git a/crates/rune-motion/src/store.rs b/crates/rune-motion/src/store.rs
+index e77e3c8..5f6bd28 100644
+--- a/crates/rune-motion/src/store.rs
++++ b/crates/rune-motion/src/store.rs
+@@ -194,6 +194,13 @@ pub struct AnimationStore {
+ 
+     index: FxMap<(u64, u16), u32>,
+     node_head: FxMap<u64, u32>,
++    /// Bitmasks and per-bucket counts over `prop.0 & 63` for existing tracks (`prop_mask`)
++    /// and currently active tracks (`active_prop_mask`), so per-frame paint queries on absent
++    /// or resting properties skip `index` lookups in one bit test.
++    prop_mask: u64,
++    prop_counts: [u32; 64],
++    active_prop_mask: u64,
++    active_prop_counts: [u32; 64],
+ 
+     events: Carry<MotionEvent>,
+     retarget_audit: Option<RetargetAudit>,
+@@ -242,6 +249,10 @@ impl AnimationStore {
+             pending_free: NONE,
+             index: FxMap::default(),
+             node_head: FxMap::default(),
++            prop_mask: 0,
++            prop_counts: [0; 64],
++            active_prop_mask: 0,
++            active_prop_counts: [0; 64],
+             events: Carry::new(),
+             retarget_audit: None,
+         }
+@@ -641,6 +652,9 @@ impl AnimationStore {
+             }
+         };
+         self.index.insert((node.0, prop.0), t);
++        let b = (prop.0 & 63) as usize;
++        self.prop_counts[b] += 1;
++        self.prop_mask |= 1u64 << b;
+         self.node_head.insert(node.0, t);
+         t
+     }
+@@ -942,6 +956,9 @@ impl AnimationStore {
+         if self.t_slot[t] == NONE {
+             self.t_slot[t] = self.active.len() as u32;
+             self.active.push(t as u32);
++            let b = (self.t_meta[t].prop.0 & 63) as usize;
++            self.active_prop_counts[b] += 1;
++            self.active_prop_mask |= 1u64 << b;
+         }
+     }
+ 
+@@ -952,6 +969,11 @@ impl AnimationStore {
+             self.t_slot[moved] = slot as u32;
+         }
+         self.t_slot[t] = NONE;
++        let b = (self.t_meta[t].prop.0 & 63) as usize;
++        self.active_prop_counts[b] -= 1;
++        if self.active_prop_counts[b] == 0 {
++            self.active_prop_mask &= !(1u64 << b);
++        }
+     }
+ 
+     fn push_pending(&mut self, l: usize, mut ev: Pending) {
+@@ -1075,7 +1097,13 @@ impl AnimationStore {
+             self.deactivate(t, slot);
+         }
+         let m = self.t_meta[t];
+-        self.index.remove(&(m.node.0, m.prop.0));
++        if self.index.remove(&(m.node.0, m.prop.0)).is_some() {
++            let b = (m.prop.0 & 63) as usize;
++            self.prop_counts[b] -= 1;
++            if self.prop_counts[b] == 0 {
++                self.prop_mask &= !(1u64 << b);
++            }
++        }
+         self.lane_free[n].push(l0 as u32);
+         // Removal cancels the animation: whoever waits on its completion hears so.
+         self.take_token(t, false);
+diff --git a/crates/rune-motion/src/store/typed.rs b/crates/rune-motion/src/store/typed.rs
+index b3c4f51..3a537d6 100644
+--- a/crates/rune-motion/src/store/typed.rs
++++ b/crates/rune-motion/src/store/typed.rs
+@@ -129,21 +129,33 @@ impl AnimationStore {
+     }
+ 
+     /// The value presented at the last `tick` (what's on screen).
++    #[inline]
+     pub fn get<T: Animatable>(&self, node: NodeId, prop: Prop<T>) -> Option<T> {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return None;
++        }
+         let t = *self.index.get(&(node.0, prop.id.0))? as usize;
+         let l0 = self.t_lane0[t] as usize;
+         Some(T::read_lanes(&self.l_value[l0..l0 + T::LANES]))
+     }
+ 
+     /// The velocity at the last `tick`, in units per second.
++    #[inline]
+     pub fn velocity<T: Animatable>(&self, node: NodeId, prop: Prop<T>) -> Option<T> {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return None;
++        }
+         let t = *self.index.get(&(node.0, prop.id.0))? as usize;
+         let l0 = self.t_lane0[t] as usize;
+         Some(T::read_lanes(&self.l_vel[l0..l0 + T::LANES]))
+     }
+ 
+     /// The exact value at the current `now()` (may be between ticks).
++    #[inline]
+     pub fn sample<T: Animatable>(&self, node: NodeId, prop: Prop<T>) -> Option<T> {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return None;
++        }
+         let t = *self.index.get(&(node.0, prop.id.0))? as usize;
+         let mut out = [0.0; MAX_LANES];
+         let l0 = self.t_lane0[t] as usize;
+@@ -155,7 +167,11 @@ impl AnimationStore {
+     }
+ 
+     /// The exact velocity at the current `now()`.
++    #[inline]
+     pub fn sample_velocity<T: Animatable>(&self, node: NodeId, prop: Prop<T>) -> Option<T> {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return None;
++        }
+         let t = *self.index.get(&(node.0, prop.id.0))? as usize;
+         let mut out = [0.0; MAX_LANES];
+         let l0 = self.t_lane0[t] as usize;
+@@ -167,7 +183,11 @@ impl AnimationStore {
+     }
+ 
+     /// Where the property is going (the latest target, including delayed ones).
++    #[inline]
+     pub fn target<T: Animatable>(&self, node: NodeId, prop: Prop<T>) -> Option<T> {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return None;
++        }
+         let t = *self.index.get(&(node.0, prop.id.0))? as usize;
+         let l0 = self.t_lane0[t] as usize;
+         let mut out = [0.0; MAX_LANES];
+@@ -177,16 +197,28 @@ impl AnimationStore {
+         Some(T::read_lanes(&out[..T::LANES]))
+     }
+ 
++    #[inline]
+     pub fn has<T>(&self, node: NodeId, prop: Prop<T>) -> bool {
++        if (self.prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return false;
++        }
+         self.index.contains_key(&(node.0, prop.id.0))
+     }
+ 
++    #[inline]
+     pub fn is_animating<T>(&self, node: NodeId, prop: Prop<T>) -> bool {
++        if (self.active_prop_mask & (1u64 << (prop.id.0 & 63))) == 0 {
++            return false;
++        }
+         self.index.get(&(node.0, prop.id.0)).is_some_and(|&t| self.t_slot[t as usize] != NONE)
+     }
+ 
+     /// True when any property track on `node` is currently active.
++    #[inline]
+     pub fn is_node_animating(&self, node: NodeId) -> bool {
++        if self.active.is_empty() {
++            return false;
++        }
+         let mut t = self.node_head.get(&node.0).copied().unwrap_or(NONE);
+         while t != NONE {
+             if self.t_slot[t as usize] != NONE {
+diff --git a/crates/rune/src/runtime/paint/build.rs b/crates/rune/src/runtime/paint/build.rs
+index fffcc8c..6eb6d8a 100644
+--- a/crates/rune/src/runtime/paint/build.rs
++++ b/crates/rune/src/runtime/paint/build.rs
+@@ -288,8 +288,12 @@ impl<S: 'static> Runtime<S> {
+             }
+             let mark = if n.vis.mark != 0 { n.vis.mark } else { pinh.mark };
+             let mut own = p.opacity;
+-            let mut hit_own = own * self.group_factor(n, 1.0);
+-            own *= self.group_factor(n, pinh.group);
++            let (mut hit_own, own_factor) = if n.vis.group_opacity.is_some() || n.group_fade {
++                (own * self.group_factor(n, 1.0), self.group_factor(n, pinh.group))
++            } else {
++                (own, 1.0)
++            };
++            own *= own_factor;
+             let base_opacity = (own * pinh.opacity).clamp(0.0, 1.0);
+             let hover_owner = n.vis.hover().a > 0.0 || n.vis_flags.hover_group();
+             let group = if hover_owner {
+@@ -302,7 +306,7 @@ impl<S: 'static> Runtime<S> {
+                 None => (pinh.pressed, pinh.press_to),
+             };
+             // Loops and reveals run on the node's clock (`El::time_scale`).
+-            let track = self.loops.get(&n.id);
++            let track = if self.loops.is_empty() { None } else { self.loops.get(&n.id) };
+             let lnow = if track.is_some() { self.scene.store().node_time(n.id) } else { self.t };
+             let loop_value = track.map(|l| l.sample_at(lnow, self.clock, self.reduced_motion));
+             if fades(n.looping.as_deref().copied()) && let Some(v) = loop_value {
+@@ -338,7 +342,7 @@ impl<S: 'static> Runtime<S> {
+             // counts as moving until it holds still, then rasterizes crisp at its resting scale.
+             let has_live_scale = n.live.iter().any(|b| b.property == crate::live::Property::Scale);
+             let tracked_scale = if has_live_scale { static_k * p.transform.scale.x } else { static_k };
+-            let scale_settling = if tracked_scale != 1.0 || has_live_scale || self.static_scales.contains_key(&n.id) {
++            let scale_settling = if tracked_scale != 1.0 || has_live_scale || (!self.static_scales.is_empty() && self.static_scales.contains_key(&n.id)) {
+                 let t = self.t;
+                 let seen = self.static_scales.entry(n.id).or_insert(ScaleSettle::Still(tracked_scale));
+                 let moving = matches!(seen.step(tracked_scale, t, self.settled, 1e-5, true), crate::machine::Effects::One(_));
+@@ -978,7 +982,8 @@ impl<S: 'static> Runtime<S> {
+                 // A gradient border draws as KIND_GRADIENT with a width: `border` top, `uv` bottom.
+                 // After a switch back to `border`, it stays a gradient until both stops meet.
+                 let store = self.scene.store();
+-                let springing = store.has(n.id, P_BORDER_BOTTOM)
++                let springing = bw > 0.0
++                    && store.has(n.id, P_BORDER_BOTTOM)
+                     && (store.is_animating(n.id, P_BORDER_BOTTOM) || store.is_animating(n.id, P_BORDER));
+                 let border_bottom = (bw > 0.0 && (n.vis.border_bottom.is_some() || springing))
+                     .then(|| premul(self.color(n.id, P_BORDER_BOTTOM, n.vis.border_bottom.unwrap_or(n.vis.border())), o, srgb))
