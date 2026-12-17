@@ -150,12 +150,18 @@ pub enum PresetDialog {
     },
 }
 
-/// The decoded scene captures and their thumbnails.
+/// The decoded scene captures and their thumbnails. Each full-size capture loads on demand when
+/// its scene is selected, and the whole bundle is released on leaving Crosshair (`release_art`).
 pub struct SceneArt {
-    street: Pixels,
-    sandbox: Pixels,
+    street: Option<Pixels>,
+    sandbox: Option<Pixels>,
     street_thumb: Pixels,
     sandbox_thumb: Pixels,
+}
+
+/// Drop the Crosshair scene textures when leaving the page; they reload on return.
+pub fn release_art(s: &mut State) {
+    s.crosshair.art = None;
 }
 
 pub struct View {
@@ -285,7 +291,6 @@ pub fn poll(s: &mut State, tx: &mut Tx) -> bool {
     // The Autoexec page's launch options jobs, until app.rs polls them directly.
     let mut changed = super::autoexec::poll(s);
     if s.screen == Screen::Crosshair
-        && s.crosshair.art.is_none()
         && let Some(cache) = s.images.as_ref()
     {
         let load = |bytes: &'static [u8]| {
@@ -295,13 +300,28 @@ pub fn poll(s: &mut State, tx: &mut Tx) -> bool {
             }
             image.pixels().clone()
         };
-        s.crosshair.art = Some(SceneArt {
-            street: load(STREET),
-            sandbox: load(SANDBOX),
-            street_thumb: load(STREET_THUMB),
-            sandbox_thumb: load(SANDBOX_THUMB),
-        });
-        changed = true;
+        if s.crosshair.art.is_none() {
+            s.crosshair.art = Some(SceneArt {
+                street: None,
+                sandbox: None,
+                street_thumb: load(STREET_THUMB),
+                sandbox_thumb: load(SANDBOX_THUMB),
+            });
+            changed = true;
+        }
+        if let Some(art) = s.crosshair.art.as_mut() {
+            match s.crosshair.scene {
+                Scene::Street if art.street.is_none() => {
+                    art.street = Some(load(STREET));
+                    changed = true;
+                }
+                Scene::Sandbox if art.sandbox.is_none() => {
+                    art.sandbox = Some(load(SANDBOX));
+                    changed = true;
+                }
+                _ => {}
+            }
+        }
     }
     if s.screen == Screen::Crosshair && !s.crosshair.presets_loaded {
         load_presets(s);
@@ -591,8 +611,8 @@ fn stage(s: &State, u: &Ui) -> El {
     // reticle stay centred at any width and the stage clips whatever runs past its edge.
     let mut anchor = el().key("crosshair-anchor").size(0.0, 0.0);
     let scene = match (&v.art, v.scene) {
-        (Some(art), Scene::Street) => Some(&art.street),
-        (Some(art), Scene::Sandbox) => Some(&art.sandbox),
+        (Some(art), Scene::Street) => art.street.as_ref(),
+        (Some(art), Scene::Sandbox) => art.sandbox.as_ref(),
         _ => None,
     };
     if let Some(pixels) = scene {

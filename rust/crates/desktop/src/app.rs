@@ -361,6 +361,7 @@ impl State {
         if self.screen != screen {
             match self.screen {
                 Screen::Locker => crate::data::release_locker_art(self),
+                Screen::Crosshair => screens::crosshair::release_art(self),
                 Screen::Installed => {
                     screens::installed::release_previews(self);
                     // A mod's details opened from its picture belong to Installed.
