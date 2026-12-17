@@ -85,13 +85,31 @@ pub fn poll(st: &mut State) -> bool {
 /// its files, its archive file name and its name. Sorted, without duplicates.
 pub fn heroes_of(st: &State, addon: &AddonRow) -> Vec<String> {
     let entry = super::extra(st, addon);
-    if let Some(hero) = entry.hero.as_ref().filter(|hero| !hero.trim().is_empty()) {
+    heroes_of_parts(st, addon, Some(&entry), super::meta_for(st, addon))
+}
+
+/// [`heroes_of`] using the page's O(1) index, without cloning `ModExtra`.
+pub(in super::super) fn heroes_of_in(
+    st: &State,
+    idx: &super::super::index::Index,
+    addon: &AddonRow,
+) -> Vec<String> {
+    heroes_of_parts(st, addon, idx.extra_ref(st, addon), idx.meta(st, addon))
+}
+
+fn heroes_of_parts(
+    st: &State,
+    addon: &AddonRow,
+    entry: Option<&deadlock_core::mod_extras::ModExtra>,
+    meta: Option<&deadlock_core::import::ModMeta>,
+) -> Vec<String> {
+    if let Some(hero) = entry.and_then(|e| e.hero.as_ref()).filter(|hero| !hero.trim().is_empty()) {
         return vec![hero.clone()];
     }
-    let meta = super::meta_for(st, addon);
-    let linked = entry.gamebanana_id.is_some() || meta.and_then(|meta| meta.gamebanana_id).is_some();
-    let category = entry.category.as_deref().unwrap_or("").trim().to_lowercase();
-    let root = entry.root_category.as_deref().unwrap_or("").trim().to_lowercase();
+    let linked = entry.and_then(|e| e.gamebanana_id).is_some()
+        || meta.and_then(|meta| meta.gamebanana_id).is_some();
+    let category = entry.and_then(|e| e.category.as_deref()).unwrap_or("").trim().to_lowercase();
+    let root = entry.and_then(|e| e.root_category.as_deref()).unwrap_or("").trim().to_lowercase();
     if linked && !eligible(&category, &root) {
         return Vec::new();
     }
@@ -99,9 +117,9 @@ pub fn heroes_of(st: &State, addon: &AddonRow) -> Vec<String> {
     let answer = st.installed.notes.guess.answers.get(&(addon.slot, addon.size_bytes));
     let payload = answer.map(|answer| answer.payload.clone()).unwrap_or(Payload::Unknown);
     let files: Vec<String> = answer.map(|answer| answer.assets.clone()).unwrap_or_default();
-    let file_name = entry.file_name.clone().unwrap_or_default();
-    let name = meta.map(|meta| meta.name.clone()).unwrap_or_default();
-    let levels: [&[&str]; 2] = [&[file_name.as_str()], &[name.as_str()]];
+    let file_name = entry.and_then(|e| e.file_name.as_deref()).unwrap_or("");
+    let name = meta.map(|meta| meta.name.as_str()).unwrap_or("");
+    let levels: [&[&str]; 2] = [&[file_name], &[name]];
     mod_heroes::guess_heroes(&payload, &files, broad, &levels).0
 }
 

@@ -100,9 +100,9 @@ pub(super) fn groups_in<'a>(st: &State, idx: &super::index::Index, shown: &[&'a 
     // Where each group's card is, so a group finds its card at once.
     let mut at: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
     for addon in shown {
-        let extra = idx.extra(st, addon);
+        let extra = idx.extra_ref(st, addon);
         let id = idx.meta(st, addon).and_then(|meta| meta.gamebanana_id);
-        let key = deadlock_core::mod_extras::variant_key(Some(&extra), id);
+        let key = deadlock_core::mod_extras::variant_key(extra, id);
         match key {
             Some(key) => match at.get(&key) {
                 Some(&i) => cards[i].addons.push(addon),
@@ -399,10 +399,11 @@ pub fn picker_dialog(s: &State, u: &Ui) -> Option<El> {
 pub fn list_row(s: &State, u: &Ui, idx: &super::index::Index, card: &Group) -> El {
     let addon = card.primary();
     let slot = addon.slot;
-    let name = idx.meta(s, addon)
+    let meta = idx.meta(s, addon);
+    let name = meta
         .map(|meta| meta.name.clone())
         .unwrap_or_else(|| super::unknown_name(s, addon));
-    let mut detail = match (idx.meta(s, addon), idx.meta(s, addon).and_then(|meta| meta.author.clone())) {
+    let mut detail = match (meta, meta.and_then(|meta| meta.author.as_deref())) {
         (_, Some(author)) => format!("by {author}"),
         (Some(_), None) => super::slot_file_name(addon),
         (None, None) => format!("{}  ·  {}", super::slot_file_name(addon), super::unknown_detail(s, addon)),
@@ -411,16 +412,15 @@ pub fn list_row(s: &State, u: &Ui, idx: &super::index::Index, card: &Group) -> E
         detail = format!("{} files  ·  {detail}", card.addons.len());
     }
     // When it was installed: the cards leave it out, the list keeps it.
-    if let Some(date) = super::install_date(s, addon) {
+    if let Some(date) = super::install_date_in(s, idx, addon) {
         detail = format!("{detail}  ·  {date}");
     }
-    let key = notes::preview_key(s, addon);
+    let key = notes::preview_key_in(s, idx, addon);
     let pixels = key.as_ref().and_then(|key| s.thumbnails.get(key));
     let thumb = match pixels {
         Some(pixels) => el()
             .size(56.0, 32.0)
             .corners([crate::ui::r(4.0); 4])
-            .clip_corners([crate::ui::r(4.0); 4])
             .pixels_fit(pixels, rune::SurfaceFit::Fill),
         None => el()
             .size(56.0, 32.0)
@@ -431,7 +431,7 @@ pub fn list_row(s: &State, u: &Ui, idx: &super::index::Index, card: &Group) -> E
     };
     let selected = s.installed.selected.contains(&slot);
     // The picture opens the mod's details over Installed, when it has a GameBanana page.
-    let thumb = if idx.meta(s, addon).is_some_and(|meta| meta.gamebanana_id.is_some()) {
+    let thumb = if meta.is_some_and(|meta| meta.gamebanana_id.is_some()) {
         super::page_button(u, thumb.key(format!("installed-row-thumb-{slot:02}")), slot, &name)
     } else {
         thumb
@@ -444,13 +444,13 @@ pub fn list_row(s: &State, u: &Ui, idx: &super::index::Index, card: &Group) -> E
     // Marks: the same as the card's, warnings first, at most three.
     // The flat look: an outlined square per mark, not the dark plate the preview needs.
     let mut all: Vec<El> = super::warning_buttons(s, u, addon, false);
-    all.extend(super::card_marks(s, u, addon, false));
+    all.extend(super::card_marks_in(s, u, idx, addon, false));
     let mut marks = row().w(MARKS_W).gap(4.0).center_y().justify_end();
     for mark in all.into_iter().take(3) {
         marks = marks.child(mark);
     }
     // The top tag and the size, at Full width only.
-    let tag = row().w(TAG_W).center_y().children(notes::top_tag(s, addon).map(|label| {
+    let tag = row().w(TAG_W).center_y().children(notes::top_tag_in(s, idx, addon).map(|label| {
         row()
             .h(24.0)
             .px(8.0)

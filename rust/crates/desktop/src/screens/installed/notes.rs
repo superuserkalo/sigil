@@ -373,6 +373,18 @@ pub fn categories(st: &State) -> Vec<String> {
 /// the label fixes of `normalize_category_label`) and its heroes. The order is the tag menu's.
 pub fn tags_of(st: &State, addon: &AddonRow) -> Vec<TagRef> {
     let entry = extra(st, addon);
+    let heroes = hero_guess::heroes_of(st, addon);
+    tags_of_parts(st, Some(&entry), heroes)
+}
+
+/// [`tags_of`] using the page's O(1) index, without cloning `ModExtra`.
+pub(super) fn tags_of_in(st: &State, idx: &super::index::Index, addon: &AddonRow) -> Vec<TagRef> {
+    let entry = idx.extra_ref(st, addon);
+    let heroes = hero_guess::heroes_of_in(st, idx, addon);
+    tags_of_parts(st, entry, heroes)
+}
+
+fn tags_of_parts(st: &State, entry: Option<&ModExtra>, heroes: Vec<String>) -> Vec<TagRef> {
     let mut tags: Vec<TagRef> = Vec::new();
     let push = |tags: &mut Vec<TagRef>, kind: TagKind, label: String| {
         let label = label.trim().to_string();
@@ -380,17 +392,18 @@ pub fn tags_of(st: &State, addon: &AddonRow) -> Vec<TagRef> {
             tags.push((kind, label));
         }
     };
-    for tag in &entry.tags {
-        push(&mut tags, TagKind::Custom, tag.clone());
-    }
-    let heroes = hero_guess::heroes_of(st, addon);
-    for label in [entry.root_category.clone(), entry.category.clone()].into_iter().flatten() {
-        let label = mod_extras::normalize_category_label(&label);
-        // A hero leaf is the hero tag, not a category.
-        if !heroes.iter().any(|hero| hero.eq_ignore_ascii_case(&label))
-            && mod_extras::category_hero(&label).is_none()
-        {
-            push(&mut tags, TagKind::Base, label);
+    if let Some(entry) = entry {
+        for tag in &entry.tags {
+            push(&mut tags, TagKind::Custom, tag.clone());
+        }
+        for label in [entry.root_category.as_deref(), entry.category.as_deref()].into_iter().flatten() {
+            let label = mod_extras::normalize_category_label(label);
+            // A hero leaf is the hero tag, not a category.
+            if !heroes.iter().any(|hero| hero.eq_ignore_ascii_case(&label))
+                && mod_extras::category_hero(&label).is_none()
+            {
+                push(&mut tags, TagKind::Base, label);
+            }
         }
     }
     for hero in heroes {
@@ -438,18 +451,49 @@ pub fn matches(st: &State, addon: &AddonRow) -> bool {
         return true;
     }
     let entry = extra(st, addon);
+    matches_parts(st, addon, Some(&entry), || hero_guess::heroes_of(st, addon), || tags_of(st, addon))
+}
+
+/// [`matches`] using the page's O(1) index, without cloning `ModExtra`.
+pub(super) fn matches_in(st: &State, idx: &super::index::Index, addon: &AddonRow) -> bool {
+    let notes = &st.installed.notes;
+    if notes.hero.is_none()
+        && notes.category.is_none()
+        && notes.tags_in.is_empty()
+        && notes.tags_out.is_empty()
+        && notes.list.is_none()
+    {
+        return true;
+    }
+    matches_parts(
+        st,
+        addon,
+        idx.extra_ref(st, addon),
+        || hero_guess::heroes_of_in(st, idx, addon),
+        || tags_of_in(st, idx, addon),
+    )
+}
+
+fn matches_parts(
+    st: &State,
+    _addon: &AddonRow,
+    entry: Option<&ModExtra>,
+    heroes: impl FnOnce() -> Vec<String>,
+    tags: impl FnOnce() -> Vec<TagRef>,
+) -> bool {
+    let notes = &st.installed.notes;
     if let Some(hero) = &notes.hero
-        && !hero_guess::heroes_of(st, addon).iter().any(|known| known == hero)
+        && !heroes().iter().any(|known| known == hero)
     {
         return false;
     }
     if let Some(category) = &notes.category
-        && entry.category.as_deref() != Some(category.as_str())
+        && entry.and_then(|e| e.category.as_deref()) != Some(category.as_str())
     {
         return false;
     }
     if !notes.tags_in.is_empty() || !notes.tags_out.is_empty() {
-        let tags = tags_of(st, addon);
+        let tags = tags();
         let has = |want: &TagRef| tags.iter().any(|tag| same_tag(tag, want));
         if !notes.tags_in.is_empty() && !notes.tags_in.iter().any(has) {
             return false;
@@ -459,12 +503,13 @@ pub fn matches(st: &State, addon: &AddonRow) -> bool {
         }
     }
     if let Some(list) = &notes.list {
+        let uid = entry.map(|e| e.uid.as_str()).unwrap_or("");
         let member = st
             .installed
             .notes
             .extras
             .list(list)
-            .is_some_and(|list| list.members.iter().any(|uid| uid == &entry.uid));
+            .is_some_and(|list| list.members.iter().any(|known| known == uid));
         if !member {
             return false;
         }
@@ -1480,6 +1525,11 @@ pub fn label_for(st: &State, addon: &AddonRow) -> String {
     mod_extras::variant_label(Some(&entry), &addon.file, addon.slot)
 }
 
+/// [`label_for`] using the page's O(1) index, without cloning `ModExtra`.
+pub(super) fn label_for_in(st: &State, idx: &super::index::Index, addon: &AddonRow) -> String {
+    mod_extras::variant_label(idx.extra_ref(st, addon), &addon.file, addon.slot)
+}
+
 /// The preview image key for a card: the player's own picture first, then GameBanana's.
 pub fn preview_key(st: &State, addon: &AddonRow) -> Option<String> {
     let entry = extra(st, addon);
@@ -1489,9 +1539,21 @@ pub fn preview_key(st: &State, addon: &AddonRow) -> Option<String> {
     meta_for(st, addon).and_then(|meta| meta.thumbnail_url.clone())
 }
 
+/// [`preview_key`] using the page's O(1) index, without cloning `ModExtra`.
+pub(super) fn preview_key_in(st: &State, idx: &super::index::Index, addon: &AddonRow) -> Option<String> {
+    if let Some(path) = idx.extra_ref(st, addon).and_then(|entry| entry.image.as_ref()) {
+        return Some(path.to_string_lossy().into_owned());
+    }
+    idx.meta(st, addon).and_then(|meta| meta.thumbnail_url.clone())
+}
 
 /// The tag the player ranked highest that is not a hero (the hero is in the detail line).
 pub fn top_tag(s: &State, addon: &AddonRow) -> Option<String> {
     tags_of(s, addon).into_iter().find(|(kind, _)| *kind != TagKind::Hero).map(|(_, label)| label)
+}
+
+/// [`top_tag`] using the page's O(1) index, without cloning `ModExtra`.
+pub(super) fn top_tag_in(s: &State, idx: &super::index::Index, addon: &AddonRow) -> Option<String> {
+    tags_of_in(s, idx, addon).into_iter().find(|(kind, _)| *kind != TagKind::Hero).map(|(_, label)| label)
 }
 

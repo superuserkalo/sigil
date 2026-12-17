@@ -491,7 +491,7 @@ fn shown_addons_in<'a>(s: &'a State, idx: &index::Index) -> Vec<&'a AddonRow> {
         .iter()
         .filter(|addon| matches_query(s, idx, addon, &query))
         .filter(|addon| v.source.matches(idx.meta(s, addon)))
-        .filter(|addon| notes::matches(s, addon))
+        .filter(|addon| notes::matches_in(s, idx, addon))
         .filter(|addon| match v.show {
             Show::All => true,
             Show::Enabled => addon.enabled,
@@ -1525,13 +1525,13 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     let addon = card.primary();
     let slot = addon.slot;
     let enable = !addon.enabled;
-    let meta = meta_for(s, addon);
+    let meta = idx.meta(s, addon);
     let compact = s.installed.layout == layout::Layout::Compact;
     let inner = (crate::ui::r(CARD_RADIUS) - 1.0).max(0.0);
     let name = meta
         .map(|meta| meta.name.clone())
         .unwrap_or_else(|| unknown_name(s, addon));
-    let mut detail = match (meta, meta.and_then(|meta| meta.author.clone())) {
+    let mut detail = match (meta, meta.and_then(|meta| meta.author.as_deref())) {
         (_, Some(author)) => format!("by {author}"),
         (Some(_), None) => format!("{}  ·  {}", slot_file_name(addon), addon.size_label()),
         (None, None) => unknown_detail(s, addon),
@@ -1544,9 +1544,9 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
                 &[&on.to_string(), &card.addons.len().to_string()],
             )
         } else {
-            format!("{} files  ·  {}", card.addons.len(), notes::label_for(s, addon))
+            format!("{} files  ·  {}", card.addons.len(), notes::label_for_in(s, idx, addon))
         };
-    } else if let Some(hero) = notes::extra(s, addon).hero {
+    } else if let Some(hero) = idx.extra_ref(s, addon).and_then(|e| e.hero.as_deref()) {
         detail = format!("{detail}  ·  {hero}");
     }
     let menu_open = s.installed.menu == Some(Menu::Card(slot));
@@ -1556,7 +1556,7 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     let show_more = menu_open || hovered;
 
     // The preview: image, or a placeholder; dimmed while the mod is off.
-    let preview_key = notes::preview_key(s, addon);
+    let preview_key = notes::preview_key_in(s, idx, addon);
     let pixels = preview_key
         .as_ref()
         .and_then(|key| s.thumbnails.get(key));
@@ -1672,7 +1672,7 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     // One row of marks, warnings first, at most three (two on small cards): the rest fold
     // into "+N", which opens the card menu. It never wraps, so every card keeps one height.
     let cap = if compact { 2 } else { 3 };
-    let all: Vec<El> = warning_buttons(s, u, addon, true).into_iter().chain(card_marks(s, u, addon, true)).collect();
+    let all: Vec<El> = warning_buttons(s, u, addon, true).into_iter().chain(card_marks_in(s, u, idx, addon, true)).collect();
     let total = all.len();
     let shown_marks = if total > cap { cap - 1 } else { total };
     let mut marks = row().grow(1.0).shrink().min_w(0.0).gap(4.0).justify_end();
@@ -1813,8 +1813,8 @@ pub(super) fn mark_ink(u: &Ui, on_image: bool) -> Color {
     if on_image { Color::WHITE.alpha(0.9) } else { u.muted }
 }
 
-pub(super) fn card_marks(s: &State, u: &Ui, addon: &AddonRow, on_image: bool) -> Vec<El> {
-    let extra = notes::extra(s, addon);
+pub(super) fn card_marks_in(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow, on_image: bool) -> Vec<El> {
+    let Some(extra) = idx.extra_ref(s, addon) else { return Vec::new(); };
     let mut marks = Vec::new();
     // Fixed priority; the caller caps how many show and folds the rest into "+N".
     for (glyph, label, on) in [
@@ -1962,7 +1962,7 @@ fn update_chip(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Optio
         .center_y()
         .radius(crate::ui::r(4.0))
         .fill(Color::BLACK.alpha(0.6))
-        .label(format!("{label} {}", display_name(s, addon)))
+        .label(format!("{label} {}", display_name_in(s, idx, addon)))
         .child(icon(glyph, 12.0).color(Color::WHITE.alpha(0.9)).a11y_hidden())
         .child(text(label).font(MICRO).color(Color::WHITE.alpha(0.9)).a11y_hidden());
     if live {
@@ -1975,7 +1975,7 @@ fn update_chip(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Optio
             .on_press(move |st: &mut State| queue_updates(st, vec![slot]));
     } else if cancellable && !update_cancelling(s) {
         chip = chip
-            .label(fill(tr("Cancel the update of {}"), &[&display_name(s, addon)]))
+            .label(fill(tr("Cancel the update of {}"), &[&display_name_in(s, idx, addon)]))
             .hover(Color::BLACK.alpha(0.78))
             .press(u.press_fill())
             .focusable(true)
@@ -5439,10 +5439,18 @@ fn variant_slots<'a>(s: &'a State, id: u64) -> Vec<&'a AddonRow> {
 /// When a slot's file was installed: the newest journal entry for the slot at this size, else
 /// the library entry's date, in the chosen date format.
 pub fn install_date(s: &State, addon: &AddonRow) -> Option<String> {
+    install_date_meta(s, addon, meta_for(s, addon))
+}
+
+pub(super) fn install_date_in(s: &State, idx: &index::Index, addon: &AddonRow) -> Option<String> {
+    install_date_meta(s, addon, idx.meta(s, addon))
+}
+
+fn install_date_meta(s: &State, addon: &AddonRow, meta: Option<&ModMeta>) -> Option<String> {
     // C16: slot and size, then size alone for a moved mod; a repaired file maps back first.
     let (bytes, _) = deadlock_core::compat_repair::original_of(&s.installed.updates.aliases, addon.size_bytes, None);
     let journal = deadlock_core::library_facts::install_date(&s.installed.updates.journal, addon.slot, bytes);
-    let stamp = journal.or_else(|| meta_for(s, addon).map(|meta| meta.recorded_at.clone()))?;
+    let stamp = journal.or_else(|| meta.map(|meta| meta.recorded_at.clone()))?;
     short_date(&stamp)
 }
 
