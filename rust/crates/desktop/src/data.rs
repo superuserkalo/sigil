@@ -25,9 +25,23 @@ use crate::model::{
     Reference, ReleaseInfo, ReviewItem, ReviewQueue, Target, UploadInfo,
 };
 
+/// Prefs already loaded in `main` before creating the window, reused once by [`init_state`] so
+/// startup does not read and parse `settings.json` twice.
+static STARTUP_PREFS: std::sync::Mutex<Option<crate::prefs::Prefs>> = std::sync::Mutex::new(None);
+
+pub fn stash_startup_prefs(prefs: crate::prefs::Prefs) {
+    if let Ok(mut slot) = STARTUP_PREFS.lock() {
+        *slot = Some(prefs);
+    }
+}
+
 pub fn init_state() -> State {
     let mut state = State::default();
-    state.prefs = crate::prefs::Prefs::load();
+    state.prefs = STARTUP_PREFS
+        .lock()
+        .ok()
+        .and_then(|mut slot| slot.take())
+        .unwrap_or_else(crate::prefs::Prefs::load);
     crate::prefs::apply_game_dir(&state.prefs);
     crate::ui::set_look(state.prefs.theme, state.prefs.accent_color());
     state.screen = state.prefs.opening_page();
@@ -35,13 +49,17 @@ pub fn init_state() -> State {
     let game_root = apply_game_status(&mut state);
     crate::banner::check_now(&mut state);
     load_cached_patches(&mut state);
-    load_workspace_project(&mut state);
     state.watch = read_watch_state();
-    refresh_subscriptions(&mut state);
-    if let Ok(Some(host)) = deadlock_core::subscription::load_host_config() {
-        state.host_model = TextEdit::new(host.model);
+    // Projects, host subscriptions and release plans belong to the Agent workbench, which is
+    // absent in release builds (`prefs::AGENT` is false). Skip their disk scans at launch.
+    if crate::prefs::AGENT {
+        load_workspace_project(&mut state);
+        refresh_subscriptions(&mut state);
+        if let Ok(Some(host)) = deadlock_core::subscription::load_host_config() {
+            state.host_model = TextEdit::new(host.model);
+        }
+        refresh_release_with(&mut state, game_root.as_deref());
     }
-    refresh_release_with(&mut state, game_root.as_deref());
     state
 }
 

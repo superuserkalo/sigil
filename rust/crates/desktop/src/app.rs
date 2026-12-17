@@ -2431,6 +2431,8 @@ pub fn poll(s: &mut State, t: f64, _tx: &mut Tx) -> bool {
         changed = true;
     }
     // Images that landed fade in over their placeholders (`motion.md` 4.16), decided at the end.
+    crate::brand::maybe_install_app_icon(t);
+    crate::brand::poll(s);
     let mut thumbs_landed = crate::data::drain_thumbnails(s);
     // A picture decoded (it was drawn or prefetched, or decoded again after its atlas copy was
     // freed): views that show a placeholder until it is ready build again.

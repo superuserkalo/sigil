@@ -124,10 +124,14 @@ fn main() -> std::process::ExitCode {
     screens::settings::crash::begin();
     deeplink::startup();
     brand::install_app_icon();
-    let scenes = all_scenes();
+    let needs_scenes = rune::is_headless()
+        || args.iter().any(|a| a == "--scene" || a == "--list-scenes");
+    let scenes: &'static [(&'static str, fn(&mut State))] =
+        if needs_scenes { all_scenes() } else { &[] };
     // Settings > Appearance > Transparent sidebar: a see-through window only when the setting
     // is on at launch and the system can show glass (`glass.rs`).
     let prefs = prefs::Prefs::load();
+    data::stash_startup_prefs(prefs.clone());
     // Settings > Appearance > Hardware acceleration: off, Rune draws on the CPU only, and the
     // see-through sidebar (which needs the GPU) stays off (`hardware.rs`).
     let hardware = hardware::begin(prefs.hardware_acceleration);

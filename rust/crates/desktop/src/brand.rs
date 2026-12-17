@@ -31,6 +31,9 @@ const WORD_PT: f32 = 18.0;
 const GAP: f32 = 6.0;
 
 /// The app icon for windows and the Dock. Call before `run`.
+/// Windows sets the exe resource id synchronously (no decode); macOS defers decoding the 512 px
+/// PNG until after the first frame presents (`install_app_icon_deferred`) so AppKit image
+/// conversion does not sit on the startup critical path.
 pub fn install_app_icon() {
     if rune::is_headless() {
         return;
@@ -38,20 +41,73 @@ pub fn install_app_icon() {
     // Windows: the icon resource `build.rs` links in (Explorer shows the same one).
     #[cfg(target_os = "windows")]
     rune::set_app_icon_resource(1);
-    #[cfg(target_os = "macos")]
-    let _ = rune::set_app_icon(APP_ICON);
 }
 
-/// Queue the header's images; `setup` decodes them with the other startup images. About 50 KB
-/// decoded each, kept for the whole run.
+/// macOS: set the Dock icon once, after the first frame has presented (called from `poll` once
+/// the window clock advances past 50 ms so AppKit image conversion stays off the startup path).
+pub fn maybe_install_app_icon(t: f64) {
+    #[cfg(target_os = "macos")]
+    {
+        if t < 0.05 || rune::is_headless() {
+            return;
+        }
+        static DONE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if !DONE.swap(true, std::sync::atomic::Ordering::AcqRel) {
+            let _ = std::thread::Builder::new()
+                .name("sigil-dock-icon".into())
+                .spawn(|| {
+                    let _ = rune::set_app_icon(APP_ICON);
+                });
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = t;
+}
+
+/// Which brand pair the current theme uses: light ink for dark themes, dark ink for light ones.
+fn active_pair(st: &State) -> [(&'static str, &'static [u8]); 2] {
+    crate::ui::set_look(st.prefs.theme, st.prefs.accent_color());
+    crate::screens::settings::personalize::apply(st);
+    let u = Ui::new();
+    let dark_theme = (u.ink.r + u.ink.g + u.ink.b) / 3.0 > 0.5;
+    if dark_theme {
+        [(MARK_LIGHT_KEY, MARK_LIGHT), (WORD_LIGHT_KEY, WORD_LIGHT)]
+    } else {
+        [(MARK_DARK_KEY, MARK_DARK), (WORD_DARK_KEY, WORD_DARK)]
+    }
+}
+
+/// Queue the header's images for the active theme; `setup` decodes them with the other startup
+/// images. The opposite theme's pair loads on demand in [`poll`] if the player switches themes.
 pub fn load(st: &mut State) {
-    for (key, bytes) in [
-        (MARK_LIGHT_KEY, MARK_LIGHT),
-        (MARK_DARK_KEY, MARK_DARK),
-        (WORD_LIGHT_KEY, WORD_LIGHT),
-        (WORD_DARK_KEY, WORD_DARK),
-    ] {
+    for (key, bytes) in active_pair(st) {
         if !st.thumbnails.contains_key(key) {
+            st.pending_thumbs.push((key.to_string(), bytes.to_vec()));
+        }
+    }
+}
+
+/// If the player switched between dark and light themes, queue the new theme's brand pair.
+pub fn poll(st: &mut State) {
+    let dark_theme = match st.prefs.personal.theme {
+        Some(_) => {
+            let u = Ui::new();
+            (u.ink.r + u.ink.g + u.ink.b) / 3.0 > 0.5
+        }
+        None => st.prefs.theme != crate::ui::Theme::Light,
+    };
+    let pair = if dark_theme {
+        [(MARK_LIGHT_KEY, MARK_LIGHT), (WORD_LIGHT_KEY, WORD_LIGHT)]
+    } else {
+        [(MARK_DARK_KEY, MARK_DARK), (WORD_DARK_KEY, WORD_DARK)]
+    };
+    if st.thumbnails.contains_key(pair[0].0) && st.thumbnails.contains_key(pair[1].0) {
+        return;
+    }
+    for (key, bytes) in pair {
+        if !st.thumbnails.contains_key(key)
+            && !st.pending_thumbs.iter().any(|(k, _)| k == key)
+        {
             st.pending_thumbs.push((key.to_string(), bytes.to_vec()));
         }
     }
