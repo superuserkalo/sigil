@@ -55,6 +55,8 @@ pub(crate) enum Command {
     Unsupported { generation: u64, id: u64 },
     /// From a download thread: the whole sample arrived.
     Fetched { url: String, bytes: Arc<[u8]> },
+    /// Release the in-memory sample cache while idle (samples stay in the disk cache).
+    TrimCache,
 }
 
 pub(crate) enum Update {
@@ -165,6 +167,13 @@ impl Player {
     /// page instead.
     pub fn unsupported(&self, id: u64) -> bool {
         self.unsupported.contains(&id)
+    }
+
+    /// Release cached sample bytes held in RAM when the window rests (disk cache stays intact).
+    pub fn trim_cache(&self) {
+        if let Some(tx) = &self.tx {
+            let _ = tx.send(Command::TrimCache);
+        }
     }
 
     /// Play one sample, or stop it when it is already the one playing or loading.
@@ -456,6 +465,9 @@ impl Worker {
             Command::Fetched { url, bytes } => {
                 self.downloads.retain(|d| d.url != url);
                 self.memory.insert(&url, bytes);
+            }
+            Command::TrimCache => {
+                self.memory.clear();
             }
         }
     }
@@ -998,6 +1010,14 @@ impl MemoryCache {
                 self.bytes -= old.len();
             }
         }
+    }
+
+    pub(crate) fn clear(&mut self) {
+        self.order.clear();
+        self.order.shrink_to_fit();
+        self.map.clear();
+        self.map.shrink_to_fit();
+        self.bytes = 0;
     }
 }
 

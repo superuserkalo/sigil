@@ -1,0 +1,178 @@
+--- a/crates/rune/src/text/atlas.rs
++++ b/crates/rune/src/text/atlas.rs
+@@ -5,7 +5,18 @@
+ use super::atlas_fill::Residency;
+ 
+ pub const ATLAS_SIZE: u32 = 2048;
++/// Initial CPU row capacity for a glyph atlas page (128 * 2048 = 256 KiB instead of 4 MiB).
++/// Grows by power-of-two rows on demand up to [`ATLAS_SIZE`].
++pub(crate) const ATLAS_CPU_START_ROWS: u32 = 128;
+ 
++fn ensure_rows(data: &mut Vec<u8>, needed_rows: u32) {
++    let target_rows = needed_rows.next_power_of_two().clamp(ATLAS_CPU_START_ROWS, ATLAS_SIZE);
++    let target_len = (target_rows * ATLAS_SIZE) as usize;
++    if data.len() < target_len {
++        data.resize(target_len, 0);
++    }
++}
++
+ /// Looked up for every glyph of every frame, so hashed with Fx rather than SipHash.
+ pub(super) type GlyphMap<V> = HashMap<GlyphKey, V, std::hash::BuildHasherDefault<rune_motion::Fx>>;
+ 
+@@ -93,19 +104,19 @@
+     }
+ 
+     fn alloc(&mut self, w: u32, h: u32) -> Option<(u32, u32)> {
+-        if self.x + w + 1 > ATLAS_SIZE {
+-            self.y += self.h + 1;
+-            self.x = 1;
+-            self.h = 0;
+-        }
+-        if self.y + h + 1 > ATLAS_SIZE {
++        let (x, y, next_h) = if self.x + w + 1 > ATLAS_SIZE {
++            (1, self.y + self.h + 1, 0)
++        } else {
++            (self.x, self.y, self.h)
++        };
++        if y + h + 1 > ATLAS_SIZE {
+             self.full = true;
+             return None;
+         }
+-        let pos = (self.x, self.y);
+-        self.x += w + 1;
+-        self.h = self.h.max(h);
+-        Some(pos)
++        self.x = x + w + 1;
++        self.y = y;
++        self.h = next_h.max(h);
++        Some((x, y))
+     }
+ 
+     fn touch(&mut self, texels: u32) {
+@@ -132,7 +143,7 @@
+ impl AtlasPage {
+     pub(super) fn new(age: u64) -> Self {
+         AtlasPage {
+-            data: vec![0; (ATLAS_SIZE * ATLAS_SIZE) as usize],
++            data: Vec::new(),
+             dirty: None,
+             shelf: Shelf::new(age),
+         }
+@@ -238,12 +249,28 @@
+     /// zeroed, so the never-touched rest of each 4 MiB page is neither read (a page fault per
+     /// 4 KiB) nor copied.
+     pub(crate) fn resend_rows(&mut self) {
+-        self.dirty = self.shelf.used_rows();
++        let clamp = |rows: Option<(u32, u32)>, len: usize| {
++            let cap = (len / ATLAS_SIZE as usize) as u32;
++            rows.and_then(|(y0, y1)| {
++                let y1 = y1.min(cap);
++                (y1 > y0).then_some((y0, y1))
++            })
++        };
++        self.dirty = clamp(self.shelf.used_rows(), self.data.len());
+         for page in &mut self.pages {
+-            page.dirty = page.shelf.used_rows();
++            page.dirty = clamp(page.shelf.used_rows(), page.data.len());
+         }
+     }
+ 
++    pub(crate) fn ensure_page_rows(&mut self, page: usize, needed_rows: u32) {
++        let needed = needed_rows.min(ATLAS_SIZE);
++        if page == 0 {
++            ensure_rows(&mut self.data, needed);
++        } else if let Some(p) = self.pages.get_mut(page - 1) {
++            ensure_rows(&mut p.data, needed);
++        }
++    }
++
+     /// Rows of `page` its shelves have placed masks in, with the gutter below: what a texture of
+     /// that page must hold.
+     pub(crate) fn page_rows(&self, page: usize) -> u32 {
+@@ -367,13 +394,13 @@
+         }
+     }
+ 
+-    /// Room for a `w`x`h` mask: its page and place. The first page's CPU copy is made here, at its
+-    /// first mask, so a text system that only measures (`measure`'s, on each thread that calls it)
+-    /// never holds its 4 MiB.
++    /// Room for a `w`x`h` mask: its page and place. Each page's CPU copy starts at
++    /// `ATLAS_CPU_START_ROWS` (256 KiB) and grows by power-of-two rows on demand, so typical
++    /// screens avoid committing a full 4 MiB page.
+     pub(super) fn alloc(&mut self, w: u32, h: u32) -> Option<(usize, u32, u32)> {
+         let placed = self.place(w, h);
+-        if placed.is_some_and(|(page, ..)| page == 0) && self.data.is_empty() {
+-            self.data = vec![0; (ATLAS_SIZE * ATLAS_SIZE) as usize];
++        if let Some((page, _ax, ay)) = placed {
++            self.ensure_page_rows(page, ay + h + 1);
+         }
+         placed
+     }
+--- a/crates/rune/src/render/upload.rs
++++ b/crates/rune/src/render/upload.rs
+@@ -137,8 +137,10 @@
+ 
+     /// Writes rows `y0..y1` of `texture` from its tightly packed CPU copy `data`.
+     fn write_rows(staging: &Staging, texture: &wgpu::Texture, data: &[u8], (y0, y1): (u32, u32)) {
+-        if y1 <= y0 { return; }
+         let row = texture.width() * texture.format().block_copy_size(None).unwrap();
++        let max_rows = (data.len() / row as usize) as u32;
++        let y1 = y1.min(max_rows);
++        if y1 <= y0 { return; }
+         staging.write_texture_rows(texture, y0, &data[(y0 * row) as usize..(y1 * row) as usize]);
+     }
+ 
+--- a/crates/rune/src/render/cpu_boot/raster.rs
++++ b/crates/rune/src/render/cpu_boot/raster.rs
+@@ -645,7 +645,8 @@
+         if i.radii[3] > 0.0 { return self.outline(i, r, clip); }
+         let Some(&mask) = self.scene.glyph_pages.get(i.params[2] as usize) else { return };
+         let side = crate::text::ATLAS_SIZE as i32;
+-        let load = |x: i32, y: i32| -> u8 { if x < 0 || y < 0 || x >= side || y >= side { 0 } else { mask[(y * side + x) as usize] } };
++        let rows = (mask.len() / crate::text::ATLAS_SIZE as usize) as i32;
++        let load = |x: i32, y: i32| -> u8 { if x < 0 || y < 0 || x >= side || y >= rows { 0 } else { mask[(y * side + x) as usize] } };
+         let e = i.params[3];
+         let turn = i.params[0];
+         let rotated = turn != 0.0;
+@@ -667,7 +668,7 @@
+             let ty = i.uv[1] as i32 + (py - i.rect[1]).floor() as i32;
+             if !lcd && !filtered {
+                 // A mask at rest: one texel a pixel, a row of them per row.
+-                if ty < 0 || ty >= side { continue; }
++                if ty < 0 || ty >= rows { continue; }
+                 let row = &mask[(ty * side) as usize..((ty + 1) * side) as usize];
+                 let t0 = i.uv[0] as i32 + (r[0] as f32 + 0.5 - i.rect[0]).floor() as i32 - r[0] as i32;
+                 for x in vis.iter().flat_map(|(a, b)| a..b) {
+--- a/crates/rune/src/render/cpu_boot/record.rs
++++ b/crates/rune/src/render/cpu_boot/record.rs
+@@ -29,7 +29,13 @@
+     out.extend_from_slice(&(scene.instances.len() as u32).to_le_bytes());
+     out.extend_from_slice(bytemuck::cast_slice(scene.instances));
+     out.extend_from_slice(&(scene.glyph_pages.len() as u32).to_le_bytes());
+-    for page in &scene.glyph_pages { out.extend_from_slice(page); }
++    let full_page = (ATLAS_SIZE * ATLAS_SIZE) as usize;
++    for page in &scene.glyph_pages {
++        out.extend_from_slice(page);
++        if page.len() < full_page {
++            out.resize(out.len() + (full_page - page.len()), 0);
++        }
++    }
+     out.extend_from_slice(&(scene.images.len() as u32).to_le_bytes());
+     for image in &scene.images {
+         let height = image.data.len() as u32 / (image.width * 4).max(1);
+--- a/crates/rune/src/render/cpu_boot/fill.rs
++++ b/crates/rune/src/render/cpu_boot/fill.rs
+@@ -69,11 +69,12 @@
+     for (group, masks) in groups.iter().zip(done) {
+         for (&i, mask) in group.iter().zip(masks.into_inner().unwrap_or_else(|e| e.into_inner())) {
+             let (page, q) = &fills[i as usize];
++            let [x, y, w, h] = q.rect;
++            atlas.ensure_page_rows(*page, y + h + 1);
+             let (data, dirty) = if *page == 0 { (&mut atlas.data, &mut atlas.dirty) } else {
+                 let Some(p) = atlas.pages.get_mut(page - 1) else { continue };
+                 (&mut p.data, &mut p.dirty)
+             };
+-            let [x, y, w, h] = q.rect;
+             for row in 0..h {
+                 let at = ((y + row) * ATLAS_SIZE + x) as usize;
+                 data[at..at + w as usize].copy_from_slice(&mask[(row * w) as usize..((row + 1) * w) as usize]);

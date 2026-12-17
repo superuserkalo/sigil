@@ -87,6 +87,17 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
     - `530-jpg -> 320x180`: `4.24 ms` -> `4.21 ms`.
     - Hero resize sharpness (`1100x967 -> 615x540`, Laplacian RMS): Triangle `17.94` (8.52 ms) -> Linear Catmull-Rom `25.09` (11.42 ms), **+39.9% sharper**.
   - Verification: `dah-desktop` 596/596 unit tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0028.
+- **Milestone 2 (Memory footprint diet; platform independent)**:
+  - Rune patch `scripts/patches/rune/0029-lazy-glyph-atlas-rows.patch` (reproduced cleanly via `scripts/vendor-rune.sh`):
+    - `text/atlas.rs`: `Atlas.data` and `AtlasPage.data` start at `ATLAS_CPU_START_ROWS = 128` rows (256 KiB) instead of eagerly allocating a full 2048x2048 (4 MiB) CPU buffer on the first glyph, growing by power-of-two rows on demand up to 2048. Also fixed `Shelf::alloc` so failed allocations do not advance `self.y`, and clamped `resend_rows` to allocated row capacity.
+    - `render/upload.rs`, `render/cpu_boot/raster.rs`, `render/cpu_boot/record.rs`, `render/cpu_boot/fill.rs`: bounds-safe row indexing for shorter CPU glyph pages (keeping CPU-boot rasterization and `RCB1` recording 100% compatible on Windows CPU-first boot and headless runs).
+  - Desktop (`rust/crates/desktop/src/main.rs`, `screens/browse/audio.rs`, `memory.rs`):
+    - Wired Rune's `App::on_rest` hook (`window/rest.rs`, triggered after 10 s idle, 1 s on Windows low-memory notification, or immediately when minimized/covered) to release up to 32 MiB of idle in-memory sound preview cache (`Command::TrimCache`, disk cache remains intact) and shrink empty `pending_thumbs`.
+    - Audited Windows `window/cpu_frame.rs`: verified the monitor-sized CPU-boot DIB is already freed asynchronously (`free_later(dib)`) right after D3D12 handover; left intact.
+  - Measured results (platform independent):
+    - Browse dashboard 2x `GlyphAtlas.data`: `4,194,304 B` (4.00 MiB) -> `262,144 B` (0.25 MiB), **-3,932,160 B (-3.75 MiB, -93.75%)** committed CPU RAM saved on every launch across Windows, Linux, and macOS (covered by regression test `memory::gpu_log_tests::glyph_atlas_cpu_buffer_grows_lazily_on_browse_dashboard`).
+    - Idle audio RAM cache after browsing sound mods and resting: up to **-32 MiB** released back to the OS on `on_rest`.
+  - Verification: `dah-desktop` unit tests + `browse_card_stress` pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0029.
 
 ## Tried and dropped
 
@@ -94,16 +105,17 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
 
 ## Doing right now
 
-Milestone 2: Memory footprint diet (platform independent + Windows/Linux audit):
-- Lazy row-growing `GlyphAtlas` CPU buffer (Rune patch 0029): start at 128 rows (256 KiB) and grow by power-of-two rows up to 2048 (4 MiB), saving ~3.5 MiB committed CPU RAM per window on Windows, Linux, and macOS.
-- Audit remaining big heap/GPU/DIB owners (`ImageAtlas`, `TextSystem`, `CatalogIndex`, Windows `window/cpu_frame.rs` DIB lifecycle).
+Milestone 3: Dramatic binary size leap (platform independent, targeting -15 to -30 MiB on Windows `Sigil.exe`):
+- Replace `zip` feature `deflate` with `deflate-flate2` across `desktop`, `deadlock-core`, and `dah-rs` to drop `zopfli`.
+- Extract non-generic `RuntimeCore` inside `rune` (Rune patch 0030) via `Deref<Target = RuntimeCore>` + `DerefMut` on `Runtime<S>`, moving all 59+ hot non-`S` runtime modules (`paint/build.rs`, `commit/apply.rs`, `paint/content.rs`, `scroll/*`, `input/hover.rs`, `paint/keep.rs`, `paint/cache_layer.rs`, `commit/memo_reuse.rs`, etc.) to `impl RuntimeCore` compiled once at `opt-level = 3` inside `rune`.
+- Factor non-generic erased setters in `rune/src/el/handlers.rs` (currently 1.56 MiB of monomorphized `__text`).
+- Compile `dah-desktop` at `opt-level = "s"` (and test `"z"`), verifying both Windows `Sigil.exe` (`cargo xwin build --release`) and macOS release sizes plus full headless paired A/B frame parity.
 
 ## Next priorities (in order)
 
-1. **Memory footprint** (Milestone 2: Rune patch 0029 lazy `GlyphAtlas` rows + heap/GPU/DIB audit).
-2. **Binary size leap** (Milestone 3: extract non-generic `RuntimeCore` inside `rune` patch 0030 + non-generic `El` handler setters + drop `zopfli` from `zip` + compile `dah-desktop` at `opt-level = "s"` / test `"z"`, measuring both Windows `Sigil.exe` and macOS release binaries + full headless A/B frame parity).
-3. **Startup & page load efficiency** (Milestone 4: move synchronous game discovery / cached patches off critical `init_state` startup path, batch Locker art commits, audit Windows DirectWrite/Win32 and Linux code paths).
-4. **Final verification** (Milestone 5: full `--release` paired A/B on macOS, full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`).
+1. **Binary size leap** (Milestone 3: `zip` `deflate-flate2`, `RuntimeCore` patch 0030, `el/handlers.rs` de-monomorphization, `dah-desktop` `opt-level = "s"`/`"z"`, Windows + macOS `--release` size & paired A/B).
+2. **Startup & page load efficiency** (Milestone 4: move synchronous game discovery / cached patches off critical `init_state` startup path, batch Locker art commits, audit Windows DirectWrite/Win32 and Linux code paths).
+3. **Final verification** (Milestone 5: full `--release` paired A/B on macOS, full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`).
 
 ## Windows / Linux checks needed
 

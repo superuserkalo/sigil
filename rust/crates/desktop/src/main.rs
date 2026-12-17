@@ -175,6 +175,7 @@ fn main() -> std::process::ExitCode {
             win_frame::rearm();
         }
     })
+    .on_rest(on_rest)
     .on_open_url(deeplink::on_open_url);
     // Scroll bars stay up whenever content overflows on Windows and Linux, where Rune would
     // otherwise fade them out at rest; macOS follows its own "Show scroll bars" setting.
@@ -211,6 +212,15 @@ fn main() -> std::process::ExitCode {
     screens::settings::crash::end();
     rune::release_instance();
     std::process::ExitCode::SUCCESS
+}
+
+/// Release idle RAM caches when the window rests or goes out of sight.
+fn on_rest(st: &mut State, _tx: &mut rune::Tx) -> bool {
+    st.browse_view.audio.trim_cache();
+    if st.pending_thumbs.is_empty() && st.pending_thumbs.capacity() > 0 {
+        st.pending_thumbs.shrink_to_fit();
+    }
+    false
 }
 
 /// The app's poll, then a link's pending file pick (it needs the mod's details first).

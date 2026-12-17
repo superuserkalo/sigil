@@ -322,4 +322,20 @@ mod gpu_log_tests {
         assert_eq!(reserved_bytes(report), Some((52.5 * 1_048_576.0) as u64));
         assert_eq!(reserved_bytes("nothing"), None);
     }
+
+    #[test]
+    fn glyph_atlas_cpu_buffer_grows_lazily_on_browse_dashboard() {
+        let mut st = State::default();
+        crate::screens::browse::scene_dashboard(&mut st);
+        let env = rune::Env { scale: 2.0, ..rune::Env::default() };
+        let mut rt = rune::Runtime::new(st, crate::app::view, (1360.0, 860.0), env);
+        rt.frame(0.0);
+        let bytes = rt.text.atlas.data.len();
+        eprintln!("browse-dashboard 2x glyph atlas CPU bytes: {bytes} (was 4194304)");
+        assert!(bytes > 0, "first frame must rasterize glyphs");
+        assert!(
+            bytes <= 1024 * 1024,
+            "expected lazy glyph atlas <= 1 MiB on Browse, got {bytes} B"
+        );
+    }
 }
