@@ -1,0 +1,38 @@
+diff --git a/crates/rune/src/text/system_fonts.rs b/crates/rune/src/text/system_fonts.rs
+index 3dd6391..472817a 100644
+--- a/crates/rune/src/text/system_fonts.rs
++++ b/crates/rune/src/text/system_fonts.rs
+@@ -330,10 +330,31 @@ impl TextSystem {
+                 self.load_symbol_families();
+             }
+             // What the symbol families lack (Ethiopic, Khmer, Tibetan...): the platform's own
+-            // fallback, once per character.
++            // fallback, once per character. Check coverage against the loaded symbol families
++            // first so common symbols (arrows, triangles, geometric shapes) skip CoreText/fontconfig
++            // fallback scans when the symbol families already have them.
+             if !missing.is_empty() {
+                 self.fallbacks.asked.extend(missing.iter().copied());
+-                self.add_symbol_files(platform::fallback_family_files(&missing, locale.as_deref()));
++                let mut uncovered = Vec::new();
++                for ch in missing {
++                    let has = self.symbol_families.iter().any(|name| {
++                        let Some(id) = self.font_cx.collection.family_id(name) else { return false };
++                        let Some(fam) = self.font_cx.collection.family(id) else { return false };
++                        fam.fonts().iter().any(|f| {
++                            f.load(Some(&mut self.font_cx.source_cache)).is_some_and(|blob| {
++                                skrifa::FontRef::from_index(blob.data(), f.index())
++                                    .ok()
++                                    .is_some_and(|font| skrifa::MetadataProvider::charmap(&font).map(ch).is_some())
++                            })
++                        })
++                    });
++                    if !has {
++                        uncovered.push(ch);
++                    }
++                }
++                if !uncovered.is_empty() {
++                    self.add_symbol_files(platform::fallback_family_files(&uncovered, locale.as_deref()));
++                }
+             }
+         }
+         crate::marks::mark("text.fallback.loaded");
