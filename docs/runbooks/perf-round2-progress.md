@@ -1,0 +1,94 @@
+# Performance and size pass (round 2, branch `neon/perf2`)
+
+Status: in progress.
+Started: 2026-12-17, from commit `d396911` (end of round 1).
+Measurement host: macOS 26.0 (Apple silicon, `aarch64-apple-darwin`, Rust 1.99.1).
+Ship targets: Windows x64 (`x86_64-pc-windows-msvc`, `+crt-static`) and Linux x64 AppImage.
+
+Every result below is tagged with its portability:
+- **platform independent**: algorithmic, memory, decode, allocation, or binary size win that carries across Windows, Linux and macOS.
+- **measured on macOS**: runtime latency/RSS/footprint measured via headless macOS runs (`scripts/perf/ab.py`).
+- **needs a Windows/Linux check**: behavior or GPU/OS interaction that must be confirmed on a real Windows (D3D12/DirectWrite) or Linux (Vulkan) machine.
+
+## Baseline (`d396911`, `--release`, fat LTO, `codegen-units = 1`)
+
+### Binary sizes (exact bytes on disk)
+
+| Target | Total size | Code (`.text` / `__text`) | RO data (`.rdata` / `__const`) | Other notable sections | Tag |
+| --- | ---: | ---: | ---: | --- | --- |
+| Windows `Sigil.exe` (`x86_64-pc-windows-msvc`) | 89,957,376 B (85.79 MiB) | 65,680,918 B (62.64 MiB) | 21,293,700 B (20.31 MiB) | `.pdata` 1.94 MiB, `.data` 0.59 MiB, `.rsrc` 0.19 MiB | platform independent (exact Windows cross-build) |
+| macOS `dah-desktop` (`aarch64-apple-darwin`) | 75,806,272 B (72.29 MiB) | 45,487,408 B (43.38 MiB) | 13,491,568 B (12.87 MiB) | `__LINKEDIT` 8.88 MiB, `__eh_frame` 2.82 MiB, `__gcc_except_tab` 1.82 MiB | measured on macOS |
+
+Top `__text` owners on macOS (`nm -S` on `r2-base-release`, 45.21 MiB accounted):
+- `dah_desktop`: 13.03 MiB (28.8%)
+- `rune`: 5.95 MiB (13.2%) including `rune::el::handlers` 1.56 MiB
+- `core`: 5.71 MiB (12.6%) including `core::ptr::drop_glue` 2.49 MiB, `slice::sort` 1.5+ MiB
+- `std`: 3.03 MiB (6.7%)
+- `deadlock_core`: 2.57 MiB (5.7%)
+- `C/other` (UnRAR, zstd, ISPC `intel_tex_2`, ring): 2.50 MiB (5.5%)
+- `serde_json` 1.12 MiB, `alloc` 1.07 MiB, `image` 0.82 MiB, `dah_rs` 0.71 MiB, `naga` 0.70 MiB, `sigil_viewer` 0.68 MiB, `wgpu_core` 0.58 MiB.
+
+### Headless runtime baseline (`d396911`, `--release`, measured on macOS)
+
+From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
+- Headless startup (`--frames 1`, n=30): wall 53.63 ms, first frame 7.55 ms, peak RSS 39.02 MB, footprint 148.34 MB, instructions 213.47M.
+- Live startup (`RUNE_READY_DIR`, n=10): `ready_ms` 192.0 ms, RSS 114.1 MB (single `footprint -p` sample at 1.5s idle: 75 MB dirty: 36 MB IOSurface, 13 MB MALLOC_SMALL, 8.2 MB CG image, 4.8 MB IOAccelerator; 17.3 MB total malloc including one 4096 KB allocation from `GlyphAtlas.data`).
+- Key scenes under `wheel.json` (240 frames, 60 fps, 2x scale, 1360x860, n=5):
+  - `browse-dashboard`: first 8.02 ms, mean 5.89 ms, p95 13.81 ms, max 19.76 ms, RSS 173.47 MB, foot 481.30 MB, inst 3413.2M.
+  - `locker`: first 5.00 ms, mean 6.55 ms, p50 8.08 ms, p95 12.28 ms, max 16.13 ms, RSS 92.25 MB, foot 335.20 MB, inst 1259.2M.
+  - `installed-stress`: first 4.06 ms, mean 4.77 ms, p95 8.17 ms, RSS 111.41 MB, foot 359.52 MB, inst 2760.1M.
+  - `installed-list-stress`: first 3.18 ms, mean 3.60 ms, p95 5.53 ms, RSS 103.17 MB, foot 344.05 MB, inst 2832.8M.
+  - `stats-profile`: first 1.75 ms, mean 5.11 ms, p95 12.40 ms, RSS 77.92 MB, foot 318.45 MB, inst 976.0M.
+  - `crosshair`: first 3.36 ms, mean 5.26 ms, p95 8.01 ms, RSS 116.95 MB, foot 356.59 MB, inst 1570.2M.
+
+## Exploration findings
+
+1. **Image sharpness bugs (platform independent, affects Windows 100/125/150/200%, Linux, macOS)**:
+   - `vendor/rune/crates/rune/src/image.rs::decode_fitted` resizes with `image::imageops::FilterType::Triangle` (soft 1-lobe bilinear tent) in sRGB space instead of linear-light Lanczos3/CatmullRom.
+   - `rust/crates/desktop/src/data.rs::card_thumb_px` and `billboard_px` round UP to multiples of 64 px, AND `Fit::target` keeps images up to 1.15x larger, causing double bilinear downsampling (Triangle in CPU decode, then 2x2 bilinear in `shader.wgsl`, which must not be modified without regenerating `uber.*.dxbc` on Windows). Also `Fit::Cover(width, 0)` ignores the 16:9 card height so ultra-wide thumbnails decode too short and get upscaled vertically.
+   - `data.rs::card_copy` for Locker hero cards uses `CARD_ART_W = 360` (only 180 px wide at 1x, 360 px at 2x) with `img.thumbnail_exact` (Triangle), while 3:4 portrait cards crop landscape 1100x802..1082 renders via `SurfaceFit::Fill` (`card_h = card_w * 4/3`), upscaling hero renders up to 1.83x on every DPI!
+   - `screens/browse/details/media.rs`: Details carousel box reaches 1100-1600 device px on 1440p/4K/Retina displays, yet stops at `_sFile800` (800 px) and never upgrades to `image.full_url` fitted to the box.
+2. **Image load latency and decode overhead (platform independent)**:
+   - Double round-trip on every fetched/cached picture: `drain_thumbnails` registers files in `ImageCache` with `decode_when_drawn(true)`, which queues a `probe` job (reads 256 KB from disk for header only), wakes the UI, triggers a full `view()` rebuild commit, and only THEN `image_fill` calls `pixels.prefetch()`, which queues a second job that reads the entire file from disk again.
+   - `fetch_thumb_file` opens every cached thumbnail with `File::options().write(true).open(&cached)` to update `mtime` on EVERY cache hit (on Windows NTFS + Defender this triggers extra write/AV overhead).
+   - Cold downloads write bytes to disk then discard the RAM buffer so Rune reads the file back from disk twice.
+   - `decode_rgba` decodes JPEGs to RGB8, converts full-size RGB8 -> RGBA8 (33 MB for 4K), resizes with slow generic `image::imageops::resize`, then `mip_chain` clones the buffer (`bytes.to_vec()`) and builds all mip levels down to 1x1 in scalar float even for opaque JPEGs.
+   - `vendor/rune/crates/rune/src/image/decoders.rs` caps decoder threads at 3 even on 8-16 core CPUs.
+3. **Memory footprint (platform independent)**:
+   - `vendor/rune/crates/rune/src/text/atlas.rs::Atlas::alloc` and `AtlasPage::new` eagerly allocate a full 2048x2048 (4 MiB) CPU `Vec<u8>` on the very first glyph, even though the GPU texture (`render/upload.rs`) already starts small and grows by power-of-two rows! Most screens use <256 rows (<512 KiB), wasting 3.5+ MiB of committed RAM and cold page faults per window.
+4. **Binary size (platform independent, huge win on Windows `Sigil.exe` 85.79 MiB)**:
+   - Windows `Sigil.exe` has 62.64 MiB of `.text` and 20.31 MiB of `.rdata`.
+   - `dah-desktop` is compiled at `opt-level = 3` ONLY because Rune's generic `Runtime<S>` monomorphizes in `dah-desktop`. Audit shows 17,882 lines of Rune's hottest runtime passes (`build.rs`, `apply.rs`, `content.rs`, `keep.rs`, `hover.rs`, `cache_layer.rs`, `memo_reuse.rs`, `scroll/`, `hit.rs`, etc.) never touch `S` at all! Moving them to a non-generic `RuntimeCore` inside crate `rune` (kept at `opt-level = 3`) lets `dah-desktop` compile at `opt-level = "s"` (or `"z"`), cutting ~12-25+ MiB off Windows `Sigil.exe` and macOS with zero frame-time regression.
+   - `rune::el::handlers` accounts for 1.56 MiB of `__text` due to generic inlined builder wrappers; non-generic erased setters shrink this.
+   - `zip` uses feature `deflate` instead of `deflate-flate2`, needlessly pulling `zopfli`.
+5. **Startup and page load stalls (platform independent + Windows/Linux check)**:
+   - Locker visits trigger multiple full UI commits as art decodes land.
+   - Startup runs synchronous disk/game discovery work in `init_state` and spawns several background scans before the first frame.
+
+## Changes kept
+
+- Milestone 0: Added reusable headless benchmark and binary size scripts (`scripts/perf/ab.py`, `scripts/perf/size_breakdown.py`) and recorded baseline numbers.
+
+## Tried and dropped
+
+(None yet.)
+
+## Doing right now
+
+Milestone 1: Image pipeline overhaul (sharpness + decode speed + instant loading):
+- Linear-light fast separable Lanczos3/CatmullRom resizer + zero-copy owned `mip_chain_owned` + direct RGB->RGBA fused downscale in Rune (patch 0028) + immediate decode path for urgent/visible images (skipping redundant `probe` round-trip) + higher decoder parallelism.
+- Desktop fixes: exact device-pixel sizing (eliminating 64 px double-resampling), cover-height-aware Locker `card_copy` with sharp resizing, skip redundant write-open mtime touch on fresh cache hits, decode freshly downloaded bytes from memory without re-reading disk, and high-DPI Details carousel upgrade to fitted `full_url`.
+
+## Next priorities (in order)
+
+1. **Image sharpness, decode speed, and instant load** (Rune patch 0028 + desktop `data.rs` / `locker` / `details/media.rs`).
+2. **Memory footprint**: Lazy row-growing `GlyphAtlas` CPU buffer (Rune patch 0029, -3.5 MiB RAM on every launch across all OSes), plus audit `ImageAtlas` / `State` / `CatalogIndex` / Windows `cpu_frame` DIB lifecycle.
+3. **Binary size leap**: Extract non-generic `RuntimeCore` inside `rune` (Rune patch 0030) + non-generic `El` handler setters + drop `zopfli` from `zip` + compile `dah-desktop` at `opt-level = "s"` (and test `"z"`), measuring both Windows `Sigil.exe` and macOS release binaries + full headless A/B frame parity.
+4. **Startup & page load efficiency**: Profile and trim `init_state` / `setup` startup latency, batch Locker art commits, and inspect Windows/Linux startup and text/GPU paths.
+5. **Final verification**: Full `--release` paired A/B (macOS), full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`.
+
+## Windows / Linux checks needed
+
+- Confirm Windows `Sigil.exe` launch `ready_ms`, private working set, commit size, and dedicated GPU memory on a Windows 10/11 PC with D3D12 (100%, 125%, 150%, 200% DPI scaling).
+- Visually confirm image sharpness on Browse cards, Billboard, Details gallery, and Locker hero cards at 100%, 125%, 150%, and 200% Windows scaling (both GPU D3D12 and CPU-only mode).
+- Confirm precompiled DXBC shaders remain valid (never modify `shader.wgsl`).
