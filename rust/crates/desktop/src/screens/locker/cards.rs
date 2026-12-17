@@ -146,7 +146,8 @@ fn el_slider(u: &Ui, track_y: f32, knob: f32, frac: f32) -> El {
 
 pub(super) fn card_dialog(s: &State, u: &Ui, dialog: &CardDialog) -> El {
     let preview = match dialog.path.as_deref().and_then(|path| pixels_for(s, Some(path))) {
-        Some(pixels) => cover_at(&pixels, dialog.size, 200.0, 267.0, dialog.focus_x, 35.0),
+        Some(pixels) => cover_at(&pixels, dialog.size, 200.0, 267.0, dialog.focus_x, 35.0)
+            .radius(crate::ui::r(12.0)),
         None => rune::col()
             .absolute(0.0, 0.0)
             .size(200.0, 267.0)
@@ -162,7 +163,6 @@ pub(super) fn card_dialog(s: &State, u: &Ui, dialog: &CardDialog) -> El {
         .w(200.0)
         .h(267.0)
         .radius(crate::ui::r(12.0))
-        .clip_rounded(crate::ui::r(12.0))
         .fill(Color::WHITE.alpha(0.04))
         .child(preview)
         .a11y_hidden();

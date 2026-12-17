@@ -1,0 +1,96 @@
+diff --git a/crates/rune/src/el/visuals.rs b/crates/rune/src/el/visuals.rs
+index 6a83e96..250e70f 100644
+--- a/crates/rune/src/el/visuals.rs
++++ b/crates/rune/src/el/visuals.rs
+@@ -678,7 +678,22 @@ impl El {
+     /// let view = el().native_surface(&stream, SurfaceFit::Fill).surface_anchor(Align::Start, Align::Start);
+     /// ```
+     pub fn surface_anchor(mut self, horizontal: Align, vertical: Align) -> Self {
+-        self.vis.cold_mut().surface_place.anchor = [horizontal, vertical];
++        use crate::native_surface::place::SurfacePlace;
++        self.vis.cold_mut().surface_place.share = [
++            SurfacePlace::align_share(horizontal),
++            SurfacePlace::align_share(vertical),
++        ];
++        self
++    }
++    /// Fractional anchor (`0.0..=1.0` on each axis) for [`native_surface`](Self::native_surface),
++    /// [`video`](Self::video) and [`pixels_fit`](Self::pixels_fit): `0.0` pins start, `0.5`
++    /// centres, `1.0` pins end, and values between shift the crop window smoothly like CSS
++    /// `object-position`.
++    pub fn surface_focus(mut self, horizontal: f32, vertical: f32) -> Self {
++        self.vis.cold_mut().surface_place.share = [
++            horizontal.clamp(0.0, 1.0),
++            vertical.clamp(0.0, 1.0),
++        ];
+         self
+     }
+     /// Draw a surface or `pixels_fit` image at one texel per device pixel instead of scaling it
+diff --git a/crates/rune/src/native_surface/place.rs b/crates/rune/src/native_surface/place.rs
+index 446f5cb..fca0642 100644
+--- a/crates/rune/src/native_surface/place.rs
++++ b/crates/rune/src/native_surface/place.rs
+@@ -3,15 +3,23 @@
+ use super::SurfaceFit;
+ use crate::el::Align;
+ 
+-/// `El::surface_anchor` and `El::surface_unscaled`. The default centres and scales by `SurfaceFit`.
++/// `El::surface_anchor`, `El::surface_focus` and `El::surface_unscaled`. The default centres and scales by `SurfaceFit`.
+ #[derive(Clone, Copy, Debug, PartialEq)]
+ pub(crate) struct SurfacePlace {
+-    pub anchor: [Align; 2],
++    pub share: [f32; 2],
+     pub unscaled: bool,
+ }
+ 
+ impl SurfacePlace {
+-    pub const CENTRED: SurfacePlace = SurfacePlace { anchor: [Align::Center; 2], unscaled: false };
++    pub const CENTRED: SurfacePlace = SurfacePlace { share: [0.5, 0.5], unscaled: false };
++
++    pub const fn align_share(a: Align) -> f32 {
++        match a {
++            Align::Start => 0.0,
++            Align::Center => 0.5,
++            Align::End => 1.0,
++        }
++    }
+ }
+ 
+ impl Default for SurfacePlace {
+@@ -21,11 +29,7 @@ impl Default for SurfacePlace {
+ impl SurfacePlace {
+     /// How much of the spare (or cropped) space along each axis lies before the image.
+     pub fn share(self) -> [f32; 2] {
+-        self.anchor.map(|a| match a {
+-            Align::Start => 0.0,
+-            Align::Center => 0.5,
+-            Align::End => 1.0,
+-        })
++        self.share
+     }
+ }
+ 
+diff --git a/crates/rune/src/native_surface/place_tests.rs b/crates/rune/src/native_surface/place_tests.rs
+index f86685f..30c7ceb 100644
+--- a/crates/rune/src/native_surface/place_tests.rs
++++ b/crates/rune/src/native_surface/place_tests.rs
+@@ -5,8 +5,8 @@ use crate::pixels::fit;
+ use crate::render::{Gpu, OFFSCREEN_FORMAT};
+ use crate::runtime::{Cx, Env, Runtime};
+ 
+-const TOP_LEFT: SurfacePlace = SurfacePlace { anchor: [Align::Start; 2], unscaled: false };
+-const TOP_LEFT_1X: SurfacePlace = SurfacePlace { anchor: [Align::Start; 2], unscaled: true };
++const TOP_LEFT: SurfacePlace = SurfacePlace { share: [0.0, 0.0], unscaled: false };
++const TOP_LEFT_1X: SurfacePlace = SurfacePlace { share: [0.0, 0.0], unscaled: true };
+ fn near(got: [f32; 4], want: [f32; 4], what: &str) {
+     assert!(got.iter().zip(want).all(|(a, b)| (a - b).abs() < 1e-3), "{what}: {got:?} vs {want:?}");
+ }
+@@ -38,7 +38,7 @@ fn unscaled_keeps_texels_and_loses_only_the_far_edges() {
+     assert_eq!(at([0.0, 0.0, 120.0, 50.0]), [0.0, 0.0, 100.0, 50.0], "grow: gap at the right");
+     assert_eq!(at([0.0, 0.0, 80.0, 60.0]), [0.0, 0.0, 100.0, 50.0], "shrink: node clips the right; gap below");
+     assert_eq!(image_rect([7.0, 9.0, 120.0, 50.0], STALE, SurfaceFit::Fit, TOP_LEFT_1X), [7.0, 9.0, 100.0, 50.0], "fit is ignored");
+-    let end = SurfacePlace { anchor: [Align::End, Align::End], unscaled: true };
++    let end = SurfacePlace { share: [1.0, 1.0], unscaled: true };
+     assert_eq!(image_rect([0.0, 0.0, 80.0, 60.0], STALE, SurfaceFit::Fit, end), [-20.0, 10.0, 100.0, 50.0]);
+ }
+ 

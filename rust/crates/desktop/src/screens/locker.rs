@@ -593,28 +593,13 @@ fn ready_pixels(s: &State, path: Option<&str>) -> Option<Pixels> {
 }
 
 /// An image cropped into a `box_w` by `box_h` box like CSS `object-fit: cover` with
-/// `object-position: x% y%`: the side with slack slides so that point stays in view.
-pub(super) fn cover_at(pixels: &Pixels, size: Option<(u32, u32)>, box_w: f32, box_h: f32, x: f32, y: f32) -> El {
-    let ratio = size
-        .filter(|(w, h)| *w > 0 && *h > 0)
-        .map(|(w, h)| w as f32 / h as f32);
-    let Some(ratio) = ratio else {
-        return el()
-            .absolute(0.0, 0.0)
-            .size(box_w, box_h)
-            .pixels_fit(pixels, SurfaceFit::Fill)
-            .a11y_hidden();
-    };
-    let (w, h, left, top) = if ratio >= box_w / box_h {
-        let w = box_h * ratio;
-        (w, box_h, -(w - box_w) * x / 100.0, 0.0)
-    } else {
-        let h = box_w / ratio;
-        (box_w, h, 0.0, -(h - box_h) * y / 100.0)
-    };
-    el().absolute(left.round(), top.round())
-        .size(w.round(), h.round())
+/// `object-position: x% y%`: the shader crops the UV window directly so the parent card does
+/// not need an offscreen rounded-clip layer.
+pub(super) fn cover_at(pixels: &Pixels, _size: Option<(u32, u32)>, box_w: f32, box_h: f32, x: f32, y: f32) -> El {
+    el().absolute(0.0, 0.0)
+        .size(box_w, box_h)
         .pixels_fit(pixels, SurfaceFit::Fill)
+        .surface_focus(x / 100.0, y / 100.0)
         .a11y_hidden()
 }
 
@@ -626,7 +611,6 @@ fn card_frame(key: String, label: String, card_w: f32) -> El {
         .h((card_w * 4.0 / 3.0).round())
         .radius(crate::ui::r(CARD_RADIUS))
         .fill(Color::WHITE.alpha(0.03))
-        .clip_rounded(crate::ui::r(CARD_RADIUS))
         .hover_group()
         .focusable(true)
         .role("button")
@@ -634,12 +618,14 @@ fn card_frame(key: String, label: String, card_w: f32) -> El {
         .cursor(rune::Cursor::Pointer)
 }
 
-fn card_chrome() -> [El; 2] {
+fn card_chrome(u: &Ui) -> [El; 2] {
+    let radius = crate::ui::r(CARD_RADIUS);
     [
         // Grimoire's `from-black/70 via-black/10 to-transparent`, bottom up.
         el().absolute(0.0, 0.0)
             .w_full()
             .h_full()
+            .radius(radius)
             .linear_gradient(
                 std::f32::consts::PI,
                 [
@@ -652,8 +638,8 @@ fn card_chrome() -> [El; 2] {
         el().absolute(0.0, 0.0)
             .w_full()
             .h_full()
-            .radius(crate::ui::r(CARD_RADIUS))
-            .border(1.0, crate::ui::Ui::new().hair_strong)
+            .radius(radius)
+            .border(1.0, u.hair_strong)
             .group_opacity(0.0, 1.0)
             .a11y_hidden(),
     ]
@@ -677,9 +663,11 @@ fn hero_card(s: &State, u: &Ui, v: &View, hero: &HeroCard, card_w: f32) -> El {
 
     let (art, art_size, focus) = hero.art();
     if let Some(pixels) = pixels_for(s, art.as_deref()) {
-        frame = frame.child(cover_at(&pixels, art_size, card_w, card_h, focus, 20.0));
+        frame = frame.child(
+            cover_at(&pixels, art_size, card_w, card_h, focus, 20.0).radius(crate::ui::r(CARD_RADIUS)),
+        );
     }
-    let [scrim, wash] = card_chrome();
+    let [scrim, wash] = card_chrome(u);
     frame = frame.child(scrim);
 
     // Mods on this hero, top left, as Grimoire's customization pill.
@@ -793,15 +781,18 @@ fn general_counts(v: &View) -> (usize, usize) {
 /// The General tile's name: as tall as the hero wordmarks beside it.
 const GENERAL_PLATE: rune::TextStyle = rune::TextStyle::new(22.0, 600.0).lh(28.0).tracking(0.4);
 
-fn general_card(s: &State, _u: &Ui, v: &View, card_w: f32) -> El {
+fn general_card(s: &State, u: &Ui, v: &View, card_w: f32) -> El {
     let card_h = (card_w * 4.0 / 3.0).round();
     let (count, types) = general_counts(v);
     let mut frame = card_frame("locker-general".to_string(), "General".to_string(), card_w)
         .on_press(|st: &mut State| open_general(st));
     if let Some(pixels) = pixels_for(s, v.general_card.as_deref()) {
-        frame = frame.child(cover_at(&pixels, v.general_card_size, card_w, card_h, 50.0, 50.0));
+        frame = frame.child(
+            cover_at(&pixels, v.general_card_size, card_w, card_h, 50.0, 50.0)
+                .radius(crate::ui::r(CARD_RADIUS)),
+        );
     }
-    let [scrim, wash] = card_chrome();
+    let [scrim, wash] = card_chrome(u);
     let detail = if count == 0 {
         crate::screens::settings::i18n::tr("HUD, icons, sounds and more").to_string()
     } else if v.categories.is_empty() {
@@ -875,11 +866,10 @@ fn list_row(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
     let thumb = el()
         .size(32.0, 32.0)
         .radius(crate::ui::r(4.0))
-        .clip_rounded(crate::ui::r(4.0))
         .fill(Color::WHITE.alpha(0.04))
         .a11y_hidden();
     let thumb = match pixels_for(s, art.as_deref()) {
-        Some(pixels) => thumb.child(cover_at(&pixels, art_size, 32.0, 32.0, focus, 20.0)),
+        Some(pixels) => thumb.child(cover_at(&pixels, art_size, 32.0, 32.0, focus, 20.0).radius(crate::ui::r(4.0))),
         None => thumb,
     };
 
