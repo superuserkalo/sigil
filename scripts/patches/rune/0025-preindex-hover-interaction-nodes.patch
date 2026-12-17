@@ -1,0 +1,246 @@
+diff --git a/crates/rune/src/runtime.rs b/crates/rune/src/runtime.rs
+index a834891..5049e8b 100644
+--- a/crates/rune/src/runtime.rs
++++ b/crates/rune/src/runtime.rs
+@@ -610,6 +610,12 @@ pub struct Runtime<S: 'static> {
+     has_raise: bool,
+     /// Some element sets `El::paint_order`: its siblings paint out of tree order.
+     has_paint_order: bool,
++    /// Precomputed interaction metadata (refreshed on commit and prune) so `update_interaction`
++    /// only visits hover/press elements and skips absent features in O(1).
++    has_hover_alone: bool,
++    has_hover_share: bool,
++    has_hover_within: bool,
++    interaction_nodes: Vec<usize>,
+     /// Key releases an input method takes, and the focus where the held non-IME key(s) went
+     /// down, so a release after focus moves still reaches that element first.
+     key_releases: key_releases::KeyReleases,
+@@ -1011,6 +1017,10 @@ impl<S: 'static> Runtime<S> {
+             requests: Default::default(),
+             has_raise: false,
+             has_paint_order: false,
++            has_hover_alone: false,
++            has_hover_share: false,
++            has_hover_within: false,
++            interaction_nodes: Vec::new(),
+             key_releases: Default::default(),
+             aspect_snap: Vec::new(),
+             drawn: Vec::new(),
+diff --git a/crates/rune/src/runtime/commit/apply.rs b/crates/rune/src/runtime/commit/apply.rs
+index 265b1b5..113a0c2 100644
+--- a/crates/rune/src/runtime/commit/apply.rs
++++ b/crates/rune/src/runtime/commit/apply.rs
+@@ -838,7 +838,9 @@ impl<S: 'static> Runtime<S> {
+         let (mut dissolve, mut cache, mut pix, mut drawn_ly, mut key_up, mut sticky, mut raise, mut any_loop) =
+             (false, false, false, false, false, false, false, false);
+         let mut ordered = false;
+-        for n in &self.nodes {
++        let (mut hover_alone, mut hover_share, mut hover_within) = (false, false, false);
++        self.interaction_nodes.clear();
++        for (i, n) in self.nodes.iter().enumerate() {
+             dissolve |= n.vis_flags.blend() == crate::render::Blend::PlusLighter;
+             cache |= n.vis_flags.cache();
+             if let Some(c) = n.cold.get() {
+@@ -846,11 +848,21 @@ impl<S: 'static> Runtime<S> {
+                 sticky |= c.sticky.as_ref().is_some_and(|s| s.edge.is_some());
+                 any_loop |= c.looping.is_some();
+             }
+-            drawn_ly |= n.handlers.get().is_some_and(|h| h.on_drawn_layout.is_some() || h.on_visible.is_some() || h.drawn_rect.is_some());
++            let h = n.handlers.get();
++            drawn_ly |= h.is_some_and(|h| h.on_drawn_layout.is_some() || h.on_visible.is_some() || h.drawn_rect.is_some());
+             key_up |= n.focus.get().is_some_and(|f| f.key_up.is_some());
+             raise |= n.vis_flags.raise();
+             ordered |= n.vis.paint_order != 0;
++            hover_alone |= n.vis.hover_alone;
++            hover_share |= n.vis.hover_share.is_some();
++            hover_within |= h.is_some_and(|h| h.on_hover_change.is_some());
++            if n.vis.hover().a > 0.0 || n.vis_flags.hover_group() || n.vis.tracks_press() || h.is_some_and(|h| h.press_scale.is_some()) {
++                self.interaction_nodes.push(i);
++            }
+         }
++        self.has_hover_alone = hover_alone;
++        self.has_hover_share = hover_share;
++        self.has_hover_within = hover_within;
+         self.has_dissolve = dissolve;
+         self.has_cache = cache;
+         if !self.has_cache {
+diff --git a/crates/rune/src/runtime/commit/prune.rs b/crates/rune/src/runtime/commit/prune.rs
+index 1dd7bff..cadd84e 100644
+--- a/crates/rune/src/runtime/commit/prune.rs
++++ b/crates/rune/src/runtime/commit/prune.rs
+@@ -18,6 +18,10 @@ impl<S: 'static> Runtime<S> {
+         self.nodes.reserve(old.len());
+         self.has_dissolve = false;
+         self.has_cache = false;
++        self.has_hover_alone = false;
++        self.has_hover_share = false;
++        self.has_hover_within = false;
++        self.interaction_nodes.clear();
+         let mut remap = std::mem::take(&mut self.apply_scratch.remap);
+         remap.clear();
+         remap.resize(old.len(), None);
+@@ -40,6 +44,13 @@ impl<S: 'static> Runtime<S> {
+             self.node_index.insert(n.id, idx);
+             self.has_dissolve |= n.vis_flags.blend() == crate::render::Blend::PlusLighter;
+             self.has_cache |= n.vis_flags.cache();
++            let h = n.handlers.get();
++            self.has_hover_alone |= n.vis.hover_alone;
++            self.has_hover_share |= n.vis.hover_share.is_some();
++            self.has_hover_within |= h.is_some_and(|h| h.on_hover_change.is_some());
++            if n.vis.hover().a > 0.0 || n.vis_flags.hover_group() || n.vis.tracks_press() || h.is_some_and(|h| h.press_scale.is_some()) {
++                self.interaction_nodes.push(idx);
++            }
+             self.nodes.push(n);
+         }
+         self.spare_nodes = old;
+diff --git a/crates/rune/src/runtime/input/hit.rs b/crates/rune/src/runtime/input/hit.rs
+index 7228f3e..8851cbe 100644
+--- a/crates/rune/src/runtime/input/hit.rs
++++ b/crates/rune/src/runtime/input/hit.rs
+@@ -106,9 +106,11 @@ impl<S: 'static> Runtime<S> {
+             return contains(shown, ux, uy);
+         }
+         let r = self.drawn_edges(i);
++        if !contains(r, x, y) {
++            return false;
++        }
+         let c = self.nodes[i].parent.and_then(|p| self.inh_scratch.get(p)).map_or(NO_CLIP, |h| h.clip).map(|v| v / self.env.scale);
+-        let shown = intersect(r, c);
+-        contains(shown, x, y)
++        contains(c, x, y)
+     }
+ 
+     pub(super) fn screen_clip_of_parent(&self, parent: Option<usize>) -> [f32; 4] {
+diff --git a/crates/rune/src/runtime/input/hover.rs b/crates/rune/src/runtime/input/hover.rs
+index caf2de3..a6d0116 100644
+--- a/crates/rune/src/runtime/input/hover.rs
++++ b/crates/rune/src/runtime/input/hover.rs
+@@ -111,9 +111,7 @@ impl<S: 'static> Runtime<S> {
+ 
+     /// None when no element tracks `on_hover_change` and none is waiting on a delay.
+     fn within_next(&self) -> Option<Within> {
+-        if self.hover_within.is_empty() && self.hover_delays.is_empty()
+-            && !self.hits.iter().any(|(id, _)| self.node_index.get(id).is_some_and(|&i| self.nodes[i].handlers.get().is_some_and(|h| h.on_hover_change.is_some())))
+-        {
++        if self.hover_within.is_empty() && self.hover_delays.is_empty() && !self.has_hover_within {
+             return None;
+         }
+         let mut inside: Vec<String> = Vec::new();
+@@ -178,7 +176,7 @@ impl<S: 'static> Runtime<S> {
+             Some(flips) => flips.iter().any(held),
+             None => {
+                 let (captured, alone, shared) = (self.captured(), self.hovered_alone(), self.shared_hovered());
+-                (0..self.nodes.len()).filter_map(|i| self.hover_flip(i, captured, alone, &shared)).any(|f| held(&f))
++                self.interaction_nodes.iter().filter_map(|&i| self.hover_flip(i, captured, alone, &shared)).any(|f| held(&f))
+             }
+         }
+     }
+@@ -265,6 +263,7 @@ impl<S: 'static> Runtime<S> {
+     /// The innermost `hover_alone` element under the pointer: the elements around it show no
+     /// hover.
+     fn hovered_alone(&self) -> Option<usize> {
++        if !self.has_hover_alone { return None; }
+         let (x, y) = self.pointer?;
+         (0..self.nodes.len())
+             .filter(|&i| self.nodes[i].vis.hover_alone && !self.is_exiting(self.nodes[i].id) && self.allowed(i) && self.node_contains(i, x, y))
+@@ -280,6 +279,7 @@ impl<S: 'static> Runtime<S> {
+ 
+     /// The `hover_group_shared` keys of the elements under the pointer or holding keyboard focus.
+     fn shared_hovered(&self) -> Vec<Rc<str>> {
++        if !self.has_hover_share { return Vec::new(); }
+         let (x, y) = self.pointer.unwrap_or((f32::NAN, f32::NAN));
+         (0..self.nodes.len())
+             .filter_map(|i| {
+@@ -296,15 +296,20 @@ impl<S: 'static> Runtime<S> {
+         let n = &self.nodes[i];
+         if !(n.vis.hover().a > 0.0 || n.vis_flags.hover_group()) || self.is_exiting(n.id) { return None; }
+         let inside = self.pointer.is_some_and(|(x, y)| self.node_contains(i, x, y))
+-            || n.vis.hover_share.as_ref().is_some_and(|k| shared.contains(k))
++            || (!shared.is_empty() && n.vis.hover_share.as_ref().is_some_and(|k| shared.contains(k)))
+             || (n.vis_flags.hover_group() && self.keyboard_within(i));
+         let capture_inside = if self.secondary.is_held() { inside } else { self.press.inside() };
+         let held = captured == Some(n.path.as_str()) && capture_inside;
+-        let allowed = self.allowed(i);
+-        // A held press stays hovered while it's inside, though a press scale shrank the drawn
+-        // rect away from the pointer. A group stays hovered while a descendant holds the press.
+-        let shadowed = alone.is_some_and(|a| a != i && holds(&n.path, &self.nodes[a].path));
+-        let on = allowed && (inside || held) && !shadowed && captured.is_none_or(|p| holds(&n.path, p));
++        let (on, allowed) = if !(inside || held) {
++            (false, None)
++        } else {
++            let allowed = self.allowed(i);
++            // A held press stays hovered while it's inside, though a press scale shrank the drawn
++            // rect away from the pointer. A group stays hovered while a descendant holds the press.
++            let shadowed = alone.is_some_and(|a| a != i && holds(&n.path, &self.nodes[a].path));
++            let on = allowed && !shadowed && captured.is_none_or(|p| holds(&n.path, p));
++            (on, Some(allowed))
++        };
+         // Like a native sidebar or menu: the highlight lands with the pointer and fades
+         // briefly as it leaves.
+         let anim = match n.hover_motion() {
+@@ -313,7 +318,12 @@ impl<S: 'static> Runtime<S> {
+             None => rune_motion::Curve::tween(0.1, rune_motion::Easing::EASE_OUT).into(),
+         };
+         let changed = self.scene.store().target(n.id, P_HOVER).unwrap_or(0.0) != on as u8 as f32;
+-        Some(Flip { i, id: n.id, on, anim, changed, now: !on && !allowed })
++        let now = if !on && changed {
++            !allowed.unwrap_or_else(|| self.allowed(i))
++        } else {
++            false
++        };
++        Some(Flip { i, id: n.id, on, anim, changed, now })
+     }
+ 
+     /// Retargets the hover, press and press-scale tracks. `held` is the hold `refresh_hover`
+@@ -330,10 +340,10 @@ impl<S: 'static> Runtime<S> {
+         let captured = self.press.path().or(self.secondary.path());
+         let alone = self.hovered_alone();
+         let shared = self.shared_hovered();
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.interaction_nodes.len() {
++            let i = self.interaction_nodes[idx];
+             let n = &self.nodes[i];
+             let press_scale = n.handlers.get().and_then(|h| h.press_scale);
+-            if n.vis.hover().a <= 0.0 && !n.vis_flags.hover_group() && !n.vis.tracks_press() && press_scale.is_none() { continue; }
+             if self.is_exiting(n.id) { continue; }
+             match self.hover_flip(i, captured, alone, &shared) {
+                 Some(f) if f.changed => flips.push(f),
+@@ -349,15 +359,20 @@ impl<S: 'static> Runtime<S> {
+                 None => {}
+             }
+             if !n.vis.tracks_press() && press_scale.is_none() { continue; }
+-            let capture_inside = if self.secondary.is_held() {
+-                self.pointer.is_some_and(|(x, y)| self.node_contains(i, x, y))
++            let maybe_down = captured == Some(n.path.as_str()) || self.tint.path() == Some(n.path.as_str());
++            let down = if !maybe_down {
++                false
+             } else {
+-                self.press.inside()
++                let capture_inside = if self.secondary.is_held() {
++                    self.pointer.is_some_and(|(x, y)| self.node_contains(i, x, y))
++                } else {
++                    self.press.inside()
++                };
++                // The middle or secondary button shows pressed what it went down on while it's over
++                // it, as the primary does.
++                let tinted = self.tint.path() == Some(n.path.as_str()) && self.pointer.is_some_and(|(x, y)| self.node_contains(i, x, y));
++                self.allowed(i) && ((captured == Some(n.path.as_str()) && capture_inside) || tinted)
+             };
+-            // The middle or secondary button shows pressed what it went down on while it's over
+-            // it, as the primary does.
+-            let tinted = self.tint.path() == Some(n.path.as_str()) && self.pointer.is_some_and(|(x, y)| self.node_contains(i, x, y));
+-            let down = self.allowed(i) && ((captured == Some(n.path.as_str()) && capture_inside) || tinted);
+             let pressed = down && n.vis.tracks_press();
+             let id = n.id;
+             changed |= self.scene.store().target(id, P_PRESS).unwrap_or(0.0) != pressed as u8 as f32;
+@@ -373,8 +388,9 @@ impl<S: 'static> Runtime<S> {
+             }
+         }
+         let held = held.unwrap_or_else(|| {
++            if !self.hover_may_hold() { return false; }
+             let within = self.within_next();
+-            let hovered = self.pointer.filter(|_| self.hover_may_hold()).and_then(|(x, y)| self.primary_target(x, y));
++            let hovered = self.pointer.and_then(|(x, y)| self.primary_target(x, y));
+             self.decide_hold(hovered, within.as_ref(), Some(&flips))
+         });
+         // A leave from an element turned inert lands now; the rest wait while layout holds hover.
