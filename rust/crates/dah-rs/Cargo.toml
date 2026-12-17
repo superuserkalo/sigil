@@ -19,4 +19,4 @@ chrono.workspace = true
 dirs = "6"
 ureq.workspace = true
 sha2 = "0.10"
-zip = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }

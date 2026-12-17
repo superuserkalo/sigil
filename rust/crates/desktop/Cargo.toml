@@ -15,7 +15,9 @@ agent = ["dep:dah-agent"]
 languages = []
 
 [dependencies]
-rune = { path = "../../../vendor/rune/crates/rune", features = ["tooling", "native-file-dialog"] }
+# Disable unused Rune default features (`ogg-audio`, `svg`): Sigil plays sound previews through
+# rodio and uses no SVG images or Rune video playback.
+rune = { path = "../../../vendor/rune/crates/rune", default-features = false, features = ["accessibility", "dbus", "embedded-fonts", "metal-backend", "tooling", "native-file-dialog"] }
 deadlock-core = { path = "../deadlock-core" }
 # Folded helpers: `Sigil cli ...` runs the dah CLI and, with the `agent` feature, `Sigil
 # agent-host` the TinyAgent host.
