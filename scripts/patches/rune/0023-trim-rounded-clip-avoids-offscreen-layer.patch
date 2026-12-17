@@ -1,0 +1,97 @@
+diff --git a/crates/rune/src/runtime/paint/build.rs b/crates/rune/src/runtime/paint/build.rs
+index 30c1fd9..fffcc8c 100644
+--- a/crates/rune/src/runtime/paint/build.rs
++++ b/crates/rune/src/runtime/paint/build.rs
+@@ -662,17 +662,85 @@ impl<S: 'static> Runtime<S> {
+             inherit_fade(&mut hit_fade, &mut hit_origin, fade_origin, fade);
+             // A rectangle wholly in either central strip misses all four corner squares.
+             // Its hard edges already exclude everything the rounded mask would remove.
++            // When `clip` cuts an edge cleanly past its corner squares (or an edge whose corners
++            // have radius 0) and no soft fade is active, the intersection is still one exact
++            // rounded rectangle with the surviving corners at their original centres, avoiding an
++            // offscreen layer pass.
++            let trim_rounded = |rect: [f32; 4], mask: [f32; 4], mut radii: [f32; 4]| -> Option<([f32; 4], [f32; 4])> {
++                let cut = intersect(rect, mask);
++                if cut[2] <= cut[0] || cut[3] <= cut[1] {
++                    return Some((cut, [0.0; 4]));
++                }
++                let e = radii.map(crate::render::corner_extent);
++                let (left, right, top, bottom) = (e[0].max(e[3]), e[1].max(e[2]), e[0].max(e[1]), e[2].max(e[3]));
++                if (cut[0] >= mask[0] + left && cut[2] <= mask[2] - right)
++                    || (cut[1] >= mask[1] + top && cut[3] <= mask[3] - bottom)
++                {
++                    return Some((cut, [0.0; 4]));
++                }
++                if cut[0] > mask[0] {
++                    if cut[0] < mask[0] + left { return None; }
++                    radii[0] = 0.0;
++                    radii[3] = 0.0;
++                }
++                if cut[2] < mask[2] {
++                    if cut[2] > mask[2] - right { return None; }
++                    radii[1] = 0.0;
++                    radii[2] = 0.0;
++                }
++                if cut[1] > mask[1] {
++                    if cut[1] < mask[1] + top { return None; }
++                    radii[0] = 0.0;
++                    radii[1] = 0.0;
++                }
++                if cut[3] < mask[3] {
++                    if cut[3] > mask[3] - bottom { return None; }
++                    radii[2] = 0.0;
++                    radii[3] = 0.0;
++                }
++                let e2 = radii.map(crate::render::corner_extent);
++                let (cw, ch) = (cut[2] - cut[0], cut[3] - cut[1]);
++                let half = cw.min(ch) * 0.5;
++                if e2[0] + e2[1] > cw || e2[3] + e2[2] > cw || e2[0] + e2[3] > ch || e2[1] + e2[2] > ch
++                    || radii.iter().any(|r| r.abs() > half)
++                {
++                    return None;
++                }
++                Some((cut, radii))
++            };
++            let hard_fade = fade == [0.0; 4];
+             for (idx, round) in [&mut rounded, &mut own_round].into_iter().enumerate() {
+                 if open_cache && idx == 1 { continue; }
+                 if let Some((mask, radii)) = *round {
+-                    let e = radii.map(crate::render::corner_extent);
+-                    let (left, right, top, bottom) = (e[0].max(e[3]), e[1].max(e[2]), e[0].max(e[1]), e[2].max(e[3]));
+-                    let cut = intersect(clip, mask);
+-                    if cut[2] <= cut[0] || cut[3] <= cut[1]
+-                        || (cut[0] >= mask[0] + left && cut[2] <= mask[2] - right)
+-                        || (cut[1] >= mask[1] + top && cut[3] <= mask[3] - bottom) {
++                    if let Some((cut, next_radii)) = trim_rounded(clip, mask, radii) {
++                        if next_radii == [0.0; 4] {
++                            clip = cut;
++                            *round = None;
++                        } else if hard_fade && cut != mask {
++                            clip = cut;
++                            *round = Some((cut, next_radii));
++                        }
++                    }
++                }
++            }
++            // If an element's own rounded clip misses every rounded corner of the ancestor's
++            // rounded clip, the ancestor only contributes its hard rectangle and needs no layer.
++            if !open_cache && hard_fade
++                && let (Some((mask, radii)), Some((own_mask, _))) = (rounded, own_round)
++                && rounded != own_round
++                && trim_rounded(own_mask, mask, radii).is_some_and(|(_, nr)| nr == [0.0; 4])
++            {
++                clip = intersect(clip, mask);
++                rounded = None;
++                if let Some((om, or)) = own_round
++                    && let Some((cut, next_radii)) = trim_rounded(clip, om, or)
++                {
++                    if next_radii == [0.0; 4] {
++                        clip = cut;
++                        own_round = None;
++                    } else if cut != om {
+                         clip = cut;
+-                        *round = None;
++                        own_round = Some((cut, next_radii));
+                     }
+                 }
+             }
