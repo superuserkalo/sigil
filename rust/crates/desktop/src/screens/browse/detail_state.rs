@@ -864,6 +864,12 @@ pub(crate) fn available_update(s: &State, id: u64) -> Option<RemoteFile> {
 /// Every image the details view shows, in the order it shows them.
 pub(crate) fn details_image_urls(details: &Details) -> Vec<String> {
     let mut urls: Vec<String> = details.images().iter().map(|image| image.url.clone()).collect();
+    if crate::data::carousel_wants_hd()
+        && let Some(active) = details.images().get(details.image)
+        && let Some(hd) = crate::data::carousel_hd_key(&active.full_url, &active.url)
+    {
+        urls.push(hd);
+    }
     if let Some(profile) = &details.profile {
         urls.extend(profile.category_icon.clone());
         urls.extend(profile.submitter.as_ref().and_then(avatar_url));
@@ -889,7 +895,12 @@ pub(crate) fn close_details(st: &mut State) {
         return;
     };
     let mut urls = details_image_urls(&details);
-    urls.extend(details.images().iter().map(|image| image.full_url.clone()));
+    for image in details.images() {
+        urls.push(image.full_url.clone());
+        if let Some(hd) = crate::data::carousel_hd_key(&image.full_url, &image.url) {
+            urls.push(hd);
+        }
+    }
     for url in urls {
         if Some(&url) != details.thumbnail_url.as_ref() {
             st.thumbnails.remove(&url);

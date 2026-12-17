@@ -67,25 +67,43 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
 
 ## Changes kept
 
-- Milestone 0: Added reusable headless benchmark and binary size scripts (`scripts/perf/ab.py`, `scripts/perf/size_breakdown.py`) and recorded baseline numbers.
+- **Milestone 0 (`353195c`)**: Added reusable headless benchmark and binary size scripts (`scripts/perf/ab.py`, `scripts/perf/size_breakdown.py`) and recorded baseline numbers.
+- **Milestone 1 (Image sharpness, decode speed, and instant loading; platform independent)**:
+  - Rune patch `scripts/patches/rune/0028-sharp-fast-image-decode.patch` (reproduced cleanly via `scripts/vendor-rune.sh`):
+    - Added `image/resize.rs`: streaming L1/L2-cache-friendly linear-light Catmull-Rom (bicubic B=0, C=0.5, radius 2) separable resizer with 2x2 linear-light pre-halving for >=3x downscales, direct RGB8->RGBA8 output (skips 33 MB RGBA8 temporary on 4K JPEGs), linear-premultiplied RGBA path, and ~150 KiB sliding ring buffer (replacing 22 MiB full-frame intermediate).
+    - `image/mips.rs`: zero-copy `mip_chain_premul(w, h, top: Vec<u8>, opaque: bool)` + `downsample_rows_opaque` + `Srgb::encode_opaque` (avoids full-image clone and alpha work on opaque images).
+    - `image.rs`: switched `decode`/`decode_fitted`/`decode_blurred` to `decode_dynamic` + linear-light Catmull-Rom + owned mip chain; added `ImageCache::file_fit_now`, `file_fit_from_bytes`, `load_fit_now` (skips the 256 KB header-probe round-trip and extra UI commit; decodes fresh downloads directly from RAM); exported `rune::image::resize_rgba_sharp`.
+    - `image/decoders.rs`: raised decode thread cap from 3 to 6 (clamped by available cores).
+    - `image/animated.rs`: fast WebP `VP8X` animation bit check (`bytes[20] & 0x02`) skips constructing `WebPDecoder` on still WebPs.
+  - Desktop (`rust/crates/desktop/src/data.rs`, `screens/browse/details/media.rs`, `screens/browse/detail_state.rs`):
+    - Tightened `card_thumb_px` and `billboard_px` quantisation from 64 px to 16 px; passed full 16:9 `Fit::Cover(w, h)` for cards so ultra-wide thumbs are never vertically upscaled.
+    - Updated `fetch_thumb_file` to skip write-open `set_modified` when cache mtime is <12 h old (eliminates write-open syscalls and Windows Defender AV scans on cache hits) and pass fresh download bytes directly to Rune via `file_fit_from_bytes`.
+    - Fixed Locker `card_copy` upscaling and blur: changed `CARD_ART_W = 360` (180x158 at 1x, upscaled 1.83x into 3:4 portrait cards) to `CardBound::MinHeight(art_dim(540))` (270 px tall at 1x, 540 px at 2x, scaling cleanly to 3x), raised `NAME_ART_W` to 420 at 2x, switched from `img.thumbnail_exact` (Triangle) to `rune::image::resize_rgba_sharp` (linear-light Catmull-Rom), bumped cache salt (`v2-sharp`), raised worker cap from 3 to 4.
+    - Added progressive high-DPI Details carousel upgrade (`CAROUSEL_MARK`, `on_layout_tx` `live_only`) from 530 px -> 800 px -> fitted `full_url` when carousel box exceeds 860 device px.
+  - Measured results (`bench_image_pipeline`, `--profile fastrel`, platform independent):
+    - `16-card-batch` (disk cache -> decoded): `72.54 ms` (lazy probe + decode) -> `13.60 ms` (`file_fit_now`), **5.3x faster** (under one 60 Hz frame).
+    - `4k-jpg -> 1280x720`: `175.37 ms` -> `163.94 ms` (**-11.4 ms**, faster while upgrading from sRGB Triangle to linear-light Catmull-Rom).
+    - `2k-webp -> 1280x720`: `88.38 ms` -> `91.25 ms` (+2.9 ms, 120x smaller scratch buffer, linear-light Catmull-Rom).
+    - `530-jpg -> 320x180`: `4.24 ms` -> `4.21 ms`.
+    - Hero resize sharpness (`1100x967 -> 615x540`, Laplacian RMS): Triangle `17.94` (8.52 ms) -> Linear Catmull-Rom `25.09` (11.42 ms), **+39.9% sharper**.
+  - Verification: `dah-desktop` 596/596 unit tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0028.
 
 ## Tried and dropped
 
-(None yet.)
+- **Full-frame Lanczos3 intermediate buffer (`h * dst_w * 16` B = 22 MiB on 4K)**: regressed `2k-webp -> 1280x720` by +19.6 ms (88.4 -> 108.0 ms) due to 22 MiB RAM bandwidth and 12x repeated sRGB LUT lookups. Replaced with streaming ring-buffer linear-light Catmull-Rom (~150 KiB in L2 cache, zero ringing halos, faster than Triangle on 4K JPEG).
 
 ## Doing right now
 
-Milestone 1: Image pipeline overhaul (sharpness + decode speed + instant loading):
-- Linear-light fast separable Lanczos3/CatmullRom resizer + zero-copy owned `mip_chain_owned` + direct RGB->RGBA fused downscale in Rune (patch 0028) + immediate decode path for urgent/visible images (skipping redundant `probe` round-trip) + higher decoder parallelism.
-- Desktop fixes: exact device-pixel sizing (eliminating 64 px double-resampling), cover-height-aware Locker `card_copy` with sharp resizing, skip redundant write-open mtime touch on fresh cache hits, decode freshly downloaded bytes from memory without re-reading disk, and high-DPI Details carousel upgrade to fitted `full_url`.
+Milestone 2: Memory footprint diet (platform independent + Windows/Linux audit):
+- Lazy row-growing `GlyphAtlas` CPU buffer (Rune patch 0029): start at 128 rows (256 KiB) and grow by power-of-two rows up to 2048 (4 MiB), saving ~3.5 MiB committed CPU RAM per window on Windows, Linux, and macOS.
+- Audit remaining big heap/GPU/DIB owners (`ImageAtlas`, `TextSystem`, `CatalogIndex`, Windows `window/cpu_frame.rs` DIB lifecycle).
 
 ## Next priorities (in order)
 
-1. **Image sharpness, decode speed, and instant load** (Rune patch 0028 + desktop `data.rs` / `locker` / `details/media.rs`).
-2. **Memory footprint**: Lazy row-growing `GlyphAtlas` CPU buffer (Rune patch 0029, -3.5 MiB RAM on every launch across all OSes), plus audit `ImageAtlas` / `State` / `CatalogIndex` / Windows `cpu_frame` DIB lifecycle.
-3. **Binary size leap**: Extract non-generic `RuntimeCore` inside `rune` (Rune patch 0030) + non-generic `El` handler setters + drop `zopfli` from `zip` + compile `dah-desktop` at `opt-level = "s"` (and test `"z"`), measuring both Windows `Sigil.exe` and macOS release binaries + full headless A/B frame parity.
-4. **Startup & page load efficiency**: Profile and trim `init_state` / `setup` startup latency, batch Locker art commits, and inspect Windows/Linux startup and text/GPU paths.
-5. **Final verification**: Full `--release` paired A/B (macOS), full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`.
+1. **Memory footprint** (Milestone 2: Rune patch 0029 lazy `GlyphAtlas` rows + heap/GPU/DIB audit).
+2. **Binary size leap** (Milestone 3: extract non-generic `RuntimeCore` inside `rune` patch 0030 + non-generic `El` handler setters + drop `zopfli` from `zip` + compile `dah-desktop` at `opt-level = "s"` / test `"z"`, measuring both Windows `Sigil.exe` and macOS release binaries + full headless A/B frame parity).
+3. **Startup & page load efficiency** (Milestone 4: move synchronous game discovery / cached patches off critical `init_state` startup path, batch Locker art commits, audit Windows DirectWrite/Win32 and Linux code paths).
+4. **Final verification** (Milestone 5: full `--release` paired A/B on macOS, full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`).
 
 ## Windows / Linux checks needed
 

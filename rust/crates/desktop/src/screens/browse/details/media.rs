@@ -99,14 +99,17 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
     let veil = veiled(s, d.id, d.nsfw);
     let count = images.len();
     let index = d.image.min(count.saturating_sub(1));
-    // The gallery's picture (800 pixels where GameBanana has it) once it is decoded; until then
-    // the card's own picture (the first gallery picture's 530 pixel copy), which the grid has
-    // already decoded, stays in the box. The details opened on the card's copy and swapped to
-    // the gallery's URL when the page landed, which showed the empty box (grey) while it loaded.
+    // The fitted original on high-DPI / wide screens once decoded, else the 800 px gallery copy
+    // once decoded, else the 530 px card thumbnail already decoded by the grid: never goes grey.
     let gallery = images.get(index).map(|image| &image.url);
+    let hd_key = images
+        .get(index)
+        .filter(|_| crate::data::carousel_wants_hd())
+        .and_then(|image| crate::data::carousel_hd_key(&image.full_url, &image.url));
     let stand_in = if index == 0 || gallery.is_none() { d.thumbnail_url.as_ref() } else { None };
-    let url = match crate::data::first_ready(s, &[gallery, stand_in]) {
-        Some(1) => stand_in,
+    let url = match crate::data::first_ready(s, &[hd_key.as_ref(), gallery, stand_in]) {
+        Some(0) => hd_key.as_ref(),
+        Some(2) => stand_in,
         _ => gallery.or(stand_in),
     };
     let mut frame = el()
@@ -117,6 +120,10 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
         .fill(u.well)
         .border(1.0, u.hair)
         .clip_rounded(crate::ui::r(8.0))
+        .on_layout_tx(|_st: &mut State, r: [f32; 4], tx: &mut Tx| {
+            tx.live_only();
+            crate::data::set_carousel_points(r[2]);
+        })
         .child(image_fill(
             s,
             format!("carousel-{index}"),
@@ -186,18 +193,31 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
 }
 
 pub(crate) fn step_carousel(st: &mut State, next: bool) {
-    let Some(details) = st.browse_view.details.as_mut() else {
-        return;
+    let hd = {
+        let Some(details) = st.browse_view.details.as_mut() else {
+            return;
+        };
+        let count = details.images().len();
+        if count == 0 {
+            return;
+        }
+        details.image = if next {
+            (details.image + 1) % count
+        } else {
+            (details.image + count - 1) % count
+        };
+        if crate::data::carousel_wants_hd() {
+            details
+                .images()
+                .get(details.image)
+                .and_then(|img| crate::data::carousel_hd_key(&img.full_url, &img.url))
+        } else {
+            None
+        }
     };
-    let count = details.images().len();
-    if count == 0 {
-        return;
+    if let Some(url) = hd {
+        crate::data::queue_images(st, vec![url], true);
     }
-    details.image = if next {
-        (details.image + 1) % count
-    } else {
-        (details.image + count - 1) % count
-    };
 }
 
 pub(crate) fn open_lightbox(st: &mut State, index: usize) {

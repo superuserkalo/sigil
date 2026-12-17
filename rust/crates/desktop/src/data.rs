@@ -769,12 +769,12 @@ pub fn set_card_points(width: f32) {
     }
 }
 
-/// The pixel width a card thumbnail draws at, rounded up to 64 so a small resize keeps the
-/// decoded copy. `None` before the grid has laid out.
+/// The pixel width a card thumbnail draws at, rounded up to 16 so small resizes reuse the
+/// decoded copy without forcing large GPU bilinear downscales. `None` before the grid lays out.
 fn card_thumb_px() -> Option<u32> {
     let points = f32::from_bits(CARD_POINTS.load(Ordering::Relaxed));
     let scale = f32::from_bits(PIXEL_SCALE.load(Ordering::Relaxed));
-    (points > 0.0).then(|| ((points * scale / 64.0).ceil() as u32 * 64).max(128))
+    (points > 0.0).then(|| ((points * scale / 16.0).ceil() as u32 * 16).max(128))
 }
 
 /// The card width the held card thumbnails were scaled for.
@@ -805,10 +805,16 @@ fn regrow_card_thumbs(state: &mut State) {
 /// disk cache is shared.
 pub const BILLBOARD_MARK: &str = "#sigil-billboard";
 
+/// Details carousel high-DPI upgrade key: shares the disk cache with `full_url` while decoding
+/// directly to the carousel's exact device pixels on high-DPI or wide displays.
+pub const CAROUSEL_MARK: &str = "#sigil-carousel";
+
 /// The billboard's width in points, as `f32` bits; 0 before the landing lays out.
 static BILLBOARD_POINTS: AtomicU32 = AtomicU32::new(0);
 /// The billboard width in pixels the held billboard pictures were scaled for.
 static BILLBOARD_SCALED_FOR: AtomicU32 = AtomicU32::new(0);
+/// The details carousel width in points, as `f32` bits; 0 before details lay out.
+static CAROUSEL_POINTS: AtomicU32 = AtomicU32::new(0);
 
 pub fn set_billboard_points(width: f32) {
     if width.is_finite() && width > 0.0 {
@@ -816,10 +822,46 @@ pub fn set_billboard_points(width: f32) {
     }
 }
 
+pub fn set_carousel_points(width: f32) {
+    if width.is_finite() && width > 0.0 {
+        CAROUSEL_POINTS.store(width.to_bits(), Ordering::Relaxed);
+    }
+}
+
+/// The details carousel in device pixels, `(width, height)`, rounded up to 16 px.
+/// Falls back to an estimate from the window width and current display scale when called before
+/// the first carousel layout pass.
+pub fn carousel_px() -> (u32, u32) {
+    let scale = f32::from_bits(PIXEL_SCALE.load(Ordering::Relaxed)).max(1.0);
+    let stored = f32::from_bits(CAROUSEL_POINTS.load(Ordering::Relaxed));
+    let points = if stored > 0.0 {
+        stored
+    } else {
+        (crate::ui::window().0 * 0.58).clamp(480.0, 960.0)
+    };
+    let width = ((points * scale / 16.0).ceil() as u32 * 16).clamp(320, LARGE_EDGE);
+    let height = ((width as f64 * 9.0 / 16.0).ceil() as u32).max(180);
+    (width, height)
+}
+
+/// Whether the details carousel box is wider than GameBanana's 800 px gallery preview and should
+/// progressively upgrade to a sharp device-pixel fitted copy of `full_url`.
+pub fn carousel_wants_hd() -> bool {
+    carousel_px().0 > 860
+}
+
+/// Key for a details carousel's fitted original image (`full_url` + [`CAROUSEL_MARK`]).
+pub fn carousel_hd_key(full_url: &str, preview_url: &str) -> Option<String> {
+    if full_url.is_empty() || full_url == preview_url {
+        return None;
+    }
+    Some(format!("{full_url}{CAROUSEL_MARK}"))
+}
+
 /// The billboard in device pixels, (width, height): the page width by the banner height (at
 /// most 420 pt), at the window's pixels per point (2 on a Retina or 200% screen; a window moved
-/// to a sharper screen regrows its copy). The width rounds up to 64 so a small resize keeps the
-/// copy. `None` before the landing has laid out.
+/// to a sharper screen regrows its copy). The width rounds up to 16 so small resizes keep the
+/// copy while avoiding heavy double resampling. `None` before the landing has laid out.
 fn billboard_px() -> Option<(u32, u32)> {
     let points = f32::from_bits(BILLBOARD_POINTS.load(Ordering::Relaxed));
     if points <= 0.0 {
@@ -827,7 +869,7 @@ fn billboard_px() -> Option<(u32, u32)> {
     }
     let scale = f32::from_bits(PIXEL_SCALE.load(Ordering::Relaxed)).max(1.0);
     let height = crate::screens::browse::top::billboard_height(points);
-    let width = ((points * scale / 64.0).ceil() as u32 * 64).max(128);
+    let width = ((points * scale / 16.0).ceil() as u32 * 16).max(128);
     Some((width, (height * scale).ceil() as u32))
 }
 
@@ -848,12 +890,16 @@ pub(crate) fn billboard_fit(w: u32, h: u32, box_w: u32, box_h: u32) -> Option<(u
 /// 7960 by 4412; scaled on decode it holds 25 MB, not 134 MB.
 pub const LARGE_EDGE: u32 = 2560;
 
-/// How a fetched picture decodes: card thumbnails to the card's width, the billboard to the
-/// banner, anything else no larger than [`LARGE_EDGE`].
+/// How a fetched picture decodes: card thumbnails to the 16:9 card box, the billboard to the
+/// banner, carousel HD upgrades to the carousel box, anything else no larger than [`LARGE_EDGE`].
 fn thumb_fit(url: &str, card: bool) -> rune::Fit {
     if url.ends_with(BILLBOARD_MARK)
         && let Some((w, h)) = billboard_px()
     {
+        return rune::Fit::Cover(w, h);
+    }
+    if url.ends_with(CAROUSEL_MARK) {
+        let (w, h) = carousel_px();
         return rune::Fit::Cover(w, h);
     }
     let is_card = url.rsplit('/').next().is_some_and(|name| name.starts_with("530-90_"));
@@ -861,18 +907,22 @@ fn thumb_fit(url: &str, card: bool) -> rune::Fit {
         && is_card
         && let Some(width) = card_thumb_px()
     {
-        return rune::Fit::Cover(width, 0);
+        let height = ((width as f64 * 9.0 / 16.0).ceil() as u32).max(72);
+        return rune::Fit::Cover(width, height);
     }
     rune::Fit::Contain(LARGE_EDGE, LARGE_EDGE)
 }
 
-/// A fetched picture for the image cache: decoded and scaled by Rune's decoder on the image
-/// workers (`ImageCache::file_fit`), only once something draws it.
+/// A fetched picture for the image cache: decoded and scaled immediately on Rune's image workers
+/// (skipping the header-only probe round-trip because `ThumbCrew` only fetches pictures an active
+/// screen requested). Freshly downloaded bytes decode directly from RAM while keeping the cache
+/// file as reload source on eviction.
 pub fn thumb_image(cache: &rune::ImageCache, url: &str, bytes: ThumbBytes, card: bool) -> rune::Image {
     let fit = thumb_fit(url, card);
     match bytes {
-        ThumbBytes::File(path) => cache.file_fit(path, fit),
-        ThumbBytes::Encoded(bytes) => cache.load_fit(bytes, fit),
+        ThumbBytes::File(path) => cache.file_fit_now(path, fit),
+        ThumbBytes::Downloaded(path, data) => cache.file_fit_from_bytes(path, data, fit),
+        ThumbBytes::Encoded(bytes) => cache.load_fit_now(bytes, fit),
     }
 }
 
@@ -915,10 +965,13 @@ fn regrow_billboard(state: &mut State) {
     state.thumb_crew.add(held, wake, false);
 }
 
-/// A fetched image: the file in the disk cache, or the bytes when the cache could not be
-/// written. Decoding is Rune's (`thumb_image`), so a fetch worker holds no pixels.
+/// A fetched image: the file in the disk cache, a freshly downloaded file plus its in-memory
+/// bytes (decoded without re-reading disk, reloaded from the file if evicted), or raw bytes when
+/// the cache could not be written. Decoding is Rune's (`thumb_image`), so a fetch worker holds
+/// no decoded pixels.
 pub enum ThumbBytes {
     File(PathBuf),
+    Downloaded(PathBuf, Vec<u8>),
     Encoded(Vec<u8>),
 }
 
@@ -1020,8 +1073,11 @@ impl ThumbCrew {
                             },
                             Err(_) => break,
                         };
-                        let billboard = next.strip_suffix(BILLBOARD_MARK);
-                        let bytes = fetch_thumb_file(billboard.unwrap_or(&next));
+                        let fetch_url = next
+                            .strip_suffix(BILLBOARD_MARK)
+                            .or_else(|| next.strip_suffix(CAROUSEL_MARK))
+                            .unwrap_or(&next);
+                        let bytes = fetch_thumb_file(fetch_url);
                         if tx.send((next, bytes)).is_err() {
                             if let Ok(mut queue) = shared.lock() {
                                 queue.workers = queue.workers.saturating_sub(1);
@@ -1176,20 +1232,32 @@ fn thumb_cache_path(url: &str) -> PathBuf {
         .join(format!("{:016x}-{tail}", hasher.finish()))
 }
 
-/// `fetch_thumb_bytes`, answered with the disk cache file when it holds the image (or now holds
-/// it), so the bytes are read again only by the decoder.
+/// `fetch_thumb_bytes`, answered with the disk cache file when it holds the image, or the
+/// freshly downloaded bytes alongside the cache file so Rune decodes straight from memory without
+/// reading the file back from disk.
 pub(crate) fn fetch_thumb_file(url: &str) -> Option<ThumbBytes> {
+    const MTIME_REFRESH: Duration = Duration::from_secs(12 * 60 * 60);
     let cached = thumb_cache_path(url);
-    if fs::metadata(&cached).is_ok_and(|m| m.len() > 0) {
-        // Used now: the cache cap removes the least recently used first (`prune_image_cache`).
-        if let Ok(file) = fs::File::options().write(true).open(&cached) {
+    if let Ok(meta) = fs::metadata(&cached)
+        && meta.len() > 0
+    {
+        // Only touch mtime when stale (older than 12 h) so cache hits avoid per-image write opens
+        // and Windows Defender / NTFS journal overhead while keeping LRU eviction accurate.
+        let stale = meta
+            .modified()
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_none_or(|age| age >= MTIME_REFRESH);
+        if stale
+            && let Ok(file) = fs::File::options().write(true).open(&cached)
+        {
             let _ = file.set_modified(std::time::SystemTime::now());
         }
         return Some(ThumbBytes::File(cached));
     }
     let bytes = fetch_thumb_bytes(url)?;
     if fs::metadata(&cached).is_ok_and(|m| m.len() as usize == bytes.len()) {
-        Some(ThumbBytes::File(cached))
+        Some(ThumbBytes::Downloaded(cached, bytes))
     } else {
         Some(ThumbBytes::Encoded(bytes))
     }
@@ -2355,15 +2423,13 @@ fn read_art(path: &Path) -> Option<(String, Option<(u32, u32)>)> {
     Some((path.display().to_string(), dims))
 }
 
-/// Width of the card copies of the Locker renders at 2x: about twice the widest grid card.
-/// Decoding these instead of the 1100 to 1508 pixel sources is most of the Locker's load time
-/// in a debug build. The hero page loads the full render on its own. `art_width` scales it to
-/// the screen, so a 100% display decodes a quarter of the pixels.
-const CARD_ART_W: u32 = 360;
+/// Target cover height of Locker hero card copies at 2x: 3:4 portrait cards draw up to ~260 pt
+/// tall (~520 device px at 2x, ~260 px at 1x) cropping landscape 1100x802..1082 renders via
+/// `SurfaceFit::Fill`, so sizing by cover height ensures cards are never upscaled at any DPI.
+const CARD_ART_H: u32 = 540;
 
-/// Width of a name plate copy. A plate draws at most 70 percent of a card, so 320 pixels is
-/// still over 2x on the largest card.
-const NAME_ART_W: u32 = 320;
+/// Width of a name plate copy at 2x.
+const NAME_ART_W: u32 = 420;
 
 /// Where the card copies live: `<data>/cache/locker-art`. Safe to delete; the next load
 /// makes them again.
@@ -2371,21 +2437,55 @@ fn locker_art_cache() -> PathBuf {
     data_dir().join("cache").join("locker-art")
 }
 
-/// A `width` pixel wide copy of one art file, made once and kept in `cache`, keyed by the
-/// source path, size and modified time. The grid decodes these instead of the full renders:
-/// a packed render is 1100 pixels wide and a development checkout's is 1508, and decoding 88
-/// of those (plus their mip chains) cost about a minute of CPU and 400 MB per Locker open in
-/// a debug build. Runs on the Locker's load worker, never the UI thread. Returns the source
-/// itself when it is already that small, and `None` when it cannot be read.
-/// A 2x copy width scaled to the window's pixels per point (at least 1x), in steps of 1/4 so a
-/// fractional display scale reuses one copy.
-fn art_width(at_2x: u32) -> u32 {
-    let scale = f32::from_bits(PIXEL_SCALE.load(Ordering::Relaxed)).clamp(1.0, 2.0);
+/// A 2x target dimension scaled to the window's pixels per point (up to 3x for high-DPI or
+/// zoomed displays), in steps of 1/4 so fractional Windows scales (125%, 150%, 175%) reuse one copy.
+fn art_dim(at_2x: u32) -> u32 {
+    let scale = f32::from_bits(PIXEL_SCALE.load(Ordering::Relaxed)).clamp(1.0, 3.0);
     let step = (scale * 4.0).ceil() / 4.0;
     ((at_2x as f32) * step / 2.0).ceil() as u32
 }
 
-fn card_copy(src: &Path, width: u32, cache: &Path) -> Option<PathBuf> {
+#[derive(Clone, Copy)]
+enum CardBound {
+    /// Ensure the copy's height is at least `min_h` (and width covers the 3:4 card width) so a
+    /// landscape hero render cropped into a 3:4 portrait card is never upscaled.
+    MinHeight(u32),
+    /// Fit width to `max_w`, preserving aspect ratio (name plates).
+    MaxWidth(u32),
+}
+
+impl CardBound {
+    fn tag(self) -> (u8, u32) {
+        match self {
+            CardBound::MinHeight(h) => (1, h),
+            CardBound::MaxWidth(w) => (0, w),
+        }
+    }
+
+    fn target(self, w: u32, h: u32) -> Option<(u32, u32)> {
+        if w == 0 || h == 0 {
+            return None;
+        }
+        match self {
+            CardBound::MinHeight(min_h) => {
+                if h <= min_h {
+                    return None;
+                }
+                let tw = ((u64::from(w) * u64::from(min_h)) / u64::from(h)).max(1) as u32;
+                if tw >= w { None } else { Some((tw, min_h)) }
+            }
+            CardBound::MaxWidth(max_w) => {
+                if w <= max_w {
+                    return None;
+                }
+                let th = ((u64::from(h) * u64::from(max_w)) / u64::from(w)).max(1) as u32;
+                if th >= h { None } else { Some((max_w, th)) }
+            }
+        }
+    }
+}
+
+fn card_copy(src: &Path, bound: CardBound, cache: &Path) -> Option<PathBuf> {
     use image::ImageEncoder;
     let meta = fs::metadata(src).ok()?;
     if meta.len() == 0 || meta.len() > ART_BYTE_CAP {
@@ -2397,13 +2497,16 @@ fn card_copy(src: &Path, width: u32, cache: &Path) -> Option<PathBuf> {
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
         .map(|d| d.as_secs())
         .unwrap_or(0);
+    let (kind, val) = bound.tag();
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-    for byte in src
-        .to_string_lossy()
-        .bytes()
+    for byte in b"v2-sharp"
+        .iter()
+        .copied()
+        .chain(std::iter::once(kind))
+        .chain(src.to_string_lossy().bytes())
         .chain(meta.len().to_le_bytes())
         .chain(mtime.to_le_bytes())
-        .chain(width.to_le_bytes())
+        .chain(val.to_le_bytes())
     {
         hash ^= u64::from(byte);
         hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
@@ -2415,13 +2518,13 @@ fn card_copy(src: &Path, width: u32, cache: &Path) -> Option<PathBuf> {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || c == '_' || c == '-' { c } else { '_' })
         .collect();
-    let out = cache.join(format!("{stem}-{width}-{hash:016x}.png"));
+    let out = cache.join(format!("{stem}-{kind}-{val}-{hash:016x}.png"));
     if out.is_file() {
         return Some(out);
     }
     // Small enough already: the header says so without a decode.
-    if let Some((_, Some((w, _)))) = read_art(src)
-        && w <= width
+    if let Some((_, Some((w, h)))) = read_art(src)
+        && bound.target(w, h).is_none()
     {
         return Some(src.to_path_buf());
     }
@@ -2430,18 +2533,18 @@ fn card_copy(src: &Path, width: u32, cache: &Path) -> Option<PathBuf> {
     limits.max_alloc = Some(256 * 1024 * 1024);
     reader.limits(limits);
     let img = reader.decode().ok()?;
-    if img.width() <= width {
+    let Some((tw, th)) = bound.target(img.width(), img.height()) else {
         return Some(src.to_path_buf());
-    }
-    let height = ((u64::from(img.height()) * u64::from(width)) / u64::from(img.width())).max(1) as u32;
-    let small = img.thumbnail_exact(width, height).to_rgba8();
+    };
+    let rgba = img.into_rgba8();
+    let small = rune::image::resize_rgba_sharp(rgba.as_raw(), rgba.width(), rgba.height(), tw, th);
     let mut bytes = Vec::new();
     image::codecs::png::PngEncoder::new_with_quality(
         &mut bytes,
         image::codecs::png::CompressionType::Fast,
         image::codecs::png::FilterType::Sub,
     )
-    .write_image(small.as_raw(), small.width(), small.height(), image::ExtendedColorType::Rgba8)
+    .write_image(&small, tw, th, image::ExtendedColorType::Rgba8)
     .ok()?;
     fs::create_dir_all(cache).ok()?;
     let partial = cache.join(format!(".{stem}-{}.tmp", std::process::id()));
@@ -2453,14 +2556,14 @@ fn card_copy(src: &Path, width: u32, cache: &Path) -> Option<PathBuf> {
     Some(out)
 }
 
-/// [`card_copy`] for many files at once, on a few threads (at most 3: a UI process, not a
+/// [`card_copy`] for many files at once, on a few threads (at most 4: a UI process, not a
 /// batch job, and each thread holds a decoded render). Keys are the sources.
-fn card_copies(sources: Vec<PathBuf>, width: u32) -> std::collections::HashMap<PathBuf, PathBuf> {
+fn card_copies(sources: Vec<PathBuf>, bound: CardBound) -> std::collections::HashMap<PathBuf, PathBuf> {
     let cache = locker_art_cache();
     let threads = std::thread::available_parallelism()
         .map(|n| n.get())
         .unwrap_or(2)
-        .clamp(1, 3);
+        .clamp(1, 4);
     let chunk = sources.len().div_ceil(threads).max(1);
     std::thread::scope(|scope| {
         let handles: Vec<_> = sources
@@ -2469,7 +2572,7 @@ fn card_copies(sources: Vec<PathBuf>, width: u32) -> std::collections::HashMap<P
                 let cache = &cache;
                 scope.spawn(move || {
                     part.iter()
-                        .filter_map(|src| card_copy(src, width, cache).map(|out| (src.clone(), out)))
+                        .filter_map(|src| card_copy(src, bound, cache).map(|out| (src.clone(), out)))
                         .collect::<Vec<_>>()
                 })
             })
@@ -2616,11 +2719,11 @@ pub fn load_locker(
         render_sources.extend(hero.render_path.iter().cloned());
         name_sources.extend(hero.name_art_path.iter().cloned());
     }
-    let mut copies = card_copies(render_sources, art_width(CARD_ART_W));
-    copies.extend(card_copies(name_sources, art_width(NAME_ART_W)));
+    let mut copies = card_copies(render_sources, CardBound::MinHeight(art_dim(CARD_ART_H)));
+    copies.extend(card_copies(name_sources, CardBound::MaxWidth(art_dim(NAME_ART_W))));
     copies.extend(card_copies(
         assets.general_backdrop.iter().cloned().collect(),
-        art_width(CARD_ART_W),
+        CardBound::MinHeight(art_dim(CARD_ART_H)),
     ));
     let copy_of = |src: Option<&Path>| src.and_then(|src| copies.get(src)).and_then(|p| read_art(p));
 
@@ -5060,5 +5163,141 @@ mod thumb_tests {
             crew.remember_failure(&format!("https://images.gamebanana.com/{n}.webp"));
         }
         assert!(crew.failed.len() <= THUMB_FAILED_CAP);
+    }
+
+    #[test]
+    #[ignore]
+    fn bench_image_pipeline() {
+        use image::ImageEncoder;
+        crate::memory::configure_images();
+        // High-frequency synthetic 4K JPEG (checker + fine edges + gradients, 3840x2160)
+        // and 530x298 card JPEG, plus real embedded WebP assets.
+        let make_jpeg = |w: u32, h: u32| -> Vec<u8> {
+            let mut rgb = vec![0u8; (w * h * 3) as usize];
+            for y in 0..h {
+                for x in 0..w {
+                    let i = ((y * w + x) * 3) as usize;
+                    let stripe = if ((x / 3) ^ (y / 3)) & 1 == 0 { 220u8 } else { 35u8 };
+                    let edge = if (x % 64) < 2 || (y % 64) < 2 { 255u8 } else { stripe };
+                    rgb[i] = edge;
+                    rgb[i + 1] = ((x * 255 / w) as u8).saturating_add(edge / 3);
+                    rgb[i + 2] = ((y * 255 / h) as u8).saturating_add(edge / 4);
+                }
+            }
+            let mut out = Vec::new();
+            image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 90)
+                .write_image(&rgb, w, h, image::ExtendedColorType::Rgb8)
+                .unwrap();
+            out
+        };
+        let jpg_4k = make_jpeg(3840, 2160);
+        let jpg_530 = make_jpeg(530, 298);
+        let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let webp_2k = fs::read(manifest.join("assets/crosshair/sandbox.webp")).unwrap();
+        let webp_hero = fs::read(manifest.join("assets/locker/heroes/Abrams_Render.webp")).unwrap();
+
+        let cases: &[(&str, &[u8], rune::Fit, usize)] = &[
+            ("4k-jpg->1280x720", &jpg_4k, rune::Fit::Cover(1280, 720), 5),
+            ("2k-webp->1280x720", &webp_2k, rune::Fit::Cover(1280, 720), 5),
+            ("hero-webp->540h", &webp_hero, rune::Fit::Cover(0, 540), 10),
+            ("530-jpg->320x180", &jpg_530, rune::Fit::Cover(320, 180), 20),
+        ];
+        for &(name, bytes, fit, iters) in cases {
+            let mut times = Vec::with_capacity(iters);
+            for i in 0..=iters {
+                let cache = rune::ImageCache::new(std::sync::Arc::new(|| {})).decode_when_drawn(false);
+                let t0 = Instant::now();
+                let img = cache.load_fit(bytes.to_vec(), fit);
+                let sz = img.wait().unwrap();
+                let ms = t0.elapsed().as_secs_f64() * 1000.0;
+                if i > 0 {
+                    times.push(ms);
+                }
+                if i == 0 {
+                    eprintln!("  {name:20}: out={}x{}", sz[0], sz[1]);
+                }
+            }
+            times.sort_by(|a, b| a.total_cmp(b));
+            let med = times[times.len() / 2];
+            eprintln!("  {name:20}: median={med:6.2} ms  (min={:.2}, max={:.2})", times[0], times[times.len() - 1]);
+        }
+
+        // Measure 16-card parallel batch decode from disk cache (probe+prefetch vs direct)
+        let dir = std::env::temp_dir().join(format!("sigil-img-bench-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let files: Vec<PathBuf> = (0..16)
+            .map(|i| {
+                let p = dir.join(format!("card-{i}.jpg"));
+                let mut b = jpg_530.clone();
+                b.push(i as u8); // distinct hash
+                fs::write(&p, b).unwrap();
+                p
+            })
+            .collect();
+        let mut batch_times = Vec::new();
+        for i in 0..=5 {
+            let cache = rune::ImageCache::new(std::sync::Arc::new(|| {})).decode_when_drawn(true);
+            let t0 = Instant::now();
+            let imgs: Vec<_> = files.iter().map(|p| cache.file_fit(p, rune::Fit::Cover(320, 180))).collect();
+            for img in &imgs {
+                let _ = img.wait();
+            }
+            let ms = t0.elapsed().as_secs_f64() * 1000.0;
+            if i > 0 {
+                batch_times.push(ms);
+            }
+        }
+        batch_times.sort_by(|a, b| a.total_cmp(b));
+        eprintln!("  16-card-batch-lazy  : median={:6.2} ms", batch_times[batch_times.len() / 2]);
+        let mut now_times = Vec::new();
+        for i in 0..=5 {
+            let cache = rune::ImageCache::new(std::sync::Arc::new(|| {})).decode_when_drawn(true);
+            let t0 = Instant::now();
+            let imgs: Vec<_> = files.iter().map(|p| cache.file_fit_now(p, rune::Fit::Cover(320, 180))).collect();
+            for img in &imgs {
+                let _ = img.wait();
+            }
+            let ms = t0.elapsed().as_secs_f64() * 1000.0;
+            if i > 0 {
+                now_times.push(ms);
+            }
+        }
+        now_times.sort_by(|a, b| a.total_cmp(b));
+        eprintln!("  16-card-batch-now   : median={:6.2} ms", now_times[now_times.len() / 2]);
+
+        // Measure standalone resize speed & Laplacian sharpness (Triangle vs linear Catmull-Rom)
+        // on the real 1100x967 hero render downscaled to 615x540 and 2560x1440 -> 1280x720.
+        let laplacian = |rgba: &[u8], w: u32, h: u32| -> f64 {
+            let luma = |x: u32, y: u32| -> f64 {
+                let i = ((y * w + x) * 4) as usize;
+                0.2126 * rgba[i] as f64 + 0.7152 * rgba[i + 1] as f64 + 0.0722 * rgba[i + 2] as f64
+            };
+            let mut sum = 0.0;
+            let mut n = 0u64;
+            for y in 1..h - 1 {
+                for x in 1..w - 1 {
+                    let lap = 4.0 * luma(x, y) - luma(x - 1, y) - luma(x + 1, y) - luma(x, y - 1) - luma(x, y + 1);
+                    sum += lap * lap;
+                    n += 1;
+                }
+            }
+            (sum / n.max(1) as f64).sqrt()
+        };
+        let hero_rgba = image::load_from_memory(&webp_hero).unwrap().into_rgba8();
+        let (hw, hh) = hero_rgba.dimensions();
+        let t0 = Instant::now();
+        let tri = image::imageops::resize(&hero_rgba, 615, 540, image::imageops::FilterType::Triangle);
+        let tri_ms = t0.elapsed().as_secs_f64() * 1000.0;
+        let t1 = Instant::now();
+        let cr = rune::image::resize_rgba_sharp(hero_rgba.as_raw(), hw, hh, 615, 540);
+        let cr_ms = t1.elapsed().as_secs_f64() * 1000.0;
+        let sharp_tri = laplacian(tri.as_raw(), 615, 540);
+        let sharp_cr = laplacian(&cr, 615, 540);
+        eprintln!(
+            "  resize hero 1100x967->615x540: Triangle={tri_ms:.2}ms (sharp={sharp_tri:.2})  LinearCatmullRom={cr_ms:.2}ms (sharp={sharp_cr:.2}, {:+.1}%)",
+            (sharp_cr - sharp_tri) * 100.0 / sharp_tri
+        );
+        let _ = fs::remove_dir_all(&dir);
     }
 }
