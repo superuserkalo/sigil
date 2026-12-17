@@ -1063,10 +1063,15 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
     let open_tile = opened.clone();
     let white = |a: f32| Color::WHITE.alpha(a);
 
-    // The picture: nothing written on it at rest but a rank or an NSFW tag.
-    let mut art = el().key(format!("top-art-{slot}-{id}")).size(tw, th).fill(u.well).clip_rounded(0.0);
+    // The picture: nothing written on it at rest but a rank or an NSFW tag. Round the top
+    // corners on the picture itself so non-veiled tiles do not open an offscreen clip layer.
+    let top_corners = [r, r, 0.0, 0.0];
+    let mut art = el().key(format!("top-art-{slot}-{id}")).size(tw, th).corners(top_corners).fill(u.well);
+    if veil {
+        art = art.clip_corners(top_corners);
+    }
     if loaded {
-        art = art.child(image_fill(s, format!("top-thumb-{slot}-{id}"), url, [0.0; 4], veil));
+        art = art.child(image_fill(s, format!("top-thumb-{slot}-{id}"), url, top_corners, veil));
         if veil {
             art = art.child(el().absolute(0.0, 0.0).w_full().h_full().fill(Color::BLACK.alpha(0.35)).a11y_hidden());
         }
@@ -1197,7 +1202,6 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
         .size(tw, th + TILE_TEXT)
         .min_w(tw)
         .radius(r)
-        .clip_rounded(r)
         .fill(u.raised)
         .hover_group()
         .focusable(true)

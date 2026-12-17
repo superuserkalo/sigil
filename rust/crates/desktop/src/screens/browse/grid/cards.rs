@@ -160,7 +160,6 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
     let mut frame = el()
         .w_full()
         .aspect_ratio(16.0 / 9.0)
-        .clip_corners([inner, inner, 0.0, 0.0])
         .child(image_fill(
             s,
             format!("thumb-{id}"),
@@ -168,6 +167,10 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
             [inner, inner, 0.0, 0.0],
             veil,
         ));
+    if veil {
+        // Blurred NSFW previews need the rounded clip so the blur does not bleed past the frame.
+        frame = frame.clip_corners([inner, inner, 0.0, 0.0]);
+    }
     // Tags sit together at the top left: the 18+ tag, then the installed state.
     let mut tags = row().key(format!("card-tags-{id}")).pin(Some(8.0), Some(8.0), None, None).gap(4.0);
     if veil {
