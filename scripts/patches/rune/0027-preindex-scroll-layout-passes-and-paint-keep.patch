@@ -1,0 +1,343 @@
+diff --git a/crates/rune/src/runtime.rs b/crates/rune/src/runtime.rs
+index 5049e8b..06a26dc 100644
+--- a/crates/rune/src/runtime.rs
++++ b/crates/rune/src/runtime.rs
+@@ -616,6 +616,15 @@ pub struct Runtime<S: 'static> {
+     has_hover_share: bool,
+     has_hover_within: bool,
+     interaction_nodes: Vec<usize>,
++    /// Precomputed indices for per-frame scroll, layout, drawn-rect and virtual-row passes so
++    /// `step_motion` visits only the nodes that carry those handlers instead of scanning the tree.
++    scroll_nodes: Vec<(usize, Vec<usize>)>,
++    scroll_watch_nodes: Vec<usize>,
++    at_bottom_nodes: Vec<usize>,
++    visible_row_nodes: Vec<usize>,
++    layout_nodes: Vec<usize>,
++    screen_layout_nodes: Vec<usize>,
++    drawn_layout_nodes: Vec<usize>,
+     /// Key releases an input method takes, and the focus where the held non-IME key(s) went
+     /// down, so a release after focus moves still reaches that element first.
+     key_releases: key_releases::KeyReleases,
+@@ -1021,6 +1030,13 @@ impl<S: 'static> Runtime<S> {
+             has_hover_share: false,
+             has_hover_within: false,
+             interaction_nodes: Vec::new(),
++            scroll_nodes: Vec::new(),
++            scroll_watch_nodes: Vec::new(),
++            at_bottom_nodes: Vec::new(),
++            visible_row_nodes: Vec::new(),
++            layout_nodes: Vec::new(),
++            screen_layout_nodes: Vec::new(),
++            drawn_layout_nodes: Vec::new(),
+             key_releases: Default::default(),
+             aspect_snap: Vec::new(),
+             drawn: Vec::new(),
+diff --git a/crates/rune/src/runtime/commit/apply.rs b/crates/rune/src/runtime/commit/apply.rs
+index 113a0c2..f385d67 100644
+--- a/crates/rune/src/runtime/commit/apply.rs
++++ b/crates/rune/src/runtime/commit/apply.rs
+@@ -840,6 +840,13 @@ impl<S: 'static> Runtime<S> {
+         let mut ordered = false;
+         let (mut hover_alone, mut hover_share, mut hover_within) = (false, false, false);
+         self.interaction_nodes.clear();
++        self.scroll_nodes.clear();
++        self.scroll_watch_nodes.clear();
++        self.at_bottom_nodes.clear();
++        self.visible_row_nodes.clear();
++        self.layout_nodes.clear();
++        self.screen_layout_nodes.clear();
++        self.drawn_layout_nodes.clear();
+         for (i, n) in self.nodes.iter().enumerate() {
+             dissolve |= n.vis_flags.blend() == crate::render::Blend::PlusLighter;
+             cache |= n.vis_flags.cache();
+@@ -848,14 +855,35 @@ impl<S: 'static> Runtime<S> {
+                 sticky |= c.sticky.as_ref().is_some_and(|s| s.edge.is_some());
+                 any_loop |= c.looping.is_some();
+             }
++            if n.scroll.is_some() {
++                self.scroll_nodes.push((i, Vec::new()));
++            }
++            if let Some(parent) = n.parent && !self.scroll_nodes.is_empty() {
++                for (si, kids) in &mut self.scroll_nodes {
++                    if *si == parent {
++                        kids.push(i);
++                        break;
++                    }
++                }
++            }
+             let h = n.handlers.get();
+-            drawn_ly |= h.is_some_and(|h| h.on_drawn_layout.is_some() || h.on_visible.is_some() || h.drawn_rect.is_some());
++            if let Some(h) = h {
++                if h.on_drawn_layout.is_some() || h.on_visible.is_some() || h.drawn_rect.is_some() {
++                    drawn_ly = true;
++                    self.drawn_layout_nodes.push(i);
++                }
++                if h.on_layout.is_some() { self.layout_nodes.push(i); }
++                if h.on_screen_layout.is_some() { self.screen_layout_nodes.push(i); }
++                if h.on_visible_rows.is_some() { self.visible_row_nodes.push(i); }
++                if h.on_scroll_offset.is_some() { self.scroll_watch_nodes.push(i); }
++                if h.on_at_bottom.is_some() || h.on_far_from_bottom.is_some() { self.at_bottom_nodes.push(i); }
++                hover_within |= h.on_hover_change.is_some();
++            }
+             key_up |= n.focus.get().is_some_and(|f| f.key_up.is_some());
+             raise |= n.vis_flags.raise();
+             ordered |= n.vis.paint_order != 0;
+             hover_alone |= n.vis.hover_alone;
+             hover_share |= n.vis.hover_share.is_some();
+-            hover_within |= h.is_some_and(|h| h.on_hover_change.is_some());
+             if n.vis.hover().a > 0.0 || n.vis_flags.hover_group() || n.vis.tracks_press() || h.is_some_and(|h| h.press_scale.is_some()) {
+                 self.interaction_nodes.push(i);
+             }
+diff --git a/crates/rune/src/runtime/commit/prune.rs b/crates/rune/src/runtime/commit/prune.rs
+index cadd84e..0dd7e60 100644
+--- a/crates/rune/src/runtime/commit/prune.rs
++++ b/crates/rune/src/runtime/commit/prune.rs
+@@ -22,6 +22,13 @@ impl<S: 'static> Runtime<S> {
+         self.has_hover_share = false;
+         self.has_hover_within = false;
+         self.interaction_nodes.clear();
++        self.scroll_nodes.clear();
++        self.scroll_watch_nodes.clear();
++        self.at_bottom_nodes.clear();
++        self.visible_row_nodes.clear();
++        self.layout_nodes.clear();
++        self.screen_layout_nodes.clear();
++        self.drawn_layout_nodes.clear();
+         let mut remap = std::mem::take(&mut self.apply_scratch.remap);
+         remap.clear();
+         remap.resize(old.len(), None);
+@@ -44,10 +51,31 @@ impl<S: 'static> Runtime<S> {
+             self.node_index.insert(n.id, idx);
+             self.has_dissolve |= n.vis_flags.blend() == crate::render::Blend::PlusLighter;
+             self.has_cache |= n.vis_flags.cache();
++            if n.scroll.is_some() {
++                self.scroll_nodes.push((idx, Vec::new()));
++            }
++            if let Some(parent) = n.parent && !self.scroll_nodes.is_empty() {
++                for (si, kids) in &mut self.scroll_nodes {
++                    if *si == parent {
++                        kids.push(idx);
++                        break;
++                    }
++                }
++            }
+             let h = n.handlers.get();
++            if let Some(h) = h {
++                if h.on_drawn_layout.is_some() || h.on_visible.is_some() || h.drawn_rect.is_some() {
++                    self.drawn_layout_nodes.push(idx);
++                }
++                if h.on_layout.is_some() { self.layout_nodes.push(idx); }
++                if h.on_screen_layout.is_some() { self.screen_layout_nodes.push(idx); }
++                if h.on_visible_rows.is_some() { self.visible_row_nodes.push(idx); }
++                if h.on_scroll_offset.is_some() { self.scroll_watch_nodes.push(idx); }
++                if h.on_at_bottom.is_some() || h.on_far_from_bottom.is_some() { self.at_bottom_nodes.push(idx); }
++                self.has_hover_within |= h.on_hover_change.is_some();
++            }
+             self.has_hover_alone |= n.vis.hover_alone;
+             self.has_hover_share |= n.vis.hover_share.is_some();
+-            self.has_hover_within |= h.is_some_and(|h| h.on_hover_change.is_some());
+             if n.vis.hover().a > 0.0 || n.vis_flags.hover_group() || n.vis.tracks_press() || h.is_some_and(|h| h.press_scale.is_some()) {
+                 self.interaction_nodes.push(idx);
+             }
+diff --git a/crates/rune/src/runtime/layout_read.rs b/crates/rune/src/runtime/layout_read.rs
+index be22511..79808b4 100644
+--- a/crates/rune/src/runtime/layout_read.rs
++++ b/crates/rune/src/runtime/layout_read.rs
+@@ -518,7 +518,8 @@ impl<S: 'static> Runtime<S> {
+         let quiet = !self.layout_feedback_open();
+         let last = std::mem::take(&mut self.drawn_fired);
+         let mut fired = HashMap::with_capacity_and_hasher(last.len(), Default::default());
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.drawn_layout_nodes.len() {
++            let i = self.drawn_layout_nodes[idx];
+             let n = &self.nodes[i];
+             if n.handlers.get().is_none_or(|h| h.on_drawn_layout.is_none()) || self.subtree_exiting(i) { continue; }
+             let Some(&drawn) = self.drawn.get(i) else { continue };
+@@ -554,7 +555,8 @@ impl<S: 'static> Runtime<S> {
+     pub(super) fn write_drawn_rects(&mut self) -> bool {
+         if !self.has_drawn_layout { return false; }
+         let mut wrote = false;
+-        for (i, n) in self.nodes.iter().enumerate() {
++        for &i in &self.drawn_layout_nodes {
++            let n = &self.nodes[i];
+             let Some(live) = n.handlers.get().and_then(|h| h.drawn_rect.as_ref()) else { continue };
+             if let Some(&drawn) = self.drawn.get(i) && !self.subtree_exiting(i) { wrote |= live.set(drawn); }
+         }
+@@ -580,12 +582,17 @@ impl<S: 'static> Runtime<S> {
+     /// Queues `on_layout`, or `on_screen_layout` when `screen`, for rects that moved; true when
+     /// it queued any.
+     fn report_rects(&mut self, quiet: bool, screen: bool) -> bool {
++        let count = if screen { self.screen_layout_nodes.len() } else { self.layout_nodes.len() };
++        if count == 0 && (if screen { self.screen_fired.is_empty() } else { self.layout_fired.is_empty() }) {
++            return false;
++        }
+         let last = std::mem::take(if screen { &mut self.screen_fired } else { &mut self.layout_fired });
+         // On screen, the view's points are the window's over its zoom.
+         let ((ox, oy), k) = if screen { (self.window_origin, self.zoom()) } else { ((0.0, 0.0), 1.0) };
+         let mut fired = HashMap::with_capacity_and_hasher(last.len(), Default::default());
+         let mut queued = false;
+-        for i in 0..self.nodes.len() {
++        for idx in 0..count {
++            let i = if screen { self.screen_layout_nodes[idx] } else { self.layout_nodes[idx] };
+             let n = &self.nodes[i];
+             if n.handlers.get().is_none_or(|h| if screen { h.on_screen_layout.is_none() } else { h.on_layout.is_none() }) || self.subtree_exiting(i) { continue; }
+             let id = n.id;
+diff --git a/crates/rune/src/runtime/motion/tracks.rs b/crates/rune/src/runtime/motion/tracks.rs
+index 835bb9a..33ac402 100644
+--- a/crates/rune/src/runtime/motion/tracks.rs
++++ b/crates/rune/src/runtime/motion/tracks.rs
+@@ -150,7 +150,8 @@ impl<S: 'static> Runtime<S> {
+     pub(super) fn step_scroll(&mut self, dt: f32) -> bool {
+         let slack_dt = std::mem::take(&mut self.slack_dt);
+         let mut moving = false;
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.scroll_nodes.len() {
++            let i = self.scroll_nodes[idx].0;
+             let Some(sp) = self.nodes[i].scroll else { continue };
+             if self.subtree_exiting(i) { continue; }
+             let id = self.nodes[i].id;
+diff --git a/crates/rune/src/runtime/paint/keep.rs b/crates/rune/src/runtime/paint/keep.rs
+index 4939ba9..8e6a8a9 100644
+--- a/crates/rune/src/runtime/paint/keep.rs
++++ b/crates/rune/src/runtime/paint/keep.rs
+@@ -89,6 +89,8 @@ pub(super) struct PaintKeep {
+     end: Vec<u32>,
+     clean: Vec<bool>,
+     fits: Vec<bool>,
++    own_keys: Vec<u64>,
++    dyn_ok: Vec<bool>,
+     open: Vec<usize>,
+     /// Last paint's index of each node by id, built when this paint's order leaves last paint's.
+     by_id: HashMap<NodeId, u32>,
+@@ -269,11 +271,26 @@ impl<S: 'static> Runtime<S> {
+         k.end.resize(n, n as u32);
+         k.clean.clear();
+         k.clean.resize(n, false);
++        k.own_keys.clear();
++        k.own_keys.resize(n, 0);
++        k.dyn_ok.clear();
++        k.dyn_ok.resize(n, false);
+         k.open.clear();
++        let any_dyn = !sel.is_empty() || !marks.is_empty() || !self.reveals.is_empty() || !self.loops.is_empty() || !self.static_scales.is_empty();
+         for i in 0..n {
+             let parent = self.nodes[i].parent;
+-            let (own, fit) = (own_key(self, i), self.paint_keep.fits[i] && dynamic_ok(self, i, sel, marks));
++            let own = own_key(self, i);
++            let dok = if !self.paint_keep.fits[i] {
++                false
++            } else if any_dyn {
++                dynamic_ok(self, i, sel, marks)
++            } else {
++                self.row_mask[i] < 0.0
++            };
++            let fit = dok;
+             let k = &mut self.paint_keep;
++            k.own_keys[i] = own;
++            k.dyn_ok[i] = dok;
+             while let Some(&r) = k.open.last() && parent.is_none_or(|p| r > p) {
+                 k.end[r] = i as u32;
+                 k.open.pop();
+@@ -306,11 +323,16 @@ impl<S: 'static> Runtime<S> {
+     /// Opens node `i`'s record, before it paints anything.
+     pub(super) fn keep_open(&mut self, i: usize, glyphs: usize, sel: &[(usize, usize, usize)], marks: &[(usize, usize, usize)]) {
+         if !self.paint_keep.recording { return; }
++        let (own, keep) = if self.paint_keep.on {
++            (self.paint_keep.own_keys[i], self.paint_keep.dyn_ok[i])
++        } else {
++            (own_key(self, i), self.paint_keep.fits[i] && dynamic_ok(self, i, sel, marks))
++        };
+         let rec = PaintRec {
+             id: self.nodes[i].id,
+             epoch: self.nodes[i].epoch,
+             up: self.nodes[i].parent.map_or(0, |p| (i - p) as u32),
+-            own: own_key(self, i),
++            own,
+             inh: 0,
+             end: 0,
+             inst: [self.instances.len() as u32; 2],
+@@ -321,7 +343,7 @@ impl<S: 'static> Runtime<S> {
+             pages: [self.paint_keep.pages.len() as u32; 2],
+             glyphs: [glyphs as u32; 2],
+             fits: self.paint_keep.fits[i],
+-            keep: self.paint_keep.fits[i] && dynamic_ok(self, i, sel, marks),
++            keep,
+         };
+         self.paint_keep.recs[i] = rec;
+         self.paint_keep.open.push(i);
+diff --git a/crates/rune/src/runtime/scroll/bottom.rs b/crates/rune/src/runtime/scroll/bottom.rs
+index d55b9e7..6c96e77 100644
+--- a/crates/rune/src/runtime/scroll/bottom.rs
++++ b/crates/rune/src/runtime/scroll/bottom.rs
+@@ -220,9 +220,11 @@ impl<S: 'static> Runtime<S> {
+ 
+     /// Scroll viewport `i`'s present direct children.
+     pub(super) fn scroll_children(&self, i: usize) -> impl Iterator<Item = usize> + '_ {
+-        (i + 1..self.nodes.len())
+-            .take_while(move |&j| self.nodes[j].parent >= Some(i))
+-            .filter(move |&j| self.nodes[j].parent == Some(i) && !self.is_exiting(self.nodes[j].id) && self.scene.contains(self.nodes[j].id))
++        let kids: &[usize] = self.scroll_nodes.iter()
++            .find(|(si, _)| *si == i)
++            .map_or(&[], |(_, kids)| kids.as_slice());
++        kids.iter().copied()
++            .filter(move |&j| !self.is_exiting(self.nodes[j].id) && self.scene.contains(self.nodes[j].id))
+     }
+ 
+     /// Scroll viewport `i`'s growth-stack child, or the child that supplies its content end.
+@@ -298,7 +300,8 @@ impl<S: 'static> Runtime<S> {
+     /// Queues `on_at_bottom` and `on_far_from_bottom` for viewports whose state changed this
+     /// frame.
+     pub(super) fn report_at_bottom(&mut self) {
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.at_bottom_nodes.len() {
++            let i = self.at_bottom_nodes[idx];
+             let n = &self.nodes[i];
+             let Some(h) = n.handlers.get().filter(|h| h.on_at_bottom.is_some() || h.on_far_from_bottom.is_some()) else { continue };
+             if self.subtree_exiting(i) { continue; }
+diff --git a/crates/rune/src/runtime/scroll/watch.rs b/crates/rune/src/runtime/scroll/watch.rs
+index b482c77..260bd35 100644
+--- a/crates/rune/src/runtime/scroll/watch.rs
++++ b/crates/rune/src/runtime/scroll/watch.rs
+@@ -24,9 +24,11 @@ impl<S: 'static> Runtime<S> {
+     /// Calls each viewport's `on_scroll_offset` whose offset or extent moved, that is new, or
+     /// whose handler is; true when it called any.
+     pub(super) fn tell_scroll_offsets(&mut self, instant: bool) -> bool {
++        if self.scroll_watch_nodes.is_empty() { return false; }
+         let now = self.t;
+         let mut calls = Vec::new();
+-        for n in &self.nodes {
++        for &i in &self.scroll_watch_nodes {
++            let n = &self.nodes[i];
+             let Some(h) = n.handlers.get() else { continue };
+             let Some(f) = h.on_scroll_offset.as_ref() else { continue };
+             let Some(st) = self.scrolls.get_mut(&n.id) else { continue };
+diff --git a/crates/rune/src/runtime/virtual/window.rs b/crates/rune/src/runtime/virtual/window.rs
+index 4981de2..d80f3f1 100644
+--- a/crates/rune/src/runtime/virtual/window.rs
++++ b/crates/rune/src/runtime/virtual/window.rs
+@@ -9,9 +9,10 @@ impl<S: 'static> Runtime<S> {
+     }
+ 
+     pub(super) fn report_visible_rows(&mut self) -> bool {
+-        if self.virtuals.is_empty() { return false; }
++        if self.virtuals.is_empty() || self.visible_row_nodes.is_empty() { return false; }
+         let mut queued = false;
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.visible_row_nodes.len() {
++            let i = self.visible_row_nodes[idx];
+             if self.nodes[i].handlers.get().is_none_or(|h| h.on_visible_rows.is_none()) || self.subtree_exiting(i) { continue; }
+             let path = &self.nodes[i].path;
+             let Some(v) = self.virtuals.get_mut(path) else { continue };
+diff --git a/crates/rune/src/runtime/visible.rs b/crates/rune/src/runtime/visible.rs
+index 964e2a8..69a0426 100644
+--- a/crates/rune/src/runtime/visible.rs
++++ b/crates/rune/src/runtime/visible.rs
+@@ -25,7 +25,8 @@ impl<S: 'static> Runtime<S> {
+         // A page draws a band that starts above the window and ends below it; what's on screen is
+         // the window inside the band, not the band.
+         let (top, view) = self.page_window();
+-        for i in 0..self.nodes.len() {
++        for idx in 0..self.drawn_layout_nodes.len() {
++            let i = self.drawn_layout_nodes[idx];
+             let n = &self.nodes[i];
+             if n.handlers.get().is_none_or(|h| h.on_visible.is_none()) || self.subtree_exiting(i) { continue; }
+             let Some(&drawn) = self.drawn.get(i) else { continue };
