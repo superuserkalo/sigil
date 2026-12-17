@@ -30,6 +30,7 @@
 <meta name="twitter:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
 <link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/img/stage-bg.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {
@@ -198,7 +199,7 @@
     <div class="stage">
       <div class="wrap"><div class="stage__card">
         <picture>
-          <img class="shot shot--hero" src="/img/hero-v2.webp" srcset="/img/hero-v2-1200.webp 1200w, /img/hero-v2.webp 2400w" sizes="(max-width: 1264px) calc(100vw - 64px), 1200px" width="2400" height="1518" alt="Sigil&#x27;s Browse page: GameBanana mods with a featured banner, a top ten for the week, and Launch modded in the sidebar." fetchpriority="high">
+          <img class="shot shot--hero" src="/img/hero-v2.webp" srcset="/img/hero-v2-640.webp 640w, /img/hero-v2-960.webp 960w, /img/hero-v2-1200.webp 1200w, /img/hero-v2.webp 2400w" sizes="(max-width: 640px) calc(90vw - 32px), (max-width: 1264px) calc(90vw - 64px), (max-width: 1440px) calc(1200px - 10vw), 1056px" width="2400" height="1518" alt="Sigil&#x27;s Browse page: GameBanana mods with a featured banner, a top ten for the week, and Launch modded in the sidebar." fetchpriority="high">
         </picture>
       </div></div>
     </div>
@@ -207,7 +208,7 @@
     <div class="wrap">
       <div class="lead lead--split">
         <div class="lead__text"><h2 id="performance-title" class="feat__title">Every line a config changes</h2><p>Apply a community performance config and read the diff. Turn it off and the stock values come back.</p><p class="feat__links"><a class="textlink" href="/performance">Performance configs</a><a class="textlink" href="/deadlock-config">Build your config in the browser</a></p></div>
-        <figure class="feat__media"><img class="shot" src="/img/home-v3-perf-diff.webp" width="1120" height="880" loading="lazy" decoding="async" alt="The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green."></figure>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-perf-diff.webp" srcset="/img/home-v3-perf-diff-640.webp 640w, /img/home-v3-perf-diff-960.webp 960w, /img/home-v3-perf-diff.webp 1120w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), (max-width: 1264px) calc(54vw - 60px), 624px" width="1120" height="880" loading="lazy" decoding="async" alt="The OptiLock FPS config, applied: Turn off and Compare buttons, its counts, and the start of its gameinfo.gi diff with old values in red and new ones in green."></figure>
       </div>
     </div>
   </section>
@@ -215,7 +216,7 @@
     <div class="wrap">
       <div class="lead">
         <div class="lead__text"><h2 id="load-order-title" class="feat__title">Load order you can read</h2><p>Every mod in the order the game loads it, with its slot number. A mark shows when two mods change the same file, and Overlap tells you which one the game uses.</p><p><a class="textlink" href="/installed">Load order and overlaps</a></p></div>
-        <figure class="feat__media"><img class="shot" src="/img/home-v3-load-order.webp" width="2400" height="840" loading="lazy" decoding="async" alt="The Installed list in load order: six enabled mods with slots 01 to 07, overlap marks, categories, sizes and switches, and a note that five mods overlap."></figure>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-load-order.webp" srcset="/img/home-v3-load-order-640.webp 640w, /img/home-v3-load-order-960.webp 960w, /img/home-v3-load-order-1200.webp 1200w, /img/home-v3-load-order.webp 2400w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 1264px) calc(97vw - 66px), 1160px" width="2400" height="840" loading="lazy" decoding="async" alt="The Installed list in load order: six enabled mods with slots 01 to 07, overlap marks, categories, sizes and switches, and a note that five mods overlap."></figure>
       </div>
     </div>
   </section>
@@ -223,15 +224,15 @@
     <div class="wrap tiles">
       <article class="tile" id="browse" aria-labelledby="browse-title">
         <div class="tile__text"><h2 id="browse-title" class="feat__title">GameBanana, by creator</h2><p>Search GameBanana in Sigil, open a creator to see everything they made, and install from the card.</p><p><a class="textlink" href="/browse">Browsing and search</a></p></div>
-        <figure class="feat__media"><img class="shot" src="/img/home-v3-creator.webp" width="1120" height="880" loading="lazy" decoding="async" alt="A creator in Browse: Wren&#x27;s mods, likes and views, a link to their GameBanana page, and their mods with Install buttons."></figure>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-creator.webp" srcset="/img/home-v3-creator-640.webp 640w, /img/home-v3-creator-960.webp 960w, /img/home-v3-creator.webp 1120w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), (max-width: 1264px) calc(47vw - 46px), 548px" width="1120" height="880" loading="lazy" decoding="async" alt="A creator in Browse: Wren&#x27;s mods, likes and views, a link to their GameBanana page, and their mods with Install buttons."></figure>
       </article>
       <article class="tile" id="stats" aria-labelledby="stats-title">
         <div class="tile__text"><h2 id="stats-title" class="feat__title">Your last match</h2><p>Both teams, ranks, builds and the soul lead. Nothing is fetched until you turn Stats on.</p><p><a class="textlink" href="/stats">Match stats</a></p></div>
-        <figure class="feat__media"><img class="shot" src="/img/home-v3-match.webp" width="1120" height="880" loading="lazy" decoding="async" alt="A match in Stats: a win as Drifter with 480 rank points, the soul lead over the match, and the winning team with each player&#x27;s hero and rank."></figure>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-match.webp" srcset="/img/home-v3-match-640.webp 640w, /img/home-v3-match-960.webp 960w, /img/home-v3-match.webp 1120w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), (max-width: 1264px) calc(47vw - 46px), 548px" width="1120" height="880" loading="lazy" decoding="async" alt="A match in Stats: a win as Drifter with 480 rank points, the soul lead over the match, and the winning team with each player&#x27;s hero and rank."></figure>
       </article>
       <article class="tile tile--wide" id="crosshair" aria-labelledby="crosshair-title">
         <div class="tile__text"><h2 id="crosshair-title" class="feat__title">Your crosshair at true scale</h2><p>Edit it over a game scene at 1080p, 1440p or 4K, or start from one another player published.</p><p><a class="textlink" href="/crosshair">Crosshair editor</a></p></div>
-        <figure class="feat__media"><img class="shot" src="/img/home-v3-crosshair.webp" width="1120" height="880" loading="lazy" decoding="async" alt="The Crosshair editor: a cyan crosshair over a street scene at 1440p, with the Lines tab and sliders for gap, length and thickness."></figure>
+        <figure class="feat__media"><img class="shot" src="/img/home-v3-crosshair.webp" srcset="/img/home-v3-crosshair-640.webp 640w, /img/home-v3-crosshair-960.webp 960w, /img/home-v3-crosshair.webp 1120w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), (max-width: 1264px) calc(54vw - 60px), 624px" width="1120" height="880" loading="lazy" decoding="async" alt="The Crosshair editor: a cyan crosshair over a street scene at 1440p, with the Lines tab and sliders for gap, length and thickness."></figure>
       </article>
     </div>
   </section>

@@ -13,6 +13,9 @@ Page layout: every running page is one grid (styles.css, .split): a rail with "O
 columns 1 to 3 and the content in columns 4 to 12. The download block, related pages and figures
 are as wide as the content column; only running text is narrower.
 
+Screenshots: after adding or replacing one in site/img/, run python3 scripts/site-image-variants.py
+(with --force for a replaced one) so phones get its 640 and 960 px copies through srcset.
+
 No dependencies beyond Python 3. Run it from anywhere: python3 site/build.py
 The generated files are committed, so the host serves a plain static folder with no build step.
 """
@@ -187,6 +190,35 @@ def webp_size(path):
     return w, h
 
 
+# The rendered width of each kind of screenshot, for sizes= (styles.css: .wrap is 1200 px with
+# 32 px gutters, 16 px under 640 px; the panels and the page column below). A phone then picks the
+# 640 or 960 px copy instead of the full screenshot.
+SIZES_HERO = ("(max-width: 640px) calc(90vw - 32px), (max-width: 1264px) calc(90vw - 64px), "
+              "(max-width: 1440px) calc(1200px - 10vw), 1056px")  # .stage__card padding is 5vw, at most 72 px
+SIZES_FEAT_SPLIT = ("(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), "
+                    "(max-width: 1264px) calc(54vw - 60px), 624px")  # .lead--split, .tile--wide: the 6.5fr column
+SIZES_FEAT_WIDE = ("(max-width: 640px) calc(100vw - 54px), (max-width: 1264px) calc(97vw - 66px), "
+                   "1160px")  # .lead: the panel less its left padding
+SIZES_FEAT_TILE = ("(max-width: 640px) calc(100vw - 54px), (max-width: 900px) calc(97vw - 66px), "
+                   "(max-width: 1264px) calc(47vw - 46px), 548px")  # one of two .tiles
+SIZES_DOC = ("(max-width: 640px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 64px), "
+             "(max-width: 1264px) calc(75vw - 54px), 894px")  # .split > .col: 9 of 12 columns
+
+
+def srcset_attrs(src, sizes):
+    """src, srcset, sizes, width and height for a screenshot. The smaller copies are made by
+    scripts/site-image-variants.py; a copy that is not on disk is left out."""
+    w, h = webp_size(src)
+    stem = src[:-len(".webp")]
+    copies = [(f"{stem}-{cw}.webp", cw) for cw in (640, 960, 1200)
+              if cw < w and (ROOT / f"{stem.lstrip('/')}-{cw}.webp").exists()]
+    attrs = f'src="{src}"'
+    if copies:
+        candidates = ", ".join(f"{u} {cw}w" for u, cw in copies + [(src, w)])
+        attrs += f' srcset="{candidates}" sizes="{sizes}"'
+    return attrs + f' width="{w}" height="{h}"'
+
+
 def inline(text):
     """Escape text and render `code`, **bold** and [links](url)."""
     parts = re.split(r"(`[^`]+`)", text)
@@ -242,11 +274,10 @@ def md_to_html(body, first_image_eager=True):
         elif m := re.match(r"^!\[(.+)\]\((.+)\)$", line):
             flush()
             alt, src = m.group(1), m.group(2)
-            w, h = webp_size(src)
             load = 'loading="eager" fetchpriority="high"' if (first_image_eager and not seen_image) else 'loading="lazy"'
             seen_image = True
             out.append(
-                f'<figure class="doc__fig"><img class="shot" src="{src}" width="{w}" height="{h}" '
+                f'<figure class="doc__fig"><img class="shot" {srcset_attrs(src, SIZES_DOC)} '
                 f'{load} decoding="async" alt="{esc(alt)}"></figure>'
             )
         elif re.match(r"^(- |\d+\. )", line):
@@ -374,7 +405,7 @@ def dl_markdown():
     return "\n".join(f"- [Download Sigil for {n} ({k})]({h})" for _, n, k, h in DOWNLOADS)
 
 
-def head(title, description, path, md_path, jsonld, og_type="website", robots="index"):
+def head(title, description, path, md_path, jsonld, og_type="website", robots="index", preload=""):
     """The <head>. robots: "index" (the default: large image previews allowed), "noindex,follow"
     for a page that should be crawled through but not listed, or "noindex"."""
     url = SITE + path
@@ -416,7 +447,7 @@ def head(title, description, path, md_path, jsonld, og_type="website", robots="i
 <meta name="twitter:image:alt" content="Sigil, a Deadlock mod manager: the headline beside the app's Browse page.">
 <link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+{preload}<link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -649,7 +680,9 @@ def build_home(pages):
         app_ld(),
         faq_ld(front_faq, SITE + "/#faq"),
     ]
-    out = [head(HOME["title"], HOME["description"], "/", "/index.md", jsonld), header(pages)]
+    # The hero panel's backdrop is a CSS background, found only once styles.css has loaded.
+    stage_bg = '<link rel="preload" href="/img/stage-bg.webp" as="image" type="image/webp" fetchpriority="high">\n'
+    out = [head(HOME["title"], HOME["description"], "/", "/index.md", jsonld, preload=stage_bg), header(pages)]
     out.append(f"""<main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero__text">
@@ -660,15 +693,14 @@ def build_home(pages):
     <div class="stage">
       <div class="wrap"><div class="stage__card">
         <picture>
-          <img class="shot shot--hero" src="/img/hero-v2.webp" srcset="/img/hero-v2-1200.webp 1200w, /img/hero-v2.webp 2400w" sizes="(max-width: 1264px) calc(100vw - 64px), 1200px" width="2400" height="1518" alt="{esc(HOME["hero_alt"])}" fetchpriority="high">
+          <img class="shot shot--hero" {srcset_attrs("/img/hero-v2.webp", SIZES_HERO)} alt="{esc(HOME["hero_alt"])}" fetchpriority="high">
         </picture>
       </div></div>
     </div>
   </section>
 """)
-    def media(row):
-        w, h = webp_size(row["img"])
-        return (f'<figure class="feat__media"><img class="shot" src="{row["img"]}" width="{w}" height="{h}" '
+    def media(row, sizes):
+        return (f'<figure class="feat__media"><img class="shot" {srcset_attrs(row["img"], sizes)} '
                 f'loading="lazy" decoding="async" alt="{esc(row["alt"])}"></figure>')
 
     def copy(row, tag):
@@ -688,13 +720,13 @@ def build_home(pages):
         f"""
       <article class="tile{" tile--wide" if i == len(tiles) - 1 and len(tiles) % 2 == 1 else ""}" id="{t["id"]}" aria-labelledby="{t["id"]}-title">
         <div class="tile__text">{copy(t, "h2")}</div>
-        {media(t)}
+        {media(t, SIZES_FEAT_SPLIT if i == len(tiles) - 1 and len(tiles) % 2 == 1 else SIZES_FEAT_TILE)}
       </article>""" for i, t in enumerate(tiles))
     out.append(f"""  <section class="feat feat--lead" id="{first["id"]}" aria-labelledby="{first["id"]}-title">
     <div class="wrap">
       <div class="lead lead--split">
         <div class="lead__text">{copy(first, "h2")}</div>
-        {media(first)}
+        {media(first, SIZES_FEAT_SPLIT)}
       </div>
     </div>
   </section>
@@ -702,7 +734,7 @@ def build_home(pages):
     <div class="wrap">
       <div class="lead">
         <div class="lead__text">{copy(wide, "h2")}</div>
-        {media(wide)}
+        {media(wide, SIZES_FEAT_WIDE)}
       </div>
     </div>
   </section>
