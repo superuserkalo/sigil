@@ -38,7 +38,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 # The benchmark's result card (screens/performance/benchmark/card.rs) draws Inter with swash, the
 # rasterizer Rune already links. Same version, no new crate.
 swash = "0.2.10"
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "2", default-features = false, features = ["deflate-flate2", "flate2"] }
 # Settings > About shows the Rust heap beside the process total (src/memory.rs): the counting
 # allocator from Rune's own process watcher. libc only.
 procwatch = { path = "../../../vendor/rune/crates/procwatch" }

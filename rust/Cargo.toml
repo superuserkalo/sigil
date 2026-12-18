@@ -39,14 +39,14 @@ accesskit_macos = { path = "../vendor/rune/vendor/accesskit_macos" }
 # a git dependency's [patch] is ignored, so pin the same revision here (ADR 0013).
 valve_pak = { git = "https://github.com/Slush97/vpkmerge", rev = "df4158673f4e700b9dda4db76ed9f193440b24ba" }
 
-# Shipped builds: one codegen unit and fat LTO (docs/runbooks/performance.md).
-# Keep dah-desktop (which monomorphizes Rune's generic Runtime<State>) and the hot rendering,
-# layout, text, image-decode, and GPU crates at opt-level = 3 while compiling cold workspace
-# crates and cold dependencies at opt-level = "s".
+# Shipped builds: one codegen unit, fat LTO, and stripped symbol tables (docs/runbooks/performance.md).
+# Rune's non-generic RuntimeCore holds the hot per-frame/per-commit passes inside crate `rune`
+# (opt-level = 3), so `dah-desktop` itself compiles at opt-level = "s" without regressing frame times.
 [profile.release]
-opt-level = 3
+opt-level = "s"
 codegen-units = 1
 lto = "fat"
+strip = "symbols"
 
 [profile.release.package."*"]
 opt-level = "s"

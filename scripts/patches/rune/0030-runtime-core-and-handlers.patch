@@ -9,6 +9,348 @@
          self.ui.draw(self.encoder, self.target, clear);
      }
  }
+--- a/crates/rune/src/el/handlers.rs
++++ b/crates/rune/src/el/handlers.rs
+@@ -3,34 +3,67 @@
+ use super::*;
+ 
+ impl El {
+-    pub fn on_press<S: 'static>(self, f: impl Fn(&mut S) + 'static) -> Self {
+-        self.on_press_tx(move |s: &mut S, _tx: &mut Tx| f(s))
+-    }
+-    #[inline]
+-    pub fn on_press_tx<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+-        self.set_on_press_tx(f);
++    #[inline(never)]
++    fn attach_on_press(mut self, f: PressFn) -> Self {
++        self.set_on_press_erased(f);
+         self
+     }
+-    /// [`El::on_press_tx`] in place.
+-    pub fn set_on_press_tx<S: 'static>(&mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> &mut Self {
+-        self.handlers.on_press = Some(Rc::new(move |s, tx| f(downcast::<S>(s), tx)));
++    #[inline(never)]
++    fn set_on_press_erased(&mut self, f: PressFn) -> &mut Self {
++        self.handlers.on_press = Some(f);
+         if self.role == RoleTag::GROUP {
+             self.role = RoleTag::BUTTON;
+         }
+         self
+     }
++    #[inline(never)]
++    fn attach_on_background_press(mut self, f: PressFn) -> Self {
++        self.handlers.on_press = Some(f);
++        self.focusable(false)
++    }
++    #[inline(never)]
++    fn attach_on_double_press(mut self, f: PressFn) -> Self {
++        self.handlers.on_double_press = Some(f);
++        self
++    }
++    #[inline(never)]
++    fn attach_on_middle_press(mut self, f: PressFn) -> Self {
++        self.handlers.on_middle_press = Some(f);
++        self
++    }
++    #[inline(never)]
++    fn attach_on_drag(mut self, f: DragFn) -> Self {
++        self.handlers.on_drag = Some(f);
++        self
++    }
++    #[inline(never)]
++    fn attach_on_secondary_press(mut self, f: PointerFn) -> Self {
++        self.handlers.on_secondary_press = Some(f);
++        self
++    }
++
++    pub fn on_press<S: 'static>(self, f: impl Fn(&mut S) + 'static) -> Self {
++        self.attach_on_press(Rc::new(move |s, _| f(downcast::<S>(s))))
++    }
++    #[inline]
++    pub fn on_press_tx<S: 'static>(self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
++        self.attach_on_press(Rc::new(move |s, tx| f(downcast::<S>(s), tx)))
++    }
++    /// [`El::on_press_tx`] in place.
++    pub fn set_on_press_tx<S: 'static>(&mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> &mut Self {
++        self.set_on_press_erased(Rc::new(move |s, tx| f(downcast::<S>(s), tx)))
++    }
+     /// A press on a surface that isn't a control: a pane that clears a selection or takes
+     /// keyboard routing when clicked, a scrim that closes what it covers. It runs as
+     /// [`El::on_press`] does under the pointer, but the element stays what its role says (it
+     /// doesn't become a button), takes no keyboard focus and isn't a Tab stop; assistive
+     /// technology can still press it.
+     pub fn on_background_press<S: 'static>(self, f: impl Fn(&mut S) + 'static) -> Self {
+-        self.on_background_press_tx(move |s: &mut S, _tx: &mut Tx| f(s))
++        self.attach_on_background_press(Rc::new(move |s, _| f(downcast::<S>(s))))
+     }
+     /// [`El::on_background_press`] with the transaction.
+-    pub fn on_background_press_tx<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_press = Some(Rc::new(move |s, tx| f(downcast::<S>(s), tx)));
+-        self.focusable(false)
++    pub fn on_background_press_tx<S: 'static>(self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
++        self.attach_on_background_press(Rc::new(move |s, tx| f(downcast::<S>(s), tx)))
+     }
+     /// Runs on the second of two presses on this element, as a double-click does: the second
+     /// press lands within the system double-click interval of the first and within 4 pt of it,
+@@ -38,11 +71,10 @@
+     /// row selects on the first click and opens on the second, as in AppKit. A third press starts
+     /// a new pair. Pointer only: the keyboard runs `on_press` (Space, and Return on a row).
+     pub fn on_double_press<S: 'static>(self, f: impl Fn(&mut S) + 'static) -> Self {
+-        self.on_double_press_tx(move |s: &mut S, _tx: &mut Tx| f(s))
++        self.attach_on_double_press(Rc::new(move |s, _| f(downcast::<S>(s))))
+     }
+-    pub fn on_double_press_tx<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_double_press = Some(Rc::new(move |s, tx| f(downcast::<S>(s), tx)));
+-        self
++    pub fn on_double_press_tx<S: 'static>(self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
++        self.attach_on_double_press(Rc::new(move |s, tx| f(downcast::<S>(s), tx)))
+     }
+     /// A middle click (a browser's `auxclick` with the wheel button): the middle button went
+     /// down on this element, or one inside it that doesn't take the middle button itself, and
+@@ -50,23 +82,20 @@
+     /// first runs nothing. It changes no focus, starts no drag (`on_drag` hears only the buttons
+     /// [`El::pointer_buttons`] names) and, where the platform has it, keeps the middle button's
+     /// autoscroll from starting.
+-    pub fn on_middle_press<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_middle_press = Some(Rc::new(move |s, tx| f(downcast::<S>(s), tx)));
+-        self
++    pub fn on_middle_press<S: 'static>(self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
++        self.attach_on_middle_press(Rc::new(move |s, tx| f(downcast::<S>(s), tx)))
+     }
+     /// Receives Down, Move, then Up. Up also ends a cancelled gesture: always check
+     /// [`Drag::cancelled`] before committing a drop or notifying an application callback.
+     /// Save the original value on Down (in state, or [`Drag::data`]) and restore it on cancel.
+     /// Move commits are instant unless the handler calls [`Tx::animated`].
+-    pub fn on_drag<S: 'static>(mut self, f: impl Fn(&mut S, &mut Drag, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_drag = Some(Rc::new(move |s, d, tx| f(downcast::<S>(s), d, tx)));
+-        self
++    pub fn on_drag<S: 'static>(self, f: impl Fn(&mut S, &mut Drag, &mut Tx) + 'static) -> Self {
++        self.attach_on_drag(Rc::new(move |s, d, tx| f(downcast::<S>(s), d, tx)))
+     }
+     /// [`El::on_drag`] for a component that doesn't read the app's state (a scroll bar that
+     /// only scrolls through its `Tx`), so it works in any app.
+-    pub fn on_drag_any(mut self, f: impl Fn(&mut Drag, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_drag = Some(Rc::new(move |_, d, tx| f(d, tx)));
+-        self
++    pub fn on_drag_any(self, f: impl Fn(&mut Drag, &mut Tx) + 'static) -> Self {
++        self.attach_on_drag(Rc::new(move |_, d, tx| f(d, tx)))
+     }
+     /// Drag this element out of the window into another app, as a file, image or text. Once
+     /// the pointer travels [`crate::drag_out::DRAG_THRESHOLD`] from the press, `f` reads the
+@@ -275,11 +304,10 @@
+     /// the element's own points as well. The Menu key and Shift+F10 call it too, while this
+     /// element or one inside it is focused and no key handler took the key, at the focused
+     /// element's bottom-left.
+-    pub fn on_secondary_press<S: 'static>(mut self, f: impl Fn(&mut S, PointerPress, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_secondary_press = Some(Rc::new(move |s, p, tx| {
++    pub fn on_secondary_press<S: 'static>(self, f: impl Fn(&mut S, PointerPress, &mut Tx) + 'static) -> Self {
++        self.attach_on_secondary_press(Rc::new(move |s, p, tx| {
+             f(downcast::<S>(s), p.window(), tx);
+-        }));
+-        self
++        }))
+     }
+     /// [`El::on_secondary_press`] with the point in this element's own layout points too, as
+     /// [`Drag`] gives them, so a canvas finds what was right-clicked at any zoom. Open the menu
+@@ -290,8 +318,7 @@
+     ///     s.menu = Some((s.shape_at(p.x, p.y), p.window()));
+     /// })
+     /// ```
+-    pub fn on_secondary_press_local<S: 'static>(mut self, f: impl Fn(&mut S, PointerEvent, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_secondary_press = Some(Rc::new(move |s, p, tx| f(downcast::<S>(s), p, tx)));
+-        self
++    pub fn on_secondary_press_local<S: 'static>(self, f: impl Fn(&mut S, PointerEvent, &mut Tx) + 'static) -> Self {
++        self.attach_on_secondary_press(Rc::new(move |s, p, tx| f(downcast::<S>(s), p, tx)))
+     }
+ }
+--- a/crates/rune/src/el/layout.rs
++++ b/crates/rune/src/el/layout.rs
+@@ -633,14 +633,33 @@
+         self
+     }
+ 
++    #[inline(never)]
++    fn attach_on_pointer_move(mut self, f: PointerFn, _loc: &'static std::panic::Location<'static>) -> Self {
++        self.handlers.on_pointer_move = Some(f);
++        #[cfg(debug_assertions)]
++        { self.handlers.sites.pointer_move = Some(_loc); }
++        self
++    }
++    #[inline(never)]
++    fn attach_on_hover(mut self, f: PressFn, _loc: &'static std::panic::Location<'static>) -> Self {
++        self.handlers.on_hover = Some(f);
++        #[cfg(debug_assertions)]
++        { self.handlers.sites.hover = Some(_loc); }
++        self
++    }
++    #[inline(never)]
++    fn attach_on_hover_change(mut self, f: WindowFocusFn, _loc: &'static std::panic::Location<'static>) -> Self {
++        self.handlers.on_hover_change = Some(f);
++        #[cfg(debug_assertions)]
++        { self.handlers.sites.hover_change = Some(_loc); }
++        self
++    }
++
+     /// Observe the pointer moving over this element, in window points, without making a native
+     /// overlay input region. [`El::on_pointer_move_local`] gives the element's own points.
+     #[track_caller]
+-    pub fn on_pointer_move<S: 'static>(mut self, f: impl Fn(&mut S, PointerPress) + 'static) -> Self {
+-        self.handlers.on_pointer_move = Some(Rc::new(move |s, p, _| f(downcast::<S>(s), p.window())));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.pointer_move = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_pointer_move<S: 'static>(self, f: impl Fn(&mut S, PointerPress) + 'static) -> Self {
++        self.attach_on_pointer_move(Rc::new(move |s, p, _| f(downcast::<S>(s), p.window())), std::panic::Location::caller())
+     }
+     /// [`El::on_pointer_move`] with the point in this element's own layout points as well as
+     /// the window's (see [`PointerEvent`]), and a [`Tx`]: a canvas tracks the pointer in its own
+@@ -654,29 +673,20 @@
+     /// })
+     /// ```
+     #[track_caller]
+-    pub fn on_pointer_move_local<S: 'static>(mut self, f: impl Fn(&mut S, PointerEvent, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_pointer_move = Some(Rc::new(move |s, p, tx| f(downcast::<S>(s), p, tx)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.pointer_move = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_pointer_move_local<S: 'static>(self, f: impl Fn(&mut S, PointerEvent, &mut Tx) + 'static) -> Self {
++        self.attach_on_pointer_move(Rc::new(move |s, p, tx| f(downcast::<S>(s), p, tx)), std::panic::Location::caller())
+     }
+     /// [`El::on_pointer_move_local`] for a component that doesn't read the app's state (a scroll
+     /// bar that widens under the pointer), so it works in any app.
+     #[track_caller]
+-    pub fn on_pointer_move_any(mut self, f: impl Fn(PointerEvent, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_pointer_move = Some(Rc::new(move |_, p, tx| f(p, tx)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.pointer_move = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_pointer_move_any(self, f: impl Fn(PointerEvent, &mut Tx) + 'static) -> Self {
++        self.attach_on_pointer_move(Rc::new(move |_, p, tx| f(p, tx)), std::panic::Location::caller())
+     }
+ 
+     /// Called once when the pointer enters this hit target, not on animation frames.
+     #[track_caller]
+-    pub fn on_hover<S: 'static>(mut self, f: impl Fn(&mut S) + 'static) -> Self {
+-        self.handlers.on_hover = Some(Rc::new(move |s, _| f(downcast::<S>(s))));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.hover = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_hover<S: 'static>(self, f: impl Fn(&mut S) + 'static) -> Self {
++        self.attach_on_hover(Rc::new(move |s, _| f(downcast::<S>(s))), std::panic::Location::caller())
+     }
+ 
+     /// Called with `true` when the pointer enters this element's visible rect and `false` when
+@@ -684,11 +694,8 @@
+     /// hit target, so it never takes presses or hover from its children. A held press keeps the
+     /// pointer inside until it releases.
+     #[track_caller]
+-    pub fn on_hover_change<S: 'static>(mut self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_hover_change = Some(Rc::new(move |s, inside, tx| f(downcast::<S>(s), inside, tx)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.hover_change = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_hover_change<S: 'static>(self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
++        self.attach_on_hover_change(Rc::new(move |s, inside, tx| f(downcast::<S>(s), inside, tx)), std::panic::Location::caller())
+     }
+     /// [`El::on_hover_change`] for a component that doesn't read the app's state.
+     #[track_caller]
+--- a/crates/rune/src/el/layout_watch.rs
++++ b/crates/rune/src/el/layout_watch.rs
+@@ -25,6 +25,26 @@
+ }
+ 
+ impl El {
++    #[inline(never)]
++    fn attach_on_layout(mut self, f: Rc<dyn Fn(crate::states::States<'_>, [f32; 4], &mut Tx)>, _loc: &'static std::panic::Location<'static>) -> Self {
++        self.handlers.on_layout = Some(f);
++        #[cfg(debug_assertions)]
++        { self.handlers.sites.layout = Some(_loc); }
++        self
++    }
++    #[inline(never)]
++    fn attach_on_drawn_layout(mut self, f: Rc<dyn Fn(crate::states::States<'_>, [f32; 4], &mut Tx)>, _loc: &'static std::panic::Location<'static>) -> Self {
++        self.handlers.on_drawn_layout = Some(f);
++        #[cfg(debug_assertions)]
++        { self.handlers.sites.drawn_layout = Some(_loc); }
++        self
++    }
++    #[inline(never)]
++    fn attach_on_visible(mut self, f: super::WindowFocusFn) -> Self {
++        self.handlers.on_visible = Some(f);
++        self
++    }
++
+     /// Called with this element's laid-out rect `[x, y, w, h]` in window points, after scrolling
+     /// (as [`Cx::window_layout`](crate::Cx::window_layout) reads it): once after its first
+     /// layout, then when it moves or resizes by more than half a point, which inside a scroll
+@@ -33,11 +53,8 @@
+     /// change, so the view runs again, unless the handler says [`Tx::live_only`] (see
+     /// [`El::on_layout_tx`]).
+     #[track_caller]
+-    pub fn on_layout<S: 'static>(mut self, f: impl Fn(&mut S, [f32; 4]) + 'static) -> Self {
+-        self.handlers.on_layout = Some(Rc::new(move |s, r, _| f(downcast::<S>(s), r)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.layout = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_layout<S: 'static>(self, f: impl Fn(&mut S, [f32; 4]) + 'static) -> Self {
++        self.attach_on_layout(Rc::new(move |s, r, _| f(downcast::<S>(s), r)), std::panic::Location::caller())
+     }
+     /// [`El::on_layout`] with a [`Tx`]. A handler that only moves live values (a marker beside
+     /// a scrolling row, by its own [`El::live_offset`]) says [`Tx::live_only`], and a scroll
+@@ -50,11 +67,8 @@
+     /// })
+     /// ```
+     #[track_caller]
+-    pub fn on_layout_tx<S: 'static>(mut self, f: impl Fn(&mut S, [f32; 4], &mut Tx) + 'static) -> Self {
+-        self.handlers.on_layout = Some(Rc::new(move |s, r, tx| f(downcast::<S>(s), r, tx)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.layout = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_layout_tx<S: 'static>(self, f: impl Fn(&mut S, [f32; 4], &mut Tx) + 'static) -> Self {
++        self.attach_on_layout(Rc::new(move |s, r, tx| f(downcast::<S>(s), r, tx)), std::panic::Location::caller())
+     }
+     /// [`El::on_layout`] in global screen points: `[x, y, w, h]` from the top-left of the
+     /// primary display, y down. That's the space of an overlay's
+@@ -81,11 +95,8 @@
+     /// report is a state change, so the view runs again, unless the handler says
+     /// [`Tx::live_only`] (see [`El::on_drawn_layout_tx`]).
+     #[track_caller]
+-    pub fn on_drawn_layout<S: 'static>(mut self, f: impl Fn(&mut S, [f32; 4]) + 'static) -> Self {
+-        self.handlers.on_drawn_layout = Some(Rc::new(move |s, r, _| f(downcast::<S>(s), r)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.drawn_layout = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_drawn_layout<S: 'static>(self, f: impl Fn(&mut S, [f32; 4]) + 'static) -> Self {
++        self.attach_on_drawn_layout(Rc::new(move |s, r, _| f(downcast::<S>(s), r)), std::panic::Location::caller())
+     }
+     /// [`El::on_drawn_layout`] with a [`Tx`]. A toolbar that floats over a selection by its own
+     /// [`El::live_offset`] follows a camera pan with no view re-run at all: the handler sets
+@@ -98,11 +109,8 @@
+     /// })
+     /// ```
+     #[track_caller]
+-    pub fn on_drawn_layout_tx<S: 'static>(mut self, f: impl Fn(&mut S, [f32; 4], &mut Tx) + 'static) -> Self {
+-        self.handlers.on_drawn_layout = Some(Rc::new(move |s, r, tx| f(downcast::<S>(s), r, tx)));
+-        #[cfg(debug_assertions)]
+-        { self.handlers.sites.drawn_layout = Some(std::panic::Location::caller()); }
+-        self
++    pub fn on_drawn_layout_tx<S: 'static>(self, f: impl Fn(&mut S, [f32; 4], &mut Tx) + 'static) -> Self {
++        self.attach_on_drawn_layout(Rc::new(move |s, r, tx| f(downcast::<S>(s), r, tx)), std::panic::Location::caller())
+     }
+     /// Called with `true` when this element comes on screen and `false` when it leaves, as a
+     /// web page's `IntersectionObserver` reports: on screen is half of it showing in the window
+@@ -110,9 +118,8 @@
+     /// web page's own scroll ([`App::web_document`](crate::App::web_document)). It starts off
+     /// screen, so the first report is the first time it shows. Use it to play a demo when the
+     /// reader reaches it, or to stop a loop nobody can see.
+-    pub fn on_visible<S: 'static>(mut self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
+-        self.handlers.on_visible = Some(Rc::new(move |s, on, tx| f(downcast::<S>(s), on, tx)));
+-        self
++    pub fn on_visible<S: 'static>(self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
++        self.attach_on_visible(Rc::new(move |s, on, tx| f(downcast::<S>(s), on, tx)))
+     }
+     /// Writes where each frame draws this element into `rect`: `[x, y, w, h]` in window points,
+     /// the rect [`El::on_drawn_layout`] reports, on every frame it moves, through a scroll, a
 --- a/crates/rune/src/frame/clock.rs
 +++ b/crates/rune/src/frame/clock.rs
 @@ -167,7 +167,7 @@
@@ -20,6 +362,17 @@
          }
      }
  }
+--- a/crates/rune/src/hot.rs
++++ b/crates/rune/src/hot.rs
+@@ -375,7 +375,7 @@
+             }
+             renderer.upload_images(&gpu.device, &gpu.queue, &mut rt.images);
+             renderer.prepare_surfaces(&gpu.device, &gpu.queue, &rt.surfaces, (w, h));
+-            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (w, h));
++            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (w, h));
+             let mut enc = gpu.device.create_command_encoder(&Default::default());
+             renderer.draw(&mut enc, &target.view, rt.clear_color());
+             target.copy(&mut enc);
 --- a/crates/rune/src/overlay/frame.rs
 +++ b/crates/rune/src/overlay/frame.rs
 @@ -161,8 +161,8 @@
@@ -55,6 +408,26 @@
                  size,
              );
              self.renderer.draw(&mut encoder, &target, self.rt.clear_color());
+--- a/crates/rune/src/platform/web.rs
++++ b/crates/rune/src/platform/web.rs
+@@ -487,7 +487,7 @@
+     if armed {
+         // Rune's default frame (a compositor that drew its own would have kept this a whole one):
+         // nothing draws into the canvas but the copy of the kept frame.
+-        side.renderer.prepare_ui(&side.gpu.device, &side.gpu.queue, &mut rt.text.atlas, &rt.instances, size);
++        side.renderer.prepare_ui(&side.gpu.device, &side.gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, size);
+         side.renderer.draw_armed(&mut encoder, &frame.texture);
+     } else if let Some(compositor) = compositor {
+         let target = frame.texture.create_view(&wgpu::TextureViewDescriptor { format: Some(side.renderer.format()), ..Default::default() });
+@@ -496,7 +496,7 @@
+             update_ms: now.elapsed().as_secs_f64() * 1000.0, rt, ui: &mut side.renderer });
+     } else {
+         let target = frame.texture.create_view(&wgpu::TextureViewDescriptor { format: Some(side.renderer.format()), ..Default::default() });
+-        side.renderer.prepare_ui(&side.gpu.device, &side.gpu.queue, &mut rt.text.atlas, &rt.instances, size);
++        side.renderer.prepare_ui(&side.gpu.device, &side.gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, size);
+         side.renderer.draw(&mut encoder, &target, rt.clear_color());
+     }
+     // A copy of the frame for counting how many of its pixels the CPU's differ in (drift).
 --- a/crates/rune/src/runtime/anchor.rs
 +++ b/crates/rune/src/runtime/anchor.rs
 @@ -232,7 +232,7 @@
@@ -537,6 +910,24 @@
      pub(super) fn set_focus(&mut self, path: Option<String>, keyboard: bool) -> bool {
          self.input_click.on_focus_change(path.as_deref());
          let moved = self.focus.path() != path.as_deref();
+@@ -263,13 +272,13 @@
+             self.clear_text_selection();
+         }
+         let mut changed = moved && self.physical_focus_lost();
+-        for n in &mut self.nodes {
++        for n in &mut self.core.nodes {
+             if let Some(input) = &mut n.input {
+-                changed |= sync_input_focus(input, states!(self), path.as_deref() == Some(n.path.as_str()));
++                changed |= sync_input_focus(input, crate::runtime::playground_host::handler_states(&mut self.state, &mut self.playground), path.as_deref() == Some(n.path.as_str()));
+             }
+         }
+-        for (p, input) in &mut self.virtual_inputs {
+-            changed |= sync_input_focus(input, states!(self), path.as_deref() == Some(p.as_str()));
++        for (p, input) in &mut self.core.virtual_inputs {
++            changed |= sync_input_focus(input, crate::runtime::playground_host::handler_states(&mut self.state, &mut self.playground), path.as_deref() == Some(p.as_str()));
+         }
+         let shown = (self.focus.keyboard(), self.focus.shown());
+         for effect in self.focus.step(focus_machine::FocusEvent::Set { path, keyboard }) {
 @@ -301,14 +310,14 @@
          let owed = self.focus_owed.take().map(|(key, ring)| (key, ring, crate::el::FocusAsk::WhenShown));
          let asked = self.focus_request.take().or(owed);
@@ -1390,18 +1781,56 @@
              let to = (st.offset + f64::from(delta)).clamp(0.0, st.max);
              if (to - st.offset).abs() < 1e-5 { continue; }
              st.offset = to;
-@@ -633,8 +635,8 @@
-             let viewport = f64::from(self.drawn[s][3] / scale);
-             let margin = f64::from(self.nodes[s].scroll_edges.margin);
-             let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
+@@ -612,29 +614,31 @@
+             st.moved();
+             moved = true;
+         }
+-        for r in self.requests.reveals() {
+-            let target = (0..self.nodes.len()).find(|&i| self.reveal_names(r, i))
+-                .map(|i| (i, self.drawn[i][1], self.drawn[i][3]))
++        for r in self.core.requests.reveals() {
++            let target = (0..self.core.nodes.len()).find(|&i| self.core.nodes[i].named(&r.key)
++                && self.core.nodes[i].parent.is_none_or(|p| super::in_scope(&self.core.nodes[p].path, r.scope.as_deref()))
++                && !self.core.subtree_exiting(i))
++                .map(|i| (i, self.core.drawn[i][1], self.core.drawn[i][3]))
+                 .or_else(|| {
+-                    let (i, [_, y0, _, y1]) = self.highlight_target_in(&self.nodes, r.scope.as_deref(), &r.key)?;
+-                    if self.subtree_exiting(i) { return None; }
+-                    let scale = self.drawn_scale.get(i).copied().unwrap_or(1.0);
+-                    let dy = (y0 - self.nodes[i].target[1]) * scale;
+-                    Some((i, self.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
++                    let (i, [_, y0, _, y1]) = self.core.highlight_target_in(&self.core.nodes, r.scope.as_deref(), &r.key)?;
++                    if self.core.subtree_exiting(i) { return None; }
++                    let scale = self.core.drawn_scale.get(i).copied().unwrap_or(1.0);
++                    let dy = (y0 - self.core.nodes[i].target[1]) * scale;
++                    Some((i, self.core.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
+                 });
+             let Some((i, drawn_top, drawn_h)) = target else { continue };
+-            let Some(s) = self.viewport_of(i).filter(|&s| self.nodes[s].path == r.viewport) else { continue };
+-            let scale = self.drawn_scale[s];
++            let Some(s) = self.core.viewport_of(i).filter(|&s| self.core.nodes[s].path == r.viewport) else { continue };
++            let scale = self.core.drawn_scale[s];
+             if scale <= 1e-4 { continue; }
+-            let Some(cover) = self.stuck_cover(&r.viewport, &r.key) else { continue };
++            let Some(cover) = self.core.stuck_cover(&r.viewport, &r.key) else { continue };
+             let cover = cover / f64::from(scale);
+-            let rel_top = f64::from((drawn_top - self.drawn[s][1]) / scale) - cover;
++            let rel_top = f64::from((drawn_top - self.core.drawn[s][1]) / scale) - cover;
+             let height = f64::from(drawn_h / scale) + cover;
+-            let viewport = f64::from(self.drawn[s][3] / scale);
+-            let margin = f64::from(self.nodes[s].scroll_edges.margin);
+-            let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
 -            let growing = self.scroll_stack(s).and_then(|c| self.stacks.get(&self.nodes[c].id)).is_some_and(|st| st.growing);
 -            let Some(st) = self.scrolls.get_mut(&self.nodes[s].id) else { continue };
-+            let growing = self.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing);
++            let viewport = f64::from(self.core.drawn[s][3] / scale);
++            let margin = f64::from(self.core.nodes[s].scroll_edges.margin);
++            let stick = self.core.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
++            let growing = self.core.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing);
 +            let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id) else { continue };
              let top = st.offset + rel_top;
              let to = reveal::place(r.center, st.offset, top, height, viewport, margin).clamp(0.0, st.max);
              // A `Tx::scroll_center` glide follows its target once the target moves.
-@@ -656,11 +658,14 @@
+@@ -656,15 +660,20 @@
          }
          // Once the content end prevents holding the anchor, let stick-bottom own the
          // viewport again, including growth committed while the collapse is still settling.
@@ -1421,6 +1850,12 @@
          } });
          moved
      }
++}
+ 
++impl RuntimeCore {
+     /// A user or explicit scroll ends the holds and reveals that would pull the view back.
+     pub(super) fn drop_scroll_holds(&mut self) {
+         self.requests.step(requests::Event::Cancel);
 --- a/crates/rune/src/runtime/scroll/touch.rs
 +++ b/crates/rune/src/runtime/scroll/touch.rs
 @@ -193,6 +193,9 @@
@@ -1666,12 +2101,6 @@
      /// Shapes waiting paragraphs of each field for up to [`BUDGET`], the rows it drew last
      /// first. True while some still wait, so another frame comes.
      pub(super) fn fill_text(&mut self) -> bool {
-@@ -43,4 +43,4 @@
-         if !more { self.text_rows.clear(); }
-         more
-     }
--}
-+}
 --- a/crates/rune/src/runtime/virtual/row_reorder.rs
 +++ b/crates/rune/src/runtime/virtual/row_reorder.rs
 @@ -48,7 +48,7 @@
@@ -1944,6 +2373,17 @@
                  ui.draw_over(&mut enc, &target.view);
              }
          }
+--- a/crates/rune/src/window/cpu_frame.rs
++++ b/crates/rune/src/window/cpu_frame.rs
+@@ -657,7 +657,7 @@
+             let size = (l.config.width, l.config.height);
+             c.render(&mut Frame { device: &gpu.device, queue: &gpu.queue, encoder: &mut enc, target: &view, format: target_format, size, dt: 0.0, update_ms: 0.0, rt: &mut *rt, ui: &mut *renderer });
+         } else {
+-            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (l.config.width, l.config.height));
++            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (l.config.width, l.config.height));
+             renderer.draw(&mut enc, &view, rt.clear_color());
+         }
+         // A copy of the frame, for the drift count once it's the one the window commits to: only
 --- a/crates/rune/src/window/draw.rs
 +++ b/crates/rune/src/window/draw.rs
 @@ -402,7 +402,7 @@

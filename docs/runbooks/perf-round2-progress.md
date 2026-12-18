@@ -98,6 +98,31 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
     - Browse dashboard 2x `GlyphAtlas.data`: `4,194,304 B` (4.00 MiB) -> `262,144 B` (0.25 MiB), **-3,932,160 B (-3.75 MiB, -93.75%)** committed CPU RAM saved on every launch across Windows, Linux, and macOS (covered by regression test `memory::gpu_log_tests::glyph_atlas_cpu_buffer_grows_lazily_on_browse_dashboard`).
     - Idle audio RAM cache after browsing sound mods and resting: up to **-32 MiB** released back to the OS on `on_rest`.
   - Verification: `dah-desktop` unit tests + `browse_card_stress` pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0029.
+- **Milestone 3 (Binary size leap via `RuntimeCore`, handler de-monomorphization, `opt-level = "s"`, `strip = "symbols"`, and dropping `zopfli`; platform independent)**:
+  - Rune patch `scripts/patches/rune/0030-runtime-core-and-handlers.patch` (reproduced cleanly via `scripts/vendor-rune.sh`, replacing `wip-runtime-core.diff`):
+    - Split `Runtime<S>` into 9 `S`-dependent fields plus `pub(crate) core: RuntimeCore` with `Deref<Target = RuntimeCore>` and `DerefMut` (preserving all external `pub` APIs unchanged).
+    - Moved all hot per-frame and per-commit non-`S` passes (`commit/apply.rs`, `paint/build.rs::build_with`, `paint/content.rs`, `paint/keep.rs`, `paint/cache_layer.rs`, `paint/tracks.rs`, `paint/grid.rs`, `paint/exit_mask.rs`, `paint/text_flights.rs`, `commit/memo_reuse.rs`, `commit/prune.rs`, `motion/*`, `scroll/*`, `input/hit.rs`, `input/hover.rs`, `input/help.rs`, `virtual/*`, `anchor.rs`, `key_index.rs`, `frame.rs::update_layer_paint_order`, etc.) onto `impl RuntimeCore` so they compile once inside crate `rune` at `opt-level = 3`.
+    - Factored non-generic `#[inline(never)]` erased handler setters in `el/handlers.rs`, `el/layout_watch.rs`, and `el/layout.rs`, eliminating per-closure monomorphized `El` builder code across thousands of UI call sites.
+  - `rust/Cargo.toml`: switched `[profile.release]` to `opt-level = "s"` and `strip = "symbols"` while keeping hot `rune`, layout, text, image, and GPU crates at `opt-level = 3`.
+  - `rust/crates/desktop/Cargo.toml`, `rust/crates/deadlock-core/Cargo.toml`, `rust/crates/dah-rs/Cargo.toml`: switched `zip` from `deflate` to `deflate-flate2` + `flate2`, dropping `zopfli v0.8.4` completely.
+  - Measured binary size (`scripts/perf/size_breakdown.py`, macOS `--release`):
+    - Total: `75,806,272 B (72.29 MiB)` -> **`58,990,896 B (56.26 MiB)` = `-16,815,376 B (-16.04 MiB, -22.18%)`** (platform independent code reduction + symbol strip on Linux/macOS).
+    - Pure `__text` machine code: `45,487,408 B (43.38 MiB)` -> **`37,486,188 B (35.75 MiB)` = `-8,001,220 B (-7.63 MiB, -17.6%)`** (platform independent; carries straight to Windows `Sigil.exe` `.text` and Linux).
+    - `__LINKEDIT`: `9,306,112 B (8.88 MiB)` -> `622,592 B (0.59 MiB)` (`-8.28 MiB`, carries to Linux AppImage & macOS).
+    - Exact Windows `Sigil.exe` `--release` measurement scheduled right after Milestone 4 so the full Windows LTO release build runs once on the final code.
+  - Measured runtime (`scripts/perf/ab.py .scratch/perf/r2-base-release rust/target/release/dah-desktop all --startup-n 15 --scene-n 3`, measured on macOS):
+    - `startup`: wall `53.59 -> 53.21 ms` (-0.7%), first `7.52 -> 7.43 ms` (-1.2%), RSS `39.05 -> 38.61 MB` (-1.1%).
+    - `browse-fixture`: mean `3.94 -> 3.93 ms` (-0.3%), p95 `7.98 -> 7.78 ms` (-2.5%), RSS `-0.6%`.
+    - `installed`: mean `1.87 -> 1.86 ms` (-0.3%), max `5.21 -> 3.11 ms` (-40.3%), RSS `-1.0%`.
+    - `installed-stress`: mean `4.74 -> 4.72 ms` (-0.4%), p50 `-1.7%`, p95 `7.94 -> 7.96 ms` (+0.2%).
+    - `installed-list-stress`: mean `3.62 -> 3.62 ms` (+0.2%), p50 `-2.2%`, RSS `103.28 -> 98.98 MB` (-4.2%).
+    - `performance`: first `-9.6%`, mean `-0.7%`, p95 `-1.6%`, RSS `-0.9%`, foot `-2.00 MB`.
+    - `servers`: mean `-2.7%`, p50 `-4.6%`, p95 `-0.2%`, RSS `-0.8%`.
+    - `autoexec`: first `-2.5%`, mean `-0.4%`, max `-31.8%`, RSS `-0.9%`.
+    - `stats-profile`: mean `+0.6%`, max `-7.2%`, RSS `-1.4%`.
+    - `crosshair`: mean `+0.8%`, RSS `-0.6%`.
+    - Regression caught by A/B and queued for Milestone 4A: Milestone 1 caused `browse-dashboard` RSS `+18.2 MB` (eager `file_fit_now` decoded hidden billboard slides 1..4 and off-screen shelves queued with `urgent = false`) and `locker` RSS `+24.6 MB` / foot `+41.6 MB` (`CARD_ART_H = 540` -> `615x540` was 1.38x taller than actual 390 px Locker cards at 2x).
+  - Verification: `dah-desktop` 594/594 unit tests + `toggle_contract` + `browse_card_stress` + `toggle_press` pass; `deadlock-core` tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0030.
 
 ## Tried and dropped
 
@@ -105,26 +130,23 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
 
 ## Doing right now
 
-Milestone 3: Dramatic binary size leap (platform independent, targeting -15 to -30 MiB on Windows `Sigil.exe`):
-- **In-progress `RuntimeCore` extraction saved at `scripts/patches/rune/wip-runtime-core.diff`** (75 files under `vendor/rune/crates/rune/src/`, snapshot base in `.scratch/perf/rune-orig-0030/`):
-  - Split `Runtime<S>` into 9 `S`-dependent fields + `pub(crate) core: RuntimeCore` with `Deref<Target = RuntimeCore>` and `DerefMut` (preserving all external `pub` field and method APIs unchanged).
-  - Moved the hot per-frame and per-commit non-`S` passes onto `impl RuntimeCore` so they compile once inside crate `rune` at `opt-level = 3`: `commit/apply.rs` (141 KiB), `paint/build.rs` (`build_with`, 131 KiB), `paint/content.rs` (67 KiB), `paint/keep.rs`, `paint/cache_layer.rs`, `paint/tracks.rs`, `paint/grid.rs`, `paint/exit_mask.rs`, `paint/text_flights.rs`, `commit/memo_reuse.rs`, `commit/prune.rs`, `motion/tracks.rs` (`step_growth`/`step_scroll`), `motion/live_latch.rs` (`latch_live`), `motion/flights.rs`, `motion/unseen_presence.rs`, `motion/loop_clock.rs`, `motion/props.rs`, `motion/growth_*`, `motion/fold_hold.rs`, `motion/content_slide.rs`, `motion/landing_hold.rs`, `scroll/bottom.rs` (read/slack helpers), `scroll/sticky.rs` (layout helpers), `scroll/x.rs` (`step_scroll_x`), `scroll/touch.rs` (`step_touch_scroll`), `scroll/watch.rs`, `scroll/edge.rs`, `scroll/anchor.rs`, `anchor.rs`, `key_index.rs`, `input/hit.rs`, `input/hover.rs`, `input/help.rs`, `virtual/window.rs`, `virtual/row_reorder.rs`, `selection/links.rs` (read/paint helpers), `input/focus.rs` (read helpers), and `frame.rs` (`update_layer_paint_order`, clocks/wakes).
-  - **Exact compile state**: 0 missing-method (`E0599`) or type errors; only **5 borrow-split errors across 3 lines** remain before `rune` compiles cleanly:
-    1. `runtime/input/focus.rs:275` (`for n in &mut self.nodes` -> `&mut self.core.nodes`)
-    2. `runtime/input/focus.rs:280` (`for (p, input) in &mut self.virtual_inputs` -> `&mut self.core.virtual_inputs`)
-    3. `runtime/scroll/sticky.rs:617` (`for r in self.requests.reveals()` -> borrow `self.core.requests.reveals()` / `self.core.*` cleanly so `self.core.scrolls.get_mut` does not conflict)
-  - **Immediate next steps to finish Milestone 3**:
-    1. Fix those 3 lines so `rune` and `dah-desktop` compile cleanly; run `dah-desktop` tests and Windows `cargo xwin check --release`.
-    2. Factor non-generic erased setters in `vendor/rune/crates/rune/src/el/handlers.rs` (1.56 MiB of monomorphized `__text` on macOS) + `layout_watch.rs` / `layout.rs` / `focus.rs` / `text.rs`.
-    3. Convert `wip-runtime-core.diff` (plus `el/handlers` de-monomorphization) into numbered patch `scripts/patches/rune/0030-runtime-core-and-handlers.patch` (deleting `wip-runtime-core.diff`) and verify clean reproduction via `bash scripts/vendor-rune.sh`.
-    4. Replace `zip` feature `deflate` with `deflate-flate2` across `desktop`, `deadlock-core`, and `dah-rs` (dropping `zopfli`).
-    5. Switch `[profile.release]` in `rust/Cargo.toml` to `opt-level = "s"` (keeping hot `rune`, layout, text, image, GPU crates at `opt-level = 3`) + test `strip = "symbols"`, build BOTH macOS `--release` and Windows `--release` (`cargo xwin build --release`), and run full paired headless A/B (`scripts/perf/ab.py .scratch/perf/r2-base-release rust/target/release/dah-desktop all`) to prove big binary reduction with zero frame-time regression.
+Milestone 4: Fix Milestone 1's off-screen image RAM spike + cross-platform / Windows startup optimization:
+1. **Milestone 4A (Image memory & decode efficiency; platform independent)**:
+   - Track `urgent` per URL in `ThumbCrew`: visible images (`urgent = true`: visible billboard slide, visible Browse cards, active Details gallery) use eager `file_fit_now` / `file_fit_from_bytes` (preserving 5.3x faster instant load), while off-screen prefetches (`urgent = false`: hidden billboard slides 1..4, off-screen shelves, background lists) use lazy `file_fit` (header-probed only, 0 decoded RGBA bytes until drawn).
+   - Right-size Locker `CARD_ART_H` from `540` to `432` (at 2x: 432 px tall vs 390 px actual card height, 1.10x near-1:1 sharpness with zero upscaling at 100/125/150/200%, cutting Locker pixel RAM and decode CPU by 36% vs 540) and `NAME_ART_W` from `420` to `280` (vs 204 px drawn width at 2x).
+2. **Milestone 4B (Cross-platform & Windows startup speedup; platform independent + Windows check)**:
+   - Eliminate 2 redundant `gameinfo.gi` reads at startup: populate `state.gameinfo.state` directly from `discovery::read_game_status(None)` in `apply_game_status` (skipping duplicate `banner::check_now` and startup `banner::recheck`).
+   - Defer `load_cached_patches` and `read_watch_state()` out of `init_state` unless opening page is `Updates` or `Patches` (load lazily on navigation to those pages).
+   - Start `discovery::read_game_status(None)` on a background thread right after `Prefs::load()` + `apply_game_dir(&prefs)` in `main.rs` (before `App::new` + `hardware::begin` + `glass::launch` + tray setup) and join in `init_state`, running Windows Registry + drive/VDF/`gameinfo.gi` I/O in parallel with window init with zero banner layout shift.
+   - Replace per-call `Regex::new(...)` in `deadlock_core::discovery::parse_library_folders` with a fast zero-regex parser.
 
 ## Next priorities (in order)
 
-1. **Finish Milestone 3 (Binary size leap)**: Fix the 3 borrow lines, de-monomorphize `el/handlers.rs`, drop `zopfli`, switch `dah-desktop` to `opt-level = "s"` + `strip = "symbols"`, verify tests + Windows check + full release A/B + Windows `.exe` size.
-2. **Startup & page load efficiency (Milestone 4)**: Move synchronous game discovery / cached patches off critical `init_state` startup path (huge real Windows startup win where Registry + drive scans + VDF + `gameinfo.gi` currently block window creation), batch Locker art commits, audit Windows DirectWrite/Win32 and Linux code paths.
-3. **Final verification (Milestone 5)**: Full `--release` paired A/B on macOS, full Windows `--release` exe size & check, full `cargo test -p deadlock-core -p dah-desktop`, and final update to `docs/runbooks/performance.md`.
+1. **Complete Milestone 4 (Image RAM fix + startup speedup)** and commit with test verification + Windows cross-check.
+2. **Milestone 5 (Final release builds, full A/B, exact Windows `Sigil.exe` size, & final docs/report)**:
+   - Build final macOS `--release` and run full paired headless A/B (`ab.py`, `startup-n 20`, `scene-n 5`) proving both `browse-dashboard` and `locker` RSS regressions are eliminated while all 11 scenes hold/beat baseline.
+   - Build final Windows `--release` (`cargo xwin build --release --target x86_64-pc-windows-msvc -p dah-desktop`) and measure exact Windows `Sigil.exe` before/after byte size and `.text`/`.rdata` delta with `size_breakdown.py`.
+   - Run full `cargo test -p deadlock-core -p dah-desktop`, verify `scripts/vendor-rune.sh`, update `docs/runbooks/performance.md`, commit, and print final report.
 
 ## Windows / Linux checks needed
 
