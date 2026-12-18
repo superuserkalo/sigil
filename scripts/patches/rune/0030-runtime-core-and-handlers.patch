@@ -1,3 +1,4 @@
+diff --git a/crates/rune/src/compose.rs b/crates/rune/src/compose.rs
 --- a/crates/rune/src/compose.rs
 +++ b/crates/rune/src/compose.rs
 @@ -127,7 +127,7 @@
@@ -9,6 +10,196 @@
          self.ui.draw(self.encoder, self.target, clear);
      }
  }
+diff --git a/crates/rune/src/hot.rs b/crates/rune/src/hot.rs
+--- a/crates/rune/src/hot.rs
++++ b/crates/rune/src/hot.rs
+@@ -375,7 +375,7 @@
+             }
+             renderer.upload_images(&gpu.device, &gpu.queue, &mut rt.images);
+             renderer.prepare_surfaces(&gpu.device, &gpu.queue, &rt.surfaces, (w, h));
+-            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (w, h));
++            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (w, h));
+             let mut enc = gpu.device.create_command_encoder(&Default::default());
+             renderer.draw(&mut enc, &target.view, rt.clear_color());
+             target.copy(&mut enc);
+diff --git a/crates/rune/src/runtime.rs b/crates/rune/src/runtime.rs
+--- a/crates/rune/src/runtime.rs
++++ b/crates/rune/src/runtime.rs
+@@ -432,9 +432,8 @@
+ pub struct Runtime<S: 'static> {
+     pub state: S,
+     pub(crate) on_focus: Option<fn(&mut S, bool, &mut Tx)>,
+-    /// `App::on_modifiers`, and the modifiers it last heard.
++    /// `App::on_modifiers`.
+     pub(crate) on_mods: Option<fn(&mut S, crate::Mods, &mut Tx)>,
+-    mods_heard: crate::Mods,
+     /// `App::on_visibility`.
+     pub(crate) on_visibility: Option<fn(&mut S, bool, &mut Tx)>,
+     /// `App::on_ime` and the composition it has open.
+@@ -442,6 +441,34 @@
+     view: fn(&S, &mut Cx<S>) -> El,
+     /// `App::playground`, when this run shows it.
+     pub(crate) playground: Option<Box<crate::playground::Live<S>>>,
++    /// Called at the start of every frame with the clock; return true when state changed (new data).
++    pub poll: Option<fn(&mut S, f64, &mut Tx) -> bool>,
++    /// Called for keys unhandled by the focused control; return true to consume it.
++    pub on_key: Option<fn(&mut S, &KeyEvent, &mut Tx) -> bool>,
++    /// Non-generic runtime state and hot passes, compiled once inside crate `rune`.
++    pub(crate) core: RuntimeCore,
++}
++
++impl<S: 'static> std::ops::Deref for Runtime<S> {
++    type Target = RuntimeCore;
++    #[inline(always)]
++    fn deref(&self) -> &RuntimeCore {
++        &self.core
++    }
++}
++
++impl<S: 'static> std::ops::DerefMut for Runtime<S> {
++    #[inline(always)]
++    fn deref_mut(&mut self) -> &mut RuntimeCore {
++        &mut self.core
++    }
++}
++
++/// Non-generic core of [`Runtime`]: holds the retained tree, layout engine, motion scene, paint
++/// instances, scroll/focus/selection state, and text/image atlases so hot runtime passes compile
++/// once in `rune` at full optimization rather than monomorphizing into every downstream app crate.
++pub struct RuntimeCore {
++    mods_heard: crate::Mods,
+     #[cfg(feature = "hot")]
+     pub(crate) hot: Option<crate::hot::Session>,
+     pub text: TextSystem,
+@@ -477,8 +504,6 @@
+     /// The last view's `Cx::foreground` and `Cx::focus_ring`, for rows built after it and the
+     /// rings painted until the next.
+     defaults: cx::ViewDefaults,
+-    /// Called at the start of every frame with the clock; return true when state changed (new data).
+-    pub poll: Option<fn(&mut S, f64, &mut Tx) -> bool>,
+     /// Seconds since the first frame, unscaled (virtual when headless).
+     pub clock: f64,
+     wake_deadlines: Vec<f64>,
+@@ -489,9 +514,9 @@
+     pub wall_start: Option<crate::time::Instant>,
+     #[cfg(test)]
+     pub(crate) test_clock: Option<crate::Clock>,
+-    /// Called for keys unhandled by the focused control; return true to consume it.
+-    pub on_key: Option<fn(&mut S, &KeyEvent, &mut Tx) -> bool>,
+     pub(crate) nodes: Vec<Node>,
++    /// Cached index of the app's root node (updated by `find_app_root` on commit).
++    app_root_index: usize,
+     /// The last commit's node buffer, emptied, for the next flatten to fill: an app of a few
+     /// thousand elements otherwise maps and faults in megabytes every commit.
+     spare_nodes: Vec<Node>,
+@@ -912,14 +937,29 @@
+     }
+ 
+     pub fn with_text(state: S, view: fn(&S, &mut Cx<S>) -> El, viewport: (f32, f32), env: Env, text: TextSystem) -> Self {
+-        let mut scene = Scene::new();
+-        scene.set_pixel_scale(env.scale);
+-        crate::recorder::headless_reset();
+-        crate::video::headless_reset();
+         Runtime {
+             state,
++            on_focus: None,
++            on_mods: None,
++            on_visibility: None,
++            app_ime: Default::default(),
+             view,
+             playground: None,
++            poll: None,
++            on_key: None,
++            core: RuntimeCore::with_text(viewport, env, text),
++        }
++    }
++}
++
++impl RuntimeCore {
++    fn with_text(viewport: (f32, f32), env: Env, text: TextSystem) -> Self {
++        let mut scene = Scene::new();
++        scene.set_pixel_scale(env.scale);
++        crate::recorder::headless_reset();
++        crate::video::headless_reset();
++        RuntimeCore {
++            mods_heard: Default::default(),
+             #[cfg(feature = "hot")]
+             hot: None,
+             text,
+@@ -943,7 +983,6 @@
+             scroll_bars: Default::default(),
+             time_scale: 1.0,
+             defaults: Default::default(),
+-            poll: None,
+             clock: 0.0,
+             wake_deadlines: Vec::new(),
+             timer_wake: Default::default(),
+@@ -952,8 +991,8 @@
+             wall_start: None,
+             #[cfg(test)]
+             test_clock: None,
+-            on_key: None,
+             nodes: Vec::new(),
++            app_root_index: 0,
+             spare_nodes: Vec::new(),
+             apply_scratch: Default::default(),
+             layout: LayoutEngine::new(),
+@@ -1162,11 +1201,6 @@
+             window_focused: None,
+             spell_watch: None,
+             keys_lost: false,
+-            on_focus: None,
+-            on_mods: None,
+-            mods_heard: Default::default(),
+-            on_visibility: None,
+-            app_ime: Default::default(),
+             live_subscriptions: Vec::new(),
+             live_only_skips: 0,
+             last_commit_clock: f64::NEG_INFINITY,
+diff --git a/crates/rune/src/tooling/headless.rs b/crates/rune/src/tooling/headless.rs
+--- a/crates/rune/src/tooling/headless.rs
++++ b/crates/rune/src/tooling/headless.rs
+@@ -366,13 +366,13 @@
+             c.render(&mut f);
+             animating |= c.animating();
+         } else {
+-            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (wp, hp));
++            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (wp, hp));
+             renderer.draw(&mut enc, view, rt.clear_color());
+         }
+         if let Some((ov, ui)) = overlay.as_mut() {
+             let ort = ov.frame(real_t, step, rt.backdrop_dark().unwrap_or(dark));
+             if !ort.instances.is_empty() {
+-                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.text.atlas, &ort.instances, (wp, hp));
++                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.core.text.atlas, &ort.core.instances, (wp, hp));
+                 ui.draw_over(&mut enc, view);
+             }
+         }
+diff --git a/crates/rune/src/tooling/virtual_desktop.rs b/crates/rune/src/tooling/virtual_desktop.rs
+--- a/crates/rune/src/tooling/virtual_desktop.rs
++++ b/crates/rune/src/tooling/virtual_desktop.rs
+@@ -514,7 +514,7 @@
+             let app_dark = key.and_then(|i| desk.members[i].backdrop_dark()).unwrap_or(dark);
+             let ort = ov.frame(real_t, step, app_dark);
+             if !ort.instances.is_empty() {
+-                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.text.atlas, &ort.instances, (wp, hp));
++                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.core.text.atlas, &ort.core.instances, (wp, hp));
+                 ui.draw_over(&mut enc, &target.view);
+             }
+         }
+diff --git a/crates/rune/src/tooling/virtual_desktop/window.rs b/crates/rune/src/tooling/virtual_desktop/window.rs
+--- a/crates/rune/src/tooling/virtual_desktop/window.rs
++++ b/crates/rune/src/tooling/virtual_desktop/window.rs
+@@ -393,7 +393,7 @@
+             };
+             c.render(&mut f);
+         } else {
+-            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut self.rt.text.atlas, &self.rt.instances, px);
++            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut self.rt.core.text.atlas, &self.rt.core.instances, px);
+             renderer.draw(&mut enc, view, self.rt.clear_color());
+         }
+         renderer.submit(&gpu.queue, enc);
+diff --git a/crates/rune/src/el/handlers.rs b/crates/rune/src/el/handlers.rs
 --- a/crates/rune/src/el/handlers.rs
 +++ b/crates/rune/src/el/handlers.rs
 @@ -3,34 +3,67 @@
@@ -163,6 +354,7 @@
 +        self.attach_on_secondary_press(Rc::new(move |s, p, tx| f(downcast::<S>(s), p, tx)))
      }
  }
+diff --git a/crates/rune/src/el/layout.rs b/crates/rune/src/el/layout.rs
 --- a/crates/rune/src/el/layout.rs
 +++ b/crates/rune/src/el/layout.rs
 @@ -633,14 +633,33 @@
@@ -254,6 +446,7 @@
      }
      /// [`El::on_hover_change`] for a component that doesn't read the app's state.
      #[track_caller]
+diff --git a/crates/rune/src/el/layout_watch.rs b/crates/rune/src/el/layout_watch.rs
 --- a/crates/rune/src/el/layout_watch.rs
 +++ b/crates/rune/src/el/layout_watch.rs
 @@ -25,6 +25,26 @@
@@ -351,50 +544,7 @@
      }
      /// Writes where each frame draws this element into `rect`: `[x, y, w, h]` in window points,
      /// the rect [`El::on_drawn_layout`] reports, on every frame it moves, through a scroll, a
---- a/crates/rune/src/frame/clock.rs
-+++ b/crates/rune/src/frame/clock.rs
-@@ -167,7 +167,7 @@
-     /// rather than by how late this one was. Motion already running keeps real time.
-     pub(crate) fn presented<S: 'static>(&mut self, rt: &mut Runtime<S>, done: Instant) {
-         if let Effects::One(Effect::Delay(late, starts)) = self.step(Event::Present(done)) {
--            rt.scene.store_mut().delay(starts, late * f64::from(rt.time_scale));
-+            rt.core.scene.store_mut().delay(starts, late * f64::from(rt.core.time_scale));
-         }
-     }
- }
---- a/crates/rune/src/hot.rs
-+++ b/crates/rune/src/hot.rs
-@@ -375,7 +375,7 @@
-             }
-             renderer.upload_images(&gpu.device, &gpu.queue, &mut rt.images);
-             renderer.prepare_surfaces(&gpu.device, &gpu.queue, &rt.surfaces, (w, h));
--            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (w, h));
-+            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (w, h));
-             let mut enc = gpu.device.create_command_encoder(&Default::default());
-             renderer.draw(&mut enc, &target.view, rt.clear_color());
-             target.copy(&mut enc);
---- a/crates/rune/src/overlay/frame.rs
-+++ b/crates/rune/src/overlay/frame.rs
-@@ -161,8 +161,8 @@
-     let elapsed = clock.frame_step(frame_time, compositor.as_ref().is_some_and(|c| c.animating())).total();
-     rt.frame_target = Some(frame_time);
-     rt.clock = rt.wall_start.map_or(rt.clock + elapsed, |t0| t0.elapsed().as_secs_f64());
--    rt.t += elapsed * rt.time_scale as f64;
--    rt.scene.set_time(rt.t);
-+    rt.core.t += elapsed * rt.core.time_scale as f64;
-+    rt.core.scene.set_time(rt.core.t);
-     (false, elapsed)
- }
- 
-@@ -185,7 +185,7 @@
-         c.render(f);
-         c.animating()
-     } else {
--        f.ui.prepare_ui(f.device, f.queue, &mut f.rt.text.atlas, &f.rt.instances, f.size);
-+        f.ui.prepare_ui(f.device, f.queue, &mut f.rt.core.text.atlas, &f.rt.core.instances, f.size);
-         f.ui.draw(f.encoder, f.target, [0.0; 4]);
-         false
-     }
+diff --git a/crates/rune/src/platform/embed.rs b/crates/rune/src/platform/embed.rs
 --- a/crates/rune/src/platform/embed.rs
 +++ b/crates/rune/src/platform/embed.rs
 @@ -204,8 +204,8 @@
@@ -408,6 +558,7 @@
                  size,
              );
              self.renderer.draw(&mut encoder, &target, self.rt.clear_color());
+diff --git a/crates/rune/src/platform/web.rs b/crates/rune/src/platform/web.rs
 --- a/crates/rune/src/platform/web.rs
 +++ b/crates/rune/src/platform/web.rs
 @@ -487,7 +487,7 @@
@@ -428,6 +579,7 @@
          side.renderer.draw(&mut encoder, &target, rt.clear_color());
      }
      // A copy of the frame for counting how many of its pixels the CPU's differ in (drift).
+diff --git a/crates/rune/src/runtime/anchor.rs b/crates/rune/src/runtime/anchor.rs
 --- a/crates/rune/src/runtime/anchor.rs
 +++ b/crates/rune/src/runtime/anchor.rs
 @@ -232,7 +232,7 @@
@@ -439,142 +591,7 @@
      /// Sets up anchored overlay `i`'s inherited paint state beside anchor `j`: at the anchor's
      /// zoom (see [`inherited_zoom`]), placed and flipped by its zoomed size where the anchor was
      /// drawn, and zooming about the point it attaches at. Its own `prop::OFFSET` and transition
---- a/crates/rune/src/runtime/commit/apply.rs
-+++ b/crates/rune/src/runtime/commit/apply.rs
-@@ -4,9 +4,9 @@
- 
- use super::*;
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// The mutation phase cannot accept an El or an unfinished measurement pass.
--    pub(super) fn apply(&mut self, measured: Measured, tx: &Tx) {
-+    pub(super) fn apply(&mut self, measured: Measured, tx: &Tx) -> crate::titlebar::TitlebarSet {
-         let _apply_time = crate::frame::profile::Scope::new(crate::frame::profile::Phase::Apply);
-         let Measured { layout: mut taffy, mut nodes, reduced_motion, time_scale, defaults, titlebar, caret_read, memo_flattened, memo_reused, taken_paths, .. } = measured;
-         self.defaults = defaults;
-@@ -833,7 +833,6 @@
-         self.memo.commit_flattened(&self.nodes, present_len, memo_flattened, memo_reused, taken_paths);
-         skip_spans.clear();
-         self.memo.skip_scratch = skip_spans;
--        self.find_app_root();
-         self.commit_gen = self.commit_gen.wrapping_add(1);
-         let (mut dissolve, mut cache, mut pix, mut drawn_ly, mut key_up, mut sticky, mut raise, mut any_loop) =
-             (false, false, false, false, false, false, false, false);
-@@ -918,8 +917,6 @@
-         self.prune_path_ids();
-         self.subscribe_live();
-         self.refresh_modal_index();
--        self.sync_modals();
--        self.sync_follows();
-         self.loops.retain(|id, _| self.scene.contains(*id));
-         self.catch_loops_up();
-         self.static_scales.retain(|id, _| self.scene.contains(*id));
-@@ -946,7 +943,7 @@
-         self.viewport_stepped = false;
-         self.settle = false;
-         // After the commit: a new height changes the insets, which the next frame's view reads.
--        self.set_titlebar(titlebar);
-+        titlebar
-     }
- 
-     /// Sets `prop` to `to` when `quiet`, or animates it from `identity` when its target changed.
---- a/crates/rune/src/runtime/commit/measure.rs
-+++ b/crates/rune/src/runtime/commit/measure.rs
-@@ -72,31 +72,33 @@
-             caret_read: false,
-             layout_seen: self.layout_seen.rects.clone(),
-             layout_reads: Vec::new(),
--            commits: self.commits,
--            nodes: &mut self.nodes,
-+            commits: self.core.commits,
-+            nodes: &mut self.core.nodes,
-             committing,
--            spare_nodes: &mut self.spare_nodes,
--            text: &mut self.text,
--            layout: &mut self.layout,
--            node_index: &mut self.node_index,
--            path_ids: &mut self.path_ids,
--            memo: &mut self.memo,
--            next_id: &mut self.next_id,
--            scrolls: &mut self.scrolls,
--            virtuals: &mut self.virtuals,
--            virtual_culled: &mut self.virtual_culled,
--            virtual_inputs: &mut self.virtual_inputs,
--            stats: &mut self.stats,
--            key_warnings: &mut self.key_warnings,
--            focused: self.focus.path(),
--            state_unchanged: std::mem::take(&mut self.state_unchanged),
-+            spare_nodes: &mut self.core.spare_nodes,
-+            text: &mut self.core.text,
-+            layout: &mut self.core.layout,
-+            node_index: &mut self.core.node_index,
-+            path_ids: &mut self.core.path_ids,
-+            memo: &mut self.core.memo,
-+            next_id: &mut self.core.next_id,
-+            scrolls: &mut self.core.scrolls,
-+            virtuals: &mut self.core.virtuals,
-+            virtual_culled: &mut self.core.virtual_culled,
-+            virtual_inputs: &mut self.core.virtual_inputs,
-+            stats: &mut self.core.stats,
-+            key_warnings: &mut self.core.key_warnings,
-+            focused: self.core.focus.path(),
-+            state_unchanged: std::mem::take(&mut self.core.state_unchanged),
-             pass: Pass::First,
-             hold_windows,
-             windowed: HashMap::default(),
-             kept_lists: Vec::new(),
-         }
-     }
-+}
- 
-+impl RuntimeCore {
-     /// Forgets the ids of paths that left with nothing kept under their id, so a session that
-     /// mounts many distinct keys (a long virtual list scrolled end to end) doesn't keep them all.
-     /// A path whose id still holds scroll, growth or reveal state keeps it, so it comes back
-@@ -696,15 +698,15 @@
-     pub(super) fn track_focused_rows(&mut self) {
-         if self.virtuals.is_empty() { return; }
-         let focused = self.focus.path().and_then(|f| self.nodes.iter().position(|n| n.path == f));
--        for (path, v) in self.virtuals.iter_mut() {
--            let Some(rest) = self.focus.path().and_then(|f| f.strip_prefix(path.as_str())).and_then(|r| r.strip_prefix('/')) else {
-+        for (path, v) in self.core.virtuals.iter_mut() {
-+            let Some(rest) = self.core.focus.path().and_then(|f| f.strip_prefix(path.as_str())).and_then(|r| r.strip_prefix('/')) else {
-                 v.focused_row = None;
-                 continue;
-             };
-             if let Some(mut i) = focused {
--                while let Some(p) = self.nodes[i].parent {
--                    if self.nodes[p].path == *path {
--                        v.focused_row = self.nodes[i].key.clone();
-+                while let Some(p) = self.core.nodes[i].parent {
-+                    if self.core.nodes[p].path == *path {
-+                        v.focused_row = self.core.nodes[i].key.clone();
-                         break;
-                     }
-                     i = p;
---- a/crates/rune/src/runtime/commit/memo_reuse.rs
-+++ b/crates/rune/src/runtime/commit/memo_reuse.rs
-@@ -62,7 +62,7 @@
-     }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     fn node_clean_for_apply(&self, new_n: &Node, old_n: &Node, any_animating: bool) -> bool {
-         new_n.id == old_n.id
-             && new_n.local == old_n.local
---- a/crates/rune/src/runtime/commit/prune.rs
-+++ b/crates/rune/src/runtime/commit/prune.rs
-@@ -8,7 +8,7 @@
- /// leave.
- pub(super) const REVEALS_KEPT: usize = 64;
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     pub(super) fn prune_exited(&mut self) {
-         // Fills last commit's spare buffer and keeps this one as the next spare: a few thousand
-         // nodes would otherwise grow a fresh Vec, megabytes, on every frame a node exits.
+diff --git a/crates/rune/src/runtime/commit.rs b/crates/rune/src/runtime/commit.rs
 --- a/crates/rune/src/runtime/commit.rs
 +++ b/crates/rune/src/runtime/commit.rs
 @@ -137,9 +137,9 @@
@@ -607,6 +624,7 @@
          self.track_focused_rows();
          #[cfg(debug_assertions)]
          if COMMITS.get() % 16 == 1 { self.a11y_warn_nameless(); }
+diff --git a/crates/rune/src/runtime/elements.rs b/crates/rune/src/runtime/elements.rs
 --- a/crates/rune/src/runtime/elements.rs
 +++ b/crates/rune/src/runtime/elements.rs
 @@ -518,7 +518,9 @@
@@ -619,6 +637,7 @@
      /// Whether the root's own fill is dark, when it has an opaque one (headless `--keys` caps
      /// follow it, so they flip when the app changes theme itself).
      pub(crate) fn backdrop_dark(&self) -> Option<bool> {
+diff --git a/crates/rune/src/runtime/frame.rs b/crates/rune/src/runtime/frame.rs
 --- a/crates/rune/src/runtime/frame.rs
 +++ b/crates/rune/src/runtime/frame.rs
 @@ -16,13 +16,17 @@
@@ -838,6 +857,770 @@
      /// Subtree (preorder) paint order, then each flying element's subtree on top. A sticky
      /// element paints after its normal siblings (and before overlay siblings), so it covers the
      /// rows it's stuck over.
+diff --git a/crates/rune/src/runtime/interaction.rs b/crates/rune/src/runtime/interaction.rs
+--- a/crates/rune/src/runtime/interaction.rs
++++ b/crates/rune/src/runtime/interaction.rs
+@@ -9,7 +9,7 @@
+ /// A keyed ancestor covering at least this share of the window is a page.
+ const PAGE_AREA: f32 = 0.5;
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// What `action` was, when timing is on and a person caused it; `None` for everything else
+     /// (layout reports, timers, clipboard and dialog answers).
+     pub(super) fn interaction_note(&mut self, action: &Action) -> Option<Note> {
+diff --git a/crates/rune/src/runtime/key_index.rs b/crates/rune/src/runtime/key_index.rs
+--- a/crates/rune/src/runtime/key_index.rs
++++ b/crates/rune/src/runtime/key_index.rs
+@@ -139,7 +139,7 @@
+         && crate::flight::selects(selector, &n.path, n.key.as_deref()))
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// The kept index, when `nodes` are the current nodes it describes.
+     pub(super) fn key_index_for(&self, nodes: &[Node]) -> Option<&KeyIndex> {
+         self.key_index.get(nodes, self.commit_gen)
+diff --git a/crates/rune/src/runtime/layout_read.rs b/crates/rune/src/runtime/layout_read.rs
+--- a/crates/rune/src/runtime/layout_read.rs
++++ b/crates/rune/src/runtime/layout_read.rs
+@@ -399,8 +399,8 @@
+                 (nodes, own.as_ref())
+             }
+             None => {
+-                self.key_index.prepare(&self.nodes, self.commit_gen, reads.len());
+-                (&self.nodes[..], self.key_index.get(&self.nodes, self.commit_gen))
++                self.core.key_index.prepare(&self.core.nodes, self.core.commit_gen, reads.len());
++                (&self.core.nodes[..], self.core.key_index.get(&self.core.nodes, self.core.commit_gen))
+             }
+         };
+         let now: Vec<Option<[f32; 4]>> = reads.iter().map(|r| self.layout_of(nodes, index, &r.key)).collect();
+@@ -408,12 +408,12 @@
+             Some((nodes, ranges)) => self.selection_boxes_in(nodes, ranges),
+             None => self.selection_boxes(),
+         });
+-        let rects = &mut self.layout_seen.rects;
++        let rects = &mut self.core.layout_seen.rects;
+         let moved = reads.iter().zip(&now).position(|(r, rect)| rects.get(&r.key).is_none_or(|old| r.moved(*old, *rect)));
+         let changed = moved.is_some() || boxes.as_ref().is_some_and(|b| boxes_moved(&rects.selection, b));
+         // The once-a-frame check names the read for the scroll warning.
+         #[cfg(debug_assertions)]
+-        if !nodes_given && let Some(k) = moved { self.watch.meter.read(&reads[k].key, reads[k].at); }
++        if !nodes_given && let Some(k) = moved { self.core.watch.meter.read(&reads[k].key, reads[k].at); }
+         if changed || force {
+             if let Some(b) = boxes { rects.selection = b.into(); }
+             for (r, rect) in reads.iter().zip(now) {
+@@ -431,8 +431,8 @@
+     /// current rect, since it re-runs anyway.
+     pub(super) fn refresh_layout_seen(&mut self) {
+         if self.layout_seen.rects.is_empty() { return; }
+-        self.key_index.prepare(&self.nodes, self.commit_gen, self.layout_seen.rects.len());
+-        let index = self.key_index.get(&self.nodes, self.commit_gen);
++        self.core.key_index.prepare(&self.core.nodes, self.core.commit_gen, self.core.layout_seen.rects.len());
++        let index = self.core.key_index.get(&self.core.nodes, self.core.commit_gen);
+         let now: Vec<_> = self.layout_seen.rects.keys().map(|k| self.layout_of(&self.nodes, index, k)).collect();
+         for (seen, rect) in self.layout_seen.rects.values_mut().zip(now) { *seen = rect; }
+         if self.layout_seen.rects.contains_key(SELECTION) { self.layout_seen.rects.selection = self.selection_boxes().into(); }
+diff --git a/crates/rune/src/runtime/playground.rs b/crates/rune/src/runtime/playground.rs
+--- a/crates/rune/src/runtime/playground.rs
++++ b/crates/rune/src/runtime/playground.rs
+@@ -18,11 +18,11 @@
+     }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// The node the app's view returned: the first, or with the playground attached, the one
+     /// above its bar or on its stage. Root handlers (window focus, paste, file drops) are there.
+     pub(super) fn app_root(&self) -> usize {
+-        self.playground.as_ref().map_or_else(|| self.view_root(), |p| p.root)
++        self.app_root_index
+     }
+ 
+     /// The node the view returned: the first, or the first inside the frame that holds the
+@@ -30,15 +30,21 @@
+     fn view_root(&self) -> usize {
+         usize::from(self.nodes.first().is_some_and(|n| n.key.as_deref() == Some(crate::titlebar::FRAME_KEY)))
+     }
++}
+ 
++impl<S: 'static> Runtime<S> {
+     pub(super) fn find_app_root(&mut self) {
+-        let view_root = self.view_root();
+-        let Some(playground) = &mut self.playground else { return };
++        let view_root = self.core.view_root();
++        let Some(playground) = &mut self.playground else {
++            self.core.app_root_index = view_root;
++            return;
++        };
+         // A scrolling stage holds the root in a margin.
+         let margin = |k: Option<&str>| k == Some("playground-margin");
+         let wraps = |k: &str| k == "playground-closed" || margin(Some(k)) || crate::playground::is_stage(k);
+-        let nodes = &self.nodes;
++        let nodes = &self.core.nodes;
+         playground.root = nodes.iter().position(|n| !margin(n.key.as_deref()) && n.parent.is_some_and(|p| nodes[p].key.as_deref().is_some_and(wraps))).unwrap_or(view_root);
++        self.core.app_root_index = playground.root;
+     }
+ 
+     /// Moves a Tx's playground requests to the runtime, for the next commit to apply before its
+@@ -90,7 +96,7 @@
+         self.titlebar.clear();
+         self.press_clicks.clear();
+         let Some(playground) = &mut self.playground else { return };
+-        if was_open { self.time_scale = playground.app_time_scale; } else { playground.app_time_scale = self.time_scale; }
++        if was_open { self.core.time_scale = playground.app_time_scale; } else { playground.app_time_scale = self.core.time_scale; }
+     }
+ 
+     /// Whether node `i` or an ancestor has a key `is` takes.
+diff --git a/crates/rune/src/runtime/text_fill.rs b/crates/rune/src/runtime/text_fill.rs
+--- a/crates/rune/src/runtime/text_fill.rs
++++ b/crates/rune/src/runtime/text_fill.rs
+@@ -5,7 +5,7 @@
+ /// How long a frame shapes waiting paragraphs.
+ const BUDGET: std::time::Duration = std::time::Duration::from_micros(1_500);
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Shapes waiting paragraphs of each field for up to [`BUDGET`], the rows it drew last
+     /// first. True while some still wait, so another frame comes.
+     pub(super) fn fill_text(&mut self) -> bool {
+diff --git a/crates/rune/src/runtime/window_requests.rs b/crates/rune/src/runtime/window_requests.rs
+--- a/crates/rune/src/runtime/window_requests.rs
++++ b/crates/rune/src/runtime/window_requests.rs
+@@ -116,7 +116,7 @@
+     }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Asks the window for the content's new height, on this commit's spring. The first
+     /// commit, a viewport change and `Tx::instant` jump.
+     pub(super) fn fit_window(&mut self, height: f32, tx: &Tx, first: bool) {
+@@ -131,7 +131,9 @@
+         };
+         self.window_frame = Some(self.window_frame.unwrap_or_default().merge(request));
+     }
++}
+ 
++impl<S: 'static> Runtime<S> {
+     /// The root's natural height at the current width, in window points (the view's times its
+     /// zoom), measured without committing, so a window that fits its content can open at that
+     /// height.
+@@ -145,7 +147,7 @@
+     /// Someone resized a window that fits its content (not a page's band) to `height`: it
+     /// goes back to the content's height.
+     pub(super) fn fit_resized(&mut self, height: f32) -> bool {
+-        self.fit_height && self.page.is_none() && self.window_resting && self.fit.resized(height, self.viewport.1)
++        self.core.fit_height && self.core.page.is_none() && self.core.window_resting && self.core.fit.resized(height, self.core.viewport.1)
+     }
+ 
+     /// Whether this frame holds its motion for the window (see [`FitHold`]).
+diff --git a/crates/rune/src/runtime/paint/build.rs b/crates/rune/src/runtime/paint/build.rs
+--- a/crates/rune/src/runtime/paint/build.rs
++++ b/crates/rune/src/runtime/paint/build.rs
+@@ -3,6 +3,14 @@
+ 
+ impl<S: 'static> Runtime<S> {
+     pub(super) fn build(&mut self) -> bool {
++        let sel_ranges = self.selection_ranges();
++        let mark_ranges = self.mark_ranges();
++        self.core.build_with(sel_ranges, mark_ranges)
++    }
++}
++
++impl RuntimeCore {
++    pub(super) fn build_with(&mut self, sel_ranges: Vec<(usize, usize, usize)>, mark_ranges: Vec<(usize, usize, usize)>) -> bool {
+         let (_paint_time, _blend) = (crate::frame::profile::Scope::new(crate::frame::profile::Phase::Paint), crate::theme::scope(self.srgb_blend));
+         let s = self.env.scale;
+         let snap_px = |v: f32| grid(v, s) * s;
+@@ -61,8 +69,6 @@
+             self.stuck.resize(n_nodes, 0.0);
+             self.sticky_frame.resize(n_nodes, sticky::UNBOUNDED);
+         }
+-        let sel_ranges = self.selection_ranges();
+-        let mark_ranges = self.mark_ranges();
+         self.ime_area = None;
+         self.ime_option_as_alt = false;
+         let now = self.t;
+diff --git a/crates/rune/src/runtime/paint/cache_layer.rs b/crates/rune/src/runtime/paint/cache_layer.rs
+--- a/crates/rune/src/runtime/paint/cache_layer.rs
++++ b/crates/rune/src/runtime/paint/cache_layer.rs
+@@ -118,7 +118,7 @@
+     }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     pub(super) fn prepare_cache_layers(&mut self, sel_ranges: &[(usize, usize, usize)], mark_ranges: &[(usize, usize, usize)]) -> u64 {
+         let (s, n_nodes) = (self.env.scale, self.nodes.len());
+         self.cache_live_scratch.clear();
+diff --git a/crates/rune/src/runtime/paint/content.rs b/crates/rune/src/runtime/paint/content.rs
+--- a/crates/rune/src/runtime/paint/content.rs
++++ b/crates/rune/src/runtime/paint/content.rs
+@@ -41,7 +41,7 @@
+     round(v - c) + round(c)
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     pub(super) fn paint_content(
+         &mut self,
+         i: usize,
+diff --git a/crates/rune/src/runtime/paint/cycle.rs b/crates/rune/src/runtime/paint/cycle.rs
+--- a/crates/rune/src/runtime/paint/cycle.rs
++++ b/crates/rune/src/runtime/paint/cycle.rs
+@@ -69,12 +69,12 @@
+         // wakes or input ask, each of which takes an ordinary frame.
+         self.clock = wall;
+         let _ = self.text.mask_cache_frame(false);
+-        for s in &self.paint_keep.cycles.slots {
+-            let a = s.curve.sample(self.clock);
+-            let q = &mut self.instances[s.at];
++        for s in &self.core.paint_keep.cycles.slots {
++            let a = s.curve.sample(self.core.clock);
++            let q = &mut self.core.instances[s.at];
+             q.fill = s.ink.map(|v| v * a);
+             q.params[3] = a;
+-            let inh = &mut self.inh_scratch[s.node];
++            let inh = &mut self.core.inh_scratch[s.node];
+             inh.opacity = a; inh.paint_opacity = a; inh.hit_opacity = a;
+         }
+         self.loop_wake = Some((self.clock + dt, phase + (self.clock + dt - due) * f64::from(self.time_scale)));
+diff --git a/crates/rune/src/runtime/paint/exit_mask.rs b/crates/rune/src/runtime/paint/exit_mask.rs
+--- a/crates/rune/src/runtime/paint/exit_mask.rs
++++ b/crates/rune/src/runtime/paint/exit_mask.rs
+@@ -36,7 +36,7 @@
+     }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Fills the mask for this frame's paint and reports. Call [`Self::end_exit_mask`] once
+     /// they're done, so nothing reads it after a phase changes.
+     pub(super) fn begin_exit_mask(&mut self) {
+diff --git a/crates/rune/src/runtime/paint/grid.rs b/crates/rune/src/runtime/paint/grid.rs
+--- a/crates/rune/src/runtime/paint/grid.rs
++++ b/crates/rune/src/runtime/paint/grid.rs
+@@ -18,7 +18,7 @@
+ use super::*;
+ use crate::el::grid::{DrawnRow, Grid, GridRow, LaidRow};
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Paints node `i`'s grid inside its snapped box `r` (exact `r_exact`, device px edges).
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn paint_grid(&mut self, i: usize, g: &Grid, r: [f32; 4], r_exact: [f32; 4], clip: [f32; 4], fade: [f32; 4], o: f32, glyph_count: &mut usize) {
+diff --git a/crates/rune/src/runtime/paint/keep.rs b/crates/rune/src/runtime/paint/keep.rs
+--- a/crates/rune/src/runtime/paint/keep.rs
++++ b/crates/rune/src/runtime/paint/keep.rs
+@@ -154,7 +154,7 @@
+     h.finish()
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Before a paint clears them: last paint's output and side tables become the record copies
+     /// come from.
+     pub(super) fn keep_swap(&mut self) {
+@@ -574,7 +574,7 @@
+ }
+ 
+ /// The per-node rows paint reads besides the node.
+-fn own_key<S: 'static>(rt: &Runtime<S>, i: usize) -> u64 {
++fn own_key(rt: &RuntimeCore, i: usize) -> u64 {
+     let mut h = rune_motion::Fx::default();
+     bits(&mut h, &[rt.row_dy[i], rt.row_h[i], rt.row_mask[i]]);
+     h.write_u8((rt.has_dissolve && rt.dissolve_scratch.get(i).copied().unwrap_or(false)) as u8);
+@@ -594,7 +594,7 @@
+ 
+ /// What the runtime holds for a node besides it: selection, marks, reveals, loops, scales
+ /// settling and folds.
+-fn dynamic_ok<S: 'static>(rt: &Runtime<S>, i: usize, sel: &[(usize, usize, usize)], marks: &[(usize, usize, usize)]) -> bool {
++fn dynamic_ok(rt: &RuntimeCore, i: usize, sel: &[(usize, usize, usize)], marks: &[(usize, usize, usize)]) -> bool {
+     let id = rt.nodes[i].id;
+     !sel.iter().any(|r| r.0 == i) && !marks.iter().any(|r| r.0 == i)
+         && (rt.reveals.is_empty() || !rt.reveals.contains_key(&id))
+diff --git a/crates/rune/src/runtime/paint/text_flights.rs b/crates/rune/src/runtime/paint/text_flights.rs
+--- a/crates/rune/src/runtime/paint/text_flights.rs
++++ b/crates/rune/src/runtime/paint/text_flights.rs
+@@ -1,7 +1,7 @@
+ //! Text flights drawn as an overlay of glyph instances, from their source text to their landed text.
+ use super::*;
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// All destination rectangles below come from this frame's completed growth/scroll build.
+     /// The overlay only writes draw instances, never layout or app state.
+     pub(super) fn draw_text_flights(&mut self) -> bool {
+diff --git a/crates/rune/src/runtime/paint/tracks.rs b/crates/rune/src/runtime/paint/tracks.rs
+--- a/crates/rune/src/runtime/paint/tracks.rs
++++ b/crates/rune/src/runtime/paint/tracks.rs
+@@ -150,7 +150,7 @@
+     rune_motion::Rect { x: sh.x, y: sh.y, w: sh.blur, h: sh.spread }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Commits `to` on paint property `p` of node `id`, which last drew `from` (None if it's
+     /// new). Without a track a node draws its own value (`Runtime::color`, `shadow_at`), so it
+     /// needs none until the value changes, and a commit that leaves it changes nothing.
+diff --git a/crates/rune/src/runtime/commit/apply.rs b/crates/rune/src/runtime/commit/apply.rs
+--- a/crates/rune/src/runtime/commit/apply.rs
++++ b/crates/rune/src/runtime/commit/apply.rs
+@@ -4,9 +4,9 @@
+ 
+ use super::*;
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// The mutation phase cannot accept an El or an unfinished measurement pass.
+-    pub(super) fn apply(&mut self, measured: Measured, tx: &Tx) {
++    pub(super) fn apply(&mut self, measured: Measured, tx: &Tx) -> crate::titlebar::TitlebarSet {
+         let _apply_time = crate::frame::profile::Scope::new(crate::frame::profile::Phase::Apply);
+         let Measured { layout: mut taffy, mut nodes, reduced_motion, time_scale, defaults, titlebar, caret_read, memo_flattened, memo_reused, taken_paths, .. } = measured;
+         self.defaults = defaults;
+@@ -833,7 +833,6 @@
+         self.memo.commit_flattened(&self.nodes, present_len, memo_flattened, memo_reused, taken_paths);
+         skip_spans.clear();
+         self.memo.skip_scratch = skip_spans;
+-        self.find_app_root();
+         self.commit_gen = self.commit_gen.wrapping_add(1);
+         let (mut dissolve, mut cache, mut pix, mut drawn_ly, mut key_up, mut sticky, mut raise, mut any_loop) =
+             (false, false, false, false, false, false, false, false);
+@@ -918,8 +917,6 @@
+         self.prune_path_ids();
+         self.subscribe_live();
+         self.refresh_modal_index();
+-        self.sync_modals();
+-        self.sync_follows();
+         self.loops.retain(|id, _| self.scene.contains(*id));
+         self.catch_loops_up();
+         self.static_scales.retain(|id, _| self.scene.contains(*id));
+@@ -946,7 +943,7 @@
+         self.viewport_stepped = false;
+         self.settle = false;
+         // After the commit: a new height changes the insets, which the next frame's view reads.
+-        self.set_titlebar(titlebar);
++        titlebar
+     }
+ 
+     /// Sets `prop` to `to` when `quiet`, or animates it from `identity` when its target changed.
+diff --git a/crates/rune/src/runtime/commit/measure.rs b/crates/rune/src/runtime/commit/measure.rs
+--- a/crates/rune/src/runtime/commit/measure.rs
++++ b/crates/rune/src/runtime/commit/measure.rs
+@@ -72,31 +72,33 @@
+             caret_read: false,
+             layout_seen: self.layout_seen.rects.clone(),
+             layout_reads: Vec::new(),
+-            commits: self.commits,
+-            nodes: &mut self.nodes,
++            commits: self.core.commits,
++            nodes: &mut self.core.nodes,
+             committing,
+-            spare_nodes: &mut self.spare_nodes,
+-            text: &mut self.text,
+-            layout: &mut self.layout,
+-            node_index: &mut self.node_index,
+-            path_ids: &mut self.path_ids,
+-            memo: &mut self.memo,
+-            next_id: &mut self.next_id,
+-            scrolls: &mut self.scrolls,
+-            virtuals: &mut self.virtuals,
+-            virtual_culled: &mut self.virtual_culled,
+-            virtual_inputs: &mut self.virtual_inputs,
+-            stats: &mut self.stats,
+-            key_warnings: &mut self.key_warnings,
+-            focused: self.focus.path(),
+-            state_unchanged: std::mem::take(&mut self.state_unchanged),
++            spare_nodes: &mut self.core.spare_nodes,
++            text: &mut self.core.text,
++            layout: &mut self.core.layout,
++            node_index: &mut self.core.node_index,
++            path_ids: &mut self.core.path_ids,
++            memo: &mut self.core.memo,
++            next_id: &mut self.core.next_id,
++            scrolls: &mut self.core.scrolls,
++            virtuals: &mut self.core.virtuals,
++            virtual_culled: &mut self.core.virtual_culled,
++            virtual_inputs: &mut self.core.virtual_inputs,
++            stats: &mut self.core.stats,
++            key_warnings: &mut self.core.key_warnings,
++            focused: self.core.focus.path(),
++            state_unchanged: std::mem::take(&mut self.core.state_unchanged),
+             pass: Pass::First,
+             hold_windows,
+             windowed: HashMap::default(),
+             kept_lists: Vec::new(),
+         }
+     }
++}
+ 
++impl RuntimeCore {
+     /// Forgets the ids of paths that left with nothing kept under their id, so a session that
+     /// mounts many distinct keys (a long virtual list scrolled end to end) doesn't keep them all.
+     /// A path whose id still holds scroll, growth or reveal state keeps it, so it comes back
+@@ -696,15 +698,15 @@
+     pub(super) fn track_focused_rows(&mut self) {
+         if self.virtuals.is_empty() { return; }
+         let focused = self.focus.path().and_then(|f| self.nodes.iter().position(|n| n.path == f));
+-        for (path, v) in self.virtuals.iter_mut() {
+-            let Some(rest) = self.focus.path().and_then(|f| f.strip_prefix(path.as_str())).and_then(|r| r.strip_prefix('/')) else {
++        for (path, v) in self.core.virtuals.iter_mut() {
++            let Some(rest) = self.core.focus.path().and_then(|f| f.strip_prefix(path.as_str())).and_then(|r| r.strip_prefix('/')) else {
+                 v.focused_row = None;
+                 continue;
+             };
+             if let Some(mut i) = focused {
+-                while let Some(p) = self.nodes[i].parent {
+-                    if self.nodes[p].path == *path {
+-                        v.focused_row = self.nodes[i].key.clone();
++                while let Some(p) = self.core.nodes[i].parent {
++                    if self.core.nodes[p].path == *path {
++                        v.focused_row = self.core.nodes[i].key.clone();
+                         break;
+                     }
+                     i = p;
+diff --git a/crates/rune/src/runtime/commit/memo_reuse.rs b/crates/rune/src/runtime/commit/memo_reuse.rs
+--- a/crates/rune/src/runtime/commit/memo_reuse.rs
++++ b/crates/rune/src/runtime/commit/memo_reuse.rs
+@@ -62,7 +62,7 @@
+     }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     fn node_clean_for_apply(&self, new_n: &Node, old_n: &Node, any_animating: bool) -> bool {
+         new_n.id == old_n.id
+             && new_n.local == old_n.local
+diff --git a/crates/rune/src/runtime/commit/prune.rs b/crates/rune/src/runtime/commit/prune.rs
+--- a/crates/rune/src/runtime/commit/prune.rs
++++ b/crates/rune/src/runtime/commit/prune.rs
+@@ -8,7 +8,7 @@
+ /// leave.
+ pub(super) const REVEALS_KEPT: usize = 64;
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     pub(super) fn prune_exited(&mut self) {
+         // Fills last commit's spare buffer and keeps this one as the next spare: a few thousand
+         // nodes would otherwise grow a fresh Vec, megabytes, on every frame a node exits.
+diff --git a/crates/rune/src/runtime/commit/watch.rs b/crates/rune/src/runtime/commit/watch.rs
+--- a/crates/rune/src/runtime/commit/watch.rs
++++ b/crates/rune/src/runtime/commit/watch.rs
+@@ -18,6 +18,7 @@
+     #[cfg(debug_assertions)]
+     pub(super) fn watch_frame(&mut self, commits0: u64, instant: Option<&str>) {
+         let scrolling = self.scrolling();
+-        self.watch.meter.frame_ends(scrolling, self.commits != commits0, instant);
++        let committed = self.core.commits != commits0;
++        self.core.watch.meter.frame_ends(scrolling, committed, instant);
+     }
+ }
+diff --git a/crates/rune/src/runtime/scroll/anchor.rs b/crates/rune/src/runtime/scroll/anchor.rs
+--- a/crates/rune/src/runtime/scroll/anchor.rs
++++ b/crates/rune/src/runtime/scroll/anchor.rs
+@@ -4,7 +4,7 @@
+ //! layout springs too; a commit that changes nothing above the row moves nothing.
+ use super::*;
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Before a commit: puts each anchored viewport's top row ahead of the app's own
+     /// `Tx::keep_on_screen` keys, which win when they name a row in the same viewport.
+     pub(super) fn anchor_keeps(&self, tx: &mut Tx) {
+diff --git a/crates/rune/src/runtime/scroll/bottom.rs b/crates/rune/src/runtime/scroll/bottom.rs
+--- a/crates/rune/src/runtime/scroll/bottom.rs
++++ b/crates/rune/src/runtime/scroll/bottom.rs
+@@ -108,7 +108,7 @@
+     moving
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// The scroll viewport `key` names (`Node::named`), or the nearest one containing it.
+     fn scroll_viewport(&self, key: &str) -> Option<usize> {
+         let mut i = self.nodes.iter().enumerate()
+@@ -118,7 +118,9 @@
+             i = self.nodes[i].parent?;
+         }
+     }
++}
+ 
++impl<S: 'static> Runtime<S> {
+     pub(super) fn scroll_to_bottom(&mut self, requests: Vec<(String, bool)>) {
+         // This frame's commit may have changed the content: measure the extent first.
+         self.step_scroll(0.0);
+@@ -142,9 +144,9 @@
+             }
+         }
+         for (id, animated, sticky, view_h, start, glide) in targets {
+-            let Some(st) = self.scrolls.get_mut(&id) else { continue };
++            let Some(st) = self.core.scrolls.get_mut(&id) else { continue };
+             // A settled frame (a window showing or uncovering) lands at the end.
+-            if animated && !self.reduced_motion && !self.settled && st.max - start > 0.5 {
++            if animated && !self.core.reduced_motion && !self.core.settled && st.max - start > 0.5 {
+                 st.offset = start.max(st.max - GLIDE_REACH * view_h);
+                 st.mode = st.mode.to_glide(glide.unwrap_or(0.0), GlideTo::Bottom);
+                 st.spring = None;
+@@ -172,7 +174,9 @@
+             self.step_scroll(0.0);
+         }
+     }
++}
+ 
++impl RuntimeCore {
+     /// The offset to draw stuck-to-bottom viewport `i` at, whose presented bottom edge is
+     /// `bottom`: layout's offset keeps the content's target bottom on the viewport's target
+     /// bottom, but while either is still animating (the viewport resizing under a banner)
+diff --git a/crates/rune/src/runtime/scroll/edge.rs b/crates/rune/src/runtime/scroll/edge.rs
+--- a/crates/rune/src/runtime/scroll/edge.rs
++++ b/crates/rune/src/runtime/scroll/edge.rs
+@@ -29,7 +29,7 @@
+     else { offset }
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Node `i`'s own soft-clip widths `f` (points) as a device-pixel fade and the rect its ramps
+     /// start from. With `scroll_edge_fade`, top and bottom follow the content hidden under them:
+     /// the ramp starts outside `r` so the edge itself only partly fades. `bottom` is the
+diff --git a/crates/rune/src/runtime/scroll/offset.rs b/crates/rune/src/runtime/scroll/offset.rs
+--- a/crates/rune/src/runtime/scroll/offset.rs
++++ b/crates/rune/src/runtime/scroll/offset.rs
+@@ -34,7 +34,7 @@
+                 let Some((i, to)) = self.anchor_offset(&r.key, r.y.unwrap_or(0.0)) else { continue };
+                 jumps.push((self.nodes[i].id, false, to));
+                 anchors.push((jumps.len() - 1, r.key, r.y.unwrap_or(0.0)));
+-                if let Some(st) = self.scrolls.get_mut(&self.nodes[i].id) { st.halt(); }
++                if let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[i].id) { st.halt(); }
+                 continue;
+             }
+             let Some(i) = self.scroll_viewport_on(&r.key, r.x.is_some(), r.y.is_some()) else { continue };
+@@ -143,7 +143,9 @@
+             n.scroll.is_some() && ((x && n.scroll_axes.x()) || (y && n.scroll_axes.y()))
+         })
+     }
++}
+ 
++impl RuntimeCore {
+     /// A growth stack shrinking under a reader who scrolled up, until its layout ends above
+     /// their offset: viewport `i` glides to that end from rest, as `Tx::scroll_to` would, rather
+     /// than riding the presented end down at the collapse's own speed and stopping with it.
+diff --git a/crates/rune/src/runtime/scroll/reveal.rs b/crates/rune/src/runtime/scroll/reveal.rs
+--- a/crates/rune/src/runtime/scroll/reveal.rs
++++ b/crates/rune/src/runtime/scroll/reveal.rs
+@@ -137,7 +137,7 @@
+         let Some(&s_idx) = self.node_index.get(&id) else { return (false, None) };
+         let stick = self.nodes[s_idx].scroll.is_some_and(|s| s.stick_bottom);
+         let max = self.scroll_overflow(s_idx).max(0.0);
+-        let Some(scroll) = self.scrolls.get_mut(&id) else { return (false, None) };
++        let Some(scroll) = self.core.scrolls.get_mut(&id) else { return (false, None) };
+         let was = first.then_some(Was { id, offset: scroll.offset, glide: scroll.glide(), viewport });
+         scroll.max = max;
+         if first { scroll.halt(); }
+@@ -145,8 +145,9 @@
+         let laid_max = (laid_end - viewport).max(0.0);
+         let laid_to = place(center, scroll.offset, laid_top, laid_h, viewport, margin).clamp(0.0, laid_max);
+         let at_end = stick && (scroll.pinned() || offset >= scroll.max - 0.5) && laid_to >= laid_max - 0.5;
+-        let effects = self.requests.step(requests::Event::Place { first, scope, key, viewport: &path,
+-            center, at_end, from: scroll.offset, to: offset });
++        let from = scroll.offset;
++        let effects = self.core.requests.step(requests::Event::Place { first, scope, key, viewport: &path,
++            center, at_end, from, to: offset });
+         let Some(effect) = effects.into_iter().next() else { return (false, was) };
+         match effect {
+             requests::Effect::Move(to) => {
+diff --git a/crates/rune/src/runtime/scroll/sticky.rs b/crates/rune/src/runtime/scroll/sticky.rs
+--- a/crates/rune/src/runtime/scroll/sticky.rs
++++ b/crates/rune/src/runtime/scroll/sticky.rs
+@@ -389,7 +389,7 @@
+     total
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Replay just one inherited fade edge without the nearest viewport's content-aware
+     /// fade. Explicit clips inside it and fades outside it still apply. Recursion follows
+     /// parents already painted this frame and needs no scratch allocation.
+@@ -542,7 +542,9 @@
+         }
+         (frame, viewport)
+     }
++}
+ 
++impl<S: 'static> Runtime<S> {
+     /// Scrolls each kept element's viewport so the element's top lands where it showed before
+     /// the commit, clamped to the content, re-pinning a `stick_bottom` end, and remounting any
+     /// virtual rows the jump brings into view.
+@@ -559,8 +561,8 @@
+                 let Some(s) = self.nodes.iter().position(|n| n.path == k.viewport && n.scroll.is_some() && n.scroll_axes.y()) else { continue };
+                 let laid = if let Some(i) = self.nodes.iter().position(|n| n.path == k.path) {
+                     if self.viewport_of(i) != Some(s) { continue; }
+-                    if self.scroll_stack(s).and_then(|c| self.stacks.get(&self.nodes[c].id)).is_some_and(|st| st.growing)
+-                        && let Some(st) = self.scrolls.get_mut(&self.nodes[s].id)
++                    if self.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing)
++                        && let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id)
+                     {
+                         st.unpin();
+                     }
+@@ -596,15 +598,15 @@
+         if self.requests.is_empty() { return false; }
+         self.end_takes_over();
+         let mut moved = false;
+-        for k in self.requests.keeps() {
+-            let Some(i) = self.nodes.iter().enumerate().position(|(i, n)| n.path == k.path && !self.subtree_exiting(i)) else { continue };
+-            let Some(s) = self.viewport_of(i).filter(|&s| self.nodes[s].path == k.viewport) else { continue };
+-            let scale = self.drawn_scale[s];
++        for k in self.core.requests.keeps() {
++            let Some(i) = self.core.nodes.iter().enumerate().position(|(i, n)| n.path == k.path && !self.core.subtree_exiting(i)) else { continue };
++            let Some(s) = self.core.viewport_of(i).filter(|&s| self.core.nodes[s].path == k.viewport) else { continue };
++            let scale = self.core.drawn_scale[s];
+             if scale <= 1e-4 { continue; }
+-            let delta = (self.drawn[i][1] - self.drawn[s][1] - k.was) / scale;
++            let delta = (self.core.drawn[i][1] - self.core.drawn[s][1] - k.was) / scale;
+             if delta.abs() < 1.0 / 64.0 { continue; }
+-            let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
+-            let Some(st) = self.scrolls.get_mut(&self.nodes[s].id) else { continue };
++            let stick = self.core.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
++            let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id) else { continue };
+             let to = (st.offset + f64::from(delta)).clamp(0.0, st.max);
+             if (to - st.offset).abs() < 1e-5 { continue; }
+             st.offset = to;
+@@ -612,29 +614,31 @@
+             st.moved();
+             moved = true;
+         }
+-        for r in self.requests.reveals() {
+-            let target = (0..self.nodes.len()).find(|&i| self.reveal_names(r, i))
+-                .map(|i| (i, self.drawn[i][1], self.drawn[i][3]))
++        for r in self.core.requests.reveals() {
++            let target = (0..self.core.nodes.len()).find(|&i| self.core.nodes[i].named(&r.key)
++                && self.core.nodes[i].parent.is_none_or(|p| super::in_scope(&self.core.nodes[p].path, r.scope.as_deref()))
++                && !self.core.subtree_exiting(i))
++                .map(|i| (i, self.core.drawn[i][1], self.core.drawn[i][3]))
+                 .or_else(|| {
+-                    let (i, [_, y0, _, y1]) = self.highlight_target_in(&self.nodes, r.scope.as_deref(), &r.key)?;
+-                    if self.subtree_exiting(i) { return None; }
+-                    let scale = self.drawn_scale.get(i).copied().unwrap_or(1.0);
+-                    let dy = (y0 - self.nodes[i].target[1]) * scale;
+-                    Some((i, self.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
++                    let (i, [_, y0, _, y1]) = self.core.highlight_target_in(&self.core.nodes, r.scope.as_deref(), &r.key)?;
++                    if self.core.subtree_exiting(i) { return None; }
++                    let scale = self.core.drawn_scale.get(i).copied().unwrap_or(1.0);
++                    let dy = (y0 - self.core.nodes[i].target[1]) * scale;
++                    Some((i, self.core.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
+                 });
+             let Some((i, drawn_top, drawn_h)) = target else { continue };
+-            let Some(s) = self.viewport_of(i).filter(|&s| self.nodes[s].path == r.viewport) else { continue };
+-            let scale = self.drawn_scale[s];
++            let Some(s) = self.core.viewport_of(i).filter(|&s| self.core.nodes[s].path == r.viewport) else { continue };
++            let scale = self.core.drawn_scale[s];
+             if scale <= 1e-4 { continue; }
+-            let Some(cover) = self.stuck_cover(&r.viewport, &r.key) else { continue };
++            let Some(cover) = self.core.stuck_cover(&r.viewport, &r.key) else { continue };
+             let cover = cover / f64::from(scale);
+-            let rel_top = f64::from((drawn_top - self.drawn[s][1]) / scale) - cover;
++            let rel_top = f64::from((drawn_top - self.core.drawn[s][1]) / scale) - cover;
+             let height = f64::from(drawn_h / scale) + cover;
+-            let viewport = f64::from(self.drawn[s][3] / scale);
+-            let margin = f64::from(self.nodes[s].scroll_edges.margin);
+-            let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
+-            let growing = self.scroll_stack(s).and_then(|c| self.stacks.get(&self.nodes[c].id)).is_some_and(|st| st.growing);
+-            let Some(st) = self.scrolls.get_mut(&self.nodes[s].id) else { continue };
++            let viewport = f64::from(self.core.drawn[s][3] / scale);
++            let margin = f64::from(self.core.nodes[s].scroll_edges.margin);
++            let stick = self.core.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
++            let growing = self.core.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing);
++            let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id) else { continue };
+             let top = st.offset + rel_top;
+             let to = reveal::place(r.center, st.offset, top, height, viewport, margin).clamp(0.0, st.max);
+             // A `Tx::scroll_center` glide follows its target once the target moves.
+@@ -656,15 +660,20 @@
+         }
+         // Once the content end prevents holding the anchor, let stick-bottom own the
+         // viewport again, including growth committed while the collapse is still settling.
+-        self.requests.step(requests::EndClamps { shown: |k: &Keep| {
+-            let Some(i) = self.nodes.iter().position(|n| n.path == k.path) else { return requests::Shown::Unmounted };
+-            let Some(s) = vertical_viewport(&self.nodes, i) else { return requests::Shown::Loose };
+-            if !self.scrolls.get(&self.nodes[s].id).is_some_and(|st| st.pinned()) { return requests::Shown::Free; }
+-            requests::Shown::Pinned(self.drawn[i][1] - self.drawn[s][1])
++        let nodes = &self.core.nodes;
++        let drawn = &self.core.drawn;
++        let scrolls = &self.core.scrolls;
++        self.core.requests.step(requests::EndClamps { shown: |k: &Keep| {
++            let Some(i) = nodes.iter().position(|n| n.path == k.path) else { return requests::Shown::Unmounted };
++            let Some(s) = vertical_viewport(nodes, i) else { return requests::Shown::Loose };
++            if !scrolls.get(&nodes[s].id).is_some_and(|st| st.pinned()) { return requests::Shown::Free; }
++            requests::Shown::Pinned(drawn[i][1] - drawn[s][1])
+         } });
+         moved
+     }
++}
+ 
++impl RuntimeCore {
+     /// A user or explicit scroll ends the holds and reveals that would pull the view back.
+     pub(super) fn drop_scroll_holds(&mut self) {
+         self.requests.step(requests::Event::Cancel);
+diff --git a/crates/rune/src/runtime/scroll/touch.rs b/crates/rune/src/runtime/scroll/touch.rs
+--- a/crates/rune/src/runtime/scroll/touch.rs
++++ b/crates/rune/src/runtime/scroll/touch.rs
+@@ -193,6 +193,9 @@
+         self.step_touch(TouchEvent::Up { id, velocity });
+     }
+ 
++}
++
++impl RuntimeCore {
+     /// Own the touched viewport's panned axis through momentum and its edge return. Other
+     /// viewports use the native wheel path, including native clamping and stick-to-bottom.
+     pub(super) fn step_touch_scroll(&mut self, id: NodeId, overflow: f64, dt: f32, horizontal: bool) -> Option<bool> {
+diff --git a/crates/rune/src/runtime/scroll/watch.rs b/crates/rune/src/runtime/scroll/watch.rs
+--- a/crates/rune/src/runtime/scroll/watch.rs
++++ b/crates/rune/src/runtime/scroll/watch.rs
+@@ -20,7 +20,7 @@
+     SCROLL_WATCH_STATE.get()
+ }
+ 
+-impl<S: 'static> Runtime<S> {
++impl RuntimeCore {
+     /// Calls each viewport's `on_scroll_offset` whose offset or extent moved, that is new, or
+     /// whose handler is; true when it called any.
+     pub(super) fn tell_scroll_offsets(&mut self, instant: bool) -> bool {
+diff --git a/crates/rune/src/runtime/scroll/x.rs b/crates/rune/src/runtime/scroll/x.rs
+--- a/crates/rune/src/runtime/scroll/x.rs
++++ b/crates/rune/src/runtime/scroll/x.rs
+@@ -436,8 +436,9 @@
+         st.x.v = 0.0;
+         st.x.glide = None;
+         st.moved();
++        let moved = st.x.offset != before;
+         log_event!(self, "wheel-x {dx:.1}");
+-        if st.x.offset != before { self.scroll_cancels_press(id); }
++        if moved { self.scroll_cancels_press(id); }
+     }
+ 
+     /// Releases a scroll with velocity (vx, vy) in points per second (positive moves content
+@@ -458,7 +459,9 @@
+             if vx != 0.0 { self.scroll_cancels_press(id); }
+         }
+     }
++}
+ 
++impl RuntimeCore {
+     /// How far horizontal viewport `i`'s content reaches past its end edge (its right, or its
+     /// left right to left), negative while it fits.
+     fn scroll_overflow_x(&self, i: usize) -> f64 {
+@@ -493,7 +496,9 @@
+         st.x.offset = st.x.offset.clamp(0.0, st.x.max);
+         moving
+     }
++}
+ 
++impl<S: 'static> Runtime<S> {
+     /// `Tx::scroll_into_view` on x: scrolls the nearest horizontal viewport around row `key`
+     /// just far enough to show it, leaving its `El::scroll_margin`.
+     pub(super) fn reveal_row_x(&mut self, scope: Option<&str>, key: &str) {
+diff --git a/crates/rune/src/runtime/input/drop.rs b/crates/rune/src/runtime/input/drop.rs
 --- a/crates/rune/src/runtime/input/drop.rs
 +++ b/crates/rune/src/runtime/input/drop.rs
 @@ -148,13 +148,15 @@
@@ -869,6 +1652,7 @@
      /// The target for `paths` at `at` and the files it takes: walking out from the topmost
      /// element under the point, the first drop target that accepts any of them or rejects
      /// what it doesn't take (`El::on_drop_rejected`), then the root.
+diff --git a/crates/rune/src/runtime/input/focus.rs b/crates/rune/src/runtime/input/focus.rs
 --- a/crates/rune/src/runtime/input/focus.rs
 +++ b/crates/rune/src/runtime/input/focus.rs
 @@ -71,7 +71,7 @@
@@ -960,6 +1744,7 @@
          });
          changed
      }
+diff --git a/crates/rune/src/runtime/input/gesture.rs b/crates/rune/src/runtime/input/gesture.rs
 --- a/crates/rune/src/runtime/input/gesture.rs
 +++ b/crates/rune/src/runtime/input/gesture.rs
 @@ -276,8 +276,8 @@
@@ -973,6 +1758,7 @@
      }
  
      /// Suppresses key releases that belong to an IME composition (while preedit is open, or
+diff --git a/crates/rune/src/runtime/input/help.rs b/crates/rune/src/runtime/input/help.rs
 --- a/crates/rune/src/runtime/input/help.rs
 +++ b/crates/rune/src/runtime/input/help.rs
 @@ -199,7 +199,7 @@
@@ -984,6 +1770,7 @@
      /// The host shows AppKit's tooltips: on macOS, while the view keeps the system look.
      fn native_help(&self) -> bool { self.help.native && self.defaults.help.is_none() }
  
+diff --git a/crates/rune/src/runtime/input/hit.rs b/crates/rune/src/runtime/input/hit.rs
 --- a/crates/rune/src/runtime/input/hit.rs
 +++ b/crates/rune/src/runtime/input/hit.rs
 @@ -2,7 +2,7 @@
@@ -995,6 +1782,7 @@
      /// Node `i`'s edges as drawn this frame (points, x0 y0 x1 y1), or its layout box before
      /// it draws.
      pub(super) fn drawn_edges(&self, i: usize) -> [f32; 4] {
+diff --git a/crates/rune/src/runtime/input/hover.rs b/crates/rune/src/runtime/input/hover.rs
 --- a/crates/rune/src/runtime/input/hover.rs
 +++ b/crates/rune/src/runtime/input/hover.rs
 @@ -70,7 +70,7 @@
@@ -1006,6 +1794,7 @@
      /// Hover under the pointer at (x, y): what's hovered and what it's inside. Returns whether
      /// moving layout holds hover this pass, for the `update_interaction` that follows.
      pub(super) fn refresh_hover(&mut self, x: f32, y: f32) -> bool {
+diff --git a/crates/rune/src/runtime/input/hover_delay.rs b/crates/rune/src/runtime/input/hover_delay.rs
 --- a/crates/rune/src/runtime/input/hover_delay.rs
 +++ b/crates/rune/src/runtime/input/hover_delay.rs
 @@ -125,7 +125,7 @@
@@ -1017,6 +1806,7 @@
      /// Steps `path`'s delayed report and carries out what it asks.
      pub(super) fn step_hover_delay(&mut self, path: &str, event: Event) {
          for effect in self.hover_delays.step(path, event) {
+diff --git a/crates/rune/src/runtime/input/keys.rs b/crates/rune/src/runtime/input/keys.rs
 --- a/crates/rune/src/runtime/input/keys.rs
 +++ b/crates/rune/src/runtime/input/keys.rs
 @@ -229,10 +229,6 @@
@@ -1053,6 +1843,7 @@
      pub fn key(&mut self, ev: KeyEvent) {
          self.queue_key(ev, false);
      }
+diff --git a/crates/rune/src/runtime/input/physical.rs b/crates/rune/src/runtime/input/physical.rs
 --- a/crates/rune/src/runtime/input/physical.rs
 +++ b/crates/rune/src/runtime/input/physical.rs
 @@ -198,8 +198,9 @@
@@ -1066,6 +1857,7 @@
          fold_live(live, true, &one);
          merge(tx, one);
          true
+diff --git a/crates/rune/src/runtime/input/pointer.rs b/crates/rune/src/runtime/input/pointer.rs
 --- a/crates/rune/src/runtime/input/pointer.rs
 +++ b/crates/rune/src/runtime/input/pointer.rs
 @@ -16,13 +16,14 @@
@@ -1204,6 +1996,7 @@
      /// Scrolling viewport `id` under a held press inside it cancels the press, as a UIScrollView
      /// cancels its content's touches: the row lets go and the release doesn't press. A drag
      /// keeps its capture.
+diff --git a/crates/rune/src/runtime/input/press_repeat.rs b/crates/rune/src/runtime/input/press_repeat.rs
 --- a/crates/rune/src/runtime/input/press_repeat.rs
 +++ b/crates/rune/src/runtime/input/press_repeat.rs
 @@ -105,7 +105,7 @@
@@ -1225,6 +2018,7 @@
      }
  }
  
+diff --git a/crates/rune/src/runtime/input/secondary.rs b/crates/rune/src/runtime/input/secondary.rs
 --- a/crates/rune/src/runtime/input/secondary.rs
 +++ b/crates/rune/src/runtime/input/secondary.rs
 @@ -44,7 +44,7 @@
@@ -1236,52 +2030,29 @@
          }
      }
  
---- a/crates/rune/src/runtime/interaction.rs
-+++ b/crates/rune/src/runtime/interaction.rs
-@@ -9,7 +9,7 @@
- /// A keyed ancestor covering at least this share of the window is a page.
- const PAGE_AREA: f32 = 0.5;
+diff --git a/crates/rune/src/runtime/web/page.rs b/crates/rune/src/runtime/web/page.rs
+--- a/crates/rune/src/runtime/web/page.rs
++++ b/crates/rune/src/runtime/web/page.rs
+@@ -112,7 +112,7 @@
+     pub(crate) fn set_page_scroll_x(&mut self, path: &str, x: f32) -> bool {
+         if self.page.is_none() || !x.is_finite() { return false; }
+         let Some(i) = self.live(path) else { return false };
+-        let Some(st) = self.scrolls.get_mut(&self.nodes[i].id) else { return false };
++        let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[i].id) else { return false };
+         let offset = f64::from(x.max(0.0)).min(st.x.max.max(0.0));
+         if (st.x.offset - offset).abs() < 0.01 { return false; }
+         st.x.offset = offset;
+@@ -120,7 +120,9 @@
+         st.x.glide = None;
+         true
+     }
++}
  
--impl<S: 'static> Runtime<S> {
 +impl RuntimeCore {
-     /// What `action` was, when timing is on and a person caused it; `None` for everything else
-     /// (layout reports, timers, clipboard and dialog answers).
-     pub(super) fn interaction_note(&mut self, action: &Action) -> Option<Note> {
---- a/crates/rune/src/runtime/key_index.rs
-+++ b/crates/rune/src/runtime/key_index.rs
-@@ -139,7 +139,7 @@
-         && crate::flight::selects(selector, &n.path, n.key.as_deref()))
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// The kept index, when `nodes` are the current nodes it describes.
-     pub(super) fn key_index_for(&self, nodes: &[Node]) -> Option<&KeyIndex> {
-         self.key_index.get(nodes, self.commit_gen)
---- a/crates/rune/src/runtime/layout_read.rs
-+++ b/crates/rune/src/runtime/layout_read.rs
-@@ -399,8 +399,8 @@
-                 (nodes, own.as_ref())
-             }
-             None => {
--                self.key_index.prepare(&self.nodes, self.commit_gen, reads.len());
--                (&self.nodes[..], self.key_index.get(&self.nodes, self.commit_gen))
-+                self.core.key_index.prepare(&self.core.nodes, self.core.commit_gen, reads.len());
-+                (&self.core.nodes[..], self.core.key_index.get(&self.core.nodes, self.core.commit_gen))
-             }
-         };
-         let now: Vec<Option<[f32; 4]>> = reads.iter().map(|r| self.layout_of(nodes, index, &r.key)).collect();
-@@ -431,8 +431,8 @@
-     /// current rect, since it re-runs anyway.
-     pub(super) fn refresh_layout_seen(&mut self) {
-         if self.layout_seen.rects.is_empty() { return; }
--        self.key_index.prepare(&self.nodes, self.commit_gen, self.layout_seen.rects.len());
--        let index = self.key_index.get(&self.nodes, self.commit_gen);
-+        self.core.key_index.prepare(&self.core.nodes, self.core.commit_gen, self.core.layout_seen.rects.len());
-+        let index = self.core.key_index.get(&self.core.nodes, self.core.commit_gen);
-         let now: Vec<_> = self.layout_seen.rects.keys().map(|k| self.layout_of(&self.nodes, index, k)).collect();
-         for (seen, rect) in self.layout_seen.rects.values_mut().zip(now) { *seen = rect; }
-         if self.layout_seen.rects.contains_key(SELECTION) { self.layout_seen.rects.selection = self.selection_boxes().into(); }
+     /// What the root hands its subtree in the paint pass: the band's offset as a rigid scroll.
+     pub(super) fn root_inh(&self) -> Inh {
+         let mut inh = Inh::default();
+diff --git a/crates/rune/src/runtime/motion/content_slide.rs b/crates/rune/src/runtime/motion/content_slide.rs
 --- a/crates/rune/src/runtime/motion/content_slide.rs
 +++ b/crates/rune/src/runtime/motion/content_slide.rs
 @@ -104,7 +104,7 @@
@@ -1293,6 +2064,7 @@
      /// Before node `id`, a child of `parent` whose contents' top moved `dy` points down in its
      /// growth row (drawn less new), takes that slide: with the row's growth where it opens
      /// toward them. How far it still has to slide from where it was drawn.
+diff --git a/crates/rune/src/runtime/motion/flights.rs b/crates/rune/src/runtime/motion/flights.rs
 --- a/crates/rune/src/runtime/motion/flights.rs
 +++ b/crates/rune/src/runtime/motion/flights.rs
 @@ -263,7 +263,7 @@
@@ -1304,6 +2076,7 @@
      /// Starts the text flights and launches handlers asked for this frame.
      pub(super) fn capture_flights(&mut self, tx: &mut Tx) {
          for (source, target) in std::mem::take(&mut tx.text_flights) {
+diff --git a/crates/rune/src/runtime/motion/fold_hold.rs b/crates/rune/src/runtime/motion/fold_hold.rs
 --- a/crates/rune/src/runtime/motion/fold_hold.rs
 +++ b/crates/rune/src/runtime/motion/fold_hold.rs
 @@ -11,7 +11,7 @@
@@ -1315,6 +2088,7 @@
      /// Row `j` of the commit's `nodes`, a fold shutting to `to` points: how many of its points
      /// sit above the header held stuck in it, and that header's path, when it keeps no more
      /// than that header shows.
+diff --git a/crates/rune/src/runtime/motion/growth_rows.rs b/crates/rune/src/runtime/motion/growth_rows.rs
 --- a/crates/rune/src/runtime/motion/growth_rows.rs
 +++ b/crates/rune/src/runtime/motion/growth_rows.rs
 @@ -2,7 +2,7 @@
@@ -1326,6 +2100,7 @@
      /// Fills `row_dy`, `row_h` and `row_mask` for this frame's nodes.
      pub(super) fn place_growth_rows(&mut self) {
          let (s, n_nodes) = (self.env.scale, self.nodes.len());
+diff --git a/crates/rune/src/runtime/motion/growth_runs.rs b/crates/rune/src/runtime/motion/growth_runs.rs
 --- a/crates/rune/src/runtime/motion/growth_runs.rs
 +++ b/crates/rune/src/runtime/motion/growth_runs.rs
 @@ -92,7 +92,7 @@
@@ -1337,6 +2112,41 @@
      /// At a commit, after the stack's rows have their new targets: breaks blocks this commit
      /// changed and forms new ones from runs of rows in `order` that were `opened` (new fold rows
      /// growing from nothing) or `shut` (fold rows that left) by it.
+diff --git a/crates/rune/src/runtime/motion/idle_meter.rs b/crates/rune/src/runtime/motion/idle_meter.rs
+--- a/crates/rune/src/runtime/motion/idle_meter.rs
++++ b/crates/rune/src/runtime/motion/idle_meter.rs
+@@ -8,7 +8,10 @@
+     #[cfg_attr(not(debug_assertions), allow(unused_variables))]
+     pub(super) fn idle_frame_begins(&mut self, timer: bool, live: bool) {
+         #[cfg(debug_assertions)]
+-        self.idle_meter.begins(self.queue.is_empty() && !self.animating, timer, live);
++        {
++            let quiet = self.core.queue.is_empty() && !self.core.animating;
++            self.core.idle_meter.begins(quiet, timer, live);
++        }
+     }
+ 
+     /// After a frame built its instances.
+@@ -21,12 +24,14 @@
+             (self.clear_color().map(f32::to_bits), self.viewport.0.to_bits(), self.viewport.1.to_bits(), self.env.scale.to_bits()).hash(&mut key);
+             (self.srgb_blend, self.transparent, self.images.copies).hash(&mut key);
+             let drawn = crate::tooling::perf_warn::Drawn {
+-                instances: bytemuck::cast_slice(&self.instances),
++                instances: bytemuck::cast_slice(&self.core.instances),
+                 key: key.finish(),
+-                opaque: !self.surfaces.is_empty() || !self.materials.is_empty() || self.videos_active,
++                opaque: !self.core.surfaces.is_empty() || !self.core.materials.is_empty() || self.core.videos_active,
+             };
+-            let title = &self.window_title;
+-            self.idle_meter.ends(self.clock, self.animating, drawn, || title.current().map(str::to_owned));
++            let title = &self.core.window_title;
++            let clock = self.core.clock;
++            let animating = self.core.animating;
++            self.core.idle_meter.ends(clock, animating, drawn, || title.current().map(str::to_owned));
+         }
+     }
+ }
+diff --git a/crates/rune/src/runtime/motion/landing_hold.rs b/crates/rune/src/runtime/motion/landing_hold.rs
 --- a/crates/rune/src/runtime/motion/landing_hold.rs
 +++ b/crates/rune/src/runtime/motion/landing_hold.rs
 @@ -19,7 +19,7 @@
@@ -1348,6 +2158,7 @@
      /// Marks in `held`, per node of `nodes`, those this commit lands under an
      /// `El::hold_landing_width` element whose width changes, and returns each such element's
      /// index with how far it shifts so its anchor child stays where it was drawn. `held` stays
+diff --git a/crates/rune/src/runtime/motion/live_latch.rs b/crates/rune/src/runtime/motion/live_latch.rs
 --- a/crates/rune/src/runtime/motion/live_latch.rs
 +++ b/crates/rune/src/runtime/motion/live_latch.rs
 @@ -192,6 +192,9 @@
@@ -1360,6 +2171,7 @@
      pub(crate) fn live_visible(&self) -> bool { self.live.visible() }
      pub fn live_pending(&self) -> bool {
          self.live.pending()
+diff --git a/crates/rune/src/runtime/motion/loop_clock.rs b/crates/rune/src/runtime/motion/loop_clock.rs
 --- a/crates/rune/src/runtime/motion/loop_clock.rs
 +++ b/crates/rune/src/runtime/motion/loop_clock.rs
 @@ -22,7 +22,7 @@
@@ -1371,6 +2183,7 @@
      /// Before a frame's commits, which then step `dt` more.
      pub(super) fn keep_loops_on_clock(&mut self, dt: f64) {
          self.loop_clock.lead = dt * f64::from(self.time_scale);
+diff --git a/crates/rune/src/runtime/motion/motion_elements.rs b/crates/rune/src/runtime/motion/motion_elements.rs
 --- a/crates/rune/src/runtime/motion/motion_elements.rs
 +++ b/crates/rune/src/runtime/motion/motion_elements.rs
 @@ -70,7 +70,7 @@
@@ -1382,6 +2195,7 @@
      /// Clears `out` and fills it with the presented elements of the last frame, in tree order,
      /// as [`Self::elements`] lists them but without flight sources, links and highlights, and
      /// without the instant-hover-group rule that marks a group-opacity swap as live.
+diff --git a/crates/rune/src/runtime/motion/props.rs b/crates/rune/src/runtime/motion/props.rs
 --- a/crates/rune/src/runtime/motion/props.rs
 +++ b/crates/rune/src/runtime/motion/props.rs
 @@ -80,7 +80,7 @@
@@ -1393,6 +2207,7 @@
      /// Moves node `id`'s group-opacity rest to `group`'s on its opacity motion (the
      /// transaction's spring without one), or lands it when `quiet`: an instant change or motion,
      /// a mount, reduced motion. No group opacity draws at full, so an element that takes one on
+diff --git a/crates/rune/src/runtime/motion/timer_wake.rs b/crates/rune/src/runtime/motion/timer_wake.rs
 --- a/crates/rune/src/runtime/motion/timer_wake.rs
 +++ b/crates/rune/src/runtime/motion/timer_wake.rs
 @@ -96,7 +96,8 @@
@@ -1405,6 +2220,7 @@
          self.dirty |= changed;
          self.pending.polled_change |= changed;
          let asks_frame = one.srgb_blend.is_some_and(|b| b != self.srgb_blend) || one.font_smoothing.is_some_and(|m| m != self.text.smoothing) || self.changes_families(&one) || (one.blur && self.focus.path().is_some());
+diff --git a/crates/rune/src/runtime/motion/tracks.rs b/crates/rune/src/runtime/motion/tracks.rs
 --- a/crates/rune/src/runtime/motion/tracks.rs
 +++ b/crates/rune/src/runtime/motion/tracks.rs
 @@ -25,7 +25,7 @@
@@ -1416,6 +2232,7 @@
      pub(super) fn set_or_anim<T: rune_motion::Animatable>(&mut self, id: NodeId, p: Prop<T>, val: T, s: Spring, instant: bool) {
          if instant {
              self.scene.set(id, p, val);
+diff --git a/crates/rune/src/runtime/motion/unseen_presence.rs b/crates/rune/src/runtime/motion/unseen_presence.rs
 --- a/crates/rune/src/runtime/motion/unseen_presence.rs
 +++ b/crates/rune/src/runtime/motion/unseen_presence.rs
 @@ -9,7 +9,7 @@
@@ -1427,491 +2244,58 @@
      /// Per node of the last build: neither it nor anything under it drew. Empty before the first
      /// build and after a commit, until the next one draws.
      pub(super) fn drew_nothing(&self) -> Vec<bool> {
---- a/crates/rune/src/runtime/paint/build.rs
-+++ b/crates/rune/src/runtime/paint/build.rs
-@@ -3,6 +3,14 @@
- 
- impl<S: 'static> Runtime<S> {
-     pub(super) fn build(&mut self) -> bool {
-+        let sel_ranges = self.selection_ranges();
-+        let mark_ranges = self.mark_ranges();
-+        self.core.build_with(sel_ranges, mark_ranges)
-+    }
-+}
-+
-+impl RuntimeCore {
-+    pub(super) fn build_with(&mut self, sel_ranges: Vec<(usize, usize, usize)>, mark_ranges: Vec<(usize, usize, usize)>) -> bool {
-         let (_paint_time, _blend) = (crate::frame::profile::Scope::new(crate::frame::profile::Phase::Paint), crate::theme::scope(self.srgb_blend));
-         let s = self.env.scale;
-         let snap_px = |v: f32| grid(v, s) * s;
-@@ -61,8 +69,6 @@
-             self.stuck.resize(n_nodes, 0.0);
-             self.sticky_frame.resize(n_nodes, sticky::UNBOUNDED);
-         }
--        let sel_ranges = self.selection_ranges();
--        let mark_ranges = self.mark_ranges();
-         self.ime_area = None;
-         self.ime_option_as_alt = false;
-         let now = self.t;
---- a/crates/rune/src/runtime/paint/cache_layer.rs
-+++ b/crates/rune/src/runtime/paint/cache_layer.rs
-@@ -118,7 +118,7 @@
+diff --git a/crates/rune/src/runtime/virtual/row_reorder.rs b/crates/rune/src/runtime/virtual/row_reorder.rs
+--- a/crates/rune/src/runtime/virtual/row_reorder.rs
++++ b/crates/rune/src/runtime/virtual/row_reorder.rs
+@@ -48,7 +48,7 @@
      }
  }
  
 -impl<S: 'static> Runtime<S> {
 +impl RuntimeCore {
-     pub(super) fn prepare_cache_layers(&mut self, sel_ranges: &[(usize, usize, usize)], mark_ranges: &[(usize, usize, usize)]) -> u64 {
-         let (s, n_nodes) = (self.env.scale, self.nodes.len());
-         self.cache_live_scratch.clear();
---- a/crates/rune/src/runtime/paint/content.rs
-+++ b/crates/rune/src/runtime/paint/content.rs
-@@ -41,7 +41,7 @@
-     round(v - c) + round(c)
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     pub(super) fn paint_content(
-         &mut self,
-         i: usize,
---- a/crates/rune/src/runtime/paint/cycle.rs
-+++ b/crates/rune/src/runtime/paint/cycle.rs
-@@ -69,12 +69,12 @@
-         // wakes or input ask, each of which takes an ordinary frame.
-         self.clock = wall;
-         let _ = self.text.mask_cache_frame(false);
--        for s in &self.paint_keep.cycles.slots {
--            let a = s.curve.sample(self.clock);
--            let q = &mut self.instances[s.at];
-+        for s in &self.core.paint_keep.cycles.slots {
-+            let a = s.curve.sample(self.core.clock);
-+            let q = &mut self.core.instances[s.at];
-             q.fill = s.ink.map(|v| v * a);
-             q.params[3] = a;
--            let inh = &mut self.inh_scratch[s.node];
-+            let inh = &mut self.core.inh_scratch[s.node];
-             inh.opacity = a; inh.paint_opacity = a; inh.hit_opacity = a;
-         }
-         self.loop_wake = Some((self.clock + dt, phase + (self.clock + dt - due) * f64::from(self.time_scale)));
---- a/crates/rune/src/runtime/paint/exit_mask.rs
-+++ b/crates/rune/src/runtime/paint/exit_mask.rs
-@@ -36,7 +36,7 @@
-     }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Fills the mask for this frame's paint and reports. Call [`Self::end_exit_mask`] once
-     /// they're done, so nothing reads it after a phase changes.
-     pub(super) fn begin_exit_mask(&mut self) {
---- a/crates/rune/src/runtime/paint/grid.rs
-+++ b/crates/rune/src/runtime/paint/grid.rs
-@@ -18,7 +18,7 @@
- use super::*;
- use crate::el::grid::{DrawnRow, Grid, GridRow, LaidRow};
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Paints node `i`'s grid inside its snapped box `r` (exact `r_exact`, device px edges).
-     #[allow(clippy::too_many_arguments)]
-     pub(super) fn paint_grid(&mut self, i: usize, g: &Grid, r: [f32; 4], r_exact: [f32; 4], clip: [f32; 4], fade: [f32; 4], o: f32, glyph_count: &mut usize) {
---- a/crates/rune/src/runtime/paint/keep.rs
-+++ b/crates/rune/src/runtime/paint/keep.rs
-@@ -154,7 +154,7 @@
-     h.finish()
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Before a paint clears them: last paint's output and side tables become the record copies
-     /// come from.
-     pub(super) fn keep_swap(&mut self) {
-@@ -574,7 +574,7 @@
- }
- 
- /// The per-node rows paint reads besides the node.
--fn own_key<S: 'static>(rt: &Runtime<S>, i: usize) -> u64 {
-+fn own_key(rt: &RuntimeCore, i: usize) -> u64 {
-     let mut h = rune_motion::Fx::default();
-     bits(&mut h, &[rt.row_dy[i], rt.row_h[i], rt.row_mask[i]]);
-     h.write_u8((rt.has_dissolve && rt.dissolve_scratch.get(i).copied().unwrap_or(false)) as u8);
-@@ -594,7 +594,7 @@
- 
- /// What the runtime holds for a node besides it: selection, marks, reveals, loops, scales
- /// settling and folds.
--fn dynamic_ok<S: 'static>(rt: &Runtime<S>, i: usize, sel: &[(usize, usize, usize)], marks: &[(usize, usize, usize)]) -> bool {
-+fn dynamic_ok(rt: &RuntimeCore, i: usize, sel: &[(usize, usize, usize)], marks: &[(usize, usize, usize)]) -> bool {
-     let id = rt.nodes[i].id;
-     !sel.iter().any(|r| r.0 == i) && !marks.iter().any(|r| r.0 == i)
-         && (rt.reveals.is_empty() || !rt.reveals.contains_key(&id))
---- a/crates/rune/src/runtime/paint/text_flights.rs
-+++ b/crates/rune/src/runtime/paint/text_flights.rs
-@@ -1,7 +1,7 @@
- //! Text flights drawn as an overlay of glyph instances, from their source text to their landed text.
- use super::*;
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// All destination rectangles below come from this frame's completed growth/scroll build.
-     /// The overlay only writes draw instances, never layout or app state.
-     pub(super) fn draw_text_flights(&mut self) -> bool {
---- a/crates/rune/src/runtime/paint/tracks.rs
-+++ b/crates/rune/src/runtime/paint/tracks.rs
-@@ -150,7 +150,7 @@
-     rune_motion::Rect { x: sh.x, y: sh.y, w: sh.blur, h: sh.spread }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Commits `to` on paint property `p` of node `id`, which last drew `from` (None if it's
-     /// new). Without a track a node draws its own value (`Runtime::color`, `shadow_at`), so it
-     /// needs none until the value changes, and a commit that leaves it changes nothing.
---- a/crates/rune/src/runtime/playground.rs
-+++ b/crates/rune/src/runtime/playground.rs
-@@ -18,11 +18,11 @@
-     }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// The node the app's view returned: the first, or with the playground attached, the one
-     /// above its bar or on its stage. Root handlers (window focus, paste, file drops) are there.
-     pub(super) fn app_root(&self) -> usize {
--        self.playground.as_ref().map_or_else(|| self.view_root(), |p| p.root)
-+        self.app_root_index
-     }
- 
-     /// The node the view returned: the first, or the first inside the frame that holds the
-@@ -30,15 +30,21 @@
-     fn view_root(&self) -> usize {
-         usize::from(self.nodes.first().is_some_and(|n| n.key.as_deref() == Some(crate::titlebar::FRAME_KEY)))
-     }
-+}
- 
-+impl<S: 'static> Runtime<S> {
-     pub(super) fn find_app_root(&mut self) {
--        let view_root = self.view_root();
--        let Some(playground) = &mut self.playground else { return };
-+        let view_root = self.core.view_root();
-+        let Some(playground) = &mut self.playground else {
-+            self.core.app_root_index = view_root;
-+            return;
-+        };
-         // A scrolling stage holds the root in a margin.
-         let margin = |k: Option<&str>| k == Some("playground-margin");
-         let wraps = |k: &str| k == "playground-closed" || margin(Some(k)) || crate::playground::is_stage(k);
--        let nodes = &self.nodes;
-+        let nodes = &self.core.nodes;
-         playground.root = nodes.iter().position(|n| !margin(n.key.as_deref()) && n.parent.is_some_and(|p| nodes[p].key.as_deref().is_some_and(wraps))).unwrap_or(view_root);
-+        self.core.app_root_index = playground.root;
-     }
- 
-     /// Moves a Tx's playground requests to the runtime, for the next commit to apply before its
-@@ -90,7 +96,7 @@
-         self.titlebar.clear();
-         self.press_clicks.clear();
-         let Some(playground) = &mut self.playground else { return };
--        if was_open { self.time_scale = playground.app_time_scale; } else { playground.app_time_scale = self.time_scale; }
-+        if was_open { self.core.time_scale = playground.app_time_scale; } else { playground.app_time_scale = self.core.time_scale; }
-     }
- 
-     /// Whether node `i` or an ancestor has a key `is` takes.
---- a/crates/rune/src/runtime/scroll/anchor.rs
-+++ b/crates/rune/src/runtime/scroll/anchor.rs
-@@ -4,7 +4,7 @@
- //! layout springs too; a commit that changes nothing above the row moves nothing.
- use super::*;
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Before a commit: puts each anchored viewport's top row ahead of the app's own
-     /// `Tx::keep_on_screen` keys, which win when they name a row in the same viewport.
-     pub(super) fn anchor_keeps(&self, tx: &mut Tx) {
---- a/crates/rune/src/runtime/scroll/bottom.rs
-+++ b/crates/rune/src/runtime/scroll/bottom.rs
-@@ -108,7 +108,7 @@
-     moving
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// The scroll viewport `key` names (`Node::named`), or the nearest one containing it.
-     fn scroll_viewport(&self, key: &str) -> Option<usize> {
-         let mut i = self.nodes.iter().enumerate()
-@@ -118,7 +118,9 @@
-             i = self.nodes[i].parent?;
-         }
-     }
-+}
- 
-+impl<S: 'static> Runtime<S> {
-     pub(super) fn scroll_to_bottom(&mut self, requests: Vec<(String, bool)>) {
-         // This frame's commit may have changed the content: measure the extent first.
-         self.step_scroll(0.0);
-@@ -142,9 +144,9 @@
-             }
-         }
-         for (id, animated, sticky, view_h, start, glide) in targets {
--            let Some(st) = self.scrolls.get_mut(&id) else { continue };
-+            let Some(st) = self.core.scrolls.get_mut(&id) else { continue };
-             // A settled frame (a window showing or uncovering) lands at the end.
--            if animated && !self.reduced_motion && !self.settled && st.max - start > 0.5 {
-+            if animated && !self.core.reduced_motion && !self.core.settled && st.max - start > 0.5 {
-                 st.offset = start.max(st.max - GLIDE_REACH * view_h);
-                 st.mode = st.mode.to_glide(glide.unwrap_or(0.0), GlideTo::Bottom);
-                 st.spring = None;
-@@ -172,7 +174,9 @@
-             self.step_scroll(0.0);
-         }
-     }
-+}
- 
-+impl RuntimeCore {
-     /// The offset to draw stuck-to-bottom viewport `i` at, whose presented bottom edge is
-     /// `bottom`: layout's offset keeps the content's target bottom on the viewport's target
-     /// bottom, but while either is still animating (the viewport resizing under a banner)
---- a/crates/rune/src/runtime/scroll/edge.rs
-+++ b/crates/rune/src/runtime/scroll/edge.rs
-@@ -29,7 +29,7 @@
-     else { offset }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Node `i`'s own soft-clip widths `f` (points) as a device-pixel fade and the rect its ramps
-     /// start from. With `scroll_edge_fade`, top and bottom follow the content hidden under them:
-     /// the ramp starts outside `r` so the edge itself only partly fades. `bottom` is the
---- a/crates/rune/src/runtime/scroll/offset.rs
-+++ b/crates/rune/src/runtime/scroll/offset.rs
-@@ -34,7 +34,7 @@
-                 let Some((i, to)) = self.anchor_offset(&r.key, r.y.unwrap_or(0.0)) else { continue };
-                 jumps.push((self.nodes[i].id, false, to));
-                 anchors.push((jumps.len() - 1, r.key, r.y.unwrap_or(0.0)));
--                if let Some(st) = self.scrolls.get_mut(&self.nodes[i].id) { st.halt(); }
-+                if let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[i].id) { st.halt(); }
-                 continue;
-             }
-             let Some(i) = self.scroll_viewport_on(&r.key, r.x.is_some(), r.y.is_some()) else { continue };
-@@ -143,7 +143,9 @@
-             n.scroll.is_some() && ((x && n.scroll_axes.x()) || (y && n.scroll_axes.y()))
-         })
-     }
-+}
- 
-+impl RuntimeCore {
-     /// A growth stack shrinking under a reader who scrolled up, until its layout ends above
-     /// their offset: viewport `i` glides to that end from rest, as `Tx::scroll_to` would, rather
-     /// than riding the presented end down at the collapse's own speed and stopping with it.
---- a/crates/rune/src/runtime/scroll/reveal.rs
-+++ b/crates/rune/src/runtime/scroll/reveal.rs
-@@ -137,7 +137,7 @@
-         let Some(&s_idx) = self.node_index.get(&id) else { return (false, None) };
-         let stick = self.nodes[s_idx].scroll.is_some_and(|s| s.stick_bottom);
-         let max = self.scroll_overflow(s_idx).max(0.0);
--        let Some(scroll) = self.scrolls.get_mut(&id) else { return (false, None) };
-+        let Some(scroll) = self.core.scrolls.get_mut(&id) else { return (false, None) };
-         let was = first.then_some(Was { id, offset: scroll.offset, glide: scroll.glide(), viewport });
-         scroll.max = max;
-         if first { scroll.halt(); }
-@@ -145,8 +145,9 @@
-         let laid_max = (laid_end - viewport).max(0.0);
-         let laid_to = place(center, scroll.offset, laid_top, laid_h, viewport, margin).clamp(0.0, laid_max);
-         let at_end = stick && (scroll.pinned() || offset >= scroll.max - 0.5) && laid_to >= laid_max - 0.5;
--        let effects = self.requests.step(requests::Event::Place { first, scope, key, viewport: &path,
--            center, at_end, from: scroll.offset, to: offset });
-+        let from = scroll.offset;
-+        let effects = self.core.requests.step(requests::Event::Place { first, scope, key, viewport: &path,
-+            center, at_end, from, to: offset });
-         let Some(effect) = effects.into_iter().next() else { return (false, was) };
-         match effect {
-             requests::Effect::Move(to) => {
---- a/crates/rune/src/runtime/scroll/sticky.rs
-+++ b/crates/rune/src/runtime/scroll/sticky.rs
-@@ -389,7 +389,7 @@
-     total
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Replay just one inherited fade edge without the nearest viewport's content-aware
-     /// fade. Explicit clips inside it and fades outside it still apply. Recursion follows
-     /// parents already painted this frame and needs no scratch allocation.
-@@ -542,7 +542,9 @@
-         }
-         (frame, viewport)
-     }
-+}
- 
-+impl<S: 'static> Runtime<S> {
-     /// Scrolls each kept element's viewport so the element's top lands where it showed before
-     /// the commit, clamped to the content, re-pinning a `stick_bottom` end, and remounting any
-     /// virtual rows the jump brings into view.
-@@ -559,8 +561,8 @@
-                 let Some(s) = self.nodes.iter().position(|n| n.path == k.viewport && n.scroll.is_some() && n.scroll_axes.y()) else { continue };
-                 let laid = if let Some(i) = self.nodes.iter().position(|n| n.path == k.path) {
-                     if self.viewport_of(i) != Some(s) { continue; }
--                    if self.scroll_stack(s).and_then(|c| self.stacks.get(&self.nodes[c].id)).is_some_and(|st| st.growing)
--                        && let Some(st) = self.scrolls.get_mut(&self.nodes[s].id)
-+                    if self.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing)
-+                        && let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id)
-                     {
-                         st.unpin();
+     /// How far node `i`, a growth row, jumped because its stack's rows changed order this commit.
+     pub(super) fn reorder_jump(&self, nodes: &[Node], i: usize) -> f32 {
+         nodes[i].parent.and_then(|p| self.stacks.get(&nodes[p].id)).map_or(0.0, |s| s.reorder.jump(nodes[i].id))
+diff --git a/crates/rune/src/runtime/virtual/selection.rs b/crates/rune/src/runtime/virtual/selection.rs
+--- a/crates/rune/src/runtime/virtual/selection.rs
++++ b/crates/rune/src/runtime/virtual/selection.rs
+@@ -590,11 +590,11 @@
+                 let old_ancs: Vec<&str> = std::iter::successors(Some(old_path.as_str()), |p| p.rsplit_once('/').map(|(a, _)| a)).collect();
+                 let new_ancs: Vec<usize> = std::iter::successors(Some(i), |&p| self.nodes[p].parent).collect();
+                 for (&old_anc, &new_anc) in old_ancs.iter().zip(&new_ancs) {
+-                    if let Some(v) = self.sel_heard.by_path.remove(old_anc) {
+-                        self.sel_heard.by_path.insert(self.nodes[new_anc].path.clone(), v);
++                    if let Some(v) = self.core.sel_heard.by_path.remove(old_anc) {
++                        self.core.sel_heard.by_path.insert(self.core.nodes[new_anc].path.clone(), v);
                      }
-@@ -596,15 +598,15 @@
-         if self.requests.is_empty() { return false; }
-         self.end_takes_over();
-         let mut moved = false;
--        for k in self.requests.keeps() {
--            let Some(i) = self.nodes.iter().enumerate().position(|(i, n)| n.path == k.path && !self.subtree_exiting(i)) else { continue };
--            let Some(s) = self.viewport_of(i).filter(|&s| self.nodes[s].path == k.viewport) else { continue };
--            let scale = self.drawn_scale[s];
-+        for k in self.core.requests.keeps() {
-+            let Some(i) = self.core.nodes.iter().enumerate().position(|(i, n)| n.path == k.path && !self.core.subtree_exiting(i)) else { continue };
-+            let Some(s) = self.core.viewport_of(i).filter(|&s| self.core.nodes[s].path == k.viewport) else { continue };
-+            let scale = self.core.drawn_scale[s];
-             if scale <= 1e-4 { continue; }
--            let delta = (self.drawn[i][1] - self.drawn[s][1] - k.was) / scale;
-+            let delta = (self.core.drawn[i][1] - self.core.drawn[s][1] - k.was) / scale;
-             if delta.abs() < 1.0 / 64.0 { continue; }
--            let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
--            let Some(st) = self.scrolls.get_mut(&self.nodes[s].id) else { continue };
-+            let stick = self.core.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
-+            let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id) else { continue };
-             let to = (st.offset + f64::from(delta)).clamp(0.0, st.max);
-             if (to - st.offset).abs() < 1e-5 { continue; }
-             st.offset = to;
-@@ -612,29 +614,31 @@
-             st.moved();
-             moved = true;
+                 }
+-                if let Some(sel) = self.selectable.phase.selection_mut() { sel.path = self.nodes[i].path.clone(); }
++                if let Some(sel) = self.core.selectable.phase.selection_mut() { sel.path = self.core.nodes[i].path.clone(); }
+                 rebind = true;
+             }
          }
--        for r in self.requests.reveals() {
--            let target = (0..self.nodes.len()).find(|&i| self.reveal_names(r, i))
--                .map(|i| (i, self.drawn[i][1], self.drawn[i][3]))
-+        for r in self.core.requests.reveals() {
-+            let target = (0..self.core.nodes.len()).find(|&i| self.core.nodes[i].named(&r.key)
-+                && self.core.nodes[i].parent.is_none_or(|p| super::in_scope(&self.core.nodes[p].path, r.scope.as_deref()))
-+                && !self.core.subtree_exiting(i))
-+                .map(|i| (i, self.core.drawn[i][1], self.core.drawn[i][3]))
-                 .or_else(|| {
--                    let (i, [_, y0, _, y1]) = self.highlight_target_in(&self.nodes, r.scope.as_deref(), &r.key)?;
--                    if self.subtree_exiting(i) { return None; }
--                    let scale = self.drawn_scale.get(i).copied().unwrap_or(1.0);
--                    let dy = (y0 - self.nodes[i].target[1]) * scale;
--                    Some((i, self.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
-+                    let (i, [_, y0, _, y1]) = self.core.highlight_target_in(&self.core.nodes, r.scope.as_deref(), &r.key)?;
-+                    if self.core.subtree_exiting(i) { return None; }
-+                    let scale = self.core.drawn_scale.get(i).copied().unwrap_or(1.0);
-+                    let dy = (y0 - self.core.nodes[i].target[1]) * scale;
-+                    Some((i, self.core.drawn[i][1] + dy, (y1 - y0).max(0.0) * scale))
-                 });
-             let Some((i, drawn_top, drawn_h)) = target else { continue };
--            let Some(s) = self.viewport_of(i).filter(|&s| self.nodes[s].path == r.viewport) else { continue };
--            let scale = self.drawn_scale[s];
-+            let Some(s) = self.core.viewport_of(i).filter(|&s| self.core.nodes[s].path == r.viewport) else { continue };
-+            let scale = self.core.drawn_scale[s];
-             if scale <= 1e-4 { continue; }
--            let Some(cover) = self.stuck_cover(&r.viewport, &r.key) else { continue };
-+            let Some(cover) = self.core.stuck_cover(&r.viewport, &r.key) else { continue };
-             let cover = cover / f64::from(scale);
--            let rel_top = f64::from((drawn_top - self.drawn[s][1]) / scale) - cover;
-+            let rel_top = f64::from((drawn_top - self.core.drawn[s][1]) / scale) - cover;
-             let height = f64::from(drawn_h / scale) + cover;
--            let viewport = f64::from(self.drawn[s][3] / scale);
--            let margin = f64::from(self.nodes[s].scroll_edges.margin);
--            let stick = self.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
--            let growing = self.scroll_stack(s).and_then(|c| self.stacks.get(&self.nodes[c].id)).is_some_and(|st| st.growing);
--            let Some(st) = self.scrolls.get_mut(&self.nodes[s].id) else { continue };
-+            let viewport = f64::from(self.core.drawn[s][3] / scale);
-+            let margin = f64::from(self.core.nodes[s].scroll_edges.margin);
-+            let stick = self.core.nodes[s].scroll.is_some_and(|s| s.stick_bottom);
-+            let growing = self.core.scroll_stack(s).and_then(|c| self.core.stacks.get(&self.core.nodes[c].id)).is_some_and(|st| st.growing);
-+            let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[s].id) else { continue };
-             let top = st.offset + rel_top;
-             let to = reveal::place(r.center, st.offset, top, height, viewport, margin).clamp(0.0, st.max);
-             // A `Tx::scroll_center` glide follows its target once the target moves.
-@@ -656,15 +660,20 @@
+@@ -604,7 +604,7 @@
+             && let Some(far) = sel.far.as_ref().filter(|f| f.end.is_none())
+             && let Some(j) = self.rebound(&far.path, &far.content, sel.focus)
+         {
+-            if let Some(far) = self.selectable.phase.selection_mut().and_then(|s| s.far.as_mut()) { far.path = self.nodes[j].path.clone(); }
++            if let Some(far) = self.core.selectable.phase.selection_mut().and_then(|s| s.far.as_mut()) { far.path = self.core.nodes[j].path.clone(); }
+             rebind = true;
          }
-         // Once the content end prevents holding the anchor, let stick-bottom own the
-         // viewport again, including growth committed while the collapse is still settling.
--        self.requests.step(requests::EndClamps { shown: |k: &Keep| {
--            let Some(i) = self.nodes.iter().position(|n| n.path == k.path) else { return requests::Shown::Unmounted };
--            let Some(s) = vertical_viewport(&self.nodes, i) else { return requests::Shown::Loose };
--            if !self.scrolls.get(&self.nodes[s].id).is_some_and(|st| st.pinned()) { return requests::Shown::Free; }
--            requests::Shown::Pinned(self.drawn[i][1] - self.drawn[s][1])
-+        let nodes = &self.core.nodes;
-+        let drawn = &self.core.drawn;
-+        let scrolls = &self.core.scrolls;
-+        self.core.requests.step(requests::EndClamps { shown: |k: &Keep| {
-+            let Some(i) = nodes.iter().position(|n| n.path == k.path) else { return requests::Shown::Unmounted };
-+            let Some(s) = vertical_viewport(nodes, i) else { return requests::Shown::Loose };
-+            if !scrolls.get(&nodes[s].id).is_some_and(|st| st.pinned()) { return requests::Shown::Free; }
-+            requests::Shown::Pinned(drawn[i][1] - drawn[s][1])
-         } });
-         moved
-     }
-+}
- 
-+impl RuntimeCore {
-     /// A user or explicit scroll ends the holds and reveals that would pull the view back.
-     pub(super) fn drop_scroll_holds(&mut self) {
-         self.requests.step(requests::Event::Cancel);
---- a/crates/rune/src/runtime/scroll/touch.rs
-+++ b/crates/rune/src/runtime/scroll/touch.rs
-@@ -193,6 +193,9 @@
-         self.step_touch(TouchEvent::Up { id, velocity });
-     }
- 
-+}
-+
-+impl RuntimeCore {
-     /// Own the touched viewport's panned axis through momentum and its edge return. Other
-     /// viewports use the native wheel path, including native clamping and stick-to-bottom.
-     pub(super) fn step_touch_scroll(&mut self, id: NodeId, overflow: f64, dt: f32, horizontal: bool) -> Option<bool> {
---- a/crates/rune/src/runtime/scroll/watch.rs
-+++ b/crates/rune/src/runtime/scroll/watch.rs
-@@ -20,7 +20,7 @@
-     SCROLL_WATCH_STATE.get()
- }
+         if rebind && let Some((h, f)) = self.selection_holder_end().and_then(|h| Some((h, self.focus_holder_end(h)?))) {
+diff --git a/crates/rune/src/runtime/virtual/window.rs b/crates/rune/src/runtime/virtual/window.rs
+--- a/crates/rune/src/runtime/virtual/window.rs
++++ b/crates/rune/src/runtime/virtual/window.rs
+@@ -3,7 +3,7 @@
+ use super::*;
+ use super::virtual_fill::{FillEffect, FillEvent};
  
 -impl<S: 'static> Runtime<S> {
 +impl RuntimeCore {
-     /// Calls each viewport's `on_scroll_offset` whose offset or extent moved, that is new, or
-     /// whose handler is; true when it called any.
-     pub(super) fn tell_scroll_offsets(&mut self, instant: bool) -> bool {
---- a/crates/rune/src/runtime/scroll/x.rs
-+++ b/crates/rune/src/runtime/scroll/x.rs
-@@ -436,8 +436,9 @@
-         st.x.v = 0.0;
-         st.x.glide = None;
-         st.moved();
-+        let moved = st.x.offset != before;
-         log_event!(self, "wheel-x {dx:.1}");
--        if st.x.offset != before { self.scroll_cancels_press(id); }
-+        if moved { self.scroll_cancels_press(id); }
+     pub(super) fn virtual_window_changed(&self) -> bool {
+         self.virtuals.iter().any(|(path, v)| self.wants_window(path, v))
      }
- 
-     /// Releases a scroll with velocity (vx, vy) in points per second (positive moves content
-@@ -458,7 +459,9 @@
-             if vx != 0.0 { self.scroll_cancels_press(id); }
-         }
-     }
-+}
- 
-+impl RuntimeCore {
-     /// How far horizontal viewport `i`'s content reaches past its end edge (its right, or its
-     /// left right to left), negative while it fits.
-     fn scroll_overflow_x(&self, i: usize) -> f64 {
-@@ -493,7 +496,9 @@
-         st.x.offset = st.x.offset.clamp(0.0, st.x.max);
-         moving
-     }
-+}
- 
-+impl<S: 'static> Runtime<S> {
-     /// `Tx::scroll_into_view` on x: scrolls the nearest horizontal viewport around row `key`
-     /// just far enough to show it, leaving its `El::scroll_margin`.
-     pub(super) fn reveal_row_x(&mut self, scope: Option<&str>, key: &str) {
+diff --git a/crates/rune/src/runtime/selection/caret.rs b/crates/rune/src/runtime/selection/caret.rs
 --- a/crates/rune/src/runtime/selection/caret.rs
 +++ b/crates/rune/src/runtime/selection/caret.rs
 @@ -70,8 +70,8 @@
@@ -1925,6 +2309,7 @@
              if horizontal {
                  st.x.offset = (st.x.offset + st.x.toward(-delta)).clamp(0.0, st.x.max);
                  st.x.v = 0.0;
+diff --git a/crates/rune/src/runtime/selection/click.rs b/crates/rune/src/runtime/selection/click.rs
 --- a/crates/rune/src/runtime/selection/click.rs
 +++ b/crates/rune/src/runtime/selection/click.rs
 @@ -155,7 +155,7 @@
@@ -1969,6 +2354,7 @@
                  let before = (e.anchor, e.focus);
                  e.set_selection(anchor, focus);
                  if (e.anchor, e.focus) == before {
+diff --git a/crates/rune/src/runtime/selection/edge_scroll.rs b/crates/rune/src/runtime/selection/edge_scroll.rs
 --- a/crates/rune/src/runtime/selection/edge_scroll.rs
 +++ b/crates/rune/src/runtime/selection/edge_scroll.rs
 @@ -221,7 +221,7 @@
@@ -1980,6 +2366,7 @@
          self.carry_edge_scroll(effects);
      }
  
+diff --git a/crates/rune/src/runtime/selection/links.rs b/crates/rune/src/runtime/selection/links.rs
 --- a/crates/rune/src/runtime/selection/links.rs
 +++ b/crates/rune/src/runtime/selection/links.rs
 @@ -123,7 +123,7 @@
@@ -2031,6 +2418,7 @@
      /// Reports each link as its own element after its text, which hands it its focus.
      pub(super) fn link_elements(&self, elements: &mut Vec<ElementInfo>) {
          for i in 0..self.nodes.len() {
+diff --git a/crates/rune/src/runtime/selection/selectable.rs b/crates/rune/src/runtime/selection/selectable.rs
 --- a/crates/rune/src/runtime/selection/selectable.rs
 +++ b/crates/rune/src/runtime/selection/selectable.rs
 @@ -221,12 +221,14 @@
@@ -2090,289 +2478,19 @@
          self.carry_select(effects);
      }
  
---- a/crates/rune/src/runtime/text_fill.rs
-+++ b/crates/rune/src/runtime/text_fill.rs
-@@ -5,7 +5,7 @@
- /// How long a frame shapes waiting paragraphs.
- const BUDGET: std::time::Duration = std::time::Duration::from_micros(1_500);
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Shapes waiting paragraphs of each field for up to [`BUDGET`], the rows it drew last
-     /// first. True while some still wait, so another frame comes.
-     pub(super) fn fill_text(&mut self) -> bool {
---- a/crates/rune/src/runtime/virtual/row_reorder.rs
-+++ b/crates/rune/src/runtime/virtual/row_reorder.rs
-@@ -48,7 +48,7 @@
+diff --git a/crates/rune/src/frame/clock.rs b/crates/rune/src/frame/clock.rs
+--- a/crates/rune/src/frame/clock.rs
++++ b/crates/rune/src/frame/clock.rs
+@@ -167,7 +167,7 @@
+     /// rather than by how late this one was. Motion already running keeps real time.
+     pub(crate) fn presented<S: 'static>(&mut self, rt: &mut Runtime<S>, done: Instant) {
+         if let Effects::One(Effect::Delay(late, starts)) = self.step(Event::Present(done)) {
+-            rt.scene.store_mut().delay(starts, late * f64::from(rt.time_scale));
++            rt.core.scene.store_mut().delay(starts, late * f64::from(rt.core.time_scale));
+         }
      }
  }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// How far node `i`, a growth row, jumped because its stack's rows changed order this commit.
-     pub(super) fn reorder_jump(&self, nodes: &[Node], i: usize) -> f32 {
-         nodes[i].parent.and_then(|p| self.stacks.get(&nodes[p].id)).map_or(0.0, |s| s.reorder.jump(nodes[i].id))
---- a/crates/rune/src/runtime/virtual/selection.rs
-+++ b/crates/rune/src/runtime/virtual/selection.rs
-@@ -590,11 +590,11 @@
-                 let old_ancs: Vec<&str> = std::iter::successors(Some(old_path.as_str()), |p| p.rsplit_once('/').map(|(a, _)| a)).collect();
-                 let new_ancs: Vec<usize> = std::iter::successors(Some(i), |&p| self.nodes[p].parent).collect();
-                 for (&old_anc, &new_anc) in old_ancs.iter().zip(&new_ancs) {
--                    if let Some(v) = self.sel_heard.by_path.remove(old_anc) {
--                        self.sel_heard.by_path.insert(self.nodes[new_anc].path.clone(), v);
-+                    if let Some(v) = self.core.sel_heard.by_path.remove(old_anc) {
-+                        self.core.sel_heard.by_path.insert(self.core.nodes[new_anc].path.clone(), v);
-                     }
-                 }
--                if let Some(sel) = self.selectable.phase.selection_mut() { sel.path = self.nodes[i].path.clone(); }
-+                if let Some(sel) = self.core.selectable.phase.selection_mut() { sel.path = self.core.nodes[i].path.clone(); }
-                 rebind = true;
-             }
-         }
-@@ -604,7 +604,7 @@
-             && let Some(far) = sel.far.as_ref().filter(|f| f.end.is_none())
-             && let Some(j) = self.rebound(&far.path, &far.content, sel.focus)
-         {
--            if let Some(far) = self.selectable.phase.selection_mut().and_then(|s| s.far.as_mut()) { far.path = self.nodes[j].path.clone(); }
-+            if let Some(far) = self.core.selectable.phase.selection_mut().and_then(|s| s.far.as_mut()) { far.path = self.core.nodes[j].path.clone(); }
-             rebind = true;
-         }
-         if rebind && let Some((h, f)) = self.selection_holder_end().and_then(|h| Some((h, self.focus_holder_end(h)?))) {
---- a/crates/rune/src/runtime/virtual/window.rs
-+++ b/crates/rune/src/runtime/virtual/window.rs
-@@ -3,7 +3,7 @@
- use super::*;
- use super::virtual_fill::{FillEffect, FillEvent};
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     pub(super) fn virtual_window_changed(&self) -> bool {
-         self.virtuals.iter().any(|(path, v)| self.wants_window(path, v))
-     }
---- a/crates/rune/src/runtime/web/page.rs
-+++ b/crates/rune/src/runtime/web/page.rs
-@@ -112,7 +112,7 @@
-     pub(crate) fn set_page_scroll_x(&mut self, path: &str, x: f32) -> bool {
-         if self.page.is_none() || !x.is_finite() { return false; }
-         let Some(i) = self.live(path) else { return false };
--        let Some(st) = self.scrolls.get_mut(&self.nodes[i].id) else { return false };
-+        let Some(st) = self.core.scrolls.get_mut(&self.core.nodes[i].id) else { return false };
-         let offset = f64::from(x.max(0.0)).min(st.x.max.max(0.0));
-         if (st.x.offset - offset).abs() < 0.01 { return false; }
-         st.x.offset = offset;
-@@ -120,7 +120,9 @@
-         st.x.glide = None;
-         true
-     }
-+}
- 
-+impl RuntimeCore {
-     /// What the root hands its subtree in the paint pass: the band's offset as a rigid scroll.
-     pub(super) fn root_inh(&self) -> Inh {
-         let mut inh = Inh::default();
---- a/crates/rune/src/runtime/window_requests.rs
-+++ b/crates/rune/src/runtime/window_requests.rs
-@@ -116,7 +116,7 @@
-     }
- }
- 
--impl<S: 'static> Runtime<S> {
-+impl RuntimeCore {
-     /// Asks the window for the content's new height, on this commit's spring. The first
-     /// commit, a viewport change and `Tx::instant` jump.
-     pub(super) fn fit_window(&mut self, height: f32, tx: &Tx, first: bool) {
-@@ -131,7 +131,9 @@
-         };
-         self.window_frame = Some(self.window_frame.unwrap_or_default().merge(request));
-     }
-+}
- 
-+impl<S: 'static> Runtime<S> {
-     /// The root's natural height at the current width, in window points (the view's times its
-     /// zoom), measured without committing, so a window that fits its content can open at that
-     /// height.
-@@ -145,7 +147,7 @@
-     /// Someone resized a window that fits its content (not a page's band) to `height`: it
-     /// goes back to the content's height.
-     pub(super) fn fit_resized(&mut self, height: f32) -> bool {
--        self.fit_height && self.page.is_none() && self.window_resting && self.fit.resized(height, self.viewport.1)
-+        self.core.fit_height && self.core.page.is_none() && self.core.window_resting && self.core.fit.resized(height, self.core.viewport.1)
-     }
- 
-     /// Whether this frame holds its motion for the window (see [`FitHold`]).
---- a/crates/rune/src/runtime.rs
-+++ b/crates/rune/src/runtime.rs
-@@ -432,9 +432,8 @@
- pub struct Runtime<S: 'static> {
-     pub state: S,
-     pub(crate) on_focus: Option<fn(&mut S, bool, &mut Tx)>,
--    /// `App::on_modifiers`, and the modifiers it last heard.
-+    /// `App::on_modifiers`.
-     pub(crate) on_mods: Option<fn(&mut S, crate::Mods, &mut Tx)>,
--    mods_heard: crate::Mods,
-     /// `App::on_visibility`.
-     pub(crate) on_visibility: Option<fn(&mut S, bool, &mut Tx)>,
-     /// `App::on_ime` and the composition it has open.
-@@ -442,6 +441,34 @@
-     view: fn(&S, &mut Cx<S>) -> El,
-     /// `App::playground`, when this run shows it.
-     pub(crate) playground: Option<Box<crate::playground::Live<S>>>,
-+    /// Called at the start of every frame with the clock; return true when state changed (new data).
-+    pub poll: Option<fn(&mut S, f64, &mut Tx) -> bool>,
-+    /// Called for keys unhandled by the focused control; return true to consume it.
-+    pub on_key: Option<fn(&mut S, &KeyEvent, &mut Tx) -> bool>,
-+    /// Non-generic runtime state and hot passes, compiled once inside crate `rune`.
-+    pub(crate) core: RuntimeCore,
-+}
-+
-+impl<S: 'static> std::ops::Deref for Runtime<S> {
-+    type Target = RuntimeCore;
-+    #[inline(always)]
-+    fn deref(&self) -> &RuntimeCore {
-+        &self.core
-+    }
-+}
-+
-+impl<S: 'static> std::ops::DerefMut for Runtime<S> {
-+    #[inline(always)]
-+    fn deref_mut(&mut self) -> &mut RuntimeCore {
-+        &mut self.core
-+    }
-+}
-+
-+/// Non-generic core of [`Runtime`]: holds the retained tree, layout engine, motion scene, paint
-+/// instances, scroll/focus/selection state, and text/image atlases so hot runtime passes compile
-+/// once in `rune` at full optimization rather than monomorphizing into every downstream app crate.
-+pub struct RuntimeCore {
-+    mods_heard: crate::Mods,
-     #[cfg(feature = "hot")]
-     pub(crate) hot: Option<crate::hot::Session>,
-     pub text: TextSystem,
-@@ -477,8 +504,6 @@
-     /// The last view's `Cx::foreground` and `Cx::focus_ring`, for rows built after it and the
-     /// rings painted until the next.
-     defaults: cx::ViewDefaults,
--    /// Called at the start of every frame with the clock; return true when state changed (new data).
--    pub poll: Option<fn(&mut S, f64, &mut Tx) -> bool>,
-     /// Seconds since the first frame, unscaled (virtual when headless).
-     pub clock: f64,
-     wake_deadlines: Vec<f64>,
-@@ -489,9 +514,9 @@
-     pub wall_start: Option<crate::time::Instant>,
-     #[cfg(test)]
-     pub(crate) test_clock: Option<crate::Clock>,
--    /// Called for keys unhandled by the focused control; return true to consume it.
--    pub on_key: Option<fn(&mut S, &KeyEvent, &mut Tx) -> bool>,
-     pub(crate) nodes: Vec<Node>,
-+    /// Cached index of the app's root node (updated by `find_app_root` on commit).
-+    app_root_index: usize,
-     /// The last commit's node buffer, emptied, for the next flatten to fill: an app of a few
-     /// thousand elements otherwise maps and faults in megabytes every commit.
-     spare_nodes: Vec<Node>,
-@@ -912,14 +937,29 @@
-     }
- 
-     pub fn with_text(state: S, view: fn(&S, &mut Cx<S>) -> El, viewport: (f32, f32), env: Env, text: TextSystem) -> Self {
--        let mut scene = Scene::new();
--        scene.set_pixel_scale(env.scale);
--        crate::recorder::headless_reset();
--        crate::video::headless_reset();
-         Runtime {
-             state,
-+            on_focus: None,
-+            on_mods: None,
-+            on_visibility: None,
-+            app_ime: Default::default(),
-             view,
-             playground: None,
-+            poll: None,
-+            on_key: None,
-+            core: RuntimeCore::with_text(viewport, env, text),
-+        }
-+    }
-+}
-+
-+impl RuntimeCore {
-+    fn with_text(viewport: (f32, f32), env: Env, text: TextSystem) -> Self {
-+        let mut scene = Scene::new();
-+        scene.set_pixel_scale(env.scale);
-+        crate::recorder::headless_reset();
-+        crate::video::headless_reset();
-+        RuntimeCore {
-+            mods_heard: Default::default(),
-             #[cfg(feature = "hot")]
-             hot: None,
-             text,
-@@ -943,7 +983,6 @@
-             scroll_bars: Default::default(),
-             time_scale: 1.0,
-             defaults: Default::default(),
--            poll: None,
-             clock: 0.0,
-             wake_deadlines: Vec::new(),
-             timer_wake: Default::default(),
-@@ -952,8 +991,8 @@
-             wall_start: None,
-             #[cfg(test)]
-             test_clock: None,
--            on_key: None,
-             nodes: Vec::new(),
-+            app_root_index: 0,
-             spare_nodes: Vec::new(),
-             apply_scratch: Default::default(),
-             layout: LayoutEngine::new(),
-@@ -1162,11 +1201,6 @@
-             window_focused: None,
-             spell_watch: None,
-             keys_lost: false,
--            on_focus: None,
--            on_mods: None,
--            mods_heard: Default::default(),
--            on_visibility: None,
--            app_ime: Default::default(),
-             live_subscriptions: Vec::new(),
-             live_only_skips: 0,
-             last_commit_clock: f64::NEG_INFINITY,
---- a/crates/rune/src/tooling/headless.rs
-+++ b/crates/rune/src/tooling/headless.rs
-@@ -366,13 +366,13 @@
-             c.render(&mut f);
-             animating |= c.animating();
-         } else {
--            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.text.atlas, &rt.instances, (wp, hp));
-+            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut rt.core.text.atlas, &rt.core.instances, (wp, hp));
-             renderer.draw(&mut enc, view, rt.clear_color());
-         }
-         if let Some((ov, ui)) = overlay.as_mut() {
-             let ort = ov.frame(real_t, step, rt.backdrop_dark().unwrap_or(dark));
-             if !ort.instances.is_empty() {
--                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.text.atlas, &ort.instances, (wp, hp));
-+                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.core.text.atlas, &ort.core.instances, (wp, hp));
-                 ui.draw_over(&mut enc, view);
-             }
-         }
---- a/crates/rune/src/tooling/virtual_desktop/window.rs
-+++ b/crates/rune/src/tooling/virtual_desktop/window.rs
-@@ -393,7 +393,7 @@
-             };
-             c.render(&mut f);
-         } else {
--            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut self.rt.text.atlas, &self.rt.instances, px);
-+            renderer.prepare_ui(&gpu.device, &gpu.queue, &mut self.rt.core.text.atlas, &self.rt.core.instances, px);
-             renderer.draw(&mut enc, view, self.rt.clear_color());
-         }
-         renderer.submit(&gpu.queue, enc);
---- a/crates/rune/src/tooling/virtual_desktop.rs
-+++ b/crates/rune/src/tooling/virtual_desktop.rs
-@@ -514,7 +514,7 @@
-             let app_dark = key.and_then(|i| desk.members[i].backdrop_dark()).unwrap_or(dark);
-             let ort = ov.frame(real_t, step, app_dark);
-             if !ort.instances.is_empty() {
--                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.text.atlas, &ort.instances, (wp, hp));
-+                ui.prepare_ui(&gpu.device, &gpu.queue, &mut ort.core.text.atlas, &ort.core.instances, (wp, hp));
-                 ui.draw_over(&mut enc, &target.view);
-             }
-         }
+diff --git a/crates/rune/src/window/cpu_frame.rs b/crates/rune/src/window/cpu_frame.rs
 --- a/crates/rune/src/window/cpu_frame.rs
 +++ b/crates/rune/src/window/cpu_frame.rs
 @@ -657,7 +657,7 @@
@@ -2384,6 +2502,7 @@
              renderer.draw(&mut enc, &view, rt.clear_color());
          }
          // A copy of the frame, for the drift count once it's the one the window commits to: only
+diff --git a/crates/rune/src/window/draw.rs b/crates/rune/src/window/draw.rs
 --- a/crates/rune/src/window/draw.rs
 +++ b/crates/rune/src/window/draw.rs
 @@ -402,7 +402,7 @@
@@ -2395,3 +2514,26 @@
              renderer.draw(&mut enc, target, rt.clear_color());
          }
          // Every frame, so a frame drawn whole leaves the renderer's kept frame behind.
+diff --git a/crates/rune/src/overlay/frame.rs b/crates/rune/src/overlay/frame.rs
+--- a/crates/rune/src/overlay/frame.rs
++++ b/crates/rune/src/overlay/frame.rs
+@@ -161,8 +161,8 @@
+     let elapsed = clock.frame_step(frame_time, compositor.as_ref().is_some_and(|c| c.animating())).total();
+     rt.frame_target = Some(frame_time);
+     rt.clock = rt.wall_start.map_or(rt.clock + elapsed, |t0| t0.elapsed().as_secs_f64());
+-    rt.t += elapsed * rt.time_scale as f64;
+-    rt.scene.set_time(rt.t);
++    rt.core.t += elapsed * rt.core.time_scale as f64;
++    rt.core.scene.set_time(rt.core.t);
+     (false, elapsed)
+ }
+ 
+@@ -185,7 +185,7 @@
+         c.render(f);
+         c.animating()
+     } else {
+-        f.ui.prepare_ui(f.device, f.queue, &mut f.rt.text.atlas, &f.rt.instances, f.size);
++        f.ui.prepare_ui(f.device, f.queue, &mut f.rt.core.text.atlas, &f.rt.core.instances, f.size);
+         f.ui.draw(f.encoder, f.target, [0.0; 4]);
+         false
+     }

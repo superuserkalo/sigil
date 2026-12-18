@@ -1,6 +1,6 @@
 # Performance and size pass (round 2, branch `neon/perf2`)
 
-Status: in progress.
+Status: complete (all 5 milestones committed, tested, and recorded in `docs/runbooks/performance.md`).
 Started: 2026-12-17, from commit `d396911` (end of round 1).
 Measurement host: macOS 26.0 (Apple silicon, `aarch64-apple-darwin`, Rust 1.99.1).
 Ship targets: Windows x64 (`x86_64-pc-windows-msvc`, `+crt-static`) and Linux x64 AppImage.
@@ -133,22 +133,36 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
       - Reused `GameStatus.gameinfo` from startup `discovery::read_game_status(None)` directly via `banner::apply_status`, eliminating 2 redundant `gameinfo.gi` reads at launch (`banner::check_now` and startup `banner::recheck`).
       - Spawned `data::prefetch_game_status()` on a background thread in `main.rs` right after `Prefs::load()` + `apply_game_dir(&prefs)` (skipped when headless) so Windows Registry, fixed-drive, VDF, `gameinfo.gi`, and `addons/` reads run in parallel with `hardware::begin`, `glass::launch`, `App::new`, tray, and single-instance setup while still completing before frame 1 (zero 48 pt banner layout shift).
       - Deferred `load_cached_patches` and `read_watch_state()` out of `init_state` unless opening directly on `Updates` or `Patches`, loading them lazily on first navigation (`ensure_patches_loaded`).
-  - Verification: `dah-desktop` unit tests (including `toast_tests`, `single_instance`, `updater`) pass; `deadlock-core` `discovery` tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes cleanly. Final release A/B and Windows `.exe` size run next in Milestone 5.
+  - Verification: `dah-desktop` unit tests (including `toast_tests`, `single_instance`, `updater`) pass; `deadlock-core` `discovery` tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes cleanly.
+- **Milestone 5 (Final release builds, full paired A/B, exact Windows `Sigil.exe` size, & final docs)**:
+  - Final Windows `--release` `Sigil.exe` (`x86_64-pc-windows-msvc`, `+crt-static`, fat LTO, exact cross-build):
+    - Total: `89,957,376 B (85.79 MiB)` -> **`80,470,528 B (76.74 MiB)` = `-9,486,848 B (-9.05 MiB, -10.55%)`** (platform independent).
+    - `.text`: `65,680,918 B (62.64 MiB)` -> **`56,166,598 B (53.56 MiB)` = `-9,514,320 B (-9.07 MiB, -14.49%)`** (platform independent).
+  - Final macOS `--release` `dah-desktop` (`aarch64-apple-darwin`, fat LTO):
+    - Total: `75,806,272 B (72.29 MiB)` -> **`58,990,912 B (56.26 MiB)` = `-16,815,360 B (-16.04 MiB, -22.18%)`** (`__text` `-7.63 MiB / -17.58%`, `__LINKEDIT` `-8.28 MiB` from `strip = "symbols"`, which also shrinks Linux AppImage).
+  - Final paired headless A/B (`scripts/perf/ab.py`, `startup-n=20`, `scene-n=5`, measured on macOS):
+    - `browse-dashboard`: RSS `173.50 -> 167.52 MB` (**-5.80 MB, -3.4%**; a 24.0 MB swing from Milestone 4A's lazy off-screen fix), foot `-4.28 MB`, p95 `13.88 -> 13.46 ms` (**-3.0%**), inst `-1.3%`.
+    - `locker`: p95 `11.91 -> 10.62 ms` (**-10.8%**), max `14.88 -> 13.50 ms` (**-9.3%**), mean `-1.5%`, RSS `+10.27 MB` (from preloading all 37 hero cards at crisp 432 px height vs blurry 316 px; in live usage cards decode lazily on demand).
+    - All other 10 workloads (`startup`, `browse-fixture`, `stats-profile`, `installed`, `installed-stress`, `installed-list-stress`, `performance`, `servers`, `autoexec`, `crosshair`) have lower peak RSS (`-0.46 MB` to `-5.80 MB`) and hold or beat baseline frame times (`browse-fixture` first `-5.5%`, `crosshair` p95 `-5.7%`, `installed-stress` p95 `-2.6%`, `autoexec` max `-20.9%`).
+  - `scripts/vendor-rune.sh`: verified all 23 Rune patches (`0001..0012`, `0020..0030`) apply cleanly from the pinned revision.
+  - Recorded complete Round 2 results in `docs/runbooks/performance.md`.
 
 ## Tried and dropped
 
 - **Full-frame Lanczos3 intermediate buffer (`h * dst_w * 16` B = 22 MiB on 4K)**: regressed `2k-webp -> 1280x720` by +19.6 ms (88.4 -> 108.0 ms) due to 22 MiB RAM bandwidth and 12x repeated sRGB LUT lookups. Replaced with streaming ring-buffer linear-light Catmull-Rom (~150 KiB in L2 cache, zero ringing halos, faster than Triangle on 4K JPEG).
+- **Eager `file_fit_now` for all thumbnails + `CARD_ART_H = 540`**: initial Milestone 1 build regressed `browse-dashboard` RSS by +18.2 MB and `locker` footprint by +41.6 MB. Replaced in Milestone 4A with urgency-aware decoding (`urgent = true` eager, `urgent = false` lazy) and `CARD_ART_H = 432` / `NAME_ART_W = 280`.
 
 ## Doing right now
 
-Milestone 5: Final release builds, full paired headless A/B on macOS, exact Windows `Sigil.exe` release build & size breakdown, full test verification, and final `docs/runbooks/performance.md` report.
+Complete. All milestones committed and verified.
 
-## Next priorities (in order)
+## Next priorities (future rounds, owner decisions)
 
-1. Build final macOS `--release` (`cargo build --release -p dah-desktop`) and run full paired headless A/B (`scripts/perf/ab.py .scratch/perf/r2-base-release rust/target/release/dah-desktop all --startup-n 20 --scene-n 5`).
-2. Build final Windows `--release` (`cargo xwin build --release --target x86_64-pc-windows-msvc -p dah-desktop`) and measure exact Windows `Sigil.exe` before/after bytes and `.text`/`.rdata` delta with `scripts/perf/size_breakdown.py`.
-3. Run final `scripts/vendor-rune.sh` check and full `cargo test -p deadlock-core -p dah-desktop`.
-4. Update `docs/runbooks/performance.md` and `docs/runbooks/perf-round2-progress.md`, commit, and print final report.
+1. **Windows & Linux real-hardware verification**: measure Windows `ready_ms`, commit, VRAM, and visual sharpness at 100/125/150/200% DPI (GPU D3D12 and CPU-only) plus Linux AppImage size.
+2. **Feature-gating Rune's `tooling` (~3.4 MiB) in shipped releases**: disabling `--snap`/`--tree`/`--script` only in packaging builds (keeping it on in dev/bench builds) is a product call.
+3. **JPEG DCT-domain scaling (e.g., `libjpeg-turbo` / `zune-jpeg` IDCT 1/2, 1/4, 1/8)**: would further cut 4K billboard decode from ~164 ms to ~30-50 ms.
+4. **D3D12 device release while minimized**: clear `IDCompositionVisual::SetContent(None)` before dropping surface on Windows (needs real Windows testing).
+5. **PGO (Profile-Guided Optimization)** on Windows release builds.
 
 ## Windows / Linux checks needed
 

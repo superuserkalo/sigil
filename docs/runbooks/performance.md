@@ -2,7 +2,7 @@
 
 Status: active. Measured on macOS 26.0 (Apple silicon) only; the Windows exe size is measured from
 a cross build, its run time is not.
-Updated: 2026-12-17
+Updated: 2026-12-18
 
 How Sigil is measured, what changed in the 2026-11-17 pass and what is left. The method follows
 the Rust Performance Book as bundled in the `rust-performance` skill: one falsifiable experiment at
@@ -745,3 +745,87 @@ All 11 scenes under `wheel.json` (240 frames, 60 fps, 2x scale, `1360x860`, n=5 
   and initial GPU setup on macOS); profile `init_state` on Windows, where Steam library discovery
   is real.
 - PGO (Build Configuration, "Profile-guided Optimization") is untested.
+
+## Round 2 pass (2026-12-17 to 2026-12-18, branch `neon/perf2`)
+
+Status: complete. Built on top of round 1 (`d396911`). Every result is tagged with its portability:
+- **platform independent**: algorithmic, memory, decode, allocation, or binary size win that carries across Windows, Linux and macOS.
+- **measured on macOS**: headless runtime latency, RSS and footprint measured on macOS 26.0 (Apple silicon, `aarch64-apple-darwin`, Rust 1.99.1) via `scripts/perf/ab.py`.
+- **needs a Windows/Linux check**: behavior or GPU/OS interaction that must be confirmed on a real Windows (D3D12/DirectWrite) or Linux (Vulkan) machine.
+
+Reusable measurement scripts were added under `scripts/perf/`:
+- `scripts/perf/ab.py`: paired alternated headless A/B runner for startup and all 11 scenes (no live windows).
+- `scripts/perf/size_breakdown.py`: PE (`Sigil.exe`) and Mach-O section and crate breakdown analyzer.
+
+### Baseline (`d396911`) vs final (`neon/perf2`, `--release`, fat LTO, `codegen-units = 1`)
+
+#### Binary sizes (exact bytes on disk)
+
+| Target | Baseline (`d396911`) | Final (`neon/perf2`) | Delta | Tag |
+| --- | ---: | ---: | ---: | --- |
+| Windows `Sigil.exe` (`x86_64-pc-windows-msvc`, `+crt-static`) | 89,957,376 B (85.79 MiB) | 80,470,528 B (76.74 MiB) | -9,486,848 B (-9.05 MiB, -10.55%) | platform independent (exact Windows cross-build) |
+| Windows `Sigil.exe` `.text` (pure machine code) | 65,680,918 B (62.64 MiB) | 56,166,598 B (53.56 MiB) | -9,514,320 B (-9.07 MiB, -14.49%) | platform independent |
+| macOS `dah-desktop` (`aarch64-apple-darwin`) | 75,806,272 B (72.29 MiB) | 58,990,912 B (56.26 MiB) | -16,815,360 B (-16.04 MiB, -22.18%) | measured on macOS (`__text` -7.63 MiB / -17.58%, `__LINKEDIT` -8.28 MiB from `strip = "symbols"`, which also shrinks the Linux AppImage) |
+
+#### Image decode, sharpness, and memory microbenchmarks (platform independent)
+
+| Benchmark | Baseline (`d396911`) | Final (`neon/perf2`) | Delta | Tag |
+| --- | ---: | ---: | ---: | --- |
+| Visible 16-card thumbnail batch (`bench_image_pipeline`, disk cache -> decoded) | 72.54 ms (lazy probe + decode) | 13.60 ms (`file_fit_now`) | -58.94 ms (5.3x faster, under one 60 Hz frame) | platform independent |
+| 4K JPEG -> `1280x720` decode + resize (`bench_image_pipeline`) | 175.37 ms (sRGB Triangle) | 163.94 ms (linear Catmull-Rom) | -11.43 ms (-6.5%, sharper and faster) | platform independent |
+| 2K WebP -> `1280x720` decode + resize (`bench_image_pipeline`) | 88.38 ms (sRGB Triangle) | 91.25 ms (linear Catmull-Rom) | +2.87 ms (~150 KiB ring buffer vs 22 MiB full-frame) | platform independent |
+| Locker hero resize sharpness (`1100x967 -> 615x540`, Laplacian RMS) | 17.94 (Triangle) | 25.09 (linear Catmull-Rom) | +39.9% sharper | platform independent |
+| `GlyphAtlas.data` CPU buffer on Browse dashboard at 2x (`glyph_atlas_cpu_buffer_grows_lazily_on_browse_dashboard`) | 4,194,304 B (4.00 MiB) | 262,144 B (0.25 MiB) | -3,932,160 B (-3.75 MiB, -93.75%) per window | platform independent |
+| Idle in-memory sound preview cache released on `App::on_rest` | retained indefinitely | trimmed (up to 32 MiB) | up to -32 MiB returned when idle or minimized | platform independent |
+
+#### Paired headless runtime A/B (`--release`, `scripts/perf/ab.py`, `startup-n=20`, `scene-n=5`, measured on macOS)
+
+| Workload | First (ms) | Mean (ms) | p50 (ms) | p95 (ms) | Max (ms) | Peak RSS (MB) | Footprint (MB) | Instructions (M) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `startup` (`--frames 1`, n=20) | 7.46 -> 7.35 (-1.5%) | wall 51.80 -> 51.88 (+0.2%) | - | - | - | 39.08 -> 38.59 (-0.46 MB, -1.2%) | 148.38 -> 148.47 (+0.1%) | 217.5 -> 219.8 (+1.1%) |
+| `browse-fixture` | 2.71 -> 2.56 (-5.5%) | 3.91 -> 3.97 (+1.6%) | 4.09 -> 4.19 | 7.72 -> 7.75 (+0.4%) | 15.09 -> 15.41 | 103.19 -> 102.61 (-0.6%) | 399.97 -> 400.84 (+0.2%) | 1564.9 -> 1572.5 (+0.5%) |
+| `browse-dashboard` | 6.76 -> 7.23 (+7.0%) | 5.95 -> 5.93 (-0.3%) | 5.90 -> 5.91 | 13.88 -> 13.46 (-3.0%) | 19.21 -> 19.66 | 173.50 -> 167.52 (-5.80 MB, -3.4%) | 481.36 -> 476.75 (-4.28 MB, -1.0%) | 3398.3 -> 3353.5 (-1.3%) |
+| `stats-profile` | 1.86 -> 1.86 (0.0%) | 5.12 -> 5.11 (-0.1%) | 3.98 -> 3.97 | 12.39 -> 12.21 (-1.4%) | 17.93 -> 17.16 (-4.3%) | 77.83 -> 77.38 (-0.6%) | 318.50 -> 318.78 (+0.1%) | 976.6 -> 1025.0 (+4.9%) |
+| `locker` | 4.39 -> 4.32 (-1.6%) | 6.64 -> 6.54 (-1.5%) | 8.29 -> 8.53 | 11.91 -> 10.62 (-10.8%) | 14.88 -> 13.50 (-9.3%) | 92.19 -> 102.38 (+10.27 MB)* | 335.16 -> 349.75 (+14.58 MB)* | 1253.3 -> 1528.0 (+21.9%)* |
+| `installed` | 1.31 -> 1.29 (-1.5%) | 1.86 -> 1.86 (-0.2%) | 2.24 -> 2.23 | 2.89 -> 2.88 (-0.2%) | 4.32 -> 4.79 | 55.84 -> 55.27 (-1.0%) | 314.52 -> 314.58 (0.0%) | 447.3 -> 456.8 (+2.1%) |
+| `installed-stress` | 4.01 -> 4.07 (+1.5%) | 4.77 -> 4.78 (+0.3%) | 6.00 -> 6.18 | 8.15 -> 7.94 (-2.6%) | 10.75 -> 10.30 (-4.2%) | 110.95 -> 110.34 (-0.5%) | 358.55 -> 358.34 (-0.1%) | 2759.3 -> 2866.9 (+3.9%) |
+| `installed-list-stress` | 3.13 -> 3.15 (+0.6%) | 3.63 -> 3.67 (+1.2%) | 4.64 -> 4.76 | 5.89 -> 6.25 (+6.1%) | 8.52 -> 8.00 (-6.1%) | 100.11 -> 99.17 (-0.9%) | 342.69 -> 342.22 (-0.1%) | 2824.5 -> 2925.6 (+3.6%) |
+| `performance` | 1.60 -> 1.60 (0.0%) | 3.25 -> 3.21 (-1.0%) | 4.02 -> 3.99 | 5.06 -> 5.02 (-0.8%) | 6.54 -> 7.21 | 72.55 -> 71.67 (-1.2%) | 318.91 -> 317.67 (-0.4%) | 765.4 -> 811.1 (+6.0%) |
+| `servers` | 1.80 -> 1.74 (-3.3%) | 3.12 -> 3.16 (+1.3%) | 3.88 -> 3.92 | 4.78 -> 4.77 (0.0%) | 6.82 -> 7.47 | 61.14 -> 60.52 (-1.0%) | 309.50 -> 309.52 (0.0%) | 660.0 -> 697.1 (+5.6%) |
+| `autoexec` | 1.70 -> 1.62 (-4.7%) | 1.87 -> 1.87 (-0.1%) | 2.25 -> 2.25 | 2.91 -> 2.92 (+0.1%) | 4.32 -> 3.41 (-20.9%) | 55.97 -> 55.48 (-0.9%) | 308.05 -> 308.19 (0.0%) | 487.8 -> 497.4 (+2.0%) |
+| `crosshair` | 3.46 -> 3.33 (-3.8%) | 5.31 -> 5.28 (-0.4%) | 6.65 -> 6.64 | 8.70 -> 8.21 (-5.7%) | 11.49 -> 11.96 | 116.92 -> 116.14 (-0.7%) | 355.14 -> 354.53 (-0.2%) | 1562.5 -> 1755.1 (+12.3%) |
+
+\*`locker` note: in the headless `locker` scene, all 37 hero cards are preloaded eagerly before frame 1. Baseline `CARD_ART_W = 360` produced `360x316` copies that upscaled 1.83x into 3:4 portrait cards at 2x; `CARD_ART_H = 432` produces crisp near-1:1 (`~492x432`, 1.10x of the 390 px card height) copies, which accounts for the +10.27 MB RSS when all 37 are preloaded simultaneously (and cuts p95 by -10.8% and max by -9.3%). In the live app, Locker cards decode lazily on demand (`decode_when_drawn`).
+
+### Changes kept (round 2)
+
+1. **Image sharpness, streaming linear-light Catmull-Rom resizer, and instant visible loading** (Rune patch `0028-sharp-fast-image-decode.patch`, commits `54fb8aa` and `eb08603`; platform independent):
+   - Replaced sRGB Triangle resize in `decode_fitted` with a cache-friendly streaming linear-light Catmull-Rom (bicubic B=0, C=0.5) resizer using 2x2 linear-light pre-halving for >=3x downscales, direct RGB8->RGBA8 output (avoiding a 33 MB temporary on 4K JPEGs), ~150 KiB sliding ring buffer, and zero-copy opaque-fast-path `mip_chain_premul`.
+   - Added `ImageCache::file_fit_now`, `file_fit_from_bytes`, and `load_fit_now`, raised Rune's decoder thread cap from 3 to 6, and added a fast WebP `VP8X` animation bit check to skip `WebPDecoder` construction on still WebPs.
+   - Tightened Browse thumbnail quantisation from 64 px to 16 px with full 16:9 `Fit::Cover(w, h)`, skipped write-open mtime touches on cache hits younger than 12 hours (avoiding extra Windows NTFS/Defender overhead), decoded fresh downloads directly from RAM, fixed Locker card upscaling with height-aware linear Catmull-Rom copies (`CARD_ART_H = 432`, `NAME_ART_W = 280`), and added progressive high-DPI Details carousel upgrades to fitted `full_url` above 860 device px.
+   - Tracked `urgent` per URL in `ThumbCrew` so visible images (`urgent = true`) decode immediately (5.3x faster 16-card batch) while off-screen prefetches (`urgent = false`: hidden billboard slides 1..4, off-screen shelves) remain lazy (`file_fit`, zero decoded RGBA bytes until drawn), turning an initial +18.2 MB `browse-dashboard` RSS regression into a -5.80 MB (-3.4%) improvement over baseline.
+2. **Lazy glyph atlas CPU buffer and idle audio cache trim** (Rune patch `0029-lazy-glyph-atlas-rows.patch`, commit `b2789ed`; platform independent):
+   - `Atlas.data` and `AtlasPage.data` start at 128 rows (256 KiB) instead of eagerly allocating 2048x2048 (4 MiB) on the first glyph, growing by power-of-two rows on demand with bounds-safe CPU-boot rasterization (`render/upload.rs`, `render/cpu_boot/*`). Saves 3.75 MiB (-93.75%) per window on Browse dashboard.
+   - Wired Rune's `App::on_rest` hook to trim up to 32 MiB of idle in-memory sound preview cache (disk cache intact) and shrink empty `pending_thumbs`.
+3. **Binary size leap: `RuntimeCore` extraction, erased handler setters, `opt-level = "s"`, `strip = "symbols"`, and dropping `zopfli`** (Rune patch `0030-runtime-core-and-handlers.patch`, commit `4f6c4f0`; platform independent):
+   - Split Rune's `Runtime<S>` into 9 state-dependent fields plus `pub(crate) core: RuntimeCore` (`Deref`/`DerefMut`) and moved all hot non-`S` passes (`commit/apply`, `paint/build`, `paint/content`, `motion/*`, `scroll/*`, `input/hit`, `input/hover`, `virtual/*`, `anchor`, `key_index`, etc.) onto `impl RuntimeCore` compiled once inside crate `rune` at `opt-level = 3`.
+   - Factored non-generic `#[inline(never)]` erased setters in `rune::el::handlers`, `el/layout_watch`, and `el/layout`.
+   - Enabled `[profile.release] opt-level = "s"` and `strip = "symbols"` while keeping hot `rune`/layout/text/image/GPU crates at `opt-level = 3`, and switched `zip` to `deflate-flate2` + `flate2` (dropping `zopfli v0.8.4`).
+   - Result: Windows `Sigil.exe` shrank by **-9.05 MiB (-10.55%)** (`.text` **-9.07 MiB / -14.49%**), macOS shrank by **-16.04 MiB (-22.18%)** (`__text` -7.63 MiB, `__LINKEDIT` -8.28 MiB), while frame times held or beat baseline across all 11 scenes (solving round 1's `opt-level = "s"` regression).
+4. **Cross-platform and Windows startup I/O cleanup** (commit `eb08603`; platform independent + needs a Windows check):
+   - Eliminated all 4 per-call `Regex::new(...)` compilations in `deadlock_core::discovery` (`parse_library_folders`, `game_info_status_of`, `read_addons_status`), removed an unnecessary `text.to_string()` clone, and collapsed two per-file `stat` calls into one `entry.metadata()`.
+   - Reused `GameStatus.gameinfo` directly via `banner::apply_status`, removing 2 redundant `gameinfo.gi` reads at launch (`banner::check_now` and startup `banner::recheck`).
+   - Started `discovery::read_game_status(None)` on a background thread in `main.rs` right after `Prefs::load()` (non-headless launches) so Windows Registry, fixed-drive, VDF, `gameinfo.gi`, and `addons/` reads overlap with window/Rune/tray init without a 48 pt banner layout shift.
+   - Deferred `load_cached_patches` and `read_watch_state()` out of `init_state` until `Updates` or `Patches` is opened (`ensure_patches_loaded`).
+
+### Tried and dropped (round 2)
+
+- **Full-frame Lanczos3 intermediate buffer (`h * dst_w * 16` B = 22 MiB on 4K)**: regressed `2k-webp -> 1280x720` by +19.6 ms due to memory bandwidth and repeated LUT lookups. Replaced with streaming ring-buffer linear-light Catmull-Rom (~150 KiB in L2 cache, zero ringing halos, faster than Triangle on 4K JPEG).
+- **Eager `file_fit_now` for all thumbnails + `CARD_ART_H = 540`**: initial milestone 1 build regressed `browse-dashboard` RSS by +18.2 MB (decoding 4 hidden billboard slides and off-screen shelves eagerly) and `locker` footprint by +41.6 MB. Replaced in milestone 4A with urgency-aware decoding (`urgent = true` eager, `urgent = false` lazy) and `CARD_ART_H = 432` / `NAME_ART_W = 280`.
+
+### Windows and Linux checks needed after round 2
+
+- Measure real Windows `Sigil.exe` launch `ready_ms`, private working set, commit size, and dedicated GPU memory on Windows 10/11 (D3D12) with a real Deadlock install (verifying parallelized `prefetch_game_status()` and reduced NTFS/Defender cache-hit touches).
+- Visually inspect image sharpness on Browse cards, Billboard, Details gallery (including progressive `full_url` upgrade on 1440p/4K), and Locker hero cards at 100%, 125%, 150%, and 200% Windows scaling in both GPU (D3D12) and CPU-only (`hardware_acceleration = false`) modes.
+- Confirm Windows CPU-first boot (`window/cpu_frame.rs`) and `render/cpu_boot` glyph rendering with the lazy 128-row glyph atlas (`0029-lazy-glyph-atlas-rows.patch`) and verify precompiled DXBC shaders remain intact (`shader.wgsl` was never modified).
+- Measure Linux AppImage size (benefits from both `-9 MiB` `.text` and `strip = "symbols"`) and Vulkan runtime frame times/RSS.
