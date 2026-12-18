@@ -44,6 +44,7 @@ pub struct State {
     pub vpk_filter: Option<String>,
     pub index_selected: Option<usize>,
     pub patches: Vec<PatchNote>,
+    pub patches_loaded: bool,
     pub selected_patch: usize,
     pub impact: Option<ImpactReport>,
     pub release: ReleaseState,
@@ -169,6 +170,7 @@ impl Default for State {
             vpk_filter: None,
             index_selected: None,
             patches: Vec::new(),
+            patches_loaded: false,
             selected_patch: 0,
             impact: None,
             release: ReleaseState::default(),
@@ -403,9 +405,13 @@ impl State {
                 }
             }
             Screen::Updates => {
+                crate::data::ensure_patches_loaded(self);
                 if self.release.review.is_none() && !self.review_job.is_running() {
                     crate::data::start_review_scan(self);
                 }
+            }
+            Screen::Patches => {
+                crate::data::ensure_patches_loaded(self);
             }
             Screen::Profiles => {
                 if !self.autoexec.loaded {
@@ -2368,7 +2374,9 @@ pub fn setup(s: &mut State, waker: Waker) {
     screens::settings::on_startup(s);
     crate::shell::on_startup(s);
     screens::performance::benchmark::on_startup(s);
-    crate::banner::recheck(s);
+    if s.gameinfo.state == crate::banner::Gameinfo::Unknown {
+        crate::banner::recheck(s);
+    }
 }
 
 /// A headless scene fetches thumbnails before `setup` because there is no

@@ -29,10 +29,40 @@ use crate::model::{
 /// startup does not read and parse `settings.json` twice.
 static STARTUP_PREFS: std::sync::Mutex<Option<crate::prefs::Prefs>> = std::sync::Mutex::new(None);
 
+/// Game discovery started on a background thread in `main` right after prefs load, so Windows
+/// registry, drive and `gameinfo.gi` reads overlap with window/Rune/tray setup and still finish
+/// before the first frame (no 48 pt banner layout shift).
+static STARTUP_GAME_STATUS: std::sync::Mutex<
+    Option<std::thread::JoinHandle<deadlock_core::Result<discovery::GameStatus>>>,
+> = std::sync::Mutex::new(None);
+
 pub fn stash_startup_prefs(prefs: crate::prefs::Prefs) {
     if let Ok(mut slot) = STARTUP_PREFS.lock() {
         *slot = Some(prefs);
     }
+}
+
+pub fn prefetch_game_status() {
+    if let Ok(handle) = std::thread::Builder::new()
+        .name("sigil-discover".into())
+        .spawn(|| discovery::read_game_status(None))
+        && let Ok(mut slot) = STARTUP_GAME_STATUS.lock()
+    {
+        *slot = Some(handle);
+    }
+}
+
+fn take_game_status() -> deadlock_core::Result<discovery::GameStatus> {
+    let handle = STARTUP_GAME_STATUS
+        .lock()
+        .ok()
+        .and_then(|mut slot| slot.take());
+    if let Some(handle) = handle
+        && let Ok(result) = handle.join()
+    {
+        return result;
+    }
+    discovery::read_game_status(None)
 }
 
 pub fn init_state() -> State {
@@ -46,10 +76,10 @@ pub fn init_state() -> State {
     crate::ui::set_look(state.prefs.theme, state.prefs.accent_color());
     state.screen = state.prefs.opening_page();
     state.paths.data = data_dir().display().to_string();
-    let game_root = apply_game_status(&mut state);
-    crate::banner::check_now(&mut state);
-    load_cached_patches(&mut state);
-    state.watch = read_watch_state();
+    let game_root = apply_game_status_from(&mut state, take_game_status());
+    if matches!(state.screen, model::Screen::Updates | model::Screen::Patches) {
+        ensure_patches_loaded(&mut state);
+    }
     // Projects, host subscriptions and release plans belong to the Agent workbench, which is
     // absent in release builds (`prefs::AGENT` is false). Skip their disk scans at launch.
     if crate::prefs::AGENT {
@@ -61,6 +91,16 @@ pub fn init_state() -> State {
         refresh_release_with(&mut state, game_root.as_deref());
     }
     state
+}
+
+/// Load cached Steam patch notes and the last watch state once, when Updates or Patches opens.
+pub fn ensure_patches_loaded(state: &mut State) {
+    if state.patches_loaded || state.demo {
+        return;
+    }
+    state.patches_loaded = true;
+    load_cached_patches(state);
+    state.watch = read_watch_state();
 }
 
 /// The app data directory (`deadlock_core::app_data`): `SIGIL_DATA_DIR`, then `DAH_DATA_DIR`,
@@ -111,11 +151,19 @@ pub fn workspace_dir() -> PathBuf {
 }
 
 fn apply_game_status(state: &mut State) -> Option<PathBuf> {
-    match discovery::read_game_status(None) {
+    apply_game_status_from(state, discovery::read_game_status(None))
+}
+
+fn apply_game_status_from(
+    state: &mut State,
+    result: deadlock_core::Result<discovery::GameStatus>,
+) -> Option<PathBuf> {
+    match result {
         Ok(status) => {
             let Some(install) = &status.install else {
                 state.game_detected = false;
                 state.game_label = "Game not detected".to_string();
+                crate::banner::apply_status(state, None, None);
                 // A lasting condition: the banner shows it (`banner::Gameinfo::NoGame`), not a
                 // toast that comes back on every launch.
                 return None;
@@ -131,6 +179,11 @@ fn apply_game_status(state: &mut State) -> Option<PathBuf> {
                 },
                 None => "citadel · addons missing".to_string(),
             };
+            crate::banner::apply_status(
+                state,
+                Some(install.gameinfo_path.clone()),
+                status.gameinfo.as_ref(),
+            );
             // A gameinfo.gi without the addons path shows as the shell's banner (`crate::banner`).
             Some(install.game_root.clone())
         }
@@ -913,16 +966,30 @@ fn thumb_fit(url: &str, card: bool) -> rune::Fit {
     rune::Fit::Contain(LARGE_EDGE, LARGE_EDGE)
 }
 
-/// A fetched picture for the image cache: decoded and scaled immediately on Rune's image workers
-/// (skipping the header-only probe round-trip because `ThumbCrew` only fetches pictures an active
-/// screen requested). Freshly downloaded bytes decode directly from RAM while keeping the cache
-/// file as reload source on eviction.
-pub fn thumb_image(cache: &rune::ImageCache, url: &str, bytes: ThumbBytes, card: bool) -> rune::Image {
+/// A fetched picture for the image cache. Visible (`eager = true`) pictures decode and scale
+/// immediately on Rune's image workers (skipping the header-only probe round-trip and decoding
+/// fresh downloads directly from RAM). Off-screen prefetches (`eager = false`, such as hidden
+/// billboard slides and off-screen shelves) stay lazy (`decode_when_drawn`) so they hold zero
+/// decoded pixels until actually drawn.
+pub fn thumb_image(
+    cache: &rune::ImageCache,
+    url: &str,
+    bytes: ThumbBytes,
+    card: bool,
+    eager: bool,
+) -> rune::Image {
     let fit = thumb_fit(url, card);
-    match bytes {
-        ThumbBytes::File(path) => cache.file_fit_now(path, fit),
-        ThumbBytes::Downloaded(path, data) => cache.file_fit_from_bytes(path, data, fit),
-        ThumbBytes::Encoded(bytes) => cache.load_fit_now(bytes, fit),
+    if eager {
+        match bytes {
+            ThumbBytes::File(path) => cache.file_fit_now(path, fit),
+            ThumbBytes::Downloaded(path, data) => cache.file_fit_from_bytes(path, data, fit),
+            ThumbBytes::Encoded(bytes) => cache.load_fit_now(bytes, fit),
+        }
+    } else {
+        match bytes {
+            ThumbBytes::File(path) | ThumbBytes::Downloaded(path, _) => cache.file_fit(path, fit),
+            ThumbBytes::Encoded(bytes) => cache.load_fit(bytes, fit),
+        }
     }
 }
 
@@ -988,6 +1055,9 @@ pub struct ThumbCrew {
     tx: Option<mpsc::Sender<(String, Option<ThumbBytes>)>>,
     queue: std::sync::Arc<std::sync::Mutex<CrewQueue>>,
     inflight: std::collections::HashSet<String>,
+    /// URLs asked for with `urgent = true` (visible on screen now): decoded immediately on arrival
+    /// instead of waiting for a header-probe round-trip.
+    urgent: std::collections::HashSet<String>,
     /// URLs that came back empty (offline, a 404, a host off the allowlist) and when. Pages
     /// queue what they still miss on every poll, so without this a dead image was fetched
     /// again and again, each answer waking the window for another round.
@@ -1038,6 +1108,9 @@ impl ThumbCrew {
         let asked: Vec<String> = urls.into_iter().filter(|url| !url.is_empty() && !resting(url)).collect();
         let fresh: std::collections::HashSet<String> =
             asked.iter().filter(|url| self.inflight.insert((*url).clone())).cloned().collect();
+        if urgent {
+            self.urgent.extend(asked.iter().cloned());
+        }
         if fresh.is_empty() && !urgent {
             return;
         }
@@ -1097,20 +1170,26 @@ impl ThumbCrew {
     }
 
     pub fn try_next(&mut self) -> Option<(String, Option<ThumbBytes>)> {
+        self.try_next_urgent().map(|(url, bytes, _)| (url, bytes))
+    }
+
+    pub fn try_next_urgent(&mut self) -> Option<(String, Option<ThumbBytes>, bool)> {
         let rx = self.rx.as_ref()?;
         match rx.try_recv() {
             Ok(item) => {
                 self.inflight.remove(&item.0);
+                let eager = self.urgent.remove(&item.0);
                 if item.1.is_none() {
                     self.remember_failure(&item.0);
                 } else {
                     self.failed.remove(&item.0);
                 }
-                Some(item)
+                Some((item.0, item.1, eager))
             }
             Err(mpsc::TryRecvError::Empty) => None,
             Err(mpsc::TryRecvError::Disconnected) => {
                 self.inflight.clear();
+                self.urgent.clear();
                 None
             }
         }
@@ -1161,6 +1240,7 @@ impl ThumbCrew {
         self.rx = None;
         self.tx = None;
         self.inflight.clear();
+        self.urgent.clear();
     }
 }
 
@@ -1851,9 +1931,9 @@ fn drain_thumbnails_when(state: &mut State, allowed: bool) -> bool {
             changed = true;
         }
     }
-    while let Some((url, bytes)) = state.thumb_crew.try_next() {
+    while let Some((url, bytes, eager)) = state.thumb_crew.try_next_urgent() {
         if let (Some(cache), Some(bytes)) = (state.images.as_ref(), bytes) {
-            let image = thumb_image(cache, &url, bytes, state.thumb_crew.shrinks());
+            let image = thumb_image(cache, &url, bytes, state.thumb_crew.shrinks(), eager);
             changed |= land_picture(state, url, image.pixels().clone());
         }
     }
@@ -2423,13 +2503,14 @@ fn read_art(path: &Path) -> Option<(String, Option<(u32, u32)>)> {
     Some((path.display().to_string(), dims))
 }
 
-/// Target cover height of Locker hero card copies at 2x: 3:4 portrait cards draw up to ~260 pt
-/// tall (~520 device px at 2x, ~260 px at 1x) cropping landscape 1100x802..1082 renders via
-/// `SurfaceFit::Fill`, so sizing by cover height ensures cards are never upscaled at any DPI.
-const CARD_ART_H: u32 = 540;
+/// Target cover height of Locker hero card copies at 2x: 3:4 portrait cards draw ~195 pt tall
+/// (~390 device px at 2x, ~195 px at 1x, ~293 px at 1.5x) cropping landscape 1100x802..1082
+/// renders via `SurfaceFit::Fill`. Sizing to 432 px at 2x (216 px at 1x, 324 px at 1.5x) gives
+/// near-1:1 (~1.1x) sharpness with zero upscaling at every DPI while keeping atlas memory compact.
+const CARD_ART_H: u32 = 432;
 
-/// Width of a name plate copy at 2x.
-const NAME_ART_W: u32 = 420;
+/// Width of a name plate copy at 2x (drawn up to ~102 pt = 204 device px wide at 2x).
+const NAME_ART_W: u32 = 280;
 
 /// Where the card copies live: `<data>/cache/locker-art`. Safe to delete; the next load
 /// makes them again.

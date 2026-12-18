@@ -123,6 +123,17 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
     - `crosshair`: mean `+0.8%`, RSS `-0.6%`.
     - Regression caught by A/B and queued for Milestone 4A: Milestone 1 caused `browse-dashboard` RSS `+18.2 MB` (eager `file_fit_now` decoded hidden billboard slides 1..4 and off-screen shelves queued with `urgent = false`) and `locker` RSS `+24.6 MB` / foot `+41.6 MB` (`CARD_ART_H = 540` -> `615x540` was 1.38x taller than actual 390 px Locker cards at 2x).
   - Verification: `dah-desktop` 594/594 unit tests + `toggle_contract` + `browse_card_stress` + `toggle_press` pass; `deadlock-core` tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes; `scripts/vendor-rune.sh` cleanly applies 0001..0030.
+- **Milestone 4 (Off-screen image RAM fix + cross-platform / Windows startup optimization; platform independent + Windows check)**:
+  - **Milestone 4A (Image RAM & sharpness calibration; platform independent)**:
+    - `rust/crates/desktop/src/data.rs` (`ThumbCrew`, `thumb_image`, `drain_thumbnails_when`) and `screens/installed.rs`: tracked `urgent` per URL in `ThumbCrew`. Visible images (`urgent = true`: active billboard slide, visible Browse cards, active Details gallery) still use immediate `file_fit_now` / `file_fit_from_bytes` (preserving 5.3x faster load), while off-screen prefetches (`urgent = false`: hidden billboard slides 1..4, off-screen shelves, background lists) stay lazy (`file_fit`, header-probed only, 0 decoded RGBA bytes until drawn).
+    - Right-sized Locker `CARD_ART_H` from `540` to `432` (216 px at 1x, 270 px at 1.25x, 324 px at 1.5x, 432 px at 2x vs ~390 px actual drawn 3:4 card height at 2x: near-1:1 1.10x sharpness with zero upscaling and less shader downscale blur, cutting Locker pixel RAM and decode work by 36% vs 540) and `NAME_ART_W` from `420` to `280` (vs ~204 px drawn width at 2x).
+  - **Milestone 4B (Cross-platform & Windows startup efficiency; platform independent + needs a Windows check)**:
+    - `rust/crates/deadlock-core/src/discovery.rs`: eliminated all 4 per-call `Regex::new(...)` compilations (`parse_library_folders`, `game_info_status_of`, `read_addons_status`), removed an unnecessary `text.to_string()` clone in `game_info_status_of`, and collapsed two per-file `stat` calls (`is_file()` + `metadata()`) into one `entry.metadata()` in `read_addons_status`.
+    - `rust/crates/desktop/src/data.rs`, `banner.rs`, `app.rs`, `main.rs`:
+      - Reused `GameStatus.gameinfo` from startup `discovery::read_game_status(None)` directly via `banner::apply_status`, eliminating 2 redundant `gameinfo.gi` reads at launch (`banner::check_now` and startup `banner::recheck`).
+      - Spawned `data::prefetch_game_status()` on a background thread in `main.rs` right after `Prefs::load()` + `apply_game_dir(&prefs)` (skipped when headless) so Windows Registry, fixed-drive, VDF, `gameinfo.gi`, and `addons/` reads run in parallel with `hardware::begin`, `glass::launch`, `App::new`, tray, and single-instance setup while still completing before frame 1 (zero 48 pt banner layout shift).
+      - Deferred `load_cached_patches` and `read_watch_state()` out of `init_state` unless opening directly on `Updates` or `Patches`, loading them lazily on first navigation (`ensure_patches_loaded`).
+  - Verification: `dah-desktop` unit tests (including `toast_tests`, `single_instance`, `updater`) pass; `deadlock-core` `discovery` tests pass; `cargo xwin check --release --target x86_64-pc-windows-msvc -p dah-desktop` passes cleanly. Final release A/B and Windows `.exe` size run next in Milestone 5.
 
 ## Tried and dropped
 
@@ -130,23 +141,14 @@ From paired A/B against `origin/main` in `docs/runbooks/performance.md`:
 
 ## Doing right now
 
-Milestone 4: Fix Milestone 1's off-screen image RAM spike + cross-platform / Windows startup optimization:
-1. **Milestone 4A (Image memory & decode efficiency; platform independent)**:
-   - Track `urgent` per URL in `ThumbCrew`: visible images (`urgent = true`: visible billboard slide, visible Browse cards, active Details gallery) use eager `file_fit_now` / `file_fit_from_bytes` (preserving 5.3x faster instant load), while off-screen prefetches (`urgent = false`: hidden billboard slides 1..4, off-screen shelves, background lists) use lazy `file_fit` (header-probed only, 0 decoded RGBA bytes until drawn).
-   - Right-size Locker `CARD_ART_H` from `540` to `432` (at 2x: 432 px tall vs 390 px actual card height, 1.10x near-1:1 sharpness with zero upscaling at 100/125/150/200%, cutting Locker pixel RAM and decode CPU by 36% vs 540) and `NAME_ART_W` from `420` to `280` (vs 204 px drawn width at 2x).
-2. **Milestone 4B (Cross-platform & Windows startup speedup; platform independent + Windows check)**:
-   - Eliminate 2 redundant `gameinfo.gi` reads at startup: populate `state.gameinfo.state` directly from `discovery::read_game_status(None)` in `apply_game_status` (skipping duplicate `banner::check_now` and startup `banner::recheck`).
-   - Defer `load_cached_patches` and `read_watch_state()` out of `init_state` unless opening page is `Updates` or `Patches` (load lazily on navigation to those pages).
-   - Start `discovery::read_game_status(None)` on a background thread right after `Prefs::load()` + `apply_game_dir(&prefs)` in `main.rs` (before `App::new` + `hardware::begin` + `glass::launch` + tray setup) and join in `init_state`, running Windows Registry + drive/VDF/`gameinfo.gi` I/O in parallel with window init with zero banner layout shift.
-   - Replace per-call `Regex::new(...)` in `deadlock_core::discovery::parse_library_folders` with a fast zero-regex parser.
+Milestone 5: Final release builds, full paired headless A/B on macOS, exact Windows `Sigil.exe` release build & size breakdown, full test verification, and final `docs/runbooks/performance.md` report.
 
 ## Next priorities (in order)
 
-1. **Complete Milestone 4 (Image RAM fix + startup speedup)** and commit with test verification + Windows cross-check.
-2. **Milestone 5 (Final release builds, full A/B, exact Windows `Sigil.exe` size, & final docs/report)**:
-   - Build final macOS `--release` and run full paired headless A/B (`ab.py`, `startup-n 20`, `scene-n 5`) proving both `browse-dashboard` and `locker` RSS regressions are eliminated while all 11 scenes hold/beat baseline.
-   - Build final Windows `--release` (`cargo xwin build --release --target x86_64-pc-windows-msvc -p dah-desktop`) and measure exact Windows `Sigil.exe` before/after byte size and `.text`/`.rdata` delta with `size_breakdown.py`.
-   - Run full `cargo test -p deadlock-core -p dah-desktop`, verify `scripts/vendor-rune.sh`, update `docs/runbooks/performance.md`, commit, and print final report.
+1. Build final macOS `--release` (`cargo build --release -p dah-desktop`) and run full paired headless A/B (`scripts/perf/ab.py .scratch/perf/r2-base-release rust/target/release/dah-desktop all --startup-n 20 --scene-n 5`).
+2. Build final Windows `--release` (`cargo xwin build --release --target x86_64-pc-windows-msvc -p dah-desktop`) and measure exact Windows `Sigil.exe` before/after bytes and `.text`/`.rdata` delta with `scripts/perf/size_breakdown.py`.
+3. Run final `scripts/vendor-rune.sh` check and full `cargo test -p deadlock-core -p dah-desktop`.
+4. Update `docs/runbooks/performance.md` and `docs/runbooks/perf-round2-progress.md`, commit, and print final report.
 
 ## Windows / Linux checks needed
 

@@ -3154,7 +3154,7 @@ pub fn poll(st: &mut State) -> bool {
     while let Some((url, bytes)) = st.installed.thumbs.try_next() {
         match (st.images.as_ref(), bytes) {
             (Some(cache), Some(bytes)) => {
-                let image = crate::data::thumb_image(cache, &url, bytes, false);
+                let image = crate::data::thumb_image(cache, &url, bytes, false, false);
                 st.thumbnails.insert(url, image.pixels().clone());
             }
             _ => {

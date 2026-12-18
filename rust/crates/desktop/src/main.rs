@@ -131,6 +131,10 @@ fn main() -> std::process::ExitCode {
     // Settings > Appearance > Transparent sidebar: a see-through window only when the setting
     // is on at launch and the system can show glass (`glass.rs`).
     let prefs = prefs::Prefs::load();
+    prefs::apply_game_dir(&prefs);
+    if !rune::is_headless() {
+        data::prefetch_game_status();
+    }
     data::stash_startup_prefs(prefs.clone());
     // Settings > Appearance > Hardware acceleration: off, Rune draws on the CPU only, and the
     // see-through sidebar (which needs the GPU) stays off (`hardware.rs`).

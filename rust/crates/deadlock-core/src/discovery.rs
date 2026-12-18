@@ -3,7 +3,6 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::error::{Error, Result};
@@ -150,23 +149,51 @@ pub struct InstallDiscoveryOptions {
 }
 
 pub fn parse_library_folders(vdf: &str) -> Vec<String> {
-    let pattern = Regex::new(r#""path"\s+"((?:[^"\\]|\\.)*)""#).expect("vdf pattern is valid");
     let mut libraries = Vec::new();
+    let bytes = vdf.as_bytes();
+    let mut i = 0;
 
-    for captures in pattern.captures_iter(vdf) {
-        let Some(raw) = captures.get(1) else {
-            continue;
-        };
-        if raw.as_str().is_empty() {
+    while let Some(pos) = vdf[i..].find("\"path\"") {
+        let mut cur = i + pos + 6;
+        // Require at least one whitespace character between `"path"` and the opening quote.
+        let ws_start = cur;
+        while let Some(ch) = vdf[cur..].chars().next() {
+            if ch.is_whitespace() {
+                cur += ch.len_utf8();
+            } else {
+                break;
+            }
+        }
+        if cur == ws_start || cur >= bytes.len() || bytes[cur] != b'"' {
+            i = i + pos + 6;
             continue;
         }
-        libraries.push(unescape_vdf(raw.as_str()));
+        cur += 1;
+        let val_start = cur;
+        let mut closed = false;
+        while cur < bytes.len() {
+            match bytes[cur] {
+                b'\\' if cur + 1 < bytes.len() => cur += 2,
+                b'"' => {
+                    let raw = &vdf[val_start..cur];
+                    if !raw.is_empty() {
+                        libraries.push(unescape_vdf(raw));
+                    }
+                    cur += 1;
+                    closed = true;
+                    break;
+                }
+                _ => cur += 1,
+            }
+        }
+        i = if closed { cur } else { break };
     }
 
     libraries
 }
 
 pub fn default_steam_roots() -> Vec<PathBuf> {
+    #[cfg_attr(not(windows), allow(unused_mut))]
     let mut roots = default_steam_roots_for(std::env::consts::OS, home_dir().as_deref(), |name| {
         std::env::var(name).ok()
     });
@@ -462,31 +489,41 @@ pub fn read_game_info_status(gameinfo_path: &Path) -> Result<GameInfoStatus> {
     Ok(game_info_status_of(&text))
 }
 
+fn is_addons_search_path_line(line: &str) -> bool {
+    let mut parts = line.split_whitespace();
+    let Some(key) = parts.next() else {
+        return false;
+    };
+    let Some(val) = parts.next() else {
+        return false;
+    };
+    if parts.next().is_some() || !key.eq_ignore_ascii_case("game") {
+        return false;
+    }
+    val.eq_ignore_ascii_case("citadel/addons") || val.eq_ignore_ascii_case("citadel\\addons")
+}
+
 /// [`read_game_info_status`] for text already read (a present file).
 pub fn game_info_status_of(text: &str) -> GameInfoStatus {
-    let text = text.to_string();
-    let pattern =
-        Regex::new(r"(?i)^\s*Game\s+citadel[\\/]addons\s*$").expect("gameinfo pattern is valid");
-
     for (index, line) in text.lines().enumerate() {
         let without_comment = match line.find("//") {
             Some(position) => &line[..position],
             None => line,
         };
 
-        if pattern.is_match(without_comment) {
+        if is_addons_search_path_line(without_comment) {
             return GameInfoStatus {
                 present: true,
                 addons_search_path: true,
                 line: Some(index + 1),
-                missing_paths: missing_search_paths(&text),
+                missing_paths: missing_search_paths(text),
             };
         }
     }
 
     // A Sigil profile with its own folder replaces the plain line with a marked block that
     // mounts `citadel/addons/sigil-<slug>`. Mods load from there, so the search path is set.
-    if crate::profiles::profile_block_folder(&text).is_some() {
+    if crate::profiles::profile_block_folder(text).is_some() {
         let line = text
             .lines()
             .position(|line| line.trim() == crate::profiles::PROFILE_BLOCK_BEGIN)
@@ -495,7 +532,7 @@ pub fn game_info_status_of(text: &str) -> GameInfoStatus {
             present: true,
             addons_search_path: true,
             line,
-            missing_paths: missing_search_paths(&text),
+            missing_paths: missing_search_paths(text),
         };
     }
 
@@ -503,8 +540,37 @@ pub fn game_info_status_of(text: &str) -> GameInfoStatus {
         present: true,
         addons_search_path: false,
         line: None,
-        missing_paths: missing_search_paths(&text),
+        missing_paths: missing_search_paths(text),
     }
+}
+
+/// Parse `pakNN_dir.vpk` (case-insensitive ASCII) into `1..=99`.
+fn parse_slot_dir_vpk(name: &str) -> Option<u16> {
+    let b = name.as_bytes();
+    if b.len() != 13
+        || !b[..3].eq_ignore_ascii_case(b"pak")
+        || !b[3].is_ascii_digit()
+        || !b[4].is_ascii_digit()
+        || !b[5..].eq_ignore_ascii_case(b"_dir.vpk")
+    {
+        return None;
+    }
+    let slot = u16::from(b[3] - b'0') * 10 + u16::from(b[4] - b'0');
+    (1..=99).contains(&slot).then_some(slot)
+}
+
+/// Match `pakNN_NNN.vpk` (case-insensitive ASCII).
+fn is_chunk_vpk(name: &str) -> bool {
+    let b = name.as_bytes();
+    b.len() == 13
+        && b[..3].eq_ignore_ascii_case(b"pak")
+        && b[3].is_ascii_digit()
+        && b[4].is_ascii_digit()
+        && b[5] == b'_'
+        && b[6].is_ascii_digit()
+        && b[7].is_ascii_digit()
+        && b[8].is_ascii_digit()
+        && b[9..].eq_ignore_ascii_case(b".vpk")
 }
 
 pub fn read_addons_status(addons_dir: &Path) -> Result<AddonsStatus> {
@@ -523,38 +589,30 @@ pub fn read_addons_status(addons_dir: &Path) -> Result<AddonsStatus> {
         Err(error) => return Err(error.into()),
     };
 
-    let slot_pattern = Regex::new(r"(?i)^pak(\d{2})_dir\.vpk$").expect("slot pattern is valid");
-    let chunk_pattern = Regex::new(r"(?i)^pak\d{2}_\d{3}\.vpk$").expect("chunk pattern is valid");
     let mut slots = Vec::new();
     let mut chunk_files = Vec::new();
     let mut ignored_files = Vec::new();
 
     for entry in read_dir.flatten() {
-        let path = entry.path();
         let name = entry.file_name().to_string_lossy().into_owned();
+        let meta = entry.metadata().ok();
 
-        if !path.is_file() {
+        if !meta.as_ref().is_some_and(fs::Metadata::is_file) {
             ignored_files.push(format!("{name}/"));
             continue;
         }
 
-        if let Some(captures) = slot_pattern.captures(&name) {
-            if let Some(value) = captures.get(1) {
-                if let Ok(slot) = value.as_str().parse::<u16>() {
-                    if (1..=99).contains(&slot) {
-                        let size_bytes = fs::metadata(&path).map(|data| data.len()).unwrap_or(0);
-                        slots.push(AddonSlot {
-                            slot,
-                            file_name: name,
-                            size_bytes,
-                        });
-                        continue;
-                    }
-                }
-            }
+        if let Some(slot) = parse_slot_dir_vpk(&name) {
+            let size_bytes = meta.map(|data| data.len()).unwrap_or(0);
+            slots.push(AddonSlot {
+                slot,
+                file_name: name,
+                size_bytes,
+            });
+            continue;
         }
 
-        if chunk_pattern.is_match(&name) {
+        if is_chunk_vpk(&name) {
             chunk_files.push(name);
             continue;
         }
