@@ -595,7 +595,11 @@ pub fn read_addons_status(addons_dir: &Path) -> Result<AddonsStatus> {
 
     for entry in read_dir.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
-        let meta = entry.metadata().ok();
+        // `DirEntry::metadata` does not follow links: a linked `pakNN_dir.vpk` still counts.
+        let meta = match entry.metadata() {
+            Ok(data) if data.file_type().is_symlink() => fs::metadata(entry.path()).ok(),
+            other => other.ok(),
+        };
 
         if !meta.as_ref().is_some_and(fs::Metadata::is_file) {
             ignored_files.push(format!("{name}/"));
@@ -824,3 +828,39 @@ mod profile_block_tests {
     }
 }
 
+
+#[cfg(test)]
+mod addons_status_tests {
+    use super::read_addons_status;
+
+    #[test]
+    fn slots_chunks_folders_and_other_files_are_sorted_out() {
+        let dir = std::env::temp_dir().join(format!("dah-addons-status-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("sub")).unwrap();
+        for name in ["pak01_dir.vpk", "PAK07_DIR.VPK", "pak00_dir.vpk", "pak01_000.vpk", "readme.txt"] {
+            std::fs::write(dir.join(name), b"x").unwrap();
+        }
+        let status = read_addons_status(&dir).unwrap();
+        let mut slots: Vec<u16> = status.slots.iter().map(|s| s.slot).collect();
+        slots.sort_unstable();
+        assert_eq!(slots, vec![1, 7]);
+        assert_eq!(status.chunk_files, vec!["pak01_000.vpk".to_string()]);
+        assert!(status.ignored_files.iter().any(|f| f == "sub/"));
+        assert!(status.ignored_files.iter().any(|f| f == "pak00_dir.vpk"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_linked_mod_file_still_counts_as_its_slot() {
+        let dir = std::env::temp_dir().join(format!("dah-addons-link-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let target = dir.join("real.bin");
+        std::fs::write(&target, b"vpk").unwrap();
+        std::os::unix::fs::symlink(&target, dir.join("pak03_dir.vpk")).unwrap();
+        let status = read_addons_status(&dir).unwrap();
+        assert!(status.slots.iter().any(|s| s.slot == 3 && s.size_bytes == 3));
+        assert!(!status.ignored_files.iter().any(|f| f == "pak03_dir.vpk/"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+}
