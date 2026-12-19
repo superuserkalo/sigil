@@ -84,7 +84,7 @@
       "group": "effects",
       "kind": "tweak",
       "title": "Shadows off",
-      "text": "Turns shadow casting off and shrinks the shadow maps. Every community config here does.",
+      "text": "Shadow casting and the size of shadow maps. Every community config here turns them off.",
       "keys": "^(?!panorama_)(?:.*shadow|csm_|lb_csm|.*sparseshadow|lb_dynamic_shadow|.*barnlight|lb_sun_csm|lb_precomputed|lb_mixed|lb_enable_fog_mixed)",
       "variants": [
         {
@@ -174,7 +174,7 @@
       "group": "effects",
       "kind": "tweak",
       "title": "Particle detail",
-      "text": "Fewer and simpler particles, no splashes or metal sparks, and no light from particles.",
+      "text": "How many particles are drawn and in what detail, splashes, metal sparks and light from particles. The configs cut them.",
       "keys": "particle|^fx_|splash|half_res_noisy|impacts",
       "variants": [
         {
@@ -188,8 +188,8 @@
       "group": "effects",
       "kind": "tweak",
       "title": "Lighting detail",
-      "text": "Turns off ambient occlusion, area lights and the sun's light, and simplifies the rest.",
-      "keys": "(?:^|_)(?:light|lights|lighting|lightmap|lightmaps)(?:_|$)|arealights|sunlight|rendersun|ssao|aoproxy|ambient|cubemap|indirect|distancefield",
+      "text": "Ambient occlusion, area lights, the sun's light and other lighting settings. The configs turn most of them off.",
+      "keys": "^(?!r_hair)(?:.*(?:^|_)(?:light|lights|lighting|lightmap|lightmaps)(?:_|$)|.*arealights|.*sunlight|.*rendersun|.*ssao|.*aoproxy|.*ambient|.*cubemap|.*indirect|.*distancefield)",
       "variants": [
         {
           "id": "on",
@@ -217,7 +217,7 @@
       "group": "effects",
       "kind": "tweak",
       "title": "Bloom, fog and blur off",
-      "text": "Turns off bloom, fog and depth of field.",
+      "text": "Bloom, fog and depth of field. The configs turn them off.",
       "keys": "bloom|depth_?of_?field|depthoffield|^r_postprocess|tonemap|fog",
       "variants": [
         {
@@ -231,7 +231,7 @@
       "group": "effects",
       "kind": "tweak",
       "title": "Grass, wind and ropes",
-      "text": "Turns off grass, clutter, wind and ropes, and simplifies hair.",
+      "text": "Grass, clutter, wind, ropes and hair. The configs turn them off or down.",
       "keys": "grass|clutter|wind|rope|hair",
       "variants": [
         {
@@ -254,7 +254,7 @@
       "group": "physics",
       "kind": "tweak",
       "title": "Animation detail",
-      "text": "Turns off foot placement, facial flex and body morphs.",
+      "text": "Foot placement, facial flex and body morphs. The configs turn them off.",
       "keys": "^ik_|footlock|boneflex|morph|cloth_sim",
       "variants": [
         {
@@ -268,7 +268,7 @@
       "group": "physics",
       "kind": "tweak",
       "title": "Blood, gibs and debris",
-      "text": "No blood or gibs, and fewer pieces when things break.",
+      "text": "Blood, gibs and the pieces things break into. The configs turn them off or down.",
       "keys": "violence|gib|break_max|props_break|blood",
       "variants": [
         {
@@ -299,7 +299,7 @@
       "group": "visibility",
       "kind": "tweak",
       "title": "Glow and outlines",
-      "text": "Boss, trooper and health bar glow off, enemy heroes outlined.",
+      "text": "Glow and outlines on bosses, troopers, health bars and enemy heroes.",
       "keys": "glow|outline",
       "variants": [
         {
