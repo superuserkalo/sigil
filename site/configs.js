@@ -1404,9 +1404,6 @@
     var fovKey = isTrue(set.citadel_camera_overrides_enabled) && set.citadel_camera_override_fov ? "citadel_camera_override_fov" : "citadel_camera_hero_fov";
     var fov = set[fovKey];
     if (fov != null) {
-      // The value the game uses: it clamps the setting to Valve's range.
-      var f = fact(fovKey);
-      if (SC && f) fov = SC.clamp(fov, f.min, f.max).value;
       parts.push("FOV " + fov);
       settings--;
     }

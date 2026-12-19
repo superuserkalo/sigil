@@ -122,23 +122,30 @@
     return Math.tan(rad(fov) / 2) / Math.tan(rad(base) / 2) - 1;
   }
 
-  // The value the game uses for a number setting: it clamps a convar to its range on every set,
-  // gameinfo.gi included. `min` or `max` null is no bound. { value, capped } (capped: the value
-  // asked for lies outside the range); a text that is not a number comes back as it is.
+  // A number setting against the range Valve lists for it. Values outside it are kept as they are:
+  // the game takes them from gameinfo.gi and autoexec.cfg (configs set the field of view to 100,
+  // past the listed 90, and it works in game). `min` or `max` null is no bound.
+  // { value, capped: false, outside } (outside: the value lies outside the listed range); a text
+  // that is not a number comes back as it is.
   function clamp(value, min, max) {
     var text = String(value == null ? "" : value).trim().replace(/^"|"$/g, "");
     var n = Number(text);
-    if (text === "" || isNaN(n)) return { value: text, capped: false };
-    var out = n;
-    if (min != null && out < min) out = min;
-    if (max != null && out > max) out = max;
-    return { value: out === n ? text : String(out), capped: out !== n };
+    if (text === "" || isNaN(n)) return { value: text, capped: false, outside: false };
+    var outside = (min != null && n < min) || (max != null && n > max);
+    return { value: text, capped: false, outside: outside };
+  }
+
+  // The field of view settings are angles on a 4:3 screen, the Source engine's convention; on a
+  // wider screen the view the player sees is wider. 90 on 16:9 is about 106 degrees, 100 about 116.
+  function onScreen(fov, aspect) {
+    var a = aspect || 16 / 9;
+    return 2 * Math.atan(Math.tan(rad(fov) / 2) * a / (4 / 3)) * 180 / Math.PI;
   }
 
   // The field of view a build ends up with, from the three places that can set it: the visitor's
   // autoexec.cfg (`set`), the config's gameinfo.gi (`fromConfig(key)`, null when it does not set
   // the key) and the game's default (`dflt(key)`). With the camera unlocked the override is used.
-  // `range(key)` gives Valve's [min, max]; the value is clamped to it as the game does.
+  // `range(key)` gives Valve's listed [min, max]; a value outside it is kept and flagged.
   // { stock, fov, asked, capped, key, from: "autoexec" | "gameinfo" | "default", unlocked }
   function buildFov(set, fromConfig, dflt, range) {
     var pick = function (key) {
@@ -259,6 +266,7 @@
     newest: newest,
     widthGain: widthGain,
     clamp: clamp,
+    onScreen: onScreen,
     buildFov: buildFov,
     shotView: shotView,
     coneSvg: coneSvg,

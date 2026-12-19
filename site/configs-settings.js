@@ -15,7 +15,7 @@
   // choice ([[value, label]]), number (step), color.
   var SETTINGS = [
     ["Field of view", [
-      ["citadel_camera_hero_fov", "Field of view", "range", { step: 1 }],
+      ["citadel_camera_hero_fov", "Field of view", "range", { step: 1, min: 75, max: 120 }],
       ["citadel_camera_overrides_enabled", "Unlock the camera", "bool", { note: "Not checked against matchmaking rules." }],
       ["citadel_camera_override_fov", "Field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
       ["citadel_camera_override_ads_fov", "Aim-down-sights field of view, unlocked", "range", { step: 1, needs: "citadel_camera_overrides_enabled" }],
@@ -100,7 +100,7 @@
 
   // Valve's range for a convar, [min, max] (null is no bound).
   function range(key) { var f = B.fact(key); return f ? [f.min, f.max] : [null, null]; }
-  // The value the game uses: it clamps every set to the range, gameinfo.gi included.
+  // A value against Valve's listed range: kept as it is, flagged when outside it.
   function inGame(key, value) {
     var r = range(key);
     return SC ? SC.clamp(value, r[0], r[1]) : { value: String(value), capped: false };
@@ -116,7 +116,7 @@
   // drawn here, or the wide screenshot from the manifest with the narrower view framed inside it.
   function fovPic(st) {
     var shot = B.showcase() && SC.lookup(B.showcase(), ["fov"]);
-    if (!shot) return SC.coneSvg(st.stock, st.fov);
+    if (!shot) return SC.coneSvg(SC.onScreen(st.stock), SC.onScreen(st.fov));
     var v = SC.shotView(shot.shotFov, st.stock, st.fov);
     var pct = (v.frame * 100).toFixed(2) + "%";
     return '<div class="fov__shot" style="aspect-ratio:' + shot.w + " / " + shot.h + '">' +
@@ -128,16 +128,15 @@
 
   function fovFacts(st) {
     var pct = Math.round(SC.widthGain(st.stock, st.fov) * 100);
+    var wide = Math.round(SC.onScreen(st.fov)), stockWide = Math.round(SC.onScreen(st.stock));
     var line = st.fov === st.stock ? "The game's stock view." :
-      pct === 0 ? "About as wide as stock " + st.stock + "." :
-      Math.abs(pct) + "% " + (pct > 0 ? "wider" : "narrower") + " than stock " + st.stock + " at any distance.";
+      pct === 0 ? "About as wide as stock." :
+      Math.abs(pct) + "% " + (pct > 0 ? "wider" : "narrower") + " than stock (" + stockWide + "&deg;) at any distance.";
     var from = st.from === "autoexec" ? "your autoexec.cfg" : st.from === "gameinfo" ? "the config's gameinfo.gi" : "the game's default";
-    var capped = st.capped ? (st.from === "gameinfo" ? "The config sets " : "This build sets ") + st.asked + ". The game caps this at " + st.fov + "." : "";
-    return '<p class="fov__num">' + h(st.fov) + '<span class="fov__deg">&deg;</span></p>' +
-      '<p class="fov__gain">' + h(line) + "</p>" +
-      '<p class="fov__src"><code>' + h(st.key) + " " + h(st.fov) + "</code> from " + h(from) + "</p>" +
-      (capped ? '<p class="cb-compat">' + h(capped) + "</p>" : "") +
-      '<p class="fov__legend" aria-hidden="true"><span class="fov__sw fov__sw--stock"></span>Stock ' + h(st.stock) + '<span class="fov__sw fov__sw--yours"></span>Yours ' + h(st.fov) + "</p>";
+    return '<p class="fov__num">' + h(wide) + '<span class="fov__deg">&deg;</span></p>' +
+      '<p class="fov__gain">' + line + "</p>" +
+      '<p class="fov__src"><code>' + h(st.key) + " " + h(st.fov) + "</code> from " + h(from) + ". The setting counts a 4:3 screen; this is the width on a 16:9 screen.</p>" +
+      '<p class="fov__legend" aria-hidden="true"><span class="fov__sw fov__sw--stock"></span>Stock ' + h(stockWide) + '&deg;<span class="fov__sw fov__sw--yours"></span>Yours ' + h(wide) + "&deg;</p>";
   }
 
   function fovHtml() {
@@ -175,11 +174,8 @@
     if (key in cfgNow) {
       var cv = inGame(key, cfgNow[key]);
       var clash = has(key) && !sameValue(B.S.set[key], cv.value);
-      // A value outside Valve's range is clamped by the game: say what it really uses.
-      // (The field of view picture above already says it for the setting it shows.)
-      if (cv.capped && !(SC && fovState().key === key)) lines.push(["compat", "The config sets " + String(cfgNow[key]).replace(/^"|"$/g, "") + ". The game caps this at " + cv.value + "."]);
-      if (clash) lines.push(["compat", cv.capped ? "Your autoexec.cfg sets it too. Keep one of the two." : "The config sets " + cv.value + " in gameinfo.gi too. Keep one of the two."]);
-      else if (!has(key) && !cv.capped) lines.push(["note", "The config sets " + cv.value + " in gameinfo.gi."]);
+      if (clash) lines.push(["compat", "The config sets " + cv.value + " in gameinfo.gi too. Keep one of the two."]);
+      else if (!has(key)) lines.push(["note", "The config sets " + cv.value + " in gameinfo.gi."]);
     }
     if (key === "citadel_hud_visible" && has(key) && !isTrue(B.S.set[key])) lines.push(["compat", "Hides the whole HUD, these settings included."]);
     return lines.map(function (l) { return '<p class="cb-set__more ' + (l[0] === "compat" ? "cb-compat" : "cb-note") + '">' + h(l[1]) + "</p>"; }).join("");
