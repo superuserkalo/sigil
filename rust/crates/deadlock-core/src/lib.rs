@@ -69,6 +69,7 @@ pub mod catalog_mirror;
 pub mod character;
 pub mod cleanup;
 pub mod compat_repair;
+pub mod complock;
 pub mod deploy;
 pub mod migrate;
 pub mod mod_updates;

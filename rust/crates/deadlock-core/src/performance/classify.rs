@@ -139,6 +139,10 @@ pub const OPT_IN_KEYS: &[(&str, Group)] = &[
     ("citadel_unit_status_delta_decay_delay", Group::Visibility),
     ("citadel_unit_status_delta_decay_rate", Group::Visibility),
     ("citadel_unit_status_dpi", Group::Visibility),
+    // CompLock (2026-12-19): how fast a health bar's hit highlight fades, and the health between
+    // the small tick lines on a bar (a huge value draws none).
+    ("citadel_unit_status_healthbar_highlight_speed", Group::Visibility),
+    ("citadel_unit_status_breakpoint_line_small_amt", Group::Visibility),
     ("citadel_unit_status_stamina_low_pips", Group::Visibility),
     (
         "citadel_unit_status_recent_active_damage_time",

@@ -1124,6 +1124,7 @@ dependencies = [
  "md5",
  "morphic",
  "regex",
+ "ring",
  "serde",
  "serde_json",
  "sevenz-rust2",

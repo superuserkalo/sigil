@@ -380,7 +380,7 @@ pub fn refresh(remote: &dyn Remote, data_dir: &Path, now: &str) -> Result<Refres
     // refresh.
     let sources: Vec<&'static SourceDef> = catalog::SOURCES
         .iter()
-        .filter(|source| source.id != "gamebanana" && source.id != "mod")
+        .filter(|source| !matches!(source.id, "gamebanana" | "mod" | "complock"))
         .collect();
     let resolved: Vec<(&'static SourceDef, Result<Release>)> = std::thread::scope(|scope| {
         let handles: Vec<_> = sources

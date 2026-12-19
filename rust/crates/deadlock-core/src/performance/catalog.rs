@@ -117,6 +117,10 @@ pub const BASELINE: BaselineDef = BaselineDef {
 /// (`crate::mod_settings`). Never fetched: it is cached from the mod's own files.
 pub const FROM_MOD_ID: &str = "from-mod";
 
+/// The catalog id of CompLock's `gameinfo.gi` lines (`crate::complock`). Never fetched by the
+/// GitHub refresh: it is cached from CompLock's own signed list when the player applies it.
+pub const COMPLOCK_ID: &str = "complock";
+
 pub const SOURCES: &[SourceDef] = &[
     SourceDef {
         id: "optimizationlock",
@@ -146,6 +150,14 @@ pub const SOURCES: &[SourceDef] = &[
         id: "deadlock-max-fps",
         repo: "superuserkalo/deadlock-max-fps",
         name: "Deadlock Max FPS",
+        license: "No licence stated",
+        versioning: Versioning::Commit,
+        verbatim_video: true,
+    },
+    SourceDef {
+        id: "complock",
+        repo: "",
+        name: "CompLock",
         license: "No licence stated",
         versioning: Versioning::Commit,
         verbatim_video: true,
@@ -459,6 +471,19 @@ pub const CONFIGS: &[ConfigDef] = &[
         videos: &[],
         testing: false,
         note: "The gameinfo.gi and video.txt settings a mod shipped, reviewed when it was installed.",
+        gamebanana: None,
+    },
+    ConfigDef {
+        id: COMPLOCK_ID,
+        name: "CompLock",
+        author: "HoppCX and jcStani",
+        tier: Tier::Balanced,
+        source: "complock",
+        folders: &[],
+        file: "gameinfo.gi",
+        videos: &[],
+        testing: false,
+        note: "CompLock's engine settings, set up from its own page with its mods.",
         gamebanana: None,
     },
 ];
