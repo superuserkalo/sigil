@@ -1,7 +1,7 @@
 # Decisions
 
 Status: active index.
-Updated: 2026-11-25
+Updated: 2026-12-19
 
 A decision record captures a boundary that is costly to reverse. Accepted records are append-only:
 supersede one with a new record instead of rewriting it.
@@ -27,6 +27,7 @@ supersede one with a new record instead of rewriting it.
 | `0017-opt-in-product-data.md` | accepted | "Help build Sigil" opt-in product data |
 | `0018-typesafe-catalog-tags.md` | accepted | Local catalog search index built by the Worker |
 | `0019-community-crosshairs.md` | accepted | Community crosshair library on the Worker |
+| `0020-complock-from-deadlockconfig.md` | accepted | CompLock from deadlockconfig.com, its signed list, fetched on the player's press |
 
 Use this template:
 

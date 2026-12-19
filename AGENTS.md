@@ -116,6 +116,11 @@ These are product constraints, not preferences.
   Stats page shows, rank badges from `api.deadlock-api.com`, item icons from
   `assets-bucket.deadlock-api.com` and Steam avatars from `avatars.steamstatic.com`; each request
   carries the image URL and nothing else about the player (`deadlock_core::stats::art`).
+  CompLock (2026-12-19, owner approved for this feature only): `deadlockconfig.com`, CompLock's
+  own signed pack list and its mod files, only when the player opens CompLock in Performance,
+  checks it again or applies or updates it; nothing about the player is sent and Sigil never
+  bundles or rehosts the files (`deadlock_core::complock`,
+  `docs/decisions/0020-complock-from-deadlockconfig.md`).
 - Preserve MIT attribution for Rune, TinyAgent, Grimoire and every bundled community tool. See
   `THIRD_PARTY_NOTICES.md`. CSDK 12 has no license and is never redistributed.
 - No em dashes in code, UI strings, comments or docs. Use a colon, period or parentheses.

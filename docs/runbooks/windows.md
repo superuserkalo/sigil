@@ -3,7 +3,7 @@
 Status: active. Windows 10 and 11 x64 is the released platform (0.1.42 on 2026-11-25). Builds are
 cross-compiled on macOS with `cargo-xwin`; the installer is built there with NSIS. The list at the
 end says what has not been checked on a real Windows PC by the maintainer.
-Updated: 2026-11-25
+Updated: 2026-12-19
 
 ## What ships
 
@@ -141,6 +141,16 @@ Players run every release on Windows and report problems, but none of these has 
   match. Check that Hit, Headshot, Kill and Immune hit each play the new sound, that a clip longer
   than the stock one plays to its end, and that a stereo clip plays. The file layout is checked by
   `node site/test/hitsound.test.mjs`; see `docs/research/deadlock-hitsounds.md`.
+
+- CompLock (Performance > CompLock, `docs/runbooks/complock.md`), checked on macOS with a fake game
+  folder and the live list only. On a real install: Apply with CompLock's defaults (HUD++, Sound
+  cap, Particle Pruning, the engine settings) lands in slots 01 to 03 or the next free ones and the
+  HUD, sounds and effects change in a match; the field of view at 2.15 and at stock; Hidden damage
+  numbers and Reduced tracers swap only their file; Cloth off (a 109 MB download in two parts)
+  installs and hero models lose their cloth; Update after CompLock publishes a new list; Turn off
+  leaves no CompLock file in `addons` and Valve's values in `gameinfo.gi`; a Steam file check
+  followed by opening Performance puts CompLock's lines back; Launch modded and vanilla with
+  CompLock on; a profile switch with CompLock's mods in it.
 
 `scripts/acceptance.sh` is macOS and Linux oriented; on Windows, use Git Bash and check the same
 steps by hand.

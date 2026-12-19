@@ -3,7 +3,7 @@
 Status: active. Describes the behavior of the code in this repository at 0.1.42. The telemetry
 Worker in `services/telemetry/` is deployed. The desktop app has the Settings > Privacy switches and
 sends only what they allow.
-Updated: 2026-12-11
+Updated: 2026-12-19
 
 This page lists every service Sigil contacts, what each one receives, and how to turn it off.
 Sigil's own receiving end is a Cloudflare Worker in this repository, so the code that handles each
@@ -26,6 +26,7 @@ below and is not repeated in each one. Sigil itself stores no IP address and no 
 | [deadlock-api](#deadlock-api) | Account ids for Stats, crosshair values, match ids and salts | Partly on, see below |
 | [Stats pictures](#stats-pictures) | Nothing from you: image requests for rank badges, item icons and Steam avatars | Only with Player stats on |
 | [GitHub](#github) | Update checks, performance config files, contributor list | On |
+| [CompLock](#complock) | Nothing from you: CompLock's pack list and the mod files you pick | Only when you open or apply CompLock |
 | [Deadworks](#deadworks) | Server list and registry requests, server pings | Only when you use Servers |
 | [Divine Skins](#divine-skins) | Public one-click manifests | Not called today |
 | [Mod sources you add](#mod-sources-you-add) | The catalog request for that source | Only sources you add |
@@ -489,6 +490,16 @@ refuses any other host for these pictures. Each picture is scaled down and kept 
 for 30 days, so it is asked for at most once a month. With Player stats off nothing is fetched. For
 accounts signed in on your PC, the start page shows the avatar Steam already keeps on disk
 (`config/avatarcache`), without a request.
+
+## CompLock
+
+`deadlockconfig.com` (CompLock, by jcStani and HoppCX; owner approved 2026-12-19, ADR 0020). Sigil
+asks it for CompLock's signed pack list when you open CompLock in Performance or press Check again
+there, and downloads the mod files you picked only when you press Apply or Update. The requests are
+plain downloads with Sigil's name as the user agent: no account, no install id, nothing about you
+or your setup. Sigil checks every file against CompLock's signed list and never bundles or hosts
+CompLock's files. deadlockconfig.com is CompLock's own site, behind Cloudflare; its privacy terms
+are its own. Offline mode blocks these requests like every other.
 
 ## GitHub
 
