@@ -1,0 +1,804 @@
+{
+ "about": "CompLock for /deadlock-config's Pack mode, from jcStanii/Complock-App (MIT) by scripts/site-complock.py. The mods are linked on deadlockconfig.com, never copied.",
+ "source": {
+  "repo": "jcStanii/Complock-App",
+  "commit": "7e02cbc21446ecb44ba08a62a11ca078e2111dd3",
+  "date": "2026-12-18",
+  "license": "MIT",
+  "licenseText": "MIT License\n\nCopyright (c) 2026 jcStani\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "url": "https://github.com/jcStanii/Complock-App/tree/7e02cbc21446ecb44ba08a62a11ca078e2111dd3",
+  "site": "https://deadlockconfig.com",
+  "builder": "https://deadlockconfig.com/#build",
+  "kofi": "https://ko-fi.com/deadlockconfig",
+  "authors": "jcStani and HoppCX",
+  "game": "6860"
+ },
+ "bench": {
+  "url": "https://deadlockconfig.com/docs/benchmarks/",
+  "gameinfo": {
+   "avg": "+16.3%",
+   "low": "+14.3%",
+   "vs": "over the stock gameinfo.gi"
+  },
+  "scale": {
+   "avg": 0.9881,
+   "low": 0.9556,
+   "n": 6
+  }
+ },
+ "groups": [
+  {
+   "id": "engine",
+   "title": "Engine fixes"
+  },
+  {
+   "id": "effects",
+   "title": "Effects and map"
+  },
+  {
+   "id": "physics",
+   "title": "Physics"
+  },
+  {
+   "id": "visibility",
+   "title": "Visibility"
+  }
+ ],
+ "config": {
+  "id": "complock",
+  "name": "CompLock",
+  "author": "HoppCX",
+  "note": "CompLock's engine settings.",
+  "testing": false,
+  "source": {
+   "name": "CompLock",
+   "url": "https://github.com/jcStanii/Complock-App",
+   "license": "MIT"
+  },
+  "credit": "CompLock by HoppCX and jcStani",
+  "link": "https://github.com/jcStanii/Complock-App/blob/7e02cbc21446ecb44ba08a62a11ca078e2111dd3/assets/pack-data.json",
+  "version": "7e02cbc",
+  "commit": "7e02cbc21446ecb44ba08a62a11ca078e2111dd3",
+  "date": "2026-12-18",
+  "group": "balanced",
+  "quality": {
+   "drawDistance": "lowered",
+   "models": "kept",
+   "textures": "kept",
+   "colour": "kept",
+   "line": "Lowers draw distance. Keeps model detail, textures and colour."
+  },
+  "convars": [
+   [
+    "cloth_update",
+    "true"
+   ],
+   [
+    "props_break_max_pieces_perframe",
+    "0"
+   ],
+   [
+    "ik_final_fixup_enable",
+    "0"
+   ],
+   [
+    "ik_constraints_enabled",
+    "false"
+   ],
+   [
+    "ik_debug_dogleg3bone_enabled",
+    "false"
+   ],
+   [
+    "ik_debug_fabrik_backwards_enabled",
+    "false"
+   ],
+   [
+    "ik_debug_fabrik_forwards_enabled",
+    "false"
+   ],
+   [
+    "ik_enable",
+    "false"
+   ],
+   [
+    "ik_fabrik_backwards_enabled",
+    "false"
+   ],
+   [
+    "ik_fabrik_forwards_enabled",
+    "false"
+   ],
+   [
+    "ik_planetilt_enable",
+    "false"
+   ],
+   [
+    "animgraph_footlock_calculate_tilt",
+    "false"
+   ],
+   [
+    "animgraph_footlock_enabled",
+    "false"
+   ],
+   [
+    "animgraph_footlock_ground_roll",
+    "false"
+   ],
+   [
+    "animgraph_footlock_hip_offset_enable",
+    "false"
+   ],
+   [
+    "animgraph_footlock_ik_enable",
+    "false"
+   ],
+   [
+    "animgraph_footlock_trace_ground_enabled",
+    "false"
+   ],
+   [
+    "animgraph_footlock_use_hip_shift",
+    "false"
+   ],
+   [
+    "animgraph_slowdownonslopes_enabled",
+    "false"
+   ],
+   [
+    "r_morphing_enabled",
+    "false"
+   ],
+   [
+    "r_smooth_morph_normals",
+    "0"
+   ],
+   [
+    "skeleton_instance_lod_optimization",
+    "true"
+   ],
+   [
+    "r_farz",
+    "7000"
+   ],
+   [
+    "r_mapextents",
+    "7000"
+   ],
+   [
+    "citadel_camera_use_vmdl_flatten_horizontal",
+    "false"
+   ],
+   [
+    "citadel_camera_wobble_disable",
+    "true"
+   ],
+   [
+    "r_citadel_clip_sphere_min_opacity",
+    "0"
+   ],
+   [
+    "citadel_camera_height",
+    "0"
+   ],
+   [
+    "citadel_camera_listening_offset",
+    "-1"
+   ],
+   [
+    "citadel_camera_see_distance_max",
+    "7000"
+   ],
+   [
+    "citadel_camera_soft_collision",
+    "0"
+   ],
+   [
+    "citadel_camera_soft_collision_multi_thread",
+    "0"
+   ],
+   [
+    "rpg_camera_yaw",
+    "0"
+   ],
+   [
+    "r_drawviewmodel",
+    "false"
+   ],
+   [
+    "r_texture_budget_threshold",
+    "0.7"
+   ],
+   [
+    "r_texture_budget_update_period",
+    "0.5"
+   ],
+   [
+    "r_texturefilteringquality",
+    "0"
+   ],
+   [
+    "r_character_decal_resolution",
+    "4"
+   ],
+   [
+    "sc_clutter_enable",
+    "false"
+   ],
+   [
+    "r_world_wind_strength",
+    "0"
+   ],
+   [
+    "r_drawropes",
+    "false"
+   ],
+   [
+    "r_render_hair",
+    "false"
+   ],
+   [
+    "r_grass_end_fade",
+    "0"
+   ],
+   [
+    "r_grass_quality",
+    "0"
+   ],
+   [
+    "r_grass_start_fade",
+    "0"
+   ],
+   [
+    "r_character_decal_monitor_render_res",
+    "64"
+   ],
+   [
+    "r_hair_indirect_transmittance",
+    "false"
+   ],
+   [
+    "r_haircull_percent",
+    "100"
+   ],
+   [
+    "r_monitor_3dskybox",
+    "0"
+   ],
+   [
+    "r_ropetranslucent",
+    "false"
+   ],
+   [
+    "r_world_wind_frequency_grass",
+    "0"
+   ],
+   [
+    "r_world_wind_frequency_trees",
+    "0"
+   ],
+   [
+    "rope_collide",
+    "0"
+   ],
+   [
+    "rope_wind_dist",
+    "0"
+   ],
+   [
+    "sc_clutter_density_full_size",
+    "0.5"
+   ],
+   [
+    "sc_clutter_density_none_size",
+    "1"
+   ],
+   [
+    "wind_system_default_resolution_xy",
+    "0"
+   ],
+   [
+    "wind_system_temporal_smoothing",
+    "false"
+   ],
+   [
+    "sc_instanced_mesh_motion_vectors",
+    "0"
+   ],
+   [
+    "cl_show_splashes",
+    "0"
+   ],
+   [
+    "r_impacts_alt_orientation",
+    "false"
+   ],
+   [
+    "fx_drawmetalspark",
+    "false"
+   ],
+   [
+    "panorama_min_comp_layer_cache_cost",
+    "0"
+   ],
+   [
+    "panorama_panel_occlusion",
+    "0"
+   ],
+   [
+    "citadel_damage_text_cumulative_mode",
+    "1"
+   ],
+   [
+    "panorama_comp_layer_lru_lifetime",
+    "4"
+   ],
+   [
+    "v8_maximum_heap_size_mb",
+    "1024"
+   ],
+   [
+    "citadel_damage_indicator_height",
+    "10"
+   ],
+   [
+    "citadel_damage_indicator_radius",
+    "1"
+   ],
+   [
+    "citadel_damage_indicator_width",
+    "10"
+   ],
+   [
+    "citadel_action_refresh_interval",
+    "0.11"
+   ],
+   [
+    "cc_captiontrace",
+    "0"
+   ],
+   [
+    "cl_generate_postdataupdatepreserved",
+    "false"
+   ],
+   [
+    "audio_viewing_damage_decay_time",
+    "0"
+   ],
+   [
+    "audio_viewing_damage_hold_time",
+    "0"
+   ],
+   [
+    "sc_layer_batch_threshold_fullsort",
+    "80"
+   ],
+   [
+    "citadel_unit_status_healthbar_highlight_speed",
+    "100"
+   ]
+  ],
+  "optIns": [
+   {
+    "key": "r_aspectratio",
+    "value": "2.15",
+    "group": "camera",
+    "groupLabel": "Camera",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "citadel_camera_pitch_default",
+    "value": "0",
+    "group": "camera",
+    "groupLabel": "Camera",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "default_fov",
+    "value": "0",
+    "group": "camera",
+    "groupLabel": "Camera",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "viewmodel_fov",
+    "value": "0",
+    "group": "camera",
+    "groupLabel": "Camera",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "citadel_trooper_glow_disabled",
+    "value": "0",
+    "group": "visibility",
+    "groupLabel": "Visibility",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "citadel_trooper_outline_enabled",
+    "value": "1",
+    "group": "visibility",
+    "groupLabel": "Visibility",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   },
+   {
+    "key": "citadel_boss_glow_disabled",
+    "value": "1",
+    "group": "visibility",
+    "groupLabel": "Visibility",
+    "on": true,
+    "stock": null,
+    "state": "read"
+   }
+  ],
+  "sectionOps": [
+   {
+    "path": [
+     "SceneSystem"
+    ],
+    "key": "CubemapFog",
+    "value": "0",
+    "remove": false
+   },
+   {
+    "path": [
+     "SceneSystem"
+    ],
+    "key": "NonTexturedGradientFog",
+    "value": "0",
+    "remove": false
+   },
+   {
+    "path": [
+     "SceneSystem"
+    ],
+    "key": "VolumetricFog",
+    "value": "0",
+    "remove": false
+   }
+  ],
+  "held": [
+   {
+    "key": "FileSystem/SearchPaths",
+    "place": "2 settings",
+    "reason": "Load order for mods and game content. Sigil keeps yours."
+   }
+  ],
+  "ignored": [],
+  "unknown": [
+   "cloth_update",
+   "props_break_max_pieces_perframe",
+   "ik_final_fixup_enable",
+   "ik_constraints_enabled",
+   "ik_debug_dogleg3bone_enabled",
+   "ik_debug_fabrik_backwards_enabled",
+   "ik_debug_fabrik_forwards_enabled",
+   "ik_fabrik_backwards_enabled",
+   "ik_fabrik_forwards_enabled",
+   "ik_planetilt_enable",
+   "animgraph_footlock_calculate_tilt",
+   "animgraph_footlock_enabled",
+   "animgraph_footlock_ground_roll",
+   "animgraph_footlock_hip_offset_enable",
+   "animgraph_footlock_trace_ground_enabled",
+   "animgraph_footlock_use_hip_shift",
+   "animgraph_slowdownonslopes_enabled",
+   "skeleton_instance_lod_optimization",
+   "citadel_camera_use_vmdl_flatten_horizontal",
+   "citadel_camera_wobble_disable",
+   "r_citadel_clip_sphere_min_opacity",
+   "citadel_camera_listening_offset",
+   "citadel_camera_see_distance_max",
+   "citadel_camera_soft_collision",
+   "citadel_camera_soft_collision_multi_thread",
+   "rpg_camera_yaw",
+   "r_texture_budget_threshold",
+   "r_texture_budget_update_period",
+   "r_texturefilteringquality",
+   "r_character_decal_resolution",
+   "sc_clutter_enable",
+   "r_world_wind_strength",
+   "r_render_hair",
+   "r_grass_end_fade",
+   "r_grass_quality",
+   "r_grass_start_fade",
+   "r_character_decal_monitor_render_res",
+   "r_hair_indirect_transmittance",
+   "r_haircull_percent",
+   "r_monitor_3dskybox",
+   "r_ropetranslucent",
+   "r_world_wind_frequency_grass",
+   "r_world_wind_frequency_trees",
+   "rope_collide",
+   "rope_wind_dist",
+   "sc_clutter_density_full_size",
+   "sc_clutter_density_none_size",
+   "wind_system_default_resolution_xy",
+   "wind_system_temporal_smoothing",
+   "sc_instanced_mesh_motion_vectors",
+   "cl_show_splashes",
+   "r_impacts_alt_orientation",
+   "fx_drawmetalspark",
+   "panorama_min_comp_layer_cache_cost",
+   "panorama_panel_occlusion",
+   "panorama_comp_layer_lru_lifetime",
+   "v8_maximum_heap_size_mb",
+   "citadel_damage_indicator_height",
+   "citadel_damage_indicator_radius",
+   "citadel_damage_indicator_width",
+   "citadel_action_refresh_interval",
+   "cc_captiontrace",
+   "cl_generate_postdataupdatepreserved",
+   "audio_viewing_damage_decay_time",
+   "audio_viewing_damage_hold_time",
+   "sc_layer_batch_threshold_fullsort",
+   "citadel_unit_status_healthbar_highlight_speed",
+   "r_aspectratio",
+   "citadel_camera_pitch_default"
+  ],
+  "video": [],
+  "featured": false,
+  "site": true
+ },
+ "rows": [
+  {
+   "id": "hud",
+   "group": "hud",
+   "title": "HUD++",
+   "text": "Cleaner, lighter HUD with numeric cooldowns, team souls, and boss timers.",
+   "by": "HoppCX and jcStani",
+   "warn": "",
+   "how": "",
+   "avg": "+7.9%",
+   "low": "+8.1%",
+   "estAvg": null,
+   "estLow": null,
+   "vs": "over the stock HUD",
+   "on": false,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-12-10",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-12-10-hud",
+   "choiceLabel": "Damage numbers",
+   "choice": [
+    {
+     "id": "vanilla",
+     "title": "Vanilla damage",
+     "text": "",
+     "avg": null,
+     "low": "—",
+     "default": false,
+     "gameinfo": []
+    },
+    {
+     "id": "cumulative",
+     "title": "Cumulative damage",
+     "text": "",
+     "avg": "+1.8%",
+     "low": "+3.0%",
+     "default": true,
+     "gameinfo": [
+      [
+       "citadel_damage_text_batching_window_individual",
+       "2"
+      ]
+     ]
+    },
+    {
+     "id": "hidden",
+     "title": "Hidden damage",
+     "text": "",
+     "avg": "+2.8%",
+     "low": "+5.4%",
+     "default": false,
+     "gameinfo": [
+      [
+       "citadel_damage_text_batching_window_individual",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soundcap",
+   "group": "engine",
+   "title": "Sound stack update cap",
+   "text": "Playing sounds update about 60 times a second instead of every frame.",
+   "by": "HoppCX",
+   "warn": "",
+   "how": "By default, the engine recalculates spatial audio for every active sound on every frame (around 80 at once in a team fight). With this cap, each sound updates every 15-17 ms, roughly matching the 64 Hz server tick rate, on a staggered timer so updates spread across frames. New sounds still trigger immediately.",
+   "avg": "+9.7%",
+   "low": "+11.1%",
+   "estAvg": null,
+   "estLow": null,
+   "vs": "",
+   "on": true,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-11-08",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-08-soundcap"
+  },
+  {
+   "id": "particles",
+   "group": "effects",
+   "title": "Particle Pruning",
+   "text": "Effects keep their shapes and warnings, without the glow, smoke and sparks.",
+   "by": "HoppCX and jcStani",
+   "warn": "",
+   "how": "Abilities, items, explosions and pickups lose their glow, flashes, sparks and smoke; bosses only when idle or dying. The map loses its fog, steam, smoke and street light glow, movement raises no dust, and the decoration that stays draws half as many particles.",
+   "avg": "+7.7%",
+   "low": "+5.1%",
+   "estAvg": null,
+   "estLow": null,
+   "vs": "",
+   "on": true,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-11-23",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-23-particles",
+   "choiceLabel": "",
+   "choice": [
+    {
+     "id": "stock",
+     "title": "Stock tracers and hit effects",
+     "text": "Default tracers, minus blood and impact debris on heroes.",
+     "avg": "+7.7%",
+     "low": "+5.1%",
+     "default": true,
+     "gameinfo": []
+    },
+    {
+     "id": "reduced",
+     "title": "Reduced tracers and hit effects",
+     "text": "Fainter tracers. No bullet impacts, blood or headshot effects.",
+     "avg": "+9.3%",
+     "low": "+6.3%",
+     "default": false,
+     "gameinfo": []
+    }
+   ]
+  },
+  {
+   "id": "lowdetailmap",
+   "group": "effects",
+   "title": "Low detail map",
+   "text": "414 textures and 676 materials swapped for low-detail versions.",
+   "by": "jcStani",
+   "warn": "",
+   "how": "Smaller textures need less VRAM and memory bandwidth, and simpler materials are cheaper to shade.",
+   "avg": "+3.8%",
+   "low": "±0%",
+   "estAvg": "+1.4%",
+   "estLow": "+1.3%",
+   "vs": "",
+   "on": false,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-12-11",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-12-11-lowdetailmap"
+  },
+  {
+   "id": "brighterlighting",
+   "group": "effects",
+   "title": "Brighter lighting",
+   "text": "Brighter, flatter lighting with vignette, base bloom, and lamp/storm glow removed.",
+   "by": "BreadRollius",
+   "warn": "",
+   "how": "Vignette, local exposure, and bloom run full-screen passes every frame. A retuned tonemap keeps visibility bright, and smaller funnel clouds cut down transparent overdraw.",
+   "avg": "+2.9%",
+   "low": "±0%",
+   "estAvg": "+2.1%",
+   "estLow": "+1.2%",
+   "vs": "",
+   "on": false,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-11-04",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-04-brighterlighting"
+  },
+  {
+   "id": "cloth",
+   "group": "physics",
+   "title": "Cloth simulation off",
+   "text": "Coats, capes, skirts and dresses removed from the 17 heroes that have them. Removes model shading.",
+   "by": "HoppCX",
+   "warn": "Not compatible with other mods that replace hero models.",
+   "how": "Cloth simulates every frame. Disabling simulation alone freezes coats and capes in their rest pose, so they're removed from the models instead. Hair, tails, and straps remain static.",
+   "avg": "+2.8%",
+   "low": "+3.4%",
+   "estAvg": null,
+   "estLow": null,
+   "vs": "",
+   "on": false,
+   "mod": true,
+   "gameinfo": [
+    [
+     "cloth_update",
+     "false"
+    ]
+   ],
+   "updated": "2026-12-11",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-12-11-cloth"
+  },
+  {
+   "id": "ragdolls",
+   "group": "physics",
+   "title": "Ragdolls off",
+   "text": "Heroes and troopers don't ragdoll when they die.",
+   "by": "",
+   "warn": "Players caught in Doorman's ultimate sometimes fade.",
+   "how": "Skips client-side ragdoll physics when heroes and troopers die.",
+   "avg": "+2.6%",
+   "low": "±0%",
+   "estAvg": "±0%",
+   "estLow": "±0%",
+   "vs": "",
+   "on": false,
+   "mod": false,
+   "gameinfo": [
+    [
+     "cl_disable_ragdolls",
+     "true"
+    ]
+   ],
+   "updated": "2026-11-22",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-22-ragdolls"
+  },
+  {
+   "id": "hpbars",
+   "group": "visibility",
+   "title": "jcStani's HP Bars",
+   "text": "Performance-neutral hero health bars (blue for allies, yellow for enemies, HP number above enemy bars).",
+   "by": "jcStani",
+   "warn": "",
+   "how": "A plain stylesheet with no scripts, so the game updates them like the stock bars.",
+   "avg": null,
+   "low": null,
+   "estAvg": null,
+   "estLow": null,
+   "vs": "",
+   "on": false,
+   "mod": true,
+   "gameinfo": [],
+   "updated": "2026-11-26",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-26-hpbars"
+  },
+  {
+   "id": "ticklines",
+   "group": "physics",
+   "title": "Health tick lines off",
+   "text": "For custom health bars without ticks (jcStani's HP Bars or HP Bar Builder).",
+   "by": "HoppCX",
+   "warn": "Also removes tick lines from stock health bars and HP Bar Builder styles that use them.",
+   "how": "Custom health bars only hide tick lines visually; the engine still creates and lays out a panel for every health increment. Setting the increment to 1,000,000 prevents those panels from being created.",
+   "avg": "+1.0%",
+   "low": "+1.2%",
+   "estAvg": null,
+   "estLow": null,
+   "vs": "",
+   "on": false,
+   "mod": false,
+   "gameinfo": [
+    [
+     "citadel_unit_status_breakpoint_line_small_amt",
+     "1000000"
+    ]
+   ],
+   "updated": "2026-11-18",
+   "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-18-ticklines"
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+  "about": "The rows of /deadlock-config's Pack mode, in page order (configs-pack.js reads it). A row is one of: {\"complock\": id}, a row of CompLock's own from complock.json; {\"kind\": \"tweak\"}, community config settings: every key that matches `keys` (first row wins, CompLock's exact keys before any pattern) with values from the configs its variants name. A variant with `lines` writes those lines itself (the field of view values past the configs' 100). Texts are Sigil's own words; Valve's descriptions come from convars.json. No row states a frame rate: numbers come only from CompLock's measurements (complock.json). See docs/runbooks/config-builder-pack.md.",
+  "base": {
+    "default": "complock",
+    "chips": [
+      [
+        "complock",
+        "CompLock"
+      ],
+      [
+        "piggy",
+        "Light"
+      ],
+      [
+        "optilock-fps",
+        "Balanced"
+      ],
+      [
+        "sqooky",
+        "Max FPS"
+      ],
+      [
+        "deadlock-max-fps",
+        "Potato"
+      ]
+    ]
+  },
+  "groups": [
+    {
+      "id": "engine",
+      "title": "Engine and frame rate",
+      "line": "How the game spends each frame."
+    },
+    {
+      "id": "effects",
+      "title": "Effects and map",
+      "line": "Less to draw. These change how the game looks."
+    },
+    {
+      "id": "physics",
+      "title": "Physics and animation",
+      "line": "Less to move each frame."
+    },
+    {
+      "id": "visibility",
+      "title": "Visibility",
+      "line": "What stands out in a fight."
+    },
+    {
+      "id": "camera",
+      "title": "HUD and camera",
+      "line": "What you see and how much of it."
+    }
+  ],
+  "rows": [
+    {
+      "complock": "soundcap"
+    },
+    {
+      "id": "framecap",
+      "group": "engine",
+      "kind": "tweak",
+      "title": "No frame rate cap",
+      "text": "Lifts the game's frame rate limit in matches and sets one for the menus.",
+      "keys": "^fps_max|^engine_no_focus_sleep$|^engine_low_latency",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "complock": "particles"
+    },
+    {
+      "complock": "lowdetailmap"
+    },
+    {
+      "complock": "brighterlighting"
+    },
+    {
+      "id": "shadows",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Shadows off",
+      "text": "Turns shadow casting off and shrinks the shadow maps. Every community config here does.",
+      "keys": "^(?!panorama_)(?:.*shadow|csm_|lb_csm|.*sparseshadow|lb_dynamic_shadow|.*barnlight|lb_sun_csm|lb_precomputed|lb_mixed|lb_enable_fog_mixed)",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "drawdist",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Draw distance",
+      "text": "Moves the far clipping plane closer: past it, nothing is drawn. The number is the distance.",
+      "note": "The shorter it is, the more far things pop in as you get closer.",
+      "keys": "^r_farz$|^r_mapextents$|^sc_fade_distance_scale_override$|^r_particle_max_draw_distance$",
+      "variants": [
+        {
+          "id": "6800",
+          "label": "6800",
+          "from": "sqooky"
+        },
+        {
+          "id": "6000",
+          "label": "6000",
+          "from": "sqooky-max"
+        },
+        {
+          "id": "4500",
+          "label": "4500",
+          "from": "kaizu"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Model detail",
+      "text": "Switches models to their simpler versions sooner, and skips small ones.",
+      "keys": "^sc_screen_size_lod_scale_override$|^r_size_cull_threshold$|^sc_.*lod",
+      "variants": [
+        {
+          "id": "lower",
+          "label": "Lower",
+          "from": "sqooky"
+        },
+        {
+          "id": "low",
+          "label": "Low",
+          "from": "optilock-fps"
+        },
+        {
+          "id": "lowest",
+          "label": "Lowest",
+          "from": "optilock-ultra-potato"
+        }
+      ]
+    },
+    {
+      "id": "textures",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Texture size",
+      "text": "Caps how large a texture the game streams in, and lowers texture filtering.",
+      "keys": "^r_texture|^r_fallback_texture|^rtx_texture|texturefiltering",
+      "variants": [
+        {
+          "id": "128",
+          "label": "Up to 128",
+          "from": "sqooky"
+        },
+        {
+          "id": "64",
+          "label": "Up to 64",
+          "from": "optilock-fps"
+        },
+        {
+          "id": "1",
+          "label": "Up to 1",
+          "from": "optilock-community"
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Particle detail",
+      "text": "Fewer and simpler particles, no splashes or metal sparks, and no light from particles.",
+      "keys": "particle|^fx_|splash|half_res_noisy|impacts",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Lighting detail",
+      "text": "Turns off ambient occlusion, area lights and the sun's light, and simplifies the rest.",
+      "keys": "(?:^|_)(?:light|lights|lighting|lightmap|lightmaps)(?:_|$)|arealights|sunlight|rendersun|ssao|aoproxy|ambient|cubemap|indirect|distancefield",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Colour correction off",
+      "text": "Turns off the game's colour grading.",
+      "note": "The picture gets darker and greyer.",
+      "keys": "^mat_colorcorrection$",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-potato"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Bloom, fog and blur off",
+      "text": "Turns off bloom, fog and depth of field.",
+      "keys": "bloom|depth_?of_?field|depthoffield|^r_postprocess|tonemap|fog",
+      "variants": [
+        {
+          "id": "on",
+          "from": "sqooky"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "group": "effects",
+      "kind": "tweak",
+      "title": "Grass, wind and ropes",
+      "text": "Turns off grass, clutter, wind and ropes, and simplifies hair.",
+      "keys": "grass|clutter|wind|rope|hair",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "complock": "cloth"
+    },
+    {
+      "complock": "ragdolls"
+    },
+    {
+      "complock": "ticklines"
+    },
+    {
+      "id": "animation",
+      "group": "physics",
+      "kind": "tweak",
+      "title": "Animation detail",
+      "text": "Turns off foot placement, facial flex and body morphs.",
+      "keys": "^ik_|footlock|boneflex|morph|cloth_sim",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "gore",
+      "group": "physics",
+      "kind": "tweak",
+      "title": "Blood, gibs and debris",
+      "text": "No blood or gibs, and fewer pieces when things break.",
+      "keys": "violence|gib|break_max|props_break|blood",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "shake",
+      "group": "physics",
+      "kind": "tweak",
+      "title": "Camera shake off",
+      "text": "No screen shake on melee hits and no camera wobble.",
+      "keys": "shake|wobble",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "complock": "hpbars"
+    },
+    {
+      "id": "glow",
+      "group": "visibility",
+      "kind": "tweak",
+      "title": "Glow and outlines",
+      "text": "Boss, trooper and health bar glow off, enemy heroes outlined.",
+      "keys": "glow|outline",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "tracers",
+      "group": "visibility",
+      "kind": "tweak",
+      "title": "Your own tracers off",
+      "text": "Hides the tracers of your own shots. Everyone else's stay.",
+      "keys": "^r_drawtracers_firstperson$",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-fps"
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "group": "visibility",
+      "kind": "tweak",
+      "title": "Lower detail on your hero",
+      "text": "Draws your own hero with the simpler models too.",
+      "note": "Deadlock Max FPS keeps this off, so your gun and suitcase stay visible.",
+      "keys": "^citadel_player_model_force_highest_lod$",
+      "variants": [
+        {
+          "id": "on",
+          "from": "optilock-community"
+        }
+      ]
+    },
+    {
+      "complock": "hud"
+    },
+    {
+      "id": "fov",
+      "group": "camera",
+      "kind": "tweak",
+      "fov": true,
+      "title": "Field of view",
+      "text": "How wide the camera sees. The setting counts a 4:3 screen; the width shown is the one on a 16:9 screen.",
+      "note": "Valve lists 90 as the top. Wider values work from gameinfo.gi, as OptiLock's 100 does.",
+      "keys": "^citadel_camera_hero_fov$",
+      "variants": [
+        {
+          "id": "100",
+          "label": "100",
+          "from": "optilock-fps"
+        },
+        {
+          "id": "110",
+          "label": "110",
+          "lines": [
+            [
+              "citadel_camera_hero_fov",
+              "110"
+            ]
+          ]
+        },
+        {
+          "id": "120",
+          "label": "120",
+          "lines": [
+            [
+              "citadel_camera_hero_fov",
+              "120"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aspect",
+      "group": "camera",
+      "kind": "tweak",
+      "title": "View stretch",
+      "text": "Sets the aspect ratio the camera draws for. CompLock and the community configs use it to widen the view.",
+      "keys": "^r_aspectratio$",
+      "variants": [
+        {
+          "id": "2.15",
+          "label": "2.15",
+          "from": "optilock-fps"
+        },
+        {
+          "id": "2.3",
+          "label": "2.3",
+          "from": "piggy"
+        },
+        {
+          "id": "2.5",
+          "label": "2.5",
+          "from": "sqooky"
+        }
+      ]
+    }
+  ]
+}

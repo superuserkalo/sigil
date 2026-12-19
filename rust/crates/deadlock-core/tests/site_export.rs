@@ -209,3 +209,45 @@ fn crosshair_web_parity_is_current() {
     let expected = std::fs::read_to_string(&path).unwrap_or_else(|_| panic!("{} missing: run with DAH_BLESS=1", path.display()));
     assert_eq!(text, expected, "crosshair-web-parity.json is stale: run with DAH_BLESS=1");
 }
+
+/// CompLock's gameinfo.gi as a config for the page's Pack mode (`site/data/configs/complock.json`),
+/// through the same diff and classification as every other config. CompLock publishes the file in
+/// jcStani's Complock-App repository under MIT; `scripts/site-complock.py` fetches it at a pinned
+/// commit and runs this with:
+///   DAH_COMPLOCK_GI        CompLock's gameinfo.gi
+///   DAH_COMPLOCK_BASELINE  the stock gameinfo.gi the community configs are diffed against
+///   DAH_COMPLOCK_OUT       where to write the config as the page reads it
+/// The script fills in CompLock's own name, source and licence afterwards.
+#[test]
+#[ignore = "input files: run scripts/site-complock.py"]
+fn export_complock() {
+    let var = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} is not set"));
+    let text = std::fs::read_to_string(var("DAH_COMPLOCK_GI")).unwrap();
+    let baseline = std::fs::read_to_string(var("DAH_COMPLOCK_BASELINE")).unwrap();
+    let def: &'static catalog::ConfigDef = Box::leak(Box::new(catalog::ConfigDef {
+        id: "complock",
+        name: "CompLock",
+        author: "HoppCX",
+        tier: catalog::Tier::Balanced,
+        source: "mod",
+        folders: &[],
+        file: "gameinfo.gi",
+        videos: &[],
+        testing: false,
+        note: "",
+        gamebanana: None,
+    }));
+    let meta = performance::fetch::CachedConfig {
+        id: "complock".into(),
+        version: String::new(),
+        commit: String::new(),
+        date: String::new(),
+        path: "gameinfo.gi".into(),
+        blob: String::new(),
+        videos: Vec::new(),
+    };
+    let parsed = performance::generate::parse(&baseline);
+    let config = performance::Config::from_texts(def, &meta, &parsed, &text, &[], None);
+    let value = site_export::config_json(&config, None);
+    write_json(Path::new(&var("DAH_COMPLOCK_OUT")), &value);
+}
