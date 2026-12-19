@@ -24,6 +24,7 @@ OptimizationLock keeps), nothing else. Runs cargo for the diff. Review and commi
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -63,8 +64,9 @@ def export_config(gameinfo, baseline):
 
 
 def pct(v):
-    """CompLock writes gains as text ("+7.9%", "±0%", "—"). Kept as written: the page shows them."""
-    return v if isinstance(v, str) and v.strip() else None
+    """CompLock writes gains as text ("+7.9%", "±0%"), kept as written: the page shows them. Its
+    placeholder for "not measured" (a dash) becomes None, so the page shows nothing there."""
+    return v if isinstance(v, str) and re.search(r"\d", v) else None
 
 
 def lines(d):

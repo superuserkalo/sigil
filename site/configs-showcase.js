@@ -19,7 +19,8 @@
   "use strict";
 
   var BASE = "/img/showcase/";
-  var ID = /^(config:[a-z0-9][a-z0-9-]{0,63}|set:[a-z0-9_]{1,80}(=[A-Za-z0-9._-]{1,32})?|fov)$/;
+  // Pack mode rows take "pack:<row>" and "pack:<row>:<version>" (configs-pack-view.js).
+  var ID = /^(config:[a-z0-9][a-z0-9-]{0,63}|set:[a-z0-9_]{1,80}(=[A-Za-z0-9._-]{1,32})?|fov|pack:[a-z0-9][a-z0-9-]{0,63}(:[a-z0-9][a-z0-9._-]{0,31})?)$/;
   var NAME = /^[a-z0-9][a-z0-9._-]{0,95}$/;
   var KINDS = { poster: /\.(webp|avif|jpg|jpeg|png)$/, webm: /\.webm$/, mp4: /\.mp4$/ };
 

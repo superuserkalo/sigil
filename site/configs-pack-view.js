@@ -26,7 +26,7 @@
 
   // ---------------------------------------------------------------- pieces
 
-  // CompLock's numbers as it publishes them: "+9.7%" average and 1% low. "—" and "±0%" stay as
+  // CompLock's numbers as it publishes them: "+9.7%" average and 1% low. "±0%" stays as
   // written. Nothing for a row without a measurement.
   function numsHtml(b, cls) {
     if (!b || !(b.avg || b.low)) return "";

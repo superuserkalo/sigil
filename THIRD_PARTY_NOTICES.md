@@ -248,6 +248,18 @@ for redistribution.
   commit and the licence named on the page; the `gameinfo.gi` it patches in the visitor's browser
   names the licence and source in its marker lines, as the app's does.
 
+**CompLock (deadlockconfig.com)**
+- Source: https://github.com/jcStanii/Complock-App (`assets/pack-data.json`), by jcStani and
+  HoppCX. Site: https://deadlockconfig.com.
+- License: MIT, Copyright (c) 2026 jcStani. The licence text ships in
+  `site/data/configs/complock.json` and in every zip the config builder makes with CompLock's
+  lines (`LICENSE-CompLock.txt`).
+- Use: the website's config builder (Pack mode) takes CompLock's `gameinfo.gi` values, its row
+  names, lines and published benchmark numbers from that file at a pinned commit
+  (`scripts/site-complock.py`), credits jcStani and HoppCX on every CompLock row and names CompLock
+  and MIT in the `gameinfo.gi` marker. CompLock's mods (.vpk), pictures and clips are not copied:
+  the page links to deadlockconfig.com for them. The app does not use CompLock.
+
 **Deadlock Max FPS (gun fix)**
 - Source: https://github.com/superuserkalo/deadlock-max-fps, by Sigil's owner; builds on
   OptiLock (dacooderr), OptimizationLock (Sqooky), boot and kaizuchanerus.

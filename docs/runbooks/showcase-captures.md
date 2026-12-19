@@ -97,6 +97,22 @@ without. Crop these to the part of the screen they are about, then scale to 1280
 The value is written the way the row stores it: `true` or `false` for a switch, the number for a
 choice. File names: `set-<convar>-<value>.webp` (and `.webm`, `.mp4` for a clip).
 
+### Pack rows (id `pack:<row>` or `pack:<row>:<version>`)
+
+A Pack mode row that is on looks for the entry of its current version first
+(`pack:drawdist:4500`), then the row's (`pack:shadows`). Row ids are those in
+`site/data/configs/pack.json` (`shadows`, `drawdist`, `models`, ...) and `cl-<id>` for CompLock's
+rows (`cl-particles:reduced`). Our own captures only: CompLock's pictures and clips stay on
+deadlockconfig.com unless jcStani and HoppCX give written permission, which goes in the entry's
+commit message. File names: `pack-<row>[-<version>].webp`.
+
+| Priority | Id | Capture | Kind |
+| --- | --- | --- | --- |
+| 1 | `pack:drawdist:4500` | The middle lane from base: the far end fades out early. | poster |
+| 1 | `pack:shadows` | A hero in the sun, with and without shadows (two frames side by side). | poster |
+| 2 | `pack:models:lowest` | A hero at mid distance, in its simpler model. | poster |
+| 2 | `pack:colour` | The same street, darker and greyer. | poster |
+
 ## Encoding
 
 `raw.mp4` is your recording, `NAME` the file name without its extension. Start (`-ss`) and length

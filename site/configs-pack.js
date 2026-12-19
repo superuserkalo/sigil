@@ -333,8 +333,10 @@
     // The damage numbers picked, against HUD++'s default.
     var dflt = hud.choice.filter(function (c) { return c.isDefault; })[0];
     var pick = hud.choice.filter(function (c) { return c.id === stateOfRow[hud.id]; })[0] || dflt;
-    if (pick && dflt && pick.bench && dflt.bench && times(more, pick.bench, dflt.bench)) count++;
-    else if (pick && dflt && pick.id !== dflt.id && !pick.bench) left.push(hud);
+    // CompLock measured the damage numbers against vanilla's: a choice without a number is that
+    // baseline, so it counts as no gain.
+    var zero = { avg: "+0%", low: "+0%" };
+    if (pick && dflt && times(more, pick.bench || zero, dflt.bench || zero)) count++;
     res.rows.forEach(function (u) {
       var r = u.row;
       if (r === hud) return;

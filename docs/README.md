@@ -55,6 +55,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `runbooks/complock.md` | active | CompLock in Performance: how deadlockconfig.com serves it, the code, tests, open items. |
 | `runbooks/performance.md` | active | Startup, frame time, size and memory: method, measured results, remaining work. |
 | `runbooks/patch-diffs.md` | active | Deadlock patch diffs on sigilmods.app/patches: which builds get a page, rows and layers, the patch JSON schema, the notes check, hero pages, the undocumented changes page, search engines and IndexNow, the publishing workflow, backfill, and the console command index it also refreshes. |
+| `runbooks/config-builder-pack.md` | active | The config builder's Pack mode (default since 2026-12-19): rows from CompLock (MIT) and the community configs, CompLock's measured numbers and estimate, the share link, what is left. |
 | `runbooks/showcase-captures.md` | active | The pictures and clips for the config builder's cards and rows: the capture list, the ffmpeg encoding, the `site/data/showcase.json` entry. None captured yet. |
 | `runbooks/patch-watch.md` | active | The patch watcher Worker (`services/patch-watch`): signals and intervals, the free plan arithmetic, switching on the dispatch and Discord, `/status`, what it stores, how to stop it. Deployed log-only. |
 | `runbooks/feedback-factory.md` | active | The feedback factory on the owner's Mac: a scheduled check for new feedback and crash reports, a locked-down fix agent that works on a local branch, and the email to the owner. |

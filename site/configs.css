@@ -1269,7 +1269,8 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
 }
 .pk-chip > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .pk-chip__label { color: var(--prose); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
-.pk-chip__sub { color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.pk-chip__sub { color: var(--muted); font-size: 0.75rem; line-height: 1.4; overflow-wrap: anywhere; }
+.pk-chip__label { overflow-wrap: anywhere; }
 .pk-chip__num { margin-top: 2px; color: var(--prose); font-family: var(--ctl-mono); font-size: 0.6875rem; line-height: 1.4; }
 .pk-chips--wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .pk-chip.is-on, .pk-chip:has(input:checked) { background: var(--ctl-tint); border-color: var(--ink); }

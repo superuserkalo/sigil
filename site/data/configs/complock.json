@@ -578,7 +578,7 @@
      "title": "Vanilla damage",
      "text": "",
      "avg": null,
-     "low": "—",
+     "low": null,
      "default": false,
      "gameinfo": []
     },

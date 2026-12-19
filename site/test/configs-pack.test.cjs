@@ -175,6 +175,14 @@ check("the default pack's estimate is CompLock's own: +48.2% average, +44.1% 1% 
   assert.deepStrictEqual(plain(e.left), []);
 });
 
+check("the damage numbers count against vanilla's, as CompLock measured them", () => {
+  const def = P.estimate(m, { base: "complock", rows: {} });
+  const vanilla = P.estimate(m, { base: "complock", rows: { "cl-hud": "vanilla" } });
+  const hidden = P.estimate(m, { base: "complock", rows: { "cl-hud": "hidden" } });
+  assert.ok(vanilla.avg < def.avg && hidden.avg > def.avg);
+  assert.deepStrictEqual(plain(vanilla.left), []);
+});
+
 check("every CompLock row on gives CompLock's measured full pack", () => {
   const all = { "cl-lowdetailmap": "1", "cl-brighterlighting": "1", "cl-cloth": "1", "cl-ragdolls": "1", "cl-ticklines": "1", "cl-hpbars": "1", "cl-particles": "reduced" };
   const e = P.estimate(m, { base: "complock", rows: all });
@@ -225,6 +233,14 @@ check("a link takes only bases and states the page offers", () => {
   // "As the base has it" only where the base writes the row.
   assert.deepStrictEqual(plain(P.decode(m, { b: "piggy", r: { drawdist: "base" } }).pack.rows), {});
   assert.deepStrictEqual(plain(P.decode(m, null).pack), { base: "complock", rows: {} });
+});
+
+check("the showcase manifest takes media for a pack row and for one of its versions", () => {
+  const SC = load("configs-showcase.js");
+  const entry = { poster: "pack-shadows.webp", alt: "Shadows off.", w: 1280, h: 720 };
+  const m = SC.parse({ items: { "pack:shadows": entry, "pack:drawdist:4500": entry, "pack:Bad": entry } });
+  assert.ok(m.items["pack:shadows"] && m.items["pack:drawdist:4500"]);
+  assert.strictEqual(m.dropped.length, 1);
 });
 
 console.log(passed + " passed");
