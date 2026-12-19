@@ -197,7 +197,14 @@ const WIDE = Buffer.from(JSON.stringify({ s: { citadel_camera_overrides_enabled:
   .toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const GB = Buffer.from(JSON.stringify({ p: { i: "gb-dyson" } })).toString("base64").replace(/=+$/, "");
 const click = (sel) => "document.querySelector('" + sel + "').click()";
+// A pack with community rows on top of another base, CompLock rows changed and a version picked.
+const PACK = Buffer.from(JSON.stringify({ k: { b: "sqooky", r: { shadows: "on", drawdist: "4500", models: "lowest", fov: "110", "cl-cloth": "1", "cl-particles": "reduced" } } }))
+  .toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const STATES = [
+  ["pack", "", ""],
+  ["pack-changed", "#pack~" + PACK, ""],
+  ["pack-details", "#pack", click("#pk-d-base") + "; await new Promise((r) => setTimeout(r, 100)); " + click("#pk-d-cl-soundcap") + "; await new Promise((r) => setTimeout(r, 100)); " + click("#pk-how")],
+  ["pack-sheet", "#pack", "var b = document.querySelector('[data-sheet-open]'); if (b && b.offsetParent) b.click()"],
   ["config", "#performance", ""],
   ["config-more", "#performance", click("[data-more] summary")],
   ["config-gamebanana", "#performance~" + GB, ""],

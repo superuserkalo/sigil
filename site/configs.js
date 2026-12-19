@@ -489,7 +489,7 @@
   function renderNav() {
     if (!navMount) return;
     var next = nextStep(), prev = prevStep();
-    if (S.tab === "server") { navMount.innerHTML = ""; return; }
+    if (S.tab === "server" || S.tab === "pack") { navMount.innerHTML = ""; return; }
     var out = [];
     out.push(prev ? '<button type="button" class="cb-btn" id="nav-prev" data-go="prev">Back</button>' : "<span></span>");
     out.push('<span class="cb-nav__end">');

@@ -51,11 +51,16 @@
     }
     var out = [];
     var dflt = SP.defaultState(m, b, row);
-    if (dflt === "base") out.push({ id: "base", label: "As " + b.name, sub: "Its own values" });
+    if (dflt === "base") {
+      var own = SP.baseLines(m, b, row);
+      out.push({ id: "base", label: "As " + b.name, sub: own.length === 1 ? own[0][0] + " " + own[0][1] : own.length + " of its lines" });
+    }
     row.variants.forEach(function (v) {
-      var sub = v.source ? v.source.name : "Your value";
+      var label = v.label, sub = v.source ? v.source.name : "Your value";
+      // A row with one version is named by the config it comes from.
+      if (!label) { label = v.source ? v.source.name : "On"; sub = v.source ? "by " + v.source.author : ""; }
       if (row.fov && SC) sub = Math.round(SC.onScreen(Number(v.id))) + "° on 16:9";
-      out.push({ id: v.id, label: v.label || "On", sub: sub });
+      out.push({ id: v.id, label: label, sub: sub });
     });
     return out;
   }
@@ -147,13 +152,15 @@
       '<h4 class="pk-row__title" id="pk-t-' + id + '">' + h(row.title) + tag + "</h4>" +
       '<p class="pk-row__text">' + h(row.text) + "</p>" +
       (row.note ? '<p class="pk-row__note">' + h(row.note) + "</p>" : "") +
+      "</div>" +
+      '<div class="pk-row__side">' + numsHtml(bench, on ? "" : "is-off") + get + "</div>" +
+      '<div class="pk-row__more">' +
       (showChips ? chipsHtml(row, state, choices) : "") +
       (row.fov && on ? fovHtml(state) : "") +
       (on ? media : "") +
-      '<p class="pk-row__meta">' + meta.join('<span class="pk-dot" aria-hidden="true"></span>') + "</p>" +
+      '<p class="pk-row__meta">' + meta.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</p>" +
       details +
       "</div>" +
-      '<div class="pk-row__side">' + numsHtml(bench, on ? "" : "is-off") + get + "</div>" +
       "</article>";
   }
 
@@ -190,11 +197,13 @@
       '<div class="pk-row__body">' +
       '<h4 class="pk-row__title" id="pk-t-base">gameinfo.gi</h4>' +
       '<p class="pk-row__text">The engine settings the rows below start from. Your own file is patched in your browser, every line marked, so Sigil can take it out again.</p>' +
-      '<div class="pk-base">' + chipHtml + '<div class="pk-base__more"><span>Or start from</span>' + select + "</div></div>" +
-      '<p class="pk-row__meta">' + meta.join('<span class="pk-dot" aria-hidden="true"></span>') + "</p>" +
-      (open.base ? '<div class="pk-details" id="pk-dd-base">' + (b.note ? '<p class="pk-details__how">' + h(b.note) + " " + h(b.quality.line) + "</p>" : "") + linesPre(lines) + "</div>" : "") +
       "</div>" +
       '<div class="pk-row__side">' + numsHtml(bench) + "</div>" +
+      '<div class="pk-row__more">' +
+      '<div class="pk-base">' + chipHtml + '<div class="pk-base__more"><span>Or start from</span>' + select + "</div></div>" +
+      '<p class="pk-row__meta">' + meta.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</p>" +
+      (open.base ? '<div class="pk-details" id="pk-dd-base">' + (b.note ? '<p class="pk-details__how">' + h(b.note) + " " + h(b.quality.line) + "</p>" : "") + linesPre(lines) + "</div>" : "") +
+      "</div>" +
       "</article>";
   }
 
@@ -299,10 +308,9 @@
     var m = model();
     if (!m) return "";
     var s = SP.summary(m, B.pack.state());
-    var parts = [s.base.name, s.settings + " settings"];
     var e = SP.estimate(m, B.pack.state());
-    if (!e.none) parts.push(SP.signed(e.avg) + " est.");
-    return parts.join(", ");
+    var parts = e.none ? [] : [SP.signed(e.avg) + " est."];
+    return parts.concat([s.base.name, s.settings + " settings"]).join(", ");
   }
 
   // ---------------------------------------------------------------- input
