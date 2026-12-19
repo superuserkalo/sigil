@@ -43,7 +43,7 @@ CONTENT = ROOT / "content"
 TODAY = "2026-11-25"  # the day the site went live: datePublished of its first pages
 # When the home page last changed in substance (its sitemap lastmod). Content pages carry their
 # own `updated:` in front matter. Hand-set dates, so a rebuild never moves them.
-HOME_UPDATED = "2026-12-11"
+HOME_UPDATED = "2026-12-19"
 
 GITHUB = "https://github.com/superuserkalo/sigil"
 # The project's first commit in the public repository (git log --reverse); the first release,
@@ -82,7 +82,7 @@ SUMMARY = (
 
 GROUPS = ["Mods", "Play", "Customise", "Insight", "Tools"]
 # Every group of pages, as the home page lists them.
-ALL_GROUPS = GROUPS + ["Guides", "Help"]
+ALL_GROUPS = GROUPS + ["Guides", "Help", "Compare"]
 
 
 def group_links(pages, group):
@@ -245,10 +245,29 @@ def absolute_md(text):
     return re.sub(r"\]\((/[^)]*)\)", lambda m: "](" + SITE + m.group(1) + ")", text)
 
 
+def table_cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def table_html(rows, label):
+    """A Markdown pipe table as a scrolling region: the header row is the column heads, the first
+    cell of each row its row head. Under 640 px the region scrolls sideways with the row heads held
+    at the left (styles.css, .tbl). label names the region for screen readers."""
+    head, body = rows[0], rows[2:]
+    ths = "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+    trs = "".join(
+        "<tr>" + f'<th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
+        for r in (table_cells(x) for x in body))
+    cols = len(head)
+    return (f'<div class="tbl tbl--c{cols}" role="region" aria-label="{esc(label)}" tabindex="0">'
+            f'<table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>')
+
+
 def md_to_html(body, first_image_eager=True):
     lines = body.strip("\n").split("\n")
     out, para, i = [], [], 0
     seen_image = False
+    last_heading = "Comparison"
 
     def flush():
         if para:
@@ -270,7 +289,16 @@ def md_to_html(body, first_image_eager=True):
             level = len(m.group(1))
             text = m.group(2)
             hid = slugify(text)
+            last_heading = plain(text)
             out.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
+        elif line.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append(lines[i])
+                i += 1
+            out.append(table_html([table_cells(rows[0]), None] + rows[2:], last_heading))
+            continue
         elif m := re.match(r"^!\[(.+)\]\((.+)\)$", line):
             flush()
             alt, src = m.group(1), m.group(2)
@@ -323,7 +351,9 @@ def load_pages():
              "autoexec", "stats", "deadlock-config", "deadlock-hitsound", "deadlock-console-commands", "privacy",
              "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
-             "faq", "contact", "about"]
+             "faq", "contact", "about",
+             "deadlock-mod-managers", "sigil-vs-deadlock-mod-manager", "sigil-vs-grimoire", "sigil-vs-shiv",
+             "sigil-vs-frogtech-mod-loader"]
     pages.sort(key=lambda p: order.index(p["slug"]) if p["slug"] in order else 99)
     return pages
 
@@ -475,7 +505,7 @@ def header(pages):
             f'<ul aria-labelledby="{gid}">{links}</ul></div>'
         )
     small = []
-    for g in GROUPS + ["Guides and help"]:
+    for g in GROUPS + ["Guides and help", "Compare"]:
         items = [(f'/{p["slug"]}', p["nav"]) for p in pages
                  if p.get("group") == g or (g == "Guides and help" and p.get("group") in ("Guides", "Help"))]
         if g == "Tools":
@@ -523,6 +553,7 @@ def footer(pages):
     feats = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") in GROUPS]
     feats.append(("/patches", "Patch diffs"))
     help_links = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") in ("Guides", "Help")]
+    compare = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") == "Compare"]
     project = [(GITHUB, "Source on GitHub"), (RELEASES, "Release notes"), (PLAYER_GUIDE, "Player guide"),
                (PRIVACY_NOTES, "Privacy notes"), (LICENCE, "MIT licence"), (ISSUES, "Report a bug")]
     return f"""<footer class="foot">
@@ -530,6 +561,7 @@ def footer(pages):
     <div class="foot__rows">
       {row("Features", feats)}
       {row("Guides and help", help_links)}
+      {row("Compare", compare)}
       {row("Project", project)}
     </div>
     <div class="foot__base">
@@ -658,12 +690,22 @@ def faq_html(items, level=3):
     )
 
 
-def breadcrumb_ld(page):
+def crumb_trail(page, by_slug=None):
+    """(name, path) from the home page down to the page: a page with `parent:` in its front matter
+    sits under that page."""
+    trail = [("Sigil", "/")]
+    parent = (by_slug or {}).get(page.get("parent", ""))
+    if parent:
+        trail.append((parent["h1"], "/" + parent["slug"]))
+    return trail + [(page["h1"], "/" + page["slug"])]
+
+
+def breadcrumb_ld(page, by_slug=None):
     return {
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Sigil", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": page["h1"], "item": SITE + "/" + page["slug"]},
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": SITE + path}
+            for i, (name, path) in enumerate(crumb_trail(page, by_slug))
         ],
     }
 
@@ -821,7 +863,7 @@ def build_page(page, pages):
         return console_index.build_page(page, pages, globals())
     by_slug = {p["slug"]: p for p in pages}
     slug = page["slug"]
-    jsonld = [breadcrumb_ld(page)]
+    jsonld = [breadcrumb_ld(page, by_slug)]
     if page["kind"] == "about":
         # The about page describes the project: an AboutPage whose main entity is the publisher.
         jsonld.append(dict(webpage_ld(page), **{"@type": "AboutPage", "about": {"@id": SITE + "/#org"},
@@ -830,6 +872,11 @@ def build_page(page, pages):
     elif page["kind"] == "codes":
         jsonld.append(dict(webpage_ld(page), about={"@type": "VideoGame", "name": "Deadlock",
                                                     "publisher": {"@type": "Organization", "name": "Valve"}}))
+    elif page["kind"] == "compare":
+        # A comparison is about the projects it compares: each named with its own address.
+        jsonld.append(dict(webpage_ld(page), mentions=[
+            {"@type": "SoftwareApplication", "name": n, "url": u, "applicationCategory": "UtilitiesApplication"}
+            for n, u in (tuple(x.strip().rsplit(" ", 1)) for x in page["mentions"].split(";"))]))
     elif page["kind"] not in ("article", "howto"):
         jsonld.append(webpage_ld(page))
     body_md = page["body"]
@@ -889,12 +936,15 @@ def build_page(page, pages):
     rel_html = "".join(
         f'<li><a href="/{p["slug"]}">{esc(p["nav"])}</a><span>{esc(p["line"])}</span></li>' for p in related
     )
+    # The visible trail uses the short nav names; BreadcrumbList keeps the full headings.
+    crumbs = "".join(f'<li><a href="{path}">{esc(by_slug[path[1:]]["nav"] if path[1:] in by_slug else name)}</a></li>'
+                     for name, path in crumb_trail(page, by_slug)[:-1])
     out = [head(page["title"], page["description"], "/" + slug, f"/{slug}.md", jsonld), header(pages)]
     out.append(f"""<main id="main">
   <article class="doc wrap split" aria-labelledby="page-title">
     {toc_rail(toc)}
     <div class="col">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">{esc(page["nav"])}</span></li></ol></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs}<li><span aria-current="page">{esc(page["nav"])}</span></li></ol></nav>
       <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
       {body_html}
       {cta_block(slug)}
@@ -977,6 +1027,12 @@ def build_meta(pages, home_md, page_mds):
     for p in pages:
         if p.get("group") in ("Guides", "Help"):
             lines.append(f"- [{p['nav']}]({SITE}/{p['slug']}.md): {p['line']}")
+    lines += ["", "## Compare", "",
+              "Side-by-side pages on Deadlock mod managers: what each does, where each is the better "
+              "pick, with a source link for every fact about the other projects.", ""]
+    for p in pages:
+        if p.get("group") == "Compare":
+            lines.append(f"- [{p['nav']}]({SITE}/{p['slug']}.md): {p['line']}")
     lines += [
         "", "## Project", "",
         f"- [Download for Windows]({DOWNLOAD}): Latest installer, Sigil-Setup.exe, Windows 10 and 11, 64-bit",
@@ -1034,7 +1090,7 @@ def main():
     for p in pages:
         text, words = build_page(p, pages)
         mds.append(text)
-        flag = "" if p["kind"] == "faq" or 250 <= words <= 450 else "  <- outside 250 to 450"
+        flag = "" if p["kind"] in ("faq", "compare") or 250 <= words <= 450 else "  <- outside 250 to 450"
         print(f"/{p['slug']:<42} {words:>4} words  {p['title']}{flag}")
     build_meta(pages, home_md, mds)
     build_404(pages)

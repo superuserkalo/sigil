@@ -780,6 +780,35 @@ a.chip:active, button.chip:active { background: var(--hover); color: var(--ink);
 .doc__body pre { max-width: var(--measure); }
 .doc__fig { margin-top: 32px !important; margin-bottom: 16px; }
 .doc__body h2 + .doc__fig { margin-top: 20px !important; }
+/* Comparison tables (Markdown pipe tables): as wide as the column, hairlines between rows, the
+   row heads on the left. A table wider than the column scrolls sideways inside its own region
+   with the row heads held in place, so a phone never scrolls the page sideways. */
+.doc__body > .tbl {
+  max-width: none;
+  margin-top: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.4 0 0) transparent;
+  border-top: 1px solid var(--line-strong);
+}
+.tbl:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: var(--size-fine); line-height: 1.45; }
+.tbl--c6 table { min-width: 680px; table-layout: fixed; }
+.tbl--c6 tr > :first-child { width: 16%; }
+.tbl th, .tbl td { padding: 11px 12px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tbl thead th { color: var(--ink); font-weight: 600; padding-top: 12px; padding-bottom: 12px; }
+.tbl tbody th { color: var(--muted); font-weight: 400; }
+.tbl td { color: var(--prose); }
+.tbl tr > :first-child { width: 22%; }
+.tbl--c3 tr > :first-child { width: 28%; }
+.tbl a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+@media (max-width: 640px) {
+  .tbl--c6 tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--page); width: 112px; min-width: 112px; box-shadow: 1px 0 0 var(--line); padding-right: 12px; }
+  .tbl--c6 td, .tbl--c6 thead th:not(:first-child) { padding-left: 12px; }
+  .tbl--c6 table { min-width: 660px; }
+  .tbl--c3 th, .tbl--c3 td { padding-right: 10px; }
+}
 /* Questions at the end of a guide: the same closed rows as the questions page. */
 .doc__body > .faq__list { max-width: calc(var(--measure) + 38px); }
 /* The crosshair gallery (/deadlock-crosshair-codes): one card per crosshair, its preview drawn at
