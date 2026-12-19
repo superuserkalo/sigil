@@ -31,7 +31,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | Latest release | 0.1.57, 2026-12-18 | 0.32.2, 2026-12-15 |
 | Community | 0 GitHub stars | 12 GitHub stars |
 
-Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ. Shiv's own Linux test in December 2026 put Shiv 0.28.0 at about 156 MB after 60 seconds in the background (PSS, [its comparison page](https://github.com/baxter-society/shiv/blob/main/docs/comparison.md)).
+Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
 
 ## Pick Shiv if
 

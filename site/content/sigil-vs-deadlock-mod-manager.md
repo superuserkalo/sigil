@@ -42,7 +42,7 @@ Written by Sigil's developer. Facts about DMM come from its own site, docs and G
 | Latest release | 0.1.57, 2026-12-18 | 2.3.0, 2026-11-01 (nightly 2026-12-18) |
 | Community | New, 0 GitHub stars | 688 GitHub stars, 2.7M+ downloads (its site) |
 
-Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ. Shiv's own Linux test in December 2026 put Deadlock Mod Manager 2.4.0 at about 752 MB after 60 seconds in the background (PSS, [Shiv's comparison page](https://github.com/baxter-society/shiv/blob/main/docs/comparison.md)).
+Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
 
 ## Pick Deadlock Mod Manager if
 

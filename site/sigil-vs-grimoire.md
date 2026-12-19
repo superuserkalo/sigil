@@ -30,7 +30,7 @@ Written by Sigil's developer. Sigil studied Grimoire and credits its MIT code wh
 | Latest release | 0.1.57, 2026-12-18 | 1.36.0, 2026-12-14 |
 | Community | New, 0 GitHub stars | 126 GitHub stars, 340k+ downloads (its site) |
 
-Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ. Shiv's own Linux test in December 2026 put Grimoire 1.35.1 at about 594 MB after 60 seconds in the background (PSS, [Shiv's comparison page](https://github.com/baxter-society/shiv/blob/main/docs/comparison.md)).
+Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
 
 ## Pick Grimoire if
 

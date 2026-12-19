@@ -41,7 +41,6 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | GitHub stars | 0 | 688 | 126 | 12 | 0 |
 
 - Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
-- Shiv's own test, on Linux in December 2026 ([its comparison page](https://github.com/baxter-society/shiv/blob/main/docs/comparison.md)): after 60 seconds in the background, Shiv 0.28.0 used about 156 MB, Deadlock Mod Manager 2.4.0 about 752 MB and Grimoire 1.35.1 about 594 MB (PSS). A different system and method from ours, so compare within one test, not across both.
 - Deadlock Mod Manager's nightly 2.4.0 builds came out on 2026-12-18.
 - Deadlock itself runs on Windows, and on Linux through Proton. It has no macOS version, so a macOS build of a manager needs a way to run the game, such as CrossOver.
 
