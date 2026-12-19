@@ -83,6 +83,14 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
 - [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
 
+### Compare
+
+- [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
+- [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager): The largest community and Sigil, side by side
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Shiv](https://sigilmods.app/sigil-vs-shiv): Two native Rust managers, different extras
+- [Sigil vs Frogtech](https://sigilmods.app/sigil-vs-frogtech-mod-loader): Hands-off on Windows, or more control on Windows and Linux
+
 ## How it keeps your game working
 
 ### Checks before it installs

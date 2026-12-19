@@ -36,7 +36,7 @@ A game update or a Steam file check resets gameinfo.gi, so the game stops loadin
 
 ### Can I use it with mods I installed by hand or with another manager?
 
-Yes. Installed lists every mod in the game's addons folder, however it got there, and the gameinfo.gi fix keeps search paths another tool added. Installed, More, Analyze the addons folder shows leftovers, doubled slots and files it cannot match to a mod.
+Yes. Installed lists every mod in the game's addons folder, however it got there, and the gameinfo.gi fix keeps search paths another tool added. Installed, More, Analyze the addons folder shows leftovers, doubled slots and files it cannot match to a mod. Run one manager at a time; [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers) shows how the others differ.
 
 ### Where are my mods, settings and backups?
 

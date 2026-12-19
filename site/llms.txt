@@ -43,6 +43,16 @@ Windows is the platform Sigil has been used on most. The Linux build is newer; D
 - [Contact and support](https://sigilmods.app/contact.md): Report a bug, ask a question, suggest a change
 - [About](https://sigilmods.app/about.md): Who makes it, the licence, data sources and credits
 
+## Compare
+
+Side-by-side pages on Deadlock mod managers: what each does, where each is the better pick, with a source link for every fact about the other projects.
+
+- [Mod managers compared](https://sigilmods.app/deadlock-mod-managers.md): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
+- [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager.md): The largest community and Sigil, side by side
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire.md): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Shiv](https://sigilmods.app/sigil-vs-shiv.md): Two native Rust managers, different extras
+- [Sigil vs Frogtech](https://sigilmods.app/sigil-vs-frogtech-mod-loader.md): Hands-off on Windows, or more control on Windows and Linux
+
 ## Deadlock patch diffs
 
 Every Deadlock game build since 10 August 2024 that changed a tracked game data file, read from Valve's game files (GameTracking-Deadlock): each hero, ability and item value old to new, and an automatic check of which changes Valve's Steam notes do not mention. A job checks for new builds every 30 minutes.

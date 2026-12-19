@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sigilmods.app/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sigilmods.app/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sigilmods.app/browse</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sigilmods.app/installed</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sigilmods.app/profiles</loc><lastmod>2026-12-11</lastmod></url>
@@ -14,13 +14,18 @@
   <url><loc>https://sigilmods.app/deadlock-hitsound</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://sigilmods.app/deadlock-console-commands</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://sigilmods.app/privacy</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sigilmods.app/how-to-install-deadlock-mods</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sigilmods.app/how-to-install-deadlock-mods</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sigilmods.app/deadlock-mods-not-working-after-update</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sigilmods.app/deadlock-gameinfo-gi</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sigilmods.app/deadlock-crosshair-codes</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sigilmods.app/faq</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sigilmods.app/faq</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sigilmods.app/contact</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sigilmods.app/about</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sigilmods.app/about</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sigilmods.app/deadlock-mod-managers</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sigilmods.app/sigil-vs-deadlock-mod-manager</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sigilmods.app/sigil-vs-grimoire</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sigilmods.app/sigil-vs-shiv</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sigilmods.app/sigil-vs-frogtech-mod-loader</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sigilmods.app/patches</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sigilmods.app/patches/undocumented</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://sigilmods.app/patches/hero/abrams</loc><lastmod>2026-11-30</lastmod></url>

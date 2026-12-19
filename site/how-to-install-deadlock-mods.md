@@ -50,6 +50,8 @@ Sigil does each of these steps for you:
 - **On and off** is a switch (Sigil renames the file), **load order** is dragging a card, and extra folders appear when you go past 99 mods.
 - **After an update** resets `gameinfo.gi`, a banner offers to fix it again.
 
+Other managers do these steps too. [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers) puts Sigil, Deadlock Mod Manager, Grimoire, Shiv and Frogtech Mod Loader side by side.
+
 ![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](https://sigilmods.app/img/installed-v2.webp)
 
 ## Download Sigil
@@ -63,7 +65,7 @@ A free, open-source mod manager for Deadlock.
 
 - [Mods not working after an update](https://sigilmods.app/deadlock-mods-not-working-after-update): gameinfo.gi resets and moved game files
 - [Browse and search](https://sigilmods.app/browse): Find and install mods from GameBanana
-- [Installed mods](https://sigilmods.app/installed): On and off, load order and overlaps
+- [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
 
 ---
 

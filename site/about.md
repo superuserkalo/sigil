@@ -35,7 +35,7 @@ One independent developer, who publishes as [superuserkalo](https://github.com/s
 - **deadlock-api**, for player stats and crosshair share codes, when you turn them on.
 - **GameTracking-Deadlock**, the public history of the game's files.
 - **vpkmerge**, linked for repairs after game updates (MIT).
-- **Grimoire** and **Deadlock Mod Manager**, two other Deadlock mod managers whose behaviour Sigil studied. Grimoire's MIT code is credited where Sigil ports from it; no Deadlock Mod Manager code is used.
+- **Grimoire** and **Deadlock Mod Manager**, two other Deadlock mod managers whose behaviour Sigil studied. Grimoire's MIT code is credited where Sigil ports from it; no Deadlock Mod Manager code is used. [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers) sets them side by side.
 
 The full list, with every licence, is in [THIRD_PARTY_NOTICES.md](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md).
 

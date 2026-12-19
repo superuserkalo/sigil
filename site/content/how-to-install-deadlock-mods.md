@@ -7,8 +7,8 @@ nav: How to install Deadlock mods
 line: The addons folder, VPK names and gameinfo.gi
 group: Guides
 kind: howto
-related: deadlock-mods-not-working-after-update, browse, installed
-updated: 2026-12-11
+related: deadlock-mods-not-working-after-update, browse, deadlock-mod-managers
+updated: 2026-12-19
 ---
 Deadlock loads mods from VPK files in one folder of the game, but only when its `gameinfo.gi` file tells it to look there. This guide shows the manual way, then how Sigil does the same. You do not need Sigil to follow it.
 
@@ -57,5 +57,7 @@ Sigil does each of these steps for you:
 - **Install** in Browse downloads the mod from GameBanana, shows the files it is about to write and puts it in the first free slot under the right name.
 - **On and off** is a switch (Sigil renames the file), **load order** is dragging a card, and extra folders appear when you go past 99 mods.
 - **After an update** resets `gameinfo.gi`, a banner offers to fix it again.
+
+Other managers do these steps too. [Deadlock mod managers compared](/deadlock-mod-managers) puts Sigil, Deadlock Mod Manager, Grimoire, Shiv and Frogtech Mod Loader side by side.
 
 ![Sigil's Installed list: each mod in its numbered slot, with an on and off switch, enabled mods above disabled ones.](/img/installed-v2.webp)
