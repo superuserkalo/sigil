@@ -192,29 +192,41 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
 .ctl-check input:focus-visible + .ctl-check__box,
 .ctl-switch input:focus-visible + .ctl-switch__track { outline: 2px solid var(--focus); outline-offset: 3px; }
 .ctl-check__text { min-width: 0; }
+/* The switch is the app's (rust/crates/desktop/src/ui.rs `toggle_mark`): a square-cornered 24 by
+   16 track, a 12 px knob 2 px in, green when on (`switch_green`, never the accent), a neutral grey
+   when off (`switch_off`), the knob near-white either way (`switch_knob`), both easing on the
+   app's `fast` (90 ms, no overshoot). The page's focus ring stands for the app's. */
+:root {
+  --switch-on: oklch(0.56 0.15 150);
+  --switch-off: oklch(0.40 0 0);
+  --switch-knob: oklch(0.93 0 0);
+}
 .ctl-switch__track {
   position: relative;
   flex: none;
-  width: 36px;
-  height: 20px;
-  background: var(--page);
-  border: 1px solid var(--ctl-edge);
-  border-radius: 2px;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  width: 24px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--switch-off);
+  border-radius: 4px;
+  transition: background-color 90ms var(--ctl-ease);
 }
 .ctl-switch__track::after {
   content: "";
   position: absolute;
   left: 2px;
   top: 2px;
-  width: 14px;
-  height: 14px;
-  background: var(--muted);
-  border-radius: 1px;
-  transition: transform 120ms var(--ctl-ease), background-color 120ms ease;
+  width: 12px;
+  height: 12px;
+  background: var(--switch-knob);
+  border-radius: 2px;
+  transition: transform 90ms var(--ctl-ease);
 }
-.ctl-switch input:checked + .ctl-switch__track { background: var(--ink); border-color: var(--ink); }
-.ctl-switch input:checked + .ctl-switch__track::after { transform: translateX(16px); background: var(--accent-ink); }
+.ctl-switch input:checked + .ctl-switch__track { background: var(--switch-on); }
+.ctl-switch input:checked + .ctl-switch__track::after { transform: translateX(8px); }
+@media (hover: hover) and (pointer: fine) {
+  .ctl-switch:hover .ctl-switch__track { box-shadow: 0 0 0 4px var(--hover); }
+}
 
 /* Radio card: a choice with a title and a line or two. */
 .ctl-card { position: relative; display: block; min-width: 0; cursor: pointer; }
@@ -1133,4 +1145,203 @@ label.seg__b::after { content: attr(data-label); height: 0; overflow: hidden; vi
   .cb .btn:active, .cb-btn:active { transform: none; }
   .cb-rail__box[data-rail="build"], .is-sheet .cb-rail__box[data-rail="build"] { transition: none; }
   .cb-progress span { transition: none; }
+}
+
+/* ==========================================================================================
+   3. Pack mode (configs-pack-view.js): one page of rows, Your pack beside it.
+   A row: the switch, then name, one line, a catch, versions as chips and where the values come
+   from; CompLock's measured numbers and the link to its mod on the right.
+   ========================================================================================== */
+
+.cb.is-pack .cb-steps { display: none; }
+@media (min-width: 1000px) {
+  /* Your pack stays whole on a short screen: it scrolls inside itself. */
+  .cb.is-pack .cb-rail__box[data-rail="build"] { max-height: calc(100vh - var(--bar-h) - 48px); overflow-y: auto; overscroll-behavior: contain; }
+}
+.cb.is-pack .cb-panel--pack .cb-panel__head { margin-bottom: 16px; }
+
+.pk-credit {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.pk-tag {
+  display: inline-block;
+  flex: none;
+  margin-left: 8px;
+  padding: 1px 6px;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-family: var(--ctl-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  vertical-align: 2px;
+}
+.pk-credit .pk-tag { margin-left: 0; }
+.pk-dot { display: inline-block; width: 3px; height: 3px; margin: 0 8px; background: var(--muted); border-radius: 50%; vertical-align: 3px; opacity: 0.6; }
+
+.pk-group { margin-top: 40px; }
+.pk-group:first-of-type { margin-top: 24px; }
+.pk-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+.pk-group__title { margin: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.pk-group__line { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+.pk-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 0 16px;
+  align-items: start;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.pk-row__sw { display: flex; justify-content: flex-start; padding-top: 1px; }
+.pk-switch { min-height: 24px; gap: 0; }
+.pk-switch .ctl-switch__track { margin: 4px 0; }
+.pk-lock { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--muted); }
+.pk-row__body { min-width: 0; }
+.pk-row__title { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+.pk-row__text { margin: 2px 0 0; color: var(--prose); font-size: 0.875rem; line-height: 1.5; max-width: 64ch; }
+.pk-row__note { margin: 4px 0 0; color: oklch(0.8 0.08 75); font-size: 0.8125rem; line-height: 1.5; max-width: 64ch; }
+.pk-row:not(.is-on) .pk-row__title { color: var(--prose); }
+.pk-row:not(.is-on) .pk-row__text { color: var(--muted); }
+.pk-row__meta { display: flex; flex-wrap: wrap; align-items: baseline; margin: 8px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.6; }
+.pk-row__meta .textlink { color: var(--prose); }
+.pk-more {
+  padding: 0;
+  background: none;
+  color: var(--prose);
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pk-more[aria-expanded="true"] { color: var(--ink); }
+.pk-row__side { display: flex; align-items: flex-start; gap: 16px; padding-top: 1px; }
+
+.pk-nums { display: flex; gap: 16px; transition: opacity 120ms ease; }
+.pk-nums.is-off { opacity: 0.4; }
+.pk-num { display: grid; justify-items: end; gap: 2px; min-width: 52px; }
+.pk-num__v { color: var(--ink); font-family: var(--ctl-mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; }
+.pk-num__k { color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+.pk-get {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--prose);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pk-get:hover { color: var(--ink); background: var(--hover); border-color: var(--ctl-edge); }
+  .pk-more:hover { color: var(--ink); text-decoration-color: var(--ink); }
+}
+
+/* Versions: radio chips. The chosen one carries a border in --ink and the tint. */
+.pk-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; max-width: 640px; margin-top: 12px; }
+.pk-chips--base { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); max-width: none; }
+.pk-chip {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  min-width: 0;
+  padding: 7px 12px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.pk-chip > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pk-chip__label { color: var(--prose); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
+.pk-chip__sub { color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.pk-chip__num { margin-top: 2px; color: var(--prose); font-family: var(--ctl-mono); font-size: 0.6875rem; line-height: 1.4; }
+.pk-chips--wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pk-chip.is-on, .pk-chip:has(input:checked) { background: var(--ctl-tint); border-color: var(--ink); }
+.pk-chip.is-on .pk-chip__label, .pk-chip:has(input:checked) .pk-chip__label { color: var(--ink); }
+.pk-chip:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .pk-chip:not(.is-on):hover { border-color: var(--ctl-edge); }
+}
+
+.pk-base { display: grid; gap: 8px; margin-top: 12px; }
+.pk-base .pk-chips { margin-top: 0; }
+.pk-base__more { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.8125rem; }
+.pk-base__more .ctl-select, .pk-base__more .ctl-select__btn { width: 260px; max-width: 100%; }
+
+.pk-details { display: grid; gap: 12px; margin-top: 12px; }
+.pk-details__how { margin: 0; color: var(--prose); font-size: 0.8125rem; line-height: 1.6; max-width: 68ch; }
+.pk-lines { max-height: 240px; margin: 0; overflow: auto; font-size: 0.75rem; }
+
+.pk-fov { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.pk-fov .fov__cone { flex: none; width: 96px; height: auto; }
+.pk-fov__facts { margin: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.pk-fov__num { color: var(--ink); font-family: var(--ctl-mono); font-size: 0.9375rem; }
+.pk-row__media { margin-top: 12px; max-width: 420px; }
+
+.pk-adv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+.pk-adv p { display: grid; gap: 2px; margin: 0; }
+.pk-adv strong { color: var(--ink); font-size: 0.9375rem; }
+.pk-adv span { color: var(--muted); font-size: 0.875rem; }
+
+/* Your pack */
+.pk-est { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line-strong); }
+.pk-est__k { margin: 0; color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.pk-est__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pk-est__nums p { display: grid; gap: 2px; margin: 0; }
+.pk-est__v { color: var(--ink); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pk-est__l { color: var(--muted); font-size: 0.75rem; }
+.pk-est__src, .pk-est__left, .pk-est__why { margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
+.pk-est__src .textlink { color: var(--prose); }
+.pk-how summary {
+  display: inline-block;
+  color: var(--prose);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+.pk-how summary::-webkit-details-marker { display: none; }
+.pk-how summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pk-how p { margin: 8px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.55; }
+.pk-sum .cb-sum__row:first-child { border-top: 0; }
+.pk-gi { display: grid; gap: 6px; }
+.pk-gi .ctl-file__label { min-height: 44px; padding: 8px 12px; font-size: 0.8125rem; }
+.pk-gi__status { margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
+.pk-gi__status.is-bad { color: oklch(0.8 0.08 75); }
+.pk-mods { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; text-decoration: none; }
+
+.pk-static__h { margin: 24px 0 8px; font-size: var(--size-fine); }
+.pk-skel { display: grid; gap: 1px; margin-top: 24px; }
+.pk-skel span { height: 72px; background: var(--field); opacity: 0.6; }
+
+@media (max-width: 760px) {
+  .pk-row { grid-template-columns: 36px minmax(0, 1fr); gap: 0 12px; }
+  .pk-row__side { grid-column: 2; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .pk-row__side:not(:has(*)) { display: none; }
+  .pk-num { justify-items: start; min-width: 0; }
+  .pk-chips { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+  .pk-chips--wide { grid-template-columns: minmax(0, 1fr); }
+  .pk-chips--base { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-base__more { flex-wrap: wrap; }
+  .pk-base__more .ctl-select, .pk-base__more .ctl-select__btn { width: 100%; }
+  .pk-credit { flex-wrap: wrap; gap: 6px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-chip, .pk-get, .pk-nums { transition: none; }
 }

@@ -2,9 +2,11 @@
 // own data files (site/data/configs/*.json); files the visitor picks are read in the browser and
 // never sent anywhere. The whole build lives in the address's hash, so a link shares it.
 //
-// The page is a flow: one step on screen (Config, Tune, Crosshair, Binds, Settings, HUD, Files),
-// Your build beside it as a short summary, the files on the last step. Server is a mode of its
-// own. Form controls are drawn by controls.js and the Controls block in configs.css.
+// Three modes. Pack (the default): one page of rows to switch, Your pack beside it with one
+// download (configs-pack.js holds the model, configs-pack-view.js draws it). Advanced: a flow,
+// one step on screen (Config, Tune, Crosshair, Binds, Settings, HUD, Files), Your build beside
+// it, the files on the last step; a pack opens there as a config to fine-tune. Server: a mode of
+// its own. Form controls are drawn by controls.js and the Controls block in configs.css.
 (function () {
   "use strict";
 
@@ -16,6 +18,7 @@
   var C = window.SigilControls;
   var SC = window.SigilShowcase;
   var Z = window.SigilZip;
+  var SP = window.SigilPack;
 
   var SITE = "https://sigilmods.app/deadlock-config";
   var GROUPS = [["light", "Light"], ["balanced", "Balanced"], ["maxfps", "Max FPS"], ["potato", "Potato"]];
@@ -25,7 +28,7 @@
   Array.prototype.forEach.call(root.querySelectorAll(".cb-step"), function (a) {
     STEP_NAME[a.getAttribute("data-step")] = a.querySelector(".cb-step__name").textContent;
   });
-  var TABS = STEPS.concat(["server"]);
+  var TABS = ["pack"].concat(STEPS, ["server"]);
 
   // ---------------------------------------------------------------- helpers
 
@@ -116,7 +119,9 @@
 
   // ---------------------------------------------------------------- data
 
-  var D = { perf: null, convars: {}, commands: {}, crosshairs: [], showcase: null };
+  var D = { perf: null, convars: {}, commands: {}, crosshairs: [], showcase: null, pack: null, complock: null };
+  // The Pack mode's model (SigilPack.model), once perf.json, pack.json and complock.json are in.
+  var PM = null;
 
   // Media for a choice (configs-showcase.js), or "" when the manifest has none for it.
   function media(ids, o) {
@@ -150,7 +155,9 @@
   // ---------------------------------------------------------------- state and the share link
 
   var S = {
-    tab: "performance",
+    tab: "pack",
+    // The pack: its base gameinfo.gi and the rows the visitor changed (SigilPack).
+    pack: { base: null, rows: {} },
     perf: { id: null, edits: {}, off: [], on: [], engine: true, video: 0 },
     cmp: "",
     xh: X ? X.normalize(X.DEFAULTS) : null,
@@ -170,11 +177,95 @@
     return null;
   }
 
+  // ---------------------------------------------------------------- the pack
+
+  var packRes = null;   // the last SigilPack.compose result
+
+  // Puts the pack's config in place: composed again, its look worked out as for any config, and
+  // listed with the configs so Advanced can open it. Returns the compose result.
+  function syncPack() {
+    if (!PM) return null;
+    if (!S.pack.base || !PM.configs[S.pack.base]) S.pack.base = PM.base.default;
+    var res = SP.compose(PM, S.pack);
+    if (!res.pristine) {
+      var values = {};
+      res.config.convars.forEach(function (kv) { values[kv[0]] = kv[1]; });
+      var q = quality(function (k) { return has(values, k) ? values[k] : null; });
+      res.config.group = q.group;
+      res.config.quality = { drawDistance: q.drawDistance, models: q.models, textures: q.textures, colour: q.colour, line: q.line };
+      var list = D.perf.configs, at = -1;
+      for (var i = 0; i < list.length; i++) if (list[i].id === SP.PACK_ID) at = i;
+      if (at === -1) list.push(res.config); else list[at] = res.config;
+    }
+    packRes = res;
+    return res;
+  }
+  function packId() { var r = packRes || syncPack(); return r ? r.config.id : null; }
+  // Whether the build's gameinfo.gi is the pack (Pack mode, or a pack opened in Advanced).
+  function usingPack() { return !!PM && !!S.perf.id && S.perf.id === packId(); }
+  function freshPerf(id) {
+    S.perf = { id: id, edits: {}, off: [], on: [], engine: true, video: 0 };
+    typed = Object.create(null);
+    suggestions = [];
+  }
+  // Pack mode works on the pack: a config picked in Advanced gives way to it.
+  function enterPack() {
+    if (!PM) return;
+    var id = syncPack().config.id;
+    if (S.perf.id !== id) freshPerf(id);
+  }
+
+  // The visitor switched a row or picked a variant (configs-pack-view.js). Edits made in Advanced
+  // on the row's settings give way to the row.
+  function setPackRow(id, state) {
+    var row = PM && SP.rowById(PM, id);
+    if (!row) return;
+    var was = usingPack() || S.tab === "pack";
+    var before = packId();
+    if (state === SP.defaultState(PM, PM.configs[S.pack.base], row)) delete S.pack.rows[id];
+    else S.pack.rows[id] = String(state);
+    Object.keys(S.perf.edits).forEach(function (k) {
+      if (PM.owners[k] === id) { delete S.perf.edits[k]; delete typed[k]; }
+    });
+    var res = syncPack();
+    if (was && S.perf.id !== res.config.id) {
+      S.perf.id = res.config.id;
+      // Switches belong to a config's own file; the pack has none of its own.
+      if (res.config.id !== before) { S.perf.off = []; S.perf.on = []; }
+    }
+    changed();
+  }
+
+  // A new base gameinfo.gi: the community rows start again from it, CompLock's rows stay.
+  function setPackBase(id) {
+    if (!PM || !PM.configs[id] || S.pack.base === id) return;
+    var keep = {};
+    Object.keys(S.pack.rows).forEach(function (k) {
+      var r = SP.rowById(PM, k);
+      if (r && r.kind === "complock") keep[k] = S.pack.rows[k];
+    });
+    S.pack = { base: id, rows: keep };
+    freshPerf(syncPack().config.id);
+    changed();
+  }
+
   function shareState() {
     var o = {};
     var p = S.perf;
     var custom = Object.keys(p.edits).length || p.off.length || p.on.length || !p.engine || p.video;
-    if (p.id && (custom || !D.perf || p.id !== D.perf.defaultId)) {
+    if (usingPack()) {
+      // The link names the pack's choices, never its lines: they come from the page's own data.
+      var k = SP.encode(PM, S.pack);
+      if (Object.keys(k).length || S.tab !== "pack") o.k = k;
+      if (custom) {
+        o.p = { i: p.id };
+        if (Object.keys(p.edits).length) o.p.e = p.edits;
+        if (p.off.length) o.p.f = p.off;
+        if (p.on.length) o.p.n = p.on;
+        if (!p.engine) o.p.g = 0;
+        if (p.video) o.p.v = p.video;
+      }
+    } else if (p.id && (custom || !D.perf || p.id !== D.perf.defaultId)) {
       o.p = { i: p.id };
       if (Object.keys(p.edits).length) o.p.e = p.edits;
       if (p.off.length) o.p.f = p.off;
@@ -239,6 +330,16 @@
     if (!pendingLink || !D.perf) return;
     var o = pendingLink;
     pendingLink = null;
+    // The pack first: its config is what the link's gameinfo.gi edits are checked against.
+    var packDropped = [];
+    var withPack = !!(o.k && PM);
+    if (withPack) {
+      var dk = SP.decode(PM, o.k);
+      S.pack = dk.pack;
+      packDropped = dk.dropped;
+      syncPack();
+      if (!(o.p && typeof o.p.i === "string")) S.perf.id = packId();
+    }
     var id = o.p && typeof o.p.i === "string" ? o.p.i : S.perf.id;
     var config = configById(id);
     var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: TABS, config: config });
@@ -259,7 +360,10 @@
     S.binds = st.b || [];
     S.set = st.s || {};
     S.launch = st.l || {};
-    linkReport = { dropped: res.dropped };
+    var keys = Object.keys(o).filter(function (k) { return k !== "k"; });
+    var dropped = packDropped.concat(res.dropped);
+    // A link that only names pack choices sets nothing but the page's own data: no review needed.
+    linkReport = keys.length || dropped.length ? { dropped: dropped } : null;
   }
 
   var writing = 0;
@@ -299,13 +403,18 @@
   // o: { push: add a history entry, animate: a pointer started it, focus: move focus to the step }
   function showStep(id, o) {
     o = o || {};
-    if (TABS.indexOf(id) === -1) id = "performance";
+    if (TABS.indexOf(id) === -1) id = "pack";
     var from = S.tab;
     S.tab = id;
     var server = id === "server";
-    if (!server) playerStep = id;
+    var pack = id === "pack";
+    if (!server && !pack) playerStep = id;
+    if (pack) enterPack();
     root.setAttribute("data-step", id);
     root.classList.toggle("is-server", server);
+    root.classList.toggle("is-pack", pack);
+    var buildTitle = $("#build-title", root);
+    if (buildTitle) buildTitle.textContent = pack ? "Your pack" : "Your build";
     $$(".cb-step", root).forEach(function (a) {
       if (a.getAttribute("data-step") === id) a.setAttribute("aria-current", "step");
       else a.removeAttribute("aria-current");
@@ -318,7 +427,8 @@
     renderStepPick();
     renderNav();
     renderBar();
-    if (id === "tune") renderTune();
+    if (pack) { renderPackView(); renderBuild(); }
+    else if (id === "tune") renderTune();
     else if (id === "files") renderFiles();
     else if (id === "crosshair" && xhMount && X && D.perf) drawXh();
     // Their notes follow the config (the values its gameinfo.gi sets), which may have changed.
@@ -357,9 +467,9 @@
 
   function renderMode() {
     if (!modeMount) return;
-    var value = S.tab === "server" ? "server" : "player";
+    var value = S.tab === "server" ? "server" : S.tab === "pack" ? "pack" : "player";
     if (!modeMount.firstChild) {
-      modeMount.innerHTML = C.html.seg([["player", "Player config"], ["server", "Server"]], { name: "cb-mode", value: value, label: "What to build", attrs: { "data-mode": true } });
+      modeMount.innerHTML = C.html.seg([["pack", "Pack"], ["player", "Advanced"], ["server", "Server"]], { name: "cb-mode", value: value, label: "What to build", attrs: { "data-mode": true } });
     }
     $$("[data-mode]", modeMount).forEach(function (r) { r.checked = r.value === value; });
   }
@@ -407,6 +517,16 @@
   function renderBar() {
     if (!barMount) return;
     var next = nextStep();
+    if (S.tab === "pack") {
+      if (!PV || !PM) { barMount.innerHTML = ""; return; }
+      redraw(function () {
+        barMount.innerHTML =
+          '<button type="button" class="cb-bar__build" id="bar-build" data-sheet-open data-probe-ok="clipped" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
+          '<span class="cb-bar__label">Your pack</span><span class="cb-bar__sum">' + h(PV.barLine()) + "</span></button>" +
+          '<button type="button" class="btn btn--small" id="bar-zip" data-zip>Download</button>';
+      });
+      return;
+    }
     if (S.tab === "server" || S.tab === "files") { barMount.innerHTML = ""; return; }
     redraw(function () {
       barMount.innerHTML =
@@ -705,7 +825,7 @@
 
   function moreList() {
     var first = starters().map(function (c) { return c.id; });
-    return D.perf.configs.filter(function (c) { return first.indexOf(c.id) === -1; }).map(function (c) { return [c, "full"]; })
+    return D.perf.configs.filter(function (c) { return first.indexOf(c.id) === -1 && !c.pack; }).map(function (c) { return [c, "full"]; })
       .concat(D.perf.linkOnly.map(function (c) { return [c, "link"]; }));
   }
 
@@ -726,6 +846,12 @@
         '<p class="cb-detail__facts"><a class="linkbtn" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a><a class="linkbtn" href="#get-sigil">Get Sigil</a></p>';
     }
     if (!c) return "";
+    if (c.pack) {
+      return '<h3 class="cb-detail__name">Your pack</h3>' +
+        '<p class="cb-detail__note">' + h(c.note) + " " + h(c.quality.line) + "</p>" +
+        '<p class="cb-detail__note">Values from ' + h(c.credit) + ". " + h(c.source.license) + ".</p>" +
+        '<p class="cb-detail__facts"><button type="button" class="linkbtn" id="detail-pack" data-go="pack">Back to Pack</button></p>';
+    }
     var facts = ['<span>' + h(metaLine(c)) + "</span>", '<a class="linkbtn" href="' + h(c.link) + '" rel="noopener">Source</a>'];
     if (c.source.license === "GPL-3.0") facts.push('<a class="linkbtn" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>');
     else facts.push("<span>" + h(c.source.license) + "</span>");
@@ -1430,20 +1556,51 @@
 
   var WHERE = {
     "gameinfo.gi": "steamapps/common/Deadlock/game/citadel/. gameinfo.gi.original is your file as it was. A game update or Steam's file check puts Valve's copy back: apply it again after an update.",
-    "gameinfo-settings.txt": "the lines to paste into the ConVars section of steamapps/common/Deadlock/game/citadel/gameinfo.gi. Or choose your own gameinfo.gi on the page's Files step and get it back patched.",
+    "gameinfo-settings.txt": "the lines to paste into the ConVars section of steamapps/common/Deadlock/game/citadel/gameinfo.gi. Or choose your own gameinfo.gi on the page and get it back patched.",
     "video.txt": "Steam/userdata/<your id>/1422450/local/cfg/, or game/citadel/cfg/ when that one does not exist. video.txt.original is your file as it was.",
     "video-settings.txt": "the values to set in Steam/userdata/<your id>/1422450/local/cfg/video.txt.",
     "autoexec.cfg": "steamapps/common/Deadlock/game/citadel/cfg/. The game reads it when it starts.",
-    "launch-options.txt": "paste the line into Steam, Deadlock, Properties, Launch Options."
+    "launch-options.txt": "paste the line into Steam, Deadlock, Properties, Launch Options.",
+    "LICENSE-CompLock.txt": "CompLock's MIT licence. Its gameinfo.gi lines in this build are under it."
   };
 
+  // The pack's sources and CompLock's mods, for README.txt.
+  function packReadme() {
+    var c = currentConfig();
+    var out = [];
+    if (!c || !PM) return out;
+    var res = usingPack() ? packRes || syncPack() : null;
+    var sources = res ? res.sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
+    out.push("", "Where the gameinfo.gi values come from");
+    sources.forEach(function (s) { out.push("- " + s.name + " by " + s.author + " (" + s.license + "): " + s.link); });
+    if (res && PV) {
+      var mods = SP.summary(PM, S.pack).mods;
+      if (mods.length) {
+        out.push("", "CompLock's mods in your pack. Get them from CompLock's Pack Builder: " + D.complock.source.builder);
+        mods.forEach(function (x) { out.push("- " + x.row.title + (x.label ? " (" + x.label + ")" : "")); });
+        out.push("CompLock is by jcStani and HoppCX. Support them: " + D.complock.source.kofi);
+      }
+    }
+    return out;
+  }
+  function usesComplock() {
+    var c = currentConfig();
+    if (!c || !D.complock) return false;
+    if (c.id === D.complock.config.id) return true;
+    var res = usingPack() ? packRes || syncPack() : null;
+    return !!res && res.sources.some(function (x) { return x.id === D.complock.config.id; });
+  }
+
   function readme(names) {
-    var link = shareLink("files");
+    var link = shareLink(usingPack() ? "pack" : "files");
     var out = ["Deadlock config built at " + SITE];
     if (link.length <= 1500) out.push("Edit this build: " + link);
     out.push("", "Where the files go");
     names.forEach(function (n) { if (WHERE[n]) out.push("- " + n + ": " + WHERE[n]); });
-    out.push("", "Sigil applies all of this for you and puts it back after game updates: https://sigilmods.app", "");
+    out = out.concat(packReadme());
+    out.push("", usingPack() && packRes && !packRes.pristine
+      ? "Sigil turns this pack off again with one press, and applies the community configs for you: https://sigilmods.app"
+      : "Sigil applies all of this for you and puts it back after game updates: https://sigilmods.app", "");
     return out.join("\n");
   }
 
@@ -1466,6 +1623,7 @@
     if (hasAutoexec()) files.push({ name: "autoexec.cfg", data: autoexecText() });
     var launch = launchText();
     if (launch) files.push({ name: "launch-options.txt", data: launch + "\n" });
+    if (c && usesComplock() && D.complock.source.licenseText) files.push({ name: "LICENSE-CompLock.txt", data: D.complock.source.licenseText });
     if (files.length) files.push({ name: "README.txt", data: readme(files.map(function (f) { return f.name; })) });
     return { files: files, patched: !!patched, config: c };
   }
@@ -1498,9 +1656,15 @@
   }
   function handoffHtml() {
     var d = sigilDownload();
-    return '<p class="cb-note cb-handoff">Or <a class="cb-handoff__link" href="' + h(d.href) +
-      '" data-download="config-handoff" data-os="' + h(d.os) +
-      '" aria-label="Download Sigil for ' + h(d.name) + ' (' + h(d.kind) + ')">apply it with Sigil</a>' +
+    var link = function (text) {
+      return '<a class="cb-handoff__link" href="' + h(d.href) + '" data-download="config-handoff" data-os="' + h(d.os) +
+        '" aria-label="Download Sigil for ' + h(d.name) + ' (' + h(d.kind) + ')">' + text + "</a>";
+    };
+    // Sigil knows a pack by its markers and takes it out; it re-applies only its own catalog's configs.
+    if (usingPack() && packRes && !packRes.pristine) {
+      return '<p class="cb-note cb-handoff">' + link("Sigil") + " turns this pack off again with one press, and applies the community configs for you after every game update.</p>";
+    }
+    return '<p class="cb-note cb-handoff">Or ' + link("apply it with Sigil") +
       " instead: switch configs on and off to restore stock values, and put them back after a game update resets gameinfo.gi.</p>";
   }
 
@@ -1515,6 +1679,11 @@
   function renderBuild() {
     if (!buildMount) return;
     if (!D.perf) { buildMount.innerHTML = '<p class="cb-note">Loading the configs.</p>'; return; }
+    if (S.tab === "pack" && PV && PM) {
+      redraw(function () { PV.rail(buildMount); });
+      renderNotice();
+      return;
+    }
     var c = currentConfig();
     var lo = c ? null : linkOnlyById(S.perf.id);
     var out = ['<ul class="cb-sum">'];
@@ -1696,7 +1865,7 @@
     var options = gameinfoOptions(c);
     var eff = effective(c, options);
     var lines = ["// Sigil performance settings",
-      "// " + c.name + " by " + c.author + (c.version ? ", version " + c.version : ""),
+      "// " + (c.pack ? c.name + ", values from " + c.credit : c.name + " by " + c.author + (c.version ? ", version " + c.version : "")),
       "// " + c.source.license + ", from " + c.link,
       "// " + eff.length + " settings. Paste into a ConVars section.", ""];
     eff.forEach(function (kv) { lines.push(kv[0] + ' "' + kv[1] + '"'); });
@@ -1857,6 +2026,7 @@
       else if (kind === "video") videoFile = entry;
       else autoexecFile = entry;
       renderFiles();
+      if (S.tab === "pack") renderBuild();
       say(file.name + " read.");
     };
     reader.readAsText(file);
@@ -1920,19 +2090,58 @@
   }
   // Something in the build changed: the summary, the bar and the address follow.
   function changed() {
+    if (S.tab === "pack") renderPackView();
     renderBuild();
     renderBar();
     if (S.tab === "files") renderFiles();
     writeHash();
+  }
+
+  // Pack mode's rows (configs-pack-view.js), once the data is in.
+  var PV = null;
+  var packMount = null;
+  function renderPackView() {
+    PV = PV || window.SigilPackView || null;
+    if (!PV || !packMount || !PM) return;
+    redraw(function () { PV.render(packMount); });
   }
   window.SigilBuilder = {
     autoexecText: function () { return autoexecText(); },
     suggestions: function () { return suggestions.slice(); },
     launchText: function () { return launchText(); },
     register: function (id, mod) {
+      if (id === "pack") {
+        PV = mod;
+        if (PM && S.tab === "pack") { renderPackView(); renderBuild(); renderBar(); }
+        return;
+      }
       modules[id] = mod;
       if (modulesReady) mountModule(id);
     },
+    // Pack mode (configs-pack-view.js).
+    pack: {
+      model: function () { return PM; },
+      state: function () { return S.pack; },
+      result: function () { return packRes || syncPack(); },
+      setRow: setPackRow,
+      setBase: setPackBase,
+      using: function () { return usingPack(); },
+      complock: function () { return D.complock; }
+    },
+    bundle: function () { return bundle(); },
+    packLine: function (b) { return packLine(b); },
+    downloadZip: function () { downloadZip(); },
+    handoffHtml: function () { return handoffHtml(); },
+    dropHtml: function (kind, label, accept) { return dropHtml(kind, kind === "gi" ? gameinfoFile : null, label, accept); },
+    gameinfoFile: function () { return gameinfoFile; },
+    fileStatus: function (f) { return fileStatus(f); },
+    readFile: function (kind, file) { readFile(kind, file); },
+    shareLink: function () { return shareLink(); },
+    go: function (where) { go(where); },
+    fmtBytes: fmtBytes,
+    bytes: bytes,
+    tipText: function (key) { return tipText(key); },
+    autoexecParts: function () { return autoexecParts(); },
     S: S,
     D: D,
     C: C,
@@ -1997,7 +2206,7 @@
     });
     root.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.matches("[data-mode]")) showStep(t.value === "server" ? "server" : playerStep, { push: true });
+      if (t.matches("[data-mode]")) showStep(t.value === "server" ? "server" : t.value === "pack" ? "pack" : playerStep, { push: true });
       else if (t.matches("[data-step-pick]")) showStep(t.value, { push: true });
     });
     // Arrow keys walk the stepper.
@@ -2021,6 +2230,7 @@
     history.replaceState({ cb: 1 }, "", location.href);
     root.classList.add("is-live");
     perfMount = $('[data-mount="performance"]', root);
+    packMount = $('[data-mount="pack"]', root);
     tuneMount = $('[data-mount="tune"]', root);
     xhMount = $('[data-mount="crosshair"]', root);
     filesMount = $('[data-mount="files"]', root);
@@ -2031,6 +2241,7 @@
     navMount = $('[data-mount="nav"]', root);
     barMount = $('[data-mount="bar"]', root);
     perfMount.innerHTML = skeleton();
+    if (packMount) packMount.innerHTML = '<div class="pk-skel" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="vh">Loading the pack.</p>';
     filesMount.innerHTML = "";
     C.watch(root);
     wireRoot();
@@ -2040,21 +2251,30 @@
       load("/data/configs/perf.json"),
       X ? load("/data/configs/crosshairs.json").catch(function () { return { crosshairs: [] }; }) : Promise.resolve({ crosshairs: [] }),
       // Media is optional: without the manifest every card is drawn without it.
-      SC ? load("/data/showcase.json").catch(function () { return null; }) : Promise.resolve(null)
+      SC ? load("/data/showcase.json").catch(function () { return null; }) : Promise.resolve(null),
+      // Pack mode: without its data the page opens in Advanced.
+      SP ? load("/data/configs/pack.json").catch(function () { return null; }) : Promise.resolve(null),
+      SP ? load("/data/configs/complock.json").catch(function () { return null; }) : Promise.resolve(null)
     ]).then(function (res) {
       D.perf = res[0];
+      D.pack = res[3];
+      D.complock = res[4];
+      if (D.complock && D.complock.config && !configById(D.complock.config.id)) D.perf.configs.push(D.complock.config);
+      if (SP && D.pack) PM = SP.model(D.pack, D.complock, D.perf.configs);
+      if (!PM && S.tab === "pack") S.tab = "performance";
       D.showcase = SC && res[2] ? SC.parse(res[2]) : null;
       if (D.showcase && D.showcase.dropped.length && window.console) console.warn("showcase.json: left out " + D.showcase.dropped.join("; "));
       stockValues = D.perf.stockConvars || {};
       D.crosshairs = (res[1].crosshairs || []).slice(0, 24);
       D.xhPresets = X ? X.presets() : [];
-      if (!S.perf.id || (!configById(S.perf.id) && !linkOnlyById(S.perf.id))) S.perf.id = D.perf.defaultId;
+      if (!S.perf.id || (!configById(S.perf.id) && !linkOnlyById(S.perf.id))) S.perf.id = PM && S.tab === "pack" ? packId() : D.perf.defaultId;
       wirePerf();
       wireTune();
       wireFiles();
       wireNotice();
       renderPerf();
       if (xhMount && X) { wireXh(); renderXh(); }
+      if (S.tab === "pack") showStep("pack");
       renderBuild();
       return Promise.all([load("/data/configs/convars.json"), load("/data/configs/commands.json")]);
     }).then(function (lists) {
@@ -2082,7 +2302,7 @@
       var hash = location.hash.replace(/^#/, "");
       var at = hash.indexOf("~");
       var tab = at === -1 ? hash : hash.slice(0, at);
-      showStep(TABS.indexOf(tab) !== -1 ? tab : "performance");
+      showStep(TABS.indexOf(tab) !== -1 ? tab : "pack");
     });
     window.addEventListener("hashchange", function () {
       if (history.state && history.state.cb) return;

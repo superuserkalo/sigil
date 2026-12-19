@@ -1,8 +1,8 @@
 """The config builder page (/deadlock-config) for build.py.
 
 build.py hands a page with `kind: tool` to `build_page` here. The tool itself runs in the browser
-(controls.js, configs.js and its step scripts, configs-patch.js, configs-crosshair.js, configs.css)
-and reads site/data/configs/*.json. configs-showcase.js reads the media manifest
+(controls.js, configs.js and its step scripts, configs-pack.js and configs-pack-view.js for Pack
+mode, configs-patch.js, configs-crosshair.js, configs.css) and reads site/data/configs/*.json. configs-showcase.js reads the media manifest
 (site/data/showcase.json) and holds the dates and field of view maths; configs-zip.js writes the
 one-zip download. The HTML written here holds every step's title and one line, the list of configs and where each file goes, so the page reads as a guide without script and for search
 and agents. With script the page is a flow: one step on screen, the files last.
@@ -28,6 +28,9 @@ STEPS = [
     ("files", "Files", "Get your files", "Nothing is uploaded."),
 ]
 
+# Pack is the default mode: one page of rows (site/data/configs/pack.json, complock.json).
+PACK = ("pack", "Pack", "Build your pack", "Switch what you want. Your own gameinfo.gi is patched in your browser, one zip at the end.")
+
 # Server is a mode of its own, not a step of the player flow.
 SERVER = ("server", "Server", "Server config", "A server.cfg and start line for a Deadworks server.")
 
@@ -47,6 +50,12 @@ STARTERS = {"light": "piggy", "balanced": "optilock-fps", "maxfps": "sqooky"}
 def _perf():
     path = DATA / "perf.json"
     return json.loads(path.read_text()) if path.exists() else None
+
+
+def _complock():
+    """CompLock's gameinfo.gi as a config (complock.json), or None."""
+    path = DATA / "complock.json"
+    return json.loads(path.read_text())["config"] if path.exists() else None
 
 
 def _date(iso):
@@ -172,7 +181,8 @@ def _config_list(esc, perf):
         return ""
     rows = []
     configs = sorted(perf["configs"], key=lambda c: (not c.get("featured"), ["light", "balanced", "maxfps", "potato"].index(c["group"])))
-    for c in configs:
+    cl = _complock()
+    for c in ([cl] if cl else []) + configs:
         rows.append(
             f'<li><a href="{esc(c["link"])}">{esc(c["name"])}</a> by {esc(c["author"])}, '
             f'{esc(GROUP_LABELS[c["group"]])}, {esc(c["source"]["license"])}. {esc(c["quality"]["line"])}{esc(_updated(c))}</li>'
@@ -182,6 +192,33 @@ def _config_list(esc, perf):
             f'<li><a href="{esc(c["link"])}">{esc(c["name"])}</a> by {esc(c["author"])}, on GameBanana. {esc(c["note"])}</li>'
         )
     return '<ul class="cb-static">' + "".join(rows) + "</ul>"
+
+
+def _pack_static(esc):
+    """Pack mode's rows as plain HTML: the no-script view and what search engines read."""
+    pack_path, cl_path = DATA / "pack.json", DATA / "complock.json"
+    if not pack_path.exists():
+        return ""
+    pack = json.loads(pack_path.read_text())
+    cl = json.loads(cl_path.read_text()) if cl_path.exists() else {"rows": []}
+    cl_rows = {r["id"]: r for r in cl.get("rows", [])}
+    out = []
+    for g in [{"id": "always", "title": "Always in the pack"}] + pack["groups"]:
+        items = []
+        if g["id"] == "always":
+            items.append(("gameinfo.gi", "Your own file, patched with CompLock's settings or a community config's. Every line is marked."))
+        for r in pack["rows"]:
+            if "complock" in r:
+                c = cl_rows.get(r["complock"])
+                if c and ("camera" if c["group"] == "hud" else c["group"]) == g["id"]:
+                    items.append((c["title"] + " (CompLock)", c["text"]))
+            elif r.get("group") == g["id"]:
+                items.append((r["title"], r["text"]))
+        if not items:
+            continue
+        lis = "".join(f"<li><strong>{esc(t)}</strong>: {esc(x)}</li>" for t, x in items)
+        out.append(f'<h3 class="pk-static__h">{esc(g["title"])}</h3><ul class="cb-static">{lis}</ul>')
+    return '<div class="pk-static">' + "".join(out) + "</div>"
 
 
 def _section(body, title):
@@ -239,12 +276,13 @@ def build_page(page, pages, b):
     )
 
     where = b["md_to_html"](_section(body_md, "Where the files go"))
-    static = {"performance": _config_list(esc, perf), "files": f'<div class="cb-static cb-static--where">{where}</div>'}
+    static = {"performance": _config_list(esc, perf), "files": f'<div class="cb-static cb-static--where">{where}</div>',
+              "pack": _pack_static(esc)}
     panels = []
-    for i, (sid, _, title, line) in enumerate(STEPS + [SERVER]):
-        kicker = "" if sid == "server" else f'<p class="cb-panel__kicker">Step {i + 1} of {len(STEPS)}</p>'
+    for i, (sid, _, title, line) in enumerate([PACK] + STEPS + [SERVER]):
+        kicker = "" if sid in ("server", "pack") else f'<p class="cb-panel__kicker">Step {i} of {len(STEPS)}</p>'
         panels.append(
-            f'<section class="cb-panel" id="p-{sid}" data-panel="{sid}" aria-labelledby="h-{sid}" tabindex="-1">'
+            f'<section class="cb-panel{" cb-panel--pack" if sid == "pack" else ""}" id="p-{sid}" data-panel="{sid}" aria-labelledby="h-{sid}" tabindex="-1">'
             f'<header class="cb-panel__head">{kicker}'
             f'<h2 class="cb-panel__title" id="h-{sid}">{esc(title)}</h2>'
             f'<p class="cb-panel__line">{esc(line)}{CODES_LINK if sid == "crosshair" else ""}</p></header>'
@@ -270,11 +308,11 @@ def build_page(page, pages, b):
         '<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/configs.css">',
     ).replace(
         "</head>",
-        '<script defer src="/controls.js"></script>\n<script defer src="/configs-patch.js"></script>\n'
+        '<script defer src="/controls.js"></script>\n<script defer src="/configs-patch.js"></script>\n<script defer src="/configs-pack.js"></script>\n'
         '<script defer src="/configs-guard.js"></script>\n<script defer src="/configs-crosshair.js"></script>\n'
         '<script defer src="/configs-showcase.js"></script>\n<script defer src="/configs-zip.js"></script>\n'
         '<script defer src="/configs.js"></script>\n'
-        + "".join(f'<script defer src="/{name}"></script>\n' for name in STEP_SCRIPTS)
+        + "".join(f'<script defer src="/{name}"></script>\n' for name in STEP_SCRIPTS + ["configs-pack-view.js"])
         + "</head>",
     )
     dl = b["dl_choice"]("deadlock-config")
@@ -338,7 +376,7 @@ def build_page(page, pages, b):
         lines.append("## Configs on the page\n")
         lines.append("\n".join(
             f"- [{c['name']}]({c['link']}) by {c['author']}: {GROUP_LABELS[c['group']]}, {c['source']['license']}. {c['quality']['line']}{_updated(c)}"
-            for c in perf["configs"]
+            for c in ([_complock()] if _complock() else []) + perf["configs"]
         ) + "\n")
         lines.append("\n".join(
             f"- [{c['name']}]({c['link']}) by {c['author']}: on GameBanana. {c['note']}" for c in perf.get("linkOnly", [])
