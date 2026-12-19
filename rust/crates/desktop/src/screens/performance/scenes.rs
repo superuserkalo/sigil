@@ -213,6 +213,20 @@ pub fn scene(s: &mut State, name: &str) {
         "performance-hosted-review" => {
             s.performance.hosted = Some(hosted::demo_review("gb-hanturaya-competitive"));
         }
+        name if name.starts_with("performance-complock") => {
+            complock::scene(s, name);
+            if name == "performance-complock-on" || name == "performance-complock-card" {
+                set_applied(
+                    s,
+                    Applied::Config {
+                        id: catalog::COMPLOCK_ID.to_string(),
+                        version: "2026-12-04".to_string(),
+                        commit: "cl0".to_string(),
+                        switches: None,
+                    },
+                );
+            }
+        }
         _ => {}
     }
 }

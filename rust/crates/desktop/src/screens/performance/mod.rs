@@ -34,6 +34,7 @@ use crate::ui::{
 mod de;
 
 pub mod benchmark;
+pub mod complock;
 pub mod custom;
 pub mod detail;
 pub mod editor;
@@ -103,6 +104,8 @@ pub struct View {
     pub benchmark: benchmark::Page,
     /// Custom presets from GitHub and Apply as written (`custom.rs`).
     pub custom: custom::Custom,
+    /// CompLock's card and page (`complock.rs`).
+    pub complock: complock::Page,
     /// The automatic re-apply after a game update reset gameinfo.gi, running.
     pub reapply_job: Job<Option<String>>,
     /// The comparison open, or being picked (`compare.rs`).
@@ -151,6 +154,8 @@ pub fn summaries(s: &State, catalog: &Catalog) -> Vec<RowSummary> {
     catalog
         .configs
         .iter()
+        // CompLock has its own card above the list.
+        .filter(|config| config.id() != catalog::COMPLOCK_ID)
         .map(|config| RowSummary {
             id: config.id().to_string(),
             name: config.name().to_string(),
@@ -192,7 +197,7 @@ fn placeholder(def: &performance::ConfigDef) -> RowSummary {
 pub fn placeholder_rows() -> Vec<RowSummary> {
     let mut rows: Vec<RowSummary> = catalog::CONFIGS
         .iter()
-        .filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID)
+        .filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID && def.id != catalog::COMPLOCK_ID)
         .map(placeholder)
         .collect();
     rows.sort_by_key(|row| row.tier);
@@ -303,6 +308,7 @@ pub fn release(st: &mut State) {
 pub fn start_read(st: &mut State) {
     ensure_catalog(st);
     start_reapply(st);
+    complock::start_read(st);
     if !st.performance.edits_loaded && !st.performance.edits_job.is_running() {
         let wake = st.wake.clone();
         st.performance.edits_job.start(wake, || {
@@ -833,6 +839,7 @@ pub fn poll(st: &mut State) -> bool {
     }
     changed |= editor::poll(st);
     changed |= hosted::poll(st);
+    changed |= complock::poll(st);
     changed |= benchmark::poll(st);
     changed |= custom::poll(st);
     changed
@@ -849,6 +856,9 @@ pub fn view(s: &State, u: &Ui) -> El {
     }
     if s.performance.hosted.is_some() {
         return scroll("perf-hosted", hosted::view(s, u));
+    }
+    if s.performance.complock.open {
+        return scroll("perf-complock", complock::view(s, u));
     }
     if s.performance.editor.is_some() {
         return scroll("perf-editor", editor::view(s, u));
@@ -951,6 +961,7 @@ fn list_page(s: &State, u: &Ui) -> El {
         }
         None => return page.child(first_run(s, u)),
     };
+    page = page.child(complock::card(s, u));
     if let Some(hide) = custom::hide_choice(s, u) {
         page = page.child(hide);
     }
@@ -997,6 +1008,8 @@ fn current(s: &State, u: &Ui) -> El {
     let mut actions: Vec<El> = Vec::new();
     // What the applied config does for the player, between the title and the facts.
     let mut trade = String::new();
+    // CompLock is on: its own page holds the actions.
+    let mut complock_on = false;
     let (title, detail, dot): (String, String, Color) = match &s.performance.status {
         None if !s.performance.loaded => (
             tr("Reading gameinfo.gi").into(),
@@ -1021,7 +1034,14 @@ fn current(s: &State, u: &Ui) -> El {
             ),
             Applied::None if status.reset.is_some() => {
                 let Some(record) = status.reset.clone() else { unreachable!("checked by the guard") };
-                if config(s, &record.id).is_some() {
+                if record.id == catalog::COMPLOCK_ID {
+                    actions.push(
+                        u.action(tr("Open CompLock"), ActionKind::Primary)
+                            .key("perf-reapply-complock")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(complock::open),
+                    );
+                } else if config(s, &record.id).is_some() {
                     let id = record.id.clone();
                     actions.push(
                         u.action(tr("Apply again"), ActionKind::Primary)
@@ -1088,7 +1108,16 @@ fn current(s: &State, u: &Ui) -> El {
                 {
                     parts.push(tr("video settings written").into());
                 }
-                if let Some(newer) = update_for(s) {
+                if id.as_str() == catalog::COMPLOCK_ID {
+                    // CompLock's mods and lines are managed together on its own page.
+                    actions.push(
+                        u.action(tr("Open CompLock"), ActionKind::Secondary)
+                            .key("perf-current-complock")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(complock::open),
+                    );
+                    complock_on = true;
+                } else if let Some(newer) = update_for(s) {
                     parts.push(fill(tr("{} is out"), &[&display_version(newer)]));
                     let update_id = newer.id().to_string();
                     actions.push(
@@ -1099,6 +1128,7 @@ fn current(s: &State, u: &Ui) -> El {
                     );
                 }
                 let open_id = id.clone();
+                if !complock_on {
                 actions.push(
                     u.action(tr("What changed"), ActionKind::Ghost)
                         .key("perf-current-details")
@@ -1117,6 +1147,7 @@ fn current(s: &State, u: &Ui) -> El {
                             }
                         }),
                 );
+                }
                 (
                     fill(tr("{} is on"), &[&name]),
                     dots(&parts),
@@ -1540,6 +1571,9 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     if let Some(shell) = compare::dialog(s, u) {
         return Some(shell);
     }
+    if let Some(shell) = complock::dialog(s, u) {
+        return Some(shell);
+    }
     let dialog = s.performance.dialog.clone()?;
     let (title, lines, confirm): (String, Vec<String>, El) = match &dialog {
         Dialog::Apply(id) => {
@@ -1790,7 +1824,10 @@ mod release_tests {
         let potato = rows.iter().find(|row| row.id == "optilock-potato").expect("listed");
         assert_eq!(potato.tier, Tier::Potato);
         assert_eq!(potato.settings, None);
-        for def in catalog::CONFIGS.iter().filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID) {
+        for def in catalog::CONFIGS
+            .iter()
+            .filter(|def| def.gamebanana.is_none() && def.id != catalog::FROM_MOD_ID && def.id != catalog::COMPLOCK_ID)
+        {
             assert!(rows.iter().any(|row| row.id == def.id), "{}", def.id);
         }
         assert!(rows.windows(2).all(|pair| pair[0].tier <= pair[1].tier));
