@@ -1094,6 +1094,25 @@ pub(crate) fn menu_item(
     r
 }
 
+/// Which cards the rows show, in order, for `virtual_rows_version`: the same version tells
+/// Rune the row keys did not change. A filter often answers with as many cards as the grid
+/// showed (a full first page), so a version made of the count, the page and the search kept
+/// the old rows' keys: the visible rows were never reported again (`on_visible_rows`) and the
+/// new cards' pictures were never asked for (SGL-PM2Y-Y4TA). One hash of the shown ids per
+/// view run, next to the filtering that made `shown`.
+fn shown_cards(s: &State, shown: &[usize]) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    if let Some(page) = s.browse.page.as_ref() {
+        page.key.hash(&mut h);
+        shown.len().hash(&mut h);
+        for &index in shown {
+            page.mods.get(index).map(|card| card.id).hash(&mut h);
+        }
+    }
+    h.finish()
+}
+
 /// The grid as virtual rows of `cols` cards plus one row for the end of the catalog. Only
 /// the rows near the viewport are built.
 pub(crate) fn virtual_grid(s: &State, shown: Rc<Vec<usize>>, cols: usize, card_w: f32) -> El {
@@ -1106,7 +1125,7 @@ pub(crate) fn virtual_grid(s: &State, shown: Rc<Vec<usize>>, cols: usize, card_w
     let watch = shown.clone();
     let version = (
         cols,
-        shown.len(),
+        shown_cards(s, &shown),
         s.browse.page.as_ref().map(|page| page.page).unwrap_or(0),
         s.browse_query.text.clone(),
         s.browse_view.hidden_mods.len(),
@@ -1168,7 +1187,7 @@ pub(crate) fn list_view(s: &State, _u: &Ui, shown: Rc<Vec<usize>>) -> El {
     let build = shown.clone();
     let watch = shown.clone();
     let version = (
-        count,
+        shown_cards(s, &shown),
         s.browse.page.as_ref().map(|page| page.page).unwrap_or(0),
         s.browse_query.text.clone(),
         s.browse_view.hidden_mods.len(),
@@ -1460,3 +1479,73 @@ pub(crate) fn page_error(u: &Ui) -> El {
         )
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{BrowseCard, BrowsePageView};
+
+    fn picture(id: u64) -> String {
+        // A closed local port: a worker that takes it gets nothing back at once, no network.
+        format!("http://127.0.0.1:9/530-90_{id}.jpg")
+    }
+
+    fn card(id: u64, hero: &str) -> BrowseCard {
+        BrowseCard {
+            id,
+            name: format!("Mod {id}"),
+            author: "someone".into(),
+            category: hero.into(),
+            updated_at: String::new(),
+            likes: 1,
+            views: 1,
+            profile_url: String::new(),
+            thumbnail_url: Some(picture(id)),
+            version: None,
+            added_ts: 0,
+            updated_ts: 0,
+            nsfw: false,
+            model: "Mod".into(),
+            audio_url: None,
+            featured: false,
+            comments: 0,
+            author_id: 0,
+            obsolete: false,
+            sub_category_id: 0,
+        }
+    }
+
+    /// A first page of 50 cards, all on the page: nothing more to read.
+    fn page(key: u64, first: u64, hero: &str) -> BrowsePageView {
+        let mods = (first..first + 50).map(|id| card(id, hero)).collect();
+        BrowsePageView { key, page: 1, per_page: 50, total: 50, complete: true, page_count: 1, mods }
+    }
+
+    /// SGL-PM2Y-Y4TA: a filter answers with a full first page, as many cards as the grid showed
+    /// before. The grid must still ask for the new cards' pictures; it used to keep the old
+    /// rows' keys (same count, same page, same search), so the visible rows were never reported
+    /// again and the cards stayed empty until a press asked for one.
+    #[test]
+    fn a_new_grid_with_as_many_cards_asks_for_its_pictures() {
+        let _globals = crate::ui::test_globals();
+        let mut st = State::default();
+        st.screen = Screen::Browse;
+        st.browse_view.tab = Tab::Mods;
+        st.browse_view.filters.sub = Some(Pick { id: 33311, name: "Haze".into() });
+        st.browse.page = Some(page(1, 1_000, "Haze"));
+        let mut rt = rune::Runtime::new(st, crate::app::view, (1360.0, 860.0), rune::Env::new(true, 1.0));
+        for _ in 0..4 {
+            rt.frame(1.0 / 60.0);
+        }
+        assert!(rt.state.thumb_crew.is_queued(&picture(1_000)), "the first grid asks for its pictures");
+
+        rt.update(|s, _| {
+            s.browse_view.filters.sub = Some(Pick { id: 33312, name: "Venator".into() });
+            s.browse.page = Some(page(2, 5_000, "Venator"));
+        });
+        for _ in 0..4 {
+            rt.frame(1.0 / 60.0);
+        }
+        assert!(rt.state.thumb_crew.is_queued(&picture(5_000)), "the filtered grid asks for its pictures");
+    }
+}

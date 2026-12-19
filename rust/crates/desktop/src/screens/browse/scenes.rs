@@ -132,6 +132,30 @@ pub fn scene_paged(s: &mut State) {
     }
 }
 
+/// SGL-PM2Y-Y4TA: a filter that answers with as many cards as the grid showed. The grid starts
+/// on the fixture's first half; a second and a half later a read lands with the second half (the same
+/// count, the same page, the same search), whose pictures come through the image crew as on a
+/// real PC. Snap with `--realtime` at 3 seconds: every new card shows its picture.
+pub fn scene_refilter(s: &mut State) {
+    scene_with(s, |f| f.hide_outdated = true);
+    if !rune::is_headless() {
+        return;
+    }
+    let Some(page) = s.browse.page.as_mut() else { return };
+    let half = page.mods.len() / 2;
+    let later: Vec<BrowseCard> = page.mods.drain(half..).take(half).collect();
+    page.per_page = half;
+    page.total = half;
+    let key = page.key;
+    let later_urls: HashSet<String> = later.iter().filter_map(|card| card.thumbnail_url.clone()).collect();
+    s.pending_thumbs.retain(|(url, _)| !later_urls.contains(url));
+    s.browse_view.in_flight = Some(key);
+    s.browse_job.start(None, move || {
+        std::thread::sleep(Duration::from_millis(1500));
+        Ok(BrowsePageView { key, page: 1, per_page: half, total: half, complete: true, page_count: 1, mods: later })
+    });
+}
+
 /// Live: Skins for one hero, past month, most viewed. Reads the network like `browse`.
 pub fn scene_live_filtered(s: &mut State) {
     s.screen = crate::model::Screen::Browse;
