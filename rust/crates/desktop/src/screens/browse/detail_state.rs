@@ -305,6 +305,8 @@ pub fn poll(st: &mut State, tx: &mut Tx) -> bool {
     changed |= super::search::poll(st, tx);
     // One-press installs: queue rows, the install worker, Installed and Update states.
     changed |= super::quick::poll(st);
+    // The hero picker and the hero menu open over Browse and over details on other pages.
+    super::panels::queue_hero_portraits(st);
     if st.screen == Screen::Browse {
         // All guard themselves: one read per session, none while one runs.
         start_top(st);

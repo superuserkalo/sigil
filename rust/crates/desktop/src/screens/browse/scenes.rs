@@ -614,6 +614,23 @@ pub fn scene_hero_picker(s: &mut State) {
     s.browse_view.hero_picker = Some(HeroTarget::Details);
 }
 
+/// SGL-SZNV-L6VR: the hero picker after a new grid page cleared the image queue while the
+/// portraits were still on their way, so none of them is in the image store. Snap with
+/// `--realtime` at 2 seconds: every hero shows its portrait, not its first letter.
+pub fn scene_hero_picker_cleared(s: &mut State) {
+    scene_with(s, |_| {});
+    let icons: HashSet<String> = s
+        .browse_view
+        .categories
+        .iter()
+        .flat_map(|(_, list)| list.iter())
+        .flat_map(|root| root.children.iter())
+        .filter_map(|child| child.icon_url.clone())
+        .collect();
+    s.pending_thumbs.retain(|(url, _)| !icons.contains(url));
+    s.browse_view.hero_picker = Some(HeroTarget::Filter);
+}
+
 /// Hidden mods and creators, with the management list open.
 pub fn scene_hidden(s: &mut State) {
     scene_with(s, |_| {});

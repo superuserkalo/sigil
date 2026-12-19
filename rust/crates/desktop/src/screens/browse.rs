@@ -404,6 +404,9 @@ pub struct View {
     /// The hero picker, and the type-ahead inside it.
     pub hero_picker: Option<HeroTarget>,
     pub hero_query: TextEdit,
+    /// What `panels::queue_hero_portraits` last asked for (a hash), so a poll that changes
+    /// nothing asks for nothing.
+    pub portraits_for: u64,
 
     /// The local catalog copy, loaded on a worker and synced a few pages at a time.
     pub mirror: Option<Mirror>,

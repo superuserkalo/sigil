@@ -409,6 +409,40 @@ pub(crate) fn hero_picker_dialog(s: &State, u: &Ui) -> Option<El> {
     )
 }
 
+/// Ask for the category portraits (the hero picker's, the hero menu's) that are not in the
+/// image store. They were asked for once, when the category tree landed, without urgency: a new
+/// grid page clears the image queue (`data::apply_browse_page`), which dropped every portrait
+/// not fetched yet, and a failed one was never asked for again, so the picker showed a letter
+/// in place of some heroes, sometimes all (SGL-SZNV-L6VR). Asked again when the queue was
+/// cleared, once a minute for failures, and urgently while a list showing them is open. Cheap
+/// when nothing changed: one hash.
+pub(crate) fn queue_hero_portraits(st: &mut State) {
+    use std::hash::{Hash, Hasher};
+    if st.demo || st.browse_view.categories.is_empty() {
+        return;
+    }
+    let missing: Vec<String> = st
+        .browse_view
+        .categories
+        .iter()
+        .flat_map(|(_, list)| list.iter())
+        .flat_map(|root| root.children.iter())
+        .filter_map(|child| child.icon_url.clone())
+        .filter(|url| !st.thumbnails.contains_key(url))
+        .collect();
+    let open = st.browse_view.hero_picker.is_some() || st.browse_view.menu == Some(FilterMenu::Sub);
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (&missing, open, st.thumb_crew.generation(), crate::data::minute_bucket()).hash(&mut h);
+    let key = h.finish();
+    if st.browse_view.portraits_for == key {
+        return;
+    }
+    st.browse_view.portraits_for = key;
+    if !missing.is_empty() {
+        crate::data::queue_images(st, missing, open);
+    }
+}
+
 trait HeroIcon {
     fn icon_for(&self, s: &State) -> Option<String>;
 }
@@ -423,5 +457,59 @@ impl HeroIcon for Pick {
             .find(|child| child.id == self.id)?
             .icon_url
             .clone()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const CATEGORIES: &str = include_str!("../../../fixtures/browse/categories.json");
+
+    /// The stored category tree, its portraits pointed at a closed local port: a worker that
+    /// takes one gets nothing back at once, no network.
+    fn tree() -> Vec<BrowseCategory> {
+        let mut list: Vec<BrowseCategory> = serde_json::from_str(CATEGORIES).expect("categories");
+        for child in list.iter_mut().flat_map(|root| root.children.iter_mut()) {
+            if let Some(url) = child.icon_url.as_mut() {
+                let name = url.rsplit('/').next().unwrap_or("icon").to_string();
+                *url = format!("http://127.0.0.1:9/{name}");
+            }
+        }
+        list
+    }
+
+    /// SGL-SZNV-L6VR: the portraits asked for when the tree landed are dropped by a new grid
+    /// page (it clears the image queue). The hero picker must ask for them again, not show a
+    /// letter for every hero still missing.
+    #[test]
+    fn hero_portraits_dropped_by_a_new_page_are_asked_for_again() {
+        let mut st = State::default();
+        let list = tree();
+        let icons: Vec<String> =
+            list.iter().flat_map(|root| root.children.iter()).filter_map(|child| child.icon_url.clone()).collect();
+        assert!(icons.len() > 10, "the fixture has hero portraits");
+        st.browse_view.categories = vec![(BrowseSection::Mods, list)];
+        // The tree landed: its portraits are queued, then a new grid page clears the queue.
+        crate::data::queue_images(&mut st, icons.clone(), false);
+        st.thumb_crew.clear();
+        assert!(!st.thumb_crew.is_queued(&icons[0]), "the clear dropped them");
+
+        // A later poll asks again, before the picker is even open.
+        queue_hero_portraits(&mut st);
+        assert!(icons.iter().all(|url| st.thumb_crew.is_queued(url)), "asked again after the clear");
+
+        // Nothing changed: nothing more to ask.
+        let key = st.browse_view.portraits_for;
+        queue_hero_portraits(&mut st);
+        assert_eq!(st.browse_view.portraits_for, key);
+
+        // One landed; the rest are still asked for while the picker shows them.
+        st.thumbnails.insert(icons[0].clone(), rune::Pixels::new());
+        st.browse_view.hero_picker = Some(HeroTarget::Filter);
+        st.thumb_crew.clear();
+        queue_hero_portraits(&mut st);
+        assert!(!st.thumb_crew.is_queued(&icons[0]), "a portrait in the store is not fetched again");
+        assert!(icons[1..].iter().all(|url| st.thumb_crew.is_queued(url)));
     }
 }
