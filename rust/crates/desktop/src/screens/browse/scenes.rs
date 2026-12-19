@@ -550,6 +550,19 @@ pub fn scene_details(s: &mut State) {
     s.browse_view.details = Some(details);
 }
 
+/// SGL-VDXK-DEHF: the details opened from the catalog grid, with the pictures coming through
+/// the image crew as on a real PC. The first gallery picture has no 800 px copy, so its preview
+/// is the card's 530 px thumbnail, which the grid holds decoded to the card's width. Snap with
+/// `--realtime` at 3 seconds: the carousel shows the original fitted to its box, sharp.
+pub fn scene_details_from_grid(s: &mut State) {
+    scene_details(s);
+    let Some(details) = s.browse_view.details.as_ref() else { return };
+    let urls = details_image_urls(details);
+    let drop: HashSet<String> = urls.iter().cloned().chain(details.thumbnail_url.clone()).collect();
+    s.pending_thumbs.retain(|(url, _)| !drop.contains(url));
+    crate::data::queue_images(s, urls, true);
+}
+
 /// The details with every added panel: notices, requirements, hero, videos, donations,
 /// tags and more comments to load.
 pub fn scene_details_extras(s: &mut State) {

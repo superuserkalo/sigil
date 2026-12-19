@@ -911,6 +911,20 @@ pub fn carousel_hd_key(full_url: &str, preview_url: &str) -> Option<String> {
     Some(format!("{full_url}{CAROUSEL_MARK}"))
 }
 
+/// The key the details carousel upgrades a gallery picture to, if any: the original fitted to
+/// the carousel box when the box is wider than the 800 px preview, and always when the preview
+/// is GameBanana's 530 px copy (an upload with no 800 px copy). That copy's URL is the grid
+/// card's thumbnail, held in the image store decoded to the card's width (`thumb_fit`), so the
+/// details showed the card's small copy stretched over the box and never sharpened
+/// (SGL-VDXK-DEHF); 530 px is under the box on any desktop window anyway.
+pub fn carousel_hd(full_url: &str, preview_url: &str) -> Option<String> {
+    let card_copy = preview_url.rsplit('/').next().is_some_and(|name| name.starts_with("530-90_"));
+    if !card_copy && !carousel_wants_hd() {
+        return None;
+    }
+    carousel_hd_key(full_url, preview_url)
+}
+
 /// The billboard in device pixels, (width, height): the page width by the banner height (at
 /// most 420 pt), at the window's pixels per point (2 on a Retina or 200% screen; a window moved
 /// to a sharper screen regrows its copy). The width rounds up to 16 so small resizes keep the

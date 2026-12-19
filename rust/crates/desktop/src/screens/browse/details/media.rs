@@ -61,11 +61,7 @@ pub(crate) fn carousel(s: &State, u: &Ui, d: &Details) -> El {
             .cursor(rune::Cursor::Pointer)
             .hover(Color::WHITE.alpha(0.06))
             .press(u.press_fill())
-            .on_press(move |st: &mut State| {
-                if let Some(details) = st.browse_view.details.as_mut() {
-                    details.image = target;
-                }
-            })
+            .on_press(move |st: &mut State| show_image(st, target))
             .child(image_fill(s, format!("carousel-thumb-img-{i}"), Some(&image.url), [crate::ui::r(4.0); 4], false));
         if pager {
             t = t.child(
@@ -99,13 +95,13 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
     let veil = veiled(s, d.id, d.nsfw);
     let count = images.len();
     let index = d.image.min(count.saturating_sub(1));
-    // The fitted original on high-DPI / wide screens once decoded, else the 800 px gallery copy
+    // The fitted original once decoded (on high-DPI or wide screens, and for an upload whose
+    // preview is only the card's 530 px copy: `data::carousel_hd`), else the 800 px gallery copy
     // once decoded, else the 530 px card thumbnail already decoded by the grid: never goes grey.
     let gallery = images.get(index).map(|image| &image.url);
     let hd_key = images
         .get(index)
-        .filter(|_| crate::data::carousel_wants_hd())
-        .and_then(|image| crate::data::carousel_hd_key(&image.full_url, &image.url));
+        .and_then(|image| crate::data::carousel_hd(&image.full_url, &image.url));
     let stand_in = if index == 0 || gallery.is_none() { d.thumbnail_url.as_ref() } else { None };
     let url = match crate::data::first_ready(s, &[hd_key.as_ref(), gallery, stand_in]) {
         Some(0) => hd_key.as_ref(),
@@ -193,27 +189,26 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
 }
 
 pub(crate) fn step_carousel(st: &mut State, next: bool) {
+    let Some(details) = st.browse_view.details.as_ref() else {
+        return;
+    };
+    let count = details.images().len();
+    if count == 0 {
+        return;
+    }
+    let index = if next { (details.image + 1) % count } else { (details.image + count - 1) % count };
+    show_image(st, index);
+}
+
+/// Show gallery picture `index` in the carousel and ask for its sharp copy, if it has one
+/// (`data::carousel_hd`): from the arrows and from the strip of thumbs alike.
+pub(crate) fn show_image(st: &mut State, index: usize) {
     let hd = {
         let Some(details) = st.browse_view.details.as_mut() else {
             return;
         };
-        let count = details.images().len();
-        if count == 0 {
-            return;
-        }
-        details.image = if next {
-            (details.image + 1) % count
-        } else {
-            (details.image + count - 1) % count
-        };
-        if crate::data::carousel_wants_hd() {
-            details
-                .images()
-                .get(details.image)
-                .and_then(|img| crate::data::carousel_hd_key(&img.full_url, &img.url))
-        } else {
-            None
-        }
+        details.image = index;
+        details.images().get(index).and_then(|img| crate::data::carousel_hd(&img.full_url, &img.url))
     };
     if let Some(url) = hd {
         crate::data::queue_images(st, vec![url], true);
@@ -440,3 +435,56 @@ pub(crate) fn lightbox(s: &State, u: &Ui, d: &Details, index: usize) -> El {
     layer
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PROFILE: &str = include_str!("../../../../fixtures/browse/profile.json");
+
+    /// SGL-VDXK-DEHF: an upload with no 800 px copy has GameBanana's 530 px copy as its gallery
+    /// preview, the very URL of the grid card's thumbnail, which the image store holds decoded
+    /// to the card's width. The carousel must ask for the original fitted to its box, whatever
+    /// the box's size, or it shows the card's copy stretched and never sharpens.
+    #[test]
+    fn a_gallery_picture_with_only_the_card_copy_asks_for_the_original() {
+        let base = "https://images.gamebanana.com/img/ss/mods";
+        let full = format!("{base}/6afb88bcb4b4f.jpg");
+        let card = format!("{base}/530-90_6afb88bcb4b4f.jpg");
+        let hd = crate::data::carousel_hd(&full, &card);
+        assert_eq!(hd, Some(format!("{full}{}", crate::data::CAROUSEL_MARK)));
+        // An original as its own preview has nothing sharper to load.
+        assert_eq!(crate::data::carousel_hd(&full, &full), None);
+
+        // The stored mod page: its first picture has only the 530 px copy.
+        let profile = deadlock_core::gamebanana::parse_mod_profile_page(PROFILE).expect("profile");
+        let mut details = Details::from_id(BrowseSection::Mods, profile.id, &profile.name, Some(card.clone()));
+        details.profile = Some(profile);
+        assert_eq!(details.images().first().map(|image| image.url.clone()), Some(card.clone()));
+        let urls = crate::screens::browse::details_image_urls(&details);
+        assert!(urls.contains(&hd.unwrap()), "the details ask for the sharp copy: {urls:?}");
+    }
+
+    /// The strip of thumbs asks for the sharp copy of the picture it opens, as the arrows do.
+    #[test]
+    fn a_thumb_press_asks_for_the_sharp_copy() {
+        let profile = deadlock_core::gamebanana::parse_mod_profile_page(PROFILE).expect("profile");
+        let mut st = State::default();
+        let mut details = Details::from_id(BrowseSection::Mods, profile.id, &profile.name, None);
+        details.profile = Some(profile);
+        // Point the pictures at a closed local port: nothing reaches the network.
+        if let Some(profile) = details.profile.as_mut() {
+            for image in profile.images.iter_mut() {
+                image.url = format!("http://127.0.0.1:9/530-90_{}", image.full_url.rsplit('/').next().unwrap_or("a.jpg"));
+                image.full_url = format!("http://127.0.0.1:9/{}", image.full_url.rsplit('/').next().unwrap_or("a.jpg"));
+            }
+        }
+        st.browse_view.details = Some(details);
+        show_image(&mut st, 2);
+        let details = st.browse_view.details.as_ref().expect("details");
+        assert_eq!(details.image, 2);
+        let image = &details.images()[2];
+        let hd = crate::data::carousel_hd(&image.full_url, &image.url).expect("a sharp copy");
+        assert!(st.thumb_crew.is_queued(&hd));
+    }
+}

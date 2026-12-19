@@ -3116,6 +3116,7 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("browse-favorites-empty", screens::browse::scene_favorites_empty),
         ("browse-refilter", screens::browse::scene_refilter),
         ("browse-hero-picker-cleared", screens::browse::scene_hero_picker_cleared),
+        ("browse-details-from-grid", screens::browse::scene_details_from_grid),
         ("browse-live-filtered", screens::browse::scene_live_filtered),
         ("browse-live-sounds", screens::browse::scene_live_sounds),
         ("browse-filters-exclude", screens::browse::scene_filters_exclude),
