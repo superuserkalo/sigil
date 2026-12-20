@@ -1,8 +1,16 @@
 # Baba changes in every Deadlock patch
 
-> Every Deadlock update that changed Baba, newest first: 12 updates since 6 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 3. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Baba, newest first: 13 updates since 6 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 3. Latest: 19 Dec 2026.
 
-12 Deadlock updates changed Baba between 6 October 2026 and 29 November 2026, read from the game files. The latest, build 6889, buffed Baba.
+13 Deadlock updates changed Baba between 6 October 2026 and 19 December 2026, read from the game files. The latest, build 6915, adjusted Baba.
+
+## 19 December 2026, build 6915 (adjusted)
+
+Threadsap:
+
+- Ability properties: Debuff duration: Street brawl value: 7 to removed
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 

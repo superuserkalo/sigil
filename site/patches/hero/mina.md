@@ -1,8 +1,20 @@
 # Mina changes in every Deadlock patch
 
-> Every Deadlock update that changed Mina, newest first: 38 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 5, nerfed in 9. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Mina, newest first: 39 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 6, nerfed in 9. Latest: 19 Dec 2026.
 
-38 Deadlock updates changed Mina between 18 August 2025 and 29 November 2026, read from the game files. The latest, build 6889, buffed Mina.
+39 Deadlock updates changed Mina between 18 August 2025 and 19 December 2026, read from the game files. The latest, build 6915, buffed Mina.
+
+## 19 December 2026, build 6915 (buffed)
+
+Nox Nostra:
+
+- Ability properties: Bat count: Street brawl value: none to 100
+
+Rake:
+
+- Ability properties: Rake heal per kill: Street brawl value: none to 50
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 

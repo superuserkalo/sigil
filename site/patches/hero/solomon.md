@@ -1,8 +1,19 @@
 # Solomon changes in every Deadlock patch
 
-> Every Deadlock update that changed Solomon, newest first: 6 updates since 9 Oct 2026, each value old to new from the game files. Buffed in 1, nerfed in 1. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Solomon, newest first: 7 updates since 9 Oct 2026, each value old to new from the game files. Buffed in 1, nerfed in 2. Latest: 19 Dec 2026.
 
-6 Deadlock updates changed Solomon between 9 October 2026 and 29 November 2026, read from the game files. The latest, build 6889, buffed Solomon.
+7 Deadlock updates changed Solomon between 9 October 2026 and 19 December 2026, read from the game files. The latest, build 6915, nerfed Solomon.
+
+## 19 December 2026, build 6915 (nerfed)
+
+Setup Bishop move cooldown rises from 3s to 5s and tile steps fall from 2 to 1, slowing repositioning and reach.
+
+Setup Bishop:
+
+- Ability properties: Move cooldown: Street brawl value: none to 5
+- Ability properties: Tile steps: Street brawl value: none to 1
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 

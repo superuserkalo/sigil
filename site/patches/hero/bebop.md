@@ -1,8 +1,19 @@
 # Bebop changes in every Deadlock patch
 
-> Every Deadlock update that changed Bebop, newest first: 83 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 19, nerfed in 21. Latest: 10 Dec 2026.
+> Every Deadlock update that changed Bebop, newest first: 84 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 20, nerfed in 21. Latest: 19 Dec 2026.
 
-83 Deadlock updates changed Bebop between 15 August 2024 and 10 December 2026, read from the game files. The latest, build 6905, buffed Bebop.
+84 Deadlock updates changed Bebop between 15 August 2024 and 19 December 2026, read from the game files. The latest, build 6915, buffed Bebop.
+
+## 19 December 2026, build 6915 (buffed)
+
+Sticky Bomb bonus damage rises from 1% to 1.3% on hit and from 2.5% to 3.25% on kill, a modest damage increase.
+
+Sticky Bomb:
+
+- Ability properties: Bonus damage pct per player hit: Street brawl value: none to 1.3
+- Ability properties: Bonus damage pct per player killed: Street brawl value: none to 3.25
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 10 December 2026, build 6905 (buffed)
 

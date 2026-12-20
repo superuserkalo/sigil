@@ -1,8 +1,18 @@
 # McGinnis changes in every Deadlock patch
 
-> Every Deadlock update that changed McGinnis, newest first: 77 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 10, nerfed in 23. Latest: 29 Nov 2026.
+> Every Deadlock update that changed McGinnis, newest first: 78 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 10, nerfed in 24. Latest: 19 Dec 2026.
 
-77 Deadlock updates changed McGinnis between 15 August 2024 and 29 November 2026, read from the game files. The latest, build 6889, buffed McGinnis.
+78 Deadlock updates changed McGinnis between 15 August 2024 and 19 December 2026, read from the game files. The latest, build 6915, nerfed McGinnis.
+
+## 19 December 2026, build 6915 (nerfed)
+
+Mini Turret lifetime is cut from 35s to 20s, so it expires well before it can build much value in a fight.
+
+Mini Turret:
+
+- Ability properties: Turret lifetime: Street brawl value: none to 20
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 

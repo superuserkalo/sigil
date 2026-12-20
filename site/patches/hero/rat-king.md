@@ -1,8 +1,23 @@
 # Rat King changes in every Deadlock patch
 
-> Every Deadlock update that changed Rat King, newest first: 7 updates since 2 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 2. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Rat King, newest first: 8 updates since 2 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 3. Latest: 19 Dec 2026.
 
-7 Deadlock updates changed Rat King between 2 October 2026 and 29 November 2026, read from the game files. The latest, build 6889, changed Rat King.
+8 Deadlock updates changed Rat King between 2 October 2026 and 19 December 2026, read from the game files. The latest, build 6915, nerfed Rat King.
+
+## 19 December 2026, build 6915 (nerfed)
+
+Rat Swarm duration falls from 6s to 4s, Rule, Ratannia! duration from 9s to 7s, and its cooldown rises from 180s to 200s.
+
+Rat Swarm:
+
+- Ability properties: Ability duration: Street brawl value: none to 4
+
+Rule, Ratannia!:
+
+- Ability properties: Ability cooldown: Street brawl value: none to 200
+- Ability properties: Flag duration: Street brawl value: 9 to 7
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (changed)
 

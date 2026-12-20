@@ -1,0 +1,445 @@
+{
+ "schema": 2,
+ "id": "2026-12-19-6915",
+ "build": 6915,
+ "previous_build": 6913,
+ "date": "2026-12-19",
+ "time": "2026-12-20T04:50:07Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "1936827edbd39ed83ec99a35ffa138f7f6eda966",
+  "previous_commit": "f01138fa6ce761352d3e3cc76661d6b9731602ad",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/f01138fa6ce7...1936827edbd3"
+ },
+ "kind": "data",
+ "official_notes": {
+  "title": "Street Brawl Hotfix - 12-19-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1852363463743392",
+  "posted": "2026-12-20T04:47:53Z",
+  "gid": "1852363463743392"
+ },
+ "notes": {
+  "title": "Street Brawl Hotfix - 12-19-2026",
+  "url": "https://store.steampowered.com/news/app/1422450/view/1852363463743392",
+  "posted": "2026-12-20T04:47:53Z",
+  "gid": "1852363463743392",
+  "lines": [
+   "Street Brawl Hotfix:",
+   "Seraphim Wings: No longer grants damage reduction while in the air",
+   "Celestial Blessing: Cooldown increased from 30s to 40s",
+   "Celestial Blessing: Enhanced cooldown reduction reduced from -20s to -10s",
+   "Haunting Shot: Cooldown increased from 2.5s to 3s",
+   "Shadow Strike: Fixed spirit resist reduction not applying at all",
+   "Shadow Strike: Now applies on melee abilities",
+   "Shadow Strike: Now always empowers the next melee attack to deal the bonus, rather than only within the invisibility period",
+   "Electric Slippers: Can now slide uphill",
+   "Cursed Relic: Enhanced changed from +0.25s duration and -40s cooldown to +0.75s duration and -20s cooldown",
+   "Rescue Beam: Enhanced changed from -45s cooldown and +15% healing to +30% max health healing",
+   "Disarming Hex: Enhanced changed from -8s cooldown and -7% bullet resist to -15% bullet resist and +2s duration",
+   "Echo Shard: Enhanced version also reduces the additional imbued ability cooldown by -50%",
+   "Bebop: Sticky Bomb - Bonus damage on hit increased from 1% to 1.3%",
+   "Bebop: Sticky Bomb - Bonus damage on kill increased from 2.5% to 3.25%",
+   "Doorman: Doorway - Cooldown reduced from 45s to 30s",
+   "Graves: Borrowed Decree - Ghoul health reduced from 180 (+8 per boon) to 135 (+6 per boon)",
+   "Graves: Borrowed Decree - Cooldown increased from 140s to 200s",
+   "McGinnis: Mini Turret - Lifetime reduced from 35s to 20s",
+   "Mina: Rake - Heal per kill increased from 25 to 50",
+   "Mina: Nox Nostra - Starting bat count increased from 75 to 100",
+   "Paige: Bookwyrm - Radius reduced from 4m to 3m",
+   "Paige: Bookwyrm - Burn duration reduced from 3s to 1.5s",
+   "Rat King: Rat Swarm - Duration reduced from 6s to 4s",
+   "Rat King: Rule, Ratannia! - Cooldown increased from 180s to 200s",
+   "Rat King: Rule, Ratannia! - Duration reduced from 9s to 7s",
+   "Solomon: Setup Bishop - Move cooldown increased from 3s to 5s",
+   "Solomon: Setup Bishop - Tile steps reduced from 2 to 1"
+  ],
+  "checked": true
+ },
+ "notes_checked": true,
+ "summary": {
+  "buffed": [
+   "hero_bebop",
+   "hero_doorman",
+   "hero_vampirebat"
+  ],
+  "nerfed": [
+   "hero_bookworm",
+   "hero_chessmaster",
+   "hero_forge",
+   "hero_necro",
+   "hero_ratking"
+  ],
+  "adjusted": [
+   "hero_baba"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_baba": {
+   "name": "Baba",
+   "group": "heroes",
+   "slug": "baba",
+   "icon": "/img/heroes/baba.webp"
+  },
+  "hero_bebop": {
+   "name": "Bebop",
+   "group": "heroes",
+   "slug": "bebop",
+   "icon": "/img/heroes/bebop.webp"
+  },
+  "hero_bookworm": {
+   "name": "Paige",
+   "group": "heroes",
+   "slug": "paige",
+   "icon": "/img/heroes/paige.webp"
+  },
+  "hero_chessmaster": {
+   "name": "Solomon",
+   "group": "heroes",
+   "slug": "solomon",
+   "icon": "/img/heroes/solomon.webp"
+  },
+  "hero_doorman": {
+   "name": "The Doorman",
+   "group": "heroes",
+   "slug": "the-doorman",
+   "icon": "/img/heroes/the-doorman.webp"
+  },
+  "hero_forge": {
+   "name": "McGinnis",
+   "group": "heroes",
+   "slug": "mcginnis",
+   "icon": "/img/heroes/mcginnis.webp"
+  },
+  "hero_necro": {
+   "name": "Graves",
+   "group": "heroes",
+   "slug": "graves",
+   "icon": "/img/heroes/graves.webp"
+  },
+  "hero_ratking": {
+   "name": "Rat King",
+   "group": "heroes",
+   "slug": "rat-king",
+   "icon": "/img/heroes/rat-king.webp"
+  },
+  "hero_vampirebat": {
+   "name": "Mina",
+   "group": "heroes",
+   "slug": "mina",
+   "icon": "/img/heroes/mina.webp"
+  },
+  "upgrade_ability_power_shard": {
+   "name": "Echo Shard",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "echo-shard",
+   "icon": "/img/items/upgrade_ability_power_shard.webp"
+  },
+  "upgrade_celestial_guidance": {
+   "name": "Celestial Blessing",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "celestial-blessing",
+   "icon": "/img/items/upgrade_celestial_guidance.webp"
+  },
+  "upgrade_eldritch_shot": {
+   "name": "Haunting Shot",
+   "group": "items",
+   "category": "weapon",
+   "tier": 5,
+   "slug": "haunting-shot",
+   "icon": "/img/items/upgrade_eldritch_shot.webp"
+  },
+  "upgrade_electric_slippers": {
+   "name": "Electric Slippers",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "electric-slippers",
+   "icon": "/img/items/upgrade_electric_slippers.webp"
+  },
+  "upgrade_glitch": {
+   "name": "Cursed Relic",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "cursed-relic",
+   "icon": "/img/items/upgrade_glitch.webp"
+  },
+  "upgrade_greater_withering_whip": {
+   "name": "Disarming Hex",
+   "group": "items",
+   "category": "spirit",
+   "tier": 3,
+   "slug": "disarming-hex",
+   "icon": "/img/items/upgrade_greater_withering_whip.webp"
+  },
+  "upgrade_icarus_wings": {
+   "name": "Seraphim Wings",
+   "group": "items",
+   "category": "vitality",
+   "tier": 5,
+   "slug": "seraphim-wings",
+   "icon": "/img/items/upgrade_icarus_wings.webp"
+  },
+  "upgrade_rescue_beam": {
+   "name": "Rescue Beam",
+   "group": "items",
+   "category": "vitality",
+   "tier": 3,
+   "slug": "rescue-beam",
+   "icon": "/img/items/upgrade_rescue_beam.webp"
+  }
+ },
+ "abilities": {
+  "ability_baba_bubbling_brew": {
+   "name": "Threadsap",
+   "hero": "hero_baba",
+   "slot": 1,
+   "icon": "/img/abilities/ability_baba_bubbling_brew.webp"
+  },
+  "ability_bookworm_dragonfire": {
+   "name": "Bookwyrm",
+   "hero": "hero_bookworm",
+   "slot": 1,
+   "icon": "/img/abilities/ability_bookworm_dragonfire.webp"
+  },
+  "ability_chessmaster_throwbishop": {
+   "name": "Setup Bishop",
+   "hero": "hero_chessmaster",
+   "slot": 1,
+   "icon": "/img/abilities/ability_chessmaster_throwbishop.webp"
+  },
+  "ability_doorman_doorway": {
+   "name": "Doorway",
+   "hero": "hero_doorman",
+   "slot": 2,
+   "icon": "/img/abilities/ability_doorman_doorway.webp"
+  },
+  "ability_necro_gravestone": {
+   "name": "Borrowed Decree",
+   "hero": "hero_necro",
+   "slot": 4,
+   "icon": "/img/abilities/ability_necro_gravestone.webp"
+  },
+  "ability_ratking_ratnibble": {
+   "name": "Rat Swarm",
+   "hero": "hero_ratking",
+   "slot": 2,
+   "icon": "/img/abilities/ability_ratking_ratnibble.webp"
+  },
+  "ability_ratking_standard_bearer": {
+   "name": "Rule, Ratannia!",
+   "hero": "hero_ratking",
+   "slot": 4,
+   "icon": "/img/abilities/ability_ratking_standard_bearer.webp"
+  },
+  "ability_vampirebat_batswarm": {
+   "name": "Nox Nostra",
+   "hero": "hero_vampirebat",
+   "slot": 4,
+   "icon": "/img/abilities/ability_vampirebat_batswarm.webp"
+  },
+  "ability_vampirebat_steallife": {
+   "name": "Rake",
+   "hero": "hero_vampirebat",
+   "slot": 1,
+   "icon": "/img/abilities/ability_vampirebat_steallife.webp"
+  },
+  "citadel_ability_shieldedsentry": {
+   "name": "Mini Turret",
+   "hero": "hero_forge",
+   "slot": 1,
+   "icon": "/img/abilities/citadel_ability_shieldedsentry.webp"
+  },
+  "citadel_ability_sticky_bomb": {
+   "name": "Sticky Bomb",
+   "hero": "hero_bebop",
+   "slot": 2,
+   "icon": "/img/abilities/citadel_ability_sticky_bomb.webp"
+  }
+ },
+ "counts": {
+  "changes": 40,
+  "buffs": 3,
+  "nerfs": 4,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 23,
+  "not_in_notes": 0,
+  "unmatched": 16,
+  "heroes": 9,
+  "items": 8,
+  "values": 14,
+  "mechanic": 25,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ac2163fdc98fb912dc04d58a079213e03de616629f7f753b682578180f1756bc",
+  "generated": "2026-12-20T04:50:55Z",
+  "headline": "Street Brawl hotfix: Graves and Rat King nerfed hard, Mina and Doorman buffed, item tuning across the board",
+  "summary": "This hotfix is mostly a Street Brawl balance pass with big swings on a few heroes. Graves and Rat King take the heaviest nerfs, while Mina and Doorman gain the most from their changes. Several items were retuned, including Seraphim Wings losing its airborne damage reduction and Celestial Blessing getting a longer cooldown.",
+  "game_wide": "Item changes shift every hero who buys them: Seraphim Wings no longer reduces damage taken in the air, Celestial Blessing has a longer cooldown with weaker cooldown reduction, Cursed Relic and Disarming Hex enhanced versions are retuned, and Haunting Shot cooldown is up.",
+  "heroes": [
+   {
+    "id": "hero_baba",
+    "hero": "Baba",
+    "verdict": "mixed",
+    "size": "small",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_bebop",
+    "hero": "Bebop",
+    "verdict": "buff",
+    "size": "small",
+    "rules": "unknown",
+    "why": "Sticky Bomb bonus damage rises from 1% to 1.3% on hit and from 2.5% to 3.25% on kill, a modest damage increase."
+   },
+   {
+    "id": "hero_necro",
+    "hero": "Graves",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_forge",
+    "hero": "McGinnis",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Mini Turret lifetime is cut from 35s to 20s, so it expires well before it can build much value in a fight."
+   },
+   {
+    "id": "hero_vampirebat",
+    "hero": "Mina",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown"
+   },
+   {
+    "id": "hero_bookworm",
+    "hero": "Paige",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Bookwyrm radius drops from 4m to 3m and burn duration from 3s to 1.5s, cutting both its area and damage over time."
+   },
+   {
+    "id": "hero_ratking",
+    "hero": "Rat King",
+    "verdict": "nerf",
+    "size": "large",
+    "rules": "unknown",
+    "why": "Rat Swarm duration falls from 6s to 4s, Rule, Ratannia! duration from 9s to 7s, and its cooldown rises from 180s to 200s."
+   },
+   {
+    "id": "hero_chessmaster",
+    "hero": "Solomon",
+    "verdict": "nerf",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Setup Bishop move cooldown rises from 3s to 5s and tile steps fall from 2 to 1, slowing repositioning and reach."
+   },
+   {
+    "id": "hero_doorman",
+    "hero": "The Doorman",
+    "verdict": "buff",
+    "size": "medium",
+    "rules": "unknown",
+    "why": "Doorway cooldown drops from 45s to 30s, so the utility can be reused much more often in a match."
+   }
+  ],
+  "tokens": {
+   "input": 3266,
+   "output": 2341
+  }
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "eb579cbdf77e5104d9ed18404f08bbd429916687e3e51339908ccdafe5b08d85",
+  "generated": "2026-12-20T04:51:03Z",
+  "count": 25
+ },
+ "summary_rules": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_baba",
+   "hero_bebop",
+   "hero_bookworm",
+   "hero_chessmaster",
+   "hero_doorman",
+   "hero_forge",
+   "hero_necro",
+   "hero_ratking",
+   "hero_vampirebat"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "changes": [
+ {"id":"baba-threadsap-m-mapabilityproperties-debuffduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_baba","entity_name":"Baba","section":"ability_baba_bubbling_brew","section_name":"Threadsap","stat":"struct:m_mapAbilityProperties/DebuffDuration/m_strStreetBrawlValue","label":"Ability properties: Debuff duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":7,"unit":"","notes":"unmatched","text":"Baba, Threadsap: Ability properties: Debuff duration: Street brawl value 7 to none","ai_label":"Threadsap debuff duration in Street Brawl (removed)"},
+ {"id":"bebop-sticky-bomb-m-mapabilityproperties-bonusdamagepctperplayerhit-m-strstreetbrawlvalue","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_mapAbilityProperties/BonusDamagePctPerPlayerHit/m_strStreetBrawlValue","label":"Ability properties: Bonus damage pct per player hit: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":1.3,"unit":"","notes":"unmatched","text":"Bebop, Sticky Bomb: Ability properties: Bonus damage pct per player hit: Street brawl value none to 1.3","ai_label":"Sticky Bomb bonus damage per enemy hit"},
+ {"id":"bebop-sticky-bomb-m-mapabilityproperties-bonusdamagepctperplayerkilled-m-strstreetbrawlval","group":"heroes","entity":"hero_bebop","entity_name":"Bebop","section":"citadel_ability_sticky_bomb","section_name":"Sticky Bomb","stat":"struct:m_mapAbilityProperties/BonusDamagePctPerPlayerKilled/m_strStreetBrawlValue","label":"Ability properties: Bonus damage pct per player killed: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":3.25,"unit":"","notes":"unmatched","text":"Bebop, Sticky Bomb: Ability properties: Bonus damage pct per player killed: Street brawl value none to 3.25","ai_label":"Sticky Bomb bonus damage per enemy killed"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-abilitycooldown-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_strStreetBrawlValue","label":"Ability properties: Ability cooldown: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":200,"unit":"","notes":"unmatched","text":"Graves, Borrowed Decree: Ability properties: Ability cooldown: Street brawl value none to 200","ai_label":"Borrowed Decree ability cooldown in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonhealth-m-subclassscalefunction-m-flstr","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonHealth/m_subclassScaleFunction/m_flStreetBrawlStatScale","label":"Ability properties: Summon health: M subclass scale function: Street brawl stat scale","raw_label":true,"kind":"changed","layer":"mechanic","new":6,"unit":"","notes":"in_notes","note":"Graves: Borrowed Decree - Ghoul health reduced from 180 (+8 per boon) to 135 (+6 per boon)","note_index":16,"text":"Graves, Borrowed Decree: Ability properties: Summon health: M subclass scale function: Street brawl stat scale none to 6","ai_label":"Borrowed Decree ghoul health gain per boon in Street Brawl"},
+ {"id":"graves-borrowed-decree-m-mapabilityproperties-summonhealth-m-strstreetbrawlvalue","group":"heroes","entity":"hero_necro","entity_name":"Graves","section":"ability_necro_gravestone","section_name":"Borrowed Decree","stat":"struct:m_mapAbilityProperties/SummonHealth/m_strStreetBrawlValue","label":"Ability properties: Summon health: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":135,"unit":"","notes":"in_notes","note_ref":"graves-borrowed-decree-m-mapabilityproperties-summonhealth-m-subclassscalefunction-m-flstr","text":"Graves, Borrowed Decree: Ability properties: Summon health: Street brawl value none to 135","ai_label":"Borrowed Decree ghoul base health in Street Brawl"},
+ {"id":"mcginnis-mini-turret-m-mapabilityproperties-turretlifetime-m-strstreetbrawlvalue","group":"heroes","entity":"hero_forge","entity_name":"McGinnis","section":"citadel_ability_shieldedsentry","section_name":"Mini Turret","stat":"struct:m_mapAbilityProperties/TurretLifetime/m_strStreetBrawlValue","label":"Ability properties: Turret lifetime: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":20,"unit":"","notes":"unmatched","text":"McGinnis, Mini Turret: Ability properties: Turret lifetime: Street brawl value none to 20","ai_label":"Mini Turret lifetime"},
+ {"id":"mina-nox-nostra-m-mapabilityproperties-batcount-m-strstreetbrawlvalue","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_batswarm","section_name":"Nox Nostra","stat":"struct:m_mapAbilityProperties/BatCount/m_strStreetBrawlValue","label":"Ability properties: Bat count: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":100,"unit":"","notes":"unmatched","text":"Mina, Nox Nostra: Ability properties: Bat count: Street brawl value none to 100","ai_label":"Nox Nostra starting bat count"},
+ {"id":"mina-rake-m-mapabilityproperties-rakehealperkill-m-strstreetbrawlvalue","group":"heroes","entity":"hero_vampirebat","entity_name":"Mina","section":"ability_vampirebat_steallife","section_name":"Rake","stat":"struct:m_mapAbilityProperties/RakeHealPerKill/m_strStreetBrawlValue","label":"Ability properties: Rake heal per kill: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":50,"unit":"","notes":"unmatched","text":"Mina, Rake: Ability properties: Rake heal per kill: Street brawl value none to 50","ai_label":"Rake heal per kill"},
+ {"id":"paige-bookwyrm-m-mapabilityproperties-groundflameduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"struct:m_mapAbilityProperties/GroundFlameDuration/m_strStreetBrawlValue","label":"Ability properties: Ground flame duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":1.5,"unit":"","notes":"unmatched","text":"Paige, Bookwyrm: Ability properties: Ground flame duration: Street brawl value none to 1.5","ai_label":"Bookwyrm burn duration on the ground"},
+ {"id":"paige-bookwyrm-m-mapabilityproperties-radius-m-strstreetbrawlvalue","group":"heroes","entity":"hero_bookworm","entity_name":"Paige","section":"ability_bookworm_dragonfire","section_name":"Bookwyrm","stat":"struct:m_mapAbilityProperties/Radius/m_strStreetBrawlValue","label":"Ability properties: Radius: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":3,"unit":"","notes":"unmatched","text":"Paige, Bookwyrm: Ability properties: Radius: Street brawl value none to 3","ai_label":"Bookwyrm radius"},
+ {"id":"rat-king-rat-swarm-m-mapabilityproperties-abilityduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_ratnibble","section_name":"Rat Swarm","stat":"struct:m_mapAbilityProperties/AbilityDuration/m_strStreetBrawlValue","label":"Ability properties: Ability duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":4,"unit":"","notes":"unmatched","text":"Rat King, Rat Swarm: Ability properties: Ability duration: Street brawl value none to 4","ai_label":"Rat Swarm duration"},
+ {"id":"rat-king-rule-ratannia-m-mapabilityproperties-abilitycooldown-m-strstreetbrawlvalue","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_strStreetBrawlValue","label":"Ability properties: Ability cooldown: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":200,"unit":"","notes":"unmatched","text":"Rat King, Rule, Ratannia!: Ability properties: Ability cooldown: Street brawl value none to 200","ai_label":"Rule, Ratannia! ability cooldown"},
+ {"id":"rat-king-rule-ratannia-m-mapabilityproperties-flagduration-m-strstreetbrawlvalue","group":"heroes","entity":"hero_ratking","entity_name":"Rat King","section":"ability_ratking_standard_bearer","section_name":"Rule, Ratannia!","stat":"struct:m_mapAbilityProperties/FlagDuration/m_strStreetBrawlValue","label":"Ability properties: Flag duration: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","old":9,"new":7,"unit":"","notes":"in_notes","note":"Rat King: Rule, Ratannia! - Duration reduced from 9s to 7s","note_index":25,"text":"Rat King, Rule, Ratannia!: Ability properties: Flag duration: Street brawl value 9 to 7","ai_label":"Rule, Ratannia! duration"},
+ {"id":"solomon-setup-bishop-m-mapabilityproperties-movecooldown-m-strstreetbrawlvalue","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_throwbishop","section_name":"Setup Bishop","stat":"struct:m_mapAbilityProperties/MoveCooldown/m_strStreetBrawlValue","label":"Ability properties: Move cooldown: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":5,"unit":"","notes":"unmatched","text":"Solomon, Setup Bishop: Ability properties: Move cooldown: Street brawl value none to 5","ai_label":"Setup Bishop move cooldown"},
+ {"id":"solomon-setup-bishop-m-mapabilityproperties-tilesteps-m-strstreetbrawlvalue","group":"heroes","entity":"hero_chessmaster","entity_name":"Solomon","section":"ability_chessmaster_throwbishop","section_name":"Setup Bishop","stat":"struct:m_mapAbilityProperties/TileSteps/m_strStreetBrawlValue","label":"Ability properties: Tile steps: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"unmatched","text":"Solomon, Setup Bishop: Ability properties: Tile steps: Street brawl value none to 1","ai_label":"Setup Bishop tile steps"},
+ {"id":"the-doorman-doorway-m-mapabilityproperties-abilitycooldown-m-strstreetbrawlvalue","group":"heroes","entity":"hero_doorman","entity_name":"The Doorman","section":"ability_doorman_doorway","section_name":"Doorway","stat":"struct:m_mapAbilityProperties/AbilityCooldown/m_strStreetBrawlValue","label":"Ability properties: Ability cooldown: Street brawl value","raw_label":true,"kind":"changed","layer":"mechanic","new":30,"unit":"","notes":"unmatched","text":"The Doorman, Doorway: Ability properties: Ability cooldown: Street brawl value none to 30","ai_label":"Doorway ability cooldown"},
+ {"id":"celestial-blessing-abilitycooldown","group":"items","entity":"upgrade_celestial_guidance","entity_name":"Celestial Blessing","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":30,"new":40,"unit":"s","direction":"nerf","notes":"in_notes","note":"Celestial Blessing: Cooldown increased from 30s to 40s","note_index":2,"text":"Celestial Blessing: Cooldown 30s to 40s"},
+ {"id":"celestial-blessing-1-abilitycooldown","group":"items","entity":"upgrade_celestial_guidance","entity_name":"Celestial Blessing","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-20,"new":-10,"old_display":"-20s","new_display":"-10s","unit":"s","direction":"nerf","notes":"in_notes","note":"Celestial Blessing: Enhanced cooldown reduction reduced from -20s to -10s","note_index":3,"text":"Celestial Blessing T1 upgrade: -20s Cooldown to -10s Cooldown"},
+ {"id":"cursed-relic-1-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-40,"old_display":"-40s","unit":"s","notes":"in_notes","note":"Cursed Relic: Enhanced changed from +0.25s duration and -40s cooldown to +0.75s duration and -20s cooldown","note_index":9,"text":"Cursed Relic T1 upgrade no longer changes Cooldown (was -40s)"},
+ {"id":"cursed-relic-1-abilityduration","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":0.25,"new":0.75,"old_display":"+0.25s","new_display":"+0.75s","unit":"s","direction":"buff","notes":"in_notes","note_ref":"cursed-relic-1-abilitycooldown","text":"Cursed Relic T1 upgrade: +0.25s Duration to +0.75s Duration"},
+ {"id":"cursed-relic-2-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-20,"new_display":"-20s","unit":"s","notes":"in_notes","note_ref":"cursed-relic-1-abilitycooldown","text":"Cursed Relic T2 upgrade now changes Cooldown by -20s"},
+ {"id":"cursed-relic-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -40, property name AbilityCooldown","unit":"","notes":"in_notes","note_ref":"cursed-relic-1-abilitycooldown","text":"Cursed Relic: Ability upgrades 1: Property upgrades: ability cooldown bonus -40, property name AbilityCooldown to none","ai_label":"Cursed Relic enhanced cooldown bonus (removed)"},
+ {"id":"cursed-relic-m-vecabilityupgrades-1","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecAbilityUpgrades/[1]","label":"Ability upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","new":"block of 1 value","unit":"","notes":"unmatched","text":"Cursed Relic: Ability upgrades 2 none to block of 1 value","ai_label":"Cursed Relic enhanced duration bonus (added)"},
+ {"id":"disarming-hex-1-bulletarmorreduction","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"upgrade:1:BulletArmorReduction","label":"Bullet Resist","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-7,"new":-15,"old_display":"-7%","new_display":"-15%","unit":"%","direction":"nerf","notes":"in_notes","note":"Disarming Hex: Enhanced changed from -8s cooldown and -7% bullet resist to -15% bullet resist and +2s duration","note_index":11,"text":"Disarming Hex T1 upgrade: -7% Bullet Resist to -15% Bullet Resist"},
+ {"id":"disarming-hex-1-abilitycooldown","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-8,"old_display":"-8s","unit":"s","notes":"in_notes","note_ref":"disarming-hex-1-bulletarmorreduction","text":"Disarming Hex T1 upgrade no longer changes Cooldown (was -8s)"},
+ {"id":"disarming-hex-1-abilityduration","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"upgrade:1:AbilityDuration","label":"Duration","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":2,"new_display":"+2s","unit":"s","notes":"in_notes","note_ref":"disarming-hex-1-bulletarmorreduction","text":"Disarming Hex T1 upgrade now changes Duration by +2s"},
+ {"id":"disarming-hex-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -8, property name AbilityCooldown","unit":"","notes":"in_notes","note_ref":"disarming-hex-1-bulletarmorreduction","text":"Disarming Hex: Ability upgrades 1: Property upgrades: ability cooldown bonus -8, property name AbilityCooldown to none","ai_label":"Disarming Hex enhanced cooldown bonus (removed)"},
+ {"id":"disarming-hex-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilityduration","group":"items","entity":"upgrade_greater_withering_whip","entity_name":"Disarming Hex","section":"spirit","section_name":"Spirit","item_tier":3,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityDuration]","label":"Ability upgrades 1: Property upgrades: ability duration","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus 2, property name AbilityDuration","unit":"","notes":"in_notes","note_ref":"disarming-hex-1-bulletarmorreduction","text":"Disarming Hex: Ability upgrades 1: Property upgrades: ability duration none to bonus 2, property name AbilityDuration","ai_label":"Disarming Hex enhanced duration bonus (added)"},
+ {"id":"echo-shard-1-imbuedcooldownmultiplier","group":"items","entity":"upgrade_ability_power_shard","entity_name":"Echo Shard","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:1:ImbuedCooldownMultiplier","label":"Imbued Ability Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-50,"new_display":"-50%","unit":"%","notes":"in_notes","note":"Echo Shard: Enhanced version also reduces the additional imbued ability cooldown by -50%","note_index":12,"text":"Echo Shard T1 upgrade now changes Imbued Ability Cooldown by -50%"},
+ {"id":"echo-shard-m-vecabilityupgrades-0-m-vecpropertyupgrades-imbuedcooldownmultiplier","group":"items","entity":"upgrade_ability_power_shard","entity_name":"Echo Shard","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=ImbuedCooldownMultiplier]","label":"Ability upgrades 1: Property upgrades: imbued cooldown multiplier","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -50, property name ImbuedCooldownMultiplier","unit":"","notes":"in_notes","note_ref":"echo-shard-1-imbuedcooldownmultiplier","text":"Echo Shard: Ability upgrades 1: Property upgrades: imbued cooldown multiplier none to bonus -50, property name ImbuedCooldownMultiplier","ai_label":"Echo Shard enhanced imbued ability cooldown reduction (added)"},
+ {"id":"electric-slippers-m-autointrinsicmodifiers-modifier-electric-slippers-m-nenabledstatemask","group":"items","entity":"upgrade_electric_slippers","entity_name":"Electric Slippers","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_AutoIntrinsicModifiers/[=modifier_electric_slippers]/m_nEnabledStateMask","label":"Auto intrinsic modifiers: electric slippers: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","new":"MODIFIER_STATE_SLIDING_CONSIDER_DOWNHILL","unit":"","notes":"unmatched","text":"Electric Slippers: Auto intrinsic modifiers: electric slippers: Enabled state mask none to MODIFIER_STATE_SLIDING_CONSIDER_DOWNHILL","ai_label":"Electric Slippers slide on slopes setting (added)"},
+ {"id":"haunting-shot-abilitycooldown","group":"items","entity":"upgrade_eldritch_shot","entity_name":"Haunting Shot","section":"weapon","section_name":"Weapon","item_tier":5,"stat":"prop:AbilityCooldown","label":"Cooldown","kind":"changed","layer":"value","old":2.5,"new":3,"unit":"s","direction":"nerf","notes":"in_notes","note":"Haunting Shot: Cooldown increased from 2.5s to 3s","note_index":4,"text":"Haunting Shot: Cooldown 2.5s to 3s"},
+ {"id":"rescue-beam-1-abilitycooldown","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-45,"old_display":"-45s","unit":"s","notes":"in_notes","note":"Rescue Beam: Enhanced changed from -45s cooldown and +15% healing to +30% max health healing","note_index":10,"text":"Rescue Beam T1 upgrade no longer changes Cooldown (was -45s)"},
+ {"id":"rescue-beam-1-healpercentamount","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"upgrade:1:HealPercentAmount","label":"Heal Amount","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":15,"new":30,"old_display":"+15%","new_display":"+30%","unit":"%","direction":"buff","notes":"in_notes","note_ref":"rescue-beam-1-abilitycooldown","text":"Rescue Beam T1 upgrade: +15% Heal Amount to +30% Heal Amount"},
+ {"id":"rescue-beam-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"items","entity":"upgrade_rescue_beam","entity_name":"Rescue Beam","section":"vitality","section_name":"Vitality","item_tier":3,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -45, property name AbilityCooldown","unit":"","notes":"in_notes","note_ref":"rescue-beam-1-abilitycooldown","text":"Rescue Beam: Ability upgrades 1: Property upgrades: ability cooldown bonus -45, property name AbilityCooldown to none","ai_label":"Rescue Beam enhanced cooldown bonus (removed)"},
+ {"id":"seraphim-wings-airbonusdamagetaken","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"prop:AirBonusDamageTaken","label":"In Air Damage Received","kind":"changed","layer":"value","old":-40,"new":0,"unit":"%","direction":"buff","notes":"in_notes","note":"Seraphim Wings: No longer grants damage reduction while in the air","note_index":1,"text":"Seraphim Wings: In Air Damage Received -40% to 0%"},
+ {"id":"seraphim-wings-1-airbonusdamagetaken","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"upgrade:1:AirBonusDamageTaken","label":"In Air Damage Received","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-10,"old_display":"-10%","unit":"%","notes":"in_notes","note_ref":"seraphim-wings-airbonusdamagetaken","text":"Seraphim Wings T1 upgrade no longer changes In Air Damage Received (was -10%)"},
+ {"id":"seraphim-wings-m-vecabilityupgrades-0-m-vecpropertyupgrades-airbonusdamagetaken","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AirBonusDamageTaken]","label":"Ability upgrades 1: Property upgrades: air bonus damage taken","raw_label":true,"kind":"changed","layer":"mechanic","old":"bonus -10, property name AirBonusDamageTaken","unit":"","notes":"in_notes","note_ref":"seraphim-wings-airbonusdamagetaken","text":"Seraphim Wings: Ability upgrades 1: Property upgrades: air bonus damage taken bonus -10, property name AirBonusDamageTaken to none","ai_label":"Seraphim Wings air damage taken bonus (removed)"},
+ {"id":"seraphim-wings-m-vectooltipsectioninfo-1-m-vecsectionattributes-0-m-vecimportantabilitypro","group":"items","entity":"upgrade_icarus_wings","entity_name":"Seraphim Wings","section":"vitality","section_name":"Vitality","item_tier":5,"stat":"struct:m_vecTooltipSectionInfo/[1]/m_vecSectionAttributes/[0]/m_vecImportantAbilityProperties/[1]","label":"Tooltip section info 2: Section attributes 1: Important ability properties 2","raw_label":true,"kind":"changed","layer":"internal","old":"important property AirBonusDamageTaken","unit":"","text":"Seraphim Wings: Tooltip section info 2: Section attributes 1: Important ability properties 2 important property AirBonusDamageTaken to none"}
+ ]
+}

@@ -1,8 +1,18 @@
 # The Doorman changes in every Deadlock patch
 
-> Every Deadlock update that changed The Doorman, newest first: 49 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 6, nerfed in 14. Latest: 29 Nov 2026.
+> Every Deadlock update that changed The Doorman, newest first: 50 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 7, nerfed in 14. Latest: 19 Dec 2026.
 
-49 Deadlock updates changed The Doorman between 18 August 2025 and 29 November 2026, read from the game files. The latest, build 6889, buffed The Doorman.
+50 Deadlock updates changed The Doorman between 18 August 2025 and 19 December 2026, read from the game files. The latest, build 6915, buffed The Doorman.
+
+## 19 December 2026, build 6915 (buffed)
+
+Doorway cooldown drops from 45s to 30s, so the utility can be reused much more often in a match.
+
+Doorway:
+
+- Ability properties: Ability cooldown: Street brawl value: none to 30
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 

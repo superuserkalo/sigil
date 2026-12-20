@@ -1,8 +1,18 @@
 # Graves changes in every Deadlock patch
 
-> Every Deadlock update that changed Graves, newest first: 36 updates since 22 Jan 2026, each value old to new from the game files. Buffed in 8, nerfed in 10. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Graves, newest first: 37 updates since 22 Jan 2026, each value old to new from the game files. Buffed in 8, nerfed in 11. Latest: 19 Dec 2026.
 
-36 Deadlock updates changed Graves between 22 January 2026 and 29 November 2026, read from the game files. The latest, build 6889, buffed Graves.
+37 Deadlock updates changed Graves between 22 January 2026 and 19 December 2026, read from the game files. The latest, build 6915, nerfed Graves.
+
+## 19 December 2026, build 6915 (nerfed)
+
+Borrowed Decree:
+
+- Ability properties: Ability cooldown: Street brawl value: none to 200
+- Ability properties: Summon health: M subclass scale function: Street brawl stat scale: none to 6
+- Ability properties: Summon health: Street brawl value: none to 135
+
+Update page: https://sigilmods.app/patches/2026-12-19-6915
 
 ## 29 November 2026, build 6889 (buffed)
 
