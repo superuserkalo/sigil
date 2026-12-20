@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-20T04:50:07Z</updated>
+  <updated>2026-12-20T09:38:56Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock patch notes 20 Dec 2026: 1 item changed (build 6916)</title>
+    <link href="https://sigilmods.app/patches/2026-12-20-6916"/>
+    <id>https://sigilmods.app/patches/2026-12-20-6916</id>
+    <published>2026-12-20T09:38:56Z</published>
+    <updated>2026-12-20T09:38:56Z</updated>
+    <summary>Build 6916, 20 Dec 2026: 4 changes to 1 item, old to new from the game files. No patch notes on Steam for this build.</summary>
+    <content type="html">&lt;p&gt;Build 6916, 20 Dec 2026: 4 changes to 1 item, old to new from the game files. No patch notes on Steam for this build.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cursed Relic T1 upgrade now changes Cooldown by -20s&lt;/li&gt;&lt;li&gt;Cursed Relic T2 upgrade no longer changes Cooldown (was -20s)&lt;/li&gt;&lt;li&gt;Cursed Relic: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -20, property name AbilityCooldown&lt;/li&gt;&lt;li&gt;Cursed Relic: Ability upgrades 2 block of 1 value to none&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock patch notes 19 Dec 2026: Graves, Rat King and 7 more heroes (build 6915)</title>
     <link href="https://sigilmods.app/patches/2026-12-19-6915"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-04T16:50:45Z</updated>
     <summary>Deadlock build 6746 on 4 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
     <content type="html">&lt;p&gt;Deadlock build 6746 on 4 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Game: Street Brawl: Corrupt item round 5 to 0&lt;/li&gt;&lt;li&gt;Trooper base (NPC): Acceleration 200 to 1000&lt;/li&gt;&lt;li&gt;Trooper base (NPC): Strafe speed 0 to 150&lt;/li&gt;&lt;li&gt;Trooper medic (NPC): Acceleration 200 to 1000&lt;/li&gt;&lt;li&gt;Trooper medic (NPC): Strafe speed 0 to 150&lt;/li&gt;&lt;li&gt;Trooper melee (NPC): Acceleration 200 to 1000&lt;/li&gt;&lt;li&gt;Trooper melee (NPC): Strafe speed 0 to 150&lt;/li&gt;&lt;li&gt;Trooper normal (NPC): Acceleration 200 to 1000&lt;/li&gt;&lt;li&gt;Trooper normal (NPC): Strafe speed 0 to 150&lt;/li&gt;&lt;li&gt;Trooper zipline container (NPC): Acceleration 200 to 1000&lt;/li&gt;&lt;li&gt;Trooper zipline container (NPC): Strafe speed 0 to 150&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock build 6742, 2 Oct 2026: game file changes, no value changes</title>
-    <link href="https://sigilmods.app/patches/2026-10-02-6742"/>
-    <id>https://sigilmods.app/patches/2026-10-02-6742</id>
-    <published>2026-10-02T22:39:24Z</published>
-    <updated>2026-10-02T22:39:24Z</updated>
-    <summary>Deadlock build 6742 on 2 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
-    <content type="html">&lt;p&gt;Deadlock build 6742 on 2 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Other abilities: Ability properties: Ability channel time: M subclass scale function: Function disabled none to yes&lt;/li&gt;&lt;li&gt;Other abilities: Ability properties: Ability channel time: M subclass scale function: Function disabled none to yes&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

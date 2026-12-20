@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "id": "2026-12-20-6916",
+ "build": 6916,
+ "previous_build": 6915,
+ "date": "2026-12-20",
+ "time": "2026-12-20T09:38:56Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "25ad7bc303b2e3e4c617a6bb63629e1e8961d40a",
+  "previous_commit": "1936827edbd39ed83ec99a35ffa138f7f6eda966",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/1936827edbd3...25ad7bc303b2"
+ },
+ "kind": "data",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "upgrade_glitch": {
+   "name": "Cursed Relic",
+   "group": "items",
+   "category": "spirit",
+   "tier": 4,
+   "slug": "cursed-relic",
+   "icon": "/img/items/upgrade_glitch.webp"
+  }
+ },
+ "abilities": {},
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 1,
+  "values": 2,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "183fb843141f469bb6d13b3752d41ed0431128b27daaf7af7abbc7c90f1b6c92",
+  "generated": "2026-12-20T09:39:34Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"cursed-relic-1-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:1:AbilityCooldown","label":"Cooldown","tier":1,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","new":-20,"new_display":"-20s","unit":"s","notes":"no_notes","text":"Cursed Relic T1 upgrade now changes Cooldown by -20s"},
+ {"id":"cursed-relic-2-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"upgrade:2:AbilityCooldown","label":"Cooldown","tier":2,"is_bonus":true,"upgrade_type":"EAddToBase","kind":"changed","layer":"value","old":-20,"old_display":"-20s","unit":"s","notes":"no_notes","text":"Cursed Relic T2 upgrade no longer changes Cooldown (was -20s)"},
+ {"id":"cursed-relic-m-vecabilityupgrades-0-m-vecpropertyupgrades-abilitycooldown","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecAbilityUpgrades/[0]/m_vecPropertyUpgrades/[=AbilityCooldown]","label":"Ability upgrades 1: Property upgrades: ability cooldown","raw_label":true,"kind":"changed","layer":"mechanic","new":"bonus -20, property name AbilityCooldown","unit":"","notes":"no_notes","text":"Cursed Relic: Ability upgrades 1: Property upgrades: ability cooldown none to bonus -20, property name AbilityCooldown","ai_label":"Cursed Relic spirit ability 1 cooldown upgrade"},
+ {"id":"cursed-relic-m-vecabilityupgrades-1","group":"items","entity":"upgrade_glitch","entity_name":"Cursed Relic","section":"spirit","section_name":"Spirit","item_tier":4,"stat":"struct:m_vecAbilityUpgrades/[1]","label":"Ability upgrades 2","raw_label":true,"kind":"changed","layer":"mechanic","old":"block of 1 value","unit":"","notes":"no_notes","text":"Cursed Relic: Ability upgrades 2 block of 1 value to none","ai_label":"Cursed Relic spirit ability 2 upgrade block (removed)"}
+ ]
+}

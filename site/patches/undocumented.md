@@ -1,10 +1,10 @@
 # Deadlock undocumented changes
 
-> Deadlock hero and item changes Valve's notes on Steam do not cover, read from the game files: 156 updates since 15 Aug 2024 changed values with no notes on Steam, and 4 changes were not in an update's notes. Newest: 1 Dec 2026.
+> Deadlock hero and item changes Valve's notes on Steam do not cover, read from the game files: 157 updates since 15 Aug 2024 changed values with no notes on Steam, and 4 changes were not in an update's notes. Newest: 20 Dec 2026.
 
-156 Deadlock updates changed hero or item values with no patch notes from Valve on Steam, and 4 changes were missing from an update's notes. Both lists come from comparing the game files with Valve's Steam posts.
+157 Deadlock updates changed hero or item values with no patch notes from Valve on Steam, and 4 changes were missing from an update's notes. Both lists come from comparing the game files with Valve's Steam posts.
 
-Undocumented here means only that Valve's published notes on Steam do not mention it. Players also call these hidden, stealth or shadow changes. It says nothing about why: 90 of the 156 updates below changed five values or fewer, 355 of the 410 builds tracked here have no post on Steam at all, and notes may be on the official forum (https://forums.playdeadlock.com/forums/changelog.10/), which this page does not read.
+Undocumented here means only that Valve's published notes on Steam do not mention it. Players also call these hidden, stealth or shadow changes. It says nothing about why: 91 of the 157 updates below changed five values or fewer, 356 of the 411 builds tracked here have no post on Steam at all, and notes may be on the official forum (https://forums.playdeadlock.com/forums/changelog.10/), which this page does not read.
 
 ## Changes not in an update's notes
 
@@ -20,6 +20,7 @@ Undocumented here means only that Valve's published notes on Steam do not mentio
 
 ## Updates with no notes on Steam
 
+- [20 December 2026, build 6916](https://sigilmods.app/patches/2026-12-20-6916.md): 4 changes, 1 item
 - [1 December 2026, build 6894](https://sigilmods.app/patches/2026-12-01-6894.md): 12 changes, 6 heroes
 - [30 October 2026, build 6831](https://sigilmods.app/patches/2026-10-30-6831.md): 1 change, 1 item
 - [30 October 2026, build 6827](https://sigilmods.app/patches/2026-10-30-6827.md): 1 change, 1 item

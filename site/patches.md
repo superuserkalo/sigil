@@ -2,6 +2,7 @@
 
 > Every Deadlock update since 10 Aug 2024, read from the game files: each hero, ability and item value old to new, the changes Valve's notes do not mention, and each hero's history. Free JSON and feed.
 
+- [20 December 2026, build 6916](https://sigilmods.app/patches/2026-12-20-6916.md): 4 changes, no notes on Steam
 - [19 December 2026, build 6915](https://sigilmods.app/patches/2026-12-19-6915.md): 40 changes, 0 not in the official notes (Street Brawl Hotfix - 12-19-2026)
 - [10 December 2026, build 6909](https://sigilmods.app/patches/2026-12-10-6909.md): 1 changes, no notes on Steam
 - [10 December 2026, build 6905](https://sigilmods.app/patches/2026-12-10-6905.md): 128 changes, 0 not in the official notes (Holiday Greetings from NYC)
