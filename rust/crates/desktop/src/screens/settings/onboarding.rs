@@ -131,7 +131,6 @@ fn step_body(s: &State, u: &Ui, step: Step) -> El {
             col()
                 .w_full()
                 .gap(12.0)
-                .child(line("Sigil installs mods into the game's addons folder. It looks in your Steam libraries first."))
                 .child(status(
                     found,
                     if found { s.paths.game.clone() } else { tr("Not found in your Steam libraries").to_string() },
@@ -213,8 +212,9 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
         .padding(32.0)
         .gap(20.0)
         .modal(true, |_st: &mut State| {})
-        .on_key(|st: &mut State, ev: &KeyEvent, _| {
+        .on_key(|st: &mut State, ev: &KeyEvent, tx: &mut Tx| {
             if ev.key == Key::Escape {
+                tx.instant();
                 finish(st);
                 true
             } else {
@@ -229,8 +229,16 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
                 .child(spacer())
                 .child(dots),
         )
-        .child(text(tr(step.title()).to_string()).font(DISPLAY).color(u.ink))
-        .child(step_body(s, u, step));
+        // A new step fades in on the old one's frame (M6); the card keeps its place.
+        .child(
+            col()
+                .key(format!("onboarding-step-{}", step.index()))
+                .w_full()
+                .gap(20.0)
+                .transition(crate::motion::page_enter())
+                .child(text(tr(step.title()).to_string()).font(DISPLAY).color(u.ink))
+                .child(step_body(s, u, step)),
+        );
     if let Some(error) = &s.settings.extra.onboarding_error {
         card = card.child(crate::notify::feedback::error_line(u, "onboarding-error", error));
     }
@@ -312,7 +320,7 @@ pub fn rows(_s: &State, u: &Ui) -> El {
         super::misc_w4::tip_rows(u)
             .into_iter()
             .chain(vec![
-            toggle_row(u, "settings-tips", "Show page tips", "One line about a page, the first time you open it.", o.tips, |st| {
+            toggle_row(u, "settings-tips", "Show page tips", "", o.tips, |st| {
                 options::edit(st, |o| o.tips = !o.tips)
             }),
             setting_row(
@@ -335,7 +343,7 @@ pub fn rows(_s: &State, u: &Ui) -> El {
                 u,
                 "settings-setup-again",
                 "Setup",
-                super::detail(u, "Walk through finding the game, gameinfo.gi and the privacy choices again."),
+                super::detail(u, ""),
                 button(u, "settings-setup-run", "Run setup", ActionKind::Secondary).on_press(|st: &mut State| {
                     options::edit(st, |o| o.onboarded = false);
                     super::close(st);

@@ -745,7 +745,7 @@ pub fn interface_rows(s: &State, u: &Ui) -> Vec<El> {
                     u,
                     "settings-radius",
                     "Corners",
-                    detail(u, "Rounding on buttons, fields, panels and dialogs."),
+                    detail(u, ""),
                     super::segmented_w(
                         u,
                         "settings-radius-pick",
@@ -759,7 +759,7 @@ pub fn interface_rows(s: &State, u: &Ui) -> Vec<El> {
                     u,
                     "settings-density",
                     "Density",
-                    detail(u, "Sizes for text, rows and controls. The zoom shortcuts fine-tune it."),
+                    detail(u, ""),
                     super::segmented_w(
                         u,
                         "settings-density-pick",
@@ -854,7 +854,7 @@ pub fn more_themes(s: &State, u: &Ui) -> El {
             let id = preset.id;
             let t = preset.palette().to_ui();
             line = line.child(
-                super::theme_chip(u, &t, format!("settings-preset-{id}"), tr(preset.name), on)
+                super::theme_tile(u, &t, format!("settings-preset-{id}"), tr(preset.name), on)
                     .on_press(move |st: &mut State| {
                         st.settings.personalize.draft = None;
                         edit(st, |p| p.theme = Some(ThemePick::Preset(id)))
@@ -1367,41 +1367,8 @@ fn slider_row(
 }
 
 fn slider(u: &Ui, key: &str, label: &str, frac: f32, set: fn(&mut State, f32), save: bool) -> El {
-    let knob = 14.0;
-    let track_y = 10.0;
-    el().key(format!("slider-{key}"))
-        .w(SLIDER_W)
-        .h(24.0)
-        .focusable(true)
-        .role("slider")
-        .label(tr(label).to_string())
-        .cursor(rune::Cursor::Grab)
-        .child(
-            el().absolute(0.0, track_y)
-                .w(SLIDER_W)
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.over.alpha(0.10))
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute(0.0, track_y)
-                .w((SLIDER_W * frac).max(0.0))
-                .motion(crate::motion::fast())
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.muted)
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute((SLIDER_W - knob) * frac, (24.0 - knob) / 2.0)
-                .size(knob, knob)
-                .motion(crate::motion::fast())
-                .radius(knob / 2.0)
-                .fill(Color::WHITE)
-                .shadow(1.0, 3.0, Color::BLACK.alpha(0.4))
-                .a11y_hidden(),
-        )
+    // The shared slider (`Ui::slider`): slot track, square block knob, no shadow.
+    u.slider(&format!("slider-{key}"), tr(label), frac, SLIDER_W)
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {
             if d.phase == Phase::Up && d.cancelled() {
                 return;
@@ -1534,12 +1501,6 @@ fn background_section(s: &State, u: &Ui) -> El {
                 .grow(1.0)
                 .min_w(0.0)
                 .gap(10.0)
-                .child(
-                    text(tr("A picture of your own behind the pages. Sigil keeps a scaled copy, so the original can move.").to_string())
-                        .font(SMALL)
-                        .color(u.muted)
-                        .wrap(),
-                )
                 .child(actions),
         );
     let mut rows = vec![col().key("settings-bg-top").w_full().pt(16.0).pb(16.0).border_sides([0.0, 0.0, 1.0, 0.0], u.hair).child(top)];
@@ -1548,7 +1509,7 @@ fn background_section(s: &State, u: &Ui) -> El {
             u,
             "settings-bg-on",
             "Show the image",
-            "Turn it off to keep the image for later.",
+            "",
             p.on,
             |st| edit(st, |p| p.background.on = !p.background.on),
         ));
@@ -1580,7 +1541,7 @@ fn background_section(s: &State, u: &Ui) -> El {
             u,
             "settings-bg-sidebar",
             "Behind the sidebar",
-            "The sidebar turns see-through over the image.",
+            "",
             p.sidebar,
             |st| edit(st, |p| p.background.sidebar = !p.background.sidebar),
         ));
@@ -1588,7 +1549,7 @@ fn background_section(s: &State, u: &Ui) -> El {
             u,
             "settings-bg-topbar",
             "Behind the top bar",
-            "The image reaches the top edge of the window.",
+            "",
             p.topbar,
             |st| edit(st, |p| p.background.topbar = !p.background.topbar),
         ));
@@ -1718,7 +1679,7 @@ fn glow_section(s: &State, u: &Ui) -> El {
         u,
         "settings-glow-on",
         "Background glow",
-        "Two soft colours that bleed in from the corners of the window.",
+        "",
         g.on,
         |st| edit(st, |p| p.glow.on = !p.glow.on),
     )];
@@ -1726,7 +1687,7 @@ fn glow_section(s: &State, u: &Ui) -> El {
         u,
         "settings-glow-colours",
         "Glow colours",
-        "Pick a pair, or type two colours to make your own.",
+        "",
         col().w_full().gap(12.0).child(tiles).child(custom),
     ));
     rows.push(
@@ -1940,7 +1901,6 @@ fn art_section(s: &State, u: &Ui) -> El {
             .pt(12.0)
             .pb(16.0)
             .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-            .child(detail(u, "Art behind the active tab and the launch buttons. The label side stays readable.").wrap())
             .children(super::smalls::art_note(u, surface))
             .child(body),
     ];

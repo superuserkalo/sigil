@@ -70,7 +70,8 @@ const TALLEST: f32 = 720.0;
 const MARGIN: f32 = 32.0;
 const RADIUS: f32 = 14.0;
 const CONTENT_MAX: f32 = 680.0;
-const ROW_H: f32 = 56.0;
+/// A row that holds tiles or swatches (theme, accent): taller than a setting row.
+const TILE_ROW_H: f32 = 56.0;
 /// The open category's title: one step above `PAGE_TITLE` so it clearly leads the 12 point
 /// section heads under it. A 28 point line inside the 32 point header.
 const SHEET_TITLE: rune::TextStyle = rune::TextStyle::new(20.0, 600.0).lh(28.0).tracking(-0.3);
@@ -533,7 +534,7 @@ pub fn modal(s: &State, u: &Ui, window: (f32, f32)) -> Option<El> {
                         u,
                         "settings-tour",
                         "Tour of experimental features",
-                        detail(u, "What each switch below does, one step at a time."),
+                        detail(u, ""),
                         button(u, "settings-tour-open", "Take the tour", ActionKind::Secondary)
                             .on_press(crate::shell_tips::open_tour),
                     )],
@@ -560,6 +561,8 @@ pub fn modal(s: &State, u: &Ui, window: (f32, f32)) -> Option<El> {
         .pt(16.0)
         .pb(32.0)
         .gap(LIST_GAP)
+        // A new tab's rows fade in on the old ones' frame (M6); nothing travels.
+        .transition(crate::motion::page_enter())
         .child(content);
     // The foot message has its own fixed 24 point slot under the scroll, empty when idle, so
     // a result never moves the rows.
@@ -656,6 +659,8 @@ pub fn modal(s: &State, u: &Ui, window: (f32, f32)) -> Option<El> {
         .modal(true, close)
         .on_key(|st: &mut State, ev: &KeyEvent, tx: &mut rune::Tx| {
             if ev.key == Key::Escape {
+                // A key's change lands at once (spec 4.1 rule 1).
+                tx.instant();
                 if st.settings.search.text.is_empty() {
                     close(st);
                 } else {
@@ -750,20 +755,11 @@ fn list(s: &State, u: &Ui) -> El {
         .label(tr("Settings sections"))
         .w_full()
         .gap(NAV_GAP);
-    // The selection box first, so every label paints over it. It slides to a new pick by layout
-    // on `motion::base()`; it is never a matched flight, which Rune paints above the whole window
-    // and which dimmed the labels under it for the length of the glide.
+    // The selection block first, so every label paints over it: the shared select thumb, which
+    // slides to a new pick with a small overshoot (`motion::slide`).
     let searching = !s.settings.search.text.trim().is_empty();
     if !searching && let Some(top) = nav_top(s.settings.tab) {
-        items = items.child(crate::motion::slides(
-            el().key("settings-nav-thumb")
-                .pin(Some(0.0), Some(top), Some(0.0), None)
-                .h(NAV_ITEM_H)
-                .radius(crate::ui::r(8.0))
-                .fill(u.selected)
-                .a11y_hidden(),
-            crate::motion::base(),
-        ));
+        items = items.child(u.select_thumb("settings-nav-thumb", top, NAV_ITEM_H));
     }
     for (index, (group, tabs)) in GROUPS.iter().enumerate() {
         items = items.child(
@@ -804,17 +800,16 @@ fn list(s: &State, u: &Ui) -> El {
 /// Filters settings across every category; Escape clears it.
 fn search_field(s: &State, u: &Ui) -> El {
     let typed = !s.settings.search.text.is_empty();
-    let mut field = row()
+    let field = row()
         .key("settings-search-field")
         .w_full()
         .h(32.0)
         .px(10.0)
         .gap(8.0)
         .mb(8.0)
-        .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, if typed { u.hair_strong } else { u.hair })
+        .center_y();
+    let mut field = u
+        .as_slot(field)
         .child(icon(&icons::SEARCH, 14.0).color(u.faint).a11y_hidden())
         .child(
             rune::text_input(&s.settings.search, BODY)
@@ -834,7 +829,7 @@ fn search_field(s: &State, u: &Ui) -> El {
         );
     if typed {
         field = field.child(
-            el().key("settings-search-clear")
+            crate::motion::sinks(el().key("settings-search-clear"))
                 .size(16.0, 16.0)
                 .center()
                 .role("button")
@@ -861,7 +856,7 @@ fn list_item(s: &State, u: &Ui, tab: Tab) -> El {
         .px(10.0)
         .gap(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .hover(if on { Color::TRANSPARENT } else { u.hover })
         .press(u.press_fill())
         .focusable(true)
@@ -922,35 +917,20 @@ fn section(u: &Ui, title: &str, rows: Vec<El>) -> El {
     c.child(list)
 }
 
-/// A section head in the sheet: small capitals in `muted` over a hairline, so it reads as a
-/// group label above the 13 point row titles, never as one more row. 32 high, the optional
-/// trailing control sits on its right edge.
+/// A section head in the sheet: the shared sentence case head over a hairline
+/// (`Ui::section_rule`), 32 high, the optional trailing control on its right edge.
 fn sheet_head(u: &Ui, title: &str, trailing: Option<El>) -> El {
-    let mut line = row()
-        .w_full()
-        .h(32.0)
-        .gap(8.0)
-        .center_y()
-        .border_sides([0.0, 0.0, 1.0, 0.0], u.hair_strong)
-        .child(
-            text(tr(title).to_uppercase())
-                .font(SECTION.tracking(0.8))
-                .color(u.muted)
-                .role("heading")
-                .level(2),
-        );
-    if let Some(trailing) = trailing {
-        line = line.child(spacer()).child(trailing);
-    }
-    line
+    u.section_rule(tr(title), None, trailing)
 }
 
-/// A settings row: title, one line under it, and a trailing control. 56 points, one hairline.
+/// A settings row, as `Ui::setting_row` (44 high, the title, at most one line, the control,
+/// one hairline) with a line that is an element: a path, a status, a value. A row whose line
+/// is plain words uses `Ui::setting_row` or [`toggle_row`] instead.
 fn setting_row(u: &Ui, key: &str, title: &str, detail: El, trailing: El) -> El {
     let line = row()
         .key(key.to_string())
         .w_full()
-        .min_h(ROW_H)
+        .min_h(crate::ui::SETTING_ROW_H)
         .py(8.0)
         .gap(16.0)
         .center_y()
@@ -960,35 +940,25 @@ fn setting_row(u: &Ui, key: &str, title: &str, detail: El, trailing: El) -> El {
                 .grow(1.0)
                 .min_w(0.0)
                 .gap(2.0)
-                .child(text(tr(title).to_string()).font(BODY_MED).color(u.ink))
+                .child(text(tr(title).to_string()).font(BODY_MED).color(u.ink).truncate())
                 .child(detail),
         )
         .child(trailing);
     mark_hit(line, u, title)
 }
 
-/// A row whose control sits under the title, full width.
+/// A row whose control sits under the title, full width (`Ui::stacked_row`).
 fn stacked_row(u: &Ui, key: &str, title: &str, line: &str, control: El) -> El {
-    let mut c = col()
-        .key(key.to_string())
-        .w_full()
-        .gap(10.0)
-        .pt(12.0)
-        .pb(16.0)
-        .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-        .child(text(tr(title).to_string()).font(BODY_MED).color(u.ink));
-    if !line.is_empty() {
-        c = c.child(detail(u, line).wrap());
-    }
-    mark_hit(c.child(row().w_full().child(control)), u, title)
+    mark_hit(u.stacked_row(key, tr(title), tr(line), control), u, title)
 }
 
-/// A row's description: at most two lines, 400 wide, so nothing is cut at one line.
+/// A row's line: one line, cut with the whole of it in a tooltip.
 fn detail(u: &Ui, s: &str) -> El {
     if s.is_empty() {
         return el().size(0.0, 0.0);
     }
-    text(tr(s).to_string()).font(SMALL).color(u.muted).max_w(520.0).max_lines(2)
+    let words = tr(s).to_string();
+    text(words.clone()).font(SMALL).color(u.muted).max_w(400.0).truncate().help_when_truncated(words)
 }
 
 fn path_detail(u: &Ui, s: &str) -> El {
@@ -996,6 +966,7 @@ fn path_detail(u: &Ui, s: &str) -> El {
         .font(MONO)
         .color(u.muted)
         .truncate()
+        .help_when_truncated(s.to_string())
         .selectable(true)
 }
 
@@ -1014,23 +985,24 @@ fn trailing(items: Vec<El>) -> El {
     r
 }
 
-/// A switch row: the whole row is the switch, as on Performance. It lights under the pointer,
-/// darkens while pressed and flips in the press's own commit; the mark only draws the state.
+/// A switch row (`Ui::setting_row` with a `toggle_mark`): the whole row is the switch, as on
+/// Performance. It lights under the pointer, darkens while pressed and flips in the press's own
+/// commit; the knob slides, the mark only draws the state.
 fn toggle_row(u: &Ui, key: &str, title: &str, line: &str, on: bool, press: fn(&mut State)) -> El {
-    u.pressable(setting_row(
-        u,
+    let row = u.setting_row(
         key,
-        title,
-        detail(u, line),
+        tr(title),
+        tr(line),
         // The track is 24 wide in a 32 point box: pull it 4 points right so the track ends
         // on the edge the other controls share.
         u.toggle_mark(on).mr(-4.0).key(format!("{key}-switch")),
-    ))
-    .focusable(true)
-    .role("switch")
-    .checked(on)
-    .label(tr(title).to_string())
-    .on_press(press)
+    );
+    u.pressable(mark_hit(row, u, title))
+        .focusable(true)
+        .role("switch")
+        .checked(on)
+        .label(tr(title).to_string())
+        .on_press(press)
 }
 
 /// A segmented control: one segment per choice, the current one filled. 28 high, 24 point
@@ -1202,20 +1174,14 @@ fn button(u: &Ui, key: &str, label: &str, kind: ActionKind) -> El {
         .cursor(rune::Cursor::Pointer)
 }
 
+/// The one disabled look (`Ui::off`), for a control built without the `Ui` at hand.
 fn disabled(e: El, off: bool) -> El {
-    crate::motion::dims(e.disabled(off).opacity(if off { 0.45 } else { 1.0 }))
+    crate::ui::Ui::off_look(e, off)
 }
 
+/// A text field in the sheet: the shared slot (`Ui::field`), 32 high, 280 wide.
 fn field(input: El, u: &Ui) -> El {
-    row()
-        .w(FIELD_W)
-        .h(32.0)
-        .px(10.0)
-        .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
-        .child(input)
+    u.field(input, 32.0).w(FIELD_W)
 }
 
 /// The status line at the foot of the pane. A message that is a known UI string is shown in
@@ -1238,16 +1204,14 @@ fn game(s: &State, u: &Ui) -> El {
     let from_env = prefs::game_dir_from_env();
     let chosen = s.prefs.game_dir.is_some();
 
-    let path_field = row()
+    let path_field = u
+        .as_slot(row())
         .key("settings-game-path")
         .grow(1.0)
         .min_w(0.0)
         .h(32.0)
         .px(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             text(game_path)
                 .font(MONO)
@@ -1260,13 +1224,13 @@ fn game(s: &State, u: &Ui) -> El {
     let line = if from_env {
         "Set by DAH_GAME_DIR in your environment."
     } else if chosen && folder_known {
-        "Chosen by you. Detect goes back to your Steam library."
+        "Chosen by you"
     } else if chosen {
-        "The folder you chose has no game/citadel. Choose another or detect."
+        "No game/citadel in this folder"
     } else if folder_known {
-        "Found in your Steam library."
+        "Found in your Steam library"
     } else {
-        "Install Deadlock through Steam, or choose its folder."
+        "Not found"
     };
     let folder = stacked_row(
         u,
@@ -1304,23 +1268,23 @@ fn game(s: &State, u: &Ui) -> El {
         Some(read) if read.gameinfo_addons => (
             "Configured",
             false,
-            "Lists citadel/addons, so the game loads your mods.",
+            "",
         ),
         Some(read) if read.gameinfo_present => (
             "Needs repair",
             true,
-            "The game ignores mods until citadel/addons is listed.",
+            "Mods load once citadel/addons is listed",
         ),
         Some(_) => (
             "Missing",
             false,
-            "No gameinfo.gi. Verify the game files in Steam.",
+            "Verify the game files in Steam",
         ),
-        None if s.launch_job.is_running() => ("Checking", false, "Reading gameinfo.gi."),
+        None if s.launch_job.is_running() => ("Checking", false, ""),
         None => (
             "Not checked",
             false,
-            "Game updates and Steam file checks reset this file.",
+            "",
         ),
     };
     let mut gameinfo_actions = vec![status_word(u, gameinfo_word, needs_repair)];
@@ -1371,7 +1335,7 @@ fn game(s: &State, u: &Ui) -> El {
             u,
             addons_path
                 .as_deref()
-                .unwrap_or("Appears once the game folder is found"),
+                .unwrap_or("Needs the game folder"),
         ),
         disabled(
             button(u, "settings-addons-reveal", "Reveal", ActionKind::Secondary)
@@ -1382,13 +1346,13 @@ fn game(s: &State, u: &Ui) -> El {
 
     let ax = &s.autoexec;
     let (ax_word, ax_detail) = if !ax.loaded {
-        ("Not checked", "Crosshairs and commands load from it.")
+        ("Not checked", "")
     } else if ax.error.is_some() {
-        ("Unavailable", "Needs the game folder.")
+        ("Unavailable", "Needs the game folder")
     } else if ax.exists {
-        ("Present", "Crosshairs and commands load from it.")
+        ("Present", "")
     } else {
-        ("Missing", "Sigil creates it the first time you save one.")
+        ("Missing", "Created on the first save")
     };
     let autoexec = setting_row(
         u,
@@ -1426,13 +1390,13 @@ fn launch_options(s: &State, u: &Ui) -> El {
         None => "Not read yet.".to_string(),
         Some(LaunchRead { error: Some(error), .. }) => error.clone(),
         Some(LaunchRead { path: None, .. }) => {
-            "No Steam account folder found on this computer.".to_string()
+            "No Steam account folder found".to_string()
         }
         Some(LaunchRead { value: None, .. }) => {
-            "Steam has none set for Deadlock. Quit Steam before saving.".to_string()
+            "None set. Quit Steam before saving.".to_string()
         }
         Some(LaunchRead { value: Some(_), .. }) => {
-            "Read from Steam. Quit Steam before saving.".to_string()
+            "Quit Steam before saving.".to_string()
         }
     };
     let input = rune::text_input(&s.settings.launch_options, MONO)
@@ -1452,16 +1416,7 @@ fn launch_options(s: &State, u: &Ui) -> El {
         .gap(8.0)
         .center_y()
         .child(
-            row()
-                .grow(1.0)
-                .min_w(0.0)
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(input),
+            u.field(input, 32.0).grow(1.0).min_w(0.0),
         )
         .child(disabled(
             button(u, "settings-launch-options-save", "Save to Steam", ActionKind::Secondary)
@@ -1663,7 +1618,7 @@ fn backups_tab(s: &State, u: &Ui) -> El {
             u.empty_state(
                 "",
                 tr("No backups yet"),
-                tr("They appear here after Sigil repairs gameinfo.gi, saves autoexec.cfg, applies a performance config or replaces a mod."),
+                "",
                 None,
             )
             .py(48.0),
@@ -1796,7 +1751,7 @@ fn appearance(s: &State, u: &Ui) -> El {
         let t = Ui::themed(theme, s.prefs.accent_color());
         let on = s.prefs.theme == theme && s.prefs.personal.theme.is_none();
         chips = chips.child(
-            theme_chip(u, &t, format!("settings-theme-{}", theme.id()), tr(theme.label()), on)
+            theme_tile(u, &t, format!("settings-theme-{}", theme.id()), tr(theme.label()), on)
                 .on_press(move |st: &mut State| {
                     st.settings.personalize.draft = None;
                     prefs::edit(st, |p| {
@@ -1840,7 +1795,7 @@ fn appearance(s: &State, u: &Ui) -> El {
         .child(
             row()
                 .w_full()
-                .h(ROW_H)
+                .h(TILE_ROW_H)
                 .center_y()
                 .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
                 .child(chips),
@@ -1893,9 +1848,9 @@ fn appearance(s: &State, u: &Ui) -> El {
                 .h(28.0)
                 .px(8.0)
                 .center_y()
-                .radius(crate::ui::r(4.0))
-                .fill(u.well)
-                .border(1.0, if custom_on { u.accent } else { u.hair })
+                .radius(crate::ui::r_slot())
+                .fill(u.slot)
+                .border(1.0, if custom_on { u.accent } else { Color::TRANSPARENT })
                 .child(hex_input),
         )
         .child(disabled(
@@ -1927,11 +1882,10 @@ fn appearance(s: &State, u: &Ui) -> El {
         row()
             .key("settings-accent")
             .w_full()
-            .h(ROW_H)
+            .h(TILE_ROW_H)
             .gap(12.0)
             .center_y()
             .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-            .help(tr("Marks the main action, switches that are on, and focus. Or type any hex colour."))
             .child(swatches)
             .child(custom),
         u,
@@ -1969,7 +1923,7 @@ fn appearance(s: &State, u: &Ui) -> El {
             u,
             "settings-my-accents-row",
             "Your colours",
-            detail(u, "Colours you used before. Sigil keeps the last six."),
+            detail(u, ""),
             mine,
         ));
     }
@@ -1983,7 +1937,7 @@ fn appearance(s: &State, u: &Ui) -> El {
             u,
             "settings-zoom",
             "Interface size",
-            detail(u, "Scales text, icons and spacing together."),
+            detail(u, ""),
             segmented_w(
                 u,
                 "settings-zoom-pick",
@@ -1997,7 +1951,7 @@ fn appearance(s: &State, u: &Ui) -> El {
             u,
             "settings-reduce-motion",
             "Reduce motion",
-            "Menus, drawers and selections change at once.",
+            "",
             s.prefs.reduce_motion,
             |st| prefs::edit(st, |p| p.reduce_motion = !p.reduce_motion),
         ),
@@ -2011,7 +1965,7 @@ fn appearance(s: &State, u: &Ui) -> El {
             u,
             "settings-browse-auto-advance",
             "Auto-advance the Browse billboard",
-            "The banner at the top of Browse moves to its next mod every 7 seconds. Never with Reduce motion on.",
+            "",
             s.prefs.browse_auto_advance,
             |st| prefs::edit(st, |p| p.browse_auto_advance = !p.browse_auto_advance),
         ),
@@ -2019,7 +1973,7 @@ fn appearance(s: &State, u: &Ui) -> El {
             u,
             "settings-status-bar",
             "Status bar",
-            "A quiet line under every page: the game, the catalog, downloads, your profile, the preview volume and updates.",
+            "",
             s.prefs.status_bar,
             |st| prefs::edit(st, |p| p.status_bar = !p.status_bar),
         ),
@@ -2043,11 +1997,11 @@ fn glass_row(s: &State, u: &Ui) -> El {
     let press = |st: &mut State| prefs::edit(st, |p| p.transparent_sidebar = !p.transparent_sidebar);
     let on = s.prefs.transparent_sidebar;
     if crate::hardware::cpu_only() {
-        return setting_row(u, KEY, TITLE, detail(u, "Needs hardware acceleration, which is off."), status_word(u, "Off", false));
+        return setting_row(u, KEY, TITLE, detail(u, "Needs hardware acceleration"), status_word(u, "Off", false));
     }
     match crate::glass::row_state(on) {
-        Row::Ready => toggle_row(u, KEY, TITLE, "Frosted glass: the desktop shows through the sidebar, blurred.", on, press),
-        Row::Restart => toggle_row(u, KEY, TITLE, "Applies after restart.", on, press),
+        Row::Ready => toggle_row(u, KEY, TITLE, "", on, press),
+        Row::Restart => toggle_row(u, KEY, TITLE, "Restart to apply", on, press),
         Row::Unavailable(why) => {
             let line = match why {
                 Why::Platform => "Needs Windows 10 or 11, or macOS.",
@@ -2069,18 +2023,13 @@ fn hardware_rows(s: &State, u: &Ui) -> Vec<El> {
     const KEY: &str = "settings-hardware-acceleration";
     let on = s.prefs.hardware_acceleration;
     let press = |st: &mut State| prefs::edit(st, |p| p.hardware_acceleration = !p.hardware_acceleration);
-    let line = if on {
-        "Sigil draws with the graphics card. Off, the processor draws it and Sigil holds no graphics memory; the 3D viewer still uses the graphics card while it is open."
-    } else {
-        "The processor draws Sigil and it holds no graphics memory. The transparent sidebar is off, and hidden mature pictures are blurred as they load. The 3D viewer still uses the graphics card while it is open."
-    };
-    let mut rows = vec![toggle_row(u, KEY, "Hardware acceleration", line, on, press)];
+    let mut rows = vec![toggle_row(u, KEY, "Hardware acceleration", "", on, press)];
     if on != crate::hardware::launched_on() {
         rows.push(setting_row(
             u,
             "settings-hardware-restart",
             "Takes effect after restarting Sigil",
-            detail(u, "Your mods, settings and downloads stay."),
+            detail(u, ""),
             button(u, "settings-hardware-restart-button", "Restart", ActionKind::Secondary).on_press_tx(|st: &mut State, tx: &mut Tx| {
                 st.agent.shutdown();
                 tx.relaunch();
@@ -2100,7 +2049,9 @@ pub(crate) const DISPLAY_CONTROL_W: f32 = 240.0;
 /// A theme as a chip: a small picture of its sidebar, page and accent, then the name. All
 /// chips in a row share its width. Selected: accent border, `selected` fill and a check in
 /// the picture, all inside the same fixed box.
-pub(crate) fn theme_chip(u: &Ui, t: &Ui, key: String, name: &str, on: bool) -> El {
+/// A theme tile: a small picture of the theme and its name. It sinks while pressed (M1); the
+/// picked one keeps its accent border.
+pub(crate) fn theme_tile(u: &Ui, t: &Ui, key: String, name: &str, on: bool) -> El {
     // Sidebar strip, a line of ink on the page and the accent: enough to tell the dark
     // themes apart by their page colour and ink.
     let picture = row()
@@ -2126,7 +2077,7 @@ pub(crate) fn theme_chip(u: &Ui, t: &Ui, key: String, name: &str, on: bool) -> E
                         .child(el().w(6.0).h(4.0).fill(t.accent)),
                 ),
         );
-    crate::motion::colors(row())
+    crate::motion::colors(crate::motion::sinks(row()))
         .key(key)
         .grow(1.0)
         .min_w(0.0)
@@ -2157,7 +2108,8 @@ pub(crate) fn theme_chip(u: &Ui, t: &Ui, key: String, name: &str, on: bool) -> E
 }
 
 fn swatch(u: &Ui, id: &str, label: &str, color: Color, on: bool, accent: Accent) -> El {
-    el().key(format!("settings-accent-{id}"))
+    crate::motion::sinks(el())
+        .key(format!("settings-accent-{id}"))
         .size(28.0, 28.0)
         .radius(crate::ui::r(4.0))
         .border(1.0, if on { u.ink } else { Color::TRANSPARENT })
@@ -2204,7 +2156,7 @@ fn mods(s: &State, u: &Ui) -> El {
                     u,
                     "settings-land-disabled",
                     "New mods start turned off",
-                    "Installs land in a free slot, off, until you switch them on in Installed.",
+                    "",
                     s.prefs.land_disabled,
                     |st| prefs::edit(st, |p| p.land_disabled = !p.land_disabled),
                 ),
@@ -2213,7 +2165,7 @@ fn mods(s: &State, u: &Ui) -> El {
                     u,
                     "settings-cycle-tags",
                     "Cycle tag filters",
-                    "A left click on a tag in Installed's tag menu goes included, excluded, then off. A right click clears it.",
+                    "",
                     s.prefs.flag("cycle_tag_filters"),
                     |st| prefs::edit(st, |p| p.toggle_flag("cycle_tag_filters")),
                 ),
@@ -2434,14 +2386,14 @@ fn models(s: &State, u: &Ui) -> El {
                 u,
                 "settings-model-id",
                 "Model id",
-                detail(u, "The exact id your account offers."),
+                detail(u, ""),
                 model_field,
             ),
             setting_row(
                 u,
                 "settings-local-endpoint",
                 "Local endpoint",
-                detail(u, "Any server that speaks the OpenAI API."),
+                detail(u, ""),
                 endpoint_field,
             ),
         ],
@@ -2655,7 +2607,7 @@ fn storage(s: &State, u: &Ui) -> El {
                 u,
                 "settings-sessions-folder",
                 "Agent sessions",
-                detail(u, "Your conversations with the agent, one file each."),
+                detail(u, ""),
                 button(u, "settings-sessions-reveal", "Reveal", ActionKind::Secondary)
                     .on_press(move |st: &mut State| crate::data::reveal_path(st, sessions.clone())),
             ),
@@ -2671,13 +2623,7 @@ fn storage(s: &State, u: &Ui) -> El {
                 u,
                 "settings-image-cache",
                 "Preview images",
-                detail(
-                    u,
-                    &format!(
-                        "{}. Browse fetches them again as you scroll.",
-                        size_or(s.settings.image_cache)
-                    ),
-                ),
+                detail(u, &size_or(s.settings.image_cache)),
                 disabled(
                     button(u, "settings-image-cache-clear", "Clear", ActionKind::Secondary)
                         .on_press(clear_image_cache),
@@ -2688,13 +2634,7 @@ fn storage(s: &State, u: &Ui) -> El {
                 u,
                 "settings-download-cache",
                 "Downloads",
-                detail(
-                    u,
-                    &format!(
-                        "{}. Archives kept after an install. Installed mods stay.",
-                        size_or(s.settings.download_cache)
-                    ),
-                ),
+                detail(u, &size_or(s.settings.download_cache)),
                 disabled(
                     button(u, "settings-download-cache-clear", "Clear", ActionKind::Secondary)
                         .on_press(clear_download_cache),
@@ -2709,7 +2649,7 @@ fn storage(s: &State, u: &Ui) -> El {
             u,
             "settings-rescan",
             "Rescan",
-            detail(u, "Find the game again and reread your addon slots."),
+            detail(u, ""),
             button(u, "settings-rescan-run", "Rescan", ActionKind::Secondary).on_press(
                 |st: &mut State| {
                     crate::data::rescan_game(st);
@@ -2727,7 +2667,7 @@ fn storage(s: &State, u: &Ui) -> El {
             u,
             "settings-reset",
             "Reset settings",
-            detail(u, "Every setting on these pages goes back to its default."),
+            detail(u, ""),
             button(u, "settings-reset-run", "Reset", ActionKind::Danger)
                 .on_press(|st: &mut State| st.settings.confirm = Some(Confirm::Reset)),
         ),
@@ -2743,7 +2683,7 @@ fn storage(s: &State, u: &Ui) -> El {
                 u,
                 "settings-toolchain",
                 "Toolchain",
-                detail(u, "Compiler and packing tools for building mods."),
+                detail(u, ""),
                 button(u, "settings-toolchain-open", "Open", ActionKind::Secondary).on_press(
                     |st: &mut State| {
                         close(st);
@@ -2804,10 +2744,10 @@ fn clear_download_cache(st: &mut State) {
 fn leftover_row(s: &State, u: &Ui) -> El {
     let found = s.settings.leftover.as_deref().unwrap_or(&[]);
     let line = match &s.settings.leftover {
-        None => tr("Appears once the game folder is found.").to_string(),
-        Some(list) if list.is_empty() => tr("None. The addons folder holds only what the game reads.").to_string(),
+        None => tr("Needs the game folder").to_string(),
+        Some(list) if list.is_empty() => tr("None").to_string(),
         Some(list) => fill(
-            tr("{} archives, {}, in the addons folder. The game ignores them."),
+            tr("{} archives, {}"),
             &[&list.len().to_string(), &size_label(list.iter().map(|(_, b)| b).sum())],
         ),
     };
@@ -2976,7 +2916,7 @@ fn install_row(s: &State, u: &Ui, offer: Option<&Release>) -> Option<El> {
             u,
             "settings-update-ready",
             &fill(tr("Sigil {} is ready"), &[version]),
-            detail(u, "Sigil restarts to finish. Your mods and settings stay."),
+            detail(u, ""),
             button(u, "settings-update-restart", "Restart to update", ActionKind::Primary)
                 .on_press_tx(crate::updater::restart_now),
         ));
@@ -3152,12 +3092,6 @@ fn memory_row(s: &State, u: &Ui) -> El {
         .py(12.0)
         .child(text(line).font(BODY).color(u.ink).wrap())
         .child(
-            text(tr("Beyond the app heap is the graphics driver, the window and system libraries. Copy the report to send it with a bug report."))
-                .font(SMALL)
-                .color(u.muted)
-                .wrap(),
-        )
-        .child(
             row().child(
                 button(u, "settings-memory-copy", "Copy memory report", ActionKind::Secondary)
                     .on_press_tx(|st: &mut State, tx: &mut Tx| {
@@ -3174,16 +3108,16 @@ fn confirm_dialog(s: &State, u: &Ui, ask: &Confirm) -> El {
     let (title, body, go, danger): (&str, String, &str, bool) = match ask {
         Confirm::RepairGameinfo => (
             "Repair gameinfo.gi",
-            "Adds the citadel/addons line so the game loads your mods. Sigil keeps a copy of the file first.".into(),
+            "Adds the citadel/addons line. A copy is kept first.".into(),
             "Repair",
             false,
         ),
         Confirm::LaunchOptions(value) => (
             "Save launch options",
             if value.is_empty() {
-                "Clears Deadlock's launch options in Steam. Steam must be closed. Sigil keeps a copy of localconfig.vdf first.".into()
+                "Clears the launch options. Close Steam first.".into()
             } else {
-                fill(tr("Sets Deadlock's launch options in Steam to {}. Steam must be closed. Sigil keeps a copy of localconfig.vdf first."), &[value])
+                fill(tr("Sets the launch options to {}. Close Steam first."), &[value])
             },
             "Save",
             false,
@@ -3191,7 +3125,7 @@ fn confirm_dialog(s: &State, u: &Ui, ask: &Confirm) -> El {
         Confirm::Restore(path) => (
             "Restore this backup",
             format!(
-                "Puts {} back in place. The current file is kept as a new backup.",
+                "Puts {} back. The current file becomes a backup.",
                 backups::target_for(path)
                     .and_then(|t| t.file_name().map(|n| n.to_string_lossy().into_owned()))
                     .unwrap_or_default()
@@ -3212,20 +3146,20 @@ fn confirm_dialog(s: &State, u: &Ui, ask: &Confirm) -> El {
         ),
         Confirm::Prune => (
             "Delete older copies",
-            "Keeps the newest copy of each file and Sigil's first copies, and deletes the rest.".into(),
+            "Keeps the newest and the first copy of each file.".into(),
             "Delete",
             true,
         ),
         Confirm::Reset => (
             "Reset settings",
-            tr("Theme, startup, launching, mods, privacy and the game folder go back to their defaults. Sign-ins and keys stay.").into(),
+            tr("Resets every setting. Sign-ins and keys stay.").into(),
             "Reset",
             true,
         ),
         Confirm::CleanupArchives => (
             "Clean up the addons folder",
             fill(
-                tr("Deletes {} archive files from the addons folder. Mods the game loads stay."),
+                tr("Deletes {} archive files from the addons folder."),
                 &[&s.settings.leftover.as_ref().map_or(0, Vec::len).to_string()],
             ),
             "Delete",

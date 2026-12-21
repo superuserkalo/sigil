@@ -146,7 +146,7 @@ pub fn section_el(s: &State, u: &Ui) -> El {
         u,
         "settings-source-gamebanana",
         "GameBanana",
-        detail(u, "Built in. Browse reads it live."),
+        detail(u, ""),
         rune::el(),
     )];
     for (index, source) in o.sources.iter().enumerate() {
@@ -158,7 +158,7 @@ pub fn section_el(s: &State, u: &Ui) -> El {
         u,
         "settings-source-add",
         "Add a source",
-        "Paste the address of a source file (dmm-source.json). Sigil shows what it contacts before adding it.",
+        "Address of a dmm-source.json",
         row()
             .w_full()
             .gap(8.0)

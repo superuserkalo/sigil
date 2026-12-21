@@ -400,7 +400,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-watch-block",
                     "Block changes while the game runs",
-                    "Installs, updates and toggles wait until Deadlock closes.",
+                    "",
                     o.block_while_running,
                     |st| options::edit(st, |o| o.block_while_running = !o.block_while_running),
                 ),
@@ -408,7 +408,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-watch-remove",
                     "Remove the mod path when the game closes",
-                    "Takes citadel/addons out of gameinfo.gi. A modded launch from Sigil adds it back.",
+                    "",
                     o.remove_paths_on_close,
                     |st| options::edit(st, |o| o.remove_paths_on_close = !o.remove_paths_on_close),
                 ),
@@ -416,7 +416,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-watch-crash",
                     "Check for crashes after a launch",
-                    "Looks for a new crash dump when the game closes and tells you.",
+                    "",
                     o.crash_check,
                     |st| options::edit(st, |o| o.crash_check = !o.crash_check),
                 ),
@@ -429,9 +429,9 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                         if s.settings.extra.watch.running {
                             "Running now."
                         } else if wanted(s) {
-                            "Not running. Sigil checks every few seconds."
+                            "Not running"
                         } else {
-                            "Not watched. Turn on one of the switches above."
+                            "Not watched"
                         },
                     ),
                     rune::el(),
@@ -447,7 +447,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-fix-before-launch",
                     "Fix mods before launch",
-                    "Puts citadel/addons back in gameinfo.gi when an update took it out.",
+                    "",
                     o.fix_before_launch,
                     |st| options::edit(st, |o| o.fix_before_launch = !o.fix_before_launch),
                 ),
@@ -455,7 +455,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-auto-reapply",
                     "Reapply mods when Sigil starts",
-                    "Puts back mods a vanilla run set aside and repairs gameinfo.gi at startup.",
+                    "",
                     o.auto_reapply,
                     |st| options::edit(st, |o| o.auto_reapply = !o.auto_reapply),
                 ),
@@ -480,11 +480,7 @@ pub fn game_rows(s: &State, u: &Ui) -> El {
                     u,
                     "settings-condebug",
                     "Console log (-condebug)",
-                    if launch_has {
-                        "In your Steam launch options. Discord game presence reads console.log."
-                    } else {
-                        "Adds -condebug to Steam's launch options, for Discord game presence."
-                    },
+                    "For Live match and Discord presence",
                     o.condebug,
                     toggle_condebug,
                 ),
@@ -528,7 +524,7 @@ pub fn turn_on_condebug(st: &mut State) {
 /// Settings > Game > Live match: the view, the bridge HUD mod and the player lookup.
 fn live_section(s: &State, u: &Ui) -> El {
     let o = options::get();
-    let about = tr("Prints both teams' souls, K/D/A, levels and the clock into console.log. A HUD mod Sigil builds from your game. Off by default.");
+    let about = "";
     let bridge = crate::screens::stats::live::bridge_line(s);
     let bridge_line = if bridge.is_empty() { about } else { bridge };
     section(
@@ -539,7 +535,7 @@ fn live_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-live-view",
                 "Live match view",
-                "Stats shows the match you are playing, read from console.log while the game runs. Nothing leaves this computer.",
+                "",
                 o.live_view,
                 |st| options::edit(st, |o| o.live_view = !o.live_view),
             ),
@@ -555,7 +551,7 @@ fn live_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-live-bridge-auto",
                 "Rebuild the bridge after game updates",
-                "Sigil notices a new game version and builds the bridge again by itself, never while Deadlock runs. Off: it asks once per update.",
+                "",
                 o.live_bridge_auto,
                 crate::screens::stats::live::toggle_auto_rebuild,
             ),

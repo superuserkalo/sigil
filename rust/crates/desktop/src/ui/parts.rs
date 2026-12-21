@@ -415,6 +415,11 @@ impl Ui {
     /// The one disabled look: dimmed to 45 percent (easing on `fast`), no hover, press or sink,
     /// the default cursor, and `disabled` for assistive tech and input. Enabled, `e` is as is.
     pub fn off(&self, e: El, disabled: bool) -> El {
+        Self::off_look(e, disabled)
+    }
+
+    /// [`Ui::off`] where no `Ui` is at hand (it reads no colour).
+    pub fn off_look(e: El, disabled: bool) -> El {
         let e = crate::motion::dims(e);
         if disabled {
             e.disabled(true)

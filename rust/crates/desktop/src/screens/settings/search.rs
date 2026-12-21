@@ -263,13 +263,13 @@ pub fn results(s: &State, u: &Ui) -> El {
                     .gap(2.0)
                     .child(text(tr(entry.title)).font(BODY_MED).color(u.ink).truncate());
                 if !entry.line.is_empty() {
-                    words = words.child(text(tr(entry.line)).font(SMALL).color(u.muted).max_w(400.0).max_lines(2));
+                    words = words.child(text(tr(entry.line)).font(SMALL).color(u.muted).max_w(400.0).truncate());
                 }
                 rows = rows.child(
                     row()
                         .key(format!("settings-search-hit-{index}"))
                         .w_full()
-                        .min_h(56.0)
+                        .min_h(crate::ui::SETTING_ROW_H)
                         .py(8.0)
                         .gap(16.0)
                         .center_y()

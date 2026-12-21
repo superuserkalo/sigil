@@ -128,19 +128,13 @@ pub fn sync() {
 pub fn rows(_s: &State, u: &Ui) -> El {
     let o = options::get();
     let line_min = if !supported() {
-        "Not available on macOS yet."
+        "Not available on macOS yet"
     } else if !installed() {
-        "Takes effect after Sigil restarts."
+        "Restart to apply"
     } else {
-        "Minimizing Sigil hides it in the system tray."
+        ""
     };
-    let line_close = if !supported() {
-        "Not available on macOS yet."
-    } else if !installed() {
-        "Takes effect after Sigil restarts."
-    } else {
-        "The close button hides Sigil in the tray; Quit from the tray menu ends it."
-    };
+    let line_close = line_min;
     section(
         u,
         "Window",

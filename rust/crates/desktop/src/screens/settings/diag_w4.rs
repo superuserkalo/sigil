@@ -110,14 +110,14 @@ pub fn fix(key: &str, host: Option<&str>) -> String {
     match key {
         "checkConnection" => tr("Check that your network cable or Wi-Fi is connected and airplane mode is off.").to_string(),
         "restartRouter" => tr("Restart your router or modem and try again.").to_string(),
-        "disableVpnFirewall" => tr("Turn off your VPN, firewall or antivirus web shield for a moment to see whether it blocks Sigil.").to_string(),
+        "disableVpnFirewall" => tr("Turn off your VPN, firewall or antivirus web shield to see whether it blocks Sigil.").to_string(),
         "checkProxy" => tr("A proxy is set in Settings > Network. Make sure it runs, or clear it.").to_string(),
         "changeDns" => tr("Set your DNS server to a public one such as 1.1.1.1 or 8.8.8.8, in your system's network settings or your router.").to_string(),
         "flushDnsCache" => tr("Clear the DNS cache: run \"ipconfig /flushdns\" on Windows, or restart the resolver on Linux and macOS.").to_string(),
         "fixInternetFirst" => tr("This depends on your internet connection. Fix the internet check above first.").to_string(),
         "waitAndRetry" => tr("Wait a few minutes, then run the checks again.").to_string(),
         "tryOtherNetwork" => tr("Try another network, for example a phone hotspot.").to_string(),
-        "checkService" => tr("Open the site in your browser. If it does not load there either, the service has problems.").to_string(),
+        "checkService" => tr("Open the site in your browser. If it does not load there, the service has problems.").to_string(),
         "allowFirewall" => fill(tr("Allow {} in your firewall, antivirus or router."), &[host.unwrap_or("")]),
         "syncCatalog" => tr("Open Browse so the catalog syncs, or press Sync now under Settings > Storage.").to_string(),
         "restartApp" => tr("Restart Sigil. If it keeps happening, send a report from Logs and support with these results.").to_string(),
@@ -210,7 +210,7 @@ pub fn section_el(s: &State, u: &Ui) -> El {
             if running {
                 "Running checks"
             } else {
-                "Mods, profiles or stats won't load? See which connection or service fails, and how to fix it."
+                ""
             },
         ),
         trailing(vec![
@@ -360,7 +360,7 @@ pub fn catalog_section(s: &State, u: &Ui) -> El {
     let status = w.catalog.unwrap_or_default();
     let syncing = s.browse_view.mirror_sync_job.is_running();
     let line = if status.entries == 0 {
-        tr("Nothing saved yet. Browse saves the catalog as you use it, so it also works offline.").to_string()
+        tr("Nothing saved yet").to_string()
     } else {
         let when = if status.synced_at > 0 {
             super::tabs::date_label(s, status.synced_at as u64)

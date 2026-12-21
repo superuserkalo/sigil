@@ -146,7 +146,7 @@ pub fn ask_agent(st: &mut State) {
 pub fn rows(_s: &State, u: &Ui) -> Vec<El> {
     let o = options::get();
     let source = Source::from_id(&o.log_source);
-    let source_line = if crate::prefs::AGENT { "What Copy logs and Ask Sigil read." } else { "What Copy logs reads." };
+    let source_line = "";
     let mut rows = vec![
         setting_row(
             u,
@@ -165,7 +165,7 @@ pub fn rows(_s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-log-copy-source",
             "Copy logs",
-            detail(u, "The chosen source, masked, up to 100,000 characters."),
+            detail(u, ""),
             button(u, "settings-log-copy-source-run", "Copy", ActionKind::Secondary).on_press_tx(
                 |st: &mut State, tx: &mut Tx| {
                     let text = gather(st, Source::from_id(&options::get().log_source));
@@ -182,7 +182,7 @@ pub fn rows(_s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-log-ask",
             "Ask Sigil for help",
-            detail(u, "Hands the masked logs to Sigil's own agent on this computer. No website, and nothing is sent until you press Send."),
+            detail(u, ""),
             trailing(vec![
                 button(u, "settings-log-ask-run", "Ask Sigil", ActionKind::Secondary)
                     .on_press(|st: &mut State| st.settings.confirm = Some(Confirm::AskAgent)),
@@ -198,7 +198,7 @@ pub fn full_log_row(u: &Ui) -> El {
         u,
         "settings-report-full-log",
         "Include the full log",
-        "Up to 5 MB of log in the report instead of the last 200 lines.",
+        "",
         options::get().full_log,
         |st| options::edit(st, |o| o.full_log = !o.full_log),
     )
@@ -206,7 +206,7 @@ pub fn full_log_row(u: &Ui) -> El {
 
 /// The confirm's text (DMM: "Share Log Files with AI?").
 pub fn confirm_text(agent_on: bool) -> String {
-    let base = tr("Logs can hold file paths and user names. Sigil masks your home folder and keys, puts the logs in its agent's message box and opens the agent. Your model provider sees them only when you press Send.");
+    let base = tr("Masked logs go to the agent's message box.");
     if agent_on {
         base.to_string()
     } else {

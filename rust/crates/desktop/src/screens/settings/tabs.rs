@@ -14,7 +14,7 @@ use super::i18n::{self, Lang, fill, tr};
 use super::log::{self, Level};
 use super::sharing;
 use super::{
-    Confirm, LIST_GAP, ROW_H, button, detail, disabled, field, say, section, segmented, setting_row,
+    Confirm, LIST_GAP, button, detail, disabled, field, say, section, segmented, setting_row,
     stacked_row, status_word, toggle_row, trailing,
 };
 use crate::app::State;
@@ -45,7 +45,7 @@ pub fn general(s: &State, u: &Ui) -> El {
             tr("Follows your computer: {}."),
             &[s.prefs.language.resolve().native()],
         ),
-        _ => tr("English is the source; other languages fall back to it.").to_string(),
+        _ => String::new(),
     };
 
     let dates_row = setting_row(
@@ -92,7 +92,7 @@ pub fn general(s: &State, u: &Ui) -> El {
                     u,
                     "settings-startup",
                     "Open on",
-                    detail(u, "The page Sigil shows when it starts."),
+                    detail(u, ""),
                     super::segmented_w(u, "settings-startup-pick", &startup, s.prefs.opening_page(), |st, screen| {
                         prefs::edit(st, |p| p.startup = screen)
                     }, super::CONTROL_W),
@@ -110,7 +110,7 @@ pub fn general(s: &State, u: &Ui) -> El {
                         u,
                         "settings-start-minimized",
                         "Start minimized",
-                        "When it opens at sign-in, Sigil waits in the Dock or taskbar.",
+                        "",
                         s.prefs.start_minimized,
                         |st| {
                             prefs::edit(st, |p| p.start_minimized = !p.start_minimized);
@@ -131,7 +131,7 @@ pub fn general(s: &State, u: &Ui) -> El {
                     u,
                     "settings-on-launch",
                     "When the game starts",
-                    detail(u, "What Sigil does once Steam starts Deadlock."),
+                    detail(u, ""),
                     super::segmented_w(u, "settings-on-launch-pick", &launch, s.prefs.on_launch, |st, o| {
                         prefs::edit(st, |p| p.on_launch = o)
                     }, super::CONTROL_W),
@@ -140,7 +140,7 @@ pub fn general(s: &State, u: &Ui) -> El {
                     u,
                     "settings-confirm-launch",
                     "Ask before launching",
-                    "Show a confirm with your mod count before Steam starts the game.",
+                    "",
                     s.prefs.confirm_launch,
                     |st| prefs::edit(st, |p| p.confirm_launch = !p.confirm_launch),
                 ),
@@ -148,7 +148,7 @@ pub fn general(s: &State, u: &Ui) -> El {
                     u,
                     "settings-single-launch",
                     "One launch button",
-                    "A single Launch button in the sidebar, with a switch between modded and vanilla.",
+                    "",
                     s.prefs.single_launch,
                     |st| prefs::edit(st, |p| p.single_launch = !p.single_launch),
                 ),
@@ -237,7 +237,7 @@ pub fn integrations(s: &State, u: &Ui) -> El {
                     u,
                     "settings-share-profiles",
                     "Profile share codes",
-                    detail(u, "Send a mod setup to a friend as a code, from Profiles."),
+                    detail(u, ""),
                     button(u, "settings-share-profiles-open", "Open Profiles", ActionKind::Secondary)
                         .on_press(|st: &mut State| {
                             super::close(st);
@@ -248,7 +248,7 @@ pub fn integrations(s: &State, u: &Ui) -> El {
                     u,
                     "settings-community",
                     "Community gallery",
-                    detail(u, "Publishing and liking profiles needs a Sigil service that does not exist yet."),
+                    detail(u, "Not available yet"),
                     status_word(u, "Not available", false),
                 ),
             ],
@@ -284,7 +284,7 @@ fn links_section(u: &Ui) -> El {
             u,
             "settings-links",
             "Open Install with Sigil links",
-            detail(u, "GameBanana's Sigil button opens the mod here. You confirm every install.").wrap(),
+            detail(u, ""),
             trailing(controls),
         )],
     )
@@ -294,9 +294,9 @@ fn discord_section(s: &State, u: &Ui) -> El {
     let configured = discord::app_id().is_some();
     let on = s.prefs.discord && configured;
     let line = if !configured {
-        "Not set up in this build: Sigil has no Discord application id yet."
+        "Not set up in this build"
     } else {
-        "Shows what you do in Sigil on your Discord profile, through the Discord app on this computer."
+        ""
     };
     let status = match (&s.settings.presence.status, on) {
         (_, false) => None,
@@ -345,7 +345,7 @@ fn discord_section(s: &State, u: &Ui) -> El {
             u,
             "settings-discord-details",
             "Show what you are doing",
-            "Off shows only that you are using Sigil.",
+            "",
             s.prefs.discord_details,
             |st| prefs::edit(st, |p| p.discord_details = !p.discord_details),
         ),
@@ -356,7 +356,7 @@ fn discord_section(s: &State, u: &Ui) -> El {
             u,
             "settings-discord-mods",
             "Show your mod count",
-            "Adds how many mods are on, and whether the game runs modded.",
+            "",
             s.prefs.discord_mods,
             |st| prefs::edit(st, |p| p.discord_mods = !p.discord_mods),
         ),
@@ -459,7 +459,7 @@ pub fn steam_account_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-steam-none",
             "Steam account",
-            detail(u, "No Steam sign-in found on this computer. Stats takes a profile link instead."),
+            detail(u, "No Steam sign-in found"),
             button(u, "settings-steam-rescan", "Look again", ActionKind::Secondary)
                 .on_press(read_steam_users),
         ));
@@ -582,7 +582,7 @@ fn gamebanana_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-gamebanana",
                 "GameBanana account",
-                "Paste your profile link to open your page and uploads from Sigil. Sigil only reads your public name.",
+                "Paste your profile link",
                 row()
                     .w_full()
                     .gap(8.0)
@@ -715,7 +715,7 @@ pub fn match_sharing(s: &State, u: &Ui) -> El {
                 u,
                 "settings-share-every",
                 "Look every",
-                detail(u, "While Sigil is open."),
+                detail(u, ""),
                 segmented(u, "settings-share-every-pick", &minutes, s.prefs.share_minutes, |st, m| {
                     prefs::edit(st, |p| p.share_minutes = m)
                 }),
@@ -839,7 +839,7 @@ pub fn network(s: &State, u: &Ui) -> El {
                 u,
                 "settings-offline",
                 "Offline mode",
-                "Stops every connection Sigil makes. Installed mods and local tools keep working.",
+                "Stops every connection",
                 s.prefs.offline,
                 |st| {
                     prefs::edit(st, |p| p.offline = !p.offline);
@@ -858,7 +858,7 @@ pub fn network(s: &State, u: &Ui) -> El {
                             u,
                             "settings-net-update-every",
                             "Update check",
-                            detail(u, "How often, while Sigil is open."),
+                            detail(u, ""),
                             segmented(u, "settings-net-update-pick", &updates, s.prefs.update_hours, |st, h| {
                                 prefs::edit(st, |p| p.update_hours = h)
                             }),
@@ -869,7 +869,7 @@ pub fn network(s: &State, u: &Ui) -> El {
                         u,
                         "settings-net-catalog",
                         "Refresh Browse",
-                        detail(u, "Reloads the GameBanana page you are on, so new uploads appear."),
+                        detail(u, ""),
                         segmented(u, "settings-net-catalog-pick", &catalog, s.prefs.catalog_minutes, |st, m| {
                             prefs::edit(st, |p| p.catalog_minutes = m);
                             st.settings.last_catalog = Some(Instant::now());
@@ -1015,11 +1015,11 @@ pub fn logs(s: &State, u: &Ui) -> El {
         .clone()
         .unwrap_or((0, None, Vec::new()));
     let dump_line = if folders.is_empty() {
-        tr("Appears once the game folder is found.").to_string()
+        tr("Needs the game folder").to_string()
     } else if dumps == 0 {
-        tr("No crash dumps. The game writes one when it crashes.").to_string()
+        tr("None").to_string()
     } else {
-        fill(tr("{} crash dumps from the game and Steam."), &[&dumps.to_string()])
+        fill(tr("{} crash dumps"), &[&dumps.to_string()])
     };
     let dump_folder = newest
         .as_ref()
@@ -1038,7 +1038,7 @@ pub fn logs(s: &State, u: &Ui) -> El {
                     u,
                     "settings-log-level",
                     "Log level",
-                    detail(u, "Debug writes the most. Keys and tokens are never written."),
+                    detail(u, ""),
                     segmented(u, "settings-log-level-pick", &levels, s.prefs.log_level, |st, level| {
                         prefs::edit(st, |p| p.log_level = level);
                         log::set_level(level);
@@ -1049,14 +1049,7 @@ pub fn logs(s: &State, u: &Ui) -> El {
                     u,
                     "settings-log-file",
                     "Log file",
-                    detail(
-                        u,
-                        &if has_log {
-                            fill(tr("{} on this computer. Never uploaded."), &[&super::size_label(size)])
-                        } else {
-                            tr("Empty. Sigil writes here as you use it.").to_string()
-                        },
-                    ),
+                    super::path_detail(u, &log_file),
                     trailing(vec![
                         disabled(
                             button(u, "settings-log-open", "Open", ActionKind::Secondary).on_press(
@@ -1077,7 +1070,7 @@ pub fn logs(s: &State, u: &Ui) -> El {
                     u,
                     "settings-log-copy",
                     "Copy the last 200 lines",
-                    detail(u, "For a bug report. Keys and tokens are masked."),
+                    detail(u, ""),
                     trailing(vec![
                         disabled(
                             button(u, "settings-log-copy-run", "Copy", ActionKind::Secondary)
@@ -1231,7 +1224,7 @@ pub fn experimental(s: &State, u: &Ui) -> El {
             u,
             &format!("settings-flag-{id}"),
             flag.title,
-            detail(u, flag.line),
+            detail(u, ""),
             u.toggle(s.prefs.flag(id))
                 .key(format!("settings-flag-{id}-switch"))
                 .label(tr(flag.title))
@@ -1245,13 +1238,6 @@ pub fn experimental(s: &State, u: &Ui) -> El {
     col()
         .w_full()
         .gap(LIST_GAP)
-        .child(
-            text(tr("Features that are still changing. Turning one off hides it; nothing is deleted."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap()
-                .w_full(),
-        )
         .child(section(u, "", rows))
 }
 
@@ -1264,9 +1250,9 @@ pub fn pages(s: &State, u: &Ui) -> El {
     let mods_only = s.prefs.flag(prefs::MODS_ONLY);
     let on = prefs::PAGES.iter().filter(|(_, flag)| s.prefs.flag(flag.id)).count();
     let count_line = if mods_only {
-        fill(tr("{} pages paused. Your choices come back when you turn this off."), &[&on.to_string()])
+        fill(tr("{} pages paused"), &[&on.to_string()])
     } else {
-        fill(tr("{} of {} pages on."), &[&on.to_string(), &prefs::PAGES.len().to_string()])
+        fill(tr("{} of {} pages on"), &[&on.to_string(), &prefs::PAGES.len().to_string()])
     };
     let mut rows = vec![setting_row(
         u,
@@ -1290,7 +1276,7 @@ pub fn pages(s: &State, u: &Ui) -> El {
         let row_el = row()
             .key(format!("settings-page-{}", screen.key()))
             .w_full()
-            .min_h(ROW_H)
+            .min_h(crate::ui::SETTING_ROW_H)
             .py(8.0)
             .gap(12.0)
             .center_y()
@@ -1301,8 +1287,7 @@ pub fn pages(s: &State, u: &Ui) -> El {
                     .grow(1.0)
                     .min_w(0.0)
                     .gap(2.0)
-                    .child(text(tr(flag.title).to_string()).font(BODY_MED).color(u.ink))
-                    .child(detail(u, flag.line)),
+                    .child(text(tr(flag.title).to_string()).font(BODY_MED).color(u.ink).truncate()),
             )
             // "Paused" in a fixed 64 slot before the switch, so the title never moves.
             .child(row().w(64.0).justify_end().child(if mods_only && shown {
@@ -1354,7 +1339,7 @@ pub fn channel_row(s: &State, u: &Ui) -> El {
         u,
         "settings-channel",
         "Release channel",
-        detail(u, "Preview includes test builds before they are released."),
+        detail(u, "Preview: test builds"),
         segmented(u, "settings-channel-pick", &channels, s.prefs.channel, |st, c| {
             prefs::edit(st, |p| p.channel = c);
             st.settings.update = None;

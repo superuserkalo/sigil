@@ -195,7 +195,7 @@ pub fn backups_section(s: &State, u: &Ui) -> El {
         u,
         "settings-snapshot-create",
         "Back up every mod",
-        detail(u, "Copies the whole addons folder and your mod names, to put back later."),
+        detail(u, ""),
         disabled(
             button(u, "settings-snapshot-create-run", if busy { "Backing up" } else { "Create backup" }, ActionKind::Secondary)
                 .on_press(create_backup),
@@ -246,7 +246,7 @@ pub fn restore_dialog(u: &Ui, dir: &Path) -> El {
     let merge = dir.to_path_buf();
     super::extra::shell(u, "settings-snapshot-restore-dialog", tr("Restore this backup"))
         .child(
-            text(tr("Replace makes the addons folder exactly as it was; current mods go to Recently deleted first. Merge only fills slots that are free."))
+            text(tr("Replace: current mods go to Recently deleted. Merge: fills free slots."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap()
@@ -323,7 +323,7 @@ pub fn storage_rows(s: &State, u: &Ui) -> Vec<El> {
     let o = options::get();
     let unknown = t.unknown.as_deref().unwrap_or(&[]);
     let unknown_line = if unknown.is_empty() {
-        tr("Sigil warns at startup when the addons folder has files the game ignores.").to_string()
+        String::new()
     } else {
         fill(tr("{} files the game ignores: {}"), &[&unknown.len().to_string(), &unknown.iter().take(3).cloned().collect::<Vec<_>>().join(", ")])
     };
@@ -343,7 +343,7 @@ pub fn storage_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-clear-mods",
             "Clear all mods",
-            detail(u, "Moves every mod out of the addons folder to Recently deleted, with a recovery report."),
+            detail(u, "To Recently deleted"),
             disabled(
                 button(u, "settings-clear-mods-run", "Clear", ActionKind::Danger)
                     .on_press(|st: &mut State| st.settings.extra.dialog = Some(super::extra::Dialog::ClearAllMods)),
@@ -354,7 +354,7 @@ pub fn storage_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-reset-records",
             "Reset mod records",
-            detail(u, "Forgets names, previews and install history. Mods stay in the game and show as unknown."),
+            detail(u, "Names and history. Mods stay."),
             disabled(
                 button(u, "settings-reset-records-run", "Reset", ActionKind::Secondary)
                     .on_press(|st: &mut State| st.settings.extra.dialog = Some(super::extra::Dialog::ResetRecords)),
@@ -365,7 +365,7 @@ pub fn storage_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-wipe-data",
             "Clear all mod data",
-            detail(u, "Records, the download cache, install backups and Recently deleted. Mods in the game stay."),
+            detail(u, "Records, cache, backups, trash"),
             disabled(
                 button(u, "settings-wipe-data-run", "Clear", ActionKind::Danger)
                     .on_press(|st: &mut State| st.settings.extra.dialog = Some(super::extra::Dialog::WipeData)),
@@ -378,7 +378,7 @@ pub fn storage_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-recovery",
             "Mod recovery report",
-            detail(u, "From the last Clear all mods."),
+            detail(u, ""),
             button(u, "settings-recovery-open", "Open", ActionKind::Ghost)
                 .on_press(|st: &mut State| st.settings.extra.dialog = Some(super::extra::Dialog::Recovery)),
         ));
@@ -399,7 +399,7 @@ pub fn experimental_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-imprint",
                 "Imprint installed mods",
-                "Writes the mod's name, author and GameBanana id into its VPK, so it is recognised after a copy or rename.",
+                "Writes name, author and id into each VPK",
                 o.imprint,
                 |st| options::edit(st, |o| o.imprint = !o.imprint),
             ),
@@ -407,7 +407,7 @@ pub fn experimental_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-imprint-now",
                 "Imprint now",
-                detail(u, "Every installed mod Sigil knows the name of. Skips mods already imprinted."),
+                detail(u, ""),
                 disabled(
                     button(u, "settings-imprint-run", if t.busy == Some("imprint") { "Imprinting" } else { "Imprint" }, ActionKind::Secondary)
                         .on_press(imprint_all),
@@ -418,7 +418,7 @@ pub fn experimental_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-copy-dev",
                 "Copy mods to a developer folder",
-                detail(u, "Makes another Deadlock folder's addons match this one. Its own mods go to Recently deleted."),
+                detail(u, "Its own mods go to Recently deleted"),
                 disabled(
                     button(u, "settings-copy-dev-run", if t.busy == Some("copy") { "Copying" } else { "Choose folder" }, ActionKind::Secondary)
                         .on_press_tx(choose_dev_folder),

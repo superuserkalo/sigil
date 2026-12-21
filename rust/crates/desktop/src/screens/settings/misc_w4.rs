@@ -28,28 +28,20 @@ pub fn running_preview() -> bool {
 
 /// Under the channel picker: what the channel means, and how to go back.
 pub fn channel_notes(s: &State, u: &Ui) -> El {
-    let mut line = tr(match s.prefs.channel {
-        Channel::Stable => "Recommended for everyday use: official releases only.",
-        Channel::Preview => {
-            "Test builds as soon as they are made. They can have bugs; you can switch back to Stable at any time."
-        }
+    let line = tr(if s.prefs.channel == Channel::Stable && running_preview() {
+        "On a preview build. Download Stable from GitHub to go back."
+    } else {
+        "Older releases are on GitHub."
     })
     .to_string();
-    if s.prefs.channel == Channel::Stable && running_preview() {
-        line.push(' ');
-        line.push_str(tr(
-            "You are running a preview build. Sigil never installs an older version by itself, so download the stable release from GitHub to go back.",
-        ));
-    }
     let url = releases_url();
     setting_row(
         u,
         "settings-channel-notes",
         "Going back to an earlier version",
-        text(line).font(SMALL).color(u.muted).wrap(),
+        super::detail(u, &line),
         u.icon_action(&icons::EXTERNAL_LINK, tr("Releases"), ActionKind::Ghost)
             .key("settings-channel-releases")
-            .help(tr("Every release is on GitHub. Install an older one over this copy; your mods and settings stay."))
             .cursor(rune::Cursor::Pointer)
             .on_press_tx(move |st: &mut State, tx: &mut Tx| super::tabs::open_url(st, tx, &url)),
     )
@@ -132,7 +124,7 @@ pub fn known_options(s: &State, u: &Ui) -> El {
         u,
         "settings-known-options",
         "Common launch options",
-        "Press one to add it to the field above or take it out. Hover for what it does.",
+        "",
         col().w_full().child(chips),
     )
 }
@@ -143,7 +135,7 @@ pub fn vanilla_row(u: &Ui) -> El {
         u,
         "settings-vanilla-no-args",
         "Vanilla launches without launch options",
-        "A vanilla launch clears Deadlock's launch options in Steam. Sigil keeps yours and writes them back at the next modded launch.",
+        "",
         options::get().vanilla_no_args,
         |st| options::edit(st, |o| o.vanilla_no_args = !o.vanilla_no_args),
     )
@@ -205,7 +197,7 @@ pub fn update_badges_row(s: &State, u: &Ui) -> El {
         u,
         "settings-update-badges",
         "Show mod update marks",
-        "Marks mods with a newer file on GameBanana on cards and in details. Update checks keep running either way.",
+        "",
         s.shell.w4.update_badges,
         |st| {
             let on = !st.shell.w4.update_badges;
@@ -226,7 +218,7 @@ pub fn fun_section(_s: &State, u: &Ui) -> El {
         u,
         "settings-seasonal",
         "Seasonal themes",
-        "Around Halloween, Christmas, New Year, Lunar New Year and Easter, a seasonal mark shows in the sidebar with a small surprise.",
+        "",
         o.seasonal,
         |st| {
             let on = !st.shell.w4.seasonal;
@@ -260,7 +252,7 @@ pub fn fun_section(_s: &State, u: &Ui) -> El {
             u,
             "settings-seasonal-effects",
             "Seasonal effects",
-            "Snow, sparks, lanterns or petals drifting over the window while the season shows. Light: 15 frames a second, nothing when it is off.",
+            "",
             o.seasonal_effects,
             |st| {
                 let on = !st.shell.w4.effects;
@@ -273,7 +265,7 @@ pub fn fun_section(_s: &State, u: &Ui) -> El {
         u,
         "settings-easter-eggs",
         "Easter eggs",
-        "Rare jokes here and there. Knock on the Sigil wordmark five times to find one.",
+        "",
         o.easter_eggs,
         |st| {
             let on = !st.shell.w4.eggs;
@@ -285,7 +277,7 @@ pub fn fun_section(_s: &State, u: &Ui) -> El {
         u,
         "settings-themed-art",
         "Themed art",
-        super::detail(u, "Blueprint draws a fine grid like graph paper, Crest the Sigil mark behind the pages, Terminal the grid and monospace type."),
+        super::detail(u, ""),
         super::segmented(
             u,
             "settings-themed-art-pick",
@@ -404,7 +396,7 @@ pub fn tip_rows(u: &Ui) -> Vec<El> {
             u,
             "settings-feature-tips",
             "Show feature tips",
-            "Points out a feature you have not tried yet, at most one each time Sigil starts.",
+            "",
             o.feature_hints,
             |st| options::edit(st, |o| o.feature_hints = !o.feature_hints),
         ),

@@ -173,9 +173,9 @@ pub fn proxy_rows(s: &State, u: &Ui) -> Vec<El> {
     let stored = o.proxy_user.is_some() && n.has_secret != Some(false);
     let typed_user = n.user.text.trim().to_string();
     let auth_line = if stored {
-        fill(tr("Signed in as {}. Credentials stored securely in your keychain."), &[o.proxy_user.as_deref().unwrap_or("")])
+        fill(tr("Signed in as {}"), &[o.proxy_user.as_deref().unwrap_or("")])
     } else {
-        tr("For a proxy that asks for a user name and password. The password goes to your keychain, never a file.").to_string()
+        String::new()
     };
     let auth = stacked_row(
         u,
@@ -232,7 +232,7 @@ pub fn proxy_rows(s: &State, u: &Ui) -> Vec<El> {
         u,
         "settings-proxy-bypass",
         "Skip the proxy for",
-        "Hosts, separated by commas. .lan or *.lan covers every name under it.",
+        "Comma separated hosts",
         row()
             .w_full()
             .gap(8.0)
@@ -333,7 +333,7 @@ pub fn diagnostics_section(s: &State, u: &Ui) -> El {
             if running {
                 "Checking each host"
             } else {
-                "Checks every host Sigil uses, through your proxy when one is set."
+                ""
             },
         ),
         disabled(

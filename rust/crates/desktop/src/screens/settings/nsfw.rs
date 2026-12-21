@@ -83,7 +83,7 @@ pub fn rows(s: &State, u: &Ui) -> Vec<El> {
                 u,
                 "settings-reveal-hover",
                 "Reveal on hover",
-                "Pointing at a blurred card shows its image.",
+                "",
                 o.reveal_on_hover,
                 |st| options::edit(st, |o| o.reveal_on_hover = !o.reveal_on_hover),
             ),
@@ -93,7 +93,7 @@ pub fn rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-always-tag",
             "Always show the NSFW tag",
-            "NSFW cards keep their tag, also when they are not blurred.",
+            "",
             o.always_tag,
             |st| options::edit(st, |o| o.always_tag = !o.always_tag),
         ),
@@ -102,7 +102,7 @@ pub fn rows(s: &State, u: &Ui) -> Vec<El> {
                 u,
                 "settings-likely-nsfw",
                 "Show unclassified items",
-                "While NSFW content is hidden, still show source mods that do not say whether they are NSFW.",
+                "",
                 o.likely_nsfw,
                 |st| options::edit(st, |o| o.likely_nsfw = !o.likely_nsfw),
             ),
@@ -115,7 +115,7 @@ pub fn rows(s: &State, u: &Ui) -> Vec<El> {
             detail(
                 u,
                 &if saved == 0 {
-                    tr("A revealed mod stays revealed after Sigil restarts.").to_string()
+                    String::new()
                 } else {
                     fill(tr("{} mods remembered."), &[&saved.to_string()])
                 },

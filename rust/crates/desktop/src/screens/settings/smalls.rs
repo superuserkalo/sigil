@@ -24,11 +24,7 @@ use crate::ui::{MICRO, SMALL, Ui};
 
 /// The Background section's status bar switch. Off by default.
 pub fn statusbar_row(s: &State, u: &Ui, press: fn(&mut State)) -> El {
-    let line = if s.prefs.status_bar {
-        "The image runs under the status bar at the bottom of the window."
-    } else {
-        "The status bar is hidden in Settings, so this has no effect until it is back."
-    };
+    let line = if s.prefs.status_bar { "" } else { "Status bar is hidden" };
     super::toggle_row(
         u,
         "settings-bg-statusbar",

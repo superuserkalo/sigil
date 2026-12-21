@@ -119,21 +119,9 @@ pub fn crash_rows(s: &State, u: &Ui) -> Vec<El> {
     rows
 }
 
+/// The shared checkbox (`Ui::checkbox`) as its own press target: the box is the control here.
 fn checkbox(u: &Ui, on: bool) -> El {
-    rune::el()
-        .size(18.0, 18.0)
-        .center()
-        .radius(crate::ui::r(5.0))
-        .fill(if on { u.accent } else { rune::Color::TRANSPARENT })
-        .border(1.5, if on { u.accent } else { u.hair_strong })
-        .role("checkbox")
-        .checked(on)
-        .focusable(true)
-        .child(if on {
-            rune::icon(&icons::CHECK, 12.0).color(u.accent_ink).a11y_hidden()
-        } else {
-            rune::el()
-        })
+    u.pressable_block(u.checkbox(on)).role("checkbox").checked(on).focusable(true)
 }
 
 /// The bug report rows: what happened, then the report buttons.
@@ -145,15 +133,12 @@ pub fn report_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-bug-description",
             "What went wrong",
-            "Goes at the top of the report.",
-            row()
+            "",
+            u.as_slot(row())
                 .w_full()
                 .min_h(72.0)
                 .px(10.0)
                 .py(8.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(&sup.bug, BODY)
                         .key("settings-bug-input")
@@ -189,9 +174,9 @@ pub fn report_rows(s: &State, u: &Ui) -> Vec<El> {
             detail(
                 u,
                 &if picked == 0 {
-                    tr("Version, system, game status and recent log lines, with paths and keys masked.").to_string()
+                    String::new()
                 } else {
-                    fill(tr("Also the {} crashes you ticked above."), &[&picked.to_string()])
+                    fill(tr("With {} crashes"), &[&picked.to_string()])
                 },
             ),
             button(u, "settings-report-copy-run", "Copy report", ActionKind::Secondary).on_press_tx(
@@ -205,7 +190,7 @@ pub fn report_rows(s: &State, u: &Ui) -> Vec<El> {
             u,
             "settings-report-issue",
             "Open an issue",
-            detail(u, "Opens Sigil's issue tracker on GitHub with your description filled in."),
+            detail(u, ""),
             u.icon_action(&icons::EXTERNAL_LINK, tr("New issue"), ActionKind::Secondary)
                 .key("settings-report-issue-open")
                 .cursor(rune::Cursor::Pointer)
@@ -321,7 +306,7 @@ pub fn crash_dialog(s: &State, u: &Ui, path: &Path) -> El {
                 )),
         )
         .child(
-            text(tr("A dump can hold parts of memory. Share the file itself only with people you trust."))
+            text(tr("A dump can hold parts of memory."))
                 .font(SMALL)
                 .color(u.muted)
                 .wrap()

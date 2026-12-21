@@ -166,7 +166,7 @@ pub fn rows(s: &State, u: &Ui, presence_on: bool) -> Vec<El> {
                 u,
                 "settings-discord-game",
                 "Game presence",
-                "Your match phase and hero, read from the game's console log (-condebug).",
+                "",
                 game_on,
                 |st| {
                     let on = !options::get().presence_game;
@@ -195,7 +195,7 @@ pub fn rows(s: &State, u: &Ui, presence_on: bool) -> Vec<El> {
                 u,
                 "settings-discord-hide-party",
                 "Hide party size",
-                "Leave out how many players are in your party, such as \"Party of 3\". Lines you wrote yourself show what you wrote.",
+                "",
                 options::get().presence_hide_party,
                 |st| {
                     let on = !options::get().presence_hide_party;
@@ -208,7 +208,7 @@ pub fn rows(s: &State, u: &Ui, presence_on: bool) -> Vec<El> {
             u,
             "settings-discord-lines",
             "Discord lines",
-            super::detail(u, "The top and bottom line for each phase, with your own words and per-hero lines."),
+            super::detail(u, ""),
             button(u, "settings-discord-lines-edit", "Edit", ActionKind::Secondary).on_press(open),
         ),
     ]

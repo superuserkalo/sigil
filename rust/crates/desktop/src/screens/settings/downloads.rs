@@ -236,7 +236,7 @@ pub fn section_el(s: &State, u: &Ui) -> El {
         u,
         "settings-mirror-first",
         "Fastest server first",
-        "Downloads try the fastest tested server, then the one GameBanana picked.",
+        "",
         o.mirror_first,
         |st| {
             options::edit(st, |o| o.mirror_first = !o.mirror_first);
@@ -248,7 +248,7 @@ pub fn section_el(s: &State, u: &Ui) -> El {
         u,
         "settings-parts",
         "Faster downloads",
-        detail(u, "Files of 8 MB or more come in parts at once, when the server allows it."),
+        detail(u, ""),
         segmented(u, "settings-parts-pick", &parts, o.parts, |st, n| {
             options::edit(st, |o| o.parts = n);
             apply();

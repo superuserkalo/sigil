@@ -241,7 +241,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             u,
             "settings-clear-mods-dialog",
             "Clear all mods",
-            "Every mod leaves the addons folder for Recently deleted, where you can restore it. Files the game ignores stay.",
+            "Every mod moves to Recently deleted.",
             "Clear all mods",
             true,
             super::tools::clear_all,
@@ -250,7 +250,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             u,
             "settings-reset-records-dialog",
             "Reset mod records",
-            "Names, previews and install history are moved aside. Mods stay in the game and show as unknown until matched again.",
+            "Names, previews and install history are set aside.",
             "Reset",
             false,
             super::tools::reset_records,
@@ -259,7 +259,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             u,
             "settings-wipe-data-dialog",
             "Clear all mod data",
-            "Deletes the download cache, install backups and Recently deleted for good, and moves Sigil's mod records aside. Mods in the game stay.",
+            "Deletes the download cache, install backups and Recently deleted for good.",
             "Clear",
             true,
             super::tools::wipe_data,
@@ -270,7 +270,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             shell(u, "settings-copy-dev-dialog", tr("Copy mods to this folder"))
                 .child(text(target.display().to_string()).font(crate::ui::MONO).color(u.prose).truncate())
                 .child(
-                    text(tr("Its addons folder will match this game's. Mods already there go to Recently deleted."))
+                    text(tr("Mods already there go to Recently deleted."))
                         .font(BODY)
                         .color(u.muted)
                         .wrap()
@@ -303,7 +303,7 @@ pub fn steam_rows(s: &State, u: &Ui) -> El {
     let o = options::get();
     let line = match &o.steam_root {
         Some(dir) => dir.clone(),
-        None => tr("Found on its own. Choose one if Steam lives somewhere unusual.").to_string(),
+        None => tr("Automatic").to_string(),
     };
     // The one Steam section: the folder, then the accounts on this computer.
     let mut rows = vec![setting_row(
@@ -369,7 +369,7 @@ pub fn editor_row(_s: &State, u: &Ui) -> El {
             u,
             "settings-editor",
             "Text editor",
-            detail(u, &fill(tr("{} opens gameinfo.gi, autoexec.cfg and configs."), &[&super::editor::current_label()])),
+            detail(u, &super::editor::current_label()),
             button(u, "settings-editor-change", "Change", ActionKind::Secondary).on_press(|st: &mut State| {
                 st.settings.extra.editors = Some(super::editor::detect());
                 st.settings.extra.dialog = Some(Dialog::Editor);
@@ -489,7 +489,7 @@ pub fn contributors_row(s: &State, u: &Ui) -> El {
         u,
         "settings-contributors",
         "Contributors",
-        detail(u, "People who built Sigil, from its GitHub repository."),
+        detail(u, ""),
         disabled(
             button(u, "settings-contributors-open", "Show", ActionKind::Secondary).on_press(open_contributors),
             s.prefs.offline && s.settings.extra.contributors.is_none(),
