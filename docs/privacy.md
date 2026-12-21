@@ -49,7 +49,8 @@ Sigil sends four kinds of identifier. Nothing else it sends is tied to you.
 - **Proxy user name**, only if you configure a proxy. The password stays in the OS keychain.
 
 Sigil never reads your Steam login for telemetry, never uses a hardware or operating system machine
-id, and never puts an install id into a crash report or a diagnostics bundle.
+id. A crash report or diagnostics bundle carries the install id so the Worker can check its
+shape; the Worker does not store it.
 
 ## Sigil telemetry
 
@@ -74,7 +75,7 @@ Usage events (`POST /v1/events`):
 | install id | a random UUID | Only its SHA-256, as the analytics sampling index |
 | app version | `0.4.1` | Yes |
 | operating system | `windows`, `macos`, `linux` or `other` | Yes |
-| event name | `page:browse`, `install:done`, one of 42 names | Yes, allowlisted names only |
+| event name | `page:browse`, `install:done`, one of the allowlisted names | Yes, allowlisted names only |
 | page | `browse` | Yes when it is a known screen |
 | time | milliseconds since the epoch | Validated, not stored |
 
@@ -137,7 +138,8 @@ nothing about the caller and keeps no search history.
 
 Hash contribution (`POST /v1/hashes`): the SHA-256, size, GameBanana mod id and file id of a file you
 just installed from GameBanana. It is sent only for installs you asked for, only while the
-unknown-mod lookup switch is on, and it carries no install id.
+unknown-mod lookup switch is on. It carries the install id; the Worker stores only a one-way hash
+of it, to count how many different installs reported the same file.
 
 ### What is never sent
 
