@@ -199,7 +199,8 @@ fn is_fullscreen_key(ev: &KeyEvent) -> bool {
 }
 
 /// Chords the shell owns. Runs before the screen shortcuts so zoom and the sheet work
-/// everywhere; false lets the rest of `on_key` run.
+/// everywhere; false lets the rest of `on_key` run. A key already says what will happen, so
+/// what it opens, closes or folds lands at once (`Tx::instant`): no grow, fade or glide.
 pub fn on_key(st: &mut State, ev: &KeyEvent, tx: &mut Tx) -> bool {
     if is_fullscreen_key(ev) {
         tx.toggle_full_screen();
@@ -208,11 +209,13 @@ pub fn on_key(st: &mut State, ev: &KeyEvent, tx: &mut Tx) -> bool {
     if (st.shell.shortcuts || st.shell.whats_new.is_some())
         && (ev.key == Key::Escape || is_help_key(ev))
     {
+        tx.instant();
         st.shell.shortcuts = false;
         st.shell.whats_new = None;
         return true;
     }
     if is_help_key(ev) {
+        tx.instant();
         st.shell.shortcuts = !st.shell.shortcuts;
         st.shell.whats_new = None;
         return true;
@@ -239,6 +242,7 @@ pub fn on_key(st: &mut State, ev: &KeyEvent, tx: &mut Tx) -> bool {
         }
         // Collapse or expand the sidebar (DMM's shortcut).
         'b' if !ev.mods.shift => {
+            tx.instant();
             crate::shell_w4::toggle_sidebar(st);
             true
         }

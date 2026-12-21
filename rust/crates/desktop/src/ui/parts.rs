@@ -22,6 +22,8 @@ const KNOB: (f32, f32) = (12.0, 16.0);
 pub const CHECKBOX: f32 = 16.0;
 const TICK: f32 = 12.0;
 
+// Most of these land in the page runs (B to F); run G drops this allow once each is used.
+#[allow(dead_code)]
 impl Ui {
     /// `e` as a block: the block fill, its top edge light (a `hair_strong` border on a light
     /// theme) and the block corner. For a custom pressable piece; buttons, chips and select

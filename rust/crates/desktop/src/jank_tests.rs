@@ -1301,7 +1301,9 @@ fn segmented_labels_stay_over_the_sliding_box() {
                 }
                 let (x, y) = (e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0);
                 let top = rt.element_at(x, y).and_then(|p| p.key().map(str::to_string));
-                if top.as_deref() != Some(label) {
+                // A rolling count (`Ui::count`) is drawn by its own glyphs, keyed `label.N`.
+                let own = top.as_deref().is_some_and(|t| t == label || t.strip_prefix(label).is_some_and(|r| r.starts_with('.')));
+                if !own {
                     wrong.push(format!("{scene_name} frame {n}: {top:?} paints over {label}"));
                 }
             }

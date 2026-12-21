@@ -13,7 +13,7 @@
 
 use rune::{Color, El, Icon, el, icon, row, text};
 
-use super::{CONTROL_L, CONTROL_M, LABEL, SMALL_NUM, Ui, r};
+use super::{CONTROL_L, CONTROL_M, LABEL, SMALL_NUM, Ui};
 
 /// The track's inset round the parts, and the gap between them.
 const PAD: f32 = 2.0;
@@ -326,7 +326,7 @@ fn part_el(u: &Ui, part: &Part, h: f32, px: f32) -> El {
         .px(if part.glyph.is_some() { 0.0 } else { px })
         .gap(COUNT_GAP)
         .center()
-        .radius(r(8.0))
+        .radius(super::r_block())
         .hover(if on { Color::TRANSPARENT } else { u.hover })
         .press(u.press_fill())
         .focusable(true)
@@ -359,13 +359,14 @@ fn part_el(u: &Ui, part: &Part, h: f32, px: f32) -> El {
             .a11y_hidden(),
     ));
     if let Some(count) = &part.count {
-        cell = cell.child(crate::motion::colors(
-            text(count.clone())
-                .key(format!("{}-count", part.key))
-                .font(SMALL_NUM)
-                .color(if on { u.prose } else { u.muted })
-                .a11y_hidden(),
-        ));
+        let color = if on { u.prose } else { u.muted };
+        let key = format!("{}-count", part.key);
+        // A whole number rolls its changed digits (`Ui::count`) in the width the part keeps
+        // for it, so the strip never moves; anything else is plain text.
+        cell = cell.child(match count.parse::<usize>() {
+            Ok(n) => u.count(&key, n, SMALL_NUM, color, count_w(count)).a11y_hidden(),
+            Err(_) => crate::motion::colors(text(count.clone()).key(key).font(SMALL_NUM).color(color).a11y_hidden()),
+        });
     }
     cell
 }
