@@ -236,7 +236,14 @@ pub fn kind_menu(s: &State, u: &Ui) -> Option<El> {
 fn picture(s: &State, u: &Ui, path: &str, w: f32, h: f32) -> El {
     let base = el().size(w, h).radius(crate::ui::r(8.0)).clip_rounded(crate::ui::r(8.0)).fill(u.well);
     match s.thumbnails.get(&thumb_key(path)) {
-        Some(pixels) if pixels.size().0 > 0 => base.child(el().size(w, h).pixels_fit(pixels, SurfaceFit::Fit).a11y_hidden()),
+        // The picture fades in over its box once it lands (`motion::image_in`).
+        Some(pixels) if pixels.size().0 > 0 => base.child(
+            el().key(format!("locker-tex-{path}"))
+                .size(w, h)
+                .pixels_fit(pixels, SurfaceFit::Fit)
+                .transition(crate::motion::image_in())
+                .a11y_hidden(),
+        ),
         _ => {
             let failed = s.locker.assets.thumbs.failed.contains(path);
             base.center().child(
@@ -321,12 +328,6 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     if let Some((w, h)) = tex.size.or_else(|| v.assets.thumbs.sizes.get(&tex.path).copied()) {
         facts = facts.child(text(fill(tr("Native size {} × {}"), &[&w.to_string(), &h.to_string()])).font(SMALL).color(u.faint));
     }
-    facts = facts.child(
-        text(tr("The preview is a copy of at most 256 pixels a side. Save preview writes that copy."))
-            .font(SMALL)
-            .color(u.faint)
-            .wrap(),
-    );
     let copy = tex.path.clone();
     let mut buttons = row()
         .w_full()

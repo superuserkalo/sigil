@@ -78,13 +78,11 @@ fn card_size(path: &std::path::Path) -> Option<(u32, u32)> {
 }
 
 fn slider(u: &Ui, focus_x: f32, set: impl Fn(&mut State, f32) + 'static) -> El {
-    let knob = 14.0;
-    let track_y = 10.0;
     let frac = (focus_x / 100.0).clamp(0.0, 1.0);
     let set = std::rc::Rc::new(set);
     let drag_set = set.clone();
     let key_set = set;
-    el_slider(u, track_y, knob, frac)
+    u.slider("locker-card-focus", "Crop", frac, SLIDER_W)
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {
             if d.phase == Phase::Up && d.cancelled() {
                 return;
@@ -101,47 +99,6 @@ fn slider(u: &Ui, focus_x: f32, set: impl Fn(&mut State, f32) + 'static) -> El {
             key_set(st, (focus_x + step).clamp(0.0, 100.0));
             true
         })
-}
-
-fn el_slider(u: &Ui, track_y: f32, knob: f32, frac: f32) -> El {
-    let key = "locker-card-focus";
-    rune::el()
-        .key(key)
-        .w(SLIDER_W)
-        .h(24.0)
-        .focusable(true)
-        .role("slider")
-        .label("Crop")
-        .cursor(rune::Cursor::Grab)
-        .child(
-            rune::el()
-                .absolute(0.0, track_y)
-                .w(SLIDER_W)
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.over.alpha(0.10))
-                .a11y_hidden(),
-        )
-        .child(
-            rune::el()
-                .absolute(0.0, track_y)
-                .w((SLIDER_W * frac).max(0.0))
-                .motion(crate::motion::fast())
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.muted)
-                .a11y_hidden(),
-        )
-        .child(
-            rune::el()
-                .absolute((SLIDER_W - knob) * frac, (24.0 - knob) / 2.0)
-                .size(knob, knob)
-                .motion(crate::motion::fast())
-                .radius(knob / 2.0)
-                .fill(Color::WHITE)
-                .shadow(1.0, 3.0, Color::BLACK.alpha(0.4))
-                .a11y_hidden(),
-        )
 }
 
 pub(super) fn card_dialog(s: &State, u: &Ui, dialog: &CardDialog) -> El {
@@ -215,12 +172,13 @@ pub(super) fn card_dialog(s: &State, u: &Ui, dialog: &CardDialog) -> El {
     }
     let ready = dialog.path.is_some();
     buttons = buttons.child(
-        u.action("Save", ActionKind::Primary)
-            .key("locker-card-save")
-            .disabled(!ready)
-            .opacity(if ready { 1.0 } else { 0.45 })
-            .cursor(rune::Cursor::Pointer)
-            .on_press(|st: &mut State| crate::data::save_locker_card(st)),
+        u.off(
+            u.action("Save", ActionKind::Primary)
+                .key("locker-card-save")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(|st: &mut State| crate::data::save_locker_card(st)),
+            !ready,
+        ),
     );
 
     body = body
@@ -333,21 +291,16 @@ pub(super) fn shuffle_dialog(s: &State, u: &Ui) -> El {
         .w_full()
         .gap(12.0)
         .center_y()
-        .label(tr("Several skins per hero"))
+        .label(tr("Keep other skins on when equipping"))
         .child(
-            col()
+            text(tr("Keep other skins on when equipping"))
+                .font(BODY_MED)
+                .color(u.ink)
                 .grow(1.0)
                 .min_w(0.0)
-                .gap(2.0)
-                .child(text(tr("Several skins per hero")).font(BODY_MED).color(u.ink))
-                .child(
-                    text(tr("Equip adds a skin and keeps the others on, for skins that change different parts. Off: equip swaps."))
-                        .font(SMALL)
-                        .color(u.muted)
-                        .wrap(),
-                ),
+                .truncate(),
         )
-        .child(u.toggle(multi).label(tr("Several skins per hero")).cursor(rune::Cursor::Pointer).on_press(|st: &mut State| {
+        .child(u.toggle(multi).label(tr("Keep other skins on when equipping")).cursor(rune::Cursor::Pointer).on_press(|st: &mut State| {
             st.locker.prefs.multi_skin = !st.locker.prefs.multi_skin;
             crate::data::save_locker_prefs(st);
         }));

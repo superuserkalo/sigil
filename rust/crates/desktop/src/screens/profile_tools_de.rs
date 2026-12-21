@@ -40,6 +40,6 @@ pub const DE: &[(&str, &str)] = &[
     ("Pick image", "Bild wählen"),
     ("Name for the pack", "Name für das Paket"),
     ("Like My cursors", "Etwa Meine Cursor"),
-    ("Pick an image for any cursor you want to change. Sigil guesses where it clicks from the art; move the dot if it guessed wrong. Cursors you leave alone stay Deadlock's own.", "Wähle ein Bild für jeden Cursor, den du ändern willst. Sigil schätzt anhand des Bildes, wo er klickt; verschiebe den Punkt, wenn die Schätzung danebenliegt. Cursor, die du nicht änderst, bleiben die von Deadlock."),
+    ("Pick an image. Move the dot to the click point.", "Wähle ein Bild. Setze den Punkt auf den Klickpunkt."),
     ("Created {}. Press its card to use it.", "{} erstellt. Drücke seine Karte, um es zu nutzen."),
 ];

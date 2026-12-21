@@ -219,6 +219,9 @@ pub struct View {
     /// The slot whose "..." menu is open on the hero page.
     pub more: Option<u16>,
     pub page: Page,
+    /// How the last page change moved: 1 drilled in from the grid, -1 came back to it with
+    /// Back, 0 otherwise (prev and next hero fade). Read by `view` for the page's transition.
+    pub drill: i8,
     pub hero_section: HeroSection,
     pub general_tab: Option<GeneralTab>,
     /// Kept for the recolor scene: the hero the recolor dialog was opened for.
@@ -267,6 +270,7 @@ impl Default for View {
             expanded: std::collections::BTreeSet::new(),
             more: None,
             page: Page::Grid,
+            drill: 0,
             hero_section: HeroSection::Mods,
             general_tab: None,
             selected: None,
@@ -290,6 +294,13 @@ const GRID_GAP: f32 = 12.0;
 const CARD_RADIUS: f32 = 8.0;
 const CARD_MIN_W: f32 = 128.0;
 const RAIL_W: f32 = 240.0;
+/// A rail row's height, the gap between rows, and the step the select thumb moves by.
+const RAIL_ROW: f32 = 32.0;
+const RAIL_GAP: f32 = 4.0;
+const RAIL_STEP: f32 = RAIL_ROW + RAIL_GAP;
+/// The Categories head on the General rail: its margin above and its height.
+const HEAD_ABOVE: f32 = 12.0;
+const HEAD_H: f32 = 32.0;
 const PANE_W: f32 = 480.0;
 /// With the 3D view on the pane gives up width down to this, so the view keeps about
 /// `VIEW3D_W`; below `VIEW3D_MIN_W` the view replaces the pane.
@@ -309,13 +320,30 @@ pub fn view(s: &State, u: &Ui) -> El {
     let v = &s.locker;
     let body = match &v.page {
         Page::Hero(name) => match v.heroes.iter().find(|hero| &hero.display_name == name) {
-            Some(hero) => return measured(hero_page(s, u, v, hero)),
+            Some(hero) => return measured(drilled(v, format!("hero-{}", hero.codename), hero_page(s, u, v, hero))),
             None => grid_page(s, u, v),
         },
-        Page::General if v.loaded => return measured(general_page(s, u, v)),
+        Page::General if v.loaded => return measured(drilled(v, "general".to_string(), general_page(s, u, v))),
         _ => grid_page(s, u, v),
     };
+    // Back from a hero drills the grid in from the left; any other way in, it is the page.
+    let body = if v.drill < 0 {
+        el().key("locker-page-grid").w_full().h_full().transition(crate::motion::drill(-1)).child(body)
+    } else {
+        body
+    };
     measured(body)
+}
+
+/// A hero or General page: drilled in from the right when opened from the grid, faded when
+/// Previous or Next swaps the hero (`motion::drill`, `motion::page_enter`).
+fn drilled(v: &View, id: String, page: El) -> El {
+    let shell = el().w_full().h_full();
+    if v.drill > 0 {
+        shell.key(format!("locker-page-{id}")).transition(crate::motion::drill(1)).child(page)
+    } else {
+        shell.key(format!("locker-body-{id}")).transition(crate::motion::page_enter()).child(page)
+    }
 }
 
 /// The page's size. Inside a view build it is the laid-out size, which Rune settles in the same
@@ -408,7 +436,7 @@ fn grid_page(s: &State, u: &Ui, v: &View) -> El {
     // Every control is drawn from the first frame (disabled until the heroes load), so
     // nothing shifts when they arrive.
     let ready = v.loaded && !v.heroes.is_empty();
-    let off = |e: El, off: bool| e.disabled(off).opacity(if off { 0.45 } else { 1.0 });
+    let off = |e: El, off: bool| u.off(e, off);
     // The trailing icon buttons carry the same box as the search and view toggle, so the
     // toolbar is one control style.
     let boxed = |e: El| e.fill(u.over.alpha(0.035)).border(1.0, u.hair_strong);
@@ -527,7 +555,14 @@ fn grid_page(s: &State, u: &Ui, v: &View) -> El {
                 .pb(32.0)
                 .gap(16.0)
                 .child(toolbar)
-                .child(body),
+                // Grid and list are two bodies: switching fades the new one in.
+                .child(
+                    col()
+                        .key(if v.list_view { "locker-body-list" } else { "locker-body-grid" })
+                        .w_full()
+                        .transition(crate::motion::page_enter())
+                        .child(body),
+                ),
         ))
 }
 
@@ -605,7 +640,8 @@ pub(super) fn cover_at(pixels: &Pixels, _size: Option<(u32, u32)>, box_w: f32, b
 
 /// The shared frame of a Locker card: 3:4, rounded, a dark bottom scrim, the hover wash.
 fn card_frame(key: String, label: String, card_w: f32) -> El {
-    el().key(key)
+    crate::motion::sinks_card(el())
+        .key(key)
         .w_full()
         .min_w(0.0)
         .h((card_w * 4.0 / 3.0).round())
@@ -661,10 +697,14 @@ fn hero_card(s: &State, u: &Ui, v: &View, hero: &HeroCard, card_w: f32) -> El {
     )
     .on_press(move |st: &mut State| open_hero(st, &name));
 
+    // The art waits in the card's own box and fades in once it draws (`motion::image_in`).
     let (art, art_size, focus) = hero.art();
-    if let Some(pixels) = pixels_for(s, art.as_deref()) {
+    if let Some(pixels) = ready_pixels(s, art.as_deref()) {
         frame = frame.child(
-            cover_at(&pixels, art_size, card_w, card_h, focus, 20.0).radius(crate::ui::r(CARD_RADIUS)),
+            cover_at(&pixels, art_size, card_w, card_h, focus, 20.0)
+                .key(format!("locker-art-{}", hero.codename))
+                .transition(crate::motion::image_in())
+                .radius(crate::ui::r(CARD_RADIUS)),
         );
     }
     let [scrim, wash] = card_chrome(u);
@@ -700,7 +740,8 @@ fn hero_card(s: &State, u: &Ui, v: &View, hero: &HeroCard, card_w: f32) -> El {
     // The star is a sibling of the card press, so starring never opens the hero.
     let hero_name = hero.display_name.clone();
     frame = frame.child(
-        el().key(format!("locker-star-{}", hero.codename))
+        crate::motion::sinks(el())
+            .key(format!("locker-star-{}", hero.codename))
             .pin(None, Some(8.0), Some(8.0), None)
             .size(24.0, 24.0)
             .center()
@@ -786,9 +827,11 @@ fn general_card(s: &State, u: &Ui, v: &View, card_w: f32) -> El {
     let (count, types) = general_counts(v);
     let mut frame = card_frame("locker-general".to_string(), "General".to_string(), card_w)
         .on_press(|st: &mut State| open_general(st));
-    if let Some(pixels) = pixels_for(s, v.general_card.as_deref()) {
+    if let Some(pixels) = ready_pixels(s, v.general_card.as_deref()) {
         frame = frame.child(
             cover_at(&pixels, v.general_card_size, card_w, card_h, 50.0, 50.0)
+                .key("locker-art-general")
+                .transition(crate::motion::image_in())
                 .radius(crate::ui::r(CARD_RADIUS)),
         );
     }
@@ -815,7 +858,7 @@ fn general_card(s: &State, u: &Ui, v: &View, card_w: f32) -> El {
                 // A plate at the scale of the hero wordmarks, the detail on up to two lines so
                 // nothing is cut.
                 .child(
-                    text(crate::screens::settings::i18n::tr("General").to_uppercase())
+                    text(crate::screens::settings::i18n::tr("General"))
                         .font(GENERAL_PLATE)
                         .color(Color::WHITE),
                 )
@@ -868,8 +911,13 @@ fn list_row(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         .radius(crate::ui::r(4.0))
         .fill(Color::WHITE.alpha(0.04))
         .a11y_hidden();
-    let thumb = match pixels_for(s, art.as_deref()) {
-        Some(pixels) => thumb.child(cover_at(&pixels, art_size, 32.0, 32.0, focus, 20.0).radius(crate::ui::r(4.0))),
+    let thumb = match ready_pixels(s, art.as_deref()) {
+        Some(pixels) => thumb.child(
+            cover_at(&pixels, art_size, 32.0, 32.0, focus, 20.0)
+                .key(format!("locker-list-art-{}", hero.codename))
+                .transition(crate::motion::image_in())
+                .radius(crate::ui::r(4.0)),
+        ),
         None => thumb,
     };
 
@@ -928,7 +976,7 @@ fn list_row(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         });
 
     let star_name = hero.display_name.clone();
-    let star = el()
+    let star = crate::motion::sinks(el())
         .key(format!("locker-list-star-{}", hero.codename))
         .size(28.0, 28.0)
         .center()
@@ -955,7 +1003,8 @@ fn list_row(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
     let header = header
         .child(star)
         .child(
-            el().size(28.0, 28.0)
+            crate::motion::sinks(el())
+                .size(28.0, 28.0)
                 .center()
                 .radius(crate::ui::r(4.0))
                 .hover(u.hover)
@@ -991,6 +1040,7 @@ fn list_row(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
 }
 
 fn open_hero(st: &mut State, name: &str) {
+    st.locker.drill = if matches!(st.locker.page, Page::Hero(_)) { 0 } else { 1 };
     st.locker.page = Page::Hero(name.to_string());
     st.locker.hero_section = HeroSection::Mods;
     let render = st
@@ -1023,6 +1073,7 @@ fn pane_with_3d(page_w: f32) -> (f32, bool) {
 }
 
 fn open_general(st: &mut State) {
+    st.locker.drill = 1;
     st.locker.page = Page::General;
     if let Some(bg) = st.locker.general_bg.clone() {
         crate::data::request_locker_art(st, &bg);
@@ -1038,6 +1089,7 @@ fn open_general(st: &mut State) {
 }
 
 fn back(st: &mut State) {
+    st.locker.drill = -1;
     st.locker.page = Page::Grid;
 }
 
@@ -1090,7 +1142,7 @@ fn drill_shell(u: &Ui, key: &str, backdrop: Option<El>, dim: f32, content: El) -
 
 fn back_row(u: &Ui, extra: Option<El>) -> El {
     let mut r = row().w_full().gap(8.0).center_y().child(
-        row()
+        crate::motion::sinks(row())
             .key("locker-back")
             .h(32.0)
             .pl(8.0)
@@ -1114,17 +1166,17 @@ fn back_row(u: &Ui, extra: Option<El>) -> El {
     r
 }
 
-/// A rail row: label, count on the right, neutral fill when active.
+/// A rail row: label, count on the right. The pick is the list's select thumb
+/// (`Ui::select_thumb`, `RAIL_STEP` apart), so the row has no fill of its own.
 fn rail_row(u: &Ui, key: String, label: &str, count: usize, active: bool, _dim: bool) -> El {
     row()
         .key(key)
         .w_full()
-        .h(32.0)
+        .h(RAIL_ROW)
         .px(10.0)
         .gap(8.0)
         .center_y()
         .radius(crate::ui::r(4.0))
-        .fill(if active { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -1264,7 +1316,8 @@ fn favorite_button(s: &State, u: &Ui, m: &ModRow) -> El {
     } else {
         fill(tr("Save {}"), &[&m.label])
     };
-    el().size(32.0, 32.0)
+    crate::motion::sinks(el())
+        .size(32.0, 32.0)
         .center()
         .radius(crate::ui::r(8.0))
         .hover(u.hover)
@@ -1333,10 +1386,19 @@ fn hero_page(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         .collect();
     let sounds = hero_sounds(v, hero);
     let section = v.hero_section;
+    let at = match section {
+        HeroSection::Mods => 0,
+        HeroSection::Sounds => 1,
+        HeroSection::Parts => 2,
+        HeroSection::Recolor => 3,
+        HeroSection::GameArt => 4,
+        HeroSection::GameSounds => 5,
+    };
     let sections = col()
         .w_full()
-        .gap(4.0)
+        .gap(RAIL_GAP)
         .role("tablist")
+        .child(u.select_thumb("locker-section-thumb", at as f32 * RAIL_STEP, RAIL_ROW))
         .child(
             rail_row(u, "locker-section-mods".into(), crate::screens::settings::i18n::tr("Skins"), mods.len(), section == HeroSection::Mods, mods.is_empty())
                 .on_press(|st: &mut State| st.locker.hero_section = HeroSection::Mods),
@@ -1408,8 +1470,8 @@ fn hero_page(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         // A group label, not one more row: small capitals in `muted`.
         .child(
             el().pl(10.0).pb(8.0).child(
-                text(crate::screens::settings::i18n::tr("Hero").to_uppercase())
-                    .font(crate::ui::SECTION.tracking(0.8))
+                text(crate::screens::settings::i18n::tr("Hero"))
+                    .font(crate::ui::SECTION)
                     .color(u.muted)
                     .role("heading")
                     .level(2),
@@ -1590,16 +1652,16 @@ fn hero_page(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         HeroSection::Recolor => {
             let recolor_hero = hero.clone();
             let can = !hero.recolor_paths.is_empty();
-            let action = u
-                .icon_action(&icons::SPARKLES, crate::screens::settings::i18n::tr("Recolor"), ActionKind::Ghost)
-                .h(24.0)
-                .pl(6.0)
-                .pr(8.0)
-                .disabled(!can)
-                .opacity(if can { 1.0 } else { 0.45 })
-                .key(format!("recolor-{}", hero.codename))
-                .cursor(rune::Cursor::Pointer)
-                .on_press(move |st: &mut State| open_recolor(st, &recolor_hero));
+            let action = u.off(
+                u.icon_action(&icons::SPARKLES, crate::screens::settings::i18n::tr("Recolor"), ActionKind::Ghost)
+                    .h(24.0)
+                    .pl(6.0)
+                    .pr(8.0)
+                    .key(format!("recolor-{}", hero.codename))
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(move |st: &mut State| open_recolor(st, &recolor_hero)),
+                !can,
+            );
             let mut c = col().w_full().gap(8.0).child(pane_head(
                 u,
                 crate::screens::settings::i18n::tr("Recolor"),
@@ -1777,7 +1839,22 @@ fn general_page(s: &State, u: &Ui, v: &View) -> El {
         .clone()
         .unwrap_or(GeneralTab::Type(GeneralType::SoulContainer));
 
-    let mut tabs = col().w_full().gap(4.0).role("tablist");
+    // The select thumb's place: the types, then Cursors, then the head, then your categories.
+    let types = GeneralType::ALL.len();
+    let below_head = (types + 1) as f32 * RAIL_STEP + HEAD_ABOVE + HEAD_H + RAIL_GAP;
+    let thumb_top = match &active {
+        GeneralTab::Type(kind) => GeneralType::ALL.iter().position(|k| k == kind).unwrap_or(0) as f32 * RAIL_STEP,
+        GeneralTab::Cursors => types as f32 * RAIL_STEP,
+        GeneralTab::Custom(id) => match v.categories.iter().position(|c| &c.id == id) {
+            Some(at) => below_head + at as f32 * RAIL_STEP,
+            None => 0.0,
+        },
+    };
+    let mut tabs = col()
+        .w_full()
+        .gap(RAIL_GAP)
+        .role("tablist")
+        .child(u.select_thumb("locker-tab-thumb", thumb_top, RAIL_ROW));
     for kind in GeneralType::ALL {
         let count = v.mods.iter().filter(|m| m.general == Some(kind)).count();
         tabs = tabs.child(
@@ -1808,15 +1885,15 @@ fn general_page(s: &State, u: &Ui, v: &View) -> El {
         row()
             .key("locker-categories-head")
             .w_full()
-            .h(32.0)
+            .h(HEAD_H)
             .pl(10.0)
             .pr(4.0)
-            .mt(12.0)
+            .mt(HEAD_ABOVE)
             .gap(4.0)
             .center_y()
             .child(
-                text(tr("Categories").to_uppercase())
-                    .font(crate::ui::SECTION.tracking(0.8))
+                text(tr("Categories"))
+                    .font(crate::ui::SECTION)
                     .color(u.muted)
                     .role("heading")
                     .level(2),
@@ -1827,10 +1904,11 @@ fn general_page(s: &State, u: &Ui, v: &View) -> El {
                     .on_press(|st: &mut State| open_name_dialog(st, None, None)),
             )
             .child(
-                ghost("locker-manage-categories", &icons::SLIDERS_HORIZONTAL, "Manage")
-                    .disabled(none)
-                    .opacity(if none { 0.45 } else { 1.0 })
-                    .on_press(|st: &mut State| st.locker.dialog = Some(Dialog::Manage)),
+                u.off(
+                    ghost("locker-manage-categories", &icons::SLIDERS_HORIZONTAL, "Manage")
+                        .on_press(|st: &mut State| st.locker.dialog = Some(Dialog::Manage)),
+                    none,
+                ),
             ),
     );
     for category in &v.categories {
@@ -2148,7 +2226,7 @@ fn more_menu(s: &State, u: &Ui, slot: u16) -> El {
         if let Some(index) = skins.iter().position(|x| *x == slot) {
             let last = skins.len().saturating_sub(1);
             let (up, down, view) = (hero.display_name.clone(), hero.display_name.clone(), hero.display_name.clone());
-            let off = |e: El, off: bool| e.disabled(off).opacity(if off { 0.45 } else { 1.0 });
+            let off = |e: El, off: bool| u.off(e, off);
             menu = menu
                 .child(off(
                     u.menu_item("locker-more-up", &icons::ARROW_UP, tr("Move earlier"), false).on_press(move |st: &mut State| {
@@ -2280,12 +2358,13 @@ fn name_dialog(u: &Ui, dialog: &NameDialog) -> El {
                     .on_press(close_dialog),
             )
             .child(
-                u.action(if renaming { "Rename" } else { "Create" }, ActionKind::Primary)
-                    .key("locker-name-save")
-                    .disabled(!ready)
-                    .opacity(if ready { 1.0 } else { 0.45 })
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(submit_name),
+                u.off(
+                    u.action(if renaming { "Rename" } else { "Create" }, ActionKind::Primary)
+                        .key("locker-name-save")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(submit_name),
+                    !ready,
+                ),
             ),
     );
     shell(u, "locker-name-dialog", title.to_string(), body)
@@ -2339,19 +2418,7 @@ fn picker_dialog(s: &State, u: &Ui, id: &str) -> El {
                     );
                     crate::data::save_locker_categories(st, next);
                 })
-                .child(
-                    el().size(16.0, 16.0)
-                        .center()
-                        .radius(crate::ui::r(4.0))
-                        .fill(if filed { u.accent } else { Color::TRANSPARENT })
-                        .border(1.0, if filed { u.accent } else { u.hair_strong })
-                        .child(if filed {
-                            rune::icon(&icons::CHECK, 12.0).color(u.accent_ink)
-                        } else {
-                            el()
-                        })
-                        .a11y_hidden(),
-                )
+                .child(u.checkbox(filed).a11y_hidden())
                 .child(
                     col()
                         .grow(1.0)
@@ -2708,12 +2775,13 @@ fn recolor_dialog(u: &Ui, panel: &Panel) -> El {
                     .on_press(|st: &mut State| st.locker.panel = None),
             )
             .child(
-                u.action("Save brief", ActionKind::Primary)
-                    .key("recolor-save")
-                    .disabled(!ready)
-                    .opacity(if ready { 1.0 } else { 0.45 })
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(|st: &mut State| crate::data::write_recolor_brief(st)),
+                u.off(
+                    u.action("Save brief", ActionKind::Primary)
+                        .key("recolor-save")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(|st: &mut State| crate::data::write_recolor_brief(st)),
+                    !ready,
+                ),
             ),
     );
 

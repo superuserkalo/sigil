@@ -11,15 +11,6 @@
 
 /// (kind, file under `src/`, function) for each copy that predates the shared parts.
 const BEFORE: &[(&str, &str, &str)] = &[
-    // Run E.
-    ("busy", "screens/locker/card_art.rs", "dialog"),
-    ("busy", "screens/locker/game_sounds.rs", "play_button"),
-    ("busy", "screens/locker/game_sounds.rs", "swap_panel"),
-    ("checkbox", "screens/locker.rs", "picker_dialog"),
-    ("slider", "screens/locker/cards.rs", "el_slider"),
-    ("uppercase", "screens/locker.rs", "general_card"),
-    ("uppercase", "screens/locker.rs", "general_page"),
-    ("uppercase", "screens/locker.rs", "hero_page"),
     // Run F.
     ("busy", "screens/servers.rs", "join_dialog"),
     ("busy", "screens/servers_host/view.rs", "server_section"),

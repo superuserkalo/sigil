@@ -192,7 +192,6 @@ pub const DE: &[(&str, &str)] = &[
     ("Delete {}", "{} löschen"),
     ("Delete {}? Its files leave Sigil's store.", "{} löschen? Die Dateien verlassen Sigils Ablage."),
     ("{} is on. Pick Deadlock first, then delete it.", "{} ist an. Wähle zuerst Deadlock und lösche es dann."),
-    ("Pick a pack to use it. Sigil keeps a copy of Deadlock's own cursors and puts them back when you pick Deadlock. A game update can bring the stock files back; pick the pack again.", "Wähle ein Paket, um es zu nutzen. Sigil behält eine Kopie der eigenen Mauszeiger von Deadlock und legt sie zurück, wenn du Deadlock wählst. Ein Spielupdate kann die Originaldateien zurückbringen; wähle das Paket dann erneut."),
     ("Working on the cursor folder", "Mauszeiger-Ordner wird bearbeitet"),
     ("No cursor packs yet. Import one, or find some on GameBanana.", "Noch keine Mauszeiger-Pakete. Importiere eins oder finde welche auf GameBanana."),
     ("Find cursors", "Mauszeiger finden"),

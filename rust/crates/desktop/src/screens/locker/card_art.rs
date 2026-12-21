@@ -372,9 +372,9 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         )
         .child(
             text(if card.single.is_some() {
-                tr("Choose an image. It is cropped to the texture's shape from the centre and replaces the game's art.")
+                tr("Choose an image.")
             } else {
-                tr("Choose an image for each card the game shows. It is cropped to the card's shape from the centre. Cards you leave empty keep the game's art.")
+                tr("Choose an image per card.")
             })
                 .font(BODY)
                 .color(u.muted)
@@ -452,7 +452,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             .center_y()
             .child(
                 text(if chosen == 0 {
-                    tr("Sigil packs the cards into a new mod and opens the import review. It lands switched off.").to_string()
+                    tr("Builds a mod and opens the import review.").to_string()
                 } else {
                     fill(tr("{} of the cards will change. The mod lands switched off."), &[&chosen.to_string()])
                 })
@@ -469,16 +469,19 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                     .cursor(rune::Cursor::Pointer)
                     .on_press(close),
             )
-            .child(
+            .child(if busy {
+                u.busy_action(tr("Building..."), if chosen == 0 { ActionKind::Secondary } else { ActionKind::Primary })
+                    .key("locker-ingame-build")
+            } else {
                 u.icon_action(
-                    if busy { &icons::LOADER } else { &icons::PACKAGE },
-                    if busy { tr("Building...") } else { tr("Build mod") },
+                    &icons::PACKAGE,
+                    tr("Build mod"),
                     if chosen == 0 { ActionKind::Secondary } else { ActionKind::Primary },
                 )
                 .key("locker-ingame-build")
                 .cursor(rune::Cursor::Pointer)
-                .on_press(build),
-            ),
+                .on_press(build)
+            }),
     );
     Some(
         u.dialog_shell()

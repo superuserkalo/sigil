@@ -315,7 +315,7 @@ pub fn section(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
     c = c.child(
         u.search_shell(field)
             .w_full()
-            .help(tr("Replace takes an MP3. A 16-bit WAV works only for sounds the game stores uncompressed.")),
+            .help(tr("MP3, or 16-bit WAV for uncompressed sounds")),
     );
     if let Some(error) = &s.browse_view.audio.error {
         c = c.child(crate::notify::feedback::error_line(u, "game-sounds-error", error));
@@ -393,12 +393,13 @@ fn play_button(s: &State, u: &Ui, key: String, id: u64, label: &str) -> El {
     let audio = &s.browse_view.audio;
     let playing = audio.playing == Some(id);
     let loading = audio.loading == Some(id);
-    u.icon_button(
-        if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
-        &fill(if playing { tr("Stop {}") } else { tr("Play {}") }, &[label]),
-    )
-    .key(key)
-    .cursor(rune::Cursor::Pointer)
+    let label = fill(if playing { tr("Stop {}") } else { tr("Play {}") }, &[label]);
+    if loading && !playing {
+        return u.icon_button_busy(&label).key(key).cursor(rune::Cursor::Pointer);
+    }
+    u.icon_button(if playing { &icons::SQUARE_STOP } else { &icons::PLAY }, &label)
+        .key(key)
+        .cursor(rune::Cursor::Pointer)
 }
 
 fn sound_row(s: &State, u: &Ui, v: &View, row_data: &SoundRow) -> El {
@@ -671,15 +672,19 @@ fn swap_panel(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
                     } else {
                         tr("Build mod")
                     };
-                    u.icon_action(if busy || checking { &icons::LOADER } else { &icons::PACKAGE }, label, ActionKind::Primary)
-                        .key("locker-swap-build")
-                        .cursor(rune::Cursor::Pointer)
-                        .on_press(build)
+                    if busy || checking {
+                        u.busy_action(label, ActionKind::Primary).key("locker-swap-build")
+                    } else {
+                        u.icon_action(&icons::PACKAGE, label, ActionKind::Primary)
+                            .key("locker-swap-build")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(build)
+                    }
                 }),
         );
         if shared.is_some_and(|list| !list.is_empty()) {
             panel = panel.child(
-                text(tr("A sound marked above is shared: other heroes play the same clips, so the swap changes it for them too. Build anyway, or remove that swap."))
+                text(tr("Shared sound: changes other heroes too."))
                     .font(SMALL)
                     .color(u.amber)
                     .wrap(),
@@ -687,9 +692,9 @@ fn swap_panel(s: &State, u: &Ui, v: &View, hero: &HeroCard) -> El {
         }
         panel = panel.child(
             text(if a.swaps.len() > 1 {
-                tr("Each swap becomes its own mod, named after the sound. Sigil opens the import review; they land switched off.")
+                tr("Builds one mod per swap and opens the import review.")
             } else {
-                tr("Sigil packs your swap into a new mod and opens the import review. It lands switched off.")
+                tr("Builds a mod and opens the import review.")
             })
                 .font(SMALL)
                 .color(u.faint)

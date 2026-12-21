@@ -240,7 +240,7 @@ pub fn panel(s: &State, u: &Ui) -> Option<El> {
                 ),
         )
         .child(
-            text(tr("Pick an image for any cursor you want to change. Sigil guesses where it clicks from the art; move the dot if it guessed wrong. Cursors you leave alone stay Deadlock's own."))
+            text(tr("Pick an image. Move the dot to the click point."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),

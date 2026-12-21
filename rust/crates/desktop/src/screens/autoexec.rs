@@ -482,13 +482,13 @@ pub fn view(s: &State, u: &Ui) -> El {
     let empty = v.blocks.is_empty();
     let text_now = v.text();
     let copied = v.copied.as_deref() == Some(text_now.as_str()) && !empty;
-    let off = |e: El, off: bool| e.disabled(off).opacity(if off { 0.45 } else { 1.0 });
+    let off = |e: El, off: bool| u.off(e, off);
 
     // Every action is drawn in every state; one that does not apply is disabled. Save is
     // Secondary and always there, enabled once something changed.
     let actions = vec![
         off(
-            u.icon_button(if copied { &icons::CHECK } else { &icons::COPY }, tr(if copied { "Copied" } else { "Copy all" }))
+            u.icon_block(if copied { &icons::CHECK } else { &icons::COPY }, tr(if copied { "Copied" } else { "Copy all" }))
                 .key("autoexec-copy")
                 .cursor(rune::Cursor::Pointer)
                 .on_press_tx(|st: &mut State, tx: &mut Tx| {
@@ -502,7 +502,7 @@ pub fn view(s: &State, u: &Ui) -> El {
             !ready || empty,
         ),
         off(
-            u.icon_button(&icons::SQUARE_PEN, tr("Edit in editor"))
+            u.icon_block(&icons::SQUARE_PEN, tr("Edit in editor"))
                 .key("autoexec-edit-external")
                 .cursor(rune::Cursor::Pointer)
                 .on_press(open_in_editor),
@@ -510,9 +510,9 @@ pub fn view(s: &State, u: &Ui) -> El {
         ),
         // Open the file and Clear all live in this menu.
         off(
-            u.icon_button(&icons::ELLIPSIS, tr("More"))
+            u.icon_block(&icons::ELLIPSIS, tr("More"))
                 .key("autoexec-more")
-                .fill(if v.more_open { u.selected } else { rune::Color::TRANSPARENT })
+                .checked(v.more_open)
                 .cursor(rune::Cursor::Pointer)
                 .on_press(|st: &mut State| st.autoexec.more_open = !st.autoexec.more_open),
             !ready,
@@ -656,7 +656,7 @@ fn loading_rows(u: &Ui) -> El {
                 .h(COMMAND_H)
                 .center_y()
                 .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                .child(el().w(160.0).h(12.0).radius(crate::ui::r(2.0)).fill(u.hover)),
+                .child(u.skeleton(160.0, 12.0)),
         );
     }
     c
@@ -804,7 +804,7 @@ fn popover_layer(s: &State, u: &Ui) -> El {
                     st.autoexec.more_open = false;
                     reveal_autoexec(st)
                 }))
-                .child(if empty { clear.disabled(true).opacity(0.45) } else { clear }),
+                .child(u.off(clear, empty)),
         );
     } else if s.autoexec.category_open {
         let catalog = core::autoexec_presets();
@@ -1090,8 +1090,10 @@ fn block_row(u: &Ui, block: &Block, index: usize, count: usize, drag: Option<(us
     };
 
     let dragging = drag.map(|(from, _)| from) == Some(index);
+    // A line the player adds fades in; a deleted one is gone the same frame.
     let mut r = row()
         .key(key)
+        .transition(crate::motion::row_in())
         .w_full()
         .h(block.height())
         .gap(12.0)
@@ -1206,24 +1208,26 @@ fn block_actions(u: &Ui, id: u64, index: usize, count: usize) -> El {
                 }),
         )
         .child(
-            small_button(u, &icons::ARROW_UP, "Move up")
-                .opacity(if index == 0 { 0.4 } else { 1.0 })
-                .on_press(move |st: &mut State| {
+            u.off(
+                small_button(u, &icons::ARROW_UP, "Move up").on_press(move |st: &mut State| {
                     if let Some(at) = st.autoexec.index_of(id)
                         && at > 0
                     {
                         st.autoexec.move_block(at, at - 1);
                     }
                 }),
+                index == 0,
+            ),
         )
         .child(
-            small_button(u, &ARROW_DOWN, "Move down")
-                .opacity(if index + 1 >= count { 0.4 } else { 1.0 })
-                .on_press(move |st: &mut State| {
+            u.off(
+                small_button(u, &ARROW_DOWN, "Move down").on_press(move |st: &mut State| {
                     if let Some(at) = st.autoexec.index_of(id) {
                         st.autoexec.move_block(at, at + 1);
                     }
                 }),
+                index + 1 >= count,
+            ),
         )
         .child(
             small_button(u, &icons::TRASH_2, "Delete")
@@ -1232,7 +1236,8 @@ fn block_actions(u: &Ui, id: u64, index: usize, count: usize) -> El {
 }
 
 fn small_button(u: &Ui, glyph: &'static Icon, label: &str) -> El {
-    el().size(28.0, 28.0)
+    crate::motion::sinks(el())
+        .size(28.0, 28.0)
         .center()
         .radius(crate::ui::r(6.0))
         .hover(u.hover)
@@ -1459,7 +1464,7 @@ fn save_layer(s: &State, u: &Ui) -> El {
     let (title, body) = if conflict {
         (
             tr("autoexec.cfg changed"),
-            tr("Something else wrote to it after you opened it. Use the file as it is now, or save yours over it."),
+            tr("autoexec.cfg changed on disk."),
         )
     } else if v.exists {
         (
@@ -1563,10 +1568,10 @@ fn clear_layer(s: &State, u: &Ui) -> El {
                 .child(text(tr("Clear all commands?")).font(H1).color(u.ink))
                 .child(
                     text(if lines == 1 {
-                        tr("Removes the one line from the list. autoexec.cfg stays as it is until you save.").to_string()
+                        tr("Removes 1 line. Save to apply.").to_string()
                     } else {
                         fill(
-                            tr("Removes all {} lines from the list. autoexec.cfg stays as it is until you save."),
+                            tr("Removes {} lines. Save to apply."),
                             &[&lines.to_string()],
                         )
                     })
@@ -1610,7 +1615,7 @@ fn open_in_editor(st: &mut State) {
     let path = core::autoexec_path(&game_root);
     if !path.is_file() {
         st.autoexec.last = Some(
-            tr("There is no autoexec.cfg yet. Save a command first, then open it in your editor.")
+            tr("No autoexec.cfg yet. Save first.")
                 .to_string(),
         );
         return;
@@ -1713,7 +1718,7 @@ fn sync_line(outcome: &LaunchSync) -> (String, bool) {
             true,
         ),
         LaunchSync::SteamRunning => (
-            tr("Steam is running and would undo the change when it closes. Quit Steam, then try again.").to_string(),
+            tr("Quit Steam first.").to_string(),
             true,
         ),
         LaunchSync::Written { .. } => (
@@ -1808,11 +1813,14 @@ fn launch_section(s: &State, u: &Ui) -> El {
     });
     if launch.saved.managed && (differs || dirty) {
         head = head.child(
-            u.action(tr(if writing { "Writing" } else { "Write to Steam now" }), ActionKind::Ghost)
-                .key("autoexec-launch-write")
-                .disabled(writing)
-                .cursor(rune::Cursor::Pointer)
-                .on_press(write_launch_now),
+            if writing {
+                u.busy_action(tr("Writing"), ActionKind::Ghost).key("autoexec-launch-write")
+            } else {
+                u.action(tr("Write to Steam now"), ActionKind::Ghost)
+                    .key("autoexec-launch-write")
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(write_launch_now)
+            },
         );
     }
 
@@ -1839,30 +1847,24 @@ fn launch_section(s: &State, u: &Ui) -> El {
                 .on_edit(launch_field)
                 .on_submit(|st: &mut State, _| save_launch(st)),
         );
-    let save = u
-        .action(tr("Save"), if dirty { ActionKind::Primary } else { ActionKind::Secondary })
-        .key("autoexec-launch-save")
-        .disabled(!dirty)
-        .opacity(if dirty { 1.0 } else { 0.45 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(|st: &mut State| {
-            let launch = &st.autoexec.launch;
-            if launch.field.text.trim() != launch.saved.value {
-                save_launch(st);
-            }
-        });
+    let save = u.off(
+        u.action(tr("Save"), if dirty { ActionKind::Primary } else { ActionKind::Secondary })
+            .key("autoexec-launch-save")
+            .cursor(rune::Cursor::Pointer)
+            .on_press(|st: &mut State| {
+                let launch = &st.autoexec.launch;
+                if launch.field.text.trim() != launch.saved.value {
+                    save_launch(st);
+                }
+            }),
+        !dirty,
+    );
 
     let mut out = col()
         .key("autoexec-launch")
         .w_full()
         .gap(8.0)
         .child(head)
-        .child(
-            text(tr("Passed to Deadlock when Steam starts it. Sigil writes them into Steam right before it launches the game."))
-                .font(SMALL)
-                .color(u.muted)
-                .wrap(),
-        )
         .child(row().w_full().gap(8.0).center_y().child(field).child(save));
     // Flags and options the game no longer has, as typed.
     if let Some(flags) = crate::screens::autoexec_flags::launch_notice(u, &launch.field.text) {

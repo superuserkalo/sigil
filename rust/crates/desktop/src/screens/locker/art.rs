@@ -33,11 +33,23 @@ pub fn poll(st: &mut State) -> bool {
     false
 }
 
-/// The row's picture: 40 points square, or a quiet box until it decodes.
+/// The row's picture: 40 points square, or a quiet box until it decodes; the picture then
+/// fades in over the same box (`motion::image_in`).
 pub fn thumb(s: &State, u: &Ui, slot: u16) -> El {
     let base = el().size(40.0, 40.0).radius(crate::ui::r(6.0)).a11y_hidden();
-    match crate::screens::installed::preview_key_for_slot(s, slot).and_then(|key| s.thumbnails.get(&key)) {
-        Some(pixels) => base.pixels_fit(pixels, SurfaceFit::Fill),
+    let ready = crate::screens::installed::preview_key_for_slot(s, slot)
+        .and_then(|key| s.thumbnails.get(&key))
+        .filter(|pixels| crate::data::draws_now(pixels));
+    match ready {
+        Some(pixels) => base
+            .fill(u.well)
+            .child(
+                el().key(format!("locker-thumb-{slot}"))
+                    .size(40.0, 40.0)
+                    .radius(crate::ui::r(6.0))
+                    .pixels_fit(pixels, SurfaceFit::Fill)
+                    .transition(crate::motion::image_in()),
+            ),
         None => base
             .fill(u.well)
             .center()

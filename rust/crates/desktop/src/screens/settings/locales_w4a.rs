@@ -83,7 +83,7 @@ pub const DE: &[(&str, &str)] = &[
     ("{} (slot {}): its file is gone", "{} (Slot {}): Ihre Datei ist weg"),
     ("{}: {} chunk files are gone", "{}: {} Teildateien sind weg"),
     // Cursor reconcile banner (C7)
-    ("Steam put back {} of {}'s cursor files, so the game shows its own cursors there.", "Steam hat {} der Cursordateien von {} zurückgesetzt, daher zeigt das Spiel dort seine eigenen Cursor."),
+    ("Steam restored {} of {}'s cursor files. Pick the pack again.", "Steam hat {} der Cursordateien von {} zurückgesetzt. Wähle das Paket erneut."),
     ("{} was updated since you picked it.", "{} wurde aktualisiert, seit du es gewählt hast."),
     ("Apply again", "Erneut anwenden"),
     ("{} is on again. Deadlock uses it from the next start.", "{} ist wieder an. Deadlock nutzt es ab dem nächsten Start."),
@@ -91,8 +91,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Search GameBanana by name", "Auf GameBanana nach Namen suchen"),
     ("GameBanana has no mod by that name. Paste its link instead.", "GameBanana hat keine Mod mit diesem Namen. Füge stattdessen ihren Link ein."),
     // Several skins per hero and the shuffle pool (C14)
-    ("Several skins per hero", "Mehrere Skins pro Held"),
-    ("Equip adds a skin and keeps the others on, for skins that change different parts. Off: equip swaps.", "Ausrüsten fügt einen Skin hinzu und lässt die anderen an, für Skins, die verschiedene Teile ändern. Aus: Ausrüsten tauscht."),
+    ("Keep other skins on when equipping", "Andere Skins beim Ausrüsten anlassen"),
     ("{} in the shuffle pool", "{} im Zufallspool"),
     // Round 2: gameinfo fix, make writable, delete and reinstall, Ignore all
     ("Kept {} lines another tool or you had added.", "{} Zeilen behalten, die du oder ein anderes Programm hinzugefügt hattet."),

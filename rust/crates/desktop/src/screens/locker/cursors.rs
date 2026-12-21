@@ -462,17 +462,11 @@ pub fn pane(s: &State, u: &Ui) -> El {
     let mut body = col()
         .w_full()
         .gap(12.0)
-        .child(head)
-        .child(
-            text(tr("Pick a pack to use it. Sigil keeps a copy of Deadlock's own cursors and puts them back when you pick Deadlock. A game update can bring the stock files back; pick the pack again."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap(),
-        );
+        .child(head);
     // A reserved 16 point line, so starting and finishing work never moves the grid.
     body = body.child(
         el().w_full().h(16.0).child(if busy {
-            text(tr("Working on the cursor folder")).font(SMALL).color(u.muted)
+            row().gap(8.0).center_y().child(u.busy()).child(text(tr("Working on the cursor folder")).font(SMALL).color(u.muted))
         } else {
             el()
         }),
@@ -592,7 +586,7 @@ fn reapply_banner(s: &State, u: &Ui) -> Option<El> {
     let r = s.locker.cursors.reapply.as_ref()?;
     let line = if !r.restored_by_steam.is_empty() {
         fill(
-            tr("Steam put back {} of {}'s cursor files, so the game shows its own cursors there."),
+            tr("Steam restored {} of {}'s cursor files. Pick the pack again."),
             &[&r.restored_by_steam.len().to_string(), &r.pack_name],
         )
     } else {

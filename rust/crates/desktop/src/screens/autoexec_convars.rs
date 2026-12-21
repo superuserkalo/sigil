@@ -322,23 +322,9 @@ fn store(st: &State) -> Result<(), String> {
 
 // --- view --------------------------------------------------------------------------------------
 
+/// A wrapping filter chip, not a segmented selector: the shared one, one of N.
 fn pill(u: &Ui, key: String, label: &str, on: bool) -> El {
-    row()
-        .key(key)
-        .h(26.0)
-        .px(9.0)
-        .center_y()
-        .radius(crate::ui::r(6.0))
-        // A wrapping filter chip, not a segmented selector: the pick is its own fill.
-        .fill(if on { u.selected } else { rune::Color::TRANSPARENT })
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("radio")
-        .checked(on)
-        .label(label.to_string())
-        .cursor(rune::Cursor::Pointer)
-        .child(text(label.to_string()).font(SMALL).color(if on { u.ink } else { u.muted }).a11y_hidden())
+    u.filter_chip(label, on).key(key).role("radio")
 }
 
 fn field(u: &Ui, edit: &TextEdit, key: &str, label: &str, width: f32) -> El {
@@ -352,8 +338,9 @@ fn field(u: &Ui, edit: &TextEdit, key: &str, label: &str, width: f32) -> El {
         .caret(u.accent, u.accent.alpha(0.20))
 }
 
+/// A text field's shell: the shared slot (`Ui::field`'s shape).
 fn field_frame(u: &Ui) -> El {
-    row().h(32.0).px(10.0).center_y().radius(crate::ui::r(8.0)).fill(u.well).border(1.0, u.hair)
+    u.as_slot(row().h(32.0).px(10.0).center_y())
 }
 
 fn presets(s: &State, u: &Ui) -> El {
@@ -363,7 +350,7 @@ fn presets(s: &State, u: &Ui) -> El {
     for preset in builtin.iter().chain(c.saved.iter()) {
         let saved = c.saved.iter().any(|seen| seen.name == preset.name);
         let open = preset.clone();
-        let mut chip = row()
+        let mut chip = crate::motion::sinks(row())
             .key(format!("convars-preset-{}", preset.name))
             .h(32.0)
             .pl(12.0)
@@ -573,19 +560,20 @@ fn empty_state(s: &State, u: &Ui) -> El {
         .border(1.0, u.hair)
         .child(text(title).font(BODY_MED).color(u.ink).wrap())
         .child(
-            text(tr("It comes from the public game tracking repository on GitHub. Sigil downloads it once, when you first open this tab, then keeps it."))
+            text(tr("Downloads the convar list from GitHub once."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
         )
         .child(
-            row().child(
+            row().child(if running {
+                u.busy_action(label, ActionKind::Primary).key("convars-download")
+            } else {
                 u.action(label, ActionKind::Primary)
                     .key("convars-download")
-                    .disabled(running)
                     .cursor(rune::Cursor::Pointer)
-                    .on_press(start_download),
-            ),
+                    .on_press(start_download)
+            }),
         );
     if let Some(error) = &c.download_error {
         card = card.child(feedback::error_line(u, "convars-download-error", error));
@@ -764,7 +752,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                     .child(text(tr(&preset.name).to_string()).font(H1).color(u.ink))
                     .children((!preset.description.is_empty()).then(|| text(tr(&preset.description).to_string()).font(BODY).color(u.muted).wrap()))
                     .child(
-                        text(fill(tr("Adds {} lines and changes {}. Nothing is written until you save."), &[&adds.to_string(), &edits.to_string()]))
+                        text(fill(tr("Adds {} lines, changes {}. Save to apply."), &[&adds.to_string(), &edits.to_string()]))
                             .font(SMALL)
                             .color(u.faint),
                     ),
@@ -778,11 +766,13 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                     .child(spacer())
                     .child(u.action(tr("Cancel"), ActionKind::Ghost).cursor(rune::Cursor::Pointer).on_press(close))
                     .child(
-                        u.action(tr("Add to the list"), ActionKind::Primary)
-                            .key("convars-preset-apply")
-                            .disabled(adds + edits == 0)
-                            .cursor(rune::Cursor::Pointer)
-                            .on_press(apply_preset),
+                        u.off(
+                            u.action(tr("Add to the list"), ActionKind::Primary)
+                                .key("convars-preset-apply")
+                                .cursor(rune::Cursor::Pointer)
+                                .on_press(apply_preset),
+                            adds + edits == 0,
+                        ),
                     ),
             ),
     )
