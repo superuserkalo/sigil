@@ -10,6 +10,21 @@
 //! Measured in Rune (`motion_tests`): a spring on an element eases that element's own place in
 //! its parent, so `.motion(fast())` on a row in a list would slide it when a row above it
 //! grows. `colors` adds `instant_changes`, which lands the box and keeps the colour spring.
+//!
+//! The feel tokens every page shares (`.scratch/design/app-feel/spec.md` 4.1):
+//! - `sinks` (0.97) on a block up to 200 points wide, `sinks_card` (0.985) on a wider card or
+//!   tile: the press. Full width rows never sink. `Ui::off` turns it off with the dimmed look.
+//! - `slide` (160 ms, a small overshoot): a block in its slot (switch knob, segmented and select
+//!   thumbs, checkbox tick).
+//! - `lift` for dialogs and sheets, `pop(above)` for button menus, `context_pop` for right click
+//!   menus (whole at once, out on `exit_fast`).
+//! - `page_enter` on every keyed tab and subpage body; `drill(dir)` on a page that opens over its
+//!   parent with a Back link (its key holds `-page-`), forward from the right, Back from the left.
+//! - `row_in` for a row the player adds; a removed row is gone the same frame.
+//! - `rolls` for counts (`Ui::count`), `busy(delay)` for the busy mark (`Ui::busy`, mounted only
+//!   while work runs), `tick_in`, `image_in` for late pictures.
+//! - A change a key caused is instant (`tx.instant()`), except a slider's key step and a
+//!   segmented arrow pick. A commit the player did not cause animates nothing.
 
 use std::cell::Cell;
 

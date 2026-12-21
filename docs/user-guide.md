@@ -66,10 +66,19 @@ uses the graphics card while it is open. The switch takes effect after restartin
 row offers Restart. Sigil also draws with the processor by itself when Windows reports no graphics
 card it can use.
 
-Motion is short and only follows what you do: a new page fades in, menus and dialogs rise into
-place, selections slide, and shelves page with a short slide. Nothing moves at rest or while work
-runs, and nothing in the page moves out of the way. Settings > Appearance > Reduce motion (off by
+Motion is short and only follows what you do: a new page or tab fades in, a page that opens over
+another (a config, a hero, a creator, a match) slides in from the right and Back slides it out to
+the left, menus and dialogs grow from where they open, selections slide, buttons and cards sink a
+little while pressed, and shelves page with a short slide. Work that runs shows three pulsing
+blocks; lists that load show still placeholder rows of the size the rows will have. Nothing moves
+at rest, and nothing in the page moves out of the way. A disabled button is dimmed and does not
+react. Changes made with the keyboard land at once. Settings > Appearance > Reduce motion (off by
 default) makes all of it change at once; the system's reduce motion setting does the same.
+
+Banners (an update, `gameinfo.gi` reset by a game update, mods that could not be put back) appear
+when you open a page, never under the pointer while you work. One that comes due meanwhile waits as
+a mark in the status bar ("Mods are off", "Mods set aside" or the update); press it to see the
+banner.
 
 ## Browse
 
@@ -130,6 +139,9 @@ profile. Custom mod sources can be added in Settings > Mods > Sources.
 ## Installed
 
 Installed is the list of every mod in your addons folder. Switch a mod on or off from its card.
+A mod you switch stays where it is, in its group, until you change the view (filter, sort, search,
+layout) or leave the page, so the card under the pointer never jumps; the section counts update at
+once.
 Search by name, author or slot. Filter by on or off, by source, hero, category or tag. Sort by load
 order, name, hero, install date or size. Cards, small cards and a list view are available, and the
 list can be grouped into sections per mod list.

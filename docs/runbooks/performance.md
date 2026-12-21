@@ -422,6 +422,19 @@ The three heavier glide frames in a debug build are the page's text drawn at new
 offsets; the optimized build showed no glide frame over 6.8 ms of CPU. Judge the glide in a
 release build.
 
+The 2026-12-21 feel pass (0.2.0) added, all on `motion.rs` tokens: a press sink on blocks and
+cards (`sinks`, `sinks_card`, a paint-only scale, no commit), the `slide` overshoot on thumbs and
+knobs, menus growing from their anchor (`pop`), a 12 point drill for pages with a Back link
+(`drill`), `row_in` for added rows, rolling counts (`Ui::count`) and the busy mark (`Ui::busy`, three
+pulsing blocks, mounted only while work runs). Shared parts live in `ui/parts.rs`;
+`ui/parts_tests.rs` fails when a screen builds its own slider, checkbox, progress bar, loader
+glyph, chip or uppercase head. The guards that hold the cost: `core_scenes_come_to_rest` (no frames
+at rest), `motion_moves_nothing_in_flow` and `selection_thumbs_glide_and_nothing_in_flow_moves`
+(only keyed overlays, thumbs and `-page-` bodies move), `reduced_motion_is_instant`,
+`motion_settles_fast` and `one_toggle_at_300_mods_is_one_commit` (one toggle at 300 mods: one
+commit, median 66 ms in a debug build). Installed keeps a switched mod in its group until the view
+changes (`screens/installed/hold.rs`), so a toggle moves no card.
+
 ### First content
 
 Browse's first cards come from one GameBanana read on a worker (or the saved catalog, or the

@@ -1,7 +1,7 @@
 # Docs
 
 Status: active index.
-Updated: 2026-11-25
+Updated: 2026-12-21
 
 This tree is tracked. A fresh clone should be enough for an agent or a contributor to understand the
 product, the domain and the boundaries without reading the whole codebase. Sigil 0.1.42 is the
@@ -27,7 +27,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 
 | Doc | Status | Meaning |
 | --- | --- | --- |
-| `user-guide.md` | active | Player guide for 0.1.42: install, Browse, Installed, profiles, Locker, viewers, crosshair, settings pages, servers, launch, updates, privacy and feedback. |
+| `user-guide.md` | active | Player guide for 0.1.42, with the 0.2.0 feel pass (motion, banners waiting for the next page, Installed keeping a switched mod in place): install, Browse, Installed, profiles, Locker, viewers, crosshair, settings pages, servers, launch, updates, privacy and feedback. |
 | `privacy.md` | active | Every host Sigil contacts, what each receives, and the switches. |
 | `gdpr-notes.md` | active | Open GDPR items for "Help build Sigil"; notes, not legal advice. |
 | `provenance.md` | active | Original code, dependencies, references and asset rules. |
@@ -53,7 +53,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `runbooks/packaging.md` | active | One executable, the Windows zip and installer, macOS and Linux packages, the verification checklist. |
 | `runbooks/releasing.md` | active | Signing key, manifest, the release steps with the installer and stable-name assets, the self-updater. |
 | `runbooks/complock.md` | active | CompLock in Performance: how deadlockconfig.com serves it, the code, tests, open items. |
-| `runbooks/performance.md` | active | Startup, frame time, size and memory: method, measured results, remaining work. |
+| `runbooks/performance.md` | active | Startup, frame time, size and memory: method, measured results, remaining work. The 2026-12-21 feel pass (press sink, drill, busy mark, shared parts) adds no frames at rest; its guards are listed under Animations. |
 | `runbooks/patch-diffs.md` | active | Deadlock patch diffs on sigilmods.app/patches: which builds get a page, rows and layers, the patch JSON schema, the notes check, hero pages, the undocumented changes page, search engines and IndexNow, the publishing workflow, backfill, and the console command index it also refreshes. |
 | `runbooks/config-builder-pack.md` | active | The config builder (seven steps since 2026-12-21, from the approved v3 design): CompLock and community configs as a pack, sliders that write exact values, measured and estimated FPS gains, files and zip, share links old and new, /server-hosting. Not deployed yet. |
 | `runbooks/config-builder-captures.md` | active | The owner's in-game screenshots for the builder's capture slots: the shot list and where the files go. None captured yet. |
