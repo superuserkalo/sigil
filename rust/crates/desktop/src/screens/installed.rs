@@ -37,6 +37,9 @@ pub mod tools;
 pub mod update_match;
 pub mod waiting;
 pub mod wave_scenes;
+pub mod hold;
+#[cfg(test)]
+mod hold_tests;
 
 use crate::ui::Inset;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -177,6 +180,8 @@ pub struct View {
     pub order: Option<order::OrderDialog>,
     /// `last_undo` was just set: the next poll turns the status line into a toast with Undo.
     pub undo_fresh: bool,
+    /// Switched mods that keep their place until the page shows something else (`hold`).
+    pub held: hold::Held,
 }
 
 /// Sigil's trash of deleted mods.
@@ -485,6 +490,7 @@ fn shown_addons(s: &State) -> Vec<&AddonRow> {
 fn shown_addons_in<'a>(s: &'a State, idx: &index::Index) -> Vec<&'a AddonRow> {
     let query = s.installed_query.text.trim().to_lowercase();
     let v = &s.installed;
+    let held = hold::active(s);
     let mut shown: Vec<&AddonRow> = s
         .addons
         .addons
@@ -494,8 +500,8 @@ fn shown_addons_in<'a>(s: &'a State, idx: &index::Index) -> Vec<&'a AddonRow> {
         .filter(|addon| notes::matches_in(s, idx, addon))
         .filter(|addon| match v.show {
             Show::All => true,
-            Show::Enabled => addon.enabled,
-            Show::Disabled => !addon.enabled,
+            Show::Enabled => hold::group_of(held, addon),
+            Show::Disabled => !hold::group_of(held, addon),
         })
         .collect();
     match v.sort {
@@ -519,7 +525,7 @@ fn shown_addons_in<'a>(s: &'a State, idx: &index::Index) -> Vec<&'a AddonRow> {
     shown.sort_by_key(|addon| {
         let extra = idx.extra_ref(s, addon).filter(|_| lift);
         let (pinned, favorite) = extra.map_or((false, false), |e| (e.pinned, e.favorite));
-        let group = if addon.enabled {
+        let group = if hold::group_of(held, addon) {
             0
         } else if pinned {
             1
@@ -547,8 +553,11 @@ pub fn view(s: &State, u: &Ui) -> El {
     let idx = std::rc::Rc::new(index::Index::new(s));
     let shown = shown_addons_in(s, &idx);
     let cards = layout::groups_in(s, &idx, &shown);
-    let enabled: Vec<&layout::Group> = cards.iter().filter(|card| card.enabled()).collect();
-    let disabled: Vec<&layout::Group> = cards.iter().filter(|card| !card.enabled()).collect();
+    // A switched mod keeps its group until the page shows something else (`hold`).
+    let held = hold::active(s);
+    let in_enabled = |card: &layout::Group| card.addons.iter().any(|a| hold::group_of(held, a));
+    let enabled: Vec<&layout::Group> = cards.iter().filter(|card| in_enabled(card)).collect();
+    let disabled: Vec<&layout::Group> = cards.iter().filter(|card| !in_enabled(card)).collect();
     let has_mods = s.game_detected && s.addons.scanned && !s.addons.addons.is_empty();
 
     let body = if !s.game_detected {
@@ -599,12 +608,14 @@ pub fn view(s: &State, u: &Ui) -> El {
             cards_block(s, u, &idx, &refs, format!("installed-rows-{first:02}"))
         })
     } else {
+        // The heads count where the switches are now, held cards or not.
+        let live_on = shown.iter().filter(|a| a.enabled).count();
         let mut list = col().w_full().gap(24.0);
         if !enabled.is_empty() {
-            list = list.child(section(s, u, &idx, Section::Enabled, &enabled));
+            list = list.child(section(s, u, &idx, Section::Enabled, &enabled, live_on));
         }
         if !disabled.is_empty() {
-            list = list.child(section(s, u, &idx, Section::Disabled, &disabled));
+            list = list.child(section(s, u, &idx, Section::Disabled, &disabled, shown.len() - live_on));
         }
         list
     };
@@ -730,7 +741,8 @@ fn scope(s: &State, u: &Ui) -> El {
             Show::Enabled => (tr("Enabled"), on),
             Show::Disabled => (tr("Disabled"), off),
         };
-        return row()
+        return u
+            .as_block(crate::motion::sinks(row()))
             .key("installed-show")
             .w(120.0)
             .h(32.0)
@@ -738,9 +750,6 @@ fn scope(s: &State, u: &Ui) -> El {
             .pr(8.0)
             .gap(6.0)
             .center_y()
-            .radius(crate::ui::r(8.0))
-            .fill(u.over.alpha(0.035))
-            .border(1.0, u.hair_strong)
             .hover(u.hover)
             .press(u.press_fill())
             .focusable(true)
@@ -788,15 +797,13 @@ fn filter_count(s: &State) -> usize {
 fn filters_button(s: &State, u: &Ui) -> El {
     let count = filter_count(s);
     let full = crate::ui::fit() == crate::ui::Fit::Full;
-    let mut b = row()
+    let mut b = u
+        .as_block(crate::motion::sinks(row()))
         .key("installed-filters-button")
         .w(if full { 104.0 } else { 48.0 })
         .h(32.0)
         .gap(6.0)
         .center()
-        .radius(crate::ui::r(8.0))
-        .fill(if count > 0 { u.selected } else { u.over.alpha(0.035) })
-        .border(1.0, u.hair_strong)
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -809,13 +816,12 @@ fn filters_button(s: &State, u: &Ui) -> El {
     if full {
         b = b.child(text(tr("Filters")).font(BODY_MED).color(u.ink).a11y_hidden());
     }
-    b.child(
-        text(if count > 0 { count.to_string() } else { String::new() })
-            .font(SMALL_NUM)
-            .color(u.accent)
-            .w(12.0)
-            .a11y_hidden(),
-    )
+    // The count rolls when a filter press changes it (`Ui::count`), in a fixed slot.
+    b.child(if count > 0 {
+        u.count("installed-filter-count", count, SMALL_NUM, u.accent, 12.0).a11y_hidden()
+    } else {
+        el().w(12.0)
+    })
 }
 
 /// Sort: a fixed 136 dropdown at Full width, an icon button narrower.
@@ -823,13 +829,12 @@ fn sort_button(s: &State, u: &Ui) -> El {
     let label = tr(s.installed.sort.label());
     if crate::ui::fit() != crate::ui::Fit::Full {
         return u
-            .icon_button(&order::ARROW_UP_DOWN, &fill(tr("Sort: {}"), &[label]))
+            .icon_block(&order::ARROW_UP_DOWN, &fill(tr("Sort: {}"), &[label]))
             .key("installed-sort")
-            .border(1.0, u.hair_strong)
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| open_menu(st, Menu::Sort));
     }
-    row()
+    u.as_block(crate::motion::sinks(row()))
         .key("installed-sort")
         .w(136.0)
         .h(32.0)
@@ -837,9 +842,6 @@ fn sort_button(s: &State, u: &Ui) -> El {
         .pr(10.0)
         .gap(6.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.over.alpha(0.035))
-        .border(1.0, u.hair_strong)
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -860,14 +862,13 @@ fn toolbar_line(s: &State, u: &Ui, has_mods: bool) -> El {
         return u.page_toolbar(u.page_title(tr("Installed")).pr(8.0), Vec::new(), None, Vec::new());
     }
     let ready = has_mods;
-    let dim = |e: El| if ready { e } else { e.disabled(true).opacity(0.45) };
+    let dim = |e: El| u.off(e, !ready);
     let view_glyph = if s.installed.layout == layout::Layout::List { &icons::LIST } else { &icons::LAYOUT_GRID };
     let mut actions = vec![
         dim(sort_button(s, u)),
         dim(
-            u.icon_button(view_glyph, tr("View"))
+            u.icon_block(view_glyph, tr("View"))
                 .key("installed-view")
-                .border(1.0, u.hair_strong)
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     if ready {
@@ -875,16 +876,14 @@ fn toolbar_line(s: &State, u: &Ui, has_mods: bool) -> El {
                     }
                 }),
         ),
-        u.icon_button(&icons::DOWNLOAD, tr("Import mods"))
+        u.icon_block(&icons::DOWNLOAD, tr("Import mods"))
             .key("installed-import")
-            .border(1.0, u.hair_strong)
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| open_menu(st, Menu::Import)),
     ];
     actions.push(
-        u.icon_button(&icons::ELLIPSIS, tr("More"))
+        u.icon_block(&icons::ELLIPSIS, tr("More"))
             .key("installed-bulk")
-            .border(1.0, u.hair_strong)
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| open_menu(st, Menu::More)),
     );
@@ -897,9 +896,10 @@ fn toolbar_line(s: &State, u: &Ui, has_mods: bool) -> El {
     )
 }
 
-/// A removable filter chip for the status row: the value, then a 12 point x.
-fn filter_chip(u: &Ui, key: &str, label: String, clear: fn(&mut State)) -> El {
-    row()
+/// A removable filter for the status row (C11 on, as Browse's): a block with the value in
+/// `ink`, then a 12 point x. It sinks while pressed.
+fn removable(u: &Ui, key: &str, label: String, clear: fn(&mut State)) -> El {
+    u.as_block(crate::motion::sinks(row()))
         .key(key.to_string())
         .h(24.0)
         .max_w(160.0)
@@ -907,8 +907,6 @@ fn filter_chip(u: &Ui, key: &str, label: String, clear: fn(&mut State)) -> El {
         .pr(6.0)
         .gap(4.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.over.alpha(0.06))
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -916,7 +914,7 @@ fn filter_chip(u: &Ui, key: &str, label: String, clear: fn(&mut State)) -> El {
         .label(fill(tr("Remove the filter {}"), &[&label]))
         .cursor(rune::Cursor::Pointer)
         .on_press(clear)
-        .child(text(label.clone()).font(LABEL).color(u.prose).truncate().min_w(0.0).shrink().help_when_truncated(label).a11y_hidden())
+        .child(text(label.clone()).font(LABEL).color(u.ink).truncate().min_w(0.0).shrink().help_when_truncated(label).a11y_hidden())
         .child(icon(&icons::X, 12.0).color(u.muted).a11y_hidden())
 }
 
@@ -937,7 +935,7 @@ fn status_row(s: &State, u: &Ui, idx: &index::Index, shown: usize) -> El {
     if overlaps > 0 {
         let label = if overlaps == 1 { tr("1 overlap").to_string() } else { fill(tr("{} overlaps"), &[&overlaps.to_string()]) };
         left.push(
-            u.state_chip(&icons::TRIANGLE_ALERT, &label, crate::ui::Tone::Warn)
+            crate::motion::sinks(u.state_chip(&icons::TRIANGLE_ALERT, &label, crate::ui::Tone::Warn))
                 .key("installed-overlaps")
                 .hover(u.hover)
                 .press(u.press_fill())
@@ -954,7 +952,7 @@ fn status_row(s: &State, u: &Ui, idx: &index::Index, shown: usize) -> El {
         // The page is not the load order now, so drag is off: say so where the eye goes after
         // a grip that does not drag, with the way back in the same press.
         left.push(
-            u.state_chip(&order::ARROW_UP_DOWN, tr("Not in load order"), crate::ui::Tone::Quiet)
+            crate::motion::sinks(u.state_chip(&order::ARROW_UP_DOWN, tr("Not in load order"), crate::ui::Tone::Quiet))
                 .key("installed-sort-chip")
                 .hover(u.hover)
                 .press(u.press_fill())
@@ -969,26 +967,26 @@ fn status_row(s: &State, u: &Ui, idx: &index::Index, shown: usize) -> El {
     let n = &s.installed.notes;
     let mut chips: Vec<El> = Vec::new();
     if s.installed.source != Source::Any {
-        chips.push(filter_chip(u, "installed-chip-source", tr(s.installed.source.label()).to_string(), |st| st.installed.source = Source::Any));
+        chips.push(removable(u, "installed-chip-source", tr(s.installed.source.label()).to_string(), |st| st.installed.source = Source::Any));
     }
     if let Some(hero) = &n.hero {
-        chips.push(filter_chip(u, "installed-chip-hero", hero.clone(), |st| st.installed.notes.hero = None));
+        chips.push(removable(u, "installed-chip-hero", hero.clone(), |st| st.installed.notes.hero = None));
     }
     if let Some(category) = &n.category {
-        chips.push(filter_chip(u, "installed-chip-category", category.clone(), |st| st.installed.notes.category = None));
+        chips.push(removable(u, "installed-chip-category", category.clone(), |st| st.installed.notes.category = None));
     }
     if let Some(tags) = notes::tag_summary(n) {
-        chips.push(filter_chip(u, "installed-chip-tag", tags, |st| {
+        chips.push(removable(u, "installed-chip-tag", tags, |st| {
             st.installed.notes.tags_in.clear();
             st.installed.notes.tags_out.clear();
         }));
     }
     if let Some(list) = n.list.as_ref().and_then(|id| n.extras.list(id)) {
-        chips.push(filter_chip(u, "installed-chip-list", list.name.clone(), |st| st.installed.notes.list = None));
+        chips.push(removable(u, "installed-chip-list", list.name.clone(), |st| st.installed.notes.list = None));
     }
     let query = s.installed_query.text.trim();
     if !query.is_empty() {
-        chips.push(filter_chip(u, "installed-chip-search", format!("\u{201c}{query}\u{201d}"), |st| st.installed_query = TextEdit::new("")));
+        chips.push(removable(u, "installed-chip-search", format!("\u{201c}{query}\u{201d}"), |st| st.installed_query = TextEdit::new("")));
     }
     let filtering = !chips.is_empty() || s.installed.show != Show::All;
     let room = if crate::ui::fit() == crate::ui::Fit::Full { 3 } else { 1 };
@@ -998,7 +996,7 @@ fn status_row(s: &State, u: &Ui, idx: &index::Index, shown: usize) -> El {
     }
     if total > room {
         left.push(
-            u.state_chip(&icons::SLIDERS_HORIZONTAL, &format!("+{}", total - room), crate::ui::Tone::Quiet)
+            crate::motion::sinks(u.state_chip(&icons::SLIDERS_HORIZONTAL, &format!("+{}", total - room), crate::ui::Tone::Quiet))
                 .key("installed-chip-rest")
                 .hover(u.hover)
                 .press(u.press_fill())
@@ -1046,25 +1044,19 @@ fn updates_chip(s: &State, u: &Ui, idx: &index::Index) -> Option<El> {
             fill(tr("Updating, {} more"), &[&left.to_string()])
         };
         return Some(
-            u.state_chip(&icons::LOADER, &label, crate::ui::Tone::Accent)
+            u.state_chip_busy(&label)
                 .key("installed-update-all")
                 .min_w(136.0)
                 .pr(2.0)
                 .child(spacer())
                 .child(
-                    el().key("installed-update-cancel")
+                    u.icon_button(&icons::X, if left == 0 { tr("Cancel") } else { tr("Cancel all") })
+                        .key("installed-update-cancel")
                         .size(20.0, 20.0)
-                        .center()
-                        .radius(crate::ui::r(4.0))
-                        .hover(u.hover)
-                        .press(u.press_fill())
                         .focusable(!update_cancelling(s))
-                        .role("button")
-                        .label(if left == 0 { tr("Cancel") } else { tr("Cancel all") })
                         .help(if left == 0 { tr("Cancel") } else { tr("Cancel all") })
                         .cursor(rune::Cursor::Pointer)
-                        .on_press(cancel_updates)
-                        .child(icon(&icons::X, 12.0).color(u.muted).a11y_hidden()),
+                        .on_press(cancel_updates),
                 ),
         );
     }
@@ -1074,7 +1066,7 @@ fn updates_chip(s: &State, u: &Ui, idx: &index::Index) -> Option<El> {
     }
     let label = if slots.len() == 1 { tr("1 update").to_string() } else { fill(tr("{} updates"), &[&slots.len().to_string()]) };
     Some(
-        u.state_chip(&icons::ARROW_UP, &label, crate::ui::Tone::Accent)
+        crate::motion::sinks(u.state_chip(&icons::ARROW_UP, &label, crate::ui::Tone::Accent))
             .key("installed-update-all")
             .min_w(136.0)
             .hover(u.hover)
@@ -1088,18 +1080,16 @@ fn updates_chip(s: &State, u: &Ui, idx: &index::Index) -> Option<El> {
 
 /// A 32 point secondary button with an optional leading icon and a trailing chevron.
 fn dropdown_button(u: &Ui, key: &str, label: &str, glyph: Option<&'static rune::Icon>) -> El {
-    let mut b = row()
+    let mut b = u
+        .as_block(crate::motion::sinks(row()))
         .key(key)
         .h(32.0)
         .pl(if glyph.is_some() { 10.0 } else { 12.0 })
         .pr(10.0)
         .gap(6.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(Color::WHITE.alpha(0.035))
-        .border(1.0, u.hair_strong)
         .hover(u.hover)
-        .press(Color::WHITE.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(label)
@@ -1107,8 +1097,8 @@ fn dropdown_button(u: &Ui, key: &str, label: &str, glyph: Option<&'static rune::
     if let Some(glyph) = glyph {
         b = b.child(icon(glyph, 16.0).color(u.ink).a11y_hidden());
     }
-    b.child(text(label.to_string()).font(BODY).color(u.prose).a11y_hidden())
-        .child(icon(&icons::CHEVRON_DOWN, 14.0).color(u.faint).a11y_hidden())
+    b.child(text(label.to_string()).font(BODY).color(u.ink).a11y_hidden())
+        .child(icon(&icons::CHEVRON_DOWN, 14.0).color(u.muted).a11y_hidden())
 }
 
 /// The mods a bulk switch changes: the selection when there is one, else every shown mod,
@@ -1162,6 +1152,8 @@ fn apply_bulk(st: &mut State, enable: bool) {
         .into_iter()
         .map(|addon| (addon.slot, display_name(st, addon)))
         .collect();
+    let slots: Vec<u16> = targets.iter().map(|(slot, _)| *slot).collect();
+    hold::hold(st, &slots);
     switch_slots(st, targets, enable);
     st.installed.selected.clear();
 }
@@ -1271,7 +1263,7 @@ enum Section {
 }
 
 /// One section: the head with its count, then the cards or rows.
-fn section(s: &State, u: &Ui, idx: &std::rc::Rc<index::Index>, which: Section, cards: &[&layout::Group]) -> El {
+fn section(s: &State, u: &Ui, idx: &std::rc::Rc<index::Index>, which: Section, cards: &[&layout::Group], count: usize) -> El {
     let collapsed = match which {
         Section::Enabled => s.installed.collapsed_enabled,
         Section::Disabled => s.installed.collapsed_disabled,
@@ -1280,7 +1272,6 @@ fn section(s: &State, u: &Ui, idx: &std::rc::Rc<index::Index>, which: Section, c
         Section::Enabled => "Enabled",
         Section::Disabled => "Disabled",
     };
-    let count: usize = cards.iter().map(|card| card.addons.len()).sum();
     let head = row()
         .key(format!("group-{}", label.to_lowercase()))
         .h(24.0)
@@ -1462,7 +1453,7 @@ pub(crate) fn open_page(st: &mut State, slot: u16) {
 /// A mod's picture as a button that opens its details (`open_page`): hover, press, the hand
 /// cursor, a name for screen readers and Enter or Space when focused.
 pub(crate) fn page_button(u: &Ui, e: El, slot: u16, name: &str) -> El {
-    u.pressable(e)
+    u.pressable_card(e)
         .focusable(true)
         .role("button")
         .label(fill(tr("Open {}"), &[name]))
@@ -1566,10 +1557,20 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
         .h_full()
         .corners([inner, inner, 0.0, 0.0])
         .a11y_hidden();
-    let image = match pixels {
+    // A picture still decoding keeps the placeholder's box (C10), then fades in over it.
+    let ready = pixels.filter(|p| {
+        let ready = p.is_ready();
+        if !ready {
+            p.prefetch();
+        }
+        ready
+    });
+    let image = match ready {
         Some(pixels) => base
             .key(format!("installed-thumb-{slot:02}"))
-            .pixels_fit(pixels, SurfaceFit::Fill),
+            .pixels_fit(pixels, SurfaceFit::Fill)
+            .transition(crate::motion::image_in()),
+        None if pixels.is_some() => base.key(format!("installed-thumb-wait-{slot:02}")).fill(Color::WHITE.alpha(0.03)),
         None => base
             .key(format!("installed-thumb-none-{slot:02}"))
             .fill(Color::WHITE.alpha(0.03))
@@ -1590,7 +1591,7 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
         );
     // The "more" button sits on the image's corner and shows on hover, so the name keeps
     // the footer's full width.
-    let more = el()
+    let more = crate::motion::sinks(el())
         .key(format!("installed-more-{slot:02}"))
         .size(28.0, 28.0)
         .center()
@@ -1655,7 +1656,7 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     if !s.installed.hide_slot {
         bottom = bottom.child(chip);
     }
-    if let Some(update) = update_chip(s, u, idx, addon) {
+    if let Some(update) = update_mark(s, u, idx, addon) {
         bottom = bottom.child(update);
     }
     if let Some(merged) = tools::merged_chip(s, u, slot) {
@@ -1682,7 +1683,8 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     if total > cap {
         let rest = total - shown_marks;
         marks = marks.child(
-            el().key(format!("installed-marks-more-{slot:02}"))
+            crate::motion::sinks(el())
+                .key(format!("installed-marks-more-{slot:02}"))
                 .size(28.0, 28.0)
                 .center()
                 .radius(crate::ui::r(4.0))
@@ -1910,33 +1912,18 @@ pub(super) fn warning_buttons(s: &State, u: &Ui, addon: &AddonRow, on_image: boo
     buttons
 }
 
-/// A 16 point check box. `on_image` draws it over a preview, with a dark fill.
+/// The shared check box (`Ui::checkbox`); `on_image` draws it over a preview.
 pub(super) fn check_box(u: &Ui, on: bool, on_image: bool) -> El {
-    let mut b = el()
-        .size(18.0, 18.0)
-        .center()
-        .radius(crate::ui::r(5.0))
-        .a11y_hidden();
-    b = if on {
-        b.fill(u.accent).border(1.0, u.accent)
-    } else if on_image {
-        b.fill(Color::BLACK.alpha(0.45)).border(1.5, Color::WHITE.alpha(0.8))
-    } else {
-        b.border(1.5, u.hair_strong)
-    };
-    if on {
-        b = b.child(icon(&icons::CHECK, 14.0).color(u.accent_ink));
-    }
-    b
+    if on_image { u.checkbox_on_image(on) } else { u.checkbox(on) }
 }
 
 /// "Update", "Queued", "Updating" or "Update failed" on the preview, when it applies.
-fn update_chip(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Option<El> {
+fn update_mark(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Option<El> {
     let slot = addon.slot;
     let updates = &s.installed.updates;
     let cancellable = updates.running == Some(slot) || updates.queue.contains(&slot);
     let (label, glyph, live) = if updates.running == Some(slot) {
-        (if update_cancelling(s) { tr("Cancelling") } else { tr("Updating") }, &icons::LOADER, false)
+        (if update_cancelling(s) { tr("Cancelling") } else { tr("Updating") }, &icons::HISTORY, false)
     } else if updates.queue.contains(&slot) {
         (tr("Queued"), &icons::HISTORY, false)
     } else if !s.shell.w4.update_badges {
@@ -1963,7 +1950,8 @@ fn update_chip(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Optio
         .radius(crate::ui::r(4.0))
         .fill(Color::BLACK.alpha(0.6))
         .label(format!("{label} {}", display_name_in(s, idx, addon)))
-        .child(icon(glyph, 12.0).color(Color::WHITE.alpha(0.9)).a11y_hidden())
+        // A running update pulses; a still glyph reads as hung.
+        .child(if updates.running == Some(slot) { u.busy() } else { icon(glyph, 12.0).color(Color::WHITE.alpha(0.9)).a11y_hidden() })
         .child(text(label).font(MICRO).color(Color::WHITE.alpha(0.9)).a11y_hidden());
     if live {
         chip = chip
@@ -1984,8 +1972,7 @@ fn update_chip(s: &State, u: &Ui, idx: &index::Index, addon: &AddonRow) -> Optio
             .on_press(move |st: &mut State| cancel_update(st, slot))
             .child(icon(&icons::X, 11.0).color(Color::WHITE.alpha(0.75)).a11y_hidden());
     }
-    let _ = u;
-    Some(chip)
+    Some(crate::motion::sinks(chip))
 }
 
 /// A slot's file for another page's list: its name and variant label, and the slot with on or
@@ -2601,7 +2588,7 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
                             _ => st.installed.by_list = !st.installed.by_list,
                         })
                 } else {
-                    r.disabled(true).opacity(0.45)
+                    u.off(r, true)
                 };
                 items.push(r);
             }
@@ -2860,7 +2847,7 @@ fn filters_menu(s: &State, u: &Ui) -> Vec<El> {
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| st.installed.menu = Some(menu))
         } else {
-            r.disabled(true).opacity(0.45)
+            u.off(r, true)
         };
         items.push(
             r.child(text(label.to_string()).font(BODY).color(u.prose).a11y_hidden())
@@ -3071,6 +3058,7 @@ fn fill_previews(st: &mut State) -> bool {
 }
 
 pub fn poll(st: &mut State) -> bool {
+    hold::poll(st);
     let mut changed = fill_previews(st);
     changed |= importer::poll(st);
     changed |= notes::poll(st);
@@ -4683,8 +4671,9 @@ pub(super) fn pick(st: &mut State, slot: u16, shift: bool) {
 /// The shown cards in the order they are drawn: the Enabled group, then Disabled.
 fn shown_order(s: &State) -> Vec<u16> {
     let shown = shown_addons(s);
-    let mut order: Vec<u16> = shown.iter().filter(|a| a.enabled).map(|a| a.slot).collect();
-    order.extend(shown.iter().filter(|a| !a.enabled).map(|a| a.slot));
+    let held = hold::active(s);
+    let mut order: Vec<u16> = shown.iter().filter(|a| hold::group_of(held, a)).map(|a| a.slot).collect();
+    order.extend(shown.iter().filter(|a| !hold::group_of(held, a)).map(|a| a.slot));
     order
 }
 
@@ -4711,11 +4700,7 @@ fn selection_bar(s: &State, u: &Ui, idx: &index::Index) -> El {
         .filter(|slot| available.contains(slot))
         .collect();
     let small = |label: &str, key: &str, enabled: bool| {
-        u.action_m(label, ActionKind::Secondary)
-            .key(key.to_string())
-            .disabled(!enabled)
-            .opacity(if enabled { 1.0 } else { 0.45 })
-            .cursor(if enabled { rune::Cursor::Pointer } else { rune::Cursor::Default })
+        u.off(u.action_m(label, ActionKind::Secondary).key(key.to_string()).cursor(rune::Cursor::Pointer), !enabled)
     };
     let lead = vec![
         u.close_button(tr("Clear the selection"))
@@ -4725,15 +4710,15 @@ fn selection_bar(s: &State, u: &Ui, idx: &index::Index) -> El {
                 st.installed.selected.clear();
                 st.installed.anchor = None;
             }),
-        text(fill(tr("{} selected"), &[&count.to_string()]))
-            .font(crate::ui::BODY_NUM)
-            .color(u.ink)
-            .min_w(96.0),
-        u.action_m(&fill(tr("Select all {}"), &[&shown.len().to_string()]), ActionKind::Ghost)
-            .key("installed-select-all")
-            .disabled(all)
-            .opacity(if all { 0.45 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
+        // The count rolls as cards are picked (`Ui::count`), in a fixed box.
+        row()
+            .min_w(96.0)
+            .gap(4.0)
+            .center_y()
+            .label(fill(tr("{} selected"), &[&count.to_string()]))
+            .child(u.count("installed-selected-count", count, crate::ui::BODY_NUM, u.ink, 28.0).a11y_hidden())
+            .child(text(tr("selected")).font(BODY).color(u.ink).a11y_hidden()),
+        u.off(u.action_m(&fill(tr("Select all {}"), &[&shown.len().to_string()]), ActionKind::Ghost).key("installed-select-all").cursor(rune::Cursor::Pointer), all)
             .on_press(move |st: &mut State| {
                 if !all {
                     select_all_shown(st)
@@ -4771,30 +4756,17 @@ fn selection_bar(s: &State, u: &Ui, idx: &index::Index) -> El {
         );
     }
     actions.push(
-        row()
+        u.action_m(tr("Delete"), ActionKind::Danger)
             .key("installed-selection-delete")
-            .h(28.0)
-            .px(10.0)
-            .center()
-            .radius(crate::ui::r(8.0))
-            .fill(u.over.alpha(0.035))
-            .border(1.0, u.hair_strong)
-            .hover(u.rose.alpha(0.10))
-            .press(u.press_fill())
-            .focusable(true)
-            .role("button")
-            .label(tr("Delete"))
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| {
                 let slots: Vec<u16> = st.installed.selected.iter().copied().collect();
                 ask(st, Confirm::Delete(slots));
-            })
-            .child(text(tr("Delete")).font(BODY_MED).color(u.rose).a11y_hidden()),
+            }),
     );
     actions.push(
-        u.icon_button(&icons::ELLIPSIS, tr("More for the selection"))
+        u.icon_block(&icons::ELLIPSIS, tr("More for the selection"))
             .size(28.0, 28.0)
-            .border(1.0, u.hair_strong)
             .key("installed-selection-more")
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| open_menu(st, Menu::Selection)),
@@ -4898,6 +4870,7 @@ pub(super) fn warn_at_cap(st: &mut State) {
 /// The card switch: one rename, remembered for Undo.
 pub(super) fn toggle_one(st: &mut State, slot: u16, enable: bool) {
     st.addon_dialog = None;
+    hold::hold(st, &[slot]);
     // Turning back on a mod that waits to turn off only takes it out of the queue.
     if let Some(change) = waiting::for_slot(st, slot)
         && change.kind == deadlock_core::pending::PendingKind::TurnOff

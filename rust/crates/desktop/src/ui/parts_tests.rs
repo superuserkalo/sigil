@@ -11,23 +11,6 @@
 
 /// (kind, file under `src/`, function) for each copy that predates the shared parts.
 const BEFORE: &[(&str, &str, &str)] = &[
-    // Run C.
-    ("busy", "screens/installed.rs", "update_chip"),
-    ("busy", "screens/installed.rs", "updates_chip"),
-    ("busy", "screens/installed/sound.rs", "button"),
-    ("busy", "screens/profiles.rs", "import_layer"),
-    ("busy", "screens/profiles.rs", "import_row"),
-    ("checkbox", "screens/installed.rs", "check_box"),
-    ("checkbox", "screens/packs.rs", "checkbox"),
-    ("checkbox", "screens/profiles.rs", "checkbox"),
-    ("checkbox", "screens/profiles.rs", "snapshot_row"),
-    ("checkbox", "screens/profiles.rs", "switcher"),
-    ("chip", "screens/installed.rs", "filter_chip"),
-    ("chip", "screens/installed.rs", "update_chip"),
-    ("chip", "screens/installed.rs", "updates_chip"),
-    ("chip", "screens/installed/order.rs", "place_chip"),
-    ("chip", "screens/installed/search.rs", "solo_chip"),
-    ("chip", "screens/installed/tools.rs", "merged_chip"),
     // Run D.
     ("checkbox", "screens/settings/support.rs", "checkbox"),
     ("chip", "screens/settings.rs", "theme_chip"),

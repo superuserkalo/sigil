@@ -467,15 +467,15 @@ fn place_chip(dialog: &OrderDialog, u: &Ui, index: usize, slot: u16) -> El {
     if let Some((typing, edit)) = &dialog.typing
         && *typing == slot
     {
-        return rune::text_input(edit, BODY)
+        // A field is a slot (C12), with the focus ring while it is typed in.
+        return u
+            .as_slot(rune::text_input(edit, BODY))
             .key(format!("order-place-{slot:02}"))
             .single_line()
             .label(tr("Type a place"))
             .w(48.0)
             .px(6.0)
             .py(2.0)
-            .radius(crate::ui::r(6.0))
-            .fill(u.well)
             .border(1.0, u.accent.alpha(0.6))
             .color(u.ink)
             .caret(u.accent, u.accent.alpha(0.20))
@@ -503,13 +503,12 @@ fn place_chip(dialog: &OrderDialog, u: &Ui, index: usize, slot: u16) -> El {
             });
     }
     let place = format!("#{}", index + 1);
-    row()
+    // A block you press to type a new place; it sinks while pressed.
+    u.as_block(crate::motion::sinks(row()))
         .key(format!("order-place-{slot:02}"))
         .h(22.0)
         .px(6.0)
         .center()
-        .radius(crate::ui::r(5.0))
-        .border(1.0, u.hair_strong)
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -517,7 +516,7 @@ fn place_chip(dialog: &OrderDialog, u: &Ui, index: usize, slot: u16) -> El {
         .label(fill(tr("Place {}. Press to type a new place."), &[&(index + 1).to_string()]))
         .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| start_typing(st, slot))
-        .child(text(place).font(MICRO).color(u.muted).a11y_hidden())
+        .child(text(place).font(MICRO).color(u.prose).a11y_hidden())
 }
 
 /// Lucide arrow-up-down (ISC), drawn like `icons.rs`.

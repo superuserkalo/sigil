@@ -1600,15 +1600,13 @@ pub fn merged_for(s: &State, slot: u16) -> Option<&MergedMod> {
 pub fn merged_chip(s: &State, u: &Ui, slot: u16) -> Option<El> {
     let merged = merged_for(s, slot)?;
     Some(
-        row()
+        // A word about the card over its picture, as the slot label beside it: not pressable.
+        u.as_slot(row())
             .h(20.0)
             .pl(5.0)
             .pr(7.0)
             .gap(4.0)
             .center_y()
-            .radius(crate::ui::r(6.0))
-            .fill(u.raised.alpha(0.92))
-            .border(1.0, u.hair)
             .a11y_hidden()
             .child(icon(&icons::LAYERS, 12.0).color(u.muted).a11y_hidden())
             .child(

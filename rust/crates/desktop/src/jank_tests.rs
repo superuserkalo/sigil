@@ -471,6 +471,10 @@ fn run_case(scene_name: &str, before: &[Step], step: Step, height: f32, reduced:
     let name = case_name(scene_name, step);
     let commits = rt.stats.commits;
     apply(&mut rt, step, &name);
+    let pressed = match step {
+        Step::Press(key) => Some(key),
+        _ => None,
+    };
     let look = |rt: &Runtime<State>| -> std::collections::HashMap<String, ([f32; 4], f32)> {
         rt.elements().into_iter().map(|e| (format!("{}{}", e.path, if e.exiting { "~" } else { "" }), (e.rect, e.opacity))).collect()
     };
@@ -489,11 +493,33 @@ fn run_case(scene_name: &str, before: &[Step], step: Step, height: f32, reduced:
             .take(3)
             .map(|(path, (rect, opacity))| format!("{path} {rect:?} {opacity:.3}"))
             .collect();
-        let off: Vec<String> = rt
-            .elements()
+        let elements = rt.elements();
+        // The pressed block's own sink (`motion::sinks`) releasing: it and what it holds are
+        // drawn scaled about its centre, by at most a few percent. Paint only, so allowed.
+        let sink = pressed.and_then(|key| {
+            let e = elements.iter().find(|e| !e.exiting && e.key.as_deref() == Some(key))?;
+            let scale = e.rect[2] / e.target[2].max(0.001);
+            let centre = (e.target[0] + e.target[2] / 2.0, e.target[1] + e.target[3] / 2.0);
+            ((0.95..=1.0).contains(&scale)).then(|| (format!("/{key}"), scale, centre))
+        });
+        let sinking = |e: &rune::ElementInfo| {
+            sink.as_ref().is_some_and(|(seg, scale, (cx, cy))| {
+                (e.path.contains(&format!("{seg}/")) || e.path.ends_with(seg.as_str())) && {
+                    let want = [
+                        cx + (e.target[0] - cx) * scale,
+                        cy + (e.target[1] - cy) * scale,
+                        e.target[2] * scale,
+                        e.target[3] * scale,
+                    ];
+                    e.rect.iter().zip(want.iter()).all(|(a, b)| (a - b).abs() <= 0.5)
+                }
+            })
+        };
+        let off: Vec<String> = elements
             .into_iter()
             .filter(|e| !e.exiting && !mover(&e.path) && e.rect[2] > 0.0)
             .filter(|e| e.rect.iter().zip(e.target.iter()).any(|(a, b)| (a - b).abs() > 0.5))
+            .filter(|e| !sinking(e))
             .take(3)
             .map(|e| format!("{} drawn {:?} placed {:?}", e.path, e.rect, e.target))
             .collect();

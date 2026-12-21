@@ -651,29 +651,8 @@ fn field(u: &Ui, edit: &TextEdit, key: &str, label: &str, placeholder: &str, bin
     )
 }
 
-fn checkbox(u: &Ui, on: bool) -> El {
-    let base = el().size(16.0, 16.0).radius(crate::ui::r(4.0)).center().a11y_hidden();
-    if on {
-        base.fill(u.ink).child(icon(&icons::CHECK, 12.0).color(u.bg).a11y_hidden())
-    } else {
-        base.border(1.0, u.hair_strong)
-    }
-}
-
 fn check_row(u: &Ui, key: &str, label: &str, on: bool, press: impl Fn(&mut State) + 'static) -> El {
-    row()
-        .key(key.to_string())
-        .h(28.0)
-        .gap(8.0)
-        .center_y()
-        .role("checkbox")
-        .checked(on)
-        .label(label.to_string())
-        .focusable(true)
-        .cursor(rune::Cursor::Pointer)
-        .on_press(press)
-        .child(checkbox(u, on))
-        .child(text(label.to_string()).font(BODY).color(u.prose).a11y_hidden())
+    u.check_row(key, label, on).on_press(press)
 }
 
 /// The selection bar's More item.

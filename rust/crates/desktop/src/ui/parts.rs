@@ -262,6 +262,37 @@ impl Ui {
             .child(text(label.to_string()).font(BODY_MED).color(ink).a11y_hidden())
     }
 
+    /// `state_chip` while its job runs (Updating, Installing): the busy mark in the icon's
+    /// place, the same height and label. Mount only while the job runs.
+    pub fn state_chip_busy(&self, label: &str) -> El {
+        crate::motion::colors(row())
+            .h(super::CONTROL_S)
+            .px(8.0)
+            .gap(4.0)
+            .center_y()
+            .radius(r_block())
+            .fill(self.over.alpha(0.06))
+            .label(label)
+            .child(self.busy())
+            .child(text(label.to_string()).font(super::LABEL).color(self.prose).truncate().a11y_hidden())
+    }
+
+    /// `icon_button` while its job runs (a sample loading): the busy mark in the glyph's place,
+    /// the same 32 point box, still pressable. Mount only while the job runs.
+    pub fn icon_button_busy(&self, label: &str) -> El {
+        crate::motion::sinks(el())
+            .size(super::CONTROL_L, super::CONTROL_L)
+            .center()
+            .radius(r_block())
+            .hover(self.hover)
+            .press(self.press_fill())
+            .focusable(true)
+            .role("button")
+            .label(label)
+            .help(label)
+            .child(self.busy())
+    }
+
     /// A placeholder for content still loading: a still slot, block corners. A card's skeleton
     /// uses the real card's outer box and heights, so arrival moves nothing.
     pub fn skeleton(&self, w: f32, h: f32) -> El {

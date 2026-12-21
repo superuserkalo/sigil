@@ -101,10 +101,14 @@ pub fn button(s: &State, u: &Ui, addon: &AddonRow) -> Option<El> {
     let loading = s.browse_view.audio.loading == Some(id);
     let name = super::display_name(s, addon);
     Some(
-        u.icon_button(
-            if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
-            &fill(if playing { tr("Stop the sample of {}") } else { tr("Play the sample of {}") }, &[&name]),
-        )
+        {
+            let label = fill(if playing { tr("Stop the sample of {}") } else { tr("Play the sample of {}") }, &[&name]);
+            if loading && !playing {
+                u.icon_button_busy(&label)
+            } else {
+                u.icon_button(if playing { &icons::SQUARE_STOP } else { &icons::PLAY }, &label)
+            }
+        }
         .key(format!("installed-sound-{}", addon.slot))
         .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| press(st, id)),

@@ -124,6 +124,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Open the addon folder", "Addon-Ordner öffnen"),
     ("Clear the selection", "Auswahl aufheben"),
     ("{} selected", "{} ausgewählt"),
+    ("selected", "ausgewählt"),
     ("Select all {}", "Alle {} auswählen"),
     ("Testing {} alone", "{} wird allein getestet"),
     ("Everything else is off until you restore it.", "Alles andere ist aus, bis du es wiederherstellst."),

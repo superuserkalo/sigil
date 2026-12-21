@@ -882,22 +882,13 @@ fn snapshot_row(u: &Ui, snapshot: &SnapshotRow, selected: bool) -> El {
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
         .child(
-            el()
-                .size(16.0, 16.0)
-                .radius(crate::ui::r(4.0))
-                .center()
-                .role("checkbox")
+            el().role("checkbox")
                 .checked(selected)
                 .label(format!("Pick {}", snapshot.label))
                 .focusable(true)
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| toggle_snapshot(st, &pick))
-                .child(if selected {
-                    icon(&icons::CHECK, 12.0).color(u.ink).a11y_hidden()
-                } else {
-                    el().size(0.0, 0.0)
-                })
-                .border(1.0, if selected { u.ink } else { rune::Color::WHITE.alpha(0.22) }),
+                .child(u.checkbox(selected)),
         )
         .child(
             col()
@@ -2155,29 +2146,11 @@ fn name_field(edit: &TextEdit, key: &str, placeholder: &str, u: &Ui, bind: fn(&m
 }
 
 fn checkbox(u: &Ui, on: bool) -> El {
-    let base = el().size(16.0, 16.0).radius(crate::ui::r(4.0)).center().a11y_hidden();
-    if on {
-        base.fill(u.ink)
-            .child(icon(&icons::CHECK, 12.0).color(u.bg).a11y_hidden())
-    } else {
-        base.border(1.0, rune::Color::WHITE.alpha(0.22))
-    }
+    u.checkbox(on)
 }
 
 fn check_row(u: &Ui, key: &str, label: &str, on: bool, press: impl Fn(&mut State) + 'static) -> El {
-    row()
-        .key(key.to_string())
-        .h(32.0)
-        .gap(10.0)
-        .center_y()
-        .role("checkbox")
-        .checked(on)
-        .label(label.to_string())
-        .focusable(true)
-        .cursor(rune::Cursor::Pointer)
-        .on_press(press)
-        .child(checkbox(u, on))
-        .child(text(label.to_string()).font(BODY).color(u.prose).a11y_hidden())
+    u.check_row(key, label, on).on_press(press)
 }
 
 fn create_layer(s: &State, u: &Ui) -> El {
@@ -2556,7 +2529,7 @@ fn import_layer(s: &State, u: &Ui) -> El {
                         .h(32.0)
                         .gap(10.0)
                         .center_y()
-                        .child(icon(&icons::LOADER, 16.0).color(u.muted).a11y_hidden())
+                        .child(u.busy())
                         .child(
                             text(format!("Looking up {} on GameBanana", plural(count, "mod")))
                                 .font(BODY)
@@ -2849,9 +2822,9 @@ fn import_row(
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair);
     line = if unavailable {
-        line.child(el().size(16.0, 16.0).radius(crate::ui::r(4.0)).border(1.0, rune::Color::WHITE.alpha(0.10)))
+        line.child(u.off(u.checkbox(false), true))
     } else if installing || looking_up {
-        line.child(checkbox(u, keep).opacity(0.5))
+        line.child(u.off(u.checkbox(keep), true))
     } else {
         line.role("checkbox")
             .checked(keep)
@@ -2867,7 +2840,7 @@ fn import_row(
     };
     let mut right = row().gap(6.0).center_y();
     if matches!(status, RowStatus::Downloading | RowStatus::LookingUp) {
-        right = right.child(icon(&icons::LOADER, 14.0).color(u.muted).a11y_hidden());
+        right = right.child(u.busy());
     }
     right = right.child(text(state).font(SMALL).color(state_color));
     line.child(label_col).child(right)
@@ -3148,11 +3121,8 @@ pub fn switcher(s: &State, u: &Ui, place: SwitcherPlace) -> El {
                         .color(u.faint)
                         .a11y_hidden(),
                 )
-                .child(if active {
-                    icon(&icons::CHECK, 14.0).color(u.muted).a11y_hidden()
-                } else {
-                    el().size(14.0, 14.0)
-                }),
+                // The current profile's tick; the others keep its box empty.
+                .child(icon(&icons::CHECK, 14.0).color(if active { u.muted } else { rune::Color::TRANSPARENT }).a11y_hidden()),
         );
     }
     items = items

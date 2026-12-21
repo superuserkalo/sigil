@@ -177,20 +177,12 @@ pub fn solo_chip(s: &State, u: &Ui) -> Option<El> {
             .help(crate::screens::settings::i18n::tr("Everything else is off until you restore it."))
             .pr(2.0)
             .child(
-                row()
+                u.action(crate::screens::settings::i18n::tr("Restore"), crate::ui::ActionKind::Ghost)
                     .key("installed-solo-restore")
                     .h(20.0)
                     .px(6.0)
-                    .center_y()
-                    .radius(crate::ui::r(4.0))
-                    .hover(u.hover)
-                    .press(u.press_fill())
-                    .focusable(true)
-                    .role("button")
-                    .label(crate::screens::settings::i18n::tr("Restore"))
                     .cursor(rune::Cursor::Pointer)
-                    .on_press(|st: &mut State| solo_restore(st))
-                    .child(text(crate::screens::settings::i18n::tr("Restore")).font(crate::ui::LABEL).color(u.ink).a11y_hidden()),
+                    .on_press(|st: &mut State| solo_restore(st)),
             ),
     )
 }

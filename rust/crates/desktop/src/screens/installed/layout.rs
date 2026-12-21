@@ -160,6 +160,7 @@ pub fn group_switch(st: &mut State, members: &[u16], enable: bool, chosen: u16) 
         super::enable::switch(st, chosen, true);
         return;
     }
+    super::hold::hold(st, members);
     let wanted: std::collections::BTreeMap<u16, bool> =
         members.iter().map(|slot| (*slot, false)).collect();
     set_group(st, wanted, "Turned the mod off.".to_string());
