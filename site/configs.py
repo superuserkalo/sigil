@@ -16,30 +16,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "configs"
 
-# (id, name in the stepper, title, one line). The ids are the address hashes: the first five are
-# the tab names older links use.
+# (id, name in the stepper, title). The ids are the address hashes; older hashes still open the
+# right step (configs.js ALIAS).
 STEPS = [
-    ("performance", "Config", "Pick a config", "How much of the game's look to trade for frame rate."),
-    ("tune", "Tune", "Tune it", "Optional. Change any setting the config writes."),
-    ("crosshair", "Crosshair", "Crosshair", "Optional. Lines, dot, outline and colour."),
-    ("binds", "Binds", "Binds", "Optional. Keys for console actions and single settings."),
-    ("settings", "Settings", "Settings and FOV", "Optional. Field of view, mouse, frame rate, audio and launch options."),
-    ("hud", "HUD", "HUD", "Optional. HUD, damage numbers, read-outs and minimap."),
-    ("files", "Files", "Get your files", "Nothing is uploaded."),
+    ("config", "Config", "Pick a config"),
+    ("performance", "Performance", "Performance"),
+    ("crosshair", "Crosshair", "Crosshair"),
+    ("binds", "Binds", "Binds"),
+    ("settings", "Settings", "Settings"),
+    ("hud", "HUD", "HUD"),
+    ("files", "Files", "Your files"),
 ]
 
-# Pack is the default mode: one page of rows (site/data/configs/pack.json, complock.json).
-PACK = ("pack", "Pack", "Build your pack", "Switch what you want. Your own gameinfo.gi is patched in your browser, one zip at the end.")
-
-# Server is a mode of its own, not a step of the player flow.
-SERVER = ("server", "Server", "Server config", "A server.cfg and start line for a Deadworks server.")
-
-# Steps whose code lives in a script of its own (configs.js holds the flow, Config, Tune,
-# Crosshair and Files).
-STEP_SCRIPTS = ["configs-binds.js", "configs-settings.js", "configs-server.js"]
-
-# The crosshair step points to the ready crosshairs and their share codes.
-CODES_LINK = ' <a class="textlink" href="/deadlock-crosshair-codes">Ready crosshairs and codes</a>'
+# The builder's scripts, in load order. configs-ui.js is the controls (slider, switch, the sliding
+# block, the "i" popover); the steps after configs.js register with it.
+SCRIPTS = ["controls.js", "configs-patch.js", "configs-pack.js", "configs-guard.js", "configs-crosshair.js",
+           "configs-showcase.js", "configs-zip.js", "configs-ui.js", "configs.js",
+           "configs-step-crosshair.js", "configs-binds.js", "configs-settings.js"]
 
 GROUP_LABELS = {"light": "Light", "balanced": "Balanced", "maxfps": "Max FPS", "potato": "Potato"}
 GROUP_ORDER = ("light", "balanced", "maxfps", "potato")
@@ -85,12 +78,10 @@ def _default_count(c):
 
 
 def _builder_href(c, default_id):
-    """Link to /deadlock-config with this config preselected, matching configs.js shareLink()."""
-    if c["id"] == default_id:
-        return "/deadlock-config#performance"
-    payload = json.dumps({"p": {"i": c["id"]}}, separators=(",", ":")).encode("utf-8")
+    """Link to /deadlock-config with this config picked: the pack part of a share link (configs.js shareState)."""
+    payload = json.dumps({"k": {"b": c["id"]}}, separators=(",", ":")).encode("utf-8")
     code = base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
-    return f"/deadlock-config#performance~{code}"
+    return f"/deadlock-config#config~{code}"
 
 
 def _starter_configs(perf):
@@ -236,21 +227,16 @@ def _faq(body):
     return [(q.strip(), a.strip()) for q, a in items]
 
 
-def build_page(page, pages, b):
-    """Write /deadlock-config (HTML and Markdown twin). `b` is build.py's namespace."""
-    esc, SITE = b["esc"], b["SITE"]
-    slug = page["slug"]
-    perf = _perf()
-    body_md = page["body"].strip()
-    faq = _faq(body_md)
-    jsonld = [
+def _jsonld(page, b, faq, app_name):
+    SITE = b["SITE"]
+    out = [
         b["breadcrumb_ld"](page),
         {
             "@type": "WebApplication",
-            "@id": SITE + "/" + slug + "#tool",
-            "name": page["h1"],
+            "@id": SITE + "/" + page["slug"] + "#tool",
+            "name": app_name,
             "description": page["description"],
-            "url": SITE + "/" + slug,
+            "url": SITE + "/" + page["slug"],
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (runs in the browser)",
             "browserRequirements": "Requires JavaScript",
@@ -260,117 +246,99 @@ def build_page(page, pages, b):
         },
     ]
     if faq:
-        jsonld.append({
+        out.append({
             "@type": "FAQPage",
-            "@id": SITE + "/" + slug + "#questions",
+            "@id": SITE + "/" + page["slug"] + "#questions",
             "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": b["plain"](a)}}
                 for q, a in faq
             ],
         })
+    return out
+
+
+def _head(page, b, jsonld, scripts):
+    slug = page["slug"]
+    head = b["head"](page["title"], page["description"], "/" + slug, f"/{slug}.md", jsonld)
+    return head.replace(
+        '<link rel="stylesheet" href="/styles.css">',
+        '<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/config-builder.css">',
+    ).replace("</head>", "".join(f'<script defer src="/{name}"></script>\n' for name in scripts) + "</head>")
+
+
+def _crumbs(esc, name):
+    return (f'<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li>'
+            f'<li><span aria-current="page">{esc(name)}</span></li></ol></nav>')
+
+
+ARROW = '<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg>'
+
+
+def build_page(page, pages, b):
+    """Write /deadlock-config (HTML and Markdown twin). `b` is build.py's namespace."""
+    esc, SITE = b["esc"], b["SITE"]
+    slug = page["slug"]
+    perf = _perf()
+    body_md = page["body"].strip()
+    faq = _faq(body_md)
 
     steps = "".join(
-        f'<li><a class="cb-step" href="#p-{sid}" data-step="{sid}"><span class="cb-step__n">{i + 1}</span>'
-        f'<span class="cb-step__name">{esc(name)}</span></a></li>'
-        for i, (sid, name, _, _) in enumerate(STEPS)
+        f'<a class="sg__b steps__b" href="#{sid}" role="tab" aria-selected="{"true" if i == 0 else "false"}" '
+        f'aria-controls="p-{sid}" data-v="{sid}"><span class="steps__n">{i + 1}</span>'
+        f'<span class="steps__l">{esc(name)}</span><span class="steps__c" data-step-count="{sid}"></span></a>'
+        for i, (sid, name, _) in enumerate(STEPS)
     )
-
     where = b["md_to_html"](_section(body_md, "Where the files go"))
-    static = {"performance": _config_list(esc, perf), "files": f'<div class="cb-static cb-static--where">{where}</div>',
-              "pack": _pack_static(esc)}
-    panels = []
-    for i, (sid, _, title, line) in enumerate([PACK] + STEPS + [SERVER]):
-        kicker = "" if sid in ("server", "pack") else f'<p class="cb-panel__kicker">Step {i} of {len(STEPS)}</p>'
-        panels.append(
-            f'<section class="cb-panel{" cb-panel--pack" if sid == "pack" else ""}" id="p-{sid}" data-panel="{sid}" aria-labelledby="h-{sid}" tabindex="-1">'
-            f'<header class="cb-panel__head">{kicker}'
-            f'<h2 class="cb-panel__title" id="h-{sid}">{esc(title)}</h2>'
-            f'<p class="cb-panel__line">{esc(line)}{CODES_LINK if sid == "crosshair" else ""}</p></header>'
-            f'<div class="cb-mount" data-mount="{sid}">{static.get(sid, "")}</div></section>'
-        )
-
-    by_slug = {p["slug"]: p for p in pages}
-    related = [by_slug[s] for s in page["related"] if s in by_slug]
-    rel_html = "".join(
-        f'<li><a href="/{p["slug"]}">{esc(p["nav"])}</a><span>{esc(p["line"])}</span></li>' for p in related
+    static = {"config": _config_list(esc, perf), "performance": _pack_static(esc),
+              "files": f'<div class="cb-static">{where}</div>'}
+    panes = "".join(
+        f'<section class="pane" id="p-{sid}" data-pane="{sid}" role="tabpanel" aria-labelledby="h-{sid}" tabindex="-1">'
+        f'<header class="pane__head"><h2 class="pane__t" id="h-{sid}">{esc(title)}</h2>'
+        f'<span class="pane__acts" data-acts="{sid}"></span></header>'
+        f'<div class="pane__body" data-mount="{sid}">{static.get(sid, "")}</div></section>'
+        for sid, _, title in STEPS
     )
-    lede = body_md.split("\n\n", 1)[0]
     credits = _section(body_md, "Credits and licences")
-    faq_html = b["faq_html"]([(q, a, False) for q, a in faq])
-    credits_html = (
-        '<details class="qa" id="credits"><summary><h3>Credits and licences</h3>'
-        f'<span class="qa__mark" aria-hidden="true"></span></summary><p>{b["inline"](credits)}</p></details>'
-    )
+    faq_html = "".join(
+        f'<details class="qa"><summary><h3>{esc(q)}</h3><span class="qa__mark" aria-hidden="true"></span></summary>'
+        f'<p>{b["inline"](a)}</p></details>' for q, a in faq
+    ) + (f'<details class="qa" id="credits"><summary><h3>Credits and licences</h3><span class="qa__mark" aria-hidden="true"></span>'
+         f'</summary><p>{b["inline"](credits)}</p></details>')
 
-    head = b["head"](page["title"], page["description"], "/" + slug, f"/{slug}.md", jsonld)
-    head = head.replace(
-        '<link rel="stylesheet" href="/styles.css">',
-        '<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/configs.css">',
-    ).replace(
-        "</head>",
-        '<script defer src="/controls.js"></script>\n<script defer src="/configs-patch.js"></script>\n<script defer src="/configs-pack.js"></script>\n'
-        '<script defer src="/configs-guard.js"></script>\n<script defer src="/configs-crosshair.js"></script>\n'
-        '<script defer src="/configs-showcase.js"></script>\n<script defer src="/configs-zip.js"></script>\n'
-        '<script defer src="/configs.js"></script>\n'
-        + "".join(f'<script defer src="/{name}"></script>\n' for name in STEP_SCRIPTS + ["configs-pack-view.js"])
-        + "</head>",
-    )
-    dl = b["dl_choice"]("deadlock-config")
-    out = [head, b["header"](pages)]
-    out.append(f"""<main id="main" class="cb">
+    out = [_head(page, b, _jsonld(page, b, faq, page["h1"]), SCRIPTS), b["header"](pages)]
+    shots = " ".join(sorted(f.name for f in (ROOT / "img" / "config").glob("*") if f.suffix in (".png", ".webp", ".jpg"))) \
+        if (ROOT / "img" / "config").is_dir() else ""
+    out.append(f"""<main id="main" class="cb" data-captures="{esc(shots)}">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Sigil</a></li><li><span aria-current="page">{esc(page["nav"])}</span></li></ol></nav>
-    <header class="cb-head">
-      <div class="cb-head__text">
-        <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
-        <p class="cb-lede">{b["inline"](lede)}</p>
-      </div>
-      <div class="cb-mode" data-mount="mode"></div>
-    </header>
-    <nav class="cb-steps" aria-label="Steps"><ol>{steps}</ol><div class="cb-steps__pick" data-mount="steps"></div></nav>
-    <div class="cb-notice-slot" data-mount="notice"></div>
+    {_crumbs(esc, page["nav"])}
+    <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
+    <div class="steps-bar"><nav class="sg steps" role="tablist" aria-label="Steps" data-steps><span class="sg__knob" aria-hidden="true"></span>{steps}</nav></div>
     <div class="cb-grid">
       <div class="cb-main">
-        {"".join(panels)}
-        <div class="cb-nav" data-mount="nav"></div>
+        <div data-mount="notice"></div>
+        <div class="panes">{panes}</div>
+        <div class="stepnav" data-stepnav hidden>
+          <button class="blk blk--nav" type="button" data-back><svg class="arrow arrow--left" viewBox="0 0 10 10" aria-hidden="true"><path d="M9 5H1M4.5 1.5 1 5l3.5 3.5"/></svg><span>Back</span></button>
+          <span class="stepnav__gap"></span>
+          <button class="blk blk--nav blk--next" type="button" data-next><span data-next-t>Next</span>{ARROW.replace('class="arrow"', 'class="arrow arrow--right"')}</button>
+        </div>
+        <section class="cb-faq" id="questions" aria-label="Questions">
+          {faq_html}
+          <a class="qa-link" href="/server-hosting"><span>Server hosting</span>{ARROW}</a>
+        </section>
       </div>
-      <aside class="cb-rail" id="build" aria-labelledby="build-title">
-        <div class="cb-rail__box" data-rail="build">
-          <h2 id="build-title" class="cb-rail__title">Your build</h2>
-          <div data-mount="build"><p class="cb-note">The builder needs JavaScript. Without it, the configs link to their authors' files.</p></div>
-        </div>
-        <div class="cb-rail__box cb-rail__box--sigil" data-rail="files" hidden>
-          <h2 class="cb-rail__title">Or let Sigil do it</h2>
-          <p class="cb-note">Sigil applies this config with one press and puts it back after game updates.</p>
-          {dl}
-        </div>
-        <div class="cb-rail__box cb-rail__box--sigil" data-rail="server" hidden>
-          <h2 class="cb-rail__title">Host it with Sigil</h2>
-          <p class="cb-note">Sigil's Host tab sets up a Deadworks server on your Windows PC, starts and stops it, and shows its console.</p>
-          {dl}
-        </div>
-      </aside>
+      <aside class="res" aria-label="Your pack" data-res hidden></aside>
     </div>
-    <div class="cb-bar" data-mount="bar"></div>
-  </div>
-  <div class="wrap cb-more">
-    <section class="faq cb-faq" id="questions" aria-labelledby="questions-title">
-      <div class="faq__in">
-        <h2 id="questions-title" class="heading">Questions</h2>
-        <div class="faq__list">{faq_html}{credits_html}</div>
-      </div>
-    </section>
-    {b["cta_block"]("deadlock-config", heading="Apply it with Sigil", hid="get-sigil")}
-    <nav class="related" aria-labelledby="related-title">
-      <h2 id="related-title" class="heading">Related pages</h2>
-      <ul>{rel_html}</ul>
-    </nav>
   </div>
 </main>
+<div class="scrim" data-scrim hidden></div>
+<div class="pop" role="dialog" aria-label="Details" tabindex="-1" data-pop></div>
 """)
     out.append(b["footer"](pages))
     (ROOT / f"{slug}.html").write_text("".join(out))
 
+    by_slug = {p["slug"]: p for p in pages}
+    related = [by_slug[s] for s in page["related"] if s in by_slug]
     lines = [f"# {page['h1']}\n", f"> {page['description']}\n", b["absolute_md"](body_md) + "\n"]
     if perf:
         lines.append("## Configs on the page\n")
@@ -382,10 +350,64 @@ def build_page(page, pages, b):
             f"- [{c['name']}]({c['link']}) by {c['author']}: on GameBanana. {c['note']}" for c in perf.get("linkOnly", [])
         ) + "\n")
     lines += [
+        f"## Server hosting\n\n[Host a Deadlock server]({SITE}/server-hosting): server.cfg and start line for Deadworks.\n",
         f"## Download Sigil\n\n{b['dl_markdown']()}\n\n{b['PLATFORM_LINE']}\n",
         "## Related pages\n\n" + "\n".join(f"- [{p['nav']}]({SITE}/{p['slug']}): {p['line']}" for p in related) + "\n",
         f"---\n\n{b['DISCLAIMER']}\n",
     ]
+    text = "\n".join(lines)
+    (ROOT / f"{slug}.md").write_text(text)
+    return text, b["word_count"](body_md)
+
+
+def build_server_page(page, pages, b):
+    """Write /server-hosting: Sigil's Host tab, or the server.cfg and start line (configs-server.js)."""
+    esc, SITE = b["esc"], b["SITE"]
+    slug = page["slug"]
+    body_md = page["body"].strip()
+    faq = _faq(body_md)
+    lede = body_md.split("\n\n", 1)[0]
+    faq_html = "".join(
+        f'<details class="qa"><summary><h3>{esc(q)}</h3><span class="qa__mark" aria-hidden="true"></span></summary>'
+        f'<p>{b["inline"](a)}</p></details>' for q, a in faq
+    )
+    dl = b["dl_link"]("server-hosting", "Get Sigil", "dlk dlk--link")
+    pics = sorted((ROOT / "img" / "config").glob("host-tab.*")) if (ROOT / "img" / "config").is_dir() else []
+    host_pic = (f'<img class="host__pic" src="/img/config/{pics[0].name}" alt="Sigil\'s Host tab" loading="lazy">' if pics
+                else '<div class="host__pic hatch"><span>Capture slot: Sigil\'s Host tab</span></div>')
+    out = [_head(page, b, _jsonld(page, b, faq, "Deadlock server config builder"),
+                 ["controls.js", "configs-guard.js", "configs-ui.js", "configs-server.js"]), b["header"](pages)]
+    out.append(f"""<main id="main" class="cb cb--host">
+  <div class="wrap">
+    {_crumbs(esc, page["nav"])}
+    <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
+    <p class="cb-lede">{b["inline"](lede)}</p>
+    <div class="host">
+      <section class="host__path" aria-labelledby="host-sigil">
+        <h2 class="host__t" id="host-sigil">Sigil runs it for you</h2>
+        {host_pic}
+        <ul class="host__list"><li>Sets up Deadworks</li><li>Starts and stops the server</li><li>Shows its console</li></ul>
+        <div class="well">{dl}</div>
+      </section>
+      <section class="host__path host__path--files" aria-labelledby="host-files">
+        <h2 class="host__t" id="host-files">Set it up yourself</h2>
+        <div data-mount="server"><p class="cb-note">The generator needs JavaScript.</p></div>
+      </section>
+    </div>
+    <section class="cb-faq" id="questions" aria-label="Questions">{faq_html}
+      <a class="qa-link" href="/deadlock-config"><span>Config builder</span>{ARROW}</a>
+    </section>
+  </div>
+</main>
+""")
+    out.append(b["footer"](pages))
+    (ROOT / f"{slug}.html").write_text("".join(out))
+    by_slug = {p["slug"]: p for p in pages}
+    related = [by_slug[s] for s in page["related"] if s in by_slug]
+    lines = [f"# {page['h1']}\n", f"> {page['description']}\n", b["absolute_md"](body_md) + "\n",
+             f"## Download Sigil\n\n{b['dl_markdown']()}\n\n{b['PLATFORM_LINE']}\n",
+             "## Related pages\n\n" + "\n".join(f"- [{p['nav']}]({SITE}/{p['slug']}): {p['line']}" for p in related) + "\n",
+             f"---\n\n{b['DISCLAIMER']}\n"]
     text = "\n".join(lines)
     (ROOT / f"{slug}.md").write_text(text)
     return text, b["word_count"](body_md)

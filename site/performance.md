@@ -10,10 +10,10 @@ Four starter configs from the browser builder ([Try it in your browser](https://
 
 | Level | Config | Trades | Settings | Licence | Updated |
 | --- | --- | --- | ---: | --- | --- |
-| Light | [Piggy's config](https://sigilmods.app/deadlock-config#performance~eyJwIjp7ImkiOiJwaWdneSJ9fQ) by Piggy | Keeps draw distance, model detail, textures and colour. | 166 | GPL-3.0 | 5 Oct 2026 |
-| Balanced | [OptiLock FPS](https://sigilmods.app/deadlock-config#performance~eyJwIjp7ImkiOiJvcHRpbG9jay1mcHMifX0) by dacooder | Lowers draw distance, model detail and textures. Keeps colour. | 448 | GPL-3.0 | 1 Nov 2026 |
-| Max FPS | [Sqooky's config](https://sigilmods.app/deadlock-config#performance~eyJwIjp7ImkiOiJzcW9va3kifX0) by Sqooky | Cuts draw distance. Lowers model detail and textures. Keeps colour. | 382 | GPL-3.0 | 30 Nov 2026 |
-| Potato | [Deadlock Max FPS (gun fix)](https://sigilmods.app/deadlock-config#performance) by superuserkalo | Cuts draw distance, model detail and colour. Lowers textures. | 398 | No licence stated | 1 Dec 2026 |
+| Light | [Piggy's config](https://sigilmods.app/deadlock-config#config~eyJrIjp7ImIiOiJwaWdneSJ9fQ) by Piggy | Keeps draw distance, model detail, textures and colour. | 166 | GPL-3.0 | 5 Oct 2026 |
+| Balanced | [OptiLock FPS](https://sigilmods.app/deadlock-config#config~eyJrIjp7ImIiOiJvcHRpbG9jay1mcHMifX0) by dacooder | Lowers draw distance, model detail and textures. Keeps colour. | 448 | GPL-3.0 | 1 Nov 2026 |
+| Max FPS | [Sqooky's config](https://sigilmods.app/deadlock-config#config~eyJrIjp7ImIiOiJzcW9va3kifX0) by Sqooky | Cuts draw distance. Lowers model detail and textures. Keeps colour. | 382 | GPL-3.0 | 30 Nov 2026 |
+| Potato | [Deadlock Max FPS (gun fix)](https://sigilmods.app/deadlock-config#config~eyJrIjp7ImIiOiJkZWFkbG9jay1tYXgtZnBzIn19) by superuserkalo | Cuts draw distance, model detail and colour. Lowers textures. | 398 | No licence stated | 1 Dec 2026 |
 
 ![The Performance page with OptiLock FPS on, a scale from Light to Potato, and community configs grouped by how much they change.](https://sigilmods.app/img/performance-v2.webp)
 

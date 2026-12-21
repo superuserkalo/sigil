@@ -1,15 +1,34 @@
-// Server mode of sigilmods.app/deadlock-config: a server.cfg and the way to start a Deadlock
-// server with Deadworks (deadworks.net), on Windows or with Docker. Same launch line and value
+// sigilmods.app/server-hosting: a server.cfg and the way to start a Deadlock server with Deadworks
+// (deadworks.net), on Windows or with Docker. It was the Server mode of /deadlock-config. Same launch line and value
 // rules as Sigil's Host tab (deadlock_core::host::config). Nothing here is in the share link:
 // passwords stay on this page. RCON is off unless asked for, and then gets a strong random
 // password from the browser's own generator; there is never a default one.
 (function () {
   "use strict";
 
-  var B = window.SigilBuilder;
-  if (!B) return;
-  var h = B.h;
-  var C = B.C;
+  var U = window.SigilUI, G = window.SigilGuard;
+  var mount = document.querySelector('[data-mount="server"]');
+  if (!U || !G || !mount) return;
+  var h = U.esc;
+  var convars = {};
+  function fact(key) {
+    var f = convars[key];
+    return f ? { d: f[0], flags: f[4] ? f[4].split(" ") : [] } : null;
+  }
+  function download(name, text) {
+    var url = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function copy(text, button) {
+    var done = function () { var l = button.textContent; button.textContent = "Copied"; setTimeout(function () { button.textContent = l; }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
+  }
 
   var S = { used: false, how: "windows", name: "Deadlock server", password: "", map: "dl_midtown", port: "", rcon: false,
     rconPassword: "", address: "", rules: {} };
@@ -20,7 +39,7 @@
   ];
 
   // host::config::cfg_safe: a value the cfg or the command line can carry as typed.
-  var cfgSafe = B.guard.cfgSafe;
+  var cfgSafe = G.cfgSafe;
 
   function randomPassword(n) {
     var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
@@ -50,15 +69,15 @@
   }
 
   function serverCfg() {
-    var lines = ["// Built at https://sigilmods.app/deadlock-config (Server)", "// Sigil can host it for you: https://sigilmods.app",
+    var lines = ["// Built at https://sigilmods.app/server-hosting", "// Sigil can host it for you: https://sigilmods.app",
       'hostname "' + S.name.trim() + '"', 'sv_password "' + S.password + '"'];
     if (S.rcon && S.rconPassword && S.how === "windows") lines.push('rcon_password "' + S.rconPassword + '"');
     RULES.forEach(function (r) {
-      var f = B.fact(r[0]);
+      var f = fact(r[0]);
       if (!f || !Object.prototype.hasOwnProperty.call(S.rules, r[0])) return;
       lines.push(r[0] + " " + (S.rules[r[0]] ? "true" : "false"));
     });
-    lines.push('echo "Config built at sigilmods.app/deadlock-config"');
+    lines.push('echo "Config built at sigilmods.app/server-hosting"');
     return lines.join("\n") + "\n";
   }
 
@@ -71,7 +90,7 @@
   function envFile() {
     var q = function (v) { return /[\s#]/.test(v) ? '"' + v + '"' : v; };
     return [
-      "# Built at https://sigilmods.app/deadlock-config (Server). Copy to .env beside compose.yaml.",
+      "# Built at https://sigilmods.app/server-hosting. Copy to .env beside compose.yaml.",
       "# A Steam account with Deadlock in its library downloads the game files. Leave the password",
       "# empty and run `docker compose run --rm deadworks login` once to sign in there instead.",
       "STEAM_USERNAME=",
@@ -95,112 +114,89 @@
     return line;
   }
 
-  var linesOpen = {};
-
-  function field(id, label, control, cls) {
-    return '<div class="cb-field' + (cls ? " " + cls : "") + '"><label class="cb-label" for="' + id + '">' + h(label) + "</label>" + control + "</div>";
+  function field(id, label, input) {
+    return '<label class="srv__f" for="' + id + '"><span class="srv__l">' + h(label) + "</span>" + input + "</label>";
+  }
+  function out(name, what, text, acts) {
+    return '<div class="srv__out"><div class="srv__out-head"><code>' + h(name) + "</code><span>" + what + "</span>" + acts + "</div><pre tabindex=\"0\">" + h(text) + "</pre></div>";
   }
 
-  function out(id, title, what, where, text, acts) {
-    return '<section class="cb-file" aria-labelledby="' + id + '"><header class="cb-file__head"><h3 class="cb-file__name" id="' + id + '">' + h(title) +
-      '</h3><p class="cb-file__what">' + what + "</p></header>" + (where ? '<p class="cb-file__where">' + where + "</p>" : "") +
-      '<p class="cb-acts">' + acts + "</p>" +
-      '<details class="fold cb-fold cb-file__lines" data-srv-lines="' + id + '"' + (linesOpen[id] ? " open" : "") + '><summary id="' + id + '-lines"><span class="cb-fold__label">Show lines</span><span class="cb-fold__n">' +
-      text.trim().split("\n").length + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code>' + h(text) + "</code></pre></div></details></section>";
-  }
-
-  function line(id, title, what, text, copyKey) {
-    return '<section class="cb-file" aria-labelledby="' + id + '"><header class="cb-file__head"><h3 class="cb-file__name" id="' + id + '">' + h(title) +
-      '</h3><p class="cb-file__what">' + what + '</p></header><pre class="cb-pre"><code>' + h(text) + "</code></pre>" +
-      '<p class="cb-acts"><button type="button" class="cb-btn" id="' + id + '-copy" data-srv-copy="' + copyKey + '">Copy</button></p></section>';
-  }
-
-  function render(mount) {
-    var bad = problems();
-    var rules = RULES.filter(function (r) { var f = B.fact(r[0]); return f && f.flags.indexOf("cheat") === -1; }).map(function (r) {
-      var f = B.fact(r[0]);
-      var on = Object.prototype.hasOwnProperty.call(S.rules, r[0]) ? S.rules[r[0]] : /^(1|true)$/i.test(f.d);
-      return '<div class="cb-rule" data-ctl>' + C.html.check(r[1], { id: "srv-rule-" + B.domId(r[0]), checked: on, attrs: { "data-srv-rule": r[0] } }) +
-        '<button type="button" class="cb-key" id="srv-rule-' + h(B.domId(r[0])) + '-tip" data-key="' + h(r[0]) + '" title="' + h(r[0]) + '" data-probe-ok="target"><span>' + h(r[0]) + "</span></button></div>";
-    }).join("");
-    var connect = connectLine();
+  // Inputs keep their focus and caret: only the parts under them are drawn again.
+  function render() {
     var docker = S.how === "docker";
-    var html =
-      '<div class="cb-form">' +
-      '<div class="cb-field cb-field--seg cb-field--wide"><span class="cb-label" id="srv-how-l">Runs on</span>' +
-      C.html.seg([["windows", "Windows"], ["docker", "Linux with Docker"]], { name: "srv-how", value: S.how, labelledby: "srv-how-l", attrs: { "data-srv": "how" } }) + "</div>" +
-      field("srv-name", "Server name", '<input class="ctl-input" id="srv-name" data-srv="name" maxlength="64" value="' + h(S.name) + '" autocomplete="off">') +
-      field("srv-map", "Map", '<input class="ctl-input cb-mono" id="srv-map" data-srv="map" value="' + h(S.map) + '" autocomplete="off" spellcheck="false">') +
-      field("srv-port", "Port", '<input class="ctl-input cb-mono" id="srv-port" data-srv="port" inputmode="numeric" placeholder="' + (docker ? "27015" : "27067") + '" value="' + h(S.port) + '">') +
-      field("srv-pass", "Join password", '<span class="cb-inline"><input class="ctl-input cb-mono" id="srv-pass" data-srv="password" maxlength="64" placeholder="None" value="' + h(S.password) +
-        '" autocomplete="off" spellcheck="false"><button type="button" class="cb-btn" id="srv-pass-random" data-srv-random="password">Random</button></span>') +
-      field("srv-address", "Your address", '<input class="ctl-input cb-mono" id="srv-address" data-srv="address" placeholder="203.0.113.10" value="' + h(S.address) + '" autocomplete="off" spellcheck="false" aria-describedby="srv-address-note">' +
-        '<span class="cb-note" id="srv-address-note">Only for the connect line.</span>') +
+    var rules = RULES.filter(function (r) { var f = fact(r[0]); return f && f.flags.indexOf("cheat") === -1; }).map(function (r) {
+      var f = fact(r[0]);
+      var on = Object.prototype.hasOwnProperty.call(S.rules, r[0]) ? S.rules[r[0]] : /^(1|true)$/i.test(f.d);
+      return '<div class="rowx" data-on="' + (on ? 1 : 0) + '"><button class="rowx__hit" type="button" role="switch" aria-checked="' + on + '" data-srv-rule="' + h(r[0]) + '"><span class="rowx__txt"><span class="rowx__name">' + h(r[1]) +
+        '</span><span class="rowx__line"><code>' + h(r[0]) + '</code></span></span><span class="sw" aria-hidden="true"></span></button></div>';
+    }).join("");
+    mount.innerHTML = '<div class="srv">' +
+      U.seg([["windows", "Windows"], ["docker", "Linux with Docker"]], { label: "Runs on", value: S.how, attrs: " data-srv-how" }) +
+      '<div class="srv__grid">' +
+      field("srv-name", "Server name", '<input class="fld" id="srv-name" data-srv="name" maxlength="64" value="' + h(S.name) + '" autocomplete="off">') +
+      field("srv-map", "Map", '<input class="fld fld--mono" id="srv-map" data-srv="map" value="' + h(S.map) + '" autocomplete="off" spellcheck="false">') +
+      field("srv-port", "Port", '<input class="fld fld--mono" id="srv-port" data-srv="port" inputmode="numeric" placeholder="' + (docker ? "27015" : "27067") + '" value="' + h(S.port) + '">') +
+      '<div class="srv__f"><label class="srv__l" for="srv-pass">Join password</label><span class="srv__inline"><input class="fld fld--mono" id="srv-pass" data-srv="password" maxlength="64" placeholder="None" value="' + h(S.password) +
+        '" autocomplete="off" spellcheck="false"><button class="blk" type="button" data-srv-random="password">Random</button></span></div>' +
+      field("srv-address", "Your address, for the connect line", '<input class="fld fld--mono" id="srv-address" data-srv="address" placeholder="203.0.113.10" value="' + h(S.address) + '" autocomplete="off" spellcheck="false">') +
       "</div>" +
-      '<fieldset class="cb-fs"><legend>Remote console (RCON)</legend>' +
-      C.html.toggle("Allow remote console tools", { id: "srv-rcon", checked: S.rcon, attrs: { "data-srv-rcon": true } }) +
-      (S.rcon ? '<p class="cb-inline"><code class="cb-secret">' + h(S.rconPassword) + '</code><button type="button" class="cb-btn" id="srv-rcon-new" data-srv-random="rcon">New password</button></p>' +
-        '<p class="cb-note">24 random characters.</p>' : '<p class="cb-note">Off: no RCON password.</p>') +
-      "</fieldset>" +
-      (rules ? '<fieldset class="cb-fs"><legend>Game rules</legend>' + rules + "</fieldset>" : "");
-    if (bad.length) html += '<p class="cb-file__status is-bad" role="status">' + h(bad.join(" ")) + "</p>";
-    else {
-      html += '<div class="cb-files">' +
-        out("srv-cfg", "server.cfg", h(S.name.trim()) + ", " + h(S.map) + ", port " + h(port()) + (S.rcon ? ", RCON on" : ""),
-          docker ? "In <code>./configs/</code> beside compose.yaml." : "In <code>&lt;server folder&gt;/game/citadel/cfg/</code>.",
-          serverCfg(), '<button type="button" class="btn btn--small" id="srv-dl-cfg" data-srv-dl="cfg">Download server.cfg</button>') +
-        (docker
-          ? out("srv-env", ".env", 'Then <code>docker compose up -d</code> with <a class="linkbtn" href="https://deadworks.net" rel="noopener">Deadworks</a>\' compose.yaml.', "",
-              envFile(), '<button type="button" class="cb-btn" id="srv-dl-env" data-srv-dl="env">Download .env</button>')
-          : line("srv-start", "Start line", 'Run it from the <a class="linkbtn" href="https://deadworks.net" rel="noopener">Deadworks</a> folder. Friends need port ' + h(port()) + " (UDP and TCP) open.", windowsLine(), "line")) +
-        (connect ? line("srv-connect", "Connect line", "Deadlock's console, F7.", connect, "connect") : "") +
-        "</div>";
-    }
-    B.redraw(function () { mount.innerHTML = html; });
+      '<div class="rows">' +
+      '<div class="rowx" data-on="' + (S.rcon ? 1 : 0) + '"><button class="rowx__hit" type="button" role="switch" aria-checked="' + S.rcon + '" data-srv-rcon><span class="rowx__txt"><span class="rowx__name">Remote console (RCON)</span></span><span class="sw" aria-hidden="true"></span></button></div>' +
+      rules + "</div>" +
+      '<div class="srv" data-srv-out aria-live="polite"></div></div>';
+    renderOut();
+  }
+  function renderOut() {
+    var box = mount.querySelector("[data-srv-out]");
+    if (!box) return;
+    var bad = problems();
+    if (bad.length) { box.innerHTML = '<p class="file__status is-bad" role="status">' + h(bad.join(" ")) + "</p>"; return; }
+    var docker = S.how === "docker";
+    var connect = connectLine();
+    box.innerHTML =
+      (S.rcon ? '<div class="srv__out"><div class="srv__out-head"><code>rcon_password</code><span>24 random characters</span><button class="blk blk--sm" type="button" data-srv-random="rcon">New</button></div><pre>' + h(S.rconPassword) + "</pre></div>" : "") +
+      out("server.cfg", docker ? "In <code>./configs/</code> beside compose.yaml" : "In <code>game/citadel/cfg/</code> of the server", serverCfg(), '<button class="blk blk--sm" type="button" data-srv-dl="cfg">Download</button>') +
+      (docker
+        ? out(".env", 'Beside <a href="https://deadworks.net" target="_blank" rel="noopener">Deadworks</a>\' compose.yaml, then <code>docker compose up -d</code>', envFile(), '<button class="blk blk--sm" type="button" data-srv-dl="env">Download</button>')
+        : out("Start line", 'From the <a href="https://deadworks.net" target="_blank" rel="noopener">Deadworks</a> folder. Port ' + h(port()) + " UDP and TCP open", windowsLine(), '<button class="blk blk--sm" type="button" data-srv-copy="line">Copy</button>')) +
+      (connect ? out("Connect line", "Deadlock's console, F7", connect, '<button class="blk blk--sm" type="button" data-srv-copy="connect">Copy</button>') : "");
   }
 
-  function wire(mount) {
-    var again = function () { render(mount); S.used = true; };
-    mount.addEventListener("click", function (e) {
-      var summary = e.target.closest("summary");
-      var details = summary && summary.parentNode;
-      if (details && details.hasAttribute("data-srv-lines")) setTimeout(function () { linesOpen[details.getAttribute("data-srv-lines")] = details.open; }, 0);
-    });
-    mount.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t.hasAttribute("data-srv") && t.tagName === "INPUT" && t.type !== "radio") { S[t.getAttribute("data-srv")] = t.value; again(); }
-    });
-    mount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches('[data-srv="how"]')) { S.how = t.value; again(); }
-      else if (t.hasAttribute("data-srv-rcon")) {
-        S.rcon = t.checked;
-        if (S.rcon && !S.rconPassword) S.rconPassword = randomPassword(24);
-        again();
-      } else if (t.hasAttribute("data-srv-rule")) { S.rules[t.getAttribute("data-srv-rule")] = t.checked; again(); }
-    });
-    mount.addEventListener("click", function (e) {
-      var t = e.target.closest("button");
-      if (!t) return;
-      var r = t.getAttribute("data-srv-random");
-      if (r === "password") { S.password = randomPassword(12); again(); }
-      else if (r === "rcon") { S.rconPassword = randomPassword(24); again(); }
-      // Nothing is written while a value is refused.
-      if (problems().length) return;
-      var dl = t.getAttribute("data-srv-dl");
-      if (dl === "cfg") B.download("server.cfg", serverCfg());
-      else if (dl === "env") B.download(".env", envFile());
-      var cp = t.getAttribute("data-srv-copy");
-      if (cp === "line") B.copy(windowsLine(), t);
-      else if (cp === "connect") B.copy(connectLine(), t);
-    });
-  }
-
-  var wired = false;
-  B.register("server", {
-    render: function (mount) {
-      render(mount);
-      if (!wired) { wire(mount); wired = true; }
-    }
+  mount.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-srv")) { S[t.getAttribute("data-srv")] = t.value; renderOut(); }
   });
+  mount.addEventListener("click", function (e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.matches("[data-srv-how] > .sg__b")) { S.how = t.getAttribute("data-v"); render(); return; }
+    if (t.hasAttribute("data-srv-rcon")) {
+      S.rcon = !S.rcon;
+      if (S.rcon && !S.rconPassword) S.rconPassword = randomPassword(24);
+      render();
+      return;
+    }
+    if (t.hasAttribute("data-srv-rule")) {
+      var k = t.getAttribute("data-srv-rule"), f = fact(k);
+      var on = Object.prototype.hasOwnProperty.call(S.rules, k) ? S.rules[k] : /^(1|true)$/i.test(f.d);
+      S.rules[k] = !on;
+      render();
+      return;
+    }
+    var r = t.getAttribute("data-srv-random");
+    if (r === "password") { S.password = randomPassword(12); render(); return; }
+    if (r === "rcon") { S.rconPassword = randomPassword(24); renderOut(); return; }
+    // Nothing is written while a value is refused.
+    if (problems().length) return;
+    var dl = t.getAttribute("data-srv-dl");
+    if (dl === "cfg") download("server.cfg", serverCfg());
+    else if (dl === "env") download(".env", envFile());
+    var cp = t.getAttribute("data-srv-copy");
+    if (cp === "line") copy(windowsLine(), t);
+    else if (cp === "connect") copy(connectLine(), t);
+  });
+
+  render();
+  fetch("/data/configs/convars.json", { credentials: "omit" }).then(function (r) { return r.json(); })
+    .then(function (d) { convars = d.convars || {}; render(); }).catch(function () {});
 })();

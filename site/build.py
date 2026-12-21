@@ -348,7 +348,7 @@ def load_pages():
         meta.setdefault("updated", meta["published"])
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
-             "autoexec", "stats", "deadlock-config", "deadlock-hitsound", "deadlock-console-commands", "privacy",
+             "autoexec", "stats", "deadlock-config", "server-hosting", "deadlock-hitsound", "deadlock-console-commands", "privacy",
              "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
              "faq", "contact", "about",
@@ -857,6 +857,8 @@ def build_home(pages):
 def build_page(page, pages):
     if page["kind"] == "tool":
         return configs.build_page(page, pages, globals())
+    if page["kind"] == "server":
+        return configs.build_server_page(page, pages, globals())
     if page["kind"] == "hitsound":
         return hitsound.build_page(page, pages, globals())
     if page["kind"] == "cvars":

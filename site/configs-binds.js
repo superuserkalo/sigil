@@ -1,18 +1,16 @@
 // The Binds step of sigilmods.app/deadlock-config: `bind "KEY" "command"` lines for autoexec.cfg.
 // A bind runs one of the actions SigilGuard.BIND_ACTIONS lists or sets one player setting from
-// Valve's list to a checked value; there is no free text (SigilGuard.checkBind). Ability, movement
-// and item keys are left to the game's own Keybinds menu: their action names are not in Valve's
-// lists, so none are written.
+// Valve's list to a checked value; there is no free text (SigilGuard.checkBind). One row per
+// action: its keys are caps, the + cap listens for the next key or mouse button. Ability,
+// movement and item keys are left to the game's own Keybinds menu.
 (function () {
   "use strict";
 
-  var B = window.SigilBuilder;
-  if (!B) return;
-  var h = B.h;
+  var B = window.SigilBuilder, U = window.SigilUI;
+  if (!B || !U) return;
+  var h = U.esc;
   var G = B.guard;
-  var C = B.C;
   var ACTIONS = G.BIND_ACTIONS;
-  var KEYS = G.BIND_KEYS;
 
   var CODES = {
     Space: "SPACE", Tab: "TAB", CapsLock: "CAPSLOCK", ShiftLeft: "SHIFT", ShiftRight: "SHIFT", ControlLeft: "CTRL",
@@ -20,11 +18,6 @@
     Delete: "DEL", Home: "HOME", End: "END", PageUp: "PGUP", PageDown: "PGDN", ArrowUp: "UPARROW",
     ArrowDown: "DOWNARROW", ArrowLeft: "LEFTARROW", ArrowRight: "RIGHTARROW", Semicolon: "SEMICOLON"
   };
-
-  // What the form holds between redraws.
-  var form = { key: "F5", action: null, setting: "", value: "" };
-  var settingOptions = null;
-
   function keyFromEvent(e) {
     var m = /^Key([A-Z])$/.exec(e.code);
     if (m) return m[1].toLowerCase();
@@ -33,130 +26,190 @@
     if (/^F([1-9]|1[0-2])$/.test(e.code)) return e.code;
     return CODES[e.code] || null;
   }
+  // Mouse buttons a bind can take: the middle button and the two side buttons.
+  var MOUSE = { 1: "MOUSE3", 3: "MOUSE4", 4: "MOUSE5" };
 
-  function commandFor(action, setting, value) {
-    if (action) return action;
-    var key = setting.trim(), v = value.trim();
-    if (!key || !v) return null;
-    return key + " " + v;
+  // The setting a "Setting" bind sets, while it is being picked.
+  var form = { setting: "", value: "", open: false, hi: 0 };
+  var listen = null;   // the command waiting for a key
+  var msg = "";
+  var mountEl = null;
+  var settingKeys = null;
+
+  function actions() {
+    return ACTIONS.filter(function (a) { return Object.prototype.hasOwnProperty.call(B.D.commands, a[0].split(" ")[0]); });
   }
-
-  function label(cmd) {
-    for (var i = 0; i < ACTIONS.length; i++) if (ACTIONS[i][0] === cmd) return ACTIONS[i][1];
-    return null;
-  }
-
-  function render(mount) {
-    var binds = B.S.binds;
-    var used = {};
-    binds.forEach(function (b) { used[b[0]] = (used[b[0]] || 0) + 1; });
-    var rows = binds.map(function (b, i) {
-      var name = label(b[1]);
-      return '<li class="cb-bind"><kbd class="cb-kbd">' + h(b[0]) + "</kbd>" +
-        '<span class="cb-bind__what">' + (name ? "<span>" + h(name) + "</span>" : "") + '<code class="cb-mono">' + h(b[1]) + "</code>" +
-        (used[b[0]] > 1 ? '<span class="cb-warn">Key used twice: the last line wins.</span>' : "") + "</span>" +
-        '<button type="button" class="linkbtn" id="bind-remove-' + i + '" data-bind-remove="' + i + '" aria-label="Remove the bind on ' + h(b[0]) + '">Remove</button></li>';
+  function keyCaps(cmd) {
+    var caps = B.S.binds.map(function (b, i) { return [b, i]; }).filter(function (x) { return x[0][1] === cmd; }).map(function (x) {
+      return '<button class="key" type="button" data-s="set" data-bind-remove="' + x[1] + '" aria-label="' + h(x[0][0]) + ': press to remove">' + h(x[0][0]) + "</button>";
     }).join("");
-    var actions = ACTIONS.filter(function (a) {
-      var word = a[0].split(" ")[0];
-      return Object.prototype.hasOwnProperty.call(B.D.commands, word);
-    }).map(function (a) { return [a[0], a[1]]; });
-    actions.push(["", "Set a setting"]);
-    if (form.action == null) form.action = actions[0][0];
-    if (!settingOptions) {
-      settingOptions = Object.keys(B.D.convars).filter(function (k) { return G.playerSetting(B.D.convars, B.D.commands, k); })
-        .sort().map(function (k) { return [k, k]; });
-    }
-    var custom = form.action === "";
-    B.redraw(function () {
-      mount.innerHTML =
-        '<div class="cb-bindform">' +
-        '<div class="cb-field"><label class="cb-label" for="bind-key">Key</label><div class="cb-bindform__key">' +
-        C.html.select(KEYS.map(function (k) { return [k, k]; }), { id: "bind-key", value: form.key, search: "Filter keys", attrs: { "data-bind-key": true } }) +
-        '<button type="button" class="cb-btn" id="bind-listen" data-bind-listen aria-describedby="bind-msg">Press a key</button></div></div>' +
-        '<div class="cb-field"><label class="cb-label" for="bind-action">Action</label>' +
-        C.html.select(actions, { id: "bind-action", value: form.action, attrs: { "data-bind-action": true } }) + "</div>" +
-        (custom
-          ? '<div class="cb-field"><label class="cb-label" for="bind-setting">Setting</label>' +
-            C.html.select([["", "Pick a setting"]].concat(settingOptions), { id: "bind-setting", value: form.setting, search: "Filter settings", attrs: { "data-bind-setting": true } }) + "</div>" +
-            '<div class="cb-field cb-field--short"><label class="cb-label" for="bind-value">Value</label>' +
-            '<input class="ctl-input cb-mono" id="bind-value" data-bind-value value="' + h(form.value) + '" placeholder="240" autocomplete="off" spellcheck="false"></div>'
-          : "") +
-        '<button type="button" class="cb-btn cb-bindform__add" id="bind-add" data-bind-add>Add bind</button></div>' +
-        '<p class="cb-note cb-bindform__msg" id="bind-msg" data-bind-msg role="status"></p>' +
-        (rows ? '<ul class="cb-binds" aria-label="Your binds">' + rows + "</ul>"
-          : '<div class="cb-blank"><p class="cb-blank__title">No binds yet</p><p class="cb-note">Pick a key and an action, then Add bind.</p></div>');
-    });
+    var waiting = listen === cmd;
+    return '<span class="keys">' + caps + '<button class="key' + (waiting ? "" : " key--add") + '" type="button"' + (waiting ? ' data-s="listen"' : "") + ' data-bind-listen="' + h(cmd) + '" aria-label="Add a key for ' + h(cmd) + '">' + (waiting ? "Press a key" : "") + "</button></span>";
+  }
+  function matches() {
+    if (!settingKeys) settingKeys = Object.keys(B.D.convars).filter(function (k) { return G.playerSetting(B.D.convars, B.D.commands, k); }).sort();
+    var q = form.setting.trim().toLowerCase();
+    if (!q) return [];
+    return settingKeys.filter(function (k) { return k.indexOf(q) !== -1; }).slice(0, 8);
+  }
+  function listHtml() {
+    var list = form.open ? matches() : [];
+    if (!list.length) return "";
+    return '<ul class="pickr__list" role="listbox" id="bind-setting-list">' + list.map(function (k, i) {
+      return '<li><button class="pickr__opt" type="button" role="option" aria-selected="' + (i === form.hi) + '" data-pick-setting="' + h(k) + '">' + h(k) + "</button></li>";
+    }).join("") + "</ul>";
   }
 
-  function wire(mount) {
-    var listening = false;
-    var msg = function (text) { var p = B.$("[data-bind-msg]", mount); if (p) p.textContent = text; };
-    // The next key pressed anywhere on the page is the key to bind: a clicked button does not
-    // take the focus in every browser.
-    var onKey = function (e) {
-      if (!listening) return;
-      e.preventDefault();
-      e.stopPropagation();
-      listening = false;
-      document.removeEventListener("keydown", onKey, true);
-      var btn = B.$("[data-bind-listen]", mount);
-      if (btn) { btn.textContent = "Press a key"; btn.classList.remove("is-on"); }
-      if (e.key === "Escape") { msg(""); return; }
-      var key = keyFromEvent(e);
-      if (!key) { msg("That key has no name the game uses. Pick it from the list."); return; }
-      form.key = key;
-      var select = B.$("[data-bind-key]", mount);
-      if (select) { select.value = key; C.sync(mount); }
-      msg(key + " picked.");
-    };
-    mount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-bind-action]")) { form.action = t.value; B.soon(function () { render(mount); }); }
-      else if (t.matches("[data-bind-key]")) form.key = t.value;
-      else if (t.matches("[data-bind-setting]")) form.setting = t.value;
-    });
-    mount.addEventListener("input", function (e) {
-      if (e.target.matches("[data-bind-value]")) form.value = e.target.value;
-    });
-    mount.addEventListener("click", function (e) {
+  function render() {
+    if (!mountEl) return;
+    var acts = actions();
+    var known = acts.map(function (a) { return a[0]; });
+    var custom = [];
+    B.S.binds.forEach(function (b) { if (known.indexOf(b[1]) === -1 && custom.indexOf(b[1]) === -1) custom.push(b[1]); });
+    var used = {};
+    B.S.binds.forEach(function (b) { used[b[0]] = (used[b[0]] || 0) + 1; });
+    var twice = Object.keys(used).filter(function (k) { return used[k] > 1; });
+    mountEl.innerHTML =
+      '<div class="rows rows--1">' + acts.map(function (a) {
+        return '<div class="rowx rowx--plain rowx--bind"><span class="rowx__txt"><span class="rowx__name">' + h(a[1]) + '</span><span class="rowx__line"><code>' + h(a[0]) + "</code></span></span>" + keyCaps(a[0]) + "</div>";
+      }).join("") +
+      custom.map(function (cmd) {
+        return '<div class="rowx rowx--plain rowx--bind"><span class="rowx__txt"><span class="rowx__name"><code>' + h(cmd) + "</code></span></span>" + keyCaps(cmd) + "</div>";
+      }).join("") + "</div>" +
+      '<section class="grp"><h3 class="grp__t">Bind a setting</h3><div class="rowx rowx--plain bindform">' +
+        '<div class="pickr"><input class="fld fld--mono" role="combobox" aria-expanded="' + !!(form.open && matches().length) + '" aria-controls="bind-setting-list" aria-autocomplete="list" aria-label="Setting" placeholder="fps_max" autocomplete="off" spellcheck="false" data-bind-setting value="' + h(form.setting) + '">' + listHtml() + "</div>" +
+        '<input class="fld fld--mono fld--val" aria-label="Value" placeholder="240" autocomplete="off" spellcheck="false" data-bind-value value="' + h(form.value) + '">' +
+        '<button class="blk" type="button" data-bind-custom>Pick a key</button>' +
+      "</div><p class=\"cb-msg\" role=\"status\" data-bind-msg>" + h(msg || (twice.length ? twice.join(", ") + ": bound twice, the last line wins." : "")) + "</p></section>";
+  }
+
+  function stopListening() {
+    listen = null;
+    document.removeEventListener("keydown", onKey, true);
+    document.removeEventListener("mousedown", onMouse, true);
+    document.removeEventListener("wheel", onWheel, true);
+  }
+  function bindTo(key) {
+    var cmd = listen;
+    stopListening();
+    var checked = G.checkBind(B.D.convars, B.D.commands, key, cmd);
+    if (!checked) msg = "That key or setting value cannot be bound.";
+    else {
+      B.S.binds.push([key, checked]);
+      msg = "";
+      B.say(key + " bound.");
+    }
+    render();
+    B.changed();
+    var again = mountEl && mountEl.querySelector('[data-bind-listen="' + cmd.replace(/["\\]/g, "\\$&") + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
+  function onKey(e) {
+    if (!listen) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === "Escape") { stopListening(); msg = ""; render(); return; }
+    var key = keyFromEvent(e);
+    if (!key) { msg = "That key has no name the game uses."; stopListening(); render(); return; }
+    bindTo(key);
+  }
+  function onMouse(e) {
+    if (!listen || !MOUSE[e.button]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    bindTo(MOUSE[e.button]);
+  }
+  function onWheel(e) {
+    if (!listen) return;
+    e.preventDefault();
+    bindTo(e.deltaY < 0 ? "MWHEELUP" : "MWHEELDOWN");
+  }
+  function startListening(cmd) {
+    stopListening();
+    listen = cmd;
+    msg = "";
+    document.addEventListener("keydown", onKey, true);
+    document.addEventListener("mousedown", onMouse, true);
+    document.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    render();
+    var cap = mountEl.querySelector('[data-s="listen"]');
+    if (cap) cap.focus({ preventScroll: true });
+  }
+
+  function wire(el) {
+    el.addEventListener("click", function (e) {
       var t = e.target.closest("button");
       if (!t) return;
       if (t.hasAttribute("data-bind-listen")) {
-        listening = true;
-        document.addEventListener("keydown", onKey, true);
-        t.textContent = "Press it now";
-        t.classList.add("is-on");
-        msg("Press the key to bind. Esc cancels.");
-      } else if (t.hasAttribute("data-bind-add")) {
-        var cmd = commandFor(form.action, form.setting, form.value);
-        var checked = cmd && G.checkBind(B.D.convars, B.D.commands, form.key, cmd);
-        if (!checked) {
-          var problem = "Pick a setting the game takes from a player and a value inside its range.";
-          msg(problem);
-          B.say(problem);
-          return;
-        }
-        B.S.binds.push([form.key, checked]);
-        render(mount);
-        B.changed();
-        B.say("Bind added: " + form.key + ".");
+        var cmd = t.getAttribute("data-bind-listen");
+        if (listen === cmd) { stopListening(); render(); } else startListening(cmd);
       } else if (t.hasAttribute("data-bind-remove")) {
+        stopListening();
         B.S.binds.splice(Number(t.getAttribute("data-bind-remove")), 1);
-        render(mount);
+        render();
         B.changed();
         B.say("Bind removed.");
-        var add = B.$("[data-bind-add]", mount);
-        if (add && document.activeElement === document.body) add.focus({ preventScroll: true });
+      } else if (t.hasAttribute("data-pick-setting")) {
+        form.setting = t.getAttribute("data-pick-setting");
+        form.open = false;
+        render();
+        var v = el.querySelector("[data-bind-value]");
+        if (v) v.focus();
+      } else if (t.hasAttribute("data-bind-custom")) {
+        var key = form.setting.trim(), val = form.value.trim();
+        if (!G.checkSetting(B.D.convars, B.D.commands, key, val)) {
+          msg = "Pick a setting the game takes from a player and a value inside its range.";
+          render();
+          B.say(msg);
+          return;
+        }
+        startListening(key + " " + G.checkSetting(B.D.convars, B.D.commands, key, val));
       }
+    });
+    el.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.hasAttribute("data-bind-setting")) {
+        form.setting = t.value;
+        form.open = true;
+        form.hi = 0;
+        var box = t.parentNode, list = box.querySelector(".pickr__list");
+        if (list) list.remove();
+        box.insertAdjacentHTML("beforeend", listHtml());
+        t.setAttribute("aria-expanded", String(!!box.querySelector(".pickr__list")));
+      } else if (t.hasAttribute("data-bind-value")) form.value = t.value;
+    });
+    el.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!t.hasAttribute("data-bind-setting")) return;
+      var list = matches();
+      if (!form.open || !list.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        form.hi = (form.hi + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length;
+        U.$$(".pickr__opt", el).forEach(function (o, i) { o.setAttribute("aria-selected", String(i === form.hi)); });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        form.setting = list[form.hi];
+        form.open = false;
+        render();
+        el.querySelector("[data-bind-value]").focus();
+      } else if (e.key === "Escape") { form.open = false; render(); el.querySelector("[data-bind-setting]").focus(); }
+    });
+    el.addEventListener("focusout", function (e) {
+      if (!e.target.hasAttribute || !e.target.hasAttribute("data-bind-setting")) return;
+      setTimeout(function () {
+        if (el.contains(document.activeElement) && document.activeElement.closest(".pickr")) return;
+        if (form.open) { form.open = false; var l = el.querySelector(".pickr__list"); if (l) l.remove(); }
+      }, 120);
     });
   }
 
-  var wired = false;
   B.register("binds", {
     render: function (mount) {
-      render(mount);
-      if (!wired) { wire(mount); wired = true; }
-    }
+      if (mountEl !== mount) { mountEl = mount; wire(mount); }
+      render();
+    },
+    count: function () { return B.S.binds.length; },
+    reset: function () { B.S.binds.length = 0; stopListening(); render(); }
   });
 })();

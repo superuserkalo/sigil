@@ -2,41 +2,53 @@
 // own data files (site/data/configs/*.json); files the visitor picks are read in the browser and
 // never sent anywhere. The whole build lives in the address's hash, so a link shares it.
 //
-// Three modes. Pack (the default): one page of rows to switch, Your pack beside it with one
-// download (configs-pack.js holds the model, configs-pack-view.js draws it). Advanced: a flow,
-// one step on screen (Config, Tune, Crosshair, Binds, Settings, HUD, Files), Your build beside
-// it, the files on the last step; a pack opens there as a config to fine-tune. Server: a mode of
-// its own. Form controls are drawn by controls.js and the Controls block in configs.css.
+// One builder in seven steps (Config, Performance, Crosshair, Binds, Settings, HUD, Files), one on
+// screen, Back and Next under it, the result (FPS gain and Download) always beside it or docked
+// under it. The gameinfo.gi is a pack (configs-pack.js): a base config and rows. This file holds
+// the state, the share link, the files and the zip, the flow, the result, the "i" popover, and the
+// Config, Performance, View and Files parts. Crosshair, Binds, Settings and HUD register from
+// their own scripts. The controls are configs-ui.js; the styles config-builder.css.
 (function () {
   "use strict";
 
+  // Server mode moved to its own page. Old links to it (#server, #server~..., ?mode=server) go there.
+  (function () {
+    var tab = location.hash.replace(/^#/, "").split("~")[0];
+    var q = location.search;
+    if (tab === "server" || /[?&](mode|tab)=server(&|$)/.test(q) || /[?&]server(&|=|$)/.test(q)) location.replace("/server-hosting");
+  })();
+
   var root = document.querySelector(".cb");
-  if (!root || !window.SigilPatch || !window.SigilGuard || !window.SigilControls) return;
+  if (!root || !window.SigilPatch || !window.SigilGuard || !window.SigilUI || !window.SigilPack) return;
   var P = window.SigilPatch;
   var G = window.SigilGuard;
   var X = window.SigilCrosshair;
-  var C = window.SigilControls;
   var SC = window.SigilShowcase;
   var Z = window.SigilZip;
   var SP = window.SigilPack;
+  var U = window.SigilUI;
+  var $ = U.$, $$ = U.$$, h = U.esc, clamp = U.clamp;
 
   var SITE = "https://sigilmods.app/deadlock-config";
-  var GROUPS = [["light", "Light"], ["balanced", "Balanced"], ["maxfps", "Max FPS"], ["potato", "Potato"]];
-  // The steps of the player flow, as the page lists them, and every address a link may name.
-  var STEPS = Array.prototype.map.call(root.querySelectorAll(".cb-step"), function (a) { return a.getAttribute("data-step"); });
-  var STEP_NAME = {};
-  Array.prototype.forEach.call(root.querySelectorAll(".cb-step"), function (a) {
-    STEP_NAME[a.getAttribute("data-step")] = a.querySelector(".cb-step__name").textContent;
-  });
-  var TABS = ["pack"].concat(STEPS, ["server"]);
+  var STEPS = $$(".steps__b", root).map(function (a) { return { id: a.getAttribute("data-v"), label: $(".steps__l", a).textContent }; });
+  var STEP_IDS = STEPS.map(function (s) { return s.id; });
+  // Hashes older links use: Pack mode and its Tune step are the Config and Performance steps now.
+  var ALIAS = { pack: "config", tune: "performance", "": "config" };
+  var docked = window.matchMedia("(max-width: 1100px)");
 
-  // ---------------------------------------------------------------- helpers
-
-  function h(text) { return G.escapeHtml(text); }
-  function $(sel, el) { return (el || document).querySelector(sel); }
-  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
+  function pctText(x) { return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(1) + "%"; }
+  function intText(x) { return String(Math.round(x)); }
+  function isTrue(v) { return /^(1|true)$/i.test(String(v == null ? "" : v).trim().replace(/^"|"$/g, "")); }
+  function sameValue(a, b) {
+    if (a == null || b == null) return false;
+    var x = String(a).trim().replace(/^"|"$/g, "").toLowerCase(), y = String(b).trim().replace(/^"|"$/g, "").toLowerCase();
+    var bool = { "true": "1", "false": "0" };
+    x = bool[x] || x; y = bool[y] || y;
+    return x === y || (x !== "" && y !== "" && !isNaN(Number(x)) && !isNaN(Number(y)) && Number(x) === Number(y));
+  }
+  var ARROW_OUT = '<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7"/></svg>';
 
   function b64encode(text) {
     var bytes = new TextEncoder().encode(text);
@@ -65,6 +77,7 @@
 
   function copy(text, button) {
     var done = function () {
+      if (!button) return;
       var label = button.textContent;
       button.textContent = "Copied";
       setTimeout(function () { button.textContent = label; }, 1400);
@@ -86,51 +99,13 @@
   root.appendChild(live);
   function say(text) { live.textContent = ""; setTimeout(function () { live.textContent = text; }, 30); }
 
-  // Redraws part of the page and puts the focus back on the control that had it. Controls in a
-  // redrawn part carry an id, so the same one can be found again.
-  function redraw(fn) {
-    var active = document.activeElement;
-    var id = active && active !== document.body ? active.id : "";
-    var caret = null;
-    try { if (active && typeof active.selectionStart === "number") caret = active.selectionStart; } catch (_) { /* not a text field */ }
-    fn();
-    C.enhance(root);
-    if (SC) SC.watch(root);
-    if (!id) return;
-    var again = document.getElementById(id);
-    if (!again || again === document.activeElement) return;
-    again.focus({ preventScroll: true });
-    try { if (caret != null && again.setSelectionRange) again.setSelectionRange(caret, caret); } catch (_) { /* not a text field */ }
-  }
-  // After a `change`: the browser first finishes moving the focus (Tab, a click elsewhere), then
-  // the part is redrawn around wherever the focus went.
-  function soon(fn) { setTimeout(function () { redraw(fn); }, 0); }
-  function domId(text) { return String(text).replace(/[^A-Za-z0-9_-]/g, "_"); }
-  // Remembers a disclosure the visitor opened or closed. The click is the visitor's; a `toggle`
-  // event also fires when a redraw writes an open one, and that must not count.
-  function track(mount, attr, store) {
-    mount.addEventListener("click", function (e) {
-      var summary = e.target.closest("summary");
-      var details = summary && summary.parentNode;
-      if (!details || !details.hasAttribute(attr)) return;
-      setTimeout(function () { store(details.getAttribute(attr), details.open); }, 0);
-    });
-  }
-
   // ---------------------------------------------------------------- data
 
-  var D = { perf: null, convars: {}, commands: {}, crosshairs: [], showcase: null, pack: null, complock: null };
-  // The Pack mode's model (SigilPack.model), once perf.json, pack.json and complock.json are in.
-  var PM = null;
-
-  // Media for a choice (configs-showcase.js), or "" when the manifest has none for it.
-  function media(ids, o) {
-    if (!SC || !D.showcase) return "";
-    var entry = SC.lookup(D.showcase, ids);
-    if (!entry) return "";
-    return SC.mediaHtml(entry, Object.assign({ still: SC.reducedMotion() }, o || {}));
-  }
+  var D = { perf: null, convars: {}, commands: {}, crosshairs: [], pack: null, complock: null };
+  var PM = null;          // the pack model (SigilPack.model)
   var stockValues = {};
+  // In-game captures the owner has put in site/img/config/ (build.py lists them on the page).
+  var SHOTS = (root.getAttribute("data-captures") || "").split(" ").filter(Boolean);
 
   function fact(key) {
     var f = D.convars[key];
@@ -142,47 +117,33 @@
     var f = fact(key);
     return f ? f.d : null;
   }
-  function sameNumber(a, b) {
-    if (a == null || b == null) return false;
-    var x = String(a).trim().replace(/^"|"$/g, "").toLowerCase(), y = String(b).trim().replace(/^"|"$/g, "").toLowerCase();
-    if (x === y) return true;
-    var bool = { "true": "1", "false": "0" };
-    if (bool[x]) x = bool[x];
-    if (bool[y]) y = bool[y];
-    return x !== "" && y !== "" && !isNaN(Number(x)) && !isNaN(Number(y)) && Number(x) === Number(y);
-  }
 
   // ---------------------------------------------------------------- state and the share link
 
   var S = {
-    tab: "pack",
-    // The pack: its base gameinfo.gi and the rows the visitor changed (SigilPack).
+    tab: "config",
+    // The gameinfo.gi: a base config and the rows the visitor changed (SigilPack).
     pack: { base: null, rows: {} },
+    // The config the files are written from (the pack's, by id), its switches and single edits
+    // a link brought (older Advanced links). Kept so those links still write the same files.
     perf: { id: null, edits: {}, off: [], on: [], engine: true, video: 0 },
-    cmp: "",
     xh: X ? X.normalize(X.DEFAULTS) : null,
     binds: [],
     set: {},
     launch: {}
   };
+  var last = {};   // row -> the state it had before it was switched off
 
   function configById(id) {
     if (!D.perf) return null;
     for (var i = 0; i < D.perf.configs.length; i++) if (D.perf.configs[i].id === id) return D.perf.configs[i];
     return null;
   }
-  function linkOnlyById(id) {
-    if (!D.perf) return null;
-    for (var i = 0; i < D.perf.linkOnly.length; i++) if (D.perf.linkOnly[i].id === id) return D.perf.linkOnly[i];
-    return null;
-  }
-
-  // ---------------------------------------------------------------- the pack
 
   var packRes = null;   // the last SigilPack.compose result
 
   // Puts the pack's config in place: composed again, its look worked out as for any config, and
-  // listed with the configs so Advanced can open it. Returns the compose result.
+  // listed with the configs so a link's edits are checked against it. Returns the compose result.
   function syncPack() {
     if (!PM) return null;
     if (!S.pack.base || !PM.configs[S.pack.base]) S.pack.base = PM.base.default;
@@ -198,74 +159,21 @@
       if (at === -1) list.push(res.config); else list[at] = res.config;
     }
     packRes = res;
+    var before = S.perf.id;
+    S.perf.id = res.config.id;
+    // Switches belong to a config's own file; the pack has none of its own.
+    if (before && before !== S.perf.id) { S.perf.off = []; S.perf.on = []; }
     return res;
   }
-  function packId() { var r = packRes || syncPack(); return r ? r.config.id : null; }
-  // Whether the build's gameinfo.gi is the pack (Pack mode, or a pack opened in Advanced).
-  function usingPack() { return !!PM && !!S.perf.id && S.perf.id === packId(); }
-  function freshPerf(id) {
-    S.perf = { id: id, edits: {}, off: [], on: [], engine: true, video: 0 };
-    typed = Object.create(null);
-    suggestions = [];
-  }
-  // Pack mode works on the pack: a config picked in Advanced gives way to it.
-  function enterPack() {
-    if (!PM) return;
-    var id = syncPack().config.id;
-    if (S.perf.id !== id) freshPerf(id);
-  }
-
-  // The visitor switched a row or picked a variant (configs-pack-view.js). Edits made in Advanced
-  // on the row's settings give way to the row.
-  function setPackRow(id, state) {
-    var row = PM && SP.rowById(PM, id);
-    if (!row) return;
-    var was = usingPack() || S.tab === "pack";
-    var before = packId();
-    if (state === SP.defaultState(PM, PM.configs[S.pack.base], row)) delete S.pack.rows[id];
-    else S.pack.rows[id] = String(state);
-    Object.keys(S.perf.edits).forEach(function (k) {
-      if (PM.owners[k] === id) { delete S.perf.edits[k]; delete typed[k]; }
-    });
-    var res = syncPack();
-    if (was && S.perf.id !== res.config.id) {
-      S.perf.id = res.config.id;
-      // Switches belong to a config's own file; the pack has none of its own.
-      if (res.config.id !== before) { S.perf.off = []; S.perf.on = []; }
-    }
-    changed();
-  }
-
-  // A new base gameinfo.gi: the community rows start again from it, CompLock's rows stay.
-  function setPackBase(id) {
-    if (!PM || !PM.configs[id] || S.pack.base === id) return;
-    var keep = {};
-    Object.keys(S.pack.rows).forEach(function (k) {
-      var r = SP.rowById(PM, k);
-      if (r && r.kind === "complock") keep[k] = S.pack.rows[k];
-    });
-    S.pack = { base: id, rows: keep };
-    freshPerf(syncPack().config.id);
-    changed();
-  }
+  function currentConfig() { return configById(S.perf.id); }
+  function usingPack() { return !!packRes && !packRes.pristine; }
 
   function shareState() {
     var o = {};
     var p = S.perf;
-    var custom = Object.keys(p.edits).length || p.off.length || p.on.length || !p.engine || p.video;
-    if (usingPack()) {
-      // The link names the pack's choices, never its lines: they come from the page's own data.
-      var k = SP.encode(PM, S.pack);
-      if (Object.keys(k).length || S.tab !== "pack") o.k = k;
-      if (custom) {
-        o.p = { i: p.id };
-        if (Object.keys(p.edits).length) o.p.e = p.edits;
-        if (p.off.length) o.p.f = p.off;
-        if (p.on.length) o.p.n = p.on;
-        if (!p.engine) o.p.g = 0;
-        if (p.video) o.p.v = p.video;
-      }
-    } else if (p.id && (custom || !D.perf || p.id !== D.perf.defaultId)) {
+    var k = PM ? SP.encode(PM, S.pack) : {};
+    if (Object.keys(k).length) o.k = k;
+    if (Object.keys(p.edits).length || p.off.length || p.on.length || !p.engine || p.video) {
       o.p = { i: p.id };
       if (Object.keys(p.edits).length) o.p.e = p.edits;
       if (p.off.length) o.p.f = p.off;
@@ -292,21 +200,26 @@
 
   // A shared link is someone else's text. readHash only takes the tab and the raw build; applyLink
   // puts it in place once Valve's lists are loaded, through SigilGuard.cleanLink, and remembers what
-  // it dropped so Your build can say so.
+  // it dropped so the notice can say so.
   var pendingLink = null;
-  // gameinfo.gi edits the visitor typed on this page. Every other edit came from a link and is
-  // checked by SigilGuard.checkEdit each time a file is made (gameinfoOptions).
+  var lastCode = null;
+  // gameinfo.gi edits the visitor made on this page. Every other edit came from a link and is
+  // checked by SigilGuard each time a file is made (gameinfoOptions).
   var typed = Object.create(null);
-  // Values a link suggests for the config's own settings. Never written, copied or downloaded
-  // until the visitor applies one; then it is one of their edits.
+  // Values a link suggests for the config's own settings: never written until the visitor applies one.
   var suggestions = [];
   var linkReport = null;   // { dropped: [text] } once a link was applied
 
+  function tabOf(hash) {
+    var t = hash.replace(/^#/, "").split("~")[0];
+    if (has(ALIAS, t)) t = ALIAS[t];
+    return STEP_IDS.indexOf(t) !== -1 ? t : null;
+  }
   function readHash() {
     var hash = location.hash.replace(/^#/, "");
     var at = hash.indexOf("~");
-    var tab = at === -1 ? hash : hash.slice(0, at);
-    if (TABS.indexOf(tab) !== -1) S.tab = tab;
+    var tab = tabOf(hash);
+    if (tab) S.tab = tab;
     if (at === -1) return false;
     var code = hash.slice(at + 1);
     if (code === lastCode) return false;
@@ -315,40 +228,39 @@
       var o = JSON.parse(b64decode(code));
       if (!o || typeof o !== "object") throw new Error("not a build");
       pendingLink = o;
-      // The config the link names can be shown before the lists arrive; it changes no file.
-      if (o.p && typeof o.p.i === "string") S.perf.id = o.p.i;
       return true;
     } catch (_) {
       say("That build link could not be read. Starting from the defaults.");
       return false;
     }
   }
-  var lastCode = null;
-  var dataReady = false;
 
   function applyLink() {
-    if (!pendingLink || !D.perf) return;
+    if (!pendingLink || !D.perf || !PM) return;
     var o = pendingLink;
     pendingLink = null;
-    // The pack first: its config is what the link's gameinfo.gi edits are checked against.
-    var packDropped = [];
-    var withPack = !!(o.k && PM);
-    if (withPack) {
+    var dropped = [];
+    var named = o.p && typeof o.p.i === "string" ? o.p.i : "";
+    if (o.k) {
       var dk = SP.decode(PM, o.k);
       S.pack = dk.pack;
-      packDropped = dk.dropped;
-      syncPack();
-      if (!(o.p && typeof o.p.i === "string")) S.perf.id = packId();
-    }
-    var id = o.p && typeof o.p.i === "string" ? o.p.i : S.perf.id;
-    var config = configById(id);
-    var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: TABS, config: config });
+      dropped = dropped.concat(dk.dropped);
+    } else if (named && named !== SP.PACK_ID && PM.configs[named]) {
+      // A link from before the pack (Advanced): that config's own file, without CompLock's rows,
+      // so its switches, version and edits write what they wrote then.
+      var rows = {};
+      PM.rows.forEach(function (r) { if (r.kind === "complock" && SP.defaultState(PM, PM.configs[named], r) !== "0") rows[r.id] = "0"; });
+      S.pack = { base: named, rows: rows };
+    } else S.pack = { base: PM.base.default, rows: {} };
+    S.perf = { id: null, edits: {}, off: [], on: [], engine: true, video: 0 };
+    syncPack();
+    var config = currentConfig();
+    // The link's edits are checked against the config it was made on.
+    var res = G.cleanLink(o, { convars: D.convars, commands: D.commands, tabs: STEP_IDS.concat(["pack", "tune", "performance"]), config: configById(named) || config });
     var st = res.state;
-    S.perf = { id: S.perf.id, edits: {}, off: [], on: [], engine: true, video: 0 };
     typed = Object.create(null);
     suggestions = [];
     if (st.p) {
-      S.perf.id = configById(st.p.i) || linkOnlyById(st.p.i) ? st.p.i : D.perf.defaultId;
       S.perf.edits = st.p.e || {};
       S.perf.off = st.p.f || [];
       S.perf.on = st.p.n || [];
@@ -360,8 +272,17 @@
     S.binds = st.b || [];
     S.set = st.s || {};
     S.launch = st.l || {};
+    // The field of view now lives in gameinfo.gi (Settings, View). One set in autoexec.cfg by an
+    // older link moves there when the slider can show it; the game reads the same value either way.
+    var fovRow = SP.rowById(PM, "fov");
+    var fov = Number(S.set.citadel_camera_hero_fov);
+    if (fovRow && fovRow.range && has(S.set, "citadel_camera_hero_fov") && fov >= fovRow.range.min && fov <= fovRow.range.max && !has(S.pack.rows, "fov")) {
+      S.pack.rows.fov = fov === 90 ? "0" : SP.exactState(fovRow, fov);
+      delete S.set.citadel_camera_hero_fov;
+      syncPack();
+    }
+    dropped = dropped.concat(res.dropped);
     var keys = Object.keys(o).filter(function (k) { return k !== "k"; });
-    var dropped = packDropped.concat(res.dropped);
     // A link that only names pack choices sets nothing but the page's own data: no review needed.
     linkReport = keys.length || dropped.length ? { dropped: dropped } : null;
   }
@@ -378,282 +299,7 @@
     }, 150);
   }
 
-  // ---------------------------------------------------------------- the flow
-
-  var playerStep = "performance"; // the step to come back to from Server mode
-
-  function stepIndex(id) { return STEPS.indexOf(id); }
-  function nextStep() {
-    var i = stepIndex(S.tab);
-    if (i === -1 || i >= STEPS.length - 1) return null;
-    // A config that Sigil applies from GameBanana has nothing to tune here.
-    if (STEPS[i] === "performance" && !currentConfig() && D.perf) return STEPS[i + 2] || null;
-    return STEPS[i + 1];
-  }
-  function prevStep() {
-    var i = stepIndex(S.tab);
-    return i > 0 ? STEPS[i - 1] : null;
-  }
-
-  function hashNow() {
-    var link = shareLink();
-    return link.slice(link.indexOf("#"));
-  }
-
-  // o: { push: add a history entry, animate: a pointer started it, focus: move focus to the step }
-  function showStep(id, o) {
-    o = o || {};
-    if (TABS.indexOf(id) === -1) id = "pack";
-    var from = S.tab;
-    S.tab = id;
-    var server = id === "server";
-    var pack = id === "pack";
-    if (!server && !pack) playerStep = id;
-    if (pack) enterPack();
-    root.setAttribute("data-step", id);
-    root.classList.toggle("is-server", server);
-    root.classList.toggle("is-pack", pack);
-    var buildTitle = $("#build-title", root);
-    if (buildTitle) buildTitle.textContent = pack ? "Your pack" : "Your build";
-    $$(".cb-step", root).forEach(function (a) {
-      if (a.getAttribute("data-step") === id) a.setAttribute("aria-current", "step");
-      else a.removeAttribute("aria-current");
-    });
-    $$(".cb-panel", root).forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== id; });
-    var rail = server ? "server" : id === "files" ? "files" : "build";
-    $$("[data-rail]", root).forEach(function (el) { el.hidden = el.getAttribute("data-rail") !== rail; });
-    closeSheet(false);
-    renderMode();
-    renderStepPick();
-    renderNav();
-    renderBar();
-    if (pack) { renderPackView(); renderBuild(); }
-    else if (id === "tune") renderTune();
-    else if (id === "files") renderFiles();
-    else if (id === "crosshair" && xhMount && X && D.perf) drawXh();
-    // Their notes follow the config (the values its gameinfo.gi sets), which may have changed.
-    else if ((id === "settings" || id === "hud") && modulesReady) mountModule(id);
-    var panel = $("#p-" + id, root);
-    if (o.animate && from !== id && panel) {
-      // Comes in from the side it lies on; nothing waits for it, so it cannot hold up a click.
-      var forward = TABS.indexOf(id) >= TABS.indexOf(from);
-      panel.style.setProperty("--cb-from", (forward ? 8 : -8) + "px");
-      panel.classList.add("is-entering");
-      void panel.offsetWidth;
-      panel.classList.remove("is-entering");
-    }
-    if (o.focus && panel) {
-      var top = $(".cb-steps", root).getBoundingClientRect().top;
-      if (top < 68 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 76, behavior: "instant" });
-      panel.focus({ preventScroll: true });
-    }
-    if (o.push && from !== id) {
-      clearTimeout(writing);
-      var hash = hashNow();
-      var at = hash.indexOf("~");
-      lastCode = at === -1 ? null : hash.slice(at + 1);
-      history.pushState({ cb: 1 }, "", hash);
-    } else writeHash();
-  }
-
-  function go(where, e) {
-    var to = where === "next" ? nextStep() : where === "prev" ? prevStep() : where;
-    if (!to) return;
-    // A click made with the keyboard reports no pointer detail: that change is instant.
-    showStep(to, { push: true, focus: true, animate: !e || e.detail !== 0 });
-  }
-
-  var modeMount = null, pickMount = null, navMount = null, barMount = null;
-
-  function renderMode() {
-    if (!modeMount) return;
-    var value = S.tab === "server" ? "server" : S.tab === "pack" ? "pack" : "player";
-    if (!modeMount.firstChild) {
-      modeMount.innerHTML = C.html.seg([["pack", "Pack"], ["player", "Advanced"], ["server", "Server"]], { name: "cb-mode", value: value, label: "What to build", attrs: { "data-mode": true } });
-    }
-    $$("[data-mode]", modeMount).forEach(function (r) { r.checked = r.value === value; });
-  }
-
-  // On a narrow screen the stepper is one dropdown and a progress line.
-  function renderStepPick() {
-    if (!pickMount) return;
-    var i = stepIndex(S.tab);
-    if (i === -1) { pickMount.innerHTML = ""; return; }
-    redraw(function () {
-      pickMount.innerHTML = C.html.select(STEPS.map(function (s, n) { return [s, (n + 1) + ". " + STEP_NAME[s]]; }),
-        { id: "cb-step-pick", value: S.tab, label: "Step " + (i + 1) + " of " + STEPS.length, attrs: { "data-step-pick": true } }) +
-        '<span class="cb-progress" aria-hidden="true"><span style="width:' + (((i + 1) / STEPS.length) * 100).toFixed(2) + '%"></span></span>';
-    });
-  }
-
-  function renderNav() {
-    if (!navMount) return;
-    var next = nextStep(), prev = prevStep();
-    if (S.tab === "server" || S.tab === "pack") { navMount.innerHTML = ""; return; }
-    var out = [];
-    out.push(prev ? '<button type="button" class="cb-btn" id="nav-prev" data-go="prev">Back</button>' : "<span></span>");
-    out.push('<span class="cb-nav__end">');
-    if (next && next !== "files") out.push('<button type="button" class="linkbtn" id="nav-files" data-go="files">Skip to files</button>');
-    if (next) out.push('<button type="button" class="btn btn--small" id="nav-next" data-go="next">' + (next === "files" ? "Get your files" : "Next: " + h(STEP_NAME[next])) + "</button>");
-    out.push("</span>");
-    redraw(function () { navMount.innerHTML = out.join(""); });
-  }
-
-  // ---------------------------------------------------------------- the bar and sheet (narrow screens)
-
-  var sheetOpen = false;
-  var scrim = null;
-
-  function buildLine() {
-    if (!D.perf) return "Loading";
-    var parts = [];
-    var c = currentConfig(), lo = c ? null : linkOnlyById(S.perf.id);
-    if (c) parts.push(c.name); else if (lo) parts.push(lo.name);
-    var a = autoexecParts();
-    if (a.length) parts.push(a.join(", ").toLowerCase());
-    return parts.join(", ");
-  }
-
-  function renderBar() {
-    if (!barMount) return;
-    var next = nextStep();
-    if (S.tab === "pack") {
-      if (!PV || !PM) { barMount.innerHTML = ""; return; }
-      redraw(function () {
-        barMount.innerHTML =
-          '<button type="button" class="cb-bar__build" id="bar-build" data-sheet-open data-probe-ok="clipped" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
-          '<span class="cb-bar__label">Your pack</span><span class="cb-bar__sum">' + h(PV.barLine()) + "</span></button>" +
-          '<button type="button" class="btn btn--small" id="bar-zip" data-zip>Download</button>';
-      });
-      return;
-    }
-    if (S.tab === "server" || S.tab === "files") { barMount.innerHTML = ""; return; }
-    redraw(function () {
-      barMount.innerHTML =
-        '<button type="button" class="cb-bar__build" id="bar-build" data-sheet-open data-probe-ok="clipped" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
-        '<span class="cb-bar__label">Your build</span><span class="cb-bar__sum">' + h(buildLine()) + "</span></button>" +
-        (next ? '<button type="button" class="btn btn--small" id="bar-next" data-go="next">' + (next === "files" ? "Get files" : "Next") + "</button>" : "");
-    });
-  }
-
-  function sheetBox() { return $('[data-rail="build"]', root); }
-
-  function openSheet() {
-    var box = sheetBox();
-    if (!box || sheetOpen) return;
-    sheetOpen = true;
-    if (!scrim) {
-      scrim = document.createElement("div");
-      scrim.className = "cb-scrim";
-      scrim.addEventListener("click", function () { closeSheet(true); });
-      root.appendChild(scrim);
-    }
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    void box.offsetWidth;
-    root.classList.add("is-sheet");
-    var opener = $("[data-sheet-open]", root);
-    if (opener) opener.setAttribute("aria-expanded", "true");
-    var first = $("[data-sheet-close]", box);
-    if (first) first.focus({ preventScroll: true });
-  }
-
-  function closeSheet(focus) {
-    if (!sheetOpen) return;
-    sheetOpen = false;
-    var box = sheetBox();
-    root.classList.remove("is-sheet");
-    if (box) { box.removeAttribute("role"); box.removeAttribute("aria-modal"); }
-    var opener = $("[data-sheet-open]", root);
-    if (opener) { opener.setAttribute("aria-expanded", "false"); if (focus) opener.focus({ preventScroll: true }); }
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (!sheetOpen) return;
-    if (e.key === "Escape") { e.preventDefault(); closeSheet(true); return; }
-    if (e.key !== "Tab") return;
-    // Focus stays inside the sheet while it is open.
-    var items = $$("button, a[href], input, select, textarea", sheetBox()).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
-    if (!items.length) return;
-    var first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-
-  // ---------------------------------------------------------------- the tooltip
-
-  var tip = document.createElement("div");
-  tip.className = "cb-tip";
-  tip.id = "cb-tip";
-  tip.setAttribute("role", "tooltip");
-  tip.hidden = true;
-  document.body.appendChild(tip);
-  var tipFor = null;
-
-  function tipText(key) {
-    var f = fact(key);
-    if (!f) return "<strong>" + h(key) + "</strong><span>Not in the game's current list of settings.</span>";
-    var parts = ["<strong>" + h(key) + "</strong>"];
-    parts.push("<span>" + (f.help ? h(f.help) : "Valve wrote no description for this setting.") + "</span>");
-    var facts = "Default " + h(f.d === "" ? "empty" : f.d);
-    if (f.min != null || f.max != null) facts += ". Range " + h(f.min == null ? "any" : f.min) + " to " + h(f.max == null ? "any" : f.max);
-    parts.push("<span class=\"cb-tip__facts\">" + facts + ".</span>");
-    if (!f.gi) parts.push("<span class=\"cb-tip__warn\">Valve's list says the game ignores this one in gameinfo.gi.</span>");
-    else if (f.flags.indexOf("cheat") !== -1) parts.push("<span class=\"cb-tip__warn\">Cheat-protected: needs sv_cheats outside gameinfo.gi.</span>");
-    parts.push("<span class=\"cb-tip__src\">Valve's description, from the game's data.</span>");
-    return parts.join("");
-  }
-
-  function showTip(button) {
-    var key = button.getAttribute("data-key");
-    tipFor = button;
-    tip.innerHTML = tipText(key);
-    tip.hidden = false;
-    var r = button.getBoundingClientRect();
-    var w = Math.min(360, window.innerWidth - 24);
-    tip.style.width = w + "px";
-    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
-    var top = r.bottom + 6 + window.scrollY;
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
-    button.setAttribute("aria-describedby", "cb-tip");
-  }
-  function hideTip() {
-    if (tipFor) tipFor.removeAttribute("aria-describedby");
-    tipFor = null;
-    tip.hidden = true;
-  }
-  document.addEventListener("mouseover", function (e) {
-    var b = e.target.closest && e.target.closest(".cb-key");
-    if (b) showTip(b);
-    else if (tipFor && !(e.target.closest && e.target.closest(".cb-tip"))) hideTip();
-  });
-  document.addEventListener("focusin", function (e) {
-    var b = e.target.closest && e.target.closest(".cb-key");
-    if (b) showTip(b); else hideTip();
-  });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
-  window.addEventListener("scroll", function () { if (tipFor && document.activeElement !== tipFor) hideTip(); }, { passive: true });
-
-  // ---------------------------------------------------------------- performance: the model
-
-  var AREAS = [
-    ["shadows", "Shadows", /shadow|^csm_/i],
-    ["network", "Network", /^net_|^rate$|interp|lagcomp|cmdrate|updaterate|^sv_|^cl_tick/i],
-    ["camera", "Camera, HUD and visibility", /camera|fov|hud|glow|outline|crosshair|minimap|health|unit_status|player_model/i],
-    ["lighting", "Lighting and fog", /light|ssao|ao_|bloom|tonemap|exposure|^fog|_fog|volumetric|hdr|ambient|indirect|sky|sun|gi_|probe|lpv|reflect|ssr|colorcorrection/i],
-    ["particles", "Particles and effects", /particle|fx|effect|decal|rope|splash|impact|blood|ragdoll|phys|gib|wind|cloth|hair|water|tracer/i],
-    ["textures", "Textures and materials", /texture|mip|^mat_|material|aniso/i],
-    ["models", "Models and draw distance", /lod|farz|cull|fade|draw|model|detail|prop|grass|tree|foliage|screen_size|^sc_|distance/i]
-  ];
-  function areaOf(key) {
-    for (var i = 0; i < AREAS.length; i++) if (AREAS[i][2].test(key)) return AREAS[i][0];
-    return "other";
-  }
-  var AREA_LABEL = { other: "Everything else" };
-  AREAS.forEach(function (a) { AREA_LABEL[a[0]] = a[1]; });
-
-  function currentConfig() { return configById(S.perf.id); }
+  // ---------------------------------------------------------------- the gameinfo.gi config
 
   // The switches a gameinfo.gi is written with: every edit checked again here, as the file is made.
   function gameinfoOptions(config) {
@@ -661,7 +307,6 @@
     var clean = G.cleanEdits(D.convars, D.commands, G.configValues(config), o.edits, typed);
     return { optIns: o.optIns, engine: o.engine, edits: clean.edits };
   }
-
   function optionsFor(config) {
     var on = config.optIns.filter(function (o) {
       if (S.perf.off.indexOf(o.key) !== -1) return false;
@@ -670,7 +315,6 @@
     }).map(function (o) { return o.key; });
     return { optIns: on, engine: S.perf.engine, edits: S.perf.edits };
   }
-
   // exchange::effective: what the apply writes, in file order.
   function effective(config, options) {
     var out = [], seen = {};
@@ -684,8 +328,11 @@
     Object.keys(options.edits).sort().forEach(function (k) { push(k, options.edits[k]); });
     return out;
   }
-
-  // quality::Quality::from_values, for the group the build lands in after edits.
+  function giLines(c) {
+    if (!c) return [];
+    return effective(c, gameinfoOptions(c));
+  }
+  // quality::Quality::from_values, for the level a pack lands in.
   function quality(get) {
     var num = function (v) { if (v == null) return null; var n = Number(String(v).trim().replace(/^"|"$/g, "")); return isNaN(n) ? null : n; };
     var far = num(get("r_farz")), lod = num(get("sc_screen_size_lod_scale_override")), tex = num(get("r_texture_stream_max_resolution"));
@@ -704,801 +351,40 @@
     [["cut", "Cuts"], ["lowered", "Lowers"], ["kept", "Keeps"]].forEach(function (pair) {
       var list = names.filter(function (n) { return q[n[0]] === pair[0]; }).map(function (n) { return n[1]; });
       if (!list.length) return;
-      var text = list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
-      parts.push(pair[1] + " " + text + ".");
+      parts.push(pair[1] + " " + (list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]) + ".");
     });
     q.line = parts.join(" ");
     return q;
   }
-
-  function groupLabel(id) {
-    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === id) return GROUPS[i][1];
-    return id;
+  // What the build's gameinfo.gi writes, key -> value.
+  function configValues() {
+    var out = Object.create(null);
+    giLines(currentConfig()).forEach(function (kv) { out[kv[0]] = kv[1]; });
+    return out;
   }
 
-  // The rows the table can show for a config: its convars, its switches and the visitor's edits.
-  function rowsFor(config, options) {
-    var rows = [], seen = {};
-    var add = function (key, value, kind, extra) {
-      if (seen[key]) return;
-      seen[key] = true;
-      rows.push(Object.assign({ key: key, value: value, kind: kind, area: areaOf(key) }, extra || {}));
-    };
-    config.convars.forEach(function (kv) { add(kv[0], kv[1], "convar"); });
-    config.optIns.forEach(function (o) { add(o.key, o.value, "switch", { on: options.optIns.indexOf(o.key) !== -1, group: o.groupLabel }); });
-    Object.keys(S.perf.edits).forEach(function (k) { add(k, null, "added"); });
-    return rows;
-  }
+  // ---------------------------------------------------------------- autoexec.cfg and launch options
 
-  // What the gameinfo.gi of this build holds: how many settings, how many are the visitor's, and
-  // the level it lands in after their edits.
-  function buildFacts(c) {
-    var options = gameinfoOptions(c);
-    var eff = effective(c, options);
-    var values = {};
-    eff.forEach(function (kv) { values[kv[0]] = kv[1]; });
-    var q = quality(function (k) { return has(values, k) ? values[k] : null; });
-    return { count: eff.length + (S.perf.engine ? c.sectionOps.length : 0), edits: Object.keys(S.perf.edits).length, q: q, eff: eff };
-  }
-  function defaultCount(c) {
-    var on = c.optIns.filter(function (o) { return o.on; }).map(function (o) { return o.key; });
-    return effective(c, { optIns: on, engine: true, edits: {} }).length + c.sectionOps.length;
-  }
-  function giLine(c) {
-    var f = buildFacts(c);
-    return c.name + ", " + plural(f.count, "setting") + (f.edits ? ", " + f.edits + " yours" : "");
-  }
-
-  // ---------------------------------------------------------------- step 1: config
-
-  var perfMount = null;
-  var moreOpen = null;      // "More configs", once the visitor opened or closed it
-  var levelFilter = "all";
-  var gameinfoFile = null;   // { name, text }
-  var videoFile = null;      // { name, text }
-
-  // One config per level is offered first. Sigil's catalog marks these as the safe picks: its
-  // notes call Sqooky's "a safe first pick" and OptiLock FPS "OptiLock's recommended config";
-  // Potato is the page's default config.
-  var STARTERS = { light: "piggy", balanced: "optilock-fps", maxfps: "sqooky" };
-
-  function starters() {
-    return GROUPS.map(function (g) {
-      var c = configById(g[0] === "potato" ? D.perf.defaultId : STARTERS[g[0]]);
-      if (!c || c.group !== g[0]) c = D.perf.configs.filter(function (x) { return x.group === g[0]; })[0];
-      return c;
-    }).filter(Boolean);
-  }
-
-  function metaLine(c) {
-    var parts = [];
-    // A config without a stated version is known by its commit.
-    if (/^[0-9a-f]{7,40}$/.test(c.version)) parts.push("commit " + c.version.slice(0, 7));
-    else if (c.version) parts.push("v" + c.version.replace(/^v/, ""));
-    var when = SC ? SC.fmtDate(c.date) : c.date;
-    if (when) parts.push("updated " + when);
-    return parts.join(", ");
-  }
-
-  // "Updated 1 Dec 2026": when the author last changed the config (its upstream commit).
-  function freshHtml(c) {
-    var when = SC ? SC.fmtDate(c.date) : "";
-    return when ? '<span class="cb-cfg__fresh">Updated ' + h(when) + "</span>" : "";
-  }
-
-  function cardHtml(c, kind) {
-    var on = S.perf.id === c.id;
-    var level = groupLabel(c.group);
-    var blurb = (D.perf.groups.filter(function (x) { return x.id === c.group; })[0] || {}).blurb || "";
-    var body;
-    if (kind === "level") {
-      body = '<span class="cb-cfg__title">' + h(level) + "</span>" +
-        '<span class="cb-cfg__line">' + h(blurb) + "</span>" +
-        '<span class="cb-cfg__name">' + h(c.name) + ' <span class="cb-cfg__by">by ' + h(c.author) + "</span></span>" +
-        '<span class="cb-cfg__meta"><span>' + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span>" + freshHtml(c) + "</span>";
-    } else if (kind === "link") {
-      body = '<span class="cb-cfg__title">' + h(c.name) + "</span>" +
-        '<span class="cb-cfg__by">by ' + h(c.author) + "</span>" +
-        '<span class="cb-cfg__line">' + h(c.note) + "</span>" +
-        '<span class="cb-cfg__meta"><span>' + h(level) + '</span><span class="cb-tag">GameBanana</span></span>';
-    } else {
-      body = '<span class="cb-cfg__title">' + h(c.name) + (c.testing ? ' <span class="cb-tag">Testing</span>' : "") + "</span>" +
-        '<span class="cb-cfg__by">by ' + h(c.author) + "</span>" +
-        '<span class="cb-cfg__line">' + h(c.quality.line) + "</span>" +
-        '<span class="cb-cfg__meta"><span>' + h(level) + "</span><span>" + h(plural(defaultCount(c), "setting")) + '</span><span class="cb-tag">' + h(c.source.license) + "</span>" + freshHtml(c) + "</span>";
-    }
-    var pic = media(["config:" + c.id], { tag: "span", cls: "cb-cfg__media" });
-    return '<label class="ctl-card cb-cfg' + (pic ? " cb-cfg--media" : "") + '"><input type="radio" name="cb-config" id="cfg-' + h(domId(c.id)) + '" value="' + h(c.id) + '" data-pick' + (on ? " checked" : "") + ">" +
-      '<span class="ctl-card__body">' + pic + body + '<span class="ctl-card__mark" aria-hidden="true"></span></span></label>';
-  }
-
-  // One line over the cards: the config its author changed last, linked to that file's history.
-  function recentHtml() {
-    if (!SC) return "";
-    var c = SC.newest(D.perf.configs);
-    if (!c) return "";
-    var url = SC.historyUrl(c.link);
-    var name = url ? '<a class="textlink" href="' + h(url) + '" rel="noopener">' + h(c.name) + "</a>" : h(c.name);
-    return '<p class="cb-recent"><span class="cb-recent__k">Recently updated</span><span class="cb-recent__v">' + name +
-      ' <span class="cb-recent__when">' + h(SC.fmtDate(c.date)) + "</span></span></p>";
-  }
-
-  function moreList() {
-    var first = starters().map(function (c) { return c.id; });
-    return D.perf.configs.filter(function (c) { return first.indexOf(c.id) === -1 && !c.pack; }).map(function (c) { return [c, "full"]; })
-      .concat(D.perf.linkOnly.map(function (c) { return [c, "link"]; }));
-  }
-
-  function moreGridHtml() {
-    var list = moreList().filter(function (x) { return levelFilter === "all" || x[0].group === levelFilter; });
-    if (!list.length) return '<p class="cb-empty">No other config at this level.</p>';
-    var order = GROUPS.map(function (g) { return g[0]; });
-    list.sort(function (a, b) { return order.indexOf(a[0].group) - order.indexOf(b[0].group); });
-    return list.map(function (x) { return cardHtml(x[0], x[1]); }).join("");
-  }
-
-  function detailHtml() {
-    var c = currentConfig();
-    var lo = c ? null : linkOnlyById(S.perf.id);
-    if (lo) {
-      return '<h3 class="cb-detail__name">' + h(lo.name) + "</h3>" +
-        '<p class="cb-detail__note">' + h(lo.note) + " On GameBanana only: Sigil applies it.</p>" +
-        '<p class="cb-detail__facts"><a class="linkbtn" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a><a class="linkbtn" href="#get-sigil">Get Sigil</a></p>';
-    }
-    if (!c) return "";
-    if (c.pack) {
-      return '<h3 class="cb-detail__name">Your pack</h3>' +
-        '<p class="cb-detail__note">' + h(c.note) + " " + h(c.quality.line) + "</p>" +
-        '<p class="cb-detail__note">Values from ' + h(c.credit) + ". " + h(c.source.license) + ".</p>" +
-        '<p class="cb-detail__facts"><button type="button" class="linkbtn" id="detail-pack" data-go="pack">Back to Pack</button></p>';
-    }
-    var facts = ['<span>' + h(metaLine(c)) + "</span>", '<a class="linkbtn" href="' + h(c.link) + '" rel="noopener">Source</a>'];
-    if (c.source.license === "GPL-3.0") facts.push('<a class="linkbtn" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>');
-    else facts.push("<span>" + h(c.source.license) + "</span>");
-    return '<h3 class="cb-detail__name">' + h(c.name) + "</h3>" +
-      '<p class="cb-detail__note">' + h(c.note) + " " + h(c.quality.line) + "</p>" +
-      (c.basedOn ? '<p class="cb-detail__note">Built on ' + h(c.basedOn.join(", ")) + ".</p>" : "") +
-      '<p class="cb-detail__facts">' + facts.join("") + "</p>" +
-      // Files step: fileStatus replaces a config Sigil wrote and refuses a Grimoire one.
-      '<p class="cb-compat">One config per gameinfo.gi: this replaces one Sigil applied. Turn a Grimoire config off first.</p>';
-  }
-
-  function renderPerf() {
-    if (!perfMount || !D.perf) return;
-    var first = starters();
-    var more = moreList();
-    var inMore = more.some(function (x) { return x[0].id === S.perf.id; });
-    var open = moreOpen == null ? inMore : moreOpen || inMore;
-    var levels = [["all", "All"]].concat(GROUPS);
-    redraw(function () {
-      perfMount.innerHTML = recentHtml() +
-        '<div class="cb-cfgs" role="radiogroup" aria-label="Config">' + first.map(function (c) { return cardHtml(c, "level"); }).join("") + "</div>" +
-        '<details class="fold cb-fold cb-more-cfgs" data-more' + (open ? " open" : "") + '><summary><span class="cb-fold__label">More configs</span><span class="cb-fold__n">' + more.length + '</span><span class="qa__mark" aria-hidden="true"></span></summary>' +
-        '<div class="cb-fold__body"><div class="cb-toolbar">' + C.html.seg(levels, { name: "cb-level", value: levelFilter, label: "Level", attrs: { "data-level": true } }) + "</div>" +
-        '<div class="cb-cfgs" role="radiogroup" aria-label="More configs" data-more-grid>' + moreGridHtml() + "</div></div></details>" +
-        '<div class="cb-detail" data-detail aria-live="polite">' + detailHtml() + "</div>";
-    });
-  }
-
-  function pick(id) {
-    if (S.perf.id === id) return;
-    S.perf = { id: id, edits: S.perf.edits, off: [], on: [], engine: true, video: 0 };
-    suggestions = [];
-    editing = null;
-    if (S.cmp === id) S.cmp = "";
-    var detail = $("[data-detail]", perfMount);
-    if (detail) detail.innerHTML = detailHtml();
-    renderNav();
-    changed();
-    var c = configById(id) || linkOnlyById(id);
-    if (c) say(c.name + " selected.");
-  }
-
-  function wirePerf() {
-    track(perfMount, "data-more", function (_, open) { moreOpen = open; });
-    perfMount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-pick]")) pick(t.value);
-      else if (t.matches("[data-level]")) {
-        levelFilter = t.value;
-        $("[data-more-grid]", perfMount).innerHTML = moreGridHtml();
-      }
-    });
-  }
-
-  // ---------------------------------------------------------------- step 2: tune
-
-  var tuneMount = null;
-  var openAreas = {};      // group -> open, once the visitor opened or closed it
-  var editing = null;      // the setting whose row is open for editing
-
-  // The settings shown first, with a name a player knows. Each is a convar these configs set.
-  var KEYS = [
-    ["r_farz", "Draw distance", "number"],
-    ["sc_screen_size_lod_scale_override", "Model detail", "number"],
-    ["r_texture_stream_max_resolution", "Texture cap", "number"],
-    ["lb_enable_shadow_casting", "Shadows", "bool"],
-    ["r_ssao", "Ambient occlusion", "bool"],
-    ["r_particle_max_detail_level", "Particle detail", "number"],
-    ["r_grass_quality", "Grass", "number"],
-    ["cl_ragdoll_limit", "Ragdolls", "number"],
-    ["mat_colorcorrection", "Colour correction", "bool"],
-    ["fps_max", "Frame rate cap", "number"]
-  ];
-
-  function isTrue(v) { return /^(1|true)$/i.test(String(v == null ? "" : v).trim().replace(/^"|"$/g, "")); }
-
-  function keysHtml(c) {
-    var rows = rowsFor(c, optionsFor(c));
-    var byKey = {};
-    rows.forEach(function (r) { byKey[r.key] = r; });
-    var out = ['<div class="cb-keyrow cb-keyrow--head" aria-hidden="true"><span>Setting</span><span>Stock</span><span>Config</span><span>Yours</span><span></span></div>'];
-    KEYS.forEach(function (k) {
-      var key = k[0], r = byKey[key];
-      var configValue = r && r.kind !== "added" && !(r.kind === "switch" && !r.on) ? r.value : null;
-      var mine = has(S.perf.edits, key) ? S.perf.edits[key] : null;
-      var stock = stockOf(key);
-      var value = mine != null ? mine : configValue;
-      var id = "key-" + domId(key);
-      var ctl;
-      if (k[2] === "bool") {
-        ctl = C.html.toggle("", { id: id, checked: isTrue(value != null ? value : stock), label: k[1], attrs: { "data-edit-bool": key } });
-      } else {
-        ctl = '<input type="text" inputmode="decimal" class="ctl-num" id="' + id + '" data-edit="' + h(key) + '" value="' + h(value == null ? "" : value) + '" aria-label="' + h(k[1]) + '" autocomplete="off" spellcheck="false">';
-      }
-      out.push('<div class="cb-keyrow' + (mine != null ? " is-mine" : "") + '">' +
-        '<span class="cb-keyrow__name" data-ctl><span class="cb-keyrow__label">' + h(k[1]) + "</span>" +
-        '<button type="button" class="cb-key" id="' + id + '-tip" data-key="' + h(key) + '" title="' + h(key) + '" data-probe-ok="target clipped"><span>' + h(key) + "</span></button></span>" +
-        '<span class="cb-val" data-label="Stock">' + h(stock == null ? "" : stock) + "</span>" +
-        '<span class="cb-val is-config" data-label="Config">' + h(configValue == null ? "" : configValue) + "</span>" +
-        '<span class="cb-keyrow__ctl">' + ctl + "</span>" +
-        '<span class="cb-keyrow__end">' + (mine != null ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-undo="' + h(key) + '" aria-label="Reset ' + h(k[1]) + ' to the config">Reset</button>' : "") + "</span></div>");
-    });
-    return out.join("");
-  }
-
-  function optionsForOther(other) {
-    return { optIns: other.optIns.filter(function (o) { return o.on; }).map(function (o) { return o.key; }), engine: true, edits: {} };
-  }
-
-  function editHtml(r, configValue) {
-    var f = fact(r.key);
-    var mine = has(S.perf.edits, r.key) ? S.perf.edits[r.key] : "";
-    var id = "edit-" + domId(r.key);
-    var lines = [];
-    // The name links to its entry in the console command index.
-    lines.push('<p class="cb-edit__key"><a href="/deadlock-console-commands?q=' + encodeURIComponent("^" + r.key + "$") + '" title="Look it up in the console command index">' + h(r.key) + "</a></p>");
-    lines.push('<p class="cb-edit__help">' + h(f ? (f.help || "Valve wrote no description for this setting.") : "Not in Valve's public list of settings.") + "</p>");
-    if (f) {
-      var facts = "Default " + (f.d === "" ? "empty" : f.d);
-      if (f.min != null || f.max != null) facts += ". Range " + (f.min == null ? "any" : f.min) + " to " + (f.max == null ? "any" : f.max);
-      lines.push('<p class="cb-edit__facts">' + h(facts) + ".</p>");
-      if (!f.gi) lines.push('<p class="cb-warn">Valve\'s list says the game ignores this one in gameinfo.gi.</p>');
-      else if (f.flags.indexOf("cheat") !== -1) lines.push('<p class="cb-warn">Cheat-protected: needs sv_cheats outside gameinfo.gi.</p>');
-    }
-    lines.push('<div class="cb-edit__ctl"><label class="cb-label" for="' + id + '">Your value</label>' +
-      '<input class="ctl-input cb-mono" id="' + id + '" data-edit="' + h(r.key) + '" value="' + h(mine) + '" placeholder="' + h(configValue || stockOf(r.key) || "") + '" autocomplete="off" spellcheck="false">' +
-      (mine !== "" ? '<button type="button" class="linkbtn" id="' + id + '-reset" data-undo="' + h(r.key) + '">Reset</button>' : "") + "</div>");
-    return '<div class="cb-edit">' + lines.join("") + "</div>";
-  }
-
-  function rowHtml(r, other, otherValues) {
-    var stock = stockOf(r.key);
-    var mine = has(S.perf.edits, r.key) ? S.perf.edits[r.key] : "";
-    var configValue = r.kind === "added" || r.kind === "other" || r.kind === "valve" ? "" : r.value;
-    var open = editing === r.key;
-    var label = r.key + ". Stock " + (stock == null ? "unknown" : stock) + ". Config " + (configValue === "" ? "not set" : configValue) + (mine !== "" ? ". Yours " + mine : "") + ". Edit";
-    return '<div class="cb-row' + (mine !== "" ? " is-mine" : "") + (open ? " is-open" : "") + '">' +
-      '<button type="button" class="cb-row__btn" id="row-' + h(domId(r.key)) + '" data-row="' + h(r.key) + '" aria-expanded="' + open + '" aria-label="' + h(label) + '">' +
-      '<span class="cb-row__key" title="' + h(r.key) + '">' + h(r.key) + "</span>" +
-      '<span class="cb-val" data-label="Stock">' + h(stock == null ? "" : stock) + "</span>" +
-      '<span class="cb-val is-config" data-label="Config">' + h(configValue) + "</span>" +
-      (other ? '<span class="cb-val" data-label="' + h(other.name) + '">' + h(has(otherValues, r.key) ? otherValues[r.key] : "") + "</span>" : "") +
-      '<span class="cb-val is-mine" data-label="Yours">' + h(mine) + "</span></button>" +
-      (open ? editHtml(r, configValue) : "") + "</div>";
-  }
-
-  // A closed group holds no rows: they are written just before it opens (lazy holds how).
-  var lazy = {};
-  function groupHtml(id, label, count, body, open) {
-    lazy[id] = body;
-    return '<details class="fold cb-fold cb-area" data-area="' + h(id) + '"' + (open ? " open" : "") + '><summary id="area-' + h(id) + '"><span class="cb-fold__label">' + h(label) +
-      '</span><span class="cb-fold__n">' + count + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body">' + (open ? body() : "") + "</div></details>";
-  }
-
-  function tableHtml(c) {
-    var options = optionsFor(c);
-    var other = S.cmp ? configById(S.cmp) : null;
-    var otherValues = {};
-    if (other) effective(other, optionsForOther(other)).forEach(function (kv) { otherValues[kv[0]] = kv[1]; });
-    var rows = rowsFor(c, options);
-    var known = {};
-    rows.forEach(function (r) { known[r.key] = true; });
-    if (other) Object.keys(otherValues).forEach(function (k) {
-      if (!known[k]) { known[k] = true; rows.push({ key: k, value: null, kind: "other", area: areaOf(k) }); }
-    });
-    var filter = (S.filter || "").trim().toLowerCase();
-    var show = S.show === "mine" ? "mine" : "config";
-    var byArea = {};
-    var switches = [];
-    var shown = 0;
-    rows.forEach(function (r) {
-      var mine = has(S.perf.edits, r.key) ? S.perf.edits[r.key] : null;
-      var value = mine != null ? mine : r.value;
-      if (filter && r.key.toLowerCase().indexOf(filter) === -1) return;
-      if (show === "mine" && mine == null) return;
-      if (other && show !== "mine" && sameNumber(r.kind === "switch" && !r.on ? null : value, otherValues[r.key]) && !filter) return;
-      shown++;
-      if (r.kind === "switch") { switches.push(r); return; }
-      (byArea[r.area] = byArea[r.area] || []).push(r);
-    });
-    // A search and "Yours" open every group they leave rows in; a comparison keeps them closed,
-    // each with its count of differences.
-    var narrowed = !!filter || show !== "config";
-    var headHtml = function (cmp) {
-      return '<div class="cb-row cb-row--head" aria-hidden="true"><span>Setting</span><span>Stock</span><span>Config</span>' +
-        (cmp ? '<span title="' + h(cmp.name) + '">' + h(cmp.name) + "</span>" : "") + "<span>Yours</span></div>";
-    };
-    var head = headHtml(other);
-    var out = [];
-    var isOpen = function (id, list) {
-      if (list.some(function (r) { return r.key === editing; })) return true;
-      return narrowed ? true : !!openAreas[id];
-    };
-    if (switches.length) {
-      // The author's optional lines: on or off as a whole line.
-      out.push(groupHtml("optional", "Optional settings", switches.length, function () {
-        return '<div class="cb-opts">' + switches.map(function (r) {
-          return C.html.check(r.key + " " + r.value, { id: "opt-" + domId(r.key), checked: r.on, attrs: { "data-opt": r.key } },
-            ' <span class="cb-tag">' + h(r.group) + "</span>");
-        }).join("") + "</div>";
-      }, isOpen("optional", switches)));
-    }
-    AREAS.map(function (a) { return a[0]; }).concat(["other"]).forEach(function (area) {
-      var list = byArea[area];
-      if (!list) return;
-      out.push(groupHtml(area, AREA_LABEL[area], list.length, function () {
-        return '<div class="cb-rows' + (other ? " cb-rows--cmp" : "") + '" data-probe-ok="clipped">' + head + list.map(function (r) { return rowHtml(r, other, otherValues); }).join("") + "</div>";
-      }, isOpen(area, list)));
-    });
-    // A search also looks through every setting the game takes in gameinfo.gi, so one the config
-    // does not set can be added.
-    if (filter.length >= 2 && show !== "mine") {
-      var extra = Object.keys(D.convars).filter(function (k) {
-        var f = D.convars[k];
-        return !known[k] && k.toLowerCase().indexOf(filter) !== -1 && f[5] && !/(^| )cheat( |$)/.test(f[4]);
-      }).sort();
-      if (extra.length) {
-        var some = extra.slice(0, 12).map(function (k) { return { key: k, value: null, kind: "valve", area: "valve" }; });
-        shown += some.length;
-        out.push(groupHtml("valve", "Not in this config", extra.length, function () {
-          return '<div class="cb-rows" data-probe-ok="clipped">' + headHtml(null) + some.map(function (r) { return rowHtml(r, null, {}); }).join("") + "</div>" +
-            (extra.length > some.length ? '<p class="cb-note">' + (extra.length - some.length) + " more. Type more of the name.</p>" : "");
-        }, true));
-      }
-    }
-    if (!shown) {
-      out.push('<p class="cb-empty">' + (show === "mine" && !filter ? "No changes yet." : "No setting matches.") + "</p>");
-    }
-    return out.join("");
-  }
-
-  function extrasHtml(c) {
-    var out = [];
-    if (c.sectionOps.length) {
-      out.push(groupHtml("engine", "Engine sections", c.sectionOps.length, function () {
-        return C.html.toggle("Write the author's engine section edits", { id: "tune-engine", checked: S.perf.engine, attrs: { "data-engine": true } }) +
-          '<ul class="cb-lines">' + c.sectionOps.map(function (op) {
-            return "<li><span>" + h(op.path.join(" > ") + " > " + op.key) + "</span><span>" + (op.remove ? "commented out" : h(op.value)) + "</span></li>";
-          }).join("") + "</ul>";
-      }, !!openAreas.engine));
-    }
-    if (c.video.length) {
-      var set = c.video[Math.min(S.perf.video, c.video.length - 1)];
-      out.push(groupHtml("video", "video.txt", set.settings.length, function () {
-        return (c.video.length > 1 ? '<div class="cb-toolbar">' + C.html.seg(c.video.map(function (v, i) { return [i, v.label]; }), { name: "cb-video", value: S.perf.video, label: "Variant", attrs: { "data-video": true } }) + "</div>" : "") +
-          '<ul class="cb-lines">' + set.settings.map(function (kv) { return "<li><span>" + h(kv[0]) + "</span><span>" + h(kv[1]) + "</span></li>"; }).join("") + "</ul>";
-      }, !!openAreas.video));
-    }
-    if (c.held.length) {
-      out.push(groupHtml("held", "Left out of the author's file", c.held.length, function () {
-        return '<ul class="cb-lines cb-lines--why">' + c.held.map(function (x) { return "<li><span>" + h(x.key) + "</span><span>" + h(x.reason) + "</span></li>"; }).join("") + "</ul>";
-      }, !!openAreas.held));
-    }
-    return out.join("");
-  }
-
-  function tuneSummary(c) {
-    var f = buildFacts(c);
-    return c.name + " writes " + plural(f.count, "setting") + (f.edits ? ", " + f.edits + " of them yours" : "") + ". Level: " + groupLabel(f.q.group) + ".";
-  }
-
-  function renderTune() {
-    if (!tuneMount || !D.perf) return;
-    var c = currentConfig();
-    if (!c) {
-      var lo = linkOnlyById(S.perf.id);
-      redraw(function () {
-        tuneMount.innerHTML = '<div class="cb-blank"><p class="cb-blank__title">Nothing to tune here</p><p class="cb-note">' +
-          h(lo ? lo.name + " is on GameBanana only. Sigil applies it." : "Pick a config first.") +
-          '</p><p><button type="button" class="cb-btn" id="tune-back" data-go="performance">Pick another config</button></p></div>';
-      });
-      return;
-    }
-    var cmp = [["", "No comparison"]];
-    D.perf.configs.forEach(function (o) { if (o.id !== c.id) cmp.push([o.id, o.name]); });
-    redraw(function () {
-      tuneMount.innerHTML =
-        '<p class="cb-summary" data-summary>' + h(tuneSummary(c)) + "</p>" +
-        '<section class="cb-sec" aria-labelledby="tune-keys"><h3 class="cb-sec__title" id="tune-keys">Key settings</h3><div class="cb-keys" data-keys>' + keysHtml(c) + "</div></section>" +
-        '<section class="cb-sec" aria-labelledby="tune-all"><h3 class="cb-sec__title" id="tune-all">All settings</h3>' +
-        '<div class="cb-toolbar cb-toolbar--tune">' +
-        '<span class="field"><input type="search" class="field__in" id="tune-find" data-filter placeholder="Search settings" aria-label="Search settings" value="' + h(S.filter || "") + '" autocomplete="off" spellcheck="false">' +
-        '<button type="button" class="field__x" id="tune-find-clear" data-filter-clear aria-label="Clear the search"' + (S.filter ? "" : " hidden") + "></button></span>" +
-        C.html.seg([["config", "All"], ["mine", "Yours"]], { name: "cb-show", value: S.show === "mine" ? "mine" : "config", label: "Show", attrs: { "data-show": true } }) +
-        C.html.select(cmp, { id: "tune-cmp", value: S.cmp, label: "Compare with", attrs: { "data-cmp": true } }) +
-        "</div>" +
-        '<div data-table>' + tableHtml(c) + "</div><div data-extras>" + extrasHtml(c) + "</div></section>";
-    });
-  }
-
-  function refreshTable() {
-    var c = currentConfig();
-    if (c && tuneMount && $("[data-table]", tuneMount)) {
-      redraw(function () {
-        $("[data-table]", tuneMount).innerHTML = tableHtml(c);
-        $("[data-keys]", tuneMount).innerHTML = keysHtml(c);
-        $("[data-summary]", tuneMount).textContent = tuneSummary(c);
-      });
-    }
-    changed();
-  }
-
-  function setEdit(key, value, input) {
-    var c = currentConfig();
-    value = value.trim().replace(/^"|"$/g, "");
-    var row = c && rowsFor(c, optionsFor(c)).filter(function (r) { return r.key === key; })[0];
-    if (value === "" || (row && row.value != null && value === row.value && row.kind !== "added")) {
-      delete S.perf.edits[key];
-    } else if (!P.isValidEdit(key, value)) {
-      if (input) input.setAttribute("aria-invalid", "true");
-      say("That value cannot go into gameinfo.gi: no quotes, braces or line breaks.");
-      return;
-    } else {
-      S.perf.edits[key] = value;
-      typed[key] = true;
-      var f = fact(key);
-      var n = Number(value);
-      if (f && !isNaN(n) && ((f.min != null && n < f.min) || (f.max != null && n > f.max))) {
-        say(key + " is outside Valve's range " + f.min + " to " + f.max + ". It is kept; the game may clamp it.");
-      }
-    }
-    refreshTable();
-  }
-
-  // A switch among the key settings writes the value the way the config spells it (0 and 1, or
-  // true and false), so switching back leaves no edit behind.
-  function setBool(key, on) {
-    var c = currentConfig();
-    var row = c && rowsFor(c, optionsFor(c)).filter(function (r) { return r.key === key; })[0];
-    var words = !(row && row.value != null && /^[01]$/.test(String(row.value).trim()));
-    var value = words ? (on ? "true" : "false") : (on ? "1" : "0");
-    if (row && row.value != null && row.kind !== "added" && isTrue(row.value) === on) value = row.value;
-    setEdit(key, value, null);
-  }
-
-  function wireTune() {
-    track(tuneMount, "data-area", function (area, open) { openAreas[area] = open; });
-    // A group's rows are written before it opens, so the opening shows them. A click on the
-    // summary comes first; anything else that opens it (find in page, a script) is caught after.
-    var fill = function (details) {
-      var body = $(".cb-fold__body", details);
-      var id = details.getAttribute("data-area");
-      if (body && !body.firstChild && lazy[id]) { body.innerHTML = lazy[id](); C.enhance(body); }
-    };
-    tuneMount.addEventListener("click", function (e) {
-      var summary = e.target.closest("summary");
-      var details = summary && summary.parentNode;
-      if (details && details.hasAttribute("data-area") && !details.open) fill(details);
-    }, true);
-    tuneMount.addEventListener("toggle", function (e) {
-      var d = e.target;
-      if (d.hasAttribute && d.hasAttribute("data-area") && d.open && !$(".cb-fold__body", d).firstChild) { openAreas[d.getAttribute("data-area")] = true; fill(d); }
-    }, true);
-    tuneMount.addEventListener("click", function (e) {
-      var t = e.target;
-      var undo = t.closest("[data-undo]");
-      if (undo) {
-        delete S.perf.edits[undo.getAttribute("data-undo")];
-        refreshTable();
-        say("Back to the config's value.");
-        return;
-      }
-      if (t.closest("[data-filter-clear]")) {
-        var find = $("[data-filter]", tuneMount);
-        find.value = "";
-        find.dispatchEvent(new Event("input", { bubbles: true }));
-        find.focus();
-        return;
-      }
-      var row = t.closest("[data-row]");
-      if (row) {
-        var key = row.getAttribute("data-row");
-        editing = editing === key ? null : key;
-        var c = currentConfig();
-        redraw(function () { $("[data-table]", tuneMount).innerHTML = tableHtml(c); });
-        if (editing) { var input = document.getElementById("edit-" + domId(key)); if (input) input.focus({ preventScroll: true }); }
-      }
-    });
-    tuneMount.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && editing && e.target.closest(".cb-row")) {
-        var key = editing;
-        editing = null;
-        var c = currentConfig();
-        $("[data-table]", tuneMount).innerHTML = tableHtml(c);
-        var btn = document.getElementById("row-" + domId(key));
-        if (btn) btn.focus({ preventScroll: true });
-      }
-    });
-    tuneMount.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t.matches("[data-filter]")) {
-        S.filter = t.value;
-        $("[data-filter-clear]", tuneMount).hidden = !t.value;
-        var c = currentConfig();
-        if (c) $("[data-table]", tuneMount).innerHTML = tableHtml(c);
-      }
-    });
-    tuneMount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-show]")) { S.show = t.value; soon(refreshTable); }
-      else if (t.matches("[data-cmp]")) { S.cmp = t.value; soon(refreshTable); }
-      else if (t.matches("[data-edit]")) { var key = t.getAttribute("data-edit"), value = t.value; soon(function () { setEdit(key, value, t); }); }
-      else if (t.matches("[data-edit-bool]")) setBool(t.getAttribute("data-edit-bool"), t.checked);
-      else if (t.matches("[data-opt]")) {
-        var k = t.getAttribute("data-opt");
-        var c = currentConfig();
-        var def = c.optIns.filter(function (o) { return o.key === k; })[0];
-        S.perf.off = S.perf.off.filter(function (x) { return x !== k; });
-        S.perf.on = S.perf.on.filter(function (x) { return x !== k; });
-        if (t.checked && !def.on) S.perf.on.push(k);
-        if (!t.checked && def.on) S.perf.off.push(k);
-        $("[data-summary]", tuneMount).textContent = tuneSummary(c);
-        changed();
-      } else if (t.matches("[data-engine]")) {
-        S.perf.engine = t.checked;
-        $("[data-summary]", tuneMount).textContent = tuneSummary(currentConfig());
-        changed();
-      } else if (t.matches("[data-video]")) {
-        S.perf.video = Number(t.value) || 0;
-        openAreas.video = true;
-        soon(function () { $("[data-extras]", tuneMount).innerHTML = extrasHtml(currentConfig()); changed(); });
-      }
-    });
-  }
-
-  // ---------------------------------------------------------------- step 3: crosshair
-
-  var xhMount = null;
-  var XH_GROUPS = [
-    ["Lines", [["pipGap", "Gap"], ["pipHeight", "Length"], ["pipWidth", "Thickness"], ["pipOpacity", "Opacity"], ["pipGapStatic", "Fixed gap (does not spread)"]]],
-    ["Line outline", [["pipOutlineBorder", "Thickness"], ["pipOutlineGap", "Gap"], ["pipOutlineOpacity", "Opacity"]]],
-    ["Dot", [["dotSize", "Size"], ["dotOpacity", "Opacity"], ["dotOutlineBorder", "Outline thickness"], ["dotOutlineGap", "Outline gap"], ["dotOutlineOpacity", "Outline opacity"]]],
-    ["Heroes", [["disableHeroSpecificCrosshairs", "Use this crosshair on every hero"]]]
-  ];
-  var xhScale = 1;
-  var xhBg = "dark";
-  var xhZoom = 3;
-  var xhOpen = {};   // disclosure -> open
-
-  function fieldDef(name) {
-    for (var i = 0; i < X.FIELDS.length; i++) if (X.FIELDS[i][0] === name) return X.FIELDS[i];
-    return null;
-  }
-
-  function hex(r, g, b) {
-    return "#" + [r, g, b].map(function (v) { var s = Math.round(v).toString(16); return s.length === 1 ? "0" + s : s; }).join("");
-  }
-
-  function xhControl(name, label) {
-    var f = fieldDef(name);
-    var v = S.xh[name];
-    var id = "xh-" + name;
-    if (f[2] === "bool") {
-      return '<div class="cb-field cb-field--switch">' + C.html.toggle(label, { id: id, checked: !!v, attrs: { "data-xh": name } }) + "</div>";
-    }
-    var step = f[2] === "opacity" ? "0.05" : "1";
-    return '<div class="cb-field cb-field--range"><label class="cb-label" for="' + id + '">' + h(label) + "</label>" +
-      '<input type="range" class="ctl-range" id="' + id + '" data-xh="' + name + '" min="' + f[3] + '" max="' + f[4] + '" step="' + step + '" value="' + v + '">' +
-      '<input type="number" class="ctl-num" id="' + id + '-n" data-xh="' + name + '" min="' + f[3] + '" max="' + f[4] + '" step="' + step + '" value="' + v + '" aria-label="' + h(label) + ' value"></div>';
-  }
-
-  function colourHtml(prop, label) {
-    var value = hex(S.xh[prop + "R"], S.xh[prop + "G"], S.xh[prop + "B"]);
-    return '<div class="cb-field cb-field--colour"><span class="cb-label" id="xh-' + prop + '-label">' + h(label) + '</span><span class="ctl-color">' +
-      '<input type="color" id="xh-' + prop + '" data-xh-color="' + prop + '" value="' + value + '" aria-labelledby="xh-' + prop + '-label">' +
-      '<input type="text" class="ctl-input ctl-color__hex cb-mono" id="xh-' + prop + '-hex" value="' + value + '" maxlength="7" autocomplete="off" spellcheck="false" aria-label="' + h(label) + ' colour, hex"></span></div>';
-  }
-
-  function renderXh() {
-    if (!xhMount || !X) return;
-    var presets = (D.xhPresets || []).map(function (p) {
-      return '<button type="button" class="chip" id="xhp-' + h(domId(p.id)) + '" data-xhp="b:' + h(p.id) + '">' + h(p.name) + "</button>";
-    }).join("");
-    var community = D.crosshairs.map(function (p, i) {
-      return '<button type="button" class="cb-mini" id="xhc-' + i + '" data-xhp="c:' + i + '"><canvas width="44" height="44" data-mini="' + i + '" aria-hidden="true"></canvas><span>' + h(p.name) + "</span></button>";
-    }).join("");
-    var groups = XH_GROUPS.map(function (g) {
-      return '<fieldset class="cb-fs"><legend>' + h(g[0]) + "</legend>" + g[1].map(function (f) { return xhControl(f[0], f[1]); }).join("") +
-        (g[0] === "Heroes" ? '<p class="cb-compat" data-xh-hero-note' + (S.xh.disableHeroSpecificCrosshairs ? " hidden" : "") + ">Heroes you gave a crosshair of their own in game keep it.</p>" : "") + "</fieldset>";
-    }).join("");
-    redraw(function () {
-      xhMount.innerHTML = '<div class="cb-xh">' +
-        '<div class="cb-xh__stage"><div class="cb-xh__preview" data-sticky-bar><canvas class="cb-xh__canvas" width="320" height="320" role="img" aria-label="Crosshair preview"></canvas></div>' +
-        '<div class="cb-xh__view">' +
-        '<div class="cb-field cb-field--seg"><span class="cb-label" id="xh-scale-l">Screen</span>' + C.html.seg([["1", "1080p"], ["1.3333333", "1440p"], ["2", "4K"]], { name: "xh-scale", value: xhScale === 1 ? "1" : xhScale === 2 ? "2" : "1.3333333", labelledby: "xh-scale-l", fill: true, attrs: { "data-xh-scale": true } }) + "</div>" +
-        '<div class="cb-field cb-field--seg"><span class="cb-label" id="xh-zoom-l">Zoom</span>' + C.html.seg([["1", "1x"], ["2", "2x"], ["3", "3x"], ["4", "4x"]], { name: "xh-zoom", value: xhZoom, labelledby: "xh-zoom-l", fill: true, attrs: { "data-xh-zoom": true } }) + "</div>" +
-        '<div class="cb-field cb-field--seg"><span class="cb-label" id="xh-bg-l">Backdrop</span>' + C.html.seg([["dark", "Dark"], ["mid", "Grey"], ["light", "Light"]], { name: "xh-bg", value: xhBg, labelledby: "xh-bg-l", fill: true, attrs: { "data-xh-bg": true } }) + "</div>" +
-        "</div></div>" +
-        '<div class="cb-xh__ctl">' +
-        '<fieldset class="cb-fs"><legend>Start from</legend><div class="cb-chips">' + presets + "</div></fieldset>" +
-        '<fieldset class="cb-fs"><legend>Colour</legend><div class="cb-colours">' + colourHtml("color", "Crosshair") + colourHtml("outlineColor", "Outline") + "</div></fieldset>" +
-        groups + "</div></div>" +
-        (community ? '<details class="fold cb-fold" data-xh-disc="community"' + (xhOpen.community ? " open" : "") + '><summary><span class="cb-fold__label">Community crosshairs</span><span class="cb-fold__n">' + D.crosshairs.length + '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><div class="cb-minis">' + community + "</div></div></details>" : "") +
-        '<details class="fold cb-fold" data-xh-disc="console"' + (xhOpen.console ? " open" : "") + '><summary><span class="cb-fold__label">Console line</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body">' +
-        '<pre class="cb-pre"><code data-xh-console></code></pre>' +
-        '<p class="cb-acts"><button type="button" class="cb-btn" id="xh-copy" data-xh-copy>Copy</button><span class="cb-note">For the game console.</span></p></div></details>';
-    });
-    drawXh();
-    drawMinis();
-  }
-
-  function paint(ctx, size, c, scale, bg, zoom) {
-    var lay = X.layout(c, scale);
-    zoom = zoom || 1;
-    ctx.clearRect(0, 0, size, size);
-    ctx.fillStyle = bg === "light" ? "#d9d9d9" : bg === "mid" ? "#6b6b6b" : "#1c1c1c";
-    ctx.fillRect(0, 0, size, size);
-    var cx = Math.floor(size / 2), cy = Math.floor(size / 2);
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(zoom, zoom);
-    cx = 0; cy = 0;
-    var rgb = function (r, g, b, a) { return "rgba(" + r + "," + g + "," + b + "," + a + ")"; };
-    var outline = function (r, border, a) {
-      if (border <= 0 || a <= 0) return;
-      ctx.fillStyle = rgb(c.outlineColorR, c.outlineColorG, c.outlineColorB, a);
-      ctx.fillRect(cx + r.x, cy + r.y, r.w, border);
-      ctx.fillRect(cx + r.x, cy + r.y + r.h - border, r.w, border);
-      ctx.fillRect(cx + r.x, cy + r.y + border, border, r.h - 2 * border);
-      ctx.fillRect(cx + r.x + r.w - border, cy + r.y + border, border, r.h - 2 * border);
-    };
-    if (c.pipWidth > 0 && c.pipHeight > 0) {
-      lay.pipOutlines.forEach(function (r) { outline(r, lay.pipOutlineBorder, c.pipOutlineOpacity); });
-      ctx.fillStyle = rgb(c.colorR, c.colorG, c.colorB, c.pipOpacity);
-      lay.pips.forEach(function (r) { ctx.fillRect(cx + r.x, cy + r.y, r.w, r.h); });
-    }
-    if (c.dotSize > 0) {
-      outline(lay.dotOutline, lay.dotOutlineBorder, c.dotOutlineOpacity);
-      ctx.fillStyle = rgb(c.colorR, c.colorG, c.colorB, c.dotOpacity);
-      ctx.fillRect(cx + lay.dot.x, cy + lay.dot.y, lay.dot.w, lay.dot.h);
-    }
-    ctx.restore();
-  }
-
-  function drawXh() {
-    var canvas = $(".cb-xh__canvas", xhMount);
-    if (!canvas || !canvas.clientWidth) return;
-    var ratio = window.devicePixelRatio || 1;
-    var css = canvas.clientWidth;
-    // One crosshair pixel per screen pixel: the canvas is drawn at device resolution.
-    canvas.width = Math.round(css * ratio);
-    canvas.height = Math.round(css * ratio);
-    var g = canvas.getContext("2d");
-    g.imageSmoothingEnabled = false;
-    paint(g, canvas.width, S.xh, xhScale, xhBg, xhZoom);
-    $("[data-xh-console]", xhMount).textContent = X.consoleLine(S.xh);
-  }
-
-  function drawMinis() {
-    $$("[data-mini]", xhMount).forEach(function (canvas) {
-      var c = D.crosshairs[Number(canvas.getAttribute("data-mini"))];
-      if (c) paint(canvas.getContext("2d"), 44, X.clamp(X.normalize(c.config)), 1, "dark", 1);
-    });
-  }
-
-  function setXh(name, value) {
-    var next = Object.assign({}, S.xh);
-    var f = fieldDef(name);
-    next[name] = f[2] === "bool" ? !!value : Number(value);
-    S.xh = X.clamp(next);
-    $$('[data-xh="' + name + '"]', xhMount).forEach(function (el) {
-      if (el.type === "checkbox") el.checked = S.xh[name];
-      else if (el !== document.activeElement || el.type === "range") el.value = S.xh[name];
-    });
-    C.sync(xhMount);
-    var note = $("[data-xh-hero-note]", xhMount);
-    if (note) note.hidden = !!S.xh.disableHeroSpecificCrosshairs;
-    drawXh();
-    changed();
-  }
-
-  function wireXh() {
-    track(xhMount, "data-xh-disc", function (d, open) { xhOpen[d] = open; });
-    xhMount.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t.hasAttribute("data-xh")) {
-        if (t.type === "number" && t.value === "") return;
-        setXh(t.getAttribute("data-xh"), t.type === "checkbox" ? t.checked : t.value);
-      } else if (t.hasAttribute("data-xh-color")) {
-        var p = t.getAttribute("data-xh-color");
-        var v = t.value;
-        var next = Object.assign({}, S.xh);
-        next[p + "R"] = parseInt(v.slice(1, 3), 16);
-        next[p + "G"] = parseInt(v.slice(3, 5), 16);
-        next[p + "B"] = parseInt(v.slice(5, 7), 16);
-        S.xh = X.clamp(next);
-        drawXh();
-        changed();
-      }
-    });
-    xhMount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-xh-scale]")) { xhScale = Number(t.value); drawXh(); }
-      else if (t.matches("[data-xh-bg]")) { xhBg = t.value; drawXh(); }
-      else if (t.matches("[data-xh-zoom]")) { xhZoom = Number(t.value) || 1; drawXh(); }
-    });
-    xhMount.addEventListener("click", function (e) {
-      var p = e.target.closest("[data-xhp]");
-      if (p) {
-        var ref = p.getAttribute("data-xhp");
-        var settings = null, name = "";
-        if (ref.indexOf("b:") === 0) {
-          var b = (D.xhPresets || []).filter(function (x) { return x.id === ref.slice(2); })[0];
-          if (b) { settings = b.settings; name = b.name; }
-        } else {
-          var c = D.crosshairs[Number(ref.slice(2))];
-          if (c) { settings = Object.assign({}, c.config, { disableHeroSpecificCrosshairs: S.xh.disableHeroSpecificCrosshairs }); name = c.name; }
-        }
-        if (settings) {
-          S.xh = X.clamp(X.normalize(settings));
-          renderXh();
-          changed();
-          say(name + " loaded.");
-        }
-        return;
-      }
-      var copyBtn = e.target.closest("[data-xh-copy]");
-      if (copyBtn) copy(X.consoleLine(S.xh), copyBtn);
-    });
-  }
-
-  // ---------------------------------------------------------------- autoexec.cfg
-
-  var autoexecFile = null; // { name, text }
   var OUR_BEGIN = "// sigilmods.app begin";
   var OUR_END = "// sigilmods.app end";
+  var autoexecFile = null;  // { name, text }
+  var gameinfoFile = null;
+  var videoFile = null;
 
   function xhChanged() {
     if (!X) return false;
     return X.FIELDS.some(function (f) { return S.xh[f[0]] !== X.DEFAULTS[f[0]]; });
   }
-
   // Settings and binds, checked again as they are written (SigilGuard.autoexecLines).
-  function ourLines() {
-    return G.autoexecLines(D.convars, D.commands, S.set, S.binds);
-  }
-
+  function ourLines() { return G.autoexecLines(D.convars, D.commands, S.set, S.binds); }
   function creditLines() {
-    var link = shareLink("performance");
+    var link = shareLink("config");
     var out = ["// Built at " + SITE];
     if (link.length <= 1500) out.push("// Edit this build: " + link);
     out.push("// Sigil applies it for you: https://sigilmods.app");
     return out;
   }
-
   function hasAutoexec() { return xhChanged() || ourLines().length > 0; }
-
   function autoexecText() {
     var base = autoexecFile ? autoexecFile.text.split("\r\n").join("\n") : "";
     // Our earlier block goes first, so a file built here twice holds one copy.
@@ -1513,38 +399,24 @@
     if (xhChanged()) text = X.applyToAutoexec(text, S.xh);
     return text;
   }
+  function autoexecLineList() { return ourLines().concat(xhChanged() ? X.commands(S.xh) : []); }
+  function launchText() { return G.launchLine(S.launch); }
 
-  // What the autoexec.cfg holds, as short words for a status line.
-  function autoexecParts() {
-    var parts = [];
-    if (xhChanged()) parts.push("Crosshair");
-    // Counted from the lines the file will hold, after the checks.
-    var written = ourLines();
-    var binds = 0, settings = 0, set = {};
-    written.forEach(function (l) {
-      if (l.indexOf("bind ") === 0) { binds++; return; }
-      settings++;
-      var m = /^(\S+) (\S+)$/.exec(l);
-      if (m) set[m[1]] = m[2];
-    });
-    var fovKey = isTrue(set.citadel_camera_overrides_enabled) && set.citadel_camera_override_fov ? "citadel_camera_override_fov" : "citadel_camera_hero_fov";
-    var fov = set[fovKey];
-    if (fov != null) {
-      parts.push("FOV " + fov);
-      settings--;
-    }
-    if (settings > 0) parts.push(plural(settings, "setting"));
-    if (binds) parts.push(plural(binds, "bind"));
-    return parts;
-  }
+  // ---------------------------------------------------------------- the files and the zip
 
-  // ---------------------------------------------------------------- the whole build as one zip
-
-  function bytes(text) { return new TextEncoder().encode(text).length; }
   function fmtBytes(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB"; }
   function videoSet(c) { return c.video[Math.min(S.perf.video, c.video.length - 1)]; }
 
-  // The patched copies of the visitor's own files, when they gave one that reads.
+  function fileStatus(f) {
+    var state = P.applied(f.text);
+    if (state.kind === "foreign") return { ok: false, text: "Grimoire has a performance config in this file. Turn it off there first." };
+    if (!P.looksLikeGameinfo(f.text)) return { ok: false, text: "This is not Deadlock's gameinfo.gi. Pick game/citadel/gameinfo.gi." };
+    if (state.kind === "config") {
+      var c = configById(state.id);
+      return { ok: true, text: "Holds " + (c ? c.name : state.id) + " v" + state.version.replace(/^v/, "") + ". It is replaced.", applied: true };
+    }
+    return { ok: true, text: "Read." };
+  }
   function patchedGameinfo(c) {
     if (!gameinfoFile || !fileStatus(gameinfoFile).ok) return null;
     try { return P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text; } catch (_) { return null; }
@@ -1552,6 +424,16 @@
   function patchedVideo(c) {
     if (!videoFile || !c.video.length || !P.looksLikeVideo(videoFile.text)) return null;
     try { return P.applyVideo(videoFile.text, videoSet(c).settings).text; } catch (_) { return null; }
+  }
+  function exportText(c) {
+    var eff = giLines(c);
+    var lines = ["// Sigil performance settings",
+      "// " + (c.pack ? c.name + ", values from " + c.credit : c.name + " by " + c.author + (c.version ? ", version " + c.version : "")),
+      "// " + c.source.license + ", from " + c.link,
+      "// " + eff.length + " settings. Paste into a ConVars section.", ""];
+    eff.forEach(function (kv) { lines.push(kv[0] + ' "' + kv[1] + '"'); });
+    lines.push("");
+    return lines.join("\n");
   }
 
   var WHERE = {
@@ -1563,23 +445,19 @@
     "launch-options.txt": "paste the line into Steam, Deadlock, Properties, Launch Options.",
     "LICENSE-CompLock.txt": "CompLock's MIT licence. Its gameinfo.gi lines in this build are under it."
   };
-
-  // The pack's sources and CompLock's mods, for README.txt.
   function packReadme() {
     var c = currentConfig();
     var out = [];
     if (!c || !PM) return out;
-    var res = usingPack() ? packRes || syncPack() : null;
-    var sources = res ? res.sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
+    var res = packRes || syncPack();
+    var sources = usingPack() ? res.sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
     out.push("", "Where the gameinfo.gi values come from");
     sources.forEach(function (s) { out.push("- " + s.name + " by " + s.author + " (" + s.license + "): " + s.link); });
-    if (res && PV) {
-      var mods = SP.summary(PM, S.pack).mods;
-      if (mods.length) {
-        out.push("", "CompLock's mods in your pack. Get them from CompLock's Pack Builder: " + D.complock.source.builder);
-        mods.forEach(function (x) { out.push("- " + x.row.title + (x.label ? " (" + x.label + ")" : "")); });
-        out.push("CompLock is by jcStani and HoppCX. Support them: " + D.complock.source.kofi);
-      }
+    var mods = SP.summary(PM, S.pack).mods;
+    if (mods.length && D.complock) {
+      out.push("", "CompLock's mods in your pack. Get them from CompLock's Pack Builder: " + D.complock.source.builder);
+      mods.forEach(function (x) { out.push("- " + x.row.title + (x.label ? " (" + x.label + ")" : "")); });
+      out.push("CompLock is by jcStani and HoppCX. Support them: " + D.complock.source.kofi);
     }
     return out;
   }
@@ -1587,25 +465,22 @@
     var c = currentConfig();
     if (!c || !D.complock) return false;
     if (c.id === D.complock.config.id) return true;
-    var res = usingPack() ? packRes || syncPack() : null;
-    return !!res && res.sources.some(function (x) { return x.id === D.complock.config.id; });
+    return usingPack() && packRes.sources.some(function (x) { return x.id === D.complock.config.id; });
   }
-
   function readme(names) {
-    var link = shareLink(usingPack() ? "pack" : "files");
+    var link = shareLink("config");
     var out = ["Deadlock config built at " + SITE];
     if (link.length <= 1500) out.push("Edit this build: " + link);
     out.push("", "Where the files go");
     names.forEach(function (n) { if (WHERE[n]) out.push("- " + n + ": " + WHERE[n]); });
     out = out.concat(packReadme());
-    out.push("", usingPack() && packRes && !packRes.pristine
+    out.push("", usingPack()
       ? "Sigil turns this pack off again with one press, and applies the community configs for you: https://sigilmods.app"
       : "Sigil applies all of this for you and puts it back after game updates: https://sigilmods.app", "");
     return out.join("\n");
   }
-
-  // Every file of the build: { files: [{ name, data }], patched: the visitor's gameinfo.gi is in it }.
-  // Without their own gameinfo.gi or video.txt, the lines to add go in instead of a patched copy.
+  // Every file of the build: { files: [{ name, data }], patched }. Without the visitor's own
+  // gameinfo.gi or video.txt, the lines to add go in instead of a patched copy.
   function bundle() {
     var c = currentConfig();
     var files = [];
@@ -1628,20 +503,23 @@
     return { files: files, patched: !!patched, config: c };
   }
 
-  function packLine(b) {
-    return plural(b.files.length, "file") + ", " + fmtBytes(Z ? Z.size(b.files) : b.files.reduce(function (n, f) { return n + bytes(f.data); }, 0));
-  }
-
+  var dlTimer = 0;
   function downloadZip() {
     var b = bundle();
     if (!b.files.length || !Z) { say("Nothing to download yet."); return; }
+    var btns = $$("[data-dl]", root);
+    if (btns[0] && btns[0].getAttribute("data-s") === "busy") return;
+    var show = function (s, text) { btns.forEach(function (x) { x.setAttribute("data-s", s); $(".dlk__t", x).textContent = text; }); };
+    clearTimeout(dlTimer);
+    show("busy", "Packing");
+    // The zip is made at once; the bar only lets the press be seen.
     download("deadlock-config-" + (b.config ? b.config.id : "build") + ".zip", Z.zip(b.files), "application/zip");
     say("Zip with " + plural(b.files.length, "file") + " made.");
+    dlTimer = setTimeout(function () {
+      show("done", "Downloaded");
+      dlTimer = setTimeout(function () { show("", "Download"); }, 2200);
+    }, U.reduce.matches ? 60 : 800);
   }
-
-  // ---------------------------------------------------------------- your build (the summary)
-
-  var buildMount = null;
 
   // The app download the page already resolved for this system (site.js swaps it on Linux),
   // counted by site.js with position "config-handoff".
@@ -1654,365 +532,367 @@
       kind: (a && a.getAttribute("data-os-kind")) || "installer, .exe"
     };
   }
-  function handoffHtml() {
-    var d = sigilDownload();
-    var link = function (text) {
-      return '<a class="cb-handoff__link" href="' + h(d.href) + '" data-download="config-handoff" data-os="' + h(d.os) +
-        '" aria-label="Download Sigil for ' + h(d.name) + ' (' + h(d.kind) + ')">' + text + "</a>";
-    };
-    // Sigil knows a pack by its markers and takes it out; it re-applies only its own catalog's configs.
-    if (usingPack() && packRes && !packRes.pristine) {
-      return '<p class="cb-note cb-handoff">' + link("Sigil") + " turns this pack off again with one press, and applies the community configs for you after every game update.</p>";
+
+  // ---------------------------------------------------------------- the rows of the pack
+
+  // Where each of the model's rows lives.
+  var PERF = [
+    { label: "World", rows: ["drawdist", "models", "textures", "cl-lowdetailmap", "world"] },
+    { label: "Lighting", rows: ["shadows", "lighting", "cl-brighterlighting", "colour", "post"] },
+    { label: "Effects", rows: ["cl-particles", "particles", "gore", "tracers", "glow", "shake"] },
+    { label: "Heroes", rows: ["cl-cloth", "cl-ragdolls", "animation", "hero"] },
+    { label: "Engine", rows: ["cl-soundcap", "framecap"] }
+  ];
+  var VIEW_ROWS = ["fov", "aspect"], HUD_ROWS = ["cl-hud", "cl-hpbars", "cl-ticklines"];
+  var STEP_ROWS = { performance: PERF.reduce(function (a, g) { return a.concat(g.rows); }, []), settings: VIEW_ROWS, hud: HUD_ROWS };
+  // The before and after captures behind a row's "i" (captures.md): [off, on]. Rows a still
+  // picture cannot show have none.
+  var CAPTURE = {
+    drawdist: ["a-stock", "a-drawdist"], textures: ["a-stock", "a-textures"], "cl-lowdetailmap": ["a-stock", "a-lowdetailmap"],
+    world: ["a-stock", "a-world"], shadows: ["a-stock", "a-shadows"], lighting: ["a-stock", "a-lighting"],
+    "cl-brighterlighting": ["a-stock", "a-brighterlighting"], colour: ["a-stock", "a-colour-post"], post: ["a-stock", "a-colour-post"],
+    models: ["b-stock", "b-models"], hero: ["b-stock", "b-hero"], "cl-cloth": ["b-stock", "b-cloth"], glow: ["b-stock", "b-glow"],
+    "cl-hpbars": ["b-stock", "b-hpbars"], "cl-ticklines": ["b-stock", "b-ticklines"], "cl-hud": ["b-stock", "b-hud"],
+    "cl-particles": ["c-stock", "c-particles-pruning"], particles: ["c-stock", "c-particles-detail"], tracers: ["c-stock", "c-tracers"],
+    gore: ["c-stock", "c-gore"]
+  };
+  function shot(name) {
+    for (var i = 0; i < SHOTS.length; i++) if (SHOTS[i].replace(/\.\w+$/, "") === name) return "/img/config/" + SHOTS[i];
+    return "";
+  }
+
+  var CARDS = [];   // [{ id, label }] from pack.json's chips
+  function nameOf(cfg) {
+    var c = CARDS.filter(function (x) { return x.id === cfg.id; })[0];
+    return c ? c.label : cfg.name;
+  }
+  function baseCfg() { return PM.configs[S.pack.base]; }
+  function row(id) { return SP.rowById(PM, id); }
+  function stateOf(r) { return SP.stateOf(PM, S.pack, r); }
+  function defOf(r) { return SP.defaultState(PM, baseCfg(), r); }
+
+  // The visitor switched a row, picked a level or moved its slider. Edits a link made on the
+  // row's settings give way to the row.
+  function setRow(id, state) {
+    var r = row(id);
+    if (!r) return;
+    if (state !== "0" && SP.exact(r, state) === null) last[id] = state;
+    if (state === defOf(r)) delete S.pack.rows[id];
+    else S.pack.rows[id] = String(state);
+    Object.keys(S.perf.edits).forEach(function (k) {
+      if (PM.owners[k] === id) { delete S.perf.edits[k]; delete typed[k]; }
+    });
+    syncPack();
+    changed();
+  }
+  // A new base: the community rows start again from it, CompLock's rows stay.
+  function setBase(id) {
+    if (!PM || !PM.configs[id] || S.pack.base === id) return;
+    var keep = {};
+    Object.keys(S.pack.rows).forEach(function (k) {
+      var r = row(k);
+      if (r && r.kind === "complock") keep[k] = S.pack.rows[k];
+    });
+    S.pack = { base: id, rows: keep };
+    S.perf = { id: null, edits: {}, off: [], on: [], engine: true, video: 0 };
+    typed = Object.create(null);
+    suggestions = [];
+    last = {};
+    syncPack();
+    buildRowControls();
+    Object.keys(modules).forEach(function (m) { if (modules[m].base) modules[m].base(); });
+    changed();
+    say(nameOf(baseCfg()) + " picked.");
+  }
+  // The state a row goes to when it is switched on.
+  function onState(r) {
+    var prev = last[r.id];
+    if (prev && prev !== "0") {
+      var probe = {};
+      probe[r.id] = prev;
+      if (SP.stateOf(PM, { base: S.pack.base, rows: probe }, r) === prev) return prev;
     }
-    return '<p class="cb-note cb-handoff">Or ' + link("apply it with Sigil") +
-      " instead: switch configs on and off to restore stock values, and put them back after a game update resets gameinfo.gi.</p>";
-  }
-
-  // A piece of the build: its name and size or count, what it holds, and the step that changes it.
-  function sumRow(name, size, what, step, action, empty) {
-    return '<li class="cb-sum__row' + (empty ? " is-empty" : "") + '"><span class="cb-sum__name">' + h(name) + "</span>" +
-      '<span class="cb-sum__size">' + h(size) + "</span>" +
-      '<span class="cb-sum__what">' + h(what) + "</span>" +
-      '<button type="button" class="linkbtn" id="sum-' + h(domId(name)) + '" data-go="' + step + '" aria-label="' + h(action + " " + name) + '">' + h(action) + "</button></li>";
-  }
-
-  function renderBuild() {
-    if (!buildMount) return;
-    if (!D.perf) { buildMount.innerHTML = '<p class="cb-note">Loading the configs.</p>'; return; }
-    if (S.tab === "pack" && PV && PM) {
-      redraw(function () { PV.rail(buildMount); });
-      renderNotice();
-      return;
+    var d = defOf(r);
+    if (d !== "0") return d;
+    if (r.kind === "complock") {
+      var c = r.choice.filter(function (x) { return x.isDefault; })[0] || r.choice[0];
+      return c ? c.id : "1";
     }
-    var c = currentConfig();
-    var lo = c ? null : linkOnlyById(S.perf.id);
-    var out = ['<ul class="cb-sum">'];
-    if (c) {
-      var f = buildFacts(c);
-      out.push(sumRow("gameinfo.gi", plural(f.count, "setting"), c.name + (f.edits ? ", " + f.edits + " yours" : ""), "performance", "Change"));
-    } else if (lo) out.push(sumRow("gameinfo.gi", "", lo.name + ", applied by Sigil", "performance", "Change"));
-    else out.push(sumRow("gameinfo.gi", "", "No config picked", "performance", "Pick", true));
-    if (c && c.video.length) {
-      var set = videoSet(c);
-      out.push(sumRow("video.txt", plural(set.settings.length, "setting"), c.video.length > 1 ? set.label : "From the config", "tune", "Change"));
-    } else out.push(sumRow("video.txt", "", "Not part of this config", "performance", "Change", true));
-    var parts = autoexecParts();
-    if (parts.length) out.push(sumRow("autoexec.cfg", fmtBytes(bytes(autoexecText())), parts.join(", "), "crosshair", "Edit"));
-    else out.push(sumRow("autoexec.cfg", "", "Nothing yet", "crosshair", "Add", true));
-    var launch = launchText();
-    if (launch) out.push(sumRow("Launch options", plural(launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length, "option"), launch, "settings", "Edit"));
-    else out.push(sumRow("Launch options", "", "None", "settings", "Add", true));
-    out.push("</ul>");
-    var b = bundle();
-    if (b.files.length) {
-      out.push('<div class="cb-pack"><p class="cb-pack__total"><span>Download</span><span class="cb-pack__size">' + h(packLine(b)) + "</span></p>" +
-        '<button type="button" class="btn btn--small cb-pack__btn" id="sum-zip" data-zip>Download all (.zip)</button>' +
-        handoffHtml() +
-        (c && !b.patched ? '<p class="cb-note">gameinfo.gi comes as lines to paste. <button type="button" class="linkbtn" id="sum-patch" data-go="files">Patch your own file</button></p>' : "") + "</div>");
-    }
-    out.push('<p class="cb-sum__acts"><button type="button" class="cb-btn" id="sum-files" data-go="files">Get your files</button>' +
-      '<button type="button" class="cb-btn" id="sum-share" data-copy="share">Copy share link</button></p>');
-    out.push('<button type="button" class="cb-sheet-close" id="sum-close" data-sheet-close>Close</button>');
-    redraw(function () { buildMount.innerHTML = out.join(""); });
-    renderNotice();
+    return r.variants[0].id;
   }
-
-  // ---------------------------------------------------------------- a build from a shared link
-
-  var noticeMount = null;
-  var noticeOpen = false;
-
-  // Every line the build writes, as the link set it. Built with textContent only.
-  function linkLines() {
-    var lines = [];
-    var c = currentConfig();
-    if (c) lines.push("gameinfo.gi: " + c.name + (S.perf.engine ? "" : ", engine edits off"));
-    Object.keys(S.perf.edits).sort().forEach(function (k) { lines.push("gameinfo.gi: " + k + ' "' + S.perf.edits[k] + '"'); });
-    ourLines().forEach(function (l) { lines.push("autoexec.cfg: " + l); });
-    if (xhChanged()) X.commands(S.xh).forEach(function (l) { lines.push("autoexec.cfg: " + l); });
-    var launch = launchText();
-    if (launch) lines.push("Launch options: " + launch);
-    return lines;
-  }
-
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
-  }
-
-  // "Loaded from a shared link": one line with the counts; every line it writes and every line
-  // dropped sits behind Review, and each suggested change needs its own Apply. Someone else's
-  // text only ever reaches the page through textContent.
-  function renderNotice() {
-    if (!noticeMount) return;
-    if (!linkReport && !suggestions.length) { noticeMount.textContent = ""; return; }
-    var active = document.activeElement && noticeMount.contains(document.activeElement) ? document.activeElement.id : "";
-    var sec = el("section", "cb-notice");
-    sec.setAttribute("aria-labelledby", "notice-title");
-    var lines = linkLines();
-    var dropped = linkReport ? linkReport.dropped : [];
-    var head = el("div", "cb-notice__head");
-    var title = el("h2", "cb-notice__title", "Loaded from a shared link");
-    title.id = "notice-title";
-    head.appendChild(title);
-    var bits = [plural(lines.length, "line") + " to write"];
-    if (dropped.length) bits.push(dropped.length + " left out");
-    if (suggestions.length) bits.push(plural(suggestions.length, "suggested change"));
-    head.appendChild(el("p", "cb-notice__sum", bits.join(", ") + ". Check them before you download."));
-    sec.appendChild(head);
-
-    if (suggestions.length) {
-      var box = el("div", "cb-notice__suggest");
-      box.appendChild(el("h3", "cb-notice__sub", "Suggested by the link. Not written until applied."));
-      var list = el("ul", "cb-suggest");
-      suggestions.forEach(function (sg, i) {
-        var li = el("li");
-        li.appendChild(el("code", "cb-suggest__key", sg.key));
-        li.appendChild(el("span", "cb-suggest__change", sg.configValue + " to " + sg.value + (sg.unknown ? " (not in the game's list)" : "")));
-        var apply = el("button", "cb-btn cb-btn--small", "Apply");
-        apply.type = "button";
-        apply.id = "suggest-" + i;
-        apply.setAttribute("data-suggest-apply", String(i));
-        apply.setAttribute("aria-label", "Apply " + sg.value + " for " + sg.key);
-        li.appendChild(apply);
-        list.appendChild(li);
+  // The named levels a row offers besides off: a CompLock row's choices, or a row's versions
+  // where they are words. Numbers get a slider instead (SLIDERS).
+  function options(r) {
+    if (r.kind === "complock") {
+      return r.choice.map(function (c) {
+        var b = c.bench && /\d/.test(String(c.bench.avg)) ? c.bench.avg : "";
+        return [c.id, c.label.split(" ")[0], b];
       });
-      box.appendChild(list);
-      var ignore = el("button", "linkbtn", "Ignore all");
-      ignore.type = "button";
-      ignore.id = "suggest-ignore";
-      ignore.setAttribute("data-suggest-ignore", "");
-      box.appendChild(ignore);
-      sec.appendChild(box);
     }
-
-    var details = el("details", "fold cb-fold cb-notice__lines");
-    details.setAttribute("data-notice-lines", "");
-    if (noticeOpen) details.open = true;
-    var summary = el("summary");
-    summary.id = "notice-review";
-    summary.appendChild(el("span", "cb-fold__label", "Review every line"));
-    summary.appendChild(el("span", "cb-fold__n", String(lines.length + dropped.length)));
-    var mark = el("span", "qa__mark");
-    mark.setAttribute("aria-hidden", "true");
-    summary.appendChild(mark);
-    details.appendChild(summary);
-    var body = el("div", "cb-fold__body");
-    var pre = el("pre", "cb-pre cb-pre--lines");
-    pre.tabIndex = 0;
-    pre.setAttribute("aria-label", "Lines this build writes");
-    pre.appendChild(el("code", "", lines.join("\n")));
-    body.appendChild(pre);
-    if (dropped.length) {
-      body.appendChild(el("p", "cb-warn", "Left out. A link may only set the config's own values and player settings."));
-      var ul = el("ul", "cb-dropped");
-      dropped.slice(0, 40).forEach(function (t) { ul.appendChild(el("li", "", t.length > 120 ? t.slice(0, 120) + "..." : t)); });
-      if (dropped.length > 40) ul.appendChild(el("li", "", (dropped.length - 40) + " more left out."));
-      body.appendChild(ul);
-    }
-    details.appendChild(body);
-    sec.appendChild(details);
-    noticeMount.textContent = "";
-    noticeMount.appendChild(sec);
-    if (active) { var again = document.getElementById(active); if (again) again.focus({ preventScroll: true }); }
+    if (r.variants.length < 2) return [];
+    var o = [];
+    if (defOf(r) === "base") o.push(["base", nameOf(baseCfg())]);
+    r.variants.forEach(function (v) { o.push([v.id, v.label || "On"]); });
+    return o;
+  }
+  // What a CompLock row adds inside a pack, as CompLock prints it.
+  function gainOf(r, st) {
+    if (r.kind !== "complock") return "";
+    var c = r.choice.filter(function (x) { return x.id === st; })[0] || r.choice.filter(function (x) { return x.isDefault; })[0];
+    var b = c && c.bench && r.cid !== "hud" ? c.bench : r.bench;
+    var v = b ? (b.estAvg != null ? b.estAvg : b.avg) : "";
+    return v && /\d/.test(String(v)) && !/^±/.test(v) ? v : "";
   }
 
-  function applySuggestion(i) {
-    var sg = suggestions[i];
-    var c = currentConfig();
-    if (!sg || !c) return;
-    var on = Object.create(null);
-    optionsFor(c).optIns.forEach(function (k) { on[k] = true; });
-    // Checked again against the config and switches as they are now.
-    var ok = G.suggestion(D.convars, D.commands, c, on, sg.key, sg.value);
-    suggestions.splice(i, 1);
-    if (!ok) { say(sg.key + " can no longer take that value."); refreshTable(); return; }
-    S.perf.edits[ok.key] = ok.value;
-    typed[ok.key] = true;
-    refreshTable();
-    say(ok.key + " set to " + ok.value + ".");
+  // The value a row's key has in a state: its exact value, the base's, or its version's.
+  function keyValue(r, st) {
+    var key = r.range.key;
+    if (st === "0") return null;
+    var n = SP.exact(r, st);
+    if (n !== null) return n;
+    var lines = st === "base" ? SP.baseLines(PM, baseCfg(), r) : ((r.variants.filter(function (x) { return x.id === st; })[0] || {}).lines || []);
+    var kv = lines.filter(function (x) { return x[0] === key; })[0];
+    return kv ? Number(kv[1]) : null;
+  }
+  // The rows whose versions are numbers: one slider each. `own` is what the config itself writes.
+  var SLIDERS = {
+    drawdist: function (r) {
+      // The scale runs to 8000, or to the config's own far plane where that is further; one step
+      // past its end is stock (the line is not written).
+      var d = defOf(r), own = d === "0" ? null : keyValue(r, d);
+      var top = Math.min(r.range.max, Math.max(8000, Math.ceil((own || 0) / 100) * 100)), stock = top + r.range.step;
+      var cur = keyValue(r, stateOf(r));
+      return {
+        min: r.range.min, max: stock, step: r.range.step, value: cur == null ? stock : Math.min(cur, top),
+        ends: [String(r.range.min), "Stock"],
+        marks: own != null ? [{ v: own, label: nameOf(baseCfg()) }] : [],
+        fmt: function (v) { return v > top ? "Stock" : String(v); },
+        state: function (v) { return v > top ? "0" : own != null && v === own ? d : SP.exactState(r, v); }
+      };
+    },
+    fov: function (r) {
+      var d = defOf(r), own = d === "0" ? null : keyValue(r, d), cur = keyValue(r, stateOf(r));
+      return {
+        min: r.range.min, max: r.range.max, step: r.range.step, value: cur == null ? 90 : cur, ends: [String(r.range.min), String(r.range.max)],
+        marks: [{ v: 90, label: "Stock" }].concat(own != null && own !== 90 ? [{ v: own, label: nameOf(baseCfg()) }] : []),
+        fmt: function (v) { return String(v); },
+        state: function (v) { return own != null && v === own ? d : v === 90 ? "0" : SP.exactState(r, v); }
+      };
+    },
+    aspect: function (r) {
+      var d = defOf(r), own = d === "0" ? null : keyValue(r, d), cur = keyValue(r, stateOf(r)), lo = r.range.min;
+      return {
+        min: lo, max: r.range.max, step: r.range.step, value: cur == null ? lo : cur, ends: ["Stock", r.range.max.toFixed(2)],
+        marks: own != null ? [{ v: own, label: nameOf(baseCfg()) }] : [],
+        fmt: function (v) { return v <= lo ? "Stock" : v.toFixed(2); },
+        state: function (v) { return own != null && v === own ? d : v <= lo ? "0" : SP.exactState(r, v); }
+      };
+    },
+    // A scale of sizes: the ones the configs ship, the config's own budget where it is none of them.
+    textures: function (r) {
+      var stops = r.variants.map(function (v) { return v.id; }).sort(function (a, b) { return Number(a) - Number(b); });
+      if (defOf(r) === "base") stops.push("base");
+      stops.push("0");
+      var name = function (id) { return id === "0" ? "Stock" : id === "base" ? nameOf(baseCfg()) : id; };
+      return {
+        min: 0, max: stops.length - 1, step: 1, stops: true, value: Math.max(0, stops.indexOf(stateOf(r))),
+        marks: stops.map(function (id, i) { return { v: i, label: name(id) }; }),
+        fmt: function (i) { return name(stops[i]); },
+        state: function (i) { return stops[i]; }
+      };
+    }
+  };
+
+  function infoBtn(what, label) {
+    return '<button class="i" type="button" aria-label="About ' + h(label) + '" aria-haspopup="dialog" data-info="' + h(what) + '">i</button>';
+  }
+  // A row of the model: a slider where its versions are numbers, else the switch (and its named
+  // levels). The whole row is the switch. Name, measured gain, control: the rest is behind "i".
+  function rowHtml(id, stack) {
+    var r = row(id);
+    if (!r) return "";
+    var txt = '<span class="rowx__txt"><span class="rowx__name">' + h(r.title) + "</span></span>";
+    var info = infoBtn("row:" + id, r.title);
+    if (SLIDERS[id]) {
+      return '<div class="rowx rowx--wide rowx--sl' + (stack ? " rowx--stack" : "") + '" data-row="' + id + '">' + txt +
+        '<div data-row-sl></div><span class="rowx__val" data-val></span>' + info + "</div>";
+    }
+    var opts = r.kind === "complock" ? r.choice.length : r.variants.length > 1;
+    return '<div class="rowx' + (opts ? " rowx--wide rowx--opt" : "") + '" data-row="' + id + '">' +
+      '<button class="rowx__hit" type="button" role="switch" aria-checked="false">' + txt +
+        '<span class="gain" data-gain hidden></span><span class="sw" aria-hidden="true"></span></button>' +
+      (opts ? '<div data-levels></div>' : "") + info + "</div>";
+  }
+  function group(label, inner, cls) {
+    return '<section class="grp"><h3 class="grp__t">' + h(label) + '</h3><div class="rows' + (cls ? " " + cls : "") + '">' + inner + "</div></section>";
   }
 
-  function wireNotice() {
-    track(noticeMount, "data-notice-lines", function (_, open) { noticeOpen = open; });
-    noticeMount.addEventListener("click", function (e) {
-      var t = e.target.closest("button");
-      if (!t) return;
-      if (t.hasAttribute("data-suggest-apply")) applySuggestion(Number(t.getAttribute("data-suggest-apply")));
-      else if (t.hasAttribute("data-suggest-ignore")) { suggestions = []; renderNotice(); say("Suggestions ignored."); }
+  // Rows whose control depends on the base: level strips and sliders.
+  var rowSliders = {};
+  function buildRowControls() {
+    $$("[data-levels]", root).forEach(function (slot) {
+      var r = row(slot.parentNode.getAttribute("data-row"));
+      var opts = options(r);
+      var div = document.createElement("div");
+      div.innerHTML = U.seg(opts, { cls: "sg--sm" + (r.kind === "complock" ? " sg--choice" : ""), label: r.choiceLabel || r.title, value: stateOf(r), attrs: " data-levels" });
+      slot.replaceWith(div.firstChild);
+    });
+    $$("[data-row-sl]", root).forEach(function (el) {
+      var host = el.parentNode, id = host.getAttribute("data-row"), r = row(id), def = SLIDERS[id](r);
+      var val = $("[data-val]", host);
+      def.label = r.title;
+      def.onInput = function (v) {
+        val.textContent = def.fmt(v);
+        var st = def.state(v);
+        if (st === stateOf(r)) return;
+        // While the knob moves only the numbers follow; the row's controls are not rebuilt.
+        if (st === defOf(r)) delete S.pack.rows[id]; else S.pack.rows[id] = st;
+        syncPack();
+        changed(true);
+      };
+      def.onDone = function () { setRow(id, stateOf(r)); };
+      rowSliders[id] = new U.Slider(el, def);
+      val.textContent = def.fmt(rowSliders[id].value);
+    });
+  }
+  // A slider row whose state changed from elsewhere (a reset, a link): its knob follows.
+  function syncSliders() {
+    Object.keys(rowSliders).forEach(function (id) {
+      var s = rowSliders[id], el = s.el;
+      if (el.classList.contains("is-drag")) return;
+      var def = SLIDERS[id](row(id));
+      s.def.state = def.state;
+      s.def.fmt = def.fmt;
+      s.set(def.value, false);
+      $("[data-val]", el.parentNode).textContent = def.fmt(s.value);
     });
   }
 
-  // ---------------------------------------------------------------- step 7: files
+  // ---------------------------------------------------------------- the steps' content
 
-  var filesMount = null;
-  var filesOpen = {};   // "Show lines" per file
+  var Q = [["drawDistance", "Distance"], ["models", "Models"], ["textures", "Textures"], ["colour", "Colour"]];
+  var TIER = { light: "Light", balanced: "Balanced", maxfps: "Max FPS", potato: "Potato" };
+  var mounts = {};
 
-  function fileStatus(f) {
-    var state = P.applied(f.text);
-    if (state.kind === "foreign") return { ok: false, text: "Grimoire has a performance config in this file. Turn it off there first." };
-    if (!P.looksLikeGameinfo(f.text)) return { ok: false, text: "This is not Deadlock's gameinfo.gi. Pick game/citadel/gameinfo.gi." };
-    if (state.kind === "config") {
-      var c = configById(state.id);
-      return { ok: true, text: "Holds " + (c ? c.name : state.id) + " v" + state.version.replace(/^v/, "") + ". It is replaced.", applied: true };
-    }
-    return { ok: true, text: "Read. No config in it yet." };
+  function buildConfig() {
+    var others = D.perf.configs.filter(function (c) { return !c.pack && c.id !== D.complock.config.id && !CARDS.some(function (k) { return k.id === c.id; }); });
+    mounts.config.innerHTML =
+      '<div class="presets" role="radiogroup" aria-label="Config" data-presets><span class="presets__knob" aria-hidden="true"></span>' +
+      CARDS.map(function (card) {
+        var cfg = PM.configs[card.id], e = SP.gain(PM, { base: cfg.id, rows: {} }), q = cfg.quality || {};
+        return '<div class="preset" role="radio" tabindex="-1" aria-checked="false" data-v="' + h(cfg.id) + '" aria-label="' + h(card.label + ": " + cfg.name) + '">' +
+          '<span class="preset__name">' + h(card.label) + "</span>" +
+          '<span class="preset__by">' + h(cfg.id === D.complock.config.id ? D.complock.source.authors : cfg.name) + "</span>" +
+          '<span class="preset__fps"><span class="preset__v">' + pctText(e.avg * 100) + '</span><span class="preset__u">' + (e.est ? "est." : "avg") + "</span></span>" +
+          '<span class="keeps">' + Q.map(function (k) {
+            var w = q[k[0]] || "kept";
+            return '<span class="keeps__row"><span>' + k[1] + '</span><b data-q="' + h(w) + '">' + h(w.charAt(0).toUpperCase() + w.slice(1)) + "</b></span>";
+          }).join("") + "</span>" +
+          infoBtn("preset:" + cfg.id, cfg.name) + "</div>";
+      }).join("") + "</div>" +
+      '<section class="grp"><h3 class="grp__t">More configs</h3><div class="picks" role="radiogroup" aria-label="More configs" data-picks><span class="presets__knob" aria-hidden="true"></span>' +
+      others.map(function (c) {
+        var e = SP.gain(PM, { base: c.id, rows: {} });
+        return '<button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="' + h(c.id) + '"><span class="pick__name">' + h(c.name) + '</span><span class="pick__by">' + h(TIER[c.group] || "") + "</span>" +
+          '<span class="pick__v">' + pctText(e.avg * 100) + "<small>" + (e.est ? "est." : "avg") + "</small></span></button>";
+      }).join("") + "</div></section>" +
+      (D.perf.linkOnly.length ? '<section class="grp"><h3 class="grp__t">On GameBanana</h3><div class="picks picks--links">' +
+        D.perf.linkOnly.map(function (c) {
+          return '<a class="pick" href="' + h(c.link) + '" target="_blank" rel="noopener"><span class="pick__name">' + h(c.name) + '</span><span class="pick__by">' + h(c.author) + "</span>" + ARROW_OUT + "</a>";
+        }).join("") + "</div></section>" : "");
   }
 
-  function exportText(c) {
-    var options = gameinfoOptions(c);
-    var eff = effective(c, options);
-    var lines = ["// Sigil performance settings",
-      "// " + (c.pack ? c.name + ", values from " + c.credit : c.name + " by " + c.author + (c.version ? ", version " + c.version : "")),
-      "// " + c.source.license + ", from " + c.link,
-      "// " + eff.length + " settings. Paste into a ConVars section.", ""];
-    eff.forEach(function (kv) { lines.push(kv[0] + ' "' + kv[1] + '"'); });
-    lines.push("");
-    return lines.join("\n");
+  function buildPerformance() {
+    mounts.performance.innerHTML = PERF.map(function (g) { return group(g.label, g.rows.map(function (id) { return rowHtml(id); }).join("")); }).join("");
+    $('[data-acts="performance"]', root).innerHTML = '<button class="blk" type="button" data-reset="performance" disabled>Reset</button>';
   }
 
-  function launchText() { return G.launchLine(S.launch); }
-
-  function dropHtml(kind, file, label, accept) {
-    var id = "file-" + kind;
-    return '<div class="ctl-file" data-ctl data-drop="' + kind + '"><input type="file" id="' + id + '" class="ctl-file__input" data-file="' + kind + '" accept="' + accept + ',text/plain">' +
-      '<label for="' + id + '" class="ctl-file__label">' + (file
-        ? '<span class="ctl-file__name">' + h(file.name) + '</span><span class="ctl-file__hint">' + Math.max(1, Math.round(file.text.length / 1024)) + ' KB</span><span class="ctl-file__act">Replace</span>'
-        : '<span class="ctl-file__act">' + h(label) + '</span><span class="ctl-file__hint">or drop it here</span>') + "</label></div>";
+  // Settings: the view (field of view and stretch, pack rows), then the module's groups.
+  function buildSettings() {
+    var cap = shot("view-wide");
+    mounts.settings.innerHTML =
+      '<section class="grp"><h3 class="grp__t">View</h3><div class="view">' +
+        '<div class="cap" data-cap><div class="cap__img' + (cap ? "" : " hatch") + '">' + (cap ? '<img src="' + h(cap) + '" alt="The widest view, field of view 120 and stretch 2.50" loading="lazy">' : "<span>Capture slot: widest view</span>") + "</div>" +
+        '<div class="cap__frame" data-cap-frame><b>Stock</b></div></div>' +
+        '<div class="view__side"><div class="view__read" aria-live="polite"><span class="view__deg" data-view-deg></span><span class="view__over" data-view-over></span><span class="view__cv" data-view-cv></span></div>' +
+        VIEW_ROWS.map(function (id) { return rowHtml(id, true); }).join("") + "</div></div>" +
+        '<div class="rows rows--1" data-mod-mount="camera"></div></section>' +
+      '<div class="pane__body" data-mod-mount="settings"></div>';
+    $('[data-acts="settings"]', root).innerHTML = '<button class="blk" type="button" data-reset="settings" disabled>Reset</button>';
   }
 
-  function linesHtml(kind, count) {
-    return '<details class="fold cb-fold cb-file__lines" data-lines-for="' + kind + '"' + (filesOpen[kind] ? " open" : "") + '><summary id="lines-' + kind + '"><span class="cb-fold__label">Show lines</span><span class="cb-fold__n">' + count +
-      '</span><span class="qa__mark" aria-hidden="true"></span></summary><div class="cb-fold__body"><pre class="cb-pre cb-pre--lines" tabindex="0" aria-label="Lines in this file"><code data-lines="' + kind + '"></code></pre></div></details>';
+  function buildHud() {
+    mounts.hud.innerHTML = group("HUD mods", HUD_ROWS.map(function (id) { return rowHtml(id); }).join("")) + '<div class="pane__body" data-mod-mount="hud"></div>';
+    $('[data-acts="hud"]', root).innerHTML = '<button class="blk" type="button" data-reset="hud" disabled>Reset</button>';
   }
 
-  function fileHead(id, name, what) {
-    return '<header class="cb-file__head"><h3 class="cb-file__name" id="' + id + '">' + h(name) + '</h3><p class="cb-file__what">' + h(what) + "</p></header>";
+  // The view box. The width you see on a 16:9 screen is 2 * atan(tan(fov / 2) * aspect / (4 / 3))
+  // (configs-showcase.js onScreen): the field of view counts a 4:3 screen and r_aspectratio
+  // stretches the width. The capture is the widest view (120, 2.50); it is scaled so the current
+  // view fills the slot, and the dashed frame is what stock shows inside it.
+  var RAD = Math.PI / 180, WIDE = { fov: 120, aspect: 2.5 }, STOCK = { fov: 90, aspect: 16 / 9 };
+  function viewNow() {
+    var cv = configValues();
+    var dflt = function (k) { var f = fact(k); return f ? f.d : k === "citadel_camera_hero_fov" ? "90" : ""; };
+    var st = SC ? SC.buildFov(S.set, function (k) { return k in cv ? cv[k] : null; }, dflt, function () { return [null, null]; })
+      : { fov: Number(cv.citadel_camera_hero_fov) || 90, key: "citadel_camera_hero_fov", from: "gameinfo" };
+    var a = Number(cv.r_aspectratio);
+    return { fov: st.fov, key: st.key, from: st.from, aspect: a > 1.78 ? a : STOCK.aspect, aspectSet: a > 1.78 };
+  }
+  function onScreen(fov, aspect) { return 2 * Math.atan(Math.tan(fov * RAD / 2) * aspect / (4 / 3)) / RAD; }
+  function drawView() {
+    var cap = $("[data-cap]", root);
+    if (!cap) return;
+    var v = viewNow(), fov = v.fov, a = v.aspect;
+    var deg = Math.round(onScreen(fov, a)), over = deg - Math.round(onScreen(STOCK.fov, STOCK.aspect));
+    $("[data-view-deg]", root).textContent = deg + "°";
+    $("[data-view-over]", root).textContent = over === 0 ? "Stock" : (over > 0 ? "+" : "−") + Math.abs(over) + "° " + (over > 0 ? "over" : "under") + " stock";
+    $("[data-view-cv]", root).innerHTML = (fov !== STOCK.fov || v.key !== "citadel_camera_hero_fov" ? "<span>" + h(v.key) + " " + h(fov) + "</span>" : "") +
+      (v.aspectSet ? "<span>r_aspectratio " + h(a.toFixed(2)) + "</span>" : "");
+    var t = Math.tan(fov * RAD / 2), frame = $("[data-cap-frame]", root);
+    cap.style.setProperty("--sx", Math.max(1, (Math.tan(WIDE.fov * RAD / 2) * WIDE.aspect) / (t * a)).toFixed(4));
+    cap.style.setProperty("--sy", Math.max(1, Math.tan(WIDE.fov * RAD / 2) / t).toFixed(4));
+    var fw = (Math.tan(STOCK.fov * RAD / 2) * STOCK.aspect) / (t * a), fh = Math.tan(STOCK.fov * RAD / 2) / t;
+    frame.style.setProperty("--fw", Math.min(1, fw).toFixed(4));
+    frame.style.setProperty("--fh", Math.min(1, fh).toFixed(4));
+    frame.setAttribute("data-off", fw > 0.995 && fh > 0.995 ? "1" : "0");
   }
 
+  // Files: what is in the zip, where each goes, the visitor's own files.
+  function fileWell(kind, file, label, accept) {
+    var st = kind === "gi" && file ? fileStatus(file) : null;
+    var bad = kind === "video" && file && !P.looksLikeVideo(file.text);
+    var state = file ? (st && !st.ok) || bad ? "bad" : "1" : "0";
+    return '<div class="well file" data-file="' + kind + '" data-has="' + state + '"><span class="file__pip" aria-hidden="true"></span>' +
+      '<span class="file__name">' + h(file ? file.name : label) + "</span>" +
+      '<input class="file__input" type="file" id="file-' + kind + '" accept="' + accept + ',text/plain" data-file-input="' + kind + '" tabindex="-1" aria-hidden="true">' +
+      (file ? '<button class="blk" type="button" data-file-remove="' + kind + '">Remove</button>' : '<button class="blk" type="button" data-file-pick="' + kind + '" aria-label="Choose ' + h(label) + '">Choose</button>') + "</div>" +
+      (st ? '<p class="file__status' + (st.ok ? "" : " is-bad") + '" role="status">' + h(st.text) + "</p>" : "") +
+      (bad ? '<p class="file__status is-bad" role="status">This is not Deadlock\'s video.txt.</p>' : "");
+  }
   function renderFiles() {
-    if (!filesMount) return;
-    if (!D.perf) return;
+    if (!mounts.files || !PM) return;
     var c = currentConfig();
-    var lo = c ? null : linkOnlyById(S.perf.id);
-    var out = [];
-    var lines = {};
-    var primary = true;   // the first download on the page is the filled button
-    var btn = function (attr, id, label) {
-      var cls = primary ? "btn btn--small" : "cb-btn";
-      primary = false;
-      return '<button type="button" class="' + cls + '" id="' + id + '" ' + attr + ">" + h(label) + "</button>";
-    };
-    var missing = [];
-
-    // Everything in one zip, made here. The files below can still be taken one by one.
-    var b = bundle();
-    if (b.files.length && Z) {
-      out.push('<section class="cb-file cb-file--all" aria-labelledby="f-all">' +
-        fileHead("f-all", "Everything in one zip", b.files.map(function (f) { return f.name; }).join(", ")) +
-        '<p class="cb-acts">' + btn("data-zip", "dl-zip", "Download all (.zip)") + '<span class="cb-note">' + h(packLine(b)) + ". Made in your browser.</span></p>" +
-        handoffHtml() +
-        (c && !b.patched ? '<p class="cb-file__status">Choose your gameinfo.gi below to get it patched in the zip. Without it, the zip holds the lines to paste.</p>' : "") +
-        "</section>");
-    }
-
-    // gameinfo.gi
-    out.push('<section class="cb-file" aria-labelledby="f-gi">');
-    if (c) {
-      var facts = buildFacts(c);
-      out.push(fileHead("f-gi", "gameinfo.gi", giLine(c)));
-      out.push('<p class="cb-file__where">In <code>steamapps/common/Deadlock/game/citadel/</code>. A game update restores Valve\'s copy.</p>');
-      out.push(dropHtml("gi", gameinfoFile, "Choose your gameinfo.gi", ".gi"));
-      if (gameinfoFile) {
-        var st = fileStatus(gameinfoFile);
-        out.push('<p class="cb-file__status' + (st.ok ? "" : " is-bad") + '" role="status">' + h(st.text) + "</p>");
-        if (st.ok) {
-          try {
-            var patched = P.applyText(gameinfoFile.text, c, gameinfoOptions(c));
-            out.push('<p class="cb-acts">' + btn('data-dl="gi"', "dl-gi", "Download patched gameinfo.gi") +
-              '<button type="button" class="linkbtn" id="dl-gi-orig" data-dl="gi-orig">Download your original</button>' +
-              (st.applied ? '<button type="button" class="linkbtn" id="dl-gi-stock" data-dl="gi-stock">Download it without any config</button>' : "") + "</p>");
-            if (patched.skipped.length) out.push('<p class="cb-file__status">' + h(plural(patched.skipped.length, "engine edit") + " found no section in your file and were left out: " + patched.skipped.join(", ")) + "</p>");
-          } catch (err) {
-            out.push('<p class="cb-file__status is-bad" role="status">' + h(err.message) + "</p>");
-          }
-        }
-      } else {
-        out.push('<p class="cb-acts"><button type="button" class="linkbtn" id="dl-txt" data-dl="txt">Or download the settings as text</button></p>');
-      }
-      lines.gi = facts.eff.map(function (kv) { return kv[0] + ' "' + kv[1] + '"'; })
-        .concat(S.perf.engine ? c.sectionOps.map(function (op) { return op.path.join(" > ") + " > " + op.key + (op.remove ? " (commented out)" : ' "' + op.value + '"'); }) : []);
-      out.push(linesHtml("gi", lines.gi.length));
-    } else if (lo) {
-      out.push(fileHead("f-gi", "gameinfo.gi", lo.name + ", applied by Sigil"));
-      out.push('<p class="cb-file__where">On GameBanana only. Sigil applies it.</p>' +
-        '<p class="cb-acts"><a class="cb-btn" href="' + h(lo.link) + '" rel="noopener">Open on GameBanana</a></p>');
-    } else {
-      out.push(fileHead("f-gi", "gameinfo.gi", "No config picked"));
-    }
-    out.push("</section>");
-
-    // video.txt
-    if (c && c.video.length) {
-      var set = c.video[Math.min(S.perf.video, c.video.length - 1)];
-      out.push('<section class="cb-file" aria-labelledby="f-video">' + fileHead("f-video", "video.txt", plural(set.settings.length, "video setting") + (c.video.length > 1 ? ", " + set.label.toLowerCase() : "")) +
-        '<p class="cb-file__where">In <code>Steam/userdata/&lt;your id&gt;/1422450/local/cfg/</code>. The game rewrites it when you change a graphics setting.</p>');
-      out.push(dropHtml("video", videoFile, "Choose your video.txt", ".txt"));
-      if (videoFile) {
-        if (!P.looksLikeVideo(videoFile.text)) out.push('<p class="cb-file__status is-bad" role="status">This is not Deadlock\'s video.txt.</p>');
-        else {
-          try {
-            var v = P.applyVideo(videoFile.text, set.settings);
-            out.push('<p class="cb-file__status" role="status">' + h(plural(v.written, "value") + " change.") + "</p>" +
-              '<p class="cb-acts">' + btn('data-dl="video"', "dl-video", "Download patched video.txt") +
-              '<button type="button" class="linkbtn" id="dl-video-orig" data-dl="video-orig">Download your original</button></p>');
-          } catch (err) {
-            out.push('<p class="cb-file__status is-bad" role="status">' + h(err.message) + "</p>");
-          }
-        }
-      }
-      lines.video = set.settings.map(function (kv) { return kv[0] + " " + kv[1]; });
-      out.push(linesHtml("video", lines.video.length) + "</section>");
-    }
-
-    // autoexec.cfg
-    if (hasAutoexec()) {
-      lines.auto = ourLines().concat(xhChanged() ? X.commands(S.xh) : []);
-      out.push('<section class="cb-file" aria-labelledby="f-auto">' + fileHead("f-auto", "autoexec.cfg", autoexecParts().join(", ")) +
-        '<p class="cb-file__where">In <code>steamapps/common/Deadlock/game/citadel/cfg/</code>.</p>' +
-        dropHtml("auto", autoexecFile, "Add to your own autoexec.cfg", ".cfg") +
-        '<p class="cb-acts">' + btn('data-dl="auto"', "dl-auto", "Download autoexec.cfg") +
-        '<button type="button" class="linkbtn" id="copy-auto" data-copy="auto">Copy</button></p>' +
-        linesHtml("auto", lines.auto.length) + "</section>");
-    } else missing.push(["autoexec.cfg", "crosshair"]);
-
-    // launch options
+    var sum = SP.summary(PM, S.pack);
+    var auto = autoexecLineList();
     var launch = launchText();
-    if (launch) {
-      out.push('<section class="cb-file" aria-labelledby="f-launch">' + fileHead("f-launch", "Launch options", "Steam, Deadlock, Properties, Launch Options") +
-        '<pre class="cb-pre"><code data-lines="launch"></code></pre>' +
-        '<p class="cb-acts"><button type="button" class="cb-btn" id="copy-launch" data-copy="launch">Copy</button></p></section>');
-      lines.launch = [launch];
-    } else missing.push(["launch options", "settings"]);
-
-    if (missing.length) {
-      out.push('<p class="cb-note cb-file__missing">Not in this build: ' + missing.map(function (m) {
-        return '<button type="button" class="linkbtn" id="miss-' + m[1] + '" data-go="' + m[1] + '">' + h(m[0]) + "</button>";
-      }).join(", ") + ".</p>");
-    }
-    out.push('<section class="cb-file cb-file--share" aria-labelledby="f-share">' + fileHead("f-share", "Share this build", "One link holds it all.") +
-      '<p class="cb-acts"><button type="button" class="cb-btn" id="files-share" data-copy="share">Copy share link</button></p></section>');
-
-    redraw(function () {
-      filesMount.innerHTML = out.join("");
-      // The lines hold values a link may have set: they go in as text.
-      Object.keys(lines).forEach(function (k) {
-        var code = $('[data-lines="' + k + '"]', filesMount);
-        if (code) code.textContent = lines[k].join("\n");
-      });
-    });
+    var out = '<div class="rows rows--1">' +
+      '<button class="rowx rowx--file" type="button" data-info="file:gi"><code>gameinfo.gi</code><span class="rowx__to">Deadlock/game/citadel</span><span class="rowx__val"><span data-n="lines">0</span><small>lines</small></span></button>' +
+      (c && c.video.length ? '<button class="rowx rowx--file" type="button" data-info="file:video"><code>video.txt</code><span class="rowx__to">Steam/userdata/&lt;id&gt;/1422450/local/cfg</span><span class="rowx__val">' + videoSet(c).settings.length + "<small>settings</small></span></button>" : "") +
+      '<button class="rowx rowx--file" type="button" data-info="file:auto" data-zero="' + (auto.length ? 0 : 1) + '"><code>autoexec.cfg</code><span class="rowx__to">Deadlock/game/citadel/cfg</span><span class="rowx__val"><span data-n="auto">0</span><small>lines</small></span></button>' +
+      (launch ? '<button class="rowx rowx--file" type="button" data-info="file:launch"><span class="rowx__name">Launch options</span><span class="rowx__to">' + h(launch) + '</span><span class="rowx__val">' + launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length + "<small>options</small></span></button>" : "") +
+      '<a class="rowx rowx--file" href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener" data-mods-row data-zero="' + (sum.mods.length ? 0 : 1) + '"><span class="rowx__name">CompLock mods</span><span class="rowx__to">deadlockconfig.com</span><span class="rowx__val"><span data-n="mods">0</span>' + ARROW_OUT + "</span></a>" +
+      "</div>" +
+      fileWell("gi", gameinfoFile, "Your gameinfo.gi", ".gi") +
+      (c && c.video.length ? fileWell("video", videoFile, "Your video.txt", ".txt") : "") +
+      (hasAutoexec() ? fileWell("auto", autoexecFile, "Your autoexec.cfg", ".cfg") : "");
+    var d = sigilDownload();
+    out += '<div class="pane__more"><a class="blk" href="' + h(d.href) + '" data-download="config-handoff" data-os="' + h(d.os) + '" aria-label="Download Sigil for ' + h(d.name) + " (" + h(d.kind) + ')">Get Sigil</a>' +
+      '<button class="blk" type="button" data-copy="share">Copy link</button></div>';
+    mounts.files.innerHTML = out;
+    nums.lines = $$('[data-n="lines"]', root).map(function (el) { return new U.Num(el, intText); });
+    nums.auto = $$('[data-n="auto"]', root).map(function (el) { return new U.Num(el, intText); });
+    nums.mods = $$('[data-n="mods"]', root).map(function (el) { return new U.Num(el, intText); });
   }
 
   function readFile(kind, file) {
@@ -2026,125 +906,417 @@
       else if (kind === "video") videoFile = entry;
       else autoexecFile = entry;
       renderFiles();
-      if (S.tab === "pack") renderBuild();
+      update();
       say(file.name + " read.");
     };
     reader.readAsText(file);
   }
 
-  function wireFiles() {
-    track(filesMount, "data-lines-for", function (k, open) { filesOpen[k] = open; });
-    filesMount.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-file]")) readFile(t.getAttribute("data-file"), t.files && t.files[0]);
+  // ---------------------------------------------------------------- the result
+
+  var nums = {};
+  var MAX = 0;
+  function buildResult() {
+    var res = $("[data-res]", root);
+    var dl = '<button class="dlk" type="button" data-dl><span class="dlk__bar" aria-hidden="true"></span><span class="dlk__t">Download</span></button>';
+    res.innerHTML =
+      '<div class="res__head">' +
+        '<button class="res__peek" type="button" aria-expanded="false" aria-label="Show your pack" data-peek><span aria-hidden="true"></span></button>' +
+        '<div class="fps" data-fps>' +
+          '<div class="fps__top"><span class="fps__label" data-config-name></span><span class="tag" data-est>est.</span>' + infoBtn("fps", "the FPS gain") + "</div>" +
+          '<div class="fps__nums"><div class="fps__n fps__n--avg"><span class="fps__v" data-n="avg">+0.0%</span><span class="fps__u">avg FPS</span></div>' +
+          '<div class="fps__n fps__n--low"><span class="fps__v" data-n="low">+0.0%</span><span class="fps__u">1% low</span></div></div>' +
+        "</div>" +
+        '<div class="well well--dock">' + dl + "</div>" +
+      "</div>" +
+      '<div class="res__body">' +
+        '<div class="meter" aria-hidden="true"><span class="meter__fill" data-meter></span></div>' +
+        '<div class="get">' +
+          '<button class="get__row get__row--link" type="button" data-info="file:gi"><span>gameinfo.gi</span><span class="get__v"><span data-n="lines">0</span><small>lines</small></span></button>' +
+          '<button class="get__row get__row--link" type="button" data-info="file:auto" data-auto-row><span>autoexec.cfg</span><span class="get__v"><span data-n="auto">0</span><small>lines</small></span></button>' +
+          '<a class="get__row get__row--link" href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener" data-mods-row><span>CompLock mods</span><span class="get__v"><span data-n="mods">0</span>' + ARROW_OUT + "</span></a>" +
+        "</div>" +
+        '<div class="well well--rail">' + dl + "</div>" +
+      "</div>";
+    res.hidden = false;
+    nums.avg = $$('[data-n="avg"]', res).map(function (el) { return new U.Num(el, pctText); });
+    nums.low = $$('[data-n="low"]', res).map(function (el) { return new U.Num(el, pctText); });
+  }
+  function setNum(k, v) {
+    (nums[k] || []).forEach(function (n) { n.set(v); });
+  }
+  var rail = null, scrim = null;
+  function setDock(up) {
+    if (!rail) return;
+    rail.classList.toggle("is-up", up);
+    var peek = $("[data-peek]", rail);
+    if (peek) peek.setAttribute("aria-expanded", String(up));
+    scrim.hidden = !up;
+  }
+
+  // ---------------------------------------------------------------- drawing the state
+
+  function setCount(step) {
+    var m = modules[step];
+    return m && m.count ? m.count() : 0;
+  }
+  function stepCounts() {
+    var out = {};
+    Object.keys(STEP_ROWS).forEach(function (step) {
+      out[step] = STEP_ROWS[step].filter(function (id) { var r = row(id); return r && stateOf(r) !== "0"; }).length;
     });
-    ["dragover", "dragenter"].forEach(function (type) {
-      filesMount.addEventListener(type, function (e) {
-        var zone = e.target.closest && e.target.closest("[data-drop]");
-        if (!zone) return;
-        e.preventDefault();
-        zone.classList.add("is-over");
-      });
+    ["crosshair", "binds", "settings", "hud"].forEach(function (step) { out[step] = (out[step] || 0) + setCount(step); });
+    return out;
+  }
+  function drawSteps() {
+    var counts = stepCounts();
+    STEPS.forEach(function (st) {
+      var n = st.id === "config" ? 1 : counts[st.id] || 0;
+      $('[data-step-count="' + st.id + '"]', root).textContent = st.id === "config" || st.id === "files" || !n ? "" : n;
+      $('.steps__b[data-v="' + st.id + '"]', root).setAttribute("data-has", st.id === "files" ? "0" : n ? "1" : "0");
     });
-    filesMount.addEventListener("dragleave", function (e) {
-      var zone = e.target.closest && e.target.closest("[data-drop]");
-      if (zone) zone.classList.remove("is-over");
+  }
+
+  // Something in the build changed: the rows, the result, the steps and the address follow.
+  // `moving`: a slider is being dragged; its own row is not rebuilt.
+  function update(moving) {
+    if (!PM) return;
+    var c = currentConfig();
+    var est = SP.gain(PM, S.pack), sum = SP.summary(PM, S.pack);
+    $$(".rowx[data-row]", root).forEach(function (el) {
+      var r = row(el.getAttribute("data-row")), st = stateOf(r), on = st !== "0";
+      el.setAttribute("data-on", on ? "1" : "0");
+      var hit = $(".rowx__hit", el);
+      if (hit) hit.setAttribute("aria-checked", String(on));
+      var g = $("[data-gain]", el);
+      if (g) { var v = gainOf(r, st); g.hidden = !v; g.textContent = v; }
+      var seg = $("[data-levels]", el);
+      if (seg) { U.check(seg, st); U.place(seg); }
     });
-    filesMount.addEventListener("drop", function (e) {
-      var zone = e.target.closest && e.target.closest("[data-drop]");
-      if (!zone) return;
-      e.preventDefault();
-      readFile(zone.getAttribute("data-drop"), e.dataTransfer.files && e.dataTransfer.files[0]);
+    if (!moving) syncSliders();
+    setNum("lines", giLines(c).length);
+    setNum("mods", sum.mods.length);
+    setNum("auto", autoexecLineList().length);
+    $$("[data-mods-row]", root).forEach(function (el) { el.setAttribute("data-zero", sum.mods.length ? "0" : "1"); });
+    $$("[data-auto-row]", root).forEach(function (el) { el.setAttribute("data-zero", autoexecLineList().length ? "0" : "1"); });
+    $("[data-config-name]", root).textContent = nameOf(baseCfg());
+    if (!est.none) {
+      setNum("avg", est.avg * 100);
+      setNum("low", est.low * 100);
+      $("[data-fps]", root).setAttribute("data-est", est.est ? "1" : "0");
+      $("[data-meter]", root).style.setProperty("--p", (clamp(MAX ? est.avg / MAX : 0, 0, 1) * 100).toFixed(2) + "%");
+    }
+    var inStep = function (step) { return STEP_ROWS[step].some(function (id) { return has(S.pack.rows, id); }); };
+    var reset = function (step, on) { var b = $('[data-reset="' + step + '"]', root); if (b) b.disabled = !on; };
+    reset("performance", inStep("performance"));
+    reset("settings", inStep("settings") || setCount("settings") > 0);
+    reset("hud", inStep("hud") || setCount("hud") > 0);
+    reset("crosshair", setCount("crosshair") > 0);
+    reset("binds", setCount("binds") > 0);
+    U.check($("[data-presets]", root), S.pack.base); U.place($("[data-presets]", root), ".presets__knob");
+    U.check($("[data-picks]", root), S.pack.base); U.place($("[data-picks]", root), ".presets__knob");
+    // The chosen card is the one Tab reaches.
+    $$("[data-presets] > .preset, [data-picks] > .pick", root).forEach(function (el) { el.tabIndex = -1; });
+    var chosen = $('[data-presets] > [data-v="' + S.pack.base + '"], [data-picks] > [data-v="' + S.pack.base + '"]', root) || $("[data-presets] > .preset", root);
+    if (chosen) chosen.tabIndex = 0;
+    drawSteps();
+    drawView();
+    renderNotice();
+  }
+  function changed(moving) {
+    update(moving);
+    if (!moving && S.tab === "files") renderFiles(), update(true);
+    Object.keys(modules).forEach(function (id) { if (modules[id].changed) modules[id].changed(); });
+    writeHash();
+  }
+
+  function resetStep(step) {
+    (STEP_ROWS[step] || []).forEach(function (id) { delete S.pack.rows[id]; delete last[id]; });
+    if (modules[step] && modules[step].reset) modules[step].reset();
+    syncPack();
+    buildRowControls();
+    changed();
+  }
+
+  // ---------------------------------------------------------------- the steps
+
+  var reduceMotion = U.reduce;
+  function goStep(id, o) {
+    o = o || {};
+    if (STEP_IDS.indexOf(id) === -1) id = "config";
+    var from = S.tab;
+    S.tab = id;
+    var i = STEP_IDS.indexOf(id);
+    U.check($("[data-steps]", root), id);
+    U.place($("[data-steps]", root));
+    $$(".steps__b", root).forEach(function (a) { a.tabIndex = a.getAttribute("data-v") === id ? 0 : -1; });
+    $$(".pane", root).forEach(function (p) {
+      var show = p.getAttribute("data-pane") === id;
+      if (show && p.hidden) { p.hidden = false; p.classList.remove("is-in"); if (o.animate) { void p.offsetWidth; p.classList.add("is-in"); } }
+      else if (!show) p.hidden = true;
     });
-    filesMount.addEventListener("click", function (e) {
-      var t = e.target.closest("button");
-      if (!t) return;
-      var c = currentConfig();
-      var dl = t.getAttribute("data-dl");
-      try {
-        if (dl === "gi") download("gameinfo.gi", P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text);
-        else if (dl === "gi-orig") download("gameinfo.gi.original", gameinfoFile.text);
-        else if (dl === "gi-stock") download("gameinfo.gi", P.removeText(gameinfoFile.text));
-        else if (dl === "txt") download(c.id + "-settings.txt", exportText(c));
-        else if (dl === "video") download("video.txt", P.applyVideo(videoFile.text, c.video[Math.min(S.perf.video, c.video.length - 1)].settings).text);
-        else if (dl === "video-orig") download("video.txt.original", videoFile.text);
-        else if (dl === "auto") download("autoexec.cfg", autoexecText());
-      } catch (err) {
-        say(err.message);
+    root.setAttribute("data-step", id);
+    var back = $("[data-back]", root), next = $("[data-next]", root);
+    back.hidden = i === 0;
+    // The last step has no Next: Download is where it always is, in the result.
+    next.hidden = i === STEPS.length - 1;
+    if (!next.hidden) $("[data-next-t]", root).textContent = "Next: " + STEPS[i + 1].label;
+    closePop(true);
+    if (id === "files") { renderFiles(); update(true); }
+    if (modules[id] && modules[id].shown) modules[id].shown();
+    U.placeAll(root);
+    if (o.scroll) {
+      var bar = $(".steps-bar", root).getBoundingClientRect();
+      var title = $(".cb .display").getBoundingClientRect().bottom;
+      if (bar.top < 70 || window.scrollY > 0) window.scrollTo({ top: Math.max(0, window.scrollY + title - 60), behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
+    if (o.focus) { var pane = $("#p-" + id, root); if (pane) pane.focus({ preventScroll: true }); }
+    if (o.push && from !== id) {
+      clearTimeout(writing);
+      var link = shareLink();
+      var hash = link.slice(link.indexOf("#"));
+      var at = hash.indexOf("~");
+      lastCode = at === -1 ? null : hash.slice(at + 1);
+      history.pushState({ cb: 1 }, "", hash);
+    } else writeHash();
+  }
+
+  // ---------------------------------------------------------------- the "i" popover
+
+  var pop = $("[data-pop]");
+  var popFor = null;
+  function sourceLine(s, label) {
+    return (s.link ? '<a href="' + h(s.link) + '" target="_blank" rel="noopener">' + h(label || s.name) + "</a>" : "<span>" + h(label || s.name) + "</span>") +
+      "<span>" + h(s.author) + "</span><span>" + h(s.license) + "</span>";
+  }
+  function linesBlock(lines, open) {
+    if (!lines.length) return { btn: "", pre: "" };
+    return {
+      btn: '<button class="blk" type="button" aria-expanded="' + !!open + '" data-lines>' + plural(lines.length, "line") + "</button>",
+      pre: '<pre class="pop__lines"' + (open ? "" : " hidden") + ' tabindex="0">' + lines.map(function (l) { return h(typeof l === "string" ? l : l[0] + " " + l[1]); }).join("\n") + "</pre>"
+    };
+  }
+  function capture(names) {
+    var side = function (name, word, cls) {
+      var src = shot(name);
+      return '<div class="cmp__side' + cls + (src ? "" : " hatch") + '">' + (src ? '<img src="' + h(src) + '" alt="' + word + '" loading="lazy">' : "") + "<span>" + (src ? word : "Capture slot: " + word.toLowerCase()) + "</span></div>";
+    };
+    return '<div class="cmp" data-cmp>' + side(names[0], "Off", "") + side(names[1], "On", " cmp__side--on") +
+      '<div class="cmp__bar" role="slider" tabindex="0" aria-label="Compare off and on" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div>';
+  }
+  function popHtml(what) {
+    var at = what.indexOf(":"), kind = at === -1 ? what : what.slice(0, at), id = at === -1 ? "" : what.slice(at + 1);
+    var c = currentConfig();
+    if (kind === "fps") {
+      var e = SP.gain(PM, S.pack);
+      return '<h3 class="pop__t">FPS gain</h3>' +
+        '<p class="pop__p">' + (e.est
+          ? "From CompLock's benchmarks, counted for the " + e.shared + " of its " + e.total + " settings this pack writes and for its measured rows that are on."
+          : "Over the game with no mods, as CompLock measured it.") + "</p>" +
+        '<div class="pop__meta"><a href="' + h(D.complock.bench.url) + '" target="_blank" rel="noopener">Benchmarks</a><span>' + h(D.complock.source.authors) + "</span></div>";
+    }
+    if (kind === "file") {
+      if (id === "gi") {
+        var res = packRes;
+        var lb = linesBlock(giLines(c), true);
+        var acts = gameinfoFile && fileStatus(gameinfoFile).ok
+          ? '<button class="blk" type="button" data-get="gi">Patched file</button><button class="blk" type="button" data-get="gi-orig">Your original</button>' +
+            (fileStatus(gameinfoFile).applied ? '<button class="blk" type="button" data-get="gi-stock">Without any config</button>' : "")
+          : '<button class="blk" type="button" data-get="txt">Download as text</button>';
+        return '<h3 class="pop__t">gameinfo.gi</h3>' + lb.pre +
+          res.sources.map(function (s) { return '<div class="pop__meta">' + sourceLine(s) + "</div>"; }).join("") +
+          '<div class="pop__meta">' + acts + "</div>";
       }
-      var cp = t.getAttribute("data-copy");
-      if (cp === "auto") copy(autoexecText(), t);
-      else if (cp === "launch") copy(launchText(), t);
-    });
+      if (id === "video") {
+        var set = videoSet(c);
+        return '<h3 class="pop__t">video.txt</h3>' +
+          (c.video.length > 1 ? U.seg(c.video.map(function (v, i) { return [String(i), v.label]; }), { cls: "sg--sm", label: "Version", value: String(Math.min(S.perf.video, c.video.length - 1)), attrs: " data-video" }) : "") +
+          linesBlock(set.settings, true).pre +
+          '<div class="pop__meta">' + (videoFile && P.looksLikeVideo(videoFile.text) ? '<button class="blk" type="button" data-get="video">Patched file</button><button class="blk" type="button" data-get="video-orig">Your original</button>' : "<span>Set these in your video.txt, or choose it under Files.</span>") + "</div>";
+      }
+      if (id === "auto") {
+        return '<h3 class="pop__t">autoexec.cfg</h3>' + linesBlock(autoexecLineList(), true).pre +
+          '<div class="pop__meta"><button class="blk" type="button" data-get="auto">Download</button><button class="blk" type="button" data-get="auto-copy">Copy</button></div>';
+      }
+      if (id === "launch") {
+        return '<h3 class="pop__t">Launch options</h3><pre class="pop__lines">' + h(launchText()) + "</pre>" +
+          '<div class="pop__meta"><span>Steam, Deadlock, Properties, Launch Options</span><button class="blk" type="button" data-get="launch-copy">Copy</button></div>';
+      }
+    }
+    if (kind === "preset") {
+      var cfg = PM.configs[id], plb = linesBlock(SP.valuesOf(cfg));
+      var when = SC && cfg.date ? SC.fmtDate(cfg.date) : "";
+      var src = SP.compose(PM, { base: id, rows: {} }).base;
+      return '<h3 class="pop__t">' + h(cfg.name) + "</h3>" +
+        '<p class="pop__p">' + h(cfg.quality.line) + "</p>" +
+        (cfg.basedOn ? '<p class="pop__p">Built on ' + h(cfg.basedOn.join(", ")) + ".</p>" : "") +
+        '<div class="pop__meta">' + sourceLine({ name: src.name, author: src.author, license: src.source.license, link: src.link }, "Source") + (when ? "<span>" + h(when) + "</span>" : "") + plb.btn + "</div>" + plb.pre;
+    }
+    if (kind === "cvar") {
+      var f = fact(id);
+      var head = '<h3 class="pop__t"><code>' + h(id) + "</code></h3>";
+      if (!f) return head;
+      var facts = "Default " + (f.d === "" ? "empty" : f.d);
+      if (f.min != null || f.max != null) facts += ", range " + (f.min == null ? "any" : f.min) + " to " + (f.max == null ? "any" : f.max);
+      return head + (f.help ? '<p class="pop__p">' + h(f.help) + "</p>" : "") + '<div class="pop__meta"><span>' + h(facts) + "</span><span>Valve</span></div>";
+    }
+    var r = row(id);
+    if (!r) return "";
+    var st = stateOf(r), shown = st === "0" ? onState(r) : st, lines, srcHtml;
+    if (r.kind === "complock") {
+      var ch = r.choice.filter(function (x) { return x.id === shown; })[0];
+      lines = r.lines.concat(ch ? ch.lines : []);
+      srcHtml = "<span>CompLock</span><span>" + h(r.by || D.complock.source.authors) + "</span><span>" + h(D.complock.source.license) + "</span>" +
+        (r.mod ? '<a href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener">Mod on deadlockconfig.com</a>' : "");
+    } else {
+      var v = r.variants.filter(function (x) { return x.id === shown; })[0];
+      var n = SP.exact(r, shown);
+      lines = n !== null ? (packRes.rows.filter(function (u) { return u.row.id === r.id; })[0] || {}).lines || [] : v ? v.lines : SP.baseLines(PM, baseCfg(), r);
+      var base = baseCfg();
+      var s = v ? v.source : { name: base.name, author: base.author, license: base.source.license, link: base.link };
+      srcHtml = s ? sourceLine(s) : "";
+    }
+    var l = linesBlock(lines);
+    return '<h3 class="pop__t">' + h(r.title) + "</h3>" +
+      '<p class="pop__p">' + h(r.text) + "</p>" +
+      (r.note ? '<p class="pop__warn">' + h(r.note) + "</p>" : "") +
+      (CAPTURE[id] ? capture(CAPTURE[id]) : "") +
+      '<div class="pop__meta">' + srcHtml + l.btn + "</div>" + l.pre;
+  }
+  // Under the thing it describes, or over it where there is no room. It grows out of the button.
+  function placePop(btn) {
+    var anchor = btn.closest(".rowx, .preset, .get__row") || btn;
+    var a = anchor.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    var w = pop.offsetWidth, ht = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var fixed = !!btn.closest(".res"), gap = 8, floor = fixed ? 8 : 68;
+    var left = clamp(anchor.classList.contains("preset") || anchor.classList.contains("rowx--file") ? a.left : b.right - w, 12, Math.max(12, vw - w - 12));
+    var below = a.bottom + gap, above = a.top - gap - ht;
+    var room = vh - (docked.matches && !fixed ? 84 : 8);
+    var up = below + ht > room && above >= floor;
+    if (fixed && docked.matches) { up = true; above = Math.max(8, a.top - gap - ht); }
+    pop.style.position = fixed ? "fixed" : "absolute";
+    pop.style.left = Math.round(left + (fixed ? 0 : window.scrollX)) + "px";
+    pop.style.top = Math.round((up ? above : below) + (fixed ? 0 : window.scrollY)) + "px";
+    pop.style.transformOrigin = Math.round(clamp(b.left + b.width / 2 - left, 0, w)) + "px " + (up ? "100%" : "0%");
+  }
+  function openPop(btn, byKey) {
+    if (popFor === btn) { closePop(); return; }
+    closePop(true);
+    var html = popHtml(btn.getAttribute("data-info"));
+    if (!html) return;
+    popFor = btn;
+    pop.innerHTML = html;
+    pop.classList.toggle("is-instant", !!byKey);   // opened from the keyboard: no wait
+    U.placeAll(pop);
+    placePop(btn);
+    void pop.offsetWidth;
+    pop.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+    if (byKey) pop.focus({ preventScroll: true });
+    if (pop.style.position !== "fixed" && pop.getBoundingClientRect().bottom > window.innerHeight - (docked.matches ? 84 : 8)) {
+      pop.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
+  }
+  function closePop(silent) {
+    if (!popFor) return;
+    var btn = popFor;
+    popFor = null;
+    pop.classList.remove("is-open");
+    btn.removeAttribute("aria-expanded");
+    if (!silent && pop.contains(document.activeElement)) btn.focus({ preventScroll: true });
+  }
+  function popAction(what, btn) {
+    var c = currentConfig();
+    try {
+      if (what === "gi") download("gameinfo.gi", P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text);
+      else if (what === "gi-orig") download("gameinfo.gi.original", gameinfoFile.text);
+      else if (what === "gi-stock") download("gameinfo.gi", P.removeText(gameinfoFile.text));
+      else if (what === "txt") download(c.id + "-settings.txt", exportText(c));
+      else if (what === "video") download("video.txt", P.applyVideo(videoFile.text, videoSet(c).settings).text);
+      else if (what === "video-orig") download("video.txt.original", videoFile.text);
+      else if (what === "auto") download("autoexec.cfg", autoexecText());
+      else if (what === "auto-copy") copy(autoexecText(), btn);
+      else if (what === "launch-copy") copy(launchText(), btn);
+    } catch (err) {
+      say(err.message);
+    }
+  }
+
+  // ---------------------------------------------------------------- a build from a shared link
+
+  var noticeMount = null;
+  var noticeOpen = false;
+  // Every line the build writes, as the link set it. Someone else's text only reaches the page
+  // escaped.
+  function linkLines() {
+    var lines = [];
+    var c = currentConfig();
+    if (c) lines.push("gameinfo.gi: " + c.name + (S.perf.engine ? "" : ", engine edits off"));
+    Object.keys(S.perf.edits).sort().forEach(function (k) { lines.push("gameinfo.gi: " + k + ' "' + S.perf.edits[k] + '"'); });
+    ourLines().forEach(function (l) { lines.push("autoexec.cfg: " + l); });
+    if (xhChanged()) X.commands(S.xh).forEach(function (l) { lines.push("autoexec.cfg: " + l); });
+    var launch = launchText();
+    if (launch) lines.push("Launch options: " + launch);
+    return lines;
+  }
+  function renderNotice() {
+    if (!noticeMount) return;
+    if (!linkReport && !suggestions.length) { noticeMount.innerHTML = ""; return; }
+    var lines = linkLines();
+    var dropped = linkReport ? linkReport.dropped : [];
+    var bits = [plural(lines.length, "line")];
+    if (dropped.length) bits.push(dropped.length + " left out");
+    if (suggestions.length) bits.push(plural(suggestions.length, "suggested change"));
+    var html = '<section class="notice" aria-label="Shared build"><div class="notice__head"><div><h2 class="notice__t">Shared build</h2><p class="notice__sum">' + h(bits.join(", ")) + "</p></div>" +
+      '<div class="notice__acts"><button class="blk blk--sm" type="button" data-notice-review aria-expanded="' + noticeOpen + '">Review</button>' +
+      '<button class="blk blk--sm" type="button" data-notice-close>Close</button></div></div>';
+    if (suggestions.length) {
+      html += "<ul>" + suggestions.map(function (sg, i) {
+        return "<li><code>" + h(sg.key) + "</code><span>" + h(sg.configValue) + " to " + h(sg.value) + "</span>" +
+          '<button class="blk blk--sm" type="button" data-suggest="' + i + '" aria-label="Apply ' + h(sg.value) + " for " + h(sg.key) + '">Apply</button></li>';
+      }).join("") + "</ul>";
+    }
+    if (noticeOpen) {
+      html += '<pre class="pop__lines" tabindex="0">' + h(lines.join("\n")) + "</pre>";
+      if (dropped.length) html += '<pre class="pop__lines" tabindex="0" aria-label="Left out">' + h(dropped.slice(0, 40).map(function (t) { return "left out: " + (t.length > 120 ? t.slice(0, 120) + "..." : t); }).join("\n")) + "</pre>";
+    }
+    noticeMount.innerHTML = html + "</section>";
+  }
+  function applySuggestion(i) {
+    var sg = suggestions[i];
+    var c = currentConfig();
+    if (!sg || !c) return;
+    var on = Object.create(null);
+    optionsFor(c).optIns.forEach(function (k) { on[k] = true; });
+    var ok = G.suggestion(D.convars, D.commands, c, on, sg.key, sg.value);
+    suggestions.splice(i, 1);
+    if (!ok) { say(sg.key + " can no longer take that value."); changed(); return; }
+    S.perf.edits[ok.key] = ok.value;
+    typed[ok.key] = true;
+    changed();
+    say(ok.key + " set to " + ok.value + ".");
   }
 
   // ---------------------------------------------------------------- steps in their own files
 
-  // Binds, Settings and FOV, HUD and Server live in their own scripts and register here. Each gets
-  // its mount once the data (and Valve's convar list) is in.
+  // Crosshair, Binds, Settings and HUD register here. A module: { render(mount), count(),
+  // reset(), changed(), shown() }, all but render optional.
   var modules = {};
   var modulesReady = false;
   function mountModule(id) {
-    var mount = $('[data-mount="' + id + '"]', root);
-    if (mount && modules[id]) modules[id].render(mount);
-  }
-  // Something in the build changed: the summary, the bar and the address follow.
-  function changed() {
-    if (S.tab === "pack") renderPackView();
-    renderBuild();
-    renderBar();
-    if (S.tab === "files") renderFiles();
-    writeHash();
-  }
-
-  // Pack mode's rows (configs-pack-view.js), once the data is in.
-  var PV = null;
-  var packMount = null;
-  function renderPackView() {
-    PV = PV || window.SigilPackView || null;
-    if (!PV || !packMount || !PM) return;
-    redraw(function () { PV.render(packMount); });
+    var m = modules[id];
+    if (!m) return;
+    var mount = id === "crosshair" || id === "binds" ? mounts[id] : $('[data-mod-mount="' + id + '"]', root);
+    if (mount) m.render(mount);
+    if (m.renderCamera && $('[data-mod-mount="camera"]', root)) m.renderCamera($('[data-mod-mount="camera"]', root));
   }
   window.SigilBuilder = {
-    autoexecText: function () { return autoexecText(); },
-    suggestions: function () { return suggestions.slice(); },
-    launchText: function () { return launchText(); },
     register: function (id, mod) {
-      if (id === "pack") {
-        PV = mod;
-        if (PM && S.tab === "pack") { renderPackView(); renderBuild(); renderBar(); }
-        return;
-      }
       modules[id] = mod;
-      if (modulesReady) mountModule(id);
+      if (modulesReady) { mountModule(id); update(); }
     },
-    // Pack mode (configs-pack-view.js).
-    pack: {
-      model: function () { return PM; },
-      state: function () { return S.pack; },
-      result: function () { return packRes || syncPack(); },
-      setRow: setPackRow,
-      setBase: setPackBase,
-      using: function () { return usingPack(); },
-      complock: function () { return D.complock; }
-    },
-    bundle: function () { return bundle(); },
-    packLine: function (b) { return packLine(b); },
-    downloadZip: function () { downloadZip(); },
-    handoffHtml: function () { return handoffHtml(); },
-    dropHtml: function (kind, label, accept) { return dropHtml(kind, kind === "gi" ? gameinfoFile : null, label, accept); },
-    gameinfoFile: function () { return gameinfoFile; },
-    fileStatus: function (f) { return fileStatus(f); },
-    readFile: function (kind, file) { readFile(kind, file); },
-    shareLink: function () { return shareLink(); },
-    go: function (where) { go(where); },
-    fmtBytes: fmtBytes,
-    bytes: bytes,
-    tipText: function (key) { return tipText(key); },
-    autoexecParts: function () { return autoexecParts(); },
     S: S,
     D: D,
-    C: C,
     fact: fact,
     h: h,
     $: $,
@@ -2153,24 +1325,131 @@
     copy: copy,
     download: download,
     plural: plural,
-    changed: changed,
-    redraw: redraw,
-    soon: soon,
-    domId: domId,
-    creditLines: function () { return creditLines(); },
-    // What the build's gameinfo.gi writes (the config, its switches and the visitor's edits):
-    // key -> value, empty without a config.
-    configValues: function () {
-      var out = Object.create(null);
-      var c = currentConfig();
-      if (c) buildFacts(c).eff.forEach(function (kv) { out[kv[0]] = kv[1]; });
-      return out;
-    },
-    configName: function () { var c = currentConfig(); return c ? c.name : ""; },
-    media: media,
-    showcase: function () { return D.showcase; },
-    guard: G
+    changed: function () { changed(); },
+    configValues: configValues,
+    configName: function () { return PM ? nameOf(baseCfg()) : ""; },
+    launchText: launchText,
+    autoexecLines: autoexecLineList,
+    shot: shot,
+    infoBtn: infoBtn,
+    guard: G,
+    acts: function (step) { return $('[data-acts="' + step + '"]', root); }
   };
+
+  // ---------------------------------------------------------------- presses
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target, el;
+    if (!t.closest) return;
+    var byKey = ev.detail === 0;
+    if ((el = t.closest("[data-info]")) && root.contains(el)) { ev.preventDefault(); ev.stopPropagation(); openPop(el, byKey); return; }
+    if (pop.contains(t)) {
+      if ((el = t.closest("[data-lines]"))) {
+        var pre = $(".pop__lines", pop), open = pre.hidden;
+        pre.hidden = !open;
+        el.setAttribute("aria-expanded", String(open));
+        if (open && pop.getBoundingClientRect().bottom > window.innerHeight - 8) pop.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+      } else if ((el = t.closest("[data-get]"))) popAction(el.getAttribute("data-get"), el);
+      else if ((el = t.closest("[data-video] > .sg__b"))) {
+        S.perf.video = Number(el.getAttribute("data-v"));
+        var btn = popFor;
+        changed();
+        if (btn) { popFor = null; openPop(btn, true); }
+      }
+      return;
+    }
+    if (!root.contains(t) && !t.closest("[data-scrim]")) { closePop(true); return; }
+    closePop(true);
+
+    if ((el = t.closest(".steps__b"))) { ev.preventDefault(); goStep(el.getAttribute("data-v"), { push: true, animate: !byKey }); return; }
+    if (t.closest("[data-back]")) { goStep(STEP_IDS[Math.max(0, STEP_IDS.indexOf(S.tab) - 1)], { push: true, scroll: true, animate: true, focus: byKey }); return; }
+    if (t.closest("[data-next]")) { goStep(STEP_IDS[Math.min(STEP_IDS.length - 1, STEP_IDS.indexOf(S.tab) + 1)], { push: true, scroll: true, animate: true, focus: byKey }); return; }
+    if ((el = t.closest("[data-reset]"))) { resetStep(el.getAttribute("data-reset")); return; }
+    if ((el = t.closest("[data-presets] > .preset, [data-picks] > .pick"))) { setBase(el.getAttribute("data-v")); return; }
+    if ((el = t.closest("[data-levels] > .sg__b"))) { setRow(el.closest(".rowx").getAttribute("data-row"), el.getAttribute("data-v")); return; }
+    if ((el = t.closest(".rowx[data-row] > .rowx__hit"))) {
+      var r = row(el.parentNode.getAttribute("data-row"));
+      setRow(r.id, stateOf(r) === "0" ? onState(r) : "0");
+      return;
+    }
+    if ((el = t.closest("[data-file-pick]"))) { $("#file-" + el.getAttribute("data-file-pick"), root).click(); return; }
+    if ((el = t.closest("[data-file-remove]"))) {
+      var k = el.getAttribute("data-file-remove");
+      if (k === "gi") gameinfoFile = null; else if (k === "video") videoFile = null; else autoexecFile = null;
+      renderFiles();
+      update();
+      return;
+    }
+    if ((el = t.closest("[data-copy='share']"))) { copy(shareLink(), el); return; }
+    if (t.closest("[data-dl]")) { downloadZip(); return; }
+    if ((el = t.closest("[data-suggest]"))) { applySuggestion(Number(el.getAttribute("data-suggest"))); return; }
+    if (t.closest("[data-notice-review]")) { noticeOpen = !noticeOpen; renderNotice(); var rb = $("[data-notice-review]", root); if (rb) rb.focus({ preventScroll: true }); return; }
+    if (t.closest("[data-notice-close]")) { linkReport = null; suggestions = []; renderNotice(); return; }
+    if (t.closest("[data-peek]") || (docked.matches && t.closest("[data-fps]") && !t.closest(".i"))) { setDock(!rail.classList.contains("is-up")); return; }
+    if (t.closest("[data-scrim]")) { setDock(false); return; }
+  });
+  root.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.matches("[data-file-input]")) readFile(t.getAttribute("data-file-input"), t.files && t.files[0]);
+  });
+  ["dragover", "dragenter"].forEach(function (type) {
+    root.addEventListener(type, function (e) {
+      var zone = e.target.closest && e.target.closest("[data-file]");
+      if (!zone) return;
+      e.preventDefault();
+      zone.classList.add("is-over");
+    });
+  });
+  root.addEventListener("dragleave", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-file]");
+    if (zone) zone.classList.remove("is-over");
+  });
+  root.addEventListener("drop", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-file]");
+    if (!zone) return;
+    e.preventDefault();
+    zone.classList.remove("is-over");
+    readFile(zone.getAttribute("data-file"), e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+
+  // The before and after divider.
+  function cmpSet(cmp, pct) {
+    pct = clamp(pct, 0, 100);
+    cmp.style.setProperty("--x", pct.toFixed(1) + "%");
+    $(".cmp__bar", cmp).setAttribute("aria-valuenow", Math.round(pct));
+  }
+  document.addEventListener("pointerdown", function (ev) {
+    var cmp = ev.target.closest && ev.target.closest("[data-cmp]");
+    if (!cmp || ev.button) return;
+    var move = function (e) { var r = cmp.getBoundingClientRect(); cmpSet(cmp, ((e.clientX - r.left) / r.width) * 100); };
+    var stop = function () { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", stop); document.removeEventListener("pointercancel", stop); };
+    document.addEventListener("pointermove", move); document.addEventListener("pointerup", stop); document.addEventListener("pointercancel", stop);
+    move(ev);
+    ev.preventDefault();
+  });
+  document.addEventListener("keydown", function (ev) {
+    var bar = ev.target.closest && ev.target.closest(".cmp__bar");
+    if (bar && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+      ev.preventDefault();
+      cmpSet(bar.parentNode, Number(bar.getAttribute("aria-valuenow")) + (ev.key === "ArrowRight" ? 5 : -5));
+      return;
+    }
+    if (ev.key === "Escape") {
+      if (popFor) { closePop(); return; }
+      if (rail && rail.classList.contains("is-up")) setDock(false);
+      return;
+    }
+    var card = ev.target.closest && ev.target.closest(".preset");
+    if (card && (ev.key === " " || ev.key === "Enter") && !ev.target.closest(".i")) { ev.preventDefault(); setBase(card.getAttribute("data-v")); }
+  });
+  // A popover that belongs to the result cannot follow the page, so scrolling puts it away.
+  window.addEventListener("scroll", function () { if (popFor && popFor.closest(".res")) closePop(true); }, { passive: true });
+  window.addEventListener("resize", function () {
+    U.placeAll(root);
+    if (popFor) closePop(true);
+    if (!docked.matches) setDock(false);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { U.placeAll(root); });
 
   // ---------------------------------------------------------------- start
 
@@ -2180,146 +1459,80 @@
       return r.json();
     });
   }
-
   function failed() {
-    root.classList.add("is-ready");
-    root.classList.add("is-failed");
-    var html = '<div class="cb-blank" role="alert"><p class="cb-blank__title">The config data did not load</p>' +
-      '<p class="cb-note">Check your connection and load the page again.</p>' +
-      '<p><button type="button" class="cb-btn" data-reload>Reload</button></p></div>';
-    $$(".cb-panel .cb-mount", root).forEach(function (m) { m.innerHTML = html; });
-    if (buildMount) buildMount.innerHTML = '<p class="cb-note">Nothing to build yet.</p>';
+    root.classList.add("is-ready", "is-failed");
+    mounts.config.innerHTML = '<div class="well file"><span class="file__name">The config data did not load.</span><button class="blk" type="button" onclick="location.reload()">Reload</button></div>';
     say("The config data did not load. Reload the page to try again.");
-  }
-
-  function wireRoot() {
-    root.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-go], [data-copy='share'], [data-zip], [data-sheet-open], [data-sheet-close], [data-reload], .cb-step");
-      if (!t || !root.contains(t)) return;
-      if (t.hasAttribute("data-zip")) { downloadZip(); return; }
-      if (t.classList.contains("cb-step")) { e.preventDefault(); showStep(t.getAttribute("data-step"), { push: true, animate: e.detail !== 0 }); return; }
-      if (t.hasAttribute("data-reload")) { location.reload(); return; }
-      if (t.hasAttribute("data-sheet-open")) { if (sheetOpen) closeSheet(true); else openSheet(); return; }
-      if (t.hasAttribute("data-sheet-close")) { closeSheet(true); return; }
-      if (t.getAttribute("data-copy") === "share") { copy(shareLink(), t); return; }
-      if (t.hasAttribute("data-go")) { e.preventDefault(); go(t.getAttribute("data-go"), e); }
-    });
-    root.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t.matches("[data-mode]")) showStep(t.value === "server" ? "server" : t.value === "pack" ? "pack" : playerStep, { push: true });
-      else if (t.matches("[data-step-pick]")) showStep(t.value, { push: true });
-    });
-    // Arrow keys walk the stepper.
-    $(".cb-steps", root).addEventListener("keydown", function (e) {
-      var a = e.target.closest(".cb-step");
-      if (!a || (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End")) return;
-      var all = $$(".cb-step", root);
-      var i = all.indexOf(a);
-      var to = e.key === "ArrowRight" ? all[i + 1] : e.key === "ArrowLeft" ? all[i - 1] : e.key === "Home" ? all[0] : all[all.length - 1];
-      if (to) { e.preventDefault(); to.focus(); }
-    });
-  }
-
-  function skeleton() {
-    var card = '<div class="cb-skel"><span></span><span></span><span></span></div>';
-    return '<div class="cb-cfgs" aria-hidden="true">' + card + card + card + card + '</div><p class="vh">Loading the configs.</p>';
   }
 
   function start() {
     readHash();
     history.replaceState({ cb: 1 }, "", location.href);
     root.classList.add("is-live");
-    perfMount = $('[data-mount="performance"]', root);
-    packMount = $('[data-mount="pack"]', root);
-    tuneMount = $('[data-mount="tune"]', root);
-    xhMount = $('[data-mount="crosshair"]', root);
-    filesMount = $('[data-mount="files"]', root);
-    buildMount = $('[data-mount="build"]', root);
+    STEP_IDS.forEach(function (id) { mounts[id] = $('[data-mount="' + id + '"]', root); });
     noticeMount = $('[data-mount="notice"]', root);
-    modeMount = $('[data-mount="mode"]', root);
-    pickMount = $('[data-mount="steps"]', root);
-    navMount = $('[data-mount="nav"]', root);
-    barMount = $('[data-mount="bar"]', root);
-    perfMount.innerHTML = skeleton();
-    if (packMount) packMount.innerHTML = '<div class="pk-skel" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="vh">Loading the pack.</p>';
-    filesMount.innerHTML = "";
-    C.watch(root);
-    wireRoot();
-    renderBuild();
-    showStep(S.tab);
+    rail = $("[data-res]", root);
+    scrim = $("[data-scrim]");
+    $("[data-stepnav]", root).hidden = false;
+    $$(".pane", root).forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== S.tab; });
     Promise.all([
       load("/data/configs/perf.json"),
+      load("/data/configs/pack.json"),
+      load("/data/configs/complock.json"),
       X ? load("/data/configs/crosshairs.json").catch(function () { return { crosshairs: [] }; }) : Promise.resolve({ crosshairs: [] }),
-      // Media is optional: without the manifest every card is drawn without it.
-      SC ? load("/data/showcase.json").catch(function () { return null; }) : Promise.resolve(null),
-      // Pack mode: without its data the page opens in Advanced.
-      SP ? load("/data/configs/pack.json").catch(function () { return null; }) : Promise.resolve(null),
-      SP ? load("/data/configs/complock.json").catch(function () { return null; }) : Promise.resolve(null)
+      load("/data/configs/convars.json"),
+      load("/data/configs/commands.json")
     ]).then(function (res) {
       D.perf = res[0];
-      D.pack = res[3];
-      D.complock = res[4];
-      if (D.complock && D.complock.config && !configById(D.complock.config.id)) D.perf.configs.push(D.complock.config);
-      if (SP && D.pack) PM = SP.model(D.pack, D.complock, D.perf.configs);
-      if (!PM && S.tab === "pack") S.tab = "performance";
-      D.showcase = SC && res[2] ? SC.parse(res[2]) : null;
-      if (D.showcase && D.showcase.dropped.length && window.console) console.warn("showcase.json: left out " + D.showcase.dropped.join("; "));
+      D.pack = res[1];
+      D.complock = res[2];
+      D.crosshairs = (res[3].crosshairs || []).slice(0, 24);
+      D.convars = res[4].convars || {};
+      D.commands = res[5].commands || {};
+      if (!configById(D.complock.config.id)) D.perf.configs.push(D.complock.config);
+      PM = SP.model(D.pack, D.complock, D.perf.configs);
+      CARDS = D.pack.base.chips.map(function (c) { return { id: c[0], label: c[1] }; });
+      MAX = SP.maxGain(PM);
       stockValues = D.perf.stockConvars || {};
-      D.crosshairs = (res[1].crosshairs || []).slice(0, 24);
-      D.xhPresets = X ? X.presets() : [];
-      if (!S.perf.id || (!configById(S.perf.id) && !linkOnlyById(S.perf.id))) S.perf.id = PM && S.tab === "pack" ? packId() : D.perf.defaultId;
-      wirePerf();
-      wireTune();
-      wireFiles();
-      wireNotice();
-      renderPerf();
-      if (xhMount && X) { wireXh(); renderXh(); }
-      if (S.tab === "pack") showStep("pack");
-      renderBuild();
-      return Promise.all([load("/data/configs/convars.json"), load("/data/configs/commands.json")]);
-    }).then(function (lists) {
-      D.convars = lists[0].convars || {};
-      D.commands = lists[1].commands || {};
-      dataReady = true;
-      if (pendingLink) {
-        applyLink();
-        renderPerf();
-        if (xhMount && X) renderXh();
-      }
+      S.pack.base = PM.base.default;
+      syncPack();
+      if (pendingLink) applyLink();
+      buildConfig();
+      buildPerformance();
+      buildSettings();
+      buildHud();
+      ["crosshair", "binds"].forEach(function (step) { $('[data-acts="' + step + '"]', root).innerHTML = '<button class="blk" type="button" data-reset="' + step + '" disabled>Reset</button>'; });
+      buildResult();
+      buildRowControls();
       modulesReady = true;
       Object.keys(modules).forEach(mountModule);
-      renderBuild();
-      showStep(S.tab);
+      renderFiles();
+      goStep(S.tab);
+      update();
       root.classList.add("is-ready");
     }).catch(function (err) {
       if (window.console) console.error(err);
       failed();
     });
-    // An address typed or pasted into this tab: a new build to load. Going back and forward
-    // through the steps (entries this page made) only changes the step.
+    // Going back and forward through the steps (entries this page made) only changes the step.
     window.addEventListener("popstate", function (e) {
       if (!e.state || !e.state.cb) return;
-      var hash = location.hash.replace(/^#/, "");
-      var at = hash.indexOf("~");
-      var tab = at === -1 ? hash : hash.slice(0, at);
-      showStep(TABS.indexOf(tab) !== -1 ? tab : "pack");
+      goStep(tabOf(location.hash) || "config");
     });
+    // An address typed or pasted into this tab: a new build to load.
     window.addEventListener("hashchange", function () {
       if (history.state && history.state.cb) return;
+      var tab = location.hash.replace(/^#/, "").split("~")[0];
+      if (tab === "server") { location.replace("/server-hosting"); return; }
       history.replaceState({ cb: 1 }, "", location.href);
-      if (readHash() && dataReady) {
+      if (readHash() && PM) {
         applyLink();
-        renderPerf();
-        if (xhMount && X) renderXh();
-        if (modulesReady) Object.keys(modules).forEach(mountModule);
-        renderBuild();
+        buildRowControls();
+        Object.keys(modules).forEach(mountModule);
+        renderFiles();
       }
-      showStep(S.tab);
-    });
-    window.addEventListener("resize", function () {
-      if (xhMount && S.tab === "crosshair" && D.perf) drawXh();
-      // The sheet belongs to the narrow layout only.
-      if (sheetOpen && window.innerWidth >= 1000) closeSheet(false);
+      goStep(S.tab);
+      update();
     });
   }
 

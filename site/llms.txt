@@ -17,6 +17,7 @@ Every page below has a Markdown twin at the same address with .md added. The dow
 - [Autoexec](https://sigilmods.app/autoexec.md): autoexec.cfg, commands and launch options
 - [Stats](https://sigilmods.app/stats.md): Rank, heroes, matches and items
 - [Config builder](https://sigilmods.app/deadlock-config.md): FPS configs, crosshair, binds and FOV in your browser
+- [Server hosting](https://sigilmods.app/server-hosting.md): A Deadworks server: server.cfg and start line
 - [Hitsound builder](https://sigilmods.app/deadlock-hitsound.md): Your own hit, headshot and kill sounds as a mod
 - [Console commands](https://sigilmods.app/deadlock-console-commands.md): Every cvar and command, searchable
 - [Privacy and safety](https://sigilmods.app/privacy.md): What it sends, and how it checks mods
