@@ -409,16 +409,13 @@ fn stop_watch(st: &mut State) {
 
 fn command_box(s: &State, u: &Ui, key: &str, command: String) -> El {
     let copied = s.maps.copied.as_deref() == Some(command.as_str());
-    row()
+    u.as_slot(row())
         .key(key.to_string())
         .w_full()
         .h(32.0)
         .px(10.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             text(command.clone())
                 .font(MONO)
@@ -509,12 +506,6 @@ pub fn how_to_play(s: &State, u: &Ui, key: &str, play: &Play) -> El {
         );
     }
     c = c.child(actions);
-    if ready {
-        c = c.child(line(
-            "Launch map writes the map command into autoexec.cfg (the old file is backed up) and starts Deadlock.",
-            u.faint,
-        ));
-    }
     c.child(invite(s, u, key, play))
 }
 
@@ -536,12 +527,13 @@ fn invite(s: &State, u: &Ui, key: &str, play: &Play) -> El {
     let state = match &s.maps.invite {
         Invite::Ready { map, code } if this_map(map) => {
             command_box(s, u, &format!("{key}-connect"), core_maps::connect_command(code))
-                .help(tr("Friends open the console in Deadlock (F7), paste this and press Enter. They need the same map installed."))
+                .help(tr("Paste in Deadlock's console (F7)."))
         }
         Invite::Watching(map) if this_map(map) => row()
             .w_full()
             .gap(8.0)
             .center_y()
+            .child(u.busy())
             .child(note("Waiting for the map server. The connect command shows here when it is up.", u.muted))
             .child(small("Stop waiting", format!("{key}-invite-stop")).on_press(|st: &mut State| {
                 stop_watch(st);
@@ -562,7 +554,7 @@ fn invite(s: &State, u: &Ui, key: &str, play: &Play) -> El {
         _ => {
             let mut hint = note("Launch the map and Sigil shows the command friends paste in their console (F7) to join you.", u.muted);
             if !crate::screens::settings::options::get().condebug {
-                hint = hint.help(tr("Sigil reads the command from the game's console log. Turn on the console log (-condebug) in Settings first."));
+                hint = hint.help(tr("Needs -condebug (Settings > Game)."));
             }
             row().w_full().center_y().child(hint)
         }
@@ -595,7 +587,15 @@ pub fn details_section(s: &State, u: &Ui, id: u64, root: &str, leaf: &str, page_
 fn thumb(s: &State, u: &Ui, url: Option<&String>) -> El {
     let frame = el().size(56.0, 32.0).radius(crate::ui::r(4.0)).clip_rounded(crate::ui::r(4.0)).fill(u.well).border(1.0, u.hair);
     match url.and_then(|url| s.thumbnails.get(url)) {
-        Some(px) => frame.child(el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).pixels_fit(px, SurfaceFit::Fill)).a11y_hidden(),
+        // The picture waits in its frame and fades in over it.
+        Some(px) => frame
+            .child(
+                el().key(format!("maps-thumb-{}", url.map(String::as_str).unwrap_or_default()))
+                    .pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
+                    .pixels_fit(px, SurfaceFit::Fill)
+                    .transition(crate::motion::image_in()),
+            )
+            .a11y_hidden(),
         None => frame.center().child(icon(&icons::LAYOUT_GRID, 14.0).color(u.faint).a11y_hidden()).a11y_hidden(),
     }
 }
@@ -680,7 +680,28 @@ fn catalog_list(s: &State, u: &Ui) -> El {
         .w_full()
         .child(el().pb(8.0).child(u.section_head(tr("On GameBanana"), count, None)));
     match &s.maps.catalog {
-        None => list.child(u.empty_state("", tr("Getting maps"), tr("The list comes from GameBanana."), None)),
+        // Still rows in the list's own heights until GameBanana answers.
+        None => {
+            let mut rows = col().key("maps-loading").w_full().label(tr("Getting maps"));
+            for n in 0..4 {
+                rows = rows.child(
+                    row()
+                        .w_full()
+                        .h(48.0)
+                        .gap(12.0)
+                        .center_y()
+                        .child(u.skeleton(56.0, 32.0))
+                        .child(
+                            col()
+                                .grow(1.0)
+                                .gap(6.0)
+                                .child(u.skeleton([160.0, 120.0, 190.0, 140.0][n], 12.0))
+                                .child(u.skeleton(96.0, 10.0)),
+                        ),
+                );
+            }
+            list.child(rows)
+        }
         Some(Err(error)) => list.child(u.empty_state(
             "",
             tr("Maps could not load"),
@@ -792,7 +813,7 @@ fn launch_line(s: &State, u: &Ui) -> Option<El> {
 
 pub fn view(s: &State, u: &Ui) -> El {
     let refresh = u
-        .icon_button(&icons::REFRESH_CW, tr("Refresh"))
+        .icon_block(&icons::REFRESH_CW, tr("Refresh"))
         .key("maps-refresh")
         .cursor(rune::Cursor::Pointer)
         .on_press(|st: &mut State| {

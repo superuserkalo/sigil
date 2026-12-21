@@ -37,7 +37,6 @@ pub fn view(s: &State, u: &Ui) -> El {
     if !host.windows {
         return page.child(not_windows(u));
     }
-    page = page.child(intro(u));
     let setup = match &host.setup {
         Some(Ok(setup)) => Some(setup),
         _ => None,
@@ -64,24 +63,6 @@ pub fn view(s: &State, u: &Ui) -> El {
 // Header pieces
 // ---------------------------------------------------------------------------------------------
 
-fn intro(u: &Ui) -> El {
-    col()
-        .w_full()
-        .gap(6.0)
-        .child(
-            text(tr("Run a Deadworks server on this PC for you and your friends. Sigil sets it up, starts and stops it, and shows its console."))
-                .font(BODY)
-                .color(u.prose)
-                .wrap(),
-        )
-        .child(
-            text(tr("Hosting needs Windows, about 35 GB of free space, the .NET 10 runtime and a Steam account that owns Deadlock. You sign in to Steam in SteamCMD's own window; Sigil never sees your password."))
-                .font(SMALL)
-                .color(u.muted)
-                .wrap(),
-        )
-}
-
 fn not_windows(u: &Ui) -> El {
     let mut list = col().w_full().gap(6.0).py(4.0);
     for line in [
@@ -98,20 +79,8 @@ fn not_windows(u: &Ui) -> El {
         .gap(12.0)
         .py(24.0)
         .child(text(tr("Hosting needs Windows")).font(H1).color(u.ink))
-        .child(
-            text(tr("The Deadlock dedicated server and Deadworks run on Windows only, so Sigil can host from a Windows PC. Joining servers works here as usual."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap(),
-        )
         .child(text(tr("What hosting needs")).font(H2).color(u.ink).pt(8.0))
         .child(list)
-        .child(
-            text(tr("On Linux, the Deadworks guide shows a Docker image that runs the Windows server under Wine."))
-                .font(SMALL)
-                .color(u.faint)
-                .wrap(),
-        )
         .child(
             row().child(
                 u.icon_action(&icons::EXTERNAL_LINK, tr("Open the Deadworks guide"), ActionKind::Secondary)
@@ -131,38 +100,13 @@ fn open_url(st: &mut State, tx: &mut Tx, url: &str) {
     }
 }
 
-fn banner(u: &Ui, key: &str, line: String, action: El) -> El {
-    row()
-        .key(key.to_string())
-        .w_full()
-        .gap(12.0)
-        .px(14.0)
-        .py(10.0)
-        .center_y()
-        .radius(crate::ui::r(10.0))
-        .fill(u.amber.alpha(0.07))
-        .border(1.0, u.amber.alpha(0.30))
-        .child(
-            icon(&icons::TRIANGLE_ALERT, 16.0)
-                .color(u.amber)
-                .a11y_hidden(),
-        )
-        .child(
-            text(line)
-                .font(BODY)
-                .color(u.ink)
-                .grow(1.0)
-                .min_w(0.0)
-                .wrap(),
-        )
-        .child(action)
+fn banner(u: &Ui, key: &str, title: String, line: String, action: El) -> El {
+    u.notice(crate::ui::Tone::Warn, &title, Some(&line), Some(action)).key(key.to_string())
 }
 
 fn outdated_banner(u: &Ui, host: &HostState, setup: &Setup) -> El {
     let line = fill(
-        tr(
-            "Server files are older than your game (server build {}, game build {}). Players on the new build cannot join until you update.",
-        ),
+        tr("Server build {}, game build {}. Friends on the new build cannot join."),
         &[
             setup.server_build.as_deref().unwrap_or("?"),
             setup.game_build.as_deref().unwrap_or("?"),
@@ -172,46 +116,41 @@ fn outdated_banner(u: &Ui, host: &HostState, setup: &Setup) -> El {
     banner(
         u,
         "host-outdated",
+        tr("Server files are older than the game").to_string(),
         line,
-        u.icon_action(&icons::REFRESH_CW, tr("Update"), ActionKind::Secondary)
-            .key("host-update-files")
-            .opacity(if blocked { 0.5 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
-            .on_press(move |st: &mut State| {
-                if !st.servers.host.running() && st.servers.host.steamcmd.is_none() {
-                    st.servers.host.confirm = Some(Confirm::ServerFiles { update: true });
-                }
-            }),
+        u.off(
+            u.icon_action(&icons::REFRESH_CW, tr("Update"), ActionKind::Secondary)
+                .key("host-update-files")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(move |st: &mut State| {
+                    if !st.servers.host.running() && st.servers.host.steamcmd.is_none() {
+                        st.servers.host.confirm = Some(Confirm::ServerFiles { update: true });
+                    }
+                }),
+            blocked,
+        ),
     )
 }
 
 fn deadworks_banner(u: &Ui, host: &HostState, setup: &Setup) -> El {
-    let line = match setup.deadworks.as_deref() {
-        Some(found) if !found.is_empty() => fill(
-            tr("Deadworks {} is in the server folder. Sigil's pinned release is {}."),
-            &[found, &setup.deadworks_pinned],
-        ),
-        _ => fill(
-            tr(
-                "The Deadworks in the server folder was not installed by Sigil. Sigil's pinned release is {}.",
-            ),
-            &[&setup.deadworks_pinned],
-        ),
+    let title = match setup.deadworks.as_deref() {
+        Some(found) if !found.is_empty() => fill(tr("Deadworks {} is in the server folder"), &[found]),
+        _ => tr("Deadworks was not installed by Sigil").to_string(),
     };
+    let line = fill(tr("Sigil's pinned release is {}."), &[&setup.deadworks_pinned]);
     let label = fill(tr("Install {}"), &[&setup.deadworks_pinned]);
     banner(
         u,
         "host-deadworks-outdated",
+        title,
         line,
-        u.action(&label, ActionKind::Secondary)
-            .key("host-update-deadworks")
-            .opacity(if host.running() || host.busy.is_some() {
-                0.5
-            } else {
-                1.0
-            })
-            .cursor(rune::Cursor::Pointer)
-            .on_press(super::install_deadworks),
+        u.off(
+            u.action(&label, ActionKind::Secondary)
+                .key("host-update-deadworks")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(super::install_deadworks),
+            host.running() || host.busy.is_some(),
+        ),
     )
 }
 
@@ -284,10 +223,14 @@ fn bullet(u: &Ui, line: &str) -> El {
 // ---------------------------------------------------------------------------------------------
 
 fn step_mark(u: &Ui, step: Step) -> El {
+    // A running step pulses (the busy mark); the rest are still glyphs.
+    if step == Step::Busy {
+        return el().size(20.0, 20.0).mt(1.0).center().child(u.busy());
+    }
     let (glyph, color) = match step {
         Step::Done => (&icons::CIRCLE_CHECK, u.teal),
         Step::Warn => (&icons::TRIANGLE_ALERT, u.amber),
-        Step::Busy => (&icons::LOADER, u.accent),
+        Step::Busy => unreachable!(),
         Step::Todo => (&icons::CIRCLE_X, u.faint),
         Step::Blocked => (&icons::LOCK, u.faint),
         Step::Info => (&icons::GLOBE, u.faint),
@@ -335,14 +278,7 @@ fn detail(u: &Ui, line: String) -> El {
 }
 
 fn step_action(u: &Ui, key: &str, label: &str, kind: ActionKind, enabled: bool) -> El {
-    u.action(label, kind)
-        .key(key.to_string())
-        .opacity(if enabled { 1.0 } else { 0.45 })
-        .cursor(if enabled {
-            rune::Cursor::Pointer
-        } else {
-            rune::Cursor::Default
-        })
+    u.off(u.action(label, kind).key(key.to_string()).cursor(rune::Cursor::Pointer), !enabled)
 }
 
 fn setup_section(s: &State, u: &Ui) -> El {
@@ -353,7 +289,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             row()
                 .gap(6.0)
                 .center_y()
-                .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+                .child(u.busy())
                 .child(text(tr("Checking this PC")).font(SMALL).color(u.faint))
         })
     };
@@ -368,7 +304,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
                     row()
                         .gap(8.0)
                         .center_y()
-                        .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+                        .child(u.busy())
                         .child(text(tr("Checking this PC")).font(BODY).color(u.muted)),
                 );
         }
@@ -406,7 +342,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
         .unwrap_or_default();
     let space = match setup.free_bytes {
         Some(free) if setup.space_ok() => fill(
-            tr("{} free here. A new server needs about {}."),
+            tr("{} free · needs {}"),
             &[&gigabytes(free), &gigabytes(NEED_BYTES)],
         ),
         Some(free) => fill(
@@ -458,7 +394,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             "host-step-dotnet",
             Step::Todo,
             tr(".NET 10 runtime"),
-            detail(u, tr("Not found. Install the .NET 10 Runtime (x64) from Microsoft, then press Check again.").to_string()),
+            detail(u, tr("Not found").to_string()),
             Some(
                 u.icon_action(&icons::EXTERNAL_LINK, tr("Get .NET 10"), ActionKind::Secondary)
                     .key("host-dotnet")
@@ -498,7 +434,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             "host-step-steamcmd",
             Step::Todo,
             tr("SteamCMD"),
-            detail(u, tr("Valve's command-line Steam client. It downloads the server files. About 4 MB from Valve.").to_string()),
+            detail(u, tr("4 MB").to_string()),
             Some(
                 step_action(u, "host-steamcmd", tr("Install SteamCMD"), ActionKind::Secondary, can)
                     .on_press(super::install_steamcmd),
@@ -511,7 +447,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
     let files = if host.steamcmd.is_some() {
         let mut body = col().w_full().gap(4.0).child(detail(
             u,
-            tr("SteamCMD is open in its own window. Sign in there with your Steam account; Steam Guard asks there too. Close the window when it says the download is done.").to_string(),
+            tr("Sign in in the SteamCMD window. Close it when the download is done.").to_string(),
         ));
         if let Some(line) = &host.steamcmd_status {
             body = body.child(
@@ -557,7 +493,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             "host-step-files",
             Step::Blocked,
             tr("Server files"),
-            detail(u, tr("Install SteamCMD first.").to_string()),
+            detail(u, tr("Needs SteamCMD").to_string()),
             None,
         )
     } else {
@@ -567,7 +503,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             "host-step-files",
             Step::Todo,
             tr("Server files"),
-            detail(u, tr("Not downloaded yet. SteamCMD opens in its own window, you sign in there, and it downloads about 35 GB.").to_string()),
+            detail(u, tr("Not downloaded · 35 GB").to_string()),
             Some(
                 step_action(u, "host-files", tr("Download"), ActionKind::Primary, can).on_press(
                     |st: &mut State| {
@@ -628,7 +564,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             tr("Deadworks"),
             detail(
                 u,
-                tr("Download the server files first. Deadworks goes on top of them.").to_string(),
+                tr("Needs the server files").to_string(),
             ),
             None,
         )
@@ -639,7 +575,7 @@ fn setup_section(s: &State, u: &Ui) -> El {
             "host-step-deadworks",
             Step::Todo,
             tr("Deadworks"),
-            detail(u, tr("The plugin framework the server runs (MIT). Sigil downloads its pinned release from GitHub and checks the hash before unpacking.").to_string()),
+            detail(u, tr("Plugin framework (MIT)").to_string()),
             Some(step_action(u, "host-deadworks", &label, ActionKind::Primary, !locked).on_press(super::install_deadworks)),
         )
     };
@@ -698,17 +634,10 @@ fn field(u: &Ui, label: &str, key: &str, locked: bool, input: El) -> El {
         .gap(6.0)
         .child(text(label.to_string()).font(SMALL).color(u.muted))
         .child(
-            row()
+            crate::motion::dims(u.field(input, 32.0))
                 .key(key.to_string())
                 .w_full()
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .opacity(if locked { 0.6 } else { 1.0 })
-                .child(input.grow(1.0).min_w(0.0)),
+                .opacity(if locked { 0.6 } else { 1.0 }),
         )
 }
 
@@ -751,25 +680,17 @@ fn server_section(s: &State, u: &Ui) -> El {
             .key("host-stop")
             .cursor(rune::Cursor::Pointer)
             .on_press(super::stop),
-        Phase::Starting => u
-            .icon_action(&icons::LOADER, tr("Starting"), ActionKind::Secondary)
-            .key("host-stop")
-            .opacity(0.6),
-        Phase::Stopping => u
-            .icon_action(&icons::LOADER, tr("Stopping"), ActionKind::Secondary)
-            .key("host-stop")
-            .opacity(0.6),
+        // The job's button keeps its box and pulses while it runs.
+        Phase::Starting => u.busy_action(tr("Starting"), ActionKind::Secondary).key("host-stop"),
+        Phase::Stopping => u.busy_action(tr("Stopping"), ActionKind::Secondary).key("host-stop"),
         _ => {
             let can = ready && host.busy.is_none() && host.steamcmd.is_none();
-            u.icon_action(&icons::PLAY, tr("Start server"), ActionKind::Primary)
+            let start = u
+                .icon_action(&icons::PLAY, tr("Start server"), ActionKind::Primary)
                 .key("host-start")
-                .opacity(if can { 1.0 } else { 0.45 })
-                .cursor(if can {
-                    rune::Cursor::Pointer
-                } else {
-                    rune::Cursor::Default
-                })
-                .on_press(super::start)
+                .cursor(rune::Cursor::Pointer)
+                .on_press(super::start);
+            u.off(if ready { start } else { start.help(tr("Finish setup")) }, !can)
         }
     };
     let head = row()
@@ -818,7 +739,8 @@ fn server_section(s: &State, u: &Ui) -> El {
                                 .min_w(0.0),
                         )
                         .child(
-                            el().size(24.0, 24.0)
+                            crate::motion::sinks(el())
+                                .size(24.0, 24.0)
                                 .center()
                                 .radius(crate::ui::r(6.0))
                                 .hover(u.hover)
@@ -916,14 +838,6 @@ fn server_section(s: &State, u: &Ui) -> El {
         .radius(crate::ui::r(10.0))
         .border(1.0, u.hair)
         .child(head);
-    if !ready {
-        card = card.child(
-            text(tr("Finish the setup above to start the server."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap(),
-        );
-    }
     match &host.phase {
         Phase::Failed(error) => {
             card = card.child(text(error.clone()).font(BODY).color(u.rose).wrap());
@@ -1141,7 +1055,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
         (Firewall::Present, _) => (
             Step::Done,
             fill(
-                tr("Windows Firewall lets TCP and UDP port {} in, and TCP port {} for map downloads."),
+                tr("Firewall open: {} and {}"),
                 &[&port.to_string(), &downloads],
             ),
         ),
@@ -1169,18 +1083,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
         host.firewall,
         Firewall::Missing | Firewall::Partial | Firewall::Unknown
     );
-    let mut firewall_body = col().w_full().gap(2.0).child(detail(u, line));
-    if needs_rule {
-        firewall_body = firewall_body.child(
-            text(tr(
-                "Adding the rule shows Windows' admin prompt. Sigil changes nothing else.",
-            ))
-            .font(SMALL)
-            .color(u.faint)
-            .wrap()
-            .w_full(),
-        );
-    }
+    let firewall_body = col().w_full().gap(2.0).child(detail(u, line));
     let firewall = step_row(
         u,
         "host-firewall",
@@ -1189,28 +1092,28 @@ fn reach_section(s: &State, u: &Ui) -> El {
         firewall_body,
         if needs_rule {
             Some(
-                u.icon_action(
-                    &icons::SHIELD,
-                    tr("Add firewall rule"),
-                    ActionKind::Secondary,
-                )
-                .key("host-firewall-add")
-                .opacity(if checking { 0.5 } else { 1.0 })
-                .cursor(rune::Cursor::Pointer)
-                .on_press(|st: &mut State| {
-                    if !st.servers.host.firewall_job.is_running() {
-                        st.servers.host.confirm = Some(Confirm::Firewall);
-                    }
-                }),
+                u.off(
+                    u.icon_action(&icons::SHIELD, tr("Add firewall rule"), ActionKind::Secondary)
+                        .key("host-firewall-add")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(|st: &mut State| {
+                            if !st.servers.host.firewall_job.is_running() {
+                                st.servers.host.confirm = Some(Confirm::Firewall);
+                            }
+                        }),
+                    checking,
+                ),
             )
         } else if matches!(host.firewall, Firewall::Present) {
             // Close the port again when hosting is done; the same admin prompt.
             Some(
-                u.action(tr("Remove rule"), ActionKind::Ghost)
-                    .key("host-firewall-remove")
-                    .opacity(if checking { 0.5 } else { 1.0 })
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(super::remove_firewall),
+                u.off(
+                    u.action(tr("Remove rule"), ActionKind::Ghost)
+                        .key("host-firewall-remove")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(super::remove_firewall),
+                    checking,
+                ),
             )
         } else {
             None
@@ -1233,7 +1136,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
         let line = connect_line(ip, port);
         let copy = line.clone();
         lan = lan.child(
-            row()
+            u.as_slot(row())
                 .key(format!("host-lan-{ip}"))
                 .w_full()
                 .h(32.0)
@@ -1241,9 +1144,6 @@ fn reach_section(s: &State, u: &Ui) -> El {
                 .pr(2.0)
                 .gap(8.0)
                 .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     text(line)
                         .font(MONO)
@@ -1270,17 +1170,13 @@ fn reach_section(s: &State, u: &Ui) -> El {
             ActionKind::Secondary,
         )
         .key("host-join")
-        .opacity(if running { 1.0 } else { 0.45 })
-        .cursor(if running {
-            rune::Cursor::Pointer
-        } else {
-            rune::Cursor::Default
-        })
+        .cursor(rune::Cursor::Pointer)
         .on_press(|st: &mut State| {
             if st.servers.host.phase == Phase::Running {
                 super::join_here(st);
             }
         });
+    let join = u.off(join, !running);
     let mut lan_body = col().w_full().gap(8.0);
     let custom = host
         .live_map
@@ -1293,14 +1189,10 @@ fn reach_section(s: &State, u: &Ui) -> El {
                 .w_full()
                 .gap(10.0)
                 .items_start()
-                .padding(12.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.accent.alpha(0.07))
-                .border(1.0, u.accent.alpha(0.25))
                 .child(icon(&icons::GLOBE, 16.0).color(u.accent).mt(2.0).a11y_hidden())
                 .child(
                     text(fill(
-                        tr("The server runs your custom map {}. Friends who use Sigil get the map offered when they join. Everyone else installs the map first, then types the line below in Deadlock's console (F7)."),
+                        tr("Custom map {}. Friends without Sigil install it first."),
                         &[map],
                     ))
                     .font(SMALL)
@@ -1313,7 +1205,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
     } else {
         lan_body = lan_body.child(detail(
             u,
-            tr("Friends on the same network type this in Deadlock's console (F7), or use Connect on the Servers tab.").to_string(),
+            tr("Paste in Deadlock's console (F7).").to_string(),
         ));
     }
     let lan_body = lan_body.child(lan);
@@ -1334,9 +1226,8 @@ fn reach_section(s: &State, u: &Ui) -> El {
         .cloned()
         .unwrap_or_else(|| tr("this PC").to_string());
     for (i, line) in [
-        tr("Open your router's settings page. Its address is often on a sticker on the router, like 192.168.1.1."),
         &fill(tr("Forward TCP and UDP port {} and TCP port {} (map downloads) to {}."), &[&port.to_string(), &downloads, &target]),
-        &fill(tr("Your public IP is on the router's status page. Friends join with connect <public IP>:{}."), &[&port.to_string()]),
+        &fill(tr("connect <public IP>:{}"), &[&port.to_string()]),
     ]
     .into_iter()
     .enumerate()
@@ -1354,7 +1245,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
         col().w_full().gap(6.0).child(detail(
             u,
             fill(
-                tr("Steam relay needs no forwarding for the game. Only content that is not on GameBanana needs TCP port {} (map downloads) forwarded to this PC, or the UPnP switch."),
+                tr("Custom content needs TCP {} or UPnP."),
                 &[&downloads],
             ),
         ))
@@ -1362,7 +1253,7 @@ fn reach_section(s: &State, u: &Ui) -> El {
         col()
             .w_full()
             .gap(6.0)
-            .child(detail(u, tr("Your router has to pass both ports on to this PC. Sigil does not look up your public IP; UPnP above can open the ports for you.").to_string()))
+            .child(detail(u, tr("Forward both ports to this PC, or use UPnP.").to_string()))
             .child(steps)
     };
     let router = step_row(
@@ -1388,8 +1279,9 @@ fn reach_section(s: &State, u: &Ui) -> El {
 }
 
 fn network_choice(u: &Ui, key: &str, title: &str, line: &str, on: bool, locked: bool, network: Network) -> El {
-    col()
-        .key(key.to_string())
+    // A card you pick: it sinks a little while pressed, unless the running server locks it.
+    let card = if locked { col() } else { crate::motion::sinks_card(col()) };
+    card.key(key.to_string())
         .grow(1.0)
         .w(0.0)
         .min_w(0.0)
@@ -1425,7 +1317,7 @@ fn network_row(s: &State, u: &Ui) -> El {
                     u,
                     "host-network-relay",
                     "Steam relay (no port forwarding)",
-                    "Friends join with a code through Steam and Valve's relays. Nothing to set up on your router. The code changes every restart.",
+                    "Friends join with a code. No router setup.",
                     relay,
                     locked,
                     Network::Relay,
@@ -1434,7 +1326,7 @@ fn network_row(s: &State, u: &Ui) -> El {
                     u,
                     "host-network-direct",
                     "Direct (address and port)",
-                    "A fixed address that stays on the server list. Friends outside your network need the ports forwarded, or UPnP.",
+                    "A fixed address on the server list. Needs forwarded ports or UPnP.",
                     !relay,
                     locked,
                     Network::Direct,
@@ -1442,7 +1334,7 @@ fn network_row(s: &State, u: &Ui) -> El {
         );
     if relay {
         body = body.child(
-            text(tr("Relay mode edits the server's own gameinfo.gi (never your game's) the way the Deadworks launcher does, and keeps the server off the server lists. Each Start applies it again, also after a server update."))
+            text(tr("Friends join by code. Not listed."))
                 .font(SMALL)
                 .color(u.faint)
                 .wrap()
@@ -1466,7 +1358,7 @@ fn invite_row(s: &State, u: &Ui) -> Option<El> {
             step = Step::Busy;
             body = body.child(detail(
                 u,
-                tr("Waiting for Steam. The join code shows here when the server has signed in to Steam, usually within a minute.").to_string(),
+                tr("Waiting for Steam").to_string(),
             ));
         }
         (_, None) => {
@@ -1490,20 +1382,20 @@ fn invite_row(s: &State, u: &Ui) -> Option<El> {
                 body = body.child(super::listen::copy_box(s, u, "host-console-line", tr("Console line (F7 in Deadlock)"), line));
             }
             if network == Network::Relay {
-                body = body.child(detail(u, tr("The code changes every time the server starts. Send the new invite after a restart.").to_string()));
+                body = body.child(detail(u, tr("New code on every start.").to_string()));
             } else if !matches!(host.upnp_result, Some(Upnp::Mapped { external_ip: Some(_), .. })) {
-                body = body.child(detail(u, tr("This invite uses your local address, for friends on your network. For friends outside, use your public IP from the router's status page.").to_string()));
+                body = body.child(detail(u, tr("Local address. Use your public IP for friends outside.").to_string()));
             }
             if !invite.items.is_empty() {
                 body = body.child(detail(
                     u,
-                    fill(tr("GameBanana files in the invite: {}. Friends using Sigil get them before they join."), &[&invite.items.len().to_string()]),
+                    fill(tr("In the invite: {}"), &[&invite.items.len().to_string()]),
                 ));
             }
             if !elsewhere.is_empty() {
                 body = body.child(
                     text(fill(
-                        tr("Not on GameBanana: {}. Friends get these only from this PC's download port (direct mode, UPnP or a forwarded port)."),
+                        tr("Served from this PC: {}"),
                         &[&elsewhere.join(", ")],
                     ))
                     .font(SMALL)
@@ -1525,26 +1417,19 @@ fn upnp_row(s: &State, u: &Ui) -> El {
     let downloads = host.download_port().to_string();
     let what = if host.network == Network::Direct {
         fill(
-            tr("Asks your router to open TCP and UDP port {} and TCP port {} (map downloads) while the server runs, and to close them when it stops."),
+            tr("Opens {} and {} while the server runs."),
             &[&host.port().to_string(), &downloads],
         )
     } else {
         fill(
-            tr("Asks your router to open TCP port {} (map downloads) while the server runs, and to close it when it stops. Relay mode needs no game port."),
+            tr("Opens {} while the server runs."),
             &[&downloads],
         )
     };
     let mut body = col()
         .w_full()
         .gap(4.0)
-        .child(detail(u, what))
-        .child(
-            text(tr("Off by default. Sigil talks only to the router on your local network (UPnP); nothing is sent outside it."))
-                .font(SMALL)
-                .color(u.faint)
-                .wrap()
-                .w_full(),
-        );
+        .child(detail(u, what));
     let mut step = if on { Step::Todo } else { Step::Info };
     match &host.upnp_result {
         Some(Upnp::Mapped { ports, external_ip }) if host.phase == Phase::Running => {
@@ -1574,13 +1459,14 @@ fn upnp_row(s: &State, u: &Ui) -> El {
         _ if on => body = body.child(detail(u, tr("The next Start asks the router.").to_string())),
         _ => {}
     }
-    let toggle = u
-        .toggle(on)
-        .key("host-upnp-toggle")
-        .label(tr("Open ports on my router (UPnP)"))
-        .opacity(if locked { 0.5 } else { 1.0 })
-        .cursor(if locked { rune::Cursor::Default } else { rune::Cursor::Pointer })
-        .on_press(super::toggle_upnp);
+    let toggle = u.off(
+        u.toggle(on)
+            .key("host-upnp-toggle")
+            .label(tr("Open ports on my router (UPnP)"))
+            .cursor(rune::Cursor::Pointer)
+            .on_press(super::toggle_upnp),
+        locked,
+    );
     step_row(u, "host-upnp", step, tr("Open ports on my router (UPnP)"), body, Some(toggle))
 }
 
@@ -1602,7 +1488,7 @@ fn plugins_section(s: &State, u: &Ui) -> El {
         _ => String::new(),
     };
     body = body.child(section_head(u, tr("Plugins"), &meta, None)).child(
-        text(tr("Plugins are .NET code that runs on this PC with the server's rights. Turn on only plugins you trust. A change applies on the next start; Deadworks reloads a replaced plugin while it runs."))
+        text(tr("Plugins run with the server's rights. Applies on next start."))
             .font(SMALL)
             .color(u.muted)
             .wrap()
@@ -1646,16 +1532,16 @@ fn plugins_section(s: &State, u: &Ui) -> El {
                                 .font(SMALL)
                                 .color(u.faint),
                         )
-                        .child(
+                        .child(u.off(
                             u.toggle(on)
                                 .key(format!("host-plugin-toggle-{}", plugin.name))
                                 .label(fill(tr("Turn {} on or off"), &[&plugin.name]))
-                                .opacity(if busy { 0.5 } else { 1.0 })
                                 .cursor(rune::Cursor::Pointer)
                                 .on_press(move |st: &mut State| {
                                     super::set_plugin(st, name.clone(), !on)
                                 }),
-                        ),
+                            busy,
+                        )),
                 );
             }
             panel
@@ -1734,55 +1620,30 @@ fn files_dialog(s: &State, u: &Ui, update: bool) -> El {
         .gap(10.0)
         .child(
             text(if update {
-                tr("SteamCMD opens in its own window and brings Deadlock's dedicated server (app 1422450) up to the newest build in:")
+                tr("Updates the server in:")
             } else {
-                tr("SteamCMD opens in its own window and downloads Deadlock's dedicated server (app 1422450, about 35 GB) into:")
+                tr("Downloads the server (35 GB) into:")
             })
             .font(BODY)
             .color(u.prose)
             .wrap(),
         )
         .child(text(dir).font(MONO).color(u.ink).wrap_anywhere().w_full())
-        .child(
-            row()
-                .w_full()
-                .gap(10.0)
-                .items_start()
-                .padding(12.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .child(icon(&icons::KEY_ROUND, 16.0).color(u.accent).mt(2.0).a11y_hidden())
-                .child(
-                    text(tr("Sign in there with a Steam account that owns Deadlock. SteamCMD asks for the password and any Steam Guard code in its own window. Sigil never sees, asks for or keeps them."))
-                        .font(BODY)
-                        .color(u.ink)
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .wrap(),
-                ),
-        )
+        .child(text(tr("Sign in to Steam in the SteamCMD window.")).font(BODY).color(u.prose).wrap())
         .child(text(tr("Steam account name")).font(BODY_MED).color(u.ink).pt(4.0))
         .child(
-            row()
-                .w_full()
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(
-                    rune::text_input(&host.steam_user, BODY)
-                        .key("host-steam-user")
-                        .label(tr("Steam account name"))
-                        .single_line()
-                        .color(u.ink)
-                        .placeholder(tr("The name you sign in with, not your profile name").to_string(), u.faint)
-                        .caret(u.accent, u.accent.alpha(0.20))
-                        .on_edit(|st: &mut State| &mut st.servers.host.steam_user)
-                        .grow(1.0)
-                        .min_w(0.0),
-                ),
+            u.field(
+                rune::text_input(&host.steam_user, BODY)
+                    .key("host-steam-user")
+                    .label(tr("Steam account name"))
+                    .single_line()
+                    .color(u.ink)
+                    .placeholder(tr("The name you sign in with, not your profile name").to_string(), u.faint)
+                    .caret(u.accent, u.accent.alpha(0.20))
+                    .on_edit(|st: &mut State| &mut st.servers.host.steam_user),
+                32.0,
+            )
+            .w_full(),
         );
     if let Some(error) = &host.error {
         body = body.child(text(error.clone()).font(SMALL).color(u.rose).wrap());
@@ -1811,31 +1672,14 @@ fn firewall_dialog(u: &Ui, port: u16, downloads: u16) -> El {
         .gap(10.0)
         .child(
             text(fill(
-                tr("Sigil asks Windows to let incoming TCP and UDP on port {} reach the server, and TCP on port {} reach Sigil's map downloads. Nothing else changes."),
+                tr("Allows TCP and UDP {} and TCP {} in Windows Firewall."),
                 &[&port.to_string(), &downloads.to_string()],
             ))
             .font(BODY)
             .color(u.prose)
             .wrap(),
         )
-        .child(
-            row()
-                .w_full()
-                .gap(10.0)
-                .items_start()
-                .padding(12.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .child(icon(&icons::SHIELD, 16.0).color(u.amber).mt(2.0).a11y_hidden())
-                .child(
-                    text(tr("Windows shows its admin prompt next. Press Yes there to add the rule; No leaves the firewall as it is."))
-                        .font(BODY)
-                        .color(u.ink)
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .wrap(),
-                ),
-        )
+        .child(text(tr("Windows will ask for permission.")).font(SMALL).color(u.muted))
         .child(buttons(
             u,
             u.icon_action(&icons::SHIELD, tr("Add rule"), ActionKind::Primary)
@@ -1886,11 +1730,7 @@ fn map_row(u: &Ui, name: &str, detail: &str, on: bool) -> El {
                 .color(u.faint)
                 .a11y_hidden(),
         )
-        .child(if on {
-            icon(&icons::CHECK, 14.0).color(u.muted).a11y_hidden()
-        } else {
-            el().size(14.0, 14.0)
-        })
+        .child(u.menu_tick(on))
 }
 
 fn menu_head(u: &Ui, label: &str) -> El {

@@ -137,7 +137,7 @@ pub fn copy_box(s: &State, u: &Ui, key: &str, label: &str, value: String) -> El 
         .gap(4.0)
         .child(text(label.to_string()).font(SMALL).color(u.muted))
         .child(
-            row()
+            u.as_slot(row())
                 .key(key.to_string())
                 .w_full()
                 .h(34.0)
@@ -145,9 +145,6 @@ pub fn copy_box(s: &State, u: &Ui, key: &str, label: &str, value: String) -> El 
                 .pr(2.0)
                 .gap(8.0)
                 .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(text(value.clone()).font(MONO).color(u.ink).grow(1.0).min_w(0.0).truncate().selectable(true))
                 .child(
                     u.icon_button(if copied { &icons::CHECK } else { &icons::COPY }, if copied { tr("Copied") } else { tr("Copy") })
@@ -214,30 +211,19 @@ pub fn card(s: &State, u: &Ui, key: &str) -> El {
                 .center_y()
                 .flex_wrap()
                 .child(chips)
-                .child(launch)
-                .child(text(fill(tr("Starts {} in Deadlock."), &[&map])).font(SMALL).color(u.muted).truncate().shrink()),
+                .child(launch),
         )
         .child(help);
     if help_open {
         c = c
             .child(line(
                 u,
-                tr("Start a map in your own game. Friends join you through Steam: no server files and no ports to open.").to_string(),
+                tr("Adds -condebug to the launch options.").to_string(),
                 u.muted,
             ))
             .child(line(
                 u,
-                tr("Sigil adds -condebug to Deadlock's launch options in Steam for this launch, so it can read the invite code from the game's console log. It stays on; turn it off in Settings > Game.").to_string(),
-                u.muted,
-            ))
-            .child(line(
-                u,
-                if key == "host" {
-                    tr("Plugins do not run in the in-game host. For plugins, start the Deadworks server below.")
-                } else {
-                    tr("Plugins do not run in the in-game host. For plugins, host a Deadworks server in Servers > Host.")
-                }
-                .to_string(),
+                tr("No plugins in the in-game host.").to_string(),
                 u.muted,
             ));
     }
@@ -249,7 +235,7 @@ pub fn card(s: &State, u: &Ui, key: &str) -> El {
             c = c.child(line(
                 u,
                 fill(
-                    tr("Sigil could not add -condebug ({}). Without it no code shows here: open the console (F7) in the game, type status and share the steamid line, like [A:1:123:456]."),
+                    tr("Could not add -condebug ({}). Type status in the console (F7)."),
                     &[why],
                 ),
                 u.amber,
@@ -270,13 +256,20 @@ pub fn card(s: &State, u: &Ui, key: &str) -> El {
                 tr("Console line (F7 in Deadlock)"),
                 deadlock_core::maps::connect_command(code),
             ));
-            c = c.child(line(u, tr("The code changes every time you start a map. Friends need the same map installed; Sigil's invite installs it for them.").to_string(), u.faint));
+            c = c.child(line(u, tr("New code on every start.").to_string(), u.faint));
         }
         Watch::Watching(running) if *running == map => {
-            c = c.child(line(u, tr("Waiting for your game to host the map. The invite shows here when it is up.").to_string(), u.muted));
+            c = c.child(
+                row()
+                    .w_full()
+                    .gap(8.0)
+                    .center_y()
+                    .child(u.busy())
+                    .child(text(tr("Waiting for your game to host the map")).font(SMALL).color(u.muted)),
+            );
         }
         Watch::Missed(running) if *running == map => {
-            c = c.child(line(u, tr("No code showed up in console.log. Open the console (F7), type status and share the steamid line.").to_string(), u.amber));
+            c = c.child(line(u, tr("No code found. Type status in the console (F7).").to_string(), u.amber));
         }
         _ => {}
     }

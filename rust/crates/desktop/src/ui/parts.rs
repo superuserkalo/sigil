@@ -207,6 +207,14 @@ impl Ui {
         .focusable(true)
     }
 
+    /// A one-of-N menu row's trailing tick: a 14 point check in `muted` on the picked row, an
+    /// empty slot of the same width on the others, so labels never move. A pick, not a
+    /// checkbox: menus that hold several on/off rows use `checkbox`.
+    pub fn menu_tick(&self, on: bool) -> El {
+        let slot = row().w(14.0).h(14.0).center().a11y_hidden();
+        if on { slot.child(icon(&crate::icons::CHECK, 14.0).color(self.muted).a11y_hidden()) } else { slot }
+    }
+
     /// The progress bar: a 4 point slot track and an ember fill, `frac` of it. The fill eases on
     /// `fast` in a commit the player caused and lands in a poll's. For unknown progress, put
     /// the busy mark beside the label instead.

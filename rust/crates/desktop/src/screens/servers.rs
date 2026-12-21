@@ -610,10 +610,10 @@ pub fn view(s: &State, u: &Ui) -> El {
     let compact = crate::ui::fit() != crate::ui::Fit::Full;
     let tab = s.servers.tab;
     let listing = tab == Tab::Servers || tab == Tab::Maps;
-    let off = |e: El, off: bool| e.disabled(off).opacity(if off { 0.45 } else { 1.0 });
+    let off = |e: El, off: bool| u.off(e, off);
     // Every tab keeps the same action slots; an action that does not apply is disabled.
     let invite = if compact {
-        u.icon_button(&icons::USER, tr("Join with invite"))
+        u.icon_block(&icons::USER, tr("Join with invite"))
     } else {
         u.icon_action(&icons::USER, tr("Join with invite"), ActionKind::Secondary)
     }
@@ -622,7 +622,7 @@ pub fn view(s: &State, u: &Ui) -> El {
     .on_press(|st: &mut State| invite::open(st, ""));
     let connect = if tab == Tab::Host {
         let check = if compact {
-            u.icon_button(&icons::REFRESH_CW, host_tr("Check again"))
+            u.icon_block(&icons::REFRESH_CW, host_tr("Check again"))
         } else {
             u.icon_action(&icons::REFRESH_CW, host_tr("Check again"), ActionKind::Secondary)
         };
@@ -632,7 +632,7 @@ pub fn view(s: &State, u: &Ui) -> El {
         )
     } else {
         let c = if compact {
-            u.icon_button(&icons::LOG_IN, tr("Connect"))
+            u.icon_block(&icons::LOG_IN, tr("Connect"))
         } else {
             u.icon_action(&icons::LOG_IN, tr("Connect"), ActionKind::Secondary)
         };
@@ -643,10 +643,10 @@ pub fn view(s: &State, u: &Ui) -> El {
             !listing,
         )
     };
+    // While the list loads, Refresh rests dimmed: the table shows the wait.
     let refresh_button = off(
-        u.icon_button(&icons::REFRESH_CW, tr("Refresh"))
+        u.icon_block(&icons::REFRESH_CW, tr("Refresh"))
             .key("servers-refresh")
-            .opacity(if loading { 0.5 } else { 1.0 })
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| {
                 if st.servers.tab == Tab::Maps {
@@ -657,7 +657,7 @@ pub fn view(s: &State, u: &Ui) -> El {
                     refresh(st);
                 }
             }),
-        !listing,
+        !listing || (loading && tab == Tab::Servers),
     );
     let lead = row()
         .gap(16.0)
@@ -672,8 +672,14 @@ pub fn view(s: &State, u: &Ui) -> El {
     );
 
     if tab != Tab::Servers {
+        // Each tab's body fades in when the tab changes (`page_enter`).
         let page = col()
-            .key("servers-page")
+            .key(format!("servers-body-{}", match tab {
+                Tab::Maps => "maps",
+                Tab::Host => "host",
+                _ => "regions",
+            }))
+            .transition(crate::motion::page_enter())
             .w_full()
             .px(PAGE_X)
             .pt(16.0)
@@ -712,7 +718,7 @@ pub fn view(s: &State, u: &Ui) -> El {
 
     let shown = visible(s);
     let table = match &s.servers.list {
-        None => u.empty_state("", tr("Loading servers"), "", None),
+        None => loading_rows(u),
         Some(Err(error)) if s.servers.scope == Scope::All => u.empty_state(
             "",
             "Deadworks could not be reached",
@@ -766,7 +772,15 @@ pub fn view(s: &State, u: &Ui) -> El {
                 .h_full()
                 .min_h(0.0)
                 .scroll(ScrollSpec { stick_bottom: false })
-                .child(col().w_full().px(PAGE_X).pb(40.0).child(table))),
+                .child(
+                    col()
+                        .key("servers-body-list")
+                        .transition(crate::motion::page_enter())
+                        .w_full()
+                        .px(PAGE_X)
+                        .pb(40.0)
+                        .child(table),
+                )),
         );
     if let Some(server) = &s.servers.selected {
         stage = stage.child(detail_panel(s, u, server));
@@ -854,17 +868,17 @@ fn filters(s: &State, u: &Ui) -> El {
     .filter(|on| *on)
     .count();
     let open = s.servers.menu.is_some();
-    let filters_button = row()
+    // A block, as Installed's: it sinks, and the count rolls in a fixed slot.
+    let filters_button = u
+        .as_block(crate::motion::sinks(row()))
         .key("servers-filters")
         .h(28.0)
         .px(8.0)
         .gap(6.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .border(1.0, u.hair_strong)
-        .fill(if open { u.selected } else { Color::TRANSPARENT })
         .hover(u.hover)
         .press(u.press_fill())
+        .checked(open)
         .focusable(true)
         .role("button")
         .label(tr("Filters"))
@@ -874,13 +888,11 @@ fn filters(s: &State, u: &Ui) -> El {
         })
         .child(icon(&icons::SLIDERS_HORIZONTAL, 14.0).color(u.muted).a11y_hidden())
         .child(text(tr("Filters")).font(BODY_MED).color(u.ink).a11y_hidden())
-        .child(
-            row().w(12.0).justify_end().child(if hidden > 0 {
-                text(hidden.to_string()).font(SMALL_NUM).color(u.ink).a11y_hidden()
-            } else {
-                el()
-            }),
-        );
+        .child(if hidden > 0 {
+            u.count("servers-filter-count", hidden, SMALL_NUM, u.ink, 12.0).a11y_hidden()
+        } else {
+            el().w(12.0)
+        });
     let nothing = f.active_count() == 0 && s.servers.query.text.trim().is_empty();
     row()
         .key("servers-filter-row")
@@ -925,29 +937,7 @@ fn filters(s: &State, u: &Ui) -> El {
 }
 
 fn toggle_chip(u: &Ui, key: &str, label: &str, on: bool, press: impl Fn(&mut State) + 'static) -> El {
-    row()
-        .key(key.to_string())
-        .h(28.0)
-        .px(10.0)
-        .gap(6.0)
-        .center_y()
-        .radius(crate::ui::r(4.0))
-        .border(1.0, if on { u.hair_strong } else { u.hair })
-        .fill(if on { u.selected } else { Color::TRANSPARENT })
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("switch")
-        .checked(on)
-        .label(label.to_string())
-        .cursor(rune::Cursor::Pointer)
-        .on_press(press)
-        .child(
-            text(label.to_string())
-                .font(BODY_MED)
-                .color(if on { u.ink } else { u.muted })
-                .a11y_hidden(),
-        )
+    u.filter_chip(label, on).key(key.to_string()).role("switch").on_press(press)
 }
 
 fn password_segment(u: &Ui, current: PasswordFilter) -> El {
@@ -1036,6 +1026,44 @@ fn table(s: &State, u: &Ui, shown: &[Server]) -> El {
     let mut rows = col().w_full().grow(1.0).min_w(0.0).child(header);
     for server in shown {
         rows = rows.child(server_row(s, u, server));
+    }
+    rows
+}
+
+/// The list while it first loads: still rows in the table's own columns and heights, so the
+/// servers land in place.
+fn loading_rows(u: &Ui) -> El {
+    let cell = |w: f32, bar: f32| row().w(w).child(u.skeleton(bar, 12.0));
+    let mut rows = col()
+        .key("servers-loading")
+        .w_full()
+        .label(tr("Loading servers"))
+        .child(el().w_full().h(28.0).border_sides([0.0, 0.0, 1.0, 0.0], u.hair));
+    for n in 0..8 {
+        let name = [220.0, 160.0, 240.0, 180.0][n % 4];
+        rows = rows.child(
+            row()
+                .w_full()
+                .h(48.0)
+                .px(8.0)
+                .gap(12.0)
+                .center_y()
+                .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
+                .child(el().w(16.0))
+                .child(
+                    col()
+                        .grow(1.0)
+                        .min_w(200.0)
+                        .gap(6.0)
+                        .child(u.skeleton(name, 12.0))
+                        .child(u.skeleton(112.0, 10.0)),
+                )
+                .child(cell(COL_MAP, 88.0))
+                .child(cell(COL_PLAYERS, 40.0))
+                .child(row().w(COL_PING).justify_end().child(u.skeleton(40.0, 12.0)))
+                .child(cell(COL_REGION, 24.0).ml(REGION_GAP))
+                .child(u.skeleton(COL_JOIN, 28.0)),
+        );
     }
     rows
 }
@@ -1178,12 +1206,10 @@ fn server_row(s: &State, u: &Ui, server: &Server) -> El {
                 .w(COL_REGION)
                 .ml(REGION_GAP),
         )
-        .child(
+        .child(u.off(
             u.action_m(tr("Join"), ActionKind::Secondary)
                 .key(format!("server-join-{}", server.id))
                 .w(COL_JOIN)
-                .opacity(if can_join { 1.0 } else { 0.4 })
-                .disabled(!can_join)
                 .help(if full {
                     "This server is full"
                 } else if !s.game_detected {
@@ -1191,13 +1217,10 @@ fn server_row(s: &State, u: &Ui, server: &Server) -> El {
                 } else {
                     tr("Join")
                 })
-                .cursor(if can_join {
-                    rune::Cursor::Pointer
-                } else {
-                    rune::Cursor::Default
-                })
+                .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| open_join(st, join_target.clone())),
-        )
+            !can_join,
+        ))
 }
 
 fn capacity(u: &Ui, server: &Server) -> El {
@@ -1410,8 +1433,6 @@ fn detail_panel(s: &State, u: &Ui, server: &Server) -> El {
         .action(tr("Join"), ActionKind::Secondary)
         .key("server-panel-join")
         .w_full()
-        .opacity(if can_join { 1.0 } else { 0.45 })
-        .disabled(!can_join)
         .help(if server.is_full() {
             "This server is full"
         } else if !s.game_detected {
@@ -1421,6 +1442,7 @@ fn detail_panel(s: &State, u: &Ui, server: &Server) -> El {
         })
         .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| open_join(st, target.clone()));
+    let join = u.off(join, !can_join);
     // Join pinned to the drawer's foot, outside its scroll.
     u.drawer(
         "server-drawer",
@@ -1550,27 +1572,18 @@ fn direct_dialog(s: &State, u: &Ui) -> El {
                 .wrap(),
         )
         .child(
-            row()
-                .w_full()
-                .h(32.0)
-                .px(10.0)
-                .gap(8.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(
-                    rune::text_input(&s.servers.direct, MONO)
-                        .key("servers-direct-input")
-                        .label(tr("Server address"))
-                        .single_line()
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .color(u.ink)
-                        .placeholder("203.0.113.7:27015".to_string(), u.faint)
-                        .caret(u.accent, u.accent.alpha(0.20))
-                        .on_edit(|st: &mut State| &mut st.servers.direct),
-                ),
+            u.field(
+                rune::text_input(&s.servers.direct, MONO)
+                    .key("servers-direct-input")
+                    .label(tr("Server address"))
+                    .single_line()
+                    .color(u.ink)
+                    .placeholder("203.0.113.7:27015".to_string(), u.faint)
+                    .caret(u.accent, u.accent.alpha(0.20))
+                    .on_edit(|st: &mut State| &mut st.servers.direct),
+                32.0,
+            )
+            .w_full(),
         )
         .child(buttons(vec![
             cancel(u, tr("Cancel")),
@@ -1597,17 +1610,6 @@ fn bullet_line(u: &Ui, line: String) -> El {
         .child(text(line).font(BODY).color(u.prose).grow(1.0).min_w(0.0).wrap())
 }
 
-fn progress_bar(u: &Ui, fraction: Option<f32>) -> El {
-    let f = fraction.unwrap_or(0.0).clamp(0.0, 1.0);
-    row()
-        .w_full()
-        .h(4.0)
-        .radius(crate::ui::r(2.0))
-        .fill(Color::WHITE.alpha(0.08))
-        .child(el().grow(f.max(0.001)).h(4.0).radius(crate::ui::r(2.0)).fill(u.accent))
-        .child(el().grow((1.0 - f).max(0.001)).h(4.0))
-}
-
 fn join_dialog(s: &State, u: &Ui, server: &Server, stage: &Stage) -> El {
     let title = format!("Join {}", server.name);
     let mut body = col()
@@ -1621,7 +1623,7 @@ fn join_dialog(s: &State, u: &Ui, server: &Server, stage: &Stage) -> El {
                     row()
                         .gap(8.0)
                         .center_y()
-                        .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+                        .child(u.busy())
                         .child(text("Checking what this server needs").font(BODY).color(u.muted)),
                 )
                 .child(buttons(vec![cancel(u, tr("Cancel"))]));
@@ -1742,10 +1744,18 @@ fn join_dialog(s: &State, u: &Ui, server: &Server, stage: &Stage) -> El {
                         .gap(12.0)
                         .center_y()
                         .child(text(line).font(BODY).color(u.muted).grow(1.0).min_w(0.0).truncate())
-                        .child(text(percent).font(MICRO).color(u.faint)),
+                        .child(if progress.fraction.is_some() {
+                            text(percent).font(MICRO).color(u.faint)
+                        } else {
+                            u.busy()
+                        }),
                 )
                 .child(el().h(4.0))
-                .child(progress_bar(u, progress.fraction))
+                .child(match progress.fraction {
+                    Some(f) => u.progress(f),
+                    // Unknown progress: the busy mark beside the line says it runs.
+                    None => u.progress(0.0),
+                })
                 .child(
                     text("Keep Sigil open until Steam takes over.")
                         .font(SMALL)
@@ -1819,27 +1829,19 @@ fn password_field(s: &State, u: &Ui) -> El {
         .pt(4.0)
         .child(text(tr("Password")).font(BODY_MED).color(u.ink))
         .child(
-            row()
-                .w_full()
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(
-                    rune::text_input(&s.servers.password, BODY)
-                        .key("servers-password")
-                        .label("Server password")
-                        .single_line()
-                        .secure()
-                        .color(u.ink)
-                        .placeholder("Ask the host", u.faint)
-                        .caret(u.accent, u.accent.alpha(0.20))
-                        .on_edit(|st: &mut State| &mut st.servers.password)
-                        .grow(1.0)
-                        .min_w(0.0),
-                ),
+            u.field(
+                rune::text_input(&s.servers.password, BODY)
+                    .key("servers-password")
+                    .label("Server password")
+                    .single_line()
+                    .secure()
+                    .color(u.ink)
+                    .placeholder("Ask the host", u.faint)
+                    .caret(u.accent, u.accent.alpha(0.20))
+                    .on_edit(|st: &mut State| &mut st.servers.password),
+                32.0,
+            )
+            .w_full(),
         )
 }
 
@@ -2119,11 +2121,7 @@ fn menu_row(u: &Ui, label: &str, detail: &str, key: &str, on: bool) -> El {
                 .color(u.faint)
                 .a11y_hidden(),
         )
-        .child(if on {
-            icon(&icons::CHECK, 14.0).color(u.muted).a11y_hidden()
-        } else {
-            el().size(14.0, 14.0)
-        })
+        .child(u.menu_tick(on))
 }
 
 // ---------------------------------------------------------------------------------------------

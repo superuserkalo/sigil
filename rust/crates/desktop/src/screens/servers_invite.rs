@@ -172,7 +172,7 @@ fn apply_check(items: &mut [Item], check: &FileCheck) {
                 Some((_, name)) => entry.file_name = Some(name.clone()),
                 None => {
                     entry.plan = Plan::Failed(
-                        tr("This file is not part of that GameBanana mod, so the invite may not be genuine. Nothing was installed.")
+                        tr("Not part of that GameBanana mod.")
                             .to_string(),
                     )
                 }
@@ -299,10 +299,10 @@ fn join(st: &mut State, invite: Invite) {
 fn plan_line(plan: &Plan) -> (String, bool) {
     match plan {
         Plan::Ready(slot) => (fill(tr("Installed (pak{})"), &[&format!("{slot:02}")]), false),
-        Plan::TurnOn(slot) => (fill(tr("Installed but off (pak{}): Sigil turns it on"), &[&format!("{slot:02}")]), false),
-        Plan::Get => (tr("Sigil downloads it from GameBanana and turns it on").to_string(), false),
-        Plan::Replace(_) => (tr("You have another version: Sigil installs the host's file in its place").to_string(), false),
-        Plan::Working => (tr("Installing...").to_string(), false),
+        Plan::TurnOn(slot) => (fill(tr("Off (pak{}): turns on"), &[&format!("{slot:02}")]), false),
+        Plan::Get => (tr("Downloads and turns on").to_string(), false),
+        Plan::Replace(_) => (tr("Replaces your version with the host's").to_string(), false),
+        Plan::Working => (tr("Installing").to_string(), false),
         Plan::Failed(error) => (fill(tr("Not installed: {}"), &[error]), true),
     }
 }
@@ -312,16 +312,18 @@ fn item_rows(u: &Ui, items: &[Item]) -> El {
     for entry in items {
         let (line, bad) = plan_line(&entry.plan);
         list = list.child(
-            row()
+            u.as_slot(row())
                 .key(format!("invite-item-{}", entry.item.mod_id))
                 .w_full()
                 .gap(10.0)
                 .items_start()
                 .padding(10.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(icon(&icons::PACKAGE, 16.0).color(if bad { u.rose } else { u.accent }).mt(2.0).a11y_hidden())
+                // The file being installed pulses in its glyph's place.
+                .child(if entry.plan == Plan::Working {
+                    rune::el().size(16.0, 16.0).mt(2.0).child(u.busy())
+                } else {
+                    icon(&icons::PACKAGE, 16.0).color(if bad { u.rose } else { u.accent }).mt(2.0).a11y_hidden()
+                })
                 .child(
                     col()
                         .grow(1.0)
@@ -357,28 +359,22 @@ pub fn dialog(s: &State, u: &Ui) -> El {
         Stage::Enter(error) => {
             body = body
                 .child(text(tr("Paste the invite a friend copied from Sigil. It starts with sigil-invite:.")).font(BODY).color(u.muted).wrap())
-                .child(
-                    row()
-                        .w_full()
-                        .h(32.0)
-                        .px(10.0)
-                        .center_y()
-                        .radius(crate::ui::r(8.0))
-                        .fill(u.well)
-                        .border(1.0, if error.is_some() { u.rose.alpha(0.6) } else { u.hair })
-                        .child(
+                .child({
+                    let field = u
+                        .field(
                             rune::text_input(&state.text, MONO)
                                 .key("servers-invite-input")
                                 .label(tr("Invite"))
                                 .single_line()
-                                .grow(1.0)
-                                .min_w(0.0)
                                 .color(u.ink)
                                 .placeholder("sigil-invite:v1:...".to_string(), u.faint)
                                 .caret(u.accent, u.accent.alpha(0.20))
                                 .on_edit(|st: &mut State| &mut st.servers.invite.text),
-                        ),
-                );
+                            32.0,
+                        )
+                        .w_full();
+                    if error.is_some() { field.border(1.0, u.rose.alpha(0.6)) } else { field }
+                });
             if let Some(error) = error {
                 body = body.child(text(error.clone()).font(SMALL).color(u.rose).wrap());
             }
@@ -397,7 +393,7 @@ pub fn dialog(s: &State, u: &Ui) -> El {
                 body = body.child(text(tr("The server uses no content from GameBanana.")).font(SMALL).color(u.muted).wrap());
             } else {
                 body = body
-                    .child(text(tr("The server uses these GameBanana files. Sigil installs what you do not have and turns on only these:")).font(SMALL).color(u.muted).wrap())
+                    .child(text(tr("Installs and turns on:")).font(SMALL).color(u.muted).wrap())
                     .child(item_rows(u, items));
             }
             if invite.password {
@@ -406,17 +402,25 @@ pub fn dialog(s: &State, u: &Ui) -> El {
             let checking = s.servers.invite.check.is_running();
             let refused = items.iter().any(|i| matches!(i.plan, Plan::Failed(_)));
             if checking {
-                body = body.child(text(tr("Checking the files with GameBanana...")).font(SMALL).color(u.muted).wrap());
+                body = body.child(
+                    row()
+                        .gap(8.0)
+                        .center_y()
+                        .child(u.busy())
+                        .child(text(tr("Checking the files with GameBanana")).font(SMALL).color(u.muted)),
+                );
             } else if refused {
-                body = body.child(text(tr("This invite cannot be used: a file did not check out. Ask your friend for a new invite.")).font(SMALL).color(u.rose).wrap());
+                body = body.child(text(tr("Invite failed a file check. Ask for a new one.")).font(SMALL).color(u.rose).wrap());
             }
             body = body.child(buttons(vec![
                 cancel(u, tr("Cancel")),
-                u.icon_action(&icons::LOG_IN, if work { tr("Install and join") } else { tr("Join") }, ActionKind::Primary)
-                    .key("servers-invite-go")
-                    .opacity(if checking || refused { 0.5 } else { 1.0 })
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(confirm),
+                u.off(
+                    u.icon_action(&icons::LOG_IN, if work { tr("Install and join") } else { tr("Join") }, ActionKind::Primary)
+                        .key("servers-invite-go")
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press(confirm),
+                    checking || refused,
+                ),
             ]));
         }
         Stage::Installing { invite, items } => {
@@ -424,23 +428,22 @@ pub fn dialog(s: &State, u: &Ui) -> El {
             body = body
                 .child(text(target_line(invite)).font(BODY).color(u.prose).wrap())
                 .child(item_rows(u, items))
-                .child(
-                    text(if failed {
-                        tr("Some files could not be installed, so Sigil did not join. Try again, or install them from Browse.")
-                    } else {
-                        tr("Downloads show on the Downloads page. Sigil joins when everything is in place.")
-                    })
-                    .font(SMALL)
-                    .color(if failed { u.rose } else { u.muted })
-                    .wrap(),
-                )
+                .child(if failed {
+                    text(tr("Some files failed. Not joined.")).font(SMALL).color(u.rose).wrap()
+                } else {
+                    row()
+                        .gap(8.0)
+                        .center_y()
+                        .child(u.busy())
+                        .child(text(tr("Joins when the downloads finish.")).font(SMALL).color(u.muted))
+                })
                 .child(buttons(vec![cancel(u, tr("Close"))]));
         }
         Stage::Join(invite) => {
             let password = invite.password.then(|| s.servers.password.text.trim()).filter(|p| !p.is_empty());
             let line = invite.target.console_line(password);
             body = body
-                .child(text(tr("Everything is in place. Start Deadlock, open the console (F7), paste this line and press Enter:")).font(BODY).color(u.prose).wrap());
+                .child(text(tr("Paste in Deadlock's console (F7)")).font(BODY).color(u.prose).wrap());
             if invite.password {
                 body = body.child(super::password_field(s, u));
             }
@@ -449,7 +452,7 @@ pub fn dialog(s: &State, u: &Ui) -> El {
                     let copied = state.copied;
                     let copy = line.clone();
                     body = body.child(
-                        row()
+                        u.as_slot(row())
                             .key("servers-invite-line")
                             .w_full()
                             .h(34.0)
@@ -457,9 +460,6 @@ pub fn dialog(s: &State, u: &Ui) -> El {
                             .pr(2.0)
                             .gap(8.0)
                             .center_y()
-                            .radius(crate::ui::r(8.0))
-                            .fill(u.well)
-                            .border(1.0, u.hair)
                             .child(text(line).font(MONO).color(u.ink).grow(1.0).min_w(0.0).truncate().selectable(true))
                             .child(
                                 u.icon_button(if copied { &icons::CHECK } else { &icons::COPY }, if copied { tr("Copied") } else { tr("Copy") })
@@ -475,7 +475,6 @@ pub fn dialog(s: &State, u: &Ui) -> El {
                 Err(error) => body = body.child(text(error.to_string()).font(SMALL).color(u.rose).wrap()),
             }
             body = body
-                .child(text(tr("Steam cannot open a relay code from a link, so the game console is the way in. The code changes when the host restarts; ask for a new invite then.")).font(SMALL).color(u.faint).wrap())
                 .child(buttons(vec![u.action(tr("Done"), ActionKind::Primary).key("servers-invite-done").cursor(rune::Cursor::Pointer).on_press(close)]));
         }
     }

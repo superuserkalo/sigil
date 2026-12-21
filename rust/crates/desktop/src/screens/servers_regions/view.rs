@@ -11,7 +11,7 @@ use crate::app::State;
 use crate::icons;
 use crate::screens::settings::i18n::{fill, tr};
 use crate::screens::settings::options;
-use crate::ui::{ActionKind, BODY, BODY_MED, H1, H2, MONO, SMALL, SMALL_NUM, Ui};
+use crate::ui::{ActionKind, BODY, BODY_MED, H1, H2, MONO, SMALL, SMALL_NUM, Tone, Ui};
 
 /// The page width, so lines stay readable on a wide window.
 const MAX_W: f32 = 720.0;
@@ -21,7 +21,6 @@ const STATE_W: f32 = 110.0;
 pub fn view(s: &State, u: &Ui) -> El {
     let regions = &s.servers.regions;
     let mut page = col().key("regions-page").w_full().max_w(MAX_W).gap(20.0);
-    page = page.child(intro(u));
     if !regions.windows {
         page = page.child(not_windows(u));
     } else {
@@ -43,7 +42,26 @@ pub fn view(s: &State, u: &Ui) -> El {
                         .on_press(super::refresh),
                 ),
             ),
-            None => u.empty_state("", tr("Loading Valve's relay locations"), "", None),
+            // Still rows in the list's own heights until Valve's list arrives.
+            None => {
+                let mut rows = col().key("regions-loading").w_full().gap(2.0).label(tr("Loading Valve's relay locations"));
+                rows = rows.child(row().w_full().h(32.0).center_y().child(u.skeleton(120.0, 14.0)));
+                for n in 0..8 {
+                    rows = rows.child(
+                        row()
+                            .w_full()
+                            .h(32.0)
+                            .px(8.0)
+                            .gap(10.0)
+                            .center_y()
+                            .child(u.skeleton(16.0, 16.0))
+                            .child(u.skeleton([96.0, 72.0, 110.0, 84.0][n % 4], 12.0))
+                            .child(spacer())
+                            .child(u.skeleton(48.0, 12.0)),
+                    );
+                }
+                rows
+            }
         };
         return page.child(body);
     };
@@ -105,7 +123,7 @@ fn list_bar(s: &State, u: &Ui) -> El {
         })
         .collect();
     let on = options::get().relay_regions.health_bar;
-    let mut bar = row()
+    let bar = row()
         .key("regions-list-bar")
         .w_full()
         .gap(10.0)
@@ -115,9 +133,6 @@ fn list_bar(s: &State, u: &Ui) -> El {
         .child(text(tr("Sort")).font(SMALL).color(u.faint))
         .child(crate::ui::Segmented::new("regions-sort", tr("Sort")).parts(items).build(u))
         .child(spacer());
-    if regions.windows {
-        bar = bar.child(text(tr("Shift-click ticks a range")).font(SMALL_NUM).color(u.faint));
-    }
     bar.child(
         row()
             .key("regions-health-bar")
@@ -138,84 +153,8 @@ fn list_bar(s: &State, u: &Ui) -> El {
 // Header
 // ---------------------------------------------------------------------------------------------
 
-fn intro(u: &Ui) -> El {
-    let mut downsides = col().w_full().gap(4.0);
-    for line in [
-        tr("Queues can take longer: fewer regions means fewer players to match with."),
-        tr("A block you forget about looks like broken matchmaking. The status bar shows it on every page while one is on."),
-        tr("It steers matchmaking; it does not pick a server. Only Deadlock is affected, not other games."),
-    ] {
-        downsides = downsides.child(
-            row()
-                .w_full()
-                .gap(8.0)
-                .items_start()
-                .child(el().size(4.0, 4.0).mt(8.0).fill(u.muted).a11y_hidden())
-                .child(text(line).font(SMALL).color(u.prose).grow(1.0).min_w(0.0).wrap()),
-        );
-    }
-    col()
-        .w_full()
-        .gap(10.0)
-        .child(
-            text(tr("Deadlock reaches its matches through Valve's relay network. Tick the locations you do not want, press Apply, and Sigil blocks their relays in Windows Firewall so matchmaking places you in the open regions. Use it to avoid far regions, language barriers, or to agree on a region with friends."))
-                .font(BODY)
-                .color(u.prose)
-                .wrap(),
-        )
-        .child(
-            // A quiet note, not an alarm: hairline box, the amber only in the icon and a 2 point
-            // bar on its left edge.
-            row()
-                .key("regions-downsides")
-                .w_full()
-                .radius(crate::ui::r(4.0))
-                .clip_rounded(crate::ui::r(4.0))
-                .border(1.0, u.hair)
-                .child(el().w(2.0).self_stretch().fill(u.amber).a11y_hidden())
-                .child(
-                    col()
-                        .grow(1.0)
-                        .min_w(0.0)
-                        .gap(6.0)
-                        .px(12.0)
-                        .py(10.0)
-                        .child(
-                            row()
-                                .gap(8.0)
-                                .center_y()
-                                .child(icon(&icons::TRIANGLE_ALERT, 14.0).color(u.amber).a11y_hidden())
-                                .child(text(tr("Before you block a region")).font(BODY_MED).color(u.ink)),
-                        )
-                        .child(downsides.pl(22.0)),
-                ),
-        )
-}
-
 fn not_windows(u: &Ui) -> El {
-    row()
-        .key("regions-not-windows")
-        .w_full()
-        .gap(10.0)
-        .items_start()
-        .padding(14.0)
-        .radius(crate::ui::r(4.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
-        .child(icon(&icons::INFO, 16.0).color(u.muted).mt(2.0).a11y_hidden())
-        .child(
-            col()
-                .grow(1.0)
-                .min_w(0.0)
-                .gap(4.0)
-                .child(text(tr("Blocking needs Windows")).font(BODY_MED).color(u.ink))
-                .child(
-                    text(tr("Sigil blocks relays with Windows Firewall rules for deadlock.exe, so it can only block on Windows. The list and the pings work here, to see which regions are close."))
-                        .font(SMALL)
-                        .color(u.muted)
-                        .wrap(),
-                ),
-        )
+    u.notice(Tone::Info, tr("Blocking needs Windows"), None, None).key("regions-not-windows")
 }
 
 /// What Windows Firewall holds now, with Reset.
@@ -237,35 +176,35 @@ fn status(s: &State, u: &Ui) -> El {
     };
     let (tone, headline, detail) = match (&regions.installed, &cover, regions.change) {
         (_, _, Some(Change::Apply | Change::Reset)) => (
-            u.accent,
+            Tone::Accent,
             tr("Waiting for Windows").to_string(),
-            tr("Press Yes in Windows' admin prompt to change the firewall. No leaves it as it is.").to_string(),
+            tr("Windows will ask for permission.").to_string(),
         ),
         (None, _, _) if regions.read_job.is_running() => (
-            u.faint,
+            Tone::Quiet,
             tr("Reading Windows Firewall").to_string(),
             String::new(),
         ),
-        (None, _, _) => (u.faint, tr("Firewall not checked yet").to_string(), String::new()),
+        (None, _, _) => (Tone::Quiet, tr("Firewall not checked yet").to_string(), String::new()),
         (Some(Err(error)), _, _) => (
-            u.amber,
+            Tone::Warn,
             tr("Windows Firewall could not be read").to_string(),
             error.clone(),
         ),
         (Some(Ok(_)), Some(cover), _) if !cover.any() => (
-            u.teal,
-            tr("Default routing: every region is open").to_string(),
-            tr("Sigil has no relay rules in Windows Firewall.").to_string(),
+            Tone::Ok,
+            tr("All regions open").to_string(),
+            String::new(),
         ),
         (Some(Ok(_)), Some(cover), _) => {
             let count = cover.blocked.len() + cover.partial.len() + cover.unknown.len();
             (
-                u.amber,
+                Tone::Warn,
                 fill(tr("{} relay locations blocked"), &[&count.to_string()]),
                 names(&cover.blocked.iter().chain(&cover.partial).chain(&cover.unknown).cloned().collect::<Vec<_>>()),
             )
         }
-        (Some(Ok(_)), None, _) => (u.faint, String::new(), String::new()),
+        (Some(Ok(_)), None, _) => (Tone::Quiet, String::new(), String::new()),
     };
     let mut warnings = Vec::new();
     if regions.firewall_off() {
@@ -274,7 +213,7 @@ fn status(s: &State, u: &Ui) -> El {
     if let Some(cover) = &cover {
         if !cover.partial.is_empty() {
             warnings.push(fill(
-                tr("Only some relays are blocked for {}: Valve changed its list or a rule was removed. Press Apply again or Reset."),
+                tr("{} partly blocked. Apply again."),
                 &[&names(&cover.partial)],
             ));
         }
@@ -286,55 +225,28 @@ fn status(s: &State, u: &Ui) -> El {
         }
         if !cover.disabled.is_empty() {
             warnings.push(fill(
-                tr("Some Sigil rules are turned off in Windows Firewall: {}. Apply turns them on again."),
+                tr("{} rules are off. Apply again."),
                 &[&names(&cover.disabled)],
             ));
         }
     }
     if saved.pending && regions.change.is_none() {
-        warnings.push(tr("The last firewall change did not report back. What is shown is what Windows holds now.").to_string());
+        warnings.push(tr("Showing the current firewall state.").to_string());
     }
-    let mut text_col = col()
-        .grow(1.0)
-        .min_w(0.0)
-        .gap(2.0)
-        .child(text(headline).font(BODY_MED).color(u.ink).wrap());
-    if !detail.is_empty() {
-        text_col = text_col.child(text(detail).font(SMALL).color(u.muted).wrap().w_full());
-    }
-    for line in warnings {
-        text_col = text_col.child(
-            row()
-                .w_full()
-                .gap(6.0)
-                .items_start()
-                .pt(4.0)
-                .child(icon(&icons::TRIANGLE_ALERT, 13.0).color(u.amber).mt(2.0).a11y_hidden())
-                .child(text(line).font(SMALL).color(u.prose).grow(1.0).min_w(0.0).wrap()),
-        );
-    }
-    let mut card = row()
-        .key("regions-status")
-        .role("status")
-        .w_full()
-        .gap(12.0)
-        .items_start()
-        .padding(14.0)
-        .radius(crate::ui::r(4.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
-        .child(el().size(8.0, 8.0).mt(6.0).radius(4.0).fill(tone).a11y_hidden())
-        .child(text_col);
-    if cover.as_ref().is_some_and(|c| c.any()) {
-        card = card.child(
+    // One notice: the state, then a warning (or the detail) as its one line; a warning turns
+    // its mark amber. Reset sits in its action slot while any rule is in place.
+    let tone = if !warnings.is_empty() { Tone::Warn } else { tone };
+    let line = if warnings.is_empty() { detail } else { warnings.join(" ") };
+    let reset = cover.as_ref().is_some_and(|c| c.any()).then(|| {
+        u.off(
             u.icon_action(&icons::ROTATE_CCW, tr("Reset"), ActionKind::Secondary)
                 .key("regions-reset")
-                .opacity(if regions.busy() { 0.5 } else { 1.0 })
                 .cursor(rune::Cursor::Pointer)
                 .on_press(super::ask_reset),
-        );
-    }
-    card
+            regions.busy(),
+        )
+    });
+    u.notice(tone, &headline, Some(&line), reset).key("regions-status")
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -377,6 +289,7 @@ fn toolbar(s: &State, u: &Ui) -> El {
             .cursor(rune::Cursor::Pointer)
             .on_press(super::toggle_probe),
         )
+        .child(if measuring { u.busy() } else { el() })
         .child(text(line).font(SMALL).color(u.muted).grow(1.0).min_w(0.0).truncate())
         .child(text(source).font(SMALL_NUM).color(u.faint))
         .child(
@@ -407,18 +320,13 @@ fn presets(s: &State, u: &Ui) -> El {
         let remove = preset.name.clone();
         let current = preset.blocked.iter().cloned().collect::<std::collections::BTreeSet<_>>() == regions.draft;
         chips = chips.child(
-            row()
+            preset_shell(u, current)
                 .key(format!("regions-preset-{}", preset.name))
-                .h(28.0)
                 .pl(10.0)
                 .pr(2.0)
                 .gap(4.0)
-                .center_y()
-                .radius(crate::ui::r(14.0))
-                .fill(if current { u.accent.alpha(0.12) } else { u.over.alpha(0.035) })
-                .border(1.0, if current { u.accent.alpha(0.45) } else { u.hair_strong })
                 .child(
-                    row()
+                    crate::motion::sinks(row())
                         .gap(6.0)
                         .center_y()
                         .focusable(true)
@@ -435,9 +343,10 @@ fn presets(s: &State, u: &Ui) -> El {
                         ),
                 )
                 .child(
-                    el().size(22.0, 22.0)
+                    crate::motion::sinks(el())
+                        .size(22.0, 22.0)
                         .center()
-                        .radius(11.0)
+                        .radius(crate::ui::r_block())
                         .hover(u.hover)
                         .press(u.press_fill())
                         .focusable(true)
@@ -454,27 +363,19 @@ fn presets(s: &State, u: &Ui) -> El {
             .gap(6.0)
             .center_y()
             .child(
-                row()
-                    .w(200.0)
-                    .h(28.0)
-                    .px(10.0)
-                    .center_y()
-                    .radius(crate::ui::r(8.0))
-                    .fill(u.well)
-                    .border(1.0, u.hair)
-                    .child(
-                        rune::text_input(&regions.preset_name, SMALL)
-                            .key("regions-preset-name")
-                            .label(tr("Preset name"))
-                            .single_line()
-                            .color(u.ink)
-                            .placeholder(tr("Preset name").to_string(), u.faint)
-                            .caret(u.accent, u.accent.alpha(0.20))
-                            .on_edit(|st: &mut State| &mut st.servers.regions.preset_name)
-                            .on_submit(|st: &mut State, _: &mut rune::Tx| super::save_preset(st))
-                            .grow(1.0)
-                            .min_w(0.0),
-                    ),
+                u.field(
+                    rune::text_input(&regions.preset_name, SMALL)
+                        .key("regions-preset-name")
+                        .label(tr("Preset name"))
+                        .single_line()
+                        .color(u.ink)
+                        .placeholder(tr("Preset name").to_string(), u.faint)
+                        .caret(u.accent, u.accent.alpha(0.20))
+                        .on_edit(|st: &mut State| &mut st.servers.regions.preset_name)
+                        .on_submit(|st: &mut State, _: &mut rune::Tx| super::save_preset(st)),
+                    28.0,
+                )
+                .w(200.0),
             )
             .child(
                 u.action(tr("Save"), ActionKind::Secondary)
@@ -500,15 +401,12 @@ fn presets(s: &State, u: &Ui) -> El {
         let current = played.iter().cloned().collect::<std::collections::BTreeSet<_>>() == regions.draft;
         let open = regions.catalog.as_ref().map_or(0, |c| c.locations.len()).saturating_sub(played.len());
         chips = row().gap(6.0).center_y().flex_wrap().child(
-            row()
+            crate::motion::sinks(preset_shell(u, current))
                 .key("regions-preset-played")
-                .h(28.0)
                 .px(10.0)
                 .gap(6.0)
-                .center_y()
-                .radius(crate::ui::r(14.0))
-                .fill(if current { u.accent.alpha(0.12) } else { u.over.alpha(0.035) })
-                .border(1.0, if current { u.accent.alpha(0.45) } else { u.hair_strong })
+                .hover(u.hover)
+                .press(u.press_fill())
                 .focusable(true)
                 .role("button")
                 .label(fill(
@@ -517,21 +415,21 @@ fn presets(s: &State, u: &Ui) -> El {
                 ))
                 .cursor(rune::Cursor::Pointer)
                 .on_press(super::load_where_i_play)
-                .child(icon(&icons::PIN, 12.0).color(u.accent).a11y_hidden())
+                .child(icon(&icons::PIN, 12.0).color(u.muted).a11y_hidden())
                 .child(text(tr("Where I play")).font(SMALL).color(u.ink).a11y_hidden())
                 .child(text(fill(tr("{} open"), &[&open.to_string()])).font(SMALL_NUM).color(u.faint).a11y_hidden()),
         )
         .child(chips);
     }
-    let mut body = row().key("regions-presets").w_full().gap(10.0).center_y().child(text(tr("Presets")).font(BODY_MED).color(u.ink));
-    if saved.is_empty() && !regions.naming && (regions.where_i_play().is_none() || !s.prefs.allow_stats) {
-        body = body.child(
-            text(tr("Save a selection to switch to it in one press."))
-                .font(SMALL)
-                .color(u.faint),
-        );
-    }
+    let body = row().key("regions-presets").w_full().gap(10.0).center_y().child(text(tr("Presets")).font(BODY_MED).color(u.ink));
     body.child(chips).child(spacer()).child(trailing)
+}
+
+/// A preset's shape: the picked one is a block (`ink`), the others sit in a slot, as filter
+/// chips do. 28 high.
+fn preset_shell(u: &Ui, current: bool) -> El {
+    let e = crate::motion::colors(row()).h(28.0).center_y().radius(crate::ui::r_block());
+    if current { u.block_lit(e.fill(u.block)) } else { e.fill(u.slot) }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -560,6 +458,7 @@ fn group(s: &State, u: &Ui, region: Region, locations: &[&Location]) -> El {
         .gap(10.0)
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
+        .help(tr("Shift-click ticks a range"))
         .child(text(tr(region.label())).font(H2).color(u.ink))
         .child(text(count).font(SMALL).color(if blocked > 0 { u.amber } else { u.faint }))
         .child(spacer());
@@ -585,15 +484,10 @@ fn group(s: &State, u: &Ui, region: Region, locations: &[&Location]) -> El {
     col().w_full().gap(2.0).child(head).child(list)
 }
 
+/// The blocked mark: the shared checkbox in rose with an X; dimmed where blocking cannot run.
 fn checkbox(u: &Ui, on: bool, disabled: bool) -> El {
-    let base = el().size(16.0, 16.0).radius(crate::ui::r(4.0)).center().a11y_hidden();
-    if disabled {
-        base.border(1.0, u.hair)
-    } else if on {
-        base.fill(u.rose).child(icon(&icons::X, 12.0).color(Color::WHITE).a11y_hidden())
-    } else {
-        base.border(1.0, u.hair_strong)
-    }
+    let mark = u.checkbox_tone(on, u.rose, &icons::X);
+    if disabled { mark.opacity(0.45) } else { mark }
 }
 
 fn ping_color(u: &Ui, health: Health) -> Color {
@@ -712,11 +606,11 @@ fn action_bar(s: &State, u: &Ui) -> El {
     let line = if all {
         tr("Leave at least one location open, or Deadlock cannot find a match.").to_string()
     } else if regions.change_job.is_running() {
-        tr("Waiting for Windows' admin prompt...").to_string()
+        tr("Waiting for Windows").to_string()
     } else if changes == 0 && repair {
         tr("Sigil's rules do not match your ticks. Press Apply to set them right.").to_string()
     } else if changes == 0 {
-        tr("No changes. Tick a location to block it.").to_string()
+        tr("Tick regions to block, then Apply.").to_string()
     } else {
         fill(tr("{} changes not applied yet"), &[&changes.to_string()])
     };
@@ -729,16 +623,9 @@ fn action_bar(s: &State, u: &Ui) -> El {
     } else {
         u.muted
     };
-    row()
-        .key("regions-actions")
-        .w_full()
-        .h(48.0)
-        .gap(8.0)
-        .center_y()
-        .px(12.0)
-        .radius(crate::ui::r(4.0))
-        .fill(u.well)
-        .border(1.0, if all { u.rose.alpha(0.4) } else { u.hair })
+    let bar = u.as_slot(row()).key("regions-actions").w_full().h(48.0).gap(8.0).center_y().px(12.0);
+    let bar = if all { bar.border(1.0, u.rose.alpha(0.4)) } else { bar };
+    bar.child(if regions.change_job.is_running() { u.busy() } else { el() })
         .child(text(line.clone()).font(BODY).color(line_color).grow(1.0).min_w(0.0).truncate().help_when_truncated(line.clone()))
         .child(
             crate::motion::dims(
@@ -750,14 +637,13 @@ fn action_bar(s: &State, u: &Ui) -> El {
                     .on_press(super::discard),
             ),
         )
-        .child(
+        .child(u.off(
             u.icon_action_m(&icons::SHIELD, tr("Apply"), ActionKind::Primary)
                 .key("regions-apply")
-                .disabled(!can_apply)
-                .opacity(if can_apply { 1.0 } else { 0.45 })
-                .cursor(if can_apply { rune::Cursor::Pointer } else { rune::Cursor::Default })
+                .cursor(rune::Cursor::Pointer)
                 .on_press(super::ask_apply),
-        )
+            !can_apply,
+        ))
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -805,15 +691,7 @@ fn buttons(u: &Ui, confirm: El) -> El {
 }
 
 fn prompt_note(u: &Ui, line: &str) -> El {
-    row()
-        .w_full()
-        .gap(10.0)
-        .items_start()
-        .padding(12.0)
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .child(icon(&icons::SHIELD, 16.0).color(u.amber).mt(2.0).a11y_hidden())
-        .child(text(line.to_string()).font(BODY).color(u.ink).grow(1.0).min_w(0.0).wrap())
+    text(line.to_string()).font(SMALL).color(u.muted).wrap().w_full()
 }
 
 /// The open confirm dialog on the Regions tab, if any.
@@ -840,7 +718,7 @@ fn apply_dialog(s: &State, u: &Ui) -> El {
     let mut body = col().w_full().gap(10.0);
     if regions.draft.is_empty() {
         body = body.child(
-            text(tr("Sigil removes its relay rules, so every region is open again."))
+            text(tr("Removes Sigil's rules. All regions open."))
                 .font(BODY)
                 .color(u.prose)
                 .wrap(),
@@ -848,7 +726,7 @@ fn apply_dialog(s: &State, u: &Ui) -> El {
     } else {
         body = body.child(
             text(fill(
-                tr("Sigil adds Windows Firewall rules that stop deadlock.exe from reaching the relays of {} locations. Nothing else changes, and other programs are not affected."),
+                tr("Blocks {} regions for deadlock.exe in Windows Firewall."),
                 &[&regions.draft.len().to_string()],
             ))
             .font(BODY)
@@ -864,14 +742,14 @@ fn apply_dialog(s: &State, u: &Ui) -> El {
     }
     if !regions.draft.is_empty() {
         body = body.child(
-            text(tr("Queues can take longer, and the block stays after Sigil closes until you press Reset. Restart Deadlock if it is running."))
+            text(tr("Queues can take longer. Blocks stay until Reset."))
                 .font(SMALL)
                 .color(u.muted)
                 .wrap(),
         );
     }
     body = body
-        .child(prompt_note(u, tr("Windows shows its admin prompt next. Press Yes there to change the rules; No leaves the firewall as it is.")))
+        .child(prompt_note(u, tr("Windows will ask for permission.")))
         .child(buttons(
             u,
             u.icon_action(&icons::SHIELD, tr("Apply"), ActionKind::Primary)
@@ -889,14 +767,14 @@ fn reset_dialog(s: &State, u: &Ui) -> El {
         .gap(10.0)
         .child(
             text(fill(
-                tr("Sigil removes all {} of its relay rules from Windows Firewall. Every region is open again and matchmaking goes back to normal."),
+                tr("Removes {} rules. All regions open."),
                 &[&rules.to_string()],
             ))
             .font(BODY)
             .color(u.prose)
             .wrap(),
         )
-        .child(prompt_note(u, tr("Windows shows its admin prompt next. Press Yes there to change the rules; No leaves the firewall as it is.")))
+        .child(prompt_note(u, tr("Windows will ask for permission.")))
         .child(buttons(
             u,
             u.icon_action(&icons::ROTATE_CCW, tr("Reset"), ActionKind::Primary)
@@ -979,7 +857,7 @@ pub fn health_popover(s: &State, u: &Ui, sum: &probe::Summary) -> El {
         .child(lines)
         .child(text(fastest).font(SMALL_NUM).color(u.faint).wrap().w_full())
         .child(
-            text(tr("Ping from this computer to Valve's relays. It says how far each region is, not whether Deadlock's servers are up."))
+            text(tr("Ping to Valve's relays"))
                 .font(SMALL_NUM)
                 .color(u.faint)
                 .wrap()
@@ -990,11 +868,13 @@ pub fn health_popover(s: &State, u: &Ui, sum: &probe::Summary) -> El {
                 .w_full()
                 .gap(6.0)
                 .child(
-                    u.action(tr("Measure again"), ActionKind::Ghost)
-                        .key("statusbar-relays-measure")
-                        .opacity(if regions.probe_job.is_running() { 0.5 } else { 1.0 })
-                        .cursor(rune::Cursor::Pointer)
-                        .on_press(super::measure_again),
+                    u.off(
+                        u.action(tr("Measure again"), ActionKind::Ghost)
+                            .key("statusbar-relays-measure")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(super::measure_again),
+                        regions.probe_job.is_running(),
+                    ),
                 )
                 .child(spacer())
                 .child(

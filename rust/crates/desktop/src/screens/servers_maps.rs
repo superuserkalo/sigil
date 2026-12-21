@@ -177,7 +177,29 @@ pub fn view(s: &State, u: &Ui) -> El {
     let mut page = col().key("maps-body").w_full().gap(16.0);
 
     let body = match &v.entries {
-        None => u.empty_state("", crate::screens::servers::tr("Getting maps"), "The list comes from GameBanana.", None),
+        // Still rows in the list's own heights until GameBanana answers.
+        None => {
+            let mut rows = col().key("maps-loading").w_full().label(crate::screens::servers::tr("Getting maps"));
+            for n in 0..6 {
+                rows = rows.child(
+                    row()
+                        .w_full()
+                        .h(56.0)
+                        .px(8.0)
+                        .gap(12.0)
+                        .center_y()
+                        .child(u.skeleton(40.0, 40.0))
+                        .child(
+                            col()
+                                .grow(1.0)
+                                .gap(6.0)
+                                .child(u.skeleton([180.0, 140.0, 210.0][n % 3], 12.0))
+                                .child(u.skeleton(120.0, 10.0)),
+                        ),
+                );
+            }
+            rows
+        }
         Some(Err(error)) => u.empty_state(
             "",
             crate::screens::servers::tr("Maps could not load"),
@@ -350,15 +372,12 @@ fn panel(s: &State, u: &Ui) -> El {
                         .color(u.muted),
                 )
                 .child(
-                    row()
+                    u.as_slot(row())
                         .w_full()
                         .h(36.0)
                         .px(10.0)
                         .gap(8.0)
                         .center_y()
-                        .radius(crate::ui::r(8.0))
-                        .fill(u.well)
-                        .border(1.0, u.hair)
                         .child(
                             text(format!("map {name}"))
                                 .font(MONO)
@@ -443,12 +462,6 @@ fn panel(s: &State, u: &Ui) -> El {
                     let name = name.clone();
                     move |st: &mut State| launch(st, name.clone())
                 }),
-        );
-        panel = panel.child(
-            text("Sigil writes `map <name>` into autoexec.cfg (the old file is backed up) and starts Deadlock.")
-                .font(SMALL)
-                .color(u.faint)
-                .wrap(),
         );
     }
     panel = panel.child(

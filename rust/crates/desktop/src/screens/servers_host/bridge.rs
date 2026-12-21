@@ -263,7 +263,7 @@ pub fn exited(server: &Running) -> Option<String> {
     }
     if core::unsupported_build(&server.lines()) {
         return Some(
-            crate::screens::settings::i18n::tr("Deadworks does not support this Deadlock build yet. Wait for a Deadworks update, then install it here.")
+            crate::screens::settings::i18n::tr("Deadworks does not support this build yet.")
                 .to_string(),
         );
     }

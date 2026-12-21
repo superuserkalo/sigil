@@ -691,14 +691,14 @@ fn report(st: &mut State, change: Option<Change>, firewall_off: bool) {
             crate::notify::Notice::success(tr("Default routing is back. No relay region is blocked."))
         }
         Some(Change::Reset) => crate::notify::Notice::error(tr("Some relay rules are still there."))
-            .detail(tr("Press Reset again. If it keeps failing, remove the Sigil-Relay rules in Windows Defender Firewall.")),
+            .detail(tr("Reset failed. Remove the Sigil-Relay rules in Windows Firewall.")),
         Some(Change::Apply) if cover.matches(&regions.draft.iter().cloned().collect::<Vec<_>>()) => {
             let count = cover.blocked.len();
             if count == 0 {
                 crate::notify::Notice::success(tr("Default routing is back. No relay region is blocked."))
             } else {
                 crate::notify::Notice::success(fill(tr("{} relay locations blocked for Deadlock."), &[&count.to_string()]))
-                    .detail(tr("Restart Deadlock if it is running. Reset in Servers > Regions brings default routing back."))
+                    .detail(tr("Restart Deadlock to apply."))
             }
         }
         Some(Change::Apply) => crate::notify::Notice::error(tr("Windows Firewall did not take every rule."))
@@ -723,7 +723,7 @@ pub fn remind_at_launch(st: &mut State) {
         return;
     }
     let notice = crate::notify::Notice::warning(fill(tr("{} relay locations are blocked"), &[&count.to_string()]))
-        .detail(tr("Matchmaking only uses the open regions, so queues can be longer. Reset in Servers > Regions."))
+        .detail(tr("Regions are blocked (Servers > Regions)."))
         .action(tr("Open Regions"), open);
     crate::notify::push(st, notice);
 }
