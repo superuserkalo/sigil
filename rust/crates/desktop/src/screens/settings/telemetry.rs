@@ -20,6 +20,7 @@ use rune::{El, Key, KeyEvent, Tx, col, row, spacer, text};
 
 use super::i18n::{fill, tr};
 use super::{button, detail, section, setting_row, toggle_row};
+use super::sends;
 use crate::app::State;
 use crate::jobs::Job;
 use crate::ui::{ActionKind, BODY, H1, MONO, SMALL, Ui};
@@ -45,6 +46,8 @@ pub struct Telemetry {
     pub crash: super::crash::Offer,
     /// "Help build Sigil" (ADR 0017): the question, the log, the delete, the workers.
     pub product: super::product::Product,
+    /// "What Sigil sends" is open (`sends.rs`).
+    pub sends: bool,
 }
 
 fn data() -> std::path::PathBuf {
@@ -182,58 +185,41 @@ fn question(s: &State, u: &Ui) -> Option<El> {
     if !s.settings.telemetry.asking {
         return None;
     }
-    let item = |line: &str| {
+    let item = |title: &str, line: &str| {
         row()
             .w_full()
-            .gap(8.0)
-            .child(text("·").font(BODY).color(u.faint))
-            .child(text(tr(line).to_string()).font(BODY).color(u.prose).wrap().grow(1.0).min_w(0.0))
+            .gap(16.0)
+            .child(text(tr(title).to_string()).font(BODY).color(u.prose).w(150.0))
+            .child(text(tr(line).to_string()).font(BODY).color(u.muted).truncate().grow(1.0).min_w(0.0))
     };
     Some(
         u.dialog_shell()
             .key("telemetry-consent")
             .role("dialog")
             .label(tr("Help improve Sigil?"))
-            .w(500.0)
+            .w(540.0)
             .padding(24.0)
             .gap(14.0)
             // An answer is required: no scrim press and no Escape close it.
             .modal(true, |_st: &mut State| {})
             .on_key(|_st: &mut State, ev: &KeyEvent, _| ev.key == Key::Escape)
             .child(text(tr("Help improve Sigil?")).font(H1).color(u.ink))
-            .child(
-                text(tr("With your yes, Sigil sends these to its own server. Nothing is sent before you answer, and each one has its own switch in Settings, Privacy."))
-                    .font(BODY)
-                    .color(u.muted)
-                    .wrap(),
-            )
+            .child(text(tr("Send these to Sigil's server?")).font(BODY).color(u.muted))
             .child(
                 col()
                     .w_full()
                     .gap(6.0)
-                    .child(item("Which pages you open and which main actions you use, with Sigil's version and your system. No mod names, no paths, no account."))
-                    .child(item("Crash reports: the error and where it happened, with your user name, paths, keys and emails taken out."))
-                    .child(item("Unknown-mod lookup: the hash and size of a mod file you ask about, and of files you install from GameBanana with their mod and file id."))
-                    .child(item("A random id made on this computer, so repeated events count once. Not your Steam id, not a machine id.")),
+                    .child(item("Usage events", USAGE_LINE))
+                    .child(item("Crash reports", CRASH_LINE))
+                    .child(item("Unknown-mod lookup", LOOKUP_LINE)),
             )
-            .child(
-                text(tr("Never sent: your mods, your files, your keys, your Steam account or your IP address (the server does not keep it). Logs go only when you press Send diagnostics."))
-                    .font(SMALL)
-                    .color(u.faint)
-                    .wrap(),
-            )
+            .child(text(tr("Not sent: mod files, keys, your Steam account. IP not stored.")).font(SMALL).color(u.muted))
             .child(
                 row()
                     .w_full()
                     .gap(8.0)
                     .center_y()
-                    .child(
-                        u.action(tr("What Sigil sends"), ActionKind::Ghost)
-                            .key("telemetry-doc")
-                            .role("link")
-                            .cursor(rune::Cursor::Pointer)
-                            .on_press_tx(|st: &mut State, tx: &mut Tx| super::tabs::open_url(st, tx, PRIVACY_DOC)),
-                    )
+                    .child(sends::link(u, "telemetry-doc"))
                     .child(spacer())
                     .child(
                         u.action(tr("No, thanks"), ActionKind::Secondary)
@@ -251,6 +237,11 @@ fn question(s: &State, u: &Ui) -> Option<El> {
     )
 }
 
+/// One line per switch, in Settings and in the question; the fields are in "What Sigil sends".
+const USAGE_LINE: &str = "Pages opened and actions used";
+const CRASH_LINE: &str = "Error, location and last log lines, scrubbed";
+const LOOKUP_LINE: &str = "Hashes of unknown mods and GameBanana installs";
+
 /// Settings > Privacy > Help improve Sigil.
 pub fn privacy_section(s: &State, u: &Ui) -> El {
     let c = s.settings.telemetry.consent;
@@ -263,7 +254,7 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-telemetry-usage",
                 "Usage events",
-                "Which pages you open and which main actions you use. No mod names or paths.",
+                USAGE_LINE,
                 on(c.usage),
                 |st| flip(st, |c| c.usage = !c.usage),
             ),
@@ -271,7 +262,7 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-telemetry-crashes",
                 "Crash reports",
-                "When Sigil crashes: the error and where, scrubbed of paths, names, keys and emails.",
+                CRASH_LINE,
                 on(c.crashes),
                 |st| flip(st, |c| c.crashes = !c.crashes),
             ),
@@ -279,7 +270,7 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-telemetry-lookup",
                 "Unknown-mod lookup",
-                "Look up a mod file's hash to name it, and add the hashes of files you install from GameBanana.",
+                LOOKUP_LINE,
                 on(c.hash_lookup),
                 |st| flip(st, |c| c.hash_lookup = !c.hash_lookup),
             ),
@@ -287,9 +278,8 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-telemetry-doc",
                 "What Sigil sends",
-                detail(u, "Every field, where it goes and how long it is kept."),
-                button(u, "settings-telemetry-doc-open", "Open", ActionKind::Secondary)
-                    .on_press_tx(|st: &mut State, tx: &mut Tx| super::tabs::open_url(st, tx, PRIVACY_DOC)),
+                detail(u, ""),
+                button(u, "settings-telemetry-doc-open", "Open", ActionKind::Secondary).on_press(sends::open),
             ),
         ],
     )
@@ -317,7 +307,7 @@ pub fn diagnostics_row(s: &State, u: &Ui) -> El {
     let line = match &t.code {
         Some(Ok(code)) => fill(tr("Sent. Your reference code is {}."), &[code]),
         Some(Err(error)) => fill(tr("Not sent: {}"), &[error]),
-        None => tr("Shows exactly what goes, scrubbed of paths, names, keys and emails, before you send it.").to_string(),
+        None => String::new(),
     };
     let mut trailing = row().gap(8.0).center_y();
     if let Some(Ok(code)) = &t.code {
@@ -356,7 +346,7 @@ pub fn diagnostics_dialog(s: &State, u: &Ui) -> Option<El> {
             .modal(true, close)
             .child(text(tr("Send diagnostics")).font(H1).color(u.ink))
             .child(
-                text(tr("This is everything that goes to Sigil's server, after the scrub. You get a reference code to give to whoever helps you."))
+                text(tr("Everything that will be sent:"))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),

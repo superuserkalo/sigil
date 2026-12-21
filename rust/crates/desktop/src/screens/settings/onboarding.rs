@@ -31,11 +31,6 @@ pub enum Step {
     Privacy,
 }
 
-/// Height the privacy step adds above the Help build Sigil list (the intro, the update switch,
-/// the rule and the heading), so the list scrolls instead of pushing the buttons off a short
-/// window.
-const PRIVACY_EXTRA_H: f32 = 150.0;
-
 impl Step {
     pub const ALL: [Step; 3] = [Step::Game, Step::Gameinfo, Step::Privacy];
 
@@ -169,7 +164,6 @@ fn step_body(s: &State, u: &Ui, step: Step) -> El {
         Step::Privacy => col()
             .w_full()
             .gap(12.0)
-            .child(line("Sigil goes online for GameBanana, the features you use and, if you want it, the update check. Crash reports, usage events, unknown-mod lookup and Help build Sigil are sent only if you turn them on. Settings > Privacy lists every host and switch."))
             .child(
                 row()
                     .w_full()
@@ -185,8 +179,7 @@ fn step_body(s: &State, u: &Ui, step: Step) -> El {
                     ),
             )
             .child(el().w_full().h(1.0).fill(u.hair))
-            .child(text(tr(super::product::TITLE).to_string()).font(BODY_MED).color(u.ink))
-            .child(super::product::consent_body_reserving(u, PRIVACY_EXTRA_H)),
+            .child(super::product::consent_body(u)),
     }
 }
 
@@ -377,7 +370,7 @@ mod tests {
         let source = include_str!("onboarding.rs");
         let privacy = &source[source.find("Step::Privacy => col()").expect("privacy body")..];
         let privacy = &privacy[..privacy.find("\n    }\n}").expect("end of body")];
-        assert!(privacy.contains("product::consent_body_reserving"), "the privacy step asks Help build Sigil");
+        assert!(privacy.contains("product::consent_body"), "the privacy step asks Help build Sigil");
         assert!(privacy.contains("onboarding-updates"), "the privacy step holds the update check");
         assert!(source.contains("super::product::answer_buttons(u, finish)"), "Share or Not now finishes the setup");
     }

@@ -3,7 +3,7 @@
 Status: active. Describes the behavior of the code in this repository at 0.1.42. The telemetry
 Worker in `services/telemetry/` is deployed. The desktop app has the Settings > Privacy switches and
 sends only what they allow.
-Updated: 2026-12-19
+Updated: 2026-12-21
 
 This page lists every service Sigil contacts, what each one receives, and how to turn it off.
 Sigil's own receiving end is a Cloudflare Worker in this repository, so the code that handles each
@@ -54,8 +54,10 @@ id, and never puts an install id into a crash report or a diagnostics bundle.
 ## Sigil telemetry
 
 Off until you turn them on in Settings > Privacy. Since 0.1.46 there is no separate first-start dialog for these: the setup asks one question (Help build Sigil, below) and leaves these switches off. There is one switch per kind:
-usage events, crash reports and unknown-mod lookup. Diagnostics are never automatic: they are sent
-only when you press Send. After Sigil crashes, the next start asks about that one crash report even
+usage events, crash reports and unknown-mod lookup, each with one line saying what it sends.
+Settings > Privacy > What Sigil sends opens a dialog in the app with every field of every kind
+below (`rust/crates/desktop/src/screens/settings/sends.rs`). Diagnostics are never automatic: they
+are sent only when you press Send. After Sigil crashes, the next start asks about that one crash report even
 when crash reports are off (see [Crash reports](#crash-reports)).
 
 The receiving end is the Cloudflare Worker `sigil-telemetry` in `services/telemetry/`, deployed by
@@ -111,8 +113,8 @@ it was a shutdown, not a crash, and nothing is offered.
 
 - Crash reports on: the report is sent at start and a toast says so.
 - Crash reports off, or never answered: a dialog says what happened, shows exactly what would be
-  sent (Show what is sent), and offers Send report, Don't send and "Always send crash reports" (the
-  same switch as in Settings > Privacy). Pressing Send report is your consent for that one report;
+  sent (Show what is sent), and offers Send report, Don't send and "Always send (Settings >
+  Privacy)" (the same switch as in Settings > Privacy). Pressing Send report is your consent for that one report;
   nothing goes without the press. Don't send deletes the local file, and the same crash is not
   asked about again for a day.
 - Limits on your PC: the same crash is sent at most once a day, and at most 3 reports an hour and
@@ -162,7 +164,9 @@ than 30 days and crashes older than 90.
 
 Decision: `docs/decisions/0017-opt-in-product-data.md`. Off by default. The first-run setup asks
 once with two equal buttons, Share and Not now; players who finished setup before this existed are
-asked once in a dialog. Settings > Privacy > Help build Sigil has the switch (on or off at any
+asked once in a dialog. Both show one line of what is sent (mod ids, Browse use, top heroes,
+performance, app use), one of what is not, and a What Sigil sends link to the dialog that lists
+every record and field below, before the answer. Settings > Privacy > Help build Sigil has the switch (on or off at any
 time), What Sigil shared and Delete my data. Saying no changes nothing else in the app.
 
 Code: the app side is `rust/crates/deadlock-core/src/product_data.rs` (schema, scrubbers, consent

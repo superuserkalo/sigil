@@ -50,7 +50,7 @@ on startup a popup to ask the user if they want to send that crash report").
 - With crash reports on, the report is sent at start and a toast says so. With crash reports off,
   or the first-start question never answered, a dialog shows exactly what would be sent and asks.
   Pressing Send report is one-off consent for that report only, the same rule as Send diagnostics;
-  "Always send crash reports" in the dialog is the Settings > Privacy switch. Nothing is sent
+  "Always send (Settings > Privacy)" in the dialog is the Settings > Privacy switch. Nothing is sent
   without a press or the switch.
 - Limits on the device: the same crash at most once a day, at most 3 reports an hour and 10 a day.
   A crash the player declined is not asked about again for a day.

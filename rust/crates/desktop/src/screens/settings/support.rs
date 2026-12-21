@@ -157,9 +157,9 @@ pub fn report_rows(s: &State, u: &Ui) -> Vec<El> {
             detail(
                 u,
                 &if picked == 0 {
-                    tr("Sends your description and scrubbed logs straight to Sigil. No GitHub account needed; you can attach screenshots too.").to_string()
+                    tr("Sends your description and scrubbed logs.").to_string()
                 } else {
-                    fill(tr("Sends your description, scrubbed logs and the {} crashes you ticked above. No GitHub account needed."), &[&picked.to_string()])
+                    fill(tr("Sends your description, scrubbed logs and {} crashes."), &[&picked.to_string()])
                 },
             ),
             u.icon_action(&icons::MESSAGE_SQUARE, tr("Send report"), ActionKind::Primary)

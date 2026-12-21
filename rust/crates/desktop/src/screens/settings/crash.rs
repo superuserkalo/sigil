@@ -254,7 +254,7 @@ pub fn what_happened(last: &crash::LastRun) -> String {
     match last.kind.as_str() {
         crash::KIND_PANIC => fill(tr("It stopped on an error: {}"), &[&last.headline]),
         crash::KIND_NATIVE => fill(tr("Windows ended it with an exception: {}"), &[native_code(&last.headline)]),
-        _ => tr("It ended without a clean exit and left no error message: a native crash, a graphics driver crash or a forced quit.").to_string(),
+        _ => tr("Sigil closed without an error message.").to_string(),
     }
 }
 
@@ -292,7 +292,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         .child(text(tr("Sigil closed unexpectedly last time")).font(H1).color(u.ink))
         .child(text(what_happened(last)).font(BODY).color(u.prose).wrap().selectable(true))
         .child(
-            text(tr("A crash report helps fix it. It holds the error, where it happened and the last lines of Sigil's log, with your user name, paths, keys and emails taken out. Nothing else goes, and only if you press Send report."))
+            text(tr("Send the error, where it happened and the last log lines? User names, keys and emails are taken out."))
                 .font(SMALL)
                 .color(u.muted)
                 .wrap(),
@@ -338,13 +338,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                     .shrink()
                     .min_w(0.0)
                     .gap(2.0)
-                    .child(text(tr("Always send crash reports")).font(BODY_MED).color(u.ink))
-                    .child(
-                        text(tr("Later crash reports go without this question. The switch is in Settings, Privacy."))
-                            .font(SMALL)
-                            .color(u.muted)
-                            .wrap(),
-                    ),
+                    .child(text(tr("Always send (Settings > Privacy)")).font(BODY_MED).color(u.ink).truncate()),
             )
             .child(
                 u.toggle(c.always)
@@ -359,7 +353,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     );
     if offline {
         body = body.child(
-            text(tr("Offline mode is on, so Send report is off. Turn it off in Settings to send."))
+            text(tr("Offline mode is on."))
                 .font(SMALL)
                 .color(u.amber)
                 .wrap(),
@@ -601,7 +595,7 @@ mod tests {
     #[test]
     fn each_kind_has_its_one_line() {
         assert!(what_happened(&last(crash::KIND_NATIVE)).ends_with("0xC0000005 (access violation)"));
-        assert!(what_happened(&last(crash::KIND_UNCLEAN)).contains("without a clean exit"));
+        assert_eq!(what_happened(&last(crash::KIND_UNCLEAN)), "Sigil closed without an error message.");
         let mut panic = last(crash::KIND_PANIC);
         panic.headline = "index out of bounds".to_string();
         assert_eq!(what_happened(&panic), "It stopped on an error: index out of bounds");

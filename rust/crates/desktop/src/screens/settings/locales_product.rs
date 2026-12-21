@@ -67,6 +67,13 @@ pub const DE: &[(&str, &str)] = &[
         "The last {} records sent from this computer, newest first. Sigil keeps this list only here.",
         "Die letzten {} Einträge, die von diesem Computer gesendet wurden, neueste zuerst. Sigil speichert diese Liste nur hier.",
     ),
+    // Run D (app feel): the one line consent.
+    ("Deletes this PC's records on Sigil's server", "Löscht die Einträge dieses PCs auf Sigils Server"),
+    ("Mod ids, Browse use, top heroes, performance, app use", "Mod-IDs, Entdecken-Nutzung, Top-Helden, Leistung, App-Nutzung"),
+    ("Not sent: Steam id, names, files, paths, keys. IP not stored.", "Nicht gesendet: Steam-ID, Namen, Dateien, Pfade, Schlüssel. IP wird nicht gespeichert."),
+    ("Kept until you delete it.", "Aufbewahrt, bis du es löschst."),
+    ("Share how you use Sigil?", "Teilen, wie du Sigil nutzt?"),
+    ("The last {} records sent, newest first.", "Die letzten {} gesendeten Einträge, neueste zuerst."),
 ];
 
 #[cfg(test)]

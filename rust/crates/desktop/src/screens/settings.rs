@@ -39,6 +39,7 @@ pub mod sources;
 pub mod support;
 pub mod tabs;
 pub mod product;
+pub mod sends;
 mod locales_product;
 pub mod telemetry;
 pub mod templates;
@@ -2282,13 +2283,6 @@ fn privacy(s: &State, u: &Ui) -> El {
     col()
         .w_full()
         .gap(LIST_GAP)
-        .child(
-            text(tr("Sigil goes online only for the features below. Usage events, crash reports and lookups go to Sigil's own server only when you turn them on."))
-                .font(SMALL)
-                .color(u.muted)
-                .wrap()
-                .max_w(560.0),
-        )
         .child(telemetry::privacy_section(s, u))
         .child(product::privacy_section(s, u))
         .child(tabs::match_sharing(s, u))
@@ -2300,7 +2294,7 @@ fn privacy(s: &State, u: &Ui) -> El {
                     u,
                     "settings-allow-stats",
                     "Player stats",
-                    "Looks up public match data for the account you enter on Stats.",
+                    "Looks up accounts on deadlock-api.com",
                     s.prefs.allow_stats,
                     |st| prefs::edit(st, |p| p.allow_stats = !p.allow_stats),
                 ),
@@ -2308,7 +2302,7 @@ fn privacy(s: &State, u: &Ui) -> El {
                     u,
                     "settings-allow-share",
                     "Crosshair share codes",
-                    "Sends your crosshair values to make a code, when you press Copy code.",
+                    "Sends the crosshair values to deadlock-api",
                     s.prefs.allow_share_codes,
                     |st| prefs::edit(st, |p| p.allow_share_codes = !p.allow_share_codes),
                 ),
@@ -2316,7 +2310,7 @@ fn privacy(s: &State, u: &Ui) -> El {
                     u,
                     "settings-privacy-updates",
                     "Update check",
-                    "Asks GitHub for the newest Sigil release when Sigil starts.",
+                    "Asks GitHub at start",
                     s.prefs.check_updates,
                     |st| prefs::edit(st, |p| p.check_updates = !p.check_updates),
                 ),
@@ -3167,7 +3161,7 @@ fn confirm_dialog(s: &State, u: &Ui, ask: &Confirm) -> El {
         ),
         Confirm::ForgetSharing => (
             "Forget shared matches",
-            tr("Deletes the log of what Sigil sent and the list of matches already sent. deadlock-api keeps what it received.").into(),
+            tr("Deletes the local log. deadlock-api keeps what it received.").into(),
             "Forget",
             true,
         ),

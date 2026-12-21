@@ -559,7 +559,7 @@ fn live_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-live-lookup",
                 "Look up players in the live match",
-                "Sends the account ids the versus screen shows to deadlock-api once per match, for ranks and match counts. Needs Player stats.",
+                "Sends account ids to deadlock-api",
                 o.live_lookup,
                 |st| options::edit(st, |o| o.live_lookup = !o.live_lookup),
             ),

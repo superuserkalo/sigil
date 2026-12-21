@@ -63,6 +63,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Reading the map's page for its name.", "Die Seite der Karte wird nach ihrem Namen durchsucht."),
     ("{} is no longer set as the start map.", "{} ist nicht mehr als Startkarte gesetzt."),
     ("Use Launch map on the Maps page to start a map again.", "Starte eine Karte erneut mit Karte starten auf der Kartenseite."),
+    ("Status bar is hidden", "Die Statusleiste ist ausgeblendet"),
 ];
 
 /// Literals in the routed files that are not UI text: scene fixtures (map and author names).

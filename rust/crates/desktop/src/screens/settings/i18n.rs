@@ -298,6 +298,7 @@ mod tests {
             include_str!("../locker/cursors.rs"),
             include_str!("../installed/repair.rs"),
             include_str!("telemetry.rs"),
+            include_str!("sends.rs"),
             // Parity wave 4, UI B.
             include_str!("../w4b_scenes.rs"),
             include_str!("../../shell_w4.rs"),

@@ -17,13 +17,13 @@ use std::time::{Duration, Instant};
 
 use deadlock_core::product_data::{self as pd, Code, ModAction, ModId, Record};
 use deadlock_core::telemetry::{self, Consent};
-use rune::{El, Key, KeyEvent, Tx, col, row, spacer, text};
+use rune::{El, Key, KeyEvent, col, row, spacer, text};
 
 use super::i18n::{fill, tr};
 use super::{button, detail, section, setting_row, toggle_row};
 use crate::app::State;
 use crate::jobs::Job;
-use crate::ui::{ActionKind, BODY, H1, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, BODY, BODY_MED, H1, MONO, SMALL, Ui};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// How often waiting records move to the disk queue.
@@ -571,77 +571,37 @@ fn open_log(st: &mut State) {
 // --- UI ------------------------------------------------------------------------------------
 
 pub const TITLE: &str = "Help build Sigil";
-const INTRO: &str = "Share how you use Sigil so it can suggest mods, warn about mods that break after a patch and show what frame rates to expect. Nothing is sent unless you choose Share, and you can turn it off any time in Settings, Privacy.";
-const SENT: [&str; 6] = [
-    "Mods from GameBanana: the mod id when you install, remove, turn on or off, update, open, save or hide one, and which ones you use together.",
-    "Mod health: failed installs, overlaps, conflicts and repairs, by mod id and game build.",
-    "Browse: filters, sort, your search text (short, lower case, never emails, paths, links or long numbers) and which suggestions you open.",
-    "Play: your ten most played heroes in rough hours, and your rank tier.",
-    "Performance: configs you apply, benchmark frame rates, your GPU and CPU model, RAM rounded and screen size.",
-    "App use: pages you open, theme, language, launches, how long Sigil stays open, and the Sigil, system and game version.",
-];
-/// [`NEVER`] for a build without the agent, which has no agent to name.
-const NEVER_NO_AGENT: &str = "Never sent: your Steam id or name, friends, matches, chat, file names or paths, local mods, mod files, keys or your IP address. Sent with a random id the server keeps only as a hash, and kept until you delete it with Delete my data in Settings. After two years with nothing new it is cut loose from your id.";
-const NEVER: &str = "Never sent: your Steam id or name, friends, matches, chat, file names or paths, local mods, mod files, keys, your IP address, or anything from the AI agent. Sent with a random id the server keeps only as a hash, and kept until you delete it with Delete my data in Settings. After two years with nothing new it is cut loose from your id.";
+/// The question the setup and the dialog ask.
+pub const QUESTION: &str = "Share how you use Sigil?";
+/// What is sent, in one line; every field is in "What Sigil sends" (`sends.rs`).
+pub const SUMMARY: &str = "Mod ids, Browse use, top heroes, performance, app use";
+const NOT_SENT: &str = "Not sent: Steam id, names, files, paths, keys. IP not stored.";
+const KEPT: &str = "Kept until you delete it.";
 
-/// The window height, noted by the view each frame (a store, no work), so the list in
-/// [`consent_body`] scrolls instead of pushing the buttons off a short window.
+/// The window height, noted by the view each frame (a store, no work), so a long dialog
+/// scrolls instead of pushing its buttons off a short window.
 static WINDOW_H: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
 
 pub fn note_window(height: f32) {
     WINDOW_H.store(height.to_bits(), Ordering::Relaxed);
 }
 
-/// Height left for the list of what is sent: the window minus the card's other parts (title,
-/// intro, the never-sent note, the link, the buttons and the setup's step line).
-/// `reserve` is what the caller adds around the body on top of that.
-fn list_max_h(reserve: f32) -> f32 {
-    let window = f32::from_bits(WINDOW_H.load(Ordering::Relaxed));
-    let window = if window > 0.0 { window } else { 800.0 };
-    (window - 500.0 - reserve).clamp(120.0, 600.0)
+/// The window height last noted, as `f32` bits (0 before the first frame).
+pub fn window_h_bits() -> u32 {
+    WINDOW_H.load(Ordering::Relaxed)
 }
 
-/// What is sent and what never is, for the dialog.
+/// What is sent and what is not, before the answer: the question, one line of what goes, one
+/// of what does not, and the link to every field.
 pub fn consent_body(u: &Ui) -> El {
-    consent_body_reserving(u, 0.0)
-}
-
-/// [`consent_body`] inside a card that shows `reserve` points more above it (the setup's
-/// privacy step).
-pub fn consent_body_reserving(u: &Ui, reserve: f32) -> El {
-    let item = |line: &str| {
-        row()
-            .w_full()
-            .gap(8.0)
-            .child(text("·").font(BODY).color(u.faint))
-            .child(text(tr(line).to_string()).font(BODY).color(u.prose).wrap().grow(1.0).min_w(0.0))
-    };
-    let mut list = col().w_full().gap(6.0);
-    for line in SENT {
-        list = list.child(item(line));
-    }
     col()
         .w_full()
-        .gap(12.0)
-        .child(text(tr(INTRO).to_string()).font(BODY).color(u.muted).wrap().w_full())
-        .child(u.scroll_area(
-            col()
-                .key("product-sent-list")
-                .w_full()
-                .max_h(list_max_h(reserve))
-                .scroll(rune::ScrollSpec { stick_bottom: false })
-                .child(list),
-        ))
-        .child(text(tr(if crate::prefs::AGENT { NEVER } else { NEVER_NO_AGENT }).to_string()).font(SMALL).color(u.faint).wrap().w_full())
-        .child(
-            row().child(
-                u.action(tr("What Sigil sends"), ActionKind::Ghost)
-                    .key("product-doc")
-                    .role("link")
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press_tx(|st: &mut State, tx: &mut Tx| super::tabs::open_url(st, tx, super::telemetry::PRIVACY_DOC)),
-            ),
-        )
+        .gap(6.0)
+        .child(text(tr(QUESTION).to_string()).font(BODY_MED).color(u.ink))
+        .child(text(tr(SUMMARY).to_string()).font(BODY).color(u.prose).truncate().help_when_truncated(tr(SUMMARY).to_string()))
+        .child(text(tr(NOT_SENT).to_string()).font(SMALL).color(u.muted).wrap().w_full())
+        .child(text(tr(KEPT).to_string()).font(SMALL).color(u.muted))
+        .child(row().pt(4.0).child(super::sends::link(u, "product-doc")))
 }
 
 /// "Not now" and "Share", equal in size and weight, each answering for good.
@@ -697,7 +657,7 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-product",
                 "Share product data",
-                "Mods, Browse, play, performance and app use, to Sigil's own server, kept until you delete it. Off unless you turn it on.",
+                SUMMARY,
                 on,
                 |st| {
                     let share = !pd::allowed(&st.settings.telemetry.consent);
@@ -708,14 +668,14 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
                 u,
                 "settings-product-log",
                 "What Sigil shared",
-                detail(u, "The last records sent from this computer."),
+                detail(u, ""),
                 button(u, "settings-product-log-open", "Show", ActionKind::Secondary).on_press(open_log),
             ),
             setting_row(
                 u,
                 "settings-product-delete",
                 "Delete my data",
-                detail(u, "Deletes the records Sigil's server keeps from this computer, clears what waits to be sent and starts a new id. Totals already counted with no id stay."),
+                detail(u, "Deletes this PC's records on Sigil's server"),
                 super::disabled(
                     button(u, "settings-product-delete-run", if deleting { "Deleting" } else { "Delete" }, ActionKind::Secondary)
                         .on_press(delete),
@@ -726,8 +686,12 @@ pub fn privacy_section(s: &State, u: &Ui) -> El {
     )
 }
 
-/// "What Sigil shared": the local log, newest first.
+/// "What Sigil sends" (over the sheet, the setup and the questions), else "What Sigil shared":
+/// the local log, newest first. Both open from Settings > Privacy, so they share one layer.
 pub fn log_dialog(s: &State, u: &Ui) -> Option<El> {
+    if let Some(sends) = super::sends::dialog(s, u) {
+        return Some(sends);
+    }
     let lines = s.settings.telemetry.product.log.as_ref()?;
     let close = |st: &mut State| st.settings.telemetry.product.log = None;
     let body = if lines.is_empty() {
@@ -746,7 +710,7 @@ pub fn log_dialog(s: &State, u: &Ui) -> Option<El> {
             .modal(true, close)
             .child(text(tr("What Sigil shared")).font(H1).color(u.ink))
             .child(
-                text(fill(tr("The last {} records sent from this computer, newest first. Sigil keeps this list only here."), &[&pd::LOG_LIMIT.to_string()]))
+                text(fill(tr("The last {} records sent, newest first."), &[&pd::LOG_LIMIT.to_string()]))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),

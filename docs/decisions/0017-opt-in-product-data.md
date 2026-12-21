@@ -22,7 +22,9 @@ The limits below are what keeps this honest. They are part of the decision, not 
 - One consent, "Help build Sigil", separate from crash reports and from the blind usage events.
   Off by default. Asked on the privacy step of onboarding (first run, and once for players who
   installed before this existed), with "Share" and "Not now" as equal buttons and a plain list
-  of what is sent and what never is. A switch in Settings > Privacy turns it on or off at any
+  of what is sent and what never is. Since 2026-12-21 (owner's decision) that list is one line of
+  what is sent, one of what is not, and a "What Sigil sends" link to an in-app dialog with every
+  record and field, opened before the answer; what is sent, when, and the default are unchanged. A switch in Settings > Privacy turns it on or off at any
   time. Saying no changes nothing else in the app.
 - It goes to Sigil's own Worker (`sigil-telemetry`). Never a third party, never an ad network,
   never sold or shared as raw data.

@@ -694,7 +694,7 @@ pub fn match_sharing(s: &State, u: &Ui) -> El {
             u,
             "settings-share-matches",
             "Share match data with deadlock-api",
-            "Helps the community stats sites see more matches. Off by default.",
+            "Match ids and replay keys",
             on,
             |st| {
                 prefs::edit(st, |p| p.share_matches = !p.share_matches);
@@ -702,13 +702,6 @@ pub fn match_sharing(s: &State, u: &Ui) -> El {
                     st.settings.sharing.last_run = None;
                 }
             },
-        ),
-        stacked_row(
-            u,
-            "settings-share-what",
-            "What is sent",
-            "When the game shows you a match, Steam downloads its replay data and keeps a copy in its download cache. Sigil reads the web addresses of those copies and sends four numbers per match to api.deadlock-api.com: the match id, the replay server number, and the metadata or replay key. The submitter is recorded as Sigil. No Steam account, name, id, file or anything else leaves your computer, and Sigil never signs in to Steam.",
-            el(),
         ),
         disabled(
             setting_row(

@@ -3400,6 +3400,7 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("product-onboarding", screens::settings::product::scene_onboarding),
         ("product-question", screens::settings::product::scene_question),
         ("product-privacy", screens::settings::product::scene_privacy),
+        ("privacy-sends", screens::settings::sends::scene),
         ("w4b-feature-tip", screens::w4b_scenes::feature_tip),
         ("w4b-tour", screens::w4b_scenes::tour),
         ("w4b-easter-eggs", screens::w4b_scenes::easter_eggs),
