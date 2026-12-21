@@ -199,18 +199,11 @@ pub(crate) fn details_sidebar(s: &State, u: &Ui, d: &Details) -> El {
 
 /// One 28 point ghost icon button of the details header.
 fn head_button(u: &Ui, key: &'static str, glyph: &'static Icon, label: &str) -> El {
-    el().key(key)
-        .size(28.0, 28.0)
-        .center()
-        .radius(crate::ui::r(8.0))
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("button")
-        .label(label.to_string())
-        .help(label.to_string())
+    // A dialog header's icon button: bare, 28 square (`Ui::icon_button`).
+    u.icon_button(glyph, label)
+        .key(key)
+        .size(crate::ui::CONTROL_M, crate::ui::CONTROL_M)
         .cursor(rune::Cursor::Pointer)
-        .child(icon(glyph, 16.0).color(u.muted).a11y_hidden())
 }
 
 /// The 48 point header: the title alone, then five actions in one style, then Close. Dates and
@@ -278,14 +271,7 @@ pub(crate) fn section_head(u: &Ui, glyph: Option<&'static Icon>, label: &str, co
 }
 
 pub(crate) fn tag(u: &Ui, label: &str) -> El {
-    row()
-        .h(22.0)
-        .px(8.0)
-        .center()
-        .radius(crate::ui::r(6.0))
-        .fill(Color::WHITE.alpha(0.06))
-        .border(1.0, u.hair_strong)
-        .child(text(label.to_string()).font(SMALL).color(u.prose))
+    u.tag(label)
 }
 
 pub(crate) fn avatar(s: &State, u: &Ui, member: Option<&ModMember>, name: &str, size: f32) -> El {
@@ -295,8 +281,10 @@ pub(crate) fn avatar(s: &State, u: &Ui, member: Option<&ModMember>, name: &str, 
         .and_then(|url| s.thumbnails.get(&url))
     {
         return base
+            .key("avatar-picture")
             .pixels_fit(pixels, SurfaceFit::Fill)
             .border(1.0, u.hair_strong)
+            .transition(crate::motion::image_in())
             .a11y_hidden();
     }
     let initial = name
@@ -380,13 +368,12 @@ fn install_block(s: &State, u: &Ui, d: &Details, profile: &ModProfile) -> El {
 
     // Who and what: the hero portrait when GameBanana has one, the category, the 18+ tag.
     let mut identity = row().key("details-identity").w_full().h(24.0).gap(8.0).center_y();
-    if let Some(pixels) = profile.category_icon.as_ref().and_then(|url| s.thumbnails.get(url)) {
+    if let Some(url) = profile.category_icon.as_ref() {
         identity = identity.child(
-            el().size(24.0, 24.0)
-                .radius(crate::ui::r(4.0))
-                .clip_rounded(crate::ui::r(4.0))
-                .pixels_fit(pixels, SurfaceFit::Fill)
-                .label(profile.category.clone()),
+            u.picture("details-hero-icon", s.thumbnails.get(url), SurfaceFit::Fill)
+                .size(24.0, 24.0)
+                .radius(crate::ui::r_block())
+                .clip_rounded(crate::ui::r_block()),
         );
     }
     if !profile.category.is_empty() {
@@ -451,12 +438,18 @@ fn install_block(s: &State, u: &Ui, d: &Details, profile: &ModProfile) -> El {
         // A sample in a format Sigil cannot play: the button opens the mod page instead.
         let unplayable = s.browse_view.audio.unsupported(id);
         let page = d.profile_url.clone();
-        c = c.child(
+        let label = super::tree::tr(if unplayable { super::audio::SAMPLE_PAGE } else if playing || loading { "Stop the sample" } else { "Play the sample" });
+        let button = if loading && !playing && !unplayable {
+            u.busy_action(label, ActionKind::Secondary)
+        } else {
             u.icon_action(
-                if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
-                super::tree::tr(if unplayable { super::audio::SAMPLE_PAGE } else if playing || loading { "Stop the sample" } else { "Play the sample" }),
+                if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else { &icons::PLAY },
+                label,
                 ActionKind::Secondary,
             )
+        };
+        c = c.child(
+            button
             .key("details-sample")
             .cursor(rune::Cursor::Pointer)
             .on_press_tx(move |st: &mut State, tx: &mut Tx| {
@@ -638,7 +631,7 @@ pub(crate) fn notices(u: &Ui, _d: &Details, profile: &ModProfile) -> Vec<El> {
         list.push(notice_box(
             u,
             "details-withheld",
-            tr("GameBanana staff withheld this mod. Its files may not download until the creator fixes it."),
+            tr("Withheld by GameBanana. Files may not download."),
             &lines,
         ));
     }
@@ -651,29 +644,17 @@ pub(crate) fn notices(u: &Ui, _d: &Details, profile: &ModProfile) -> Vec<El> {
         list.push(notice_box(
             u,
             "details-obsolete",
-            tr("The creator marked this mod outdated. A newer mod may replace it."),
+            tr("Marked outdated by its creator"),
             &lines,
         ));
     }
     list
 }
 
-/// A notice with a heading line and the words GameBanana gave for it.
+/// A notice (C13) with a heading and the words GameBanana gave for it, on one line.
 fn notice_box(u: &Ui, key: &str, heading: &str, lines: &[String]) -> El {
-    let mut c = col()
-        .key(key.to_string())
-        .w_full()
-        .px(12.0)
-        .py(8.0)
-        .gap(4.0)
-        .radius(crate::ui::r(8.0))
-        .fill(Color::WHITE.alpha(0.025))
-        .border(1.0, u.hair_strong)
-        .child(text(heading.to_string()).font(BODY_MED).color(u.ink).wrap().w_full());
-    for line in lines {
-        c = c.child(text(line.clone()).font(BODY).color(u.muted).wrap().w_full());
-    }
-    c
+    let line = lines.join(" · ");
+    u.notice(crate::ui::Tone::Warn, heading, Some(&line), None).key(key.to_string())
 }
 
 /// Installed, update and outdated state as tags, with the action each one needs.
@@ -935,19 +916,19 @@ pub(crate) fn details_error(u: &Ui, error: &str) -> El {    col()
 }
 
 pub(crate) fn info_skeleton(u: &Ui) -> El {
-    let block = |w: f32| skeleton(u, w, 10.0);
+    let block = |w: f32| u.skeleton(w, 10.0);
     col()
         .w_full()
         .gap(20.0)
-        .child(row().gap(8.0).child(skeleton(u, 22.0, 22.0)).child(skeleton(u, 56.0, 22.0)))
+        .child(row().gap(8.0).child(u.skeleton(22.0, 22.0)).child(u.skeleton(56.0, 22.0)))
         .child(
             col()
                 .w_full()
                 .gap(8.0)
                 .child(block(48.0))
-                .child(el().w_full().h(66.0).radius(crate::ui::r(8.0)).fill(u.hover)),
+                .child(u.skeleton(0.0, 66.0).w_full()),
         )
-        .child(el().w_full().h(70.0).radius(crate::ui::r(12.0)).fill(u.hover))
+        .child(u.skeleton(0.0, 70.0).w_full())
         .child(
             col()
                 .w_full()

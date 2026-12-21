@@ -293,7 +293,7 @@ fn card(s: &State, u: &Ui, d: &Descriptor, url: &str, index: usize, l: &Listing)
     }
     let id = l.id.clone();
     let _ = url;
-    col()
+    crate::motion::sinks_card(col())
         .key(format!("browse-source-card-{index}"))
         .min_w(0.0)
         .radius(crate::ui::r(12.0))
@@ -355,7 +355,8 @@ pub fn details_dialog(s: &State, u: &Ui) -> Option<El> {
             let mut strip = row().w_full().gap(6.0);
             for (index, image) in images.iter().enumerate().take(8) {
                 strip = strip.child(
-                    el().key(format!("browse-source-image-{index}"))
+                    crate::motion::sinks(el())
+                        .key(format!("browse-source-image-{index}"))
                         .w(64.0)
                         .h(40.0)
                         .clip_rounded(crate::ui::r(6.0))

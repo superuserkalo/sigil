@@ -6,7 +6,7 @@
 //! Preferences > Allow script mods is on. Every player install path (Browse's one-press installs
 //! and packs, the install dialog and its several-files picker, updates and drag-in) hands that
 //! refusal here instead of showing it as a failure: the dialog says in plain words what the mod
-//! changes and what can break, then Install anyway (this once), Always install these (turns the
+//! changes and what can break, then Install once, Always install these (turns the
 //! setting on) or Cancel. Deadlock Mod Manager and Grimoire install these mods without asking;
 //! Sigil asks once so the player knows why another skin's animations may look wrong. Installs
 //! still land switched off, and agent tools keep refusing (their staging check is strict).
@@ -79,18 +79,14 @@ pub fn sentences(ask: &InstallAsk) -> Vec<String> {
     let mut out = Vec::new();
     if ask.skeleton {
         out.push(match ask.heroes.as_slice() {
-            [] => tr("This mod replaces a hero's skeleton. Other mods' animations for this hero may break while it is on.").to_string(),
-            [hero] => fill(tr("This mod replaces {}'s skeleton. Other mods' animations for this hero may break while it is on."), &[hero]),
-            many => fill(
-                tr("This mod replaces the skeletons of {}. Other mods' animations for these heroes may break while it is on."),
-                &[&many.join(", ")],
-            ),
+            [] => tr("Replaces a hero's skeleton. Other animations for this hero may break.").to_string(),
+            [hero] => fill(tr("Replaces {}'s skeleton. Other animations for this hero may break."), &[hero]),
+            many => fill(tr("Replaces the skeletons of {}. Other animations for these heroes may break."), &[&many.join(", ")]),
         });
     }
     if ask.gameplay {
         out.push(
-            tr("This mod changes gameplay data (hero or item values). It can stop working or break matches after a game update until its author updates it.")
-                .to_string(),
+            tr("Changes gameplay data. Can break after a game update.").to_string(),
         );
     }
     out
@@ -128,7 +124,7 @@ fn cancel(st: &mut State) {
     match pending.retry {
         Retry::Quick(id) => crate::screens::browse::quick::declined(st, id),
         Retry::Dialog | Retry::Multi => {
-            st.install.log = Some(tr("Not installed. Nothing was written.").to_string());
+            st.install.log = Some(tr("Cancelled.").to_string());
             st.install.tone = crate::ui::Tone::Quiet;
             st.install.auto = false;
         }
@@ -163,13 +159,6 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     for line in sentences(&pending.ask) {
         body = body.child(text(line).font(BODY).color(u.muted).wrap().w_full());
     }
-    body = body.child(
-        text(tr("Install anyway installs it this once. Always install these turns on Settings > Preferences > Allow script mods, so mods like this install without asking. It lands switched off either way."))
-            .font(BODY)
-            .color(u.faint)
-            .wrap()
-            .w_full(),
-    );
     Some(
         u.dialog_shell()
             .key("install-ask-dialog")
@@ -209,7 +198,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                             .on_press(|st: &mut State| agree(st, true)),
                     )
                     .child(
-                        u.action(tr("Install anyway"), ActionKind::Primary)
+                        u.action(tr("Install once"), ActionKind::Primary)
                             .key("install-ask-once")
                             .cursor(rune::Cursor::Pointer)
                             .on_press(|st: &mut State| agree(st, false)),
@@ -231,10 +220,10 @@ mod tests {
         let skeleton = ask(&format!("{} x\nAsks: skeleton(Yamato)\nPaths: a", deadlock_core::install::ASKS_BEFORE_INSTALL));
         assert_eq!(
             sentences(&skeleton),
-            vec!["This mod replaces Yamato's skeleton. Other mods' animations for this hero may break while it is on.".to_string()]
+            vec!["Replaces Yamato's skeleton. Other animations for this hero may break.".to_string()]
         );
         let unnamed = ask(&format!("{} x\nAsks: skeleton()\nPaths: a", deadlock_core::install::ASKS_BEFORE_INSTALL));
-        assert!(sentences(&unnamed)[0].starts_with("This mod replaces a hero's skeleton."));
+        assert!(sentences(&unnamed)[0].starts_with("Replaces a hero's skeleton."));
         let gameplay = ask(&format!("{} x\nAsks: gameplay\nPaths: a", deadlock_core::install::ASKS_BEFORE_INSTALL));
         let text = sentences(&gameplay).join(" ");
         assert!(text.contains("gameplay data") && !text.contains("skeleton"));

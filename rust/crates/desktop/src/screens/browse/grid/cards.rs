@@ -69,7 +69,7 @@ pub(crate) fn nsfw_veil(u: &Ui, scope: &str, id: u64, compact: bool) -> El {
         .fill(Color::BLACK.alpha(0.30))
         .child(nsfw_tag(u))
         .child(
-            row()
+            crate::motion::sinks(row())
                 .key(format!("nsfw-show-{scope}-{id}"))
                 .h(30.0)
                 .px(14.0)
@@ -98,10 +98,10 @@ pub(crate) fn nsfw_tag(u: &Ui) -> El {
         .h(20.0)
         .px(6.0)
         .center()
-        .radius(crate::ui::r(4.0))
+        .radius(crate::ui::r_block())
         .fill(u.rose.alpha(0.16))
         .border(1.0, u.rose.alpha(0.45))
-        .child(text(super::super::tree::tr("NSFW")).font(MICRO_CAPS).color(u.rose))
+        .child(text(super::super::tree::tr("NSFW")).font(crate::ui::MICRO).color(u.rose))
 }
 
 pub(crate) fn veiled(s: &State, id: u64, nsfw: bool) -> bool {
@@ -220,7 +220,7 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
     // While this mod installs, or after it failed, its state sits on the image, so the text
     // below keeps the same fields in the same places on every card.
     if is_mod {
-        if !veil && let Some(chip) = super::super::quick::status_chip(s, u, id) {
+        if !veil && let Some(chip) = super::super::quick::image_status(s, u, id) {
             frame = frame.child(chip);
         }
         if let Some(bar) = super::super::quick::image_bar(s, u, id) {
@@ -232,12 +232,12 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
 
     let saved = is_favorite(s, &card.model, id);
     let favorite = Favorite::from_card(card);
-    let star = el()
+    let star = crate::motion::sinks(el())
         .key(format!("star-{id}"))
         .pin(None, Some(8.0), Some(8.0), None)
         .size(24.0, 24.0)
         .center()
-        .radius(crate::ui::r(4.0))
+        .radius(crate::ui::r_block())
         .fill(Color::BLACK.alpha(0.32))
         .hover(Color::BLACK.alpha(0.6))
         .press(u.press_fill())
@@ -276,10 +276,10 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
             el().key(format!("sample-{id}"))
                 .size(size, size)
                 .center()
-                .radius(crate::ui::r(4.0))
+                .radius(crate::ui::r_block())
                 .fill(Color::BLACK.alpha(0.55))
         };
-        button = button
+        button = crate::motion::sinks(button)
             .hover(u.hover)
             .press(u.press_fill())
             .focusable(true)
@@ -293,15 +293,17 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
                     st.browse_view.audio.toggle(id, url.clone());
                 }
             })
-            .child(
+            .child(if loading && !unplayable && !playing {
+                u.busy()
+            } else {
                 icon(
-                    if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
+                    if unplayable { &icons::EXTERNAL_LINK } else if playing { &icons::SQUARE_STOP } else { &icons::PLAY },
                     if big { 20.0 } else { 14.0 },
                 )
                     // The small one sits on the image: white ink in every theme.
                     .color(if big { u.ink } else { Color::WHITE })
-                    .a11y_hidden(),
-            );
+                    .a11y_hidden()
+            });
         button
     };
     // A sound without art gets one large play button in the image slot instead.
@@ -354,7 +356,7 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
     }
     let actions = row().key(format!("card-actions-{id}")).w_full().h(28.0).mt(8.0).center_y().child(install);
 
-    let mut card_el = col()
+    let card_el = col()
         .key(format!("browse-card-{id}"))
         .min_w(0.0)
         .padding(1.0)
@@ -378,13 +380,12 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
             st.browse_view.menu = None;
         })
         .fill(u.well)
-        .border(1.0, u.hair)
-        .hover(u.hover)
-        .press(u.press_fill())
+        .border(1.0, u.hair);
+    let mut card_el = u
+        .pressable_card(card_el)
         .focusable(true)
         .role("button")
         .label(format!("{} by {}", card.name, card.author))
-        .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| open_details(st, id))
         .child(frame)
         .child(
@@ -403,10 +404,6 @@ pub(crate) fn card_el(s: &State, u: &Ui, card: &BrowseCard) -> El {
         card_el = card_el.border(1.0, u.accent.alpha(0.35));
     }
     card_el
-}
-
-pub(crate) fn skeleton(u: &Ui, w: f32, h: f32) -> El {
-    el().h(h).w(w).radius(crate::ui::r(4.0)).fill(u.hover)
 }
 
 pub(crate) fn loading_grid(u: &Ui, cols: usize) -> El {
@@ -432,8 +429,8 @@ pub(crate) fn loading_grid(u: &Ui, cols: usize) -> El {
                         .pt(14.0)
                         .pb(16.0)
                         .gap(10.0)
-                        .child(skeleton(u, 140.0, 10.0))
-                        .child(skeleton(u, 80.0, 8.0))
+                        .child(u.skeleton_in_slot(140.0, 10.0))
+                        .child(u.skeleton_in_slot(80.0, 8.0))
                         .child(el().h(24.0)),
                 ),
         );

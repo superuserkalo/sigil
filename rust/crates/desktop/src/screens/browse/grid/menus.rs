@@ -244,7 +244,7 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
                 .child(spacer());
             if count > 0 {
                 head = head.child(
-                    row()
+                    crate::motion::sinks(row())
                         .key("menu-filters-clear")
                         .h(24.0)
                         .px(6.0)
@@ -951,7 +951,8 @@ pub(crate) fn context_menu(s: &State, u: &Ui) -> Option<El> {
             .border(1.0, u.hair_strong)
             .shadow(12.0, 32.0, crate::ui::soft(Color::BLACK.alpha(0.5)))
             .anchored(format!("browse-card-{id}"), Side::Bottom, Align::Start, 6.0)
-            .transition(crate::motion::pop(false))
+            // A right click menu: whole at once, where the pointer already is.
+            .transition(crate::motion::context_pop())
             .modal(true, |st: &mut State| st.browse_view.context = None)
             .on_key(|st: &mut State, ev: &KeyEvent, _| {
                 if ev.key == Key::Escape {
@@ -970,41 +971,18 @@ pub(crate) fn context_menu(s: &State, u: &Ui) -> Option<El> {
 pub(crate) fn audio_slider(s: &State, u: &Ui, key: &str) -> El {
     let width = 120.0;
     let frac = s.browse_view.audio.volume.clamp(0.0, 1.0);
-    let knob = 14.0;
-    let track_y = 10.0;
-    el().key(key.to_string())
-        .w(width)
-        .h(24.0)
-        .focusable(true)
-        .role("slider")
-        .label("Preview volume")
-        .cursor(rune::Cursor::Grab)
-        .child(
-            el().absolute(0.0, track_y)
-                .w(width)
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.over.alpha(0.10))
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute(0.0, track_y)
-                .w((width * frac).max(0.0))
-                .motion(crate::motion::fast())
-                .h(4.0)
-                .radius(crate::ui::r(2.0))
-                .fill(u.muted)
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute((width - knob) * frac, (24.0 - knob) / 2.0)
-                .size(knob, knob)
-                .motion(crate::motion::fast())
-                .radius(knob / 2.0)
-                .fill(Color::WHITE)
-                .shadow(1.0, 3.0, Color::BLACK.alpha(0.4))
-                .a11y_hidden(),
-        )
+    u.slider(key, "Preview volume", frac, width)
+        .on_key(move |st: &mut State, ev: &KeyEvent, _| {
+            let step = match ev.key {
+                Key::Right | Key::Up => 0.05,
+                Key::Left | Key::Down => -0.05,
+                _ => return false,
+            };
+            let volume = st.browse_view.audio.volume;
+            st.browse_view.audio.set_volume((volume + step).clamp(0.0, 1.0));
+            save_browse_state(st);
+            true
+        })
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {
             if d.phase == Phase::Up && d.cancelled() {
                 return;
@@ -1033,7 +1011,7 @@ pub(crate) fn categories_pending(s: &State, u: &Ui, section: BrowseSection) -> E
         .px(10.0)
         .gap(8.0)
         .center_y()
-        .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+        .child(u.busy())
         .child(text("Loading categories").font(SMALL).color(u.faint))
 }
 
@@ -1280,11 +1258,11 @@ pub(crate) fn list_row(s: &State, u: &Ui, card: &BrowseCard) -> El {
 
     let saved = is_favorite(s, &card.model, id);
     let favorite = Favorite::from_card(card);
-    let star = el()
+    let star = crate::motion::sinks(el())
         .key(format!("list-star-{id}"))
         .size(28.0, 28.0)
         .center()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -1384,7 +1362,8 @@ pub(crate) fn list_row(s: &State, u: &Ui, card: &BrowseCard) -> El {
     }
     if let Some(url) = card.audio_url.clone() {
         line = line.child(
-            el().key(format!("list-sample-{id}"))
+            crate::motion::sinks(el())
+                .key(format!("list-sample-{id}"))
                 .size(28.0, 28.0)
                 .center()
                 .radius(crate::ui::r(8.0))
@@ -1396,14 +1375,13 @@ pub(crate) fn list_row(s: &State, u: &Ui, card: &BrowseCard) -> El {
                 .label(if playing || loading { "Stop the sample" } else { "Play the sample" })
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| st.browse_view.audio.toggle(id, url.clone()))
-                .child(
-                    icon(
-                        if playing { &icons::SQUARE_STOP } else if loading { &icons::LOADER } else { &icons::PLAY },
-                        14.0,
-                    )
-                    .color(if playing || loading { u.accent } else { u.muted })
-                        .a11y_hidden(),
-                ),
+                .child(if loading && !playing {
+                    u.busy()
+                } else {
+                    icon(if playing { &icons::SQUARE_STOP } else { &icons::PLAY }, 14.0)
+                        .color(if playing { u.accent } else { u.muted })
+                        .a11y_hidden()
+                }),
         );
     }
     line.child(star).child(row().w(104.0).h(28.0).child(install))
@@ -1420,7 +1398,7 @@ pub(crate) fn tail_row(s: &State, u: &Ui) -> El {
         .center();
     if s.browse.loading {
         return base
-            .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+            .child(u.busy())
             .child(text(super::super::tree::tr("Loading more mods")).font(SMALL).color(u.faint));
     }
     if s.browse.error.is_some() && !s.browse_view.refreshing {
@@ -1442,17 +1420,7 @@ pub(crate) fn tail_row(s: &State, u: &Ui) -> El {
                 .on_press(load_more_pressed),
         );
     }
-    if !more_to_load(s) {
-        let f = &s.browse_view.filters;
-        let end = if f.favorites || f.for_you || f.rising || f.owned == Owned::Installed {
-            ""
-        } else if f.active() > 0 || !s.browse_view.applied_search.is_empty() {
-            "That is every match."
-        } else {
-            "That is the whole catalog."
-        };
-        return base.child(text(super::super::tree::tr(end)).font(SMALL).color(u.faint));
-    }
+    // The end of the catalog needs no line: the grid stops.
     base
 }
 

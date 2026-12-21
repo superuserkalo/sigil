@@ -249,10 +249,29 @@ impl Ui {
         if reduced { mark.opacity(0.6) } else { mark }
     }
 
+    /// `icon_action` while its job runs: the busy mark in the icon's place, so the button keeps
+    /// its box and its label. Mount only while the job runs.
+    pub fn busy_action(&self, label: &str, kind: super::ActionKind) -> El {
+        let ink = self.action_ink(kind);
+        self.button_shell(kind)
+            .pl(10.0)
+            .pr(12.0)
+            .gap(8.0)
+            .label(label)
+            .child(self.busy())
+            .child(text(label.to_string()).font(BODY_MED).color(ink).a11y_hidden())
+    }
+
     /// A placeholder for content still loading: a still slot, block corners. A card's skeleton
     /// uses the real card's outer box and heights, so arrival moves nothing.
     pub fn skeleton(&self, w: f32, h: f32) -> El {
         el().size(w, h).fill(self.slot).radius(r_block()).a11y_hidden()
+    }
+
+    /// `skeleton` inside a slot surface (a Browse card, the billboard), where a slot would not
+    /// show: the hover wash instead, still, block corners.
+    pub fn skeleton_in_slot(&self, w: f32, h: f32) -> El {
+        el().size(w, h).fill(self.hover).radius(r_block()).a11y_hidden()
     }
 
     /// A picture that may arrive late: a slot box until its pixels are ready, then the picture

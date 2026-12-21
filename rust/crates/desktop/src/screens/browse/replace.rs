@@ -154,7 +154,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     }
     let go = p.clone();
     let dont_ask = p.dont_ask;
-    let title = tr("Replace an installed file?");
+    let title = tr("Replace which file?");
     Some(
         u.dialog_shell()
             .key("browse-replace-dialog")
@@ -173,12 +173,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 }
             })
             .child(text(title).font(H1).color(u.ink))
-            .child(
-                text(fill(tr("{} goes into the slot of the file you pick. The old file is backed up first, and on or off stays as it is."), &[&p.file_name]))
-                    .font(BODY)
-                    .color(u.muted)
-                    .wrap(),
-            )
+            .child(text(p.file_name.clone()).font(BODY).color(u.muted).truncate())
             .child(list)
             .child(
                 row()

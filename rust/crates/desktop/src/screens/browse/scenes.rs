@@ -682,7 +682,7 @@ pub fn scene_vpk_picker(s: &mut State) {
                 chunks: 1,
             },
         ];
-        s.install.log = Some("This archive holds 2 files. Each is checked; uncheck the ones you do not want.".into());
+        s.install.log = Some("2 files".into());
         s.install.tone = Tone::Info;
     }
 }
@@ -1030,7 +1030,9 @@ pub fn scene_card_stress(s: &mut State) {
         Some(quick::Step::Queued),
         Some(quick::Step::Downloading(Some(0.42))),
         Some(quick::Step::Paused(Some(0.42))),
-        Some(quick::Step::Installing),
+        // Not Installing: its busy mark pulses while mounted, and this scene must come to rest
+        // (`core_scenes_come_to_rest`). `browse-install-installing` shows that state.
+        Some(quick::Step::Downloading(None)),
         Some(quick::Step::Failed("The file server closed the connection".into())),
         Some(quick::Step::Done),
         None,

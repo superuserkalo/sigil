@@ -260,13 +260,7 @@ pub fn section(s: &State, u: &Ui) -> El {
 
 /// A 24 point ghost button in the section header, always drawn so the header never shifts.
 fn head_button(u: &Ui, key: &str, label: &str, enabled: bool) -> El {
-    u.action(label, ActionKind::Ghost)
-        .key(key.to_string())
-        .h(24.0)
-        .px(8.0)
-        .disabled(!enabled)
-        .opacity(if enabled { 1.0 } else { 0.4 })
-        .cursor(if enabled { rune::Cursor::Pointer } else { rune::Cursor::Default })
+    u.off(u.action(label, ActionKind::Ghost).key(key.to_string()).h(24.0).px(8.0).cursor(rune::Cursor::Pointer), !enabled)
 }
 
 /// `Downloads  4  16.0 MB of 25.5 MB` with Pause all, Cancel all and Clear finished. The title
@@ -393,15 +387,35 @@ fn drag_row(st: &mut State, id: &str, from: usize, d: &mut rune::Drag) {
 
 // --- speed ----------------------------------------------------------------------------------------
 
-/// Seconds left as words: "40 s left", "3 min left", "1 h 5 min left".
+/// Seconds left as a measure: "40 s", "3 min", "1 h 5 min".
 pub fn eta_label(secs: u64) -> String {
     if secs < 60 {
-        fill(tr("{} s left"), &[&secs.max(1).to_string()])
+        format!("{} s", secs.max(1))
     } else if secs < 3600 {
-        fill(tr("{} min left"), &[&secs.div_ceil(60).to_string()])
+        format!("{} min", secs.div_ceil(60))
     } else {
         let minutes = secs.div_ceil(60);
-        fill(tr("{} h {} min left"), &[&(minutes / 60).to_string(), &(minutes % 60).to_string()])
+        format!("{} h {} min", minutes / 60, minutes % 60)
+    }
+}
+
+/// "4.2 of 10.5 MB" when both sizes share a unit, else "900 KB of 1.2 MB".
+fn of_size(done: u64, total: u64) -> String {
+    let (a, b) = (queue::size(done), queue::size(total));
+    match (a.rsplit_once(' '), b.rsplit_once(' ')) {
+        (Some((n, unit)), Some((_, other))) if unit == other => fill(tr("{} of {}"), &[n, &b]),
+        _ => fill(tr("{} of {}"), &[&a, &b]),
+    }
+}
+
+/// A row's facts, measures only: sizes, the place in line, the error.
+fn row_detail(item: &Item) -> String {
+    match item.state {
+        ItemState::Running if item.bytes_total > 0 => of_size(item.bytes_done, item.bytes_total),
+        ItemState::Running | ItemState::Done => queue::size(item.bytes_done),
+        ItemState::Paused => fill(tr("Paused · {}"), &[&queue::size(item.bytes_done)]),
+        ItemState::Queued => tr("Queued").to_string(),
+        _ => item.detail(),
     }
 }
 
@@ -469,7 +483,6 @@ pub fn offer_resume(st: &mut State, left: Vec<Item>) {
     crate::notify::push(
         st,
         crate::notify::Notice::info(title)
-            .detail(tr("Sigil closed while they were downloading. Resume continues from the bytes already on disk."))
             .action(tr("Resume"), move |st: &mut State| resume_after_restart(st, left)),
     );
 }
@@ -513,7 +526,7 @@ pub fn poll(st: &mut State) -> bool {
         crate::notify::push(
             st,
             crate::notify::Notice::warning(title)
-                .detail(tr("This is most likely GameBanana's servers under heavy load or your internet provider. The download keeps going."))
+                .detail(tr("Slow download (under 150 KB/s)"))
                 .action(tr("Show downloads"), |st: &mut State| st.launch.downloads.panel = true),
         );
     }
@@ -563,15 +576,11 @@ pub fn switched_from<'a>(
 
 /// The running line: bytes, speed and time left when they are known.
 fn running_detail(item: &Item, speed: Option<u64>, eta: Option<u64>, switched: Option<&str>) -> String {
-    let mut parts = vec![item.detail()];
-    // Which file server it streams from (wave 4, Grimoire's "Automatic · server"), and the one
-    // it just failed over from.
-    if let Some(server) = &item.server {
-        let now = crate::screens::browse::quick::server_name(server);
-        parts.push(match switched {
-            Some(from) => fill(tr("from {}, switched from {}"), &[&now, from]),
-            None => fill(tr("from {}"), &[&now]),
-        });
+    let mut parts = vec![row_detail(item)];
+    // A failover just happened: the server it left, for a few seconds (wave 4). The server it
+    // streams from is in the row's tooltip.
+    if let Some(from) = switched {
+        parts.push(fill(tr("Switched from {}"), &[from]));
     }
     if let Some(bps) = speed {
         parts.push(format!("{}/s", queue::size(bps)));
@@ -612,7 +621,7 @@ pub fn indicator(s: &State, u: &Ui) -> Option<El> {
     let label = fill(if count == 1 { tr("{} download, open the list") } else { tr("{} downloads, open the list") }, &[&count.to_string()]);
     let open = s.launch.downloads.panel;
     let tint = if slow { u.amber } else { u.accent };
-    let mut b = row()
+    let mut b = crate::motion::sinks(row())
         .key("titlebar-downloads")
         .h(28.0)
         .pl(8.0)
@@ -712,18 +721,7 @@ fn add_row(s: &State, u: &Ui) -> El {
         .h(32.0)
         .gap(8.0)
         .center_y()
-        .child(
-            el()
-                .grow(1.0)
-                .min_w(0.0)
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(field),
-        )
+        .child(u.field(field, 32.0).grow(1.0).min_w(0.0))
         .child(
             u.icon_action(&icons::PLUS, tr("Add"), ActionKind::Secondary)
                 .key("downloads-add-run")
@@ -743,18 +741,6 @@ fn queue_target(st: &mut State) {
         return;
     };
     crate::data::queue_install(st, &target);
-}
-
-/// The resume marks on a row: cut off by a restart, or a one-press install still owed.
-fn resume_note(item: &Item) -> Option<&'static str> {
-    let open = matches!(item.state, ItemState::Queued | ItemState::Running | ItemState::Paused);
-    if item.state == ItemState::Paused && item.interrupted {
-        Some(tr("Stopped when Sigil closed"))
-    } else if open && item.install {
-        Some(tr("Installs when done"))
-    } else {
-        None
-    }
 }
 
 /// One archive in a fixed 56 point row: state glyph (or the grip while it waits), name over one
@@ -793,27 +779,14 @@ fn item_row(
         running_detail(item, speed, eta, switched)
     } else if item.state == ItemState::Done && item.scan.suspicious() {
         let count = item.scan.warnings.len();
-        fill(
-            if count == 1 {
-                tr("{} · {} thing to look at")
-            } else {
-                tr("{} · {} things to look at")
-            },
-            &[&item.detail(), &count.to_string()],
-        )
+        fill(tr("{} · {} to review"), &[&row_detail(item), &count.to_string()])
     } else if item.state == ItemState::Queued
         && let Some(place) = queue.position(&item.id)
     {
         // Place in line (wave 4, Grimoire's numbered queue): 1 runs next.
-        fill(tr("#{} in line. Waiting its turn."), &[&place.to_string()])
+        fill(tr("Queued · #{}"), &[&place.to_string()])
     } else {
-        item.detail()
-    };
-    // The bytes and the place in line come first; the resume note goes last, so a narrow
-    // column cuts the note and not the numbers.
-    let detail = match resume_note(item) {
-        Some(note) => fill(tr("{} · {}"), &[&detail, note]),
-        None => detail,
+        row_detail(item)
     };
     let detail = if slow { fill(tr("Slow · {}"), &[&detail]) } else { detail };
 
@@ -877,13 +850,14 @@ fn item_row(
             let mv = id.clone();
             let b = slot(u.icon_button(glyph, words))
                 .key(format!("downloads-{}-{}", if up { "up" } else { "down" }, item.id));
-            first = first.child(if to == index {
-                b.disabled(true).opacity(0.35)
-            } else {
+            first = first.child(u.off(
                 b.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| {
-                    st.launch.downloads.send(queue::Command::MoveTo { id: mv.clone(), index: to })
-                })
-            });
+                    if to != index {
+                        st.launch.downloads.send(queue::Command::MoveTo { id: mv.clone(), index: to })
+                    }
+                }),
+                to == index,
+            ));
         }
     }
     // A running, paused or failed row has nothing for slot 1, so its detail line (bytes,
@@ -963,12 +937,16 @@ fn item_row(
         .pr(12.0)
         .gap(12.0)
         .center_y()
+        // A row the player adds fades in; a removed one is gone the same frame (`row_in`).
+        .transition(crate::motion::row_in())
         .opacity(if dragging { 0.55 } else { 1.0 })
         .child(lead)
         .child(middle)
         .child(controls);
     if slow {
-        r = r.help(tr("Downloading slowly, under 150 KB/s. This is most likely GameBanana's servers under heavy load or your internet provider."));
+        r = r.help(tr("Slow download (under 150 KB/s)"));
+    } else if let Some(server) = item.server.as_ref().filter(|_| item.state == ItemState::Running) {
+        r = r.help(crate::screens::browse::quick::server_name(server));
     }
     if !last {
         r = r.border_sides([0.0, 0.0, 1.0, 0.0], u.hair);
@@ -1008,18 +986,12 @@ static ARROW_DOWN: rune::Icon = rune::Icon {
     body: r#"<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></g>"#,
 };
 
-/// A 2 point line on the row's bottom edge: the ember part grows with the fraction. It sits
-/// over the row, so it adds no height.
+/// The shared progress bar (`Ui::progress`) on the row's bottom edge, over the row, so it adds
+/// no height. Paused, it dims.
 fn progress_line(u: &Ui, item: &Item) -> El {
-    let fraction = item.fraction().unwrap_or(0.0).clamp(0.0, 1.0);
-    let done = fraction.max(0.02);
-    row()
-        .absolute(0.0, ROW_H - 2.0)
-        .w_full()
-        .h(2.0)
-        .a11y_hidden()
-        .child(el().h(2.0).grow(done).fill(if item.state == ItemState::Paused { u.muted } else { u.accent }))
-        .child(el().h(2.0).grow((1.0 - fraction).max(0.0)).fill(u.hair_strong))
+    let fraction = item.fraction().unwrap_or(0.0).clamp(0.0, 1.0).max(0.02);
+    let bar = u.progress(fraction).absolute(0.0, ROW_H - 4.0);
+    if item.state == ItemState::Paused { bar.opacity(0.45) } else { bar }
 }
 
 /// Hand a finished archive to Browse's install dialog. Nothing is written here.
@@ -1105,7 +1077,7 @@ fn review(_s: &State, u: &Ui, item: Item) -> El {
     }
     let body = if item.scan.checked {
         fill(
-            tr("{} holds files a mod should not need. Install it only if you trust where it came from."),
+            tr("{} has files to review."),
             &[&name],
         )
     } else {
@@ -1214,10 +1186,11 @@ mod tests {
 
     #[test]
     fn time_left_reads_as_words() {
-        assert_eq!(eta_label(0), "1 s left");
-        assert_eq!(eta_label(42), "42 s left");
-        assert_eq!(eta_label(61), "2 min left");
-        assert_eq!(eta_label(3_900), "1 h 5 min left");
+        assert_eq!(eta_label(0), "1 s");
+        assert_eq!(eta_label(42), "42 s");
+        assert_eq!(eta_label(61), "2 min");
+        assert_eq!(eta_label(3_900), "1 h 5 min");
+        assert_eq!(of_size(4_404_019, 11_010_048), "4.2 of 10.5 MB");
     }
 
     #[test]

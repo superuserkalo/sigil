@@ -70,7 +70,7 @@ pub fn poll(st: &mut State) -> bool {
                 crate::notify::push(
                     st,
                     crate::notify::Notice::info(fill(tr("{} also ships settings files"), &[&name]))
-                        .detail(tr("A gameinfo.gi, .cfg or video.txt came with it. Sigil did not copy them; review what they would change."))
+                        .detail(tr("Came with settings files. Review."))
                         .action(tr("Review"), move |st: &mut State| {
                             st.browse_view.installs.settings.only = false;
                             st.browse_view.installs.settings.open = Some(review);
@@ -90,8 +90,7 @@ pub fn poll(st: &mut State) -> bool {
                 st.go(Screen::Performance);
                 crate::notify::push(
                     st,
-                    crate::notify::Notice::success(tr("The mod's settings are on the Performance page"))
-                        .detail(tr("Press Apply there to write them into your gameinfo.gi. Turn off takes them out again.")),
+                    crate::notify::Notice::success(tr("The mod's settings are on the Performance page")),
                 );
             }
             Err(error) => st.browse_view.installs.settings.message = Some(error),
@@ -182,11 +181,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     let state = &s.browse_view.installs.settings;
     let busy = state.stage.is_running();
     let mut body = col().w_full().gap(10.0);
-    let intro = if state.only {
-        tr("This mod is not a VPK: it changes game settings. Sigil never copies these files into the game. Here is what they would change; each one goes through the page that owns that file.")
-    } else {
-        tr("These files came with the mod. Sigil did not copy them into the game. Here is what they would change; each one goes through the page that owns that file.")
-    };
+    let intro = tr("Changes game settings:");
     body = body.child(text(intro).font(BODY).color(u.prose).wrap());
     for (index, gameinfo) in review.gameinfo.iter().enumerate() {
         let mut lines: Vec<El> = gameinfo

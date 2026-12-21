@@ -241,7 +241,7 @@ pub(crate) fn hero_picker_dialog(s: &State, u: &Ui) -> Option<El> {
                 .py(20.0)
                 .center()
                 .gap(8.0)
-                .child(icon(&icons::LOADER, 14.0).color(u.faint).a11y_hidden())
+                .child(u.busy())
                 .child(text("Loading the heroes").font(BODY).color(u.muted)),
         );
     } else if heroes.is_empty() {
@@ -314,9 +314,11 @@ pub(crate) fn hero_picker_dialog(s: &State, u: &Ui) -> Option<El> {
                 })
                 .child(match portrait {
                     Some(pixels) => el()
+                        .key("hero-portrait")
                         .size(28.0, 28.0)
                         .radius(14.0)
                         .pixels_fit(pixels, SurfaceFit::Fill)
+                        .transition(crate::motion::image_in())
                         .a11y_hidden(),
                     None => el()
                         .size(28.0, 28.0)

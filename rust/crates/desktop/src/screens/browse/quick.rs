@@ -1093,16 +1093,18 @@ pub enum Size {
     File,
 }
 
-fn glyph(b: &Button) -> &'static Icon {
-    match b {
+/// The button's leading mark: its glyph, or the busy mark while it installs.
+fn glyph(u: &Ui, b: &Button, size: f32, color: Color) -> El {
+    let glyph: &'static Icon = match b {
+        Button::Installing => return u.busy(),
         Button::Install | Button::Downloading(_) | Button::Paused(_) => &icons::DOWNLOAD,
         Button::Retry(_) => &icons::ROTATE_CCW,
         Button::Queued => &CLOCK,
-        Button::Installing => &icons::LOADER,
         Button::Installed => &icons::CHECK,
         Button::Update => &icons::REFRESH_CW,
         Button::Enable => &icons::POWER,
-    }
+    };
+    icon(glyph, size).color(color).a11y_hidden()
 }
 
 /// A file server's short name: `filecache9` for `filecache9.gamebanana.com`, as Grimoire
@@ -1144,6 +1146,7 @@ pub fn button_el(u: &Ui, b: &Button, key: String, id: u64, name: &str, size: Siz
         Button::Update => (u.ink, u.ink, Color::WHITE.alpha(0.035), u.hair_strong),
         Button::Enable => (u.ink, u.teal, Color::WHITE.alpha(0.035), u.hair_strong),
     };
+    let primary = size == Size::Wide && matches!(b, Button::Install | Button::Update | Button::Enable);
     let (h, words) = match size {
         Size::Fill => (28.0, Some(b.short())),
         Size::Icon => (
@@ -1166,6 +1169,8 @@ pub fn button_el(u: &Ui, b: &Button, key: String, id: u64, name: &str, size: Siz
         .border(1.0, border)
         .role("button")
         .label(format!("{} {name}", b.label()));
+    // A card's full width button sinks as a card does; every other one as a block.
+    button = if size == Size::Fill { crate::motion::sinks_card(button) } else { crate::motion::sinks(button) };
     button = match (&words, size) {
         (None, _) => button.w(h),
         (Some(_), Size::Wide) => button.px(16.0).min_w(148.0),
@@ -1184,7 +1189,7 @@ pub fn button_el(u: &Ui, b: &Button, key: String, id: u64, name: &str, size: Siz
     }
     let size_px = if size == Size::Wide { 16.0 } else { 14.0 };
     if !(size == Size::Icon && words.is_some()) {
-        button = button.child(icon(glyph(b), size_px).color(glyph_ink).a11y_hidden());
+        button = button.child(glyph(u, b, size_px, glyph_ink));
     }
     if let Some(words) = words {
         let label = text(words)
@@ -1209,8 +1214,8 @@ pub fn button_el(u: &Ui, b: &Button, key: String, id: u64, name: &str, size: Siz
     }
     let name = name.to_string();
     button
-        .hover(u.hover)
-        .press(Color::WHITE.alpha(0.08))
+        .hover(if primary { Color::WHITE.alpha(0.10) } else { u.hover })
+        .press(u.press_fill())
         .focusable(true)
         .cursor(rune::Cursor::Pointer)
         .on_press(move |st: &mut State| press(st, id, &name))
@@ -1231,7 +1236,7 @@ pub fn button_on_art(u: &Ui, b: &Button, key: String, id: u64, name: &str, h: f3
         }
     };
     let radius = crate::ui::r(8.0);
-    let mut button = row()
+    let mut button = crate::motion::sinks(row())
         .key(key)
         .h(h)
         .min_w(min_w)
@@ -1249,7 +1254,7 @@ pub fn button_on_art(u: &Ui, b: &Button, key: String, id: u64, name: &str, h: f3
         button = button.child(progress_fill(fraction, color));
     }
     button = button
-        .child(icon(glyph(b), 14.0).color(ink).a11y_hidden())
+        .child(glyph(u, b, 14.0, ink))
         .child(text(b.label()).font(LABEL).color(ink).truncate().min_w(0.0).shrink().a11y_hidden());
     if b.busy() {
         let label = fill(tr("Cancel {}"), &[name]);
@@ -1342,10 +1347,11 @@ pub fn status_line(s: &State, u: &Ui, id: u64) -> Option<El> {
     )
 }
 
-/// A paused or failed install as a tag along the bottom of a card's image, so the card's text
+/// A paused or failed install as a label on the bottom of a card's image (on art, so a
+/// dark backing rather than `Ui::tag`), so the card's text
 /// keeps its fields in their places. Queued, downloading and installing say so on the card's
 /// own button and bar, so they get no tag. An error wraps to two lines.
-pub fn status_chip(s: &State, u: &Ui, id: u64) -> Option<El> {
+pub fn image_status(s: &State, u: &Ui, id: u64) -> Option<El> {
     if !matches!(button(s, id), Button::Paused(_) | Button::Retry(_)) {
         return None;
     }
@@ -1363,7 +1369,7 @@ pub fn status_chip(s: &State, u: &Ui, id: u64) -> Option<El> {
                     .min_w(0.0)
                     .shrink()
                     .center_y()
-                    .radius(crate::ui::r(4.0))
+                    .radius(crate::ui::r_block())
                     .fill(Color::BLACK.alpha(0.72))
                     .border(1.0, Color::WHITE.alpha(0.12))
                     .child(
@@ -1385,8 +1391,8 @@ fn status_words(s: &State, u: &Ui, id: u64) -> Option<(String, Color)> {
     let (words, color) = match &b {
         Button::Retry(error) => (error.clone(), u.rose),
         Button::Queued => match s.browse_view.installs.items.get(&id).and_then(|e| e.place) {
-            Some(place) => (fill(tr("Queued #{}, waiting for its turn"), &[&place.to_string()]), u.muted),
-            None => (tr("Waiting for its turn").to_string(), u.muted),
+            Some(place) => (fill(tr("Queued · #{}"), &[&place.to_string()]), u.muted),
+            None => (tr("Queued").to_string(), u.muted),
         },
         Button::Downloading(_) => {
             let entry = s.browse_view.installs.items.get(&id);
@@ -1394,10 +1400,9 @@ fn status_words(s: &State, u: &Ui, id: u64) -> Option<(String, Color)> {
                 .and_then(|e| e.switched.as_ref())
                 .filter(|(_, at)| at.elapsed() < crate::screens::downloads::SWITCH_NOTE)
                 .map(|(from, _)| from.clone());
-            match (entry.and_then(|e| e.server.clone()), switched) {
-                (Some(server), Some(from)) => (fill(tr("{} from {}, switched from {}"), &[&b.label(), &server, &from]), u.accent),
-                (Some(server), None) => (fill(tr("{} from {}"), &[&b.label(), &server]), u.accent),
-                _ => (b.label(), u.accent),
+            match switched {
+                Some(from) => (format!("{} · {}", b.label(), fill(tr("Switched from {}"), &[&from])), u.accent),
+                None => (b.label(), u.accent),
             }
         }
         Button::Installing => (b.label(), u.accent),

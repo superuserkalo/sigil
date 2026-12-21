@@ -134,8 +134,6 @@ const DE: &[(&str, &str)] = &[
     ("Creators", "Ersteller"),
     ("Loading more mods", "Weitere Mods werden geladen"),
     ("The next page did not load.", "Die nächste Seite wurde nicht geladen."),
-    ("That is every match.", "Das sind alle Treffer."),
-    ("That is the whole catalog.", "Das ist der ganze Katalog."),
     ("Unknown author", "Unbekannter Autor"),
     ("by {}", "von {}"),
     ("Added {}", "Hinzugefügt {}"),
@@ -329,7 +327,7 @@ pub fn middle(s: &State) -> Vec<Pick> {
 /// A breadcrumb step: pressing it widens the pick to that category.
 pub fn crumb(u: &Ui, pick: Pick) -> El {
     let label = pick.name.clone();
-    row()
+    crate::motion::sinks(row())
         .key(format!("browse-crumb-{}", pick.id))
         .h(28.0)
         .px(10.0)

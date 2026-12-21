@@ -20,7 +20,7 @@ pub(crate) fn image_badge(u: &Ui, label: String) -> El {
         .h(22.0)
         .px(8.0)
         .center()
-        .radius(crate::ui::r(6.0))
+        .radius(crate::ui::r_block())
         .fill(Color::BLACK.alpha(0.55))
         .border(1.0, Color::WHITE.alpha(0.10))
         .child(text(label).font(SMALL).color(u.prose))
@@ -46,7 +46,7 @@ pub(crate) fn carousel(s: &State, u: &Ui, d: &Details) -> El {
         let on = i == index;
         let pager = more > 0 && slot + 1 == PER;
         let target = if pager { start + PER } else { i };
-        let mut t = el()
+        let mut t = crate::motion::sinks(el())
             .key(format!("carousel-thumb-{i}"))
             .w_full()
             .min_w(0.0)
@@ -112,10 +112,10 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
         .key("carousel")
         .w_full()
         .aspect_ratio(16.0 / 9.0)
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_surface())
         .fill(u.well)
         .border(1.0, u.hair)
-        .clip_rounded(crate::ui::r(8.0))
+        .clip_rounded(crate::ui::r_surface())
         .on_layout_tx(|_st: &mut State, r: [f32; 4], tx: &mut Tx| {
             tx.live_only();
             crate::data::set_carousel_points(r[2]);
@@ -140,10 +140,11 @@ fn carousel_frame(s: &State, u: &Ui, d: &Details) -> El {
     }
     if count > 1 {
         let step = |next: bool| {
-            el().key(if next { "carousel-next" } else { "carousel-prev" })
+            crate::motion::sinks(el())
+                .key(if next { "carousel-next" } else { "carousel-prev" })
                 .size(28.0, 28.0)
                 .center()
-                .radius(crate::ui::r(8.0))
+                .radius(crate::ui::r_block())
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, Color::WHITE.alpha(0.15))
                 .hover(Color::BLACK.alpha(0.8))
@@ -282,7 +283,8 @@ pub(crate) fn lightbox(s: &State, u: &Ui, d: &Details, index: usize) -> El {
     let sized = image.and_then(|image| s.thumbnails.get(&image.full_url).or_else(|| s.thumbnails.get(&image.url)));
     let veil = veiled(s, d.id, d.nsfw);
     let round = |key: &str, glyph: &'static Icon, label: &str, size: f32| {
-        el().key(key.to_string())
+        crate::motion::sinks(el())
+            .key(key.to_string())
             .size(size, size)
             .center()
             .radius(size / 2.0)

@@ -545,7 +545,7 @@ fn item_list(s: &State, u: &Ui, d: &Dialog, plan: &ImportPlan) -> El {
             .gap(12.0)
             .center_y()
             .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-            .child(checkbox(u, on, skip))
+            .child(if skip { u.checkbox(false).opacity(0.45) } else { u.checkbox(on) })
             .child(preview(s, u, item.source.thumbnail_url.as_deref(), 64.0, 36.0, 6.0))
             .child(
                 col()
@@ -590,24 +590,12 @@ fn item_list(s: &State, u: &Ui, d: &Dialog, plan: &ImportPlan) -> El {
         .child(list))
 }
 
-fn checkbox(u: &Ui, on: bool, disabled: bool) -> El {
-    let base = el().size(16.0, 16.0).radius(crate::ui::r(4.0)).center().a11y_hidden();
-    if disabled {
-        base.border(1.0, u.hair)
-    } else if on {
-        base.fill(u.accent)
-            .child(icon(&icons::CHECK, 12.0).color(u.accent_ink).a11y_hidden())
-    } else {
-        base.border(1.0, Color::WHITE.alpha(0.24))
-    }
-}
-
 /// A mod preview: the cached image, or a calm placeholder with a package glyph.
 pub fn preview(s: &State, u: &Ui, url: Option<&str>, w: f32, h: f32, radius: f32) -> El {
     let pixels = url.and_then(|url| s.thumbnails.get(url));
     let frame = el().size(w, h).radius(radius).a11y_hidden();
     match pixels {
-        Some(pixels) => frame.pixels_fit(pixels, SurfaceFit::Fill),
+        Some(pixels) => frame.key("import-preview").pixels_fit(pixels, SurfaceFit::Fill).transition(crate::motion::image_in()),
         None => frame
             .fill(Color::WHITE.alpha(0.04))
             .center()
@@ -627,14 +615,9 @@ fn loading_rows(u: &Ui) -> El {
                 .gap(12.0)
                 .center_y()
                 .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                .child(el().size(16.0, 16.0).radius(crate::ui::r(4.0)).fill(u.hover))
-                .child(el().size(64.0, 36.0).radius(crate::ui::r(6.0)).fill(u.hover))
-                .child(
-                    el().h(10.0)
-                        .w(140.0 + (n % 3) as f32 * 48.0)
-                        .radius(crate::ui::r(3.0))
-                        .fill(u.hover),
-                ),
+                .child(u.skeleton(16.0, 16.0))
+                .child(u.skeleton(64.0, 36.0))
+                .child(u.skeleton(140.0 + (n % 3) as f32 * 48.0, 10.0)),
         );
     }
     list

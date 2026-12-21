@@ -388,7 +388,7 @@ pub fn poll(st: &mut State, tx: &mut Tx) -> bool {
                 st.install.unchecked.clear();
                 st.install.log = Some(if st.install.vpks.len() > 1 {
                     crate::screens::settings::i18n::fill(
-                        crate::screens::settings::i18n::tr("This archive holds {} files. Each is checked; uncheck the ones you do not want."),
+                        crate::screens::settings::i18n::tr("{} files"),
                         &[&st.install.vpks.len().to_string()],
                     )
                 } else {

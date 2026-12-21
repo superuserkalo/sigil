@@ -106,7 +106,6 @@ const SIDEBAR_W: f32 = 440.0;
 const COMMENTS_PER_PAGE: usize = 20;
 const UPDATES_PER_PAGE: usize = 10;
 
-const MICRO_CAPS: TextStyle = TextStyle::new(10.0, 650.0).lh(12.0).tracking(0.6);
 
 // Lucide (ISC) icons this screen needs beyond the shared set.
 static EYE_OFF: Icon = Icon {
@@ -1058,6 +1057,7 @@ fn set_tab(st: &mut State, tx: Option<&mut Tx>, tab: Tab) {
         return;
     }
     st.browse_view.tab = tab;
+    st.browse_view.w4.creator.back = false;
     st.browse_view.applied_search.clear();
     st.browse_query = TextEdit::new("");
     st.browse_view.search_edited = None;

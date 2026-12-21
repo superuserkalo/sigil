@@ -314,14 +314,8 @@ pub(crate) fn donation_row(u: &Ui, member: &ModMember) -> El {
     r
 }
 
-pub(crate) fn note_box(u: &Ui, message: &str) -> El {    row()
-        .w_full()
-        .px(12.0)
-        .py(8.0)
-        .radius(crate::ui::r(8.0))
-        .fill(Color::WHITE.alpha(0.025))
-        .border(1.0, u.hair_strong)
-        .child(text(message.to_string()).font(BODY).color(u.muted))
+pub(crate) fn note_box(u: &Ui, message: &str) -> El {
+    u.notice(crate::ui::Tone::Quiet, message, None, None)
 }
 
 pub(crate) fn update_title(update: &ModUpdate) -> String {
@@ -360,7 +354,7 @@ pub(crate) fn changelog_section(u: &Ui, d: &Details, profile: &ModProfile) -> Op
     c = c.child(section_head(u, Some(&icons::REFRESH_CW), "Changelog", Some(total)));
     match &d.updates {
         None => {
-            c = c.child(el().w_full().h(44.0).radius(crate::ui::r(8.0)).fill(u.hover));
+            c = c.child(u.skeleton(0.0, 44.0).w_full());
         }
         Some(Err(_)) => c = c.child(note_box(u, "The changelog could not be loaded.")),
         Some(Ok(updates)) => {
@@ -422,19 +416,7 @@ pub(crate) fn update_card(u: &Ui, d: &Details, update: &ModUpdate) -> El {
                 .shrink(),
         );
     if !update.changes.is_empty() {
-        head = head.child(
-            row()
-                .h(18.0)
-                .px(6.0)
-                .center()
-                .radius(crate::ui::r(9.0))
-                .fill(Color::WHITE.alpha(0.06))
-                .child(
-                    text(update.changes.len().to_string())
-                        .font(SMALL)
-                        .color(u.muted),
-                ),
-        );
+        head = head.child(u.tag(&update.changes.len().to_string()));
     }
     head = head.child(spacer());
     if update.added_ts > 0 {
@@ -468,10 +450,10 @@ pub(crate) fn update_card(u: &Ui, d: &Details, update: &ModUpdate) -> El {
     }
     let mut card = col()
         .w_full()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_surface())
         .fill(Color::WHITE.alpha(0.025))
         .border(1.0, u.hair_strong)
-        .clip_rounded(crate::ui::r(8.0))
+        .clip_rounded(crate::ui::r_surface())
         .child(head);
     if open {
         let mut body = col()
@@ -486,16 +468,7 @@ pub(crate) fn update_card(u: &Ui, d: &Details, update: &ModUpdate) -> El {
             for (label, line) in &update.changes {
                 let mut r = row().w_full().gap(8.0).items_start();
                 if !label.is_empty() {
-                    r = r.child(
-                        row()
-                            .h(18.0)
-                            .px(6.0)
-                            .mt(1.0)
-                            .center()
-                            .radius(crate::ui::r(4.0))
-                            .border(1.0, u.hair_strong)
-                            .child(text(label.to_uppercase()).font(MICRO_CAPS).color(u.muted)),
-                    );
+                    r = r.child(u.tag(label));
                 }
                 body = body.child(r.child(
                     text(line.clone())
@@ -536,7 +509,7 @@ pub(crate) fn comments_section(s: &State, u: &Ui, d: &Details, profile: &ModProf
     let mut c = col().w_full().gap(8.0).child(head);
     match &d.comments {
         None => {
-            c = c.child(el().w_full().h(64.0).radius(crate::ui::r(8.0)).fill(u.hover));
+            c = c.child(u.skeleton(0.0, 64.0).w_full());
         }
         Some(Err(_)) => c = c.child(note_box(u, "Comments could not be loaded.")),
         Some(Ok(comments)) if comments.items.is_empty() => {

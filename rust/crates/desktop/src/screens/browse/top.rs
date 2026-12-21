@@ -599,7 +599,7 @@ pub fn view(s: &State, u: &Ui) -> El {
 }
 
 fn bar(u: &Ui, w: f32, h: f32) -> El {
-    el().w(w).h(h).radius(crate::ui::r(4.0)).fill(u.hover)
+    u.skeleton_in_slot(w, h)
 }
 
 fn billboard_placeholder(u: &Ui, width: f32) -> El {
@@ -797,11 +797,12 @@ fn billboard(s: &State, u: &Ui, picks: &[Slide], width: f32) -> El {
     let saved = is_favorite(s, "Mod", id);
     let favorite = Favorite::from_card(&p.card);
     let glass = |key: String| {
-        row().key(key)
+        crate::motion::sinks(row())
+            .key(key)
             .h(32.0)
             .gap(6.0)
             .center()
-            .radius(crate::ui::r(4.0))
+            .radius(crate::ui::r_block())
             .fill(base.alpha(0.72))
             .border(1.0, u.hair_strong)
             .hover(u.hover)
@@ -811,7 +812,7 @@ fn billboard(s: &State, u: &Ui, picks: &[Slide], width: f32) -> El {
     };
     let opened = super::store::clone_card(&p.card);
     let mut facts = row().h(24.0).gap(10.0).center_y().min_w(0.0).child(
-        row().h(22.0).px(8.0).center().radius(crate::ui::r(4.0)).fill(base.alpha(0.72)).border(1.0, u.hair_strong).child(
+        row().h(22.0).px(8.0).center().radius(crate::ui::r_block()).fill(base.alpha(0.72)).border(1.0, u.hair_strong).child(
             text(category).font(SMALL).color(u.prose).truncate().min_w(0.0),
         ),
     );
@@ -849,7 +850,7 @@ fn billboard(s: &State, u: &Ui, picks: &[Slide], width: f32) -> El {
         .paint_order(3)
         .pin(Some(pad), None, None, Some(pad))
         .w(text_w)
-        .child(row().h(16.0).child(text(p.eyebrow.to_uppercase()).font(super::MICRO_CAPS).color(u.accent).truncate().min_w(0.0)))
+        .child(row().h(16.0).child(text(p.eyebrow.clone()).font(SMALL).color(u.muted).truncate().min_w(0.0)))
         .child(text(p.card.name.clone()).font(title_font).color(u.ink).wrap().max_lines(title_lines).min_w(0.0).mt(8.0))
         .child(row().h(20.0).mt(6.0).child(text(author).font(BODY).color(u.prose).truncate().min_w(0.0)));
     if desc_lines > 0 && !p.description.trim().is_empty() {
@@ -959,23 +960,20 @@ fn row_view(s: &State, u: &Ui, r: &Row, width: f32, n: usize) -> El {
     // either end.
     let arrow = |forward: bool| {
         let live = if forward { page + 1 < pages } else { page > 0 };
-        let mut b = el().key(format!("top-row-{slot}-{}", if forward { "next" } else { "prev" }))
-            .size(28.0, 28.0)
-            .center()
-            .radius(crate::ui::r(4.0))
-            .border(1.0, u.hair_strong)
-            .role("button")
-            .label(if forward { "Next page" } else { "Previous page" })
-            .disabled(!live)
-            .child(icon(if forward { &icons::CHEVRON_RIGHT } else { &icons::CHEVRON_LEFT }, 16.0).color(if live { u.ink } else { u.faint }).a11y_hidden());
-        if live {
-            b = b.hover(u.hover).focusable(true).cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| {
+        let b = u
+            .icon_block(
+                if forward { &icons::CHEVRON_RIGHT } else { &icons::CHEVRON_LEFT },
+                if forward { "Next page" } else { "Previous page" },
+            )
+            .key(format!("top-row-{slot}-{}", if forward { "next" } else { "prev" }))
+            .size(crate::ui::CONTROL_M, crate::ui::CONTROL_M)
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| {
                 let p = &mut st.browse_view.shelves.pages[slot];
                 *p = if forward { (*p + 1).min(pages - 1) } else { p.saturating_sub(1) };
                 st.browse_view.shelves.dirs[slot] = if forward { 1 } else { -1 };
             });
-        }
-        b
+        u.off(b, !live)
     };
     // The peek fades out at the row's edge, so a cut tile reads as more to come.
     let last = page + 1 >= pages;
@@ -1122,12 +1120,13 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
                 .child(icon(&icons::EYE, 20.0).color(white(0.8)).a11y_hidden()),
         );
         hover = hover.child(spacer()).child(
-            row().key(format!("top-show-{slot}-{id}"))
+            crate::motion::sinks(row())
+                .key(format!("top-show-{slot}-{id}"))
                 .h(28.0)
                 .px(12.0)
                 .gap(6.0)
                 .center()
-                .radius(crate::ui::r(4.0))
+                .radius(crate::ui::r_block())
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, white(0.18))
                 .hover(white(0.10))
@@ -1148,10 +1147,11 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
         let saved = is_favorite(s, &card.model, id);
         let favorite = Favorite::from_card(card);
         let small = |key: String, label: &'static str| {
-            el().key(key)
+            crate::motion::sinks(el())
+                .key(key)
                 .size(28.0, 28.0)
                 .center()
-                .radius(crate::ui::r(4.0))
+                .radius(crate::ui::r_block())
                 .fill(Color::BLACK.alpha(0.55))
                 .border(1.0, white(0.18))
                 .hover(white(0.10))
@@ -1197,7 +1197,7 @@ pub(crate) fn tile(s: &State, u: &Ui, slot: usize, card: &BrowseCard, tw: f32, t
                 .child(icon(&icons::THUMBS_UP, 12.0).color(u.muted).a11y_hidden())
                 .child(text(card_count(card.likes)).font(crate::ui::SMALL_NUM).color(u.muted)),
         );
-    col()
+    crate::motion::sinks_card(col())
         .key(format!("top-{slot}-{id}"))
         .size(tw, th + TILE_TEXT)
         .min_w(tw)

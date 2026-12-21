@@ -10,12 +10,12 @@ pub const DE: &[(&str, &str)] = &[
     ("Leave out how many players are in your party, such as \"Party of 3\". Lines you wrote yourself show what you wrote.", "Lässt weg, wie viele Spieler in deiner Gruppe sind, etwa \"Party of 3\". Zeilen, die du selbst geschrieben hast, zeigen, was du geschrieben hast."),
     ("Leave the party size out of Discord.", "Die Gruppengröße nicht an Discord zeigen."),
     // GameBanana notices
-    ("GameBanana staff withheld this mod. Its files may not download until the creator fixes it.", "Das GameBanana-Team hat diese Mod zurückgehalten. Ihre Dateien lassen sich womöglich nicht laden, bis der Ersteller sie korrigiert."),
+    ("Withheld by GameBanana. Files may not download.", "Von GameBanana zurückgehalten. Dateien lassen sich womöglich nicht laden."),
     ("Withheld by {} on {}.", "Zurückgehalten von {} am {}."),
     ("Withheld by {}.", "Zurückgehalten von {}."),
     ("Withheld on {}.", "Zurückgehalten am {}."),
     ("Only the creator can see this mod right now.", "Nur der Ersteller kann diese Mod gerade sehen."),
-    ("The creator marked this mod outdated. A newer mod may replace it.", "Der Ersteller hat diese Mod als veraltet markiert. Eine neuere Mod ersetzt sie vielleicht."),
+    ("Marked outdated by its creator", "Vom Ersteller als veraltet markiert"),
     // Hidden mods and creators
     ("{} mods and {} creators hidden.", "{} Mods und {} Ersteller ausgeblendet."),
     ("Hidden {} from {}", "Ausgeblendet am {} bei {}"),

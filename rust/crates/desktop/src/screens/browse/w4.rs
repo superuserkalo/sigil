@@ -182,7 +182,8 @@ pub fn zoomable(frame: El) -> El {
 pub fn zoom_bar(s: &State, u: &Ui) -> El {
     let z = zoom(s);
     let round = |key: &str, glyph: &'static Icon, label: &str| {
-        el().key(key.to_string())
+        crate::motion::sinks(el())
+            .key(key.to_string())
             .size(28.0, 28.0)
             .center()
             .radius(14.0)
@@ -208,7 +209,8 @@ pub fn zoom_bar(s: &State, u: &Ui) -> El {
             set_zoom(st, z / 1.5)
         }))
         .child(
-            el().key("lightbox-zoom-level")
+            crate::motion::sinks(el())
+                .key("lightbox-zoom-level")
                 .h(28.0)
                 .px(6.0)
                 .center()
@@ -240,13 +242,13 @@ pub fn random_hero(heroes: &[String], last: Option<&str>, seed: u64) -> Option<S
 }
 
 pub fn random_button(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("browse-hero-random")
         .h(24.0)
         .px(8.0)
         .gap(6.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
+        .radius(crate::ui::r_block())
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)

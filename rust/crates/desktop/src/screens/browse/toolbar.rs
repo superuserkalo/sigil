@@ -112,8 +112,8 @@ fn toggle_menu(st: &mut State, menu: FilterMenu) {
 }
 
 /// Grey a control that does not apply here, in place.
-fn usable(e: El, on: bool) -> El {
-    if on { e } else { e.disabled(true).opacity(0.4) }
+fn usable(u: &Ui, e: El, on: bool) -> El {
+    u.off(e, !on)
 }
 
 /// The section tabs as the shared segmented selector, without handlers or a pick: what
@@ -140,17 +140,16 @@ fn tabs(s: &State, u: &Ui) -> El {
 
 /// A fixed-width 32 point dropdown trigger: an optional icon, the label truncating, a chevron.
 fn dropdown(u: &Ui, key: &'static str, w: f32, glyph: Option<&'static Icon>, label: &str, active: bool, open: bool) -> El {
-    let ink = if active { u.ink } else { u.muted };
-    let mut b = crate::motion::colors(row())
+    // A select box (C12): a block you press, its words in `ink` while it holds a choice.
+    let ink = if active || open { u.ink } else { u.prose };
+    let mut b = u
+        .as_block(crate::motion::sinks(row()))
         .key(key)
         .w(w)
         .h(32.0)
         .px(8.0)
         .gap(4.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(if active || open { u.selected } else { u.over.alpha(0.025) })
-        .border(1.0, if active || open { u.hair_strong } else { u.hair })
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -161,42 +160,28 @@ fn dropdown(u: &Ui, key: &'static str, w: f32, glyph: Option<&'static Icon>, lab
         b = b.child(icon(glyph, 14.0).color(ink).a11y_hidden());
     }
     b.child(text(label.to_string()).font(LABEL).color(ink).truncate().min_w(0.0).grow(1.0).a11y_hidden())
-        .child(icon(&icons::CHEVRON_DOWN, 14.0).color(u.faint).a11y_hidden())
+        .child(icon(&icons::CHEVRON_DOWN, 14.0).color(u.muted).a11y_hidden())
 }
 
-/// A 32 point square icon button with the toolbar's border.
+/// A page toolbar's 32 point icon button (`Ui::icon_block`). `active` (what it opens is open,
+/// or it holds a choice) is told to assistive tech; the open menu shows it on screen.
 fn square(u: &Ui, key: &'static str, glyph: &'static Icon, label: &str, active: bool) -> El {
-    el().key(key)
-        .size(32.0, 32.0)
-        .center()
-        .radius(crate::ui::r(8.0))
-        .fill(if active { u.selected } else { u.over.alpha(0.025) })
-        .border(1.0, if active { u.hair_strong } else { u.hair })
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("button")
-        .label(label.to_string())
-        .help(label.to_string())
-        .cursor(rune::Cursor::Pointer)
-        .child(icon(glyph, 16.0).color(if active { u.ink } else { u.muted }).a11y_hidden())
+    u.icon_block(glyph, label).key(key).cursor(rune::Cursor::Pointer).checked(active)
 }
 
 fn filters_button(s: &State, u: &Ui, t: Tier) -> El {
     let count = s.browse_view.filters.active();
     let open = s.browse_view.menu == Some(FilterMenu::More) || s.browse_view.from_filters;
     let on = count > 0 || open;
-    let ink = if on { u.ink } else { u.muted };
-    let mut b = row()
+    let ink = if on { u.ink } else { u.prose };
+    let mut b = u
+        .as_block(crate::motion::sinks(row()))
         .key("browse-filter-more")
         .w(if t == Tier::A { FILTERS_W } else { FILTERS_ICON_W })
         .h(32.0)
         .px(8.0)
         .gap(4.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(if on { u.selected } else { u.over.alpha(0.025) })
-        .border(1.0, if on { u.hair_strong } else { u.hair })
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -208,13 +193,12 @@ fn filters_button(s: &State, u: &Ui, t: Tier) -> El {
     if t == Tier::A {
         b = b.child(text(super::tree::tr("Filters")).font(LABEL).color(ink).a11y_hidden());
     }
-    b.child(
-        text(if count > 0 { count.to_string() } else { String::new() })
-            .font(SMALL_NUM)
-            .color(u.ink)
-            .w(COUNT_SLOT)
-            .a11y_hidden(),
-    )
+    // The count rolls when a filter press changes it (`Ui::count`), in a fixed slot.
+    b.child(if count > 0 {
+        u.count("browse-filter-count", count, SMALL_NUM, u.ink, COUNT_SLOT).a11y_hidden()
+    } else {
+        el().w(COUNT_SLOT)
+    })
 }
 
 /// The Browse search field, the shell's own `s.browse_query` field on this line, at the
@@ -261,7 +245,7 @@ pub(crate) fn line(s: &State, u: &Ui) -> El {
         )
         .on_press(|st: &mut State| toggle_menu(st, FilterMenu::Section))
     });
-    r = r.child(usable(filters_button(s, u, t), !collecting));
+    r = r.child(usable(u, filters_button(s, u, t), !collecting));
     let order = current_query(s).shown_order();
     let sort = if t == Tier::A {
         dropdown(u, "browse-filter-sort", SORT_W, Some(&SORT), super::tree::tr(order.label()), false, open == Some(FilterMenu::Sort))
@@ -269,6 +253,7 @@ pub(crate) fn line(s: &State, u: &Ui) -> El {
         square(u, "browse-filter-sort", &SORT, &crate::screens::settings::i18n::fill(super::tree::tr("Sort: {}"), &[super::tree::tr(order.label())]), open == Some(FilterMenu::Sort))
     };
     r = r.child(usable(
+        u,
         sort.on_press(|st: &mut State| toggle_menu(st, FilterMenu::Sort)),
         !collecting && !local,
     ));
@@ -284,6 +269,7 @@ pub(crate) fn line(s: &State, u: &Ui) -> El {
         trailing
     } else {
         trailing.child(usable(
+            u,
             square(
                 u,
                 "browse-filter-view",
@@ -305,7 +291,8 @@ pub(crate) fn line(s: &State, u: &Ui) -> El {
 
 /// One removable chip in the status row.
 fn chip(u: &Ui, key: &str, label: String) -> El {
-    row()
+    // An active filter (C11 on): a block with `ink` words that sinks.
+    u.as_block(crate::motion::sinks(row()))
         .key(format!("browse-chip-{key}"))
         .h(24.0)
         .max_w(CHIP_MAX)
@@ -313,8 +300,6 @@ fn chip(u: &Ui, key: &str, label: String) -> El {
         .pr(6.0)
         .gap(4.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.over.alpha(0.06))
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -322,8 +307,8 @@ fn chip(u: &Ui, key: &str, label: String) -> El {
         .label(format!("Remove {label}"))
         .help(label.clone())
         .cursor(rune::Cursor::Pointer)
-        .child(text(label).font(LABEL).color(u.prose).truncate().min_w(0.0).shrink().a11y_hidden())
-        .child(icon(&icons::X, 12.0).color(u.faint).a11y_hidden())
+        .child(text(label).font(LABEL).color(u.ink).truncate().min_w(0.0).shrink().a11y_hidden())
+        .child(icon(&icons::X, 12.0).color(u.muted).a11y_hidden())
 }
 
 /// The active filters as chips, in reading order. The search text comes first.
@@ -433,13 +418,11 @@ pub(crate) fn status_row(s: &State, u: &Ui, detail: &str) -> El {
     }
     if total > room {
         chip_row = chip_row.child(
-            row()
+            u.as_block(crate::motion::sinks(row()))
                 .key("browse-chip-rest")
                 .h(24.0)
                 .px(8.0)
                 .center_y()
-                .radius(crate::ui::r(4.0))
-                .fill(u.over.alpha(0.06))
                 .hover(u.hover)
                 .press(u.press_fill())
                 .focusable(true)
@@ -455,12 +438,12 @@ pub(crate) fn status_row(s: &State, u: &Ui, detail: &str) -> El {
     }
     if total > 0 {
         chip_row = chip_row.child(
-            row()
+            crate::motion::sinks(row())
                 .key("browse-clear-all")
                 .h(24.0)
                 .px(8.0)
                 .center_y()
-                .radius(crate::ui::r(4.0))
+                .radius(crate::ui::r_block())
                 .hover(u.hover)
                 .press(u.press_fill())
                 .focusable(true)

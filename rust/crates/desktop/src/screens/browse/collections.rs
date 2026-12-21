@@ -227,22 +227,9 @@ pub(crate) fn collections_page(s: &State, u: &Ui) -> El {
     for choice in Bucket::ALL {
         let on = choice == bucket;
         chips = chips.child(
-            row()
+            u.filter_chip(choice.label(), on)
                 .key(format!("collections-bucket-{}", choice.label()))
-                .h(32.0)
-                .px(12.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(if on { u.over.alpha(0.06) } else { u.over.alpha(0.025) })
-                .border(1.0, if on { u.over.alpha(0.18) } else { u.hair_strong })
-                .hover(u.hover)
-                .press(u.press_fill())
-                .focusable(true)
-                .role("button")
-                .label(choice.label())
-                .cursor(rune::Cursor::Pointer)
-                .on_press(move |st: &mut State| st.browse_view.collection_bucket = choice)
-                .child(text(choice.label()).font(LABEL).color(if on { u.ink } else { u.muted })),
+                .on_press(move |st: &mut State| st.browse_view.collection_bucket = choice),
         );
     }
     c = c.child(chips);
@@ -261,7 +248,7 @@ pub(crate) fn collections_page(s: &State, u: &Ui) -> El {
         let image = summary.image_url.clone();
         let count = summary.item_count;
         grid = grid.child(
-            col()
+            crate::motion::sinks_card(col())
                 .key(format!("collection-{}", summary.id))
                 .min_w(0.0)
                 .radius(crate::ui::r(CARD_RADIUS))
@@ -358,7 +345,7 @@ pub(crate) fn collection_dialog(s: &State, u: &Ui) -> Option<El> {
                 .h(80.0)
                 .center()
                 .gap(8.0)
-                .child(icon(&icons::LOADER, 16.0).color(u.faint).a11y_hidden())
+                .child(u.busy())
                 .child(text("Loading the list").font(BODY).color(u.faint)),
         );
     }
@@ -403,18 +390,7 @@ pub(crate) fn collection_dialog(s: &State, u: &Ui) -> Option<El> {
                 });
         }
         row = row
-            .child(
-                el().size(20.0, 20.0)
-                    .radius(crate::ui::r(4.0))
-                    .center()
-                    .border(1.0, if ticked { u.accent.alpha(0.7) } else { u.hair_strong })
-                    .fill(if ticked { u.accent.alpha(0.18) } else { Color::TRANSPARENT })
-                    .child(if ticked {
-                        icon(&icons::CHECK, 12.0).color(u.accent).a11y_hidden()
-                    } else {
-                        el()
-                    }),
-            )
+            .child(u.checkbox(ticked))
             .child(
                 el().size(56.0, 36.0)
                     .radius(crate::ui::r(6.0))

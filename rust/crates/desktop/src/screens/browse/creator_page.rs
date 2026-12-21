@@ -34,7 +34,6 @@ const DE: &[(&str, &str)] = &[
     ("Last update", "Letztes Update"),
     ("Most liked: {}", "Meiste Likes: {}"),
     ("Open on GameBanana", "Auf GameBanana öffnen"),
-    ("Reading the creator's page", "Seite des Erstellers wird gelesen"),
     ("The creator's page did not load: {}", "Die Seite des Erstellers hat nicht geladen: {}"),
     ("Try again", "Erneut versuchen"),
     ("Counts the newest {} submissions; GameBanana lists more.", "Zählt die neuesten {} Beiträge; GameBanana listet mehr."),
@@ -74,6 +73,9 @@ pub struct CreatorState {
     pub job: Job<(u64, Result<CreatorPage, String>)>,
     /// A library row asked GameBanana for its creator.
     pub lookup: Job<Result<(u64, String), String>>,
+    /// The page's Back link left the creator: the grid drills back in from the left
+    /// (`motion::drill`). Cleared when a creator opens or the tab changes.
+    pub back: bool,
 }
 
 /// The Installed card's menu entry for a mod's creator.
@@ -98,6 +100,7 @@ pub fn open_with(st: &mut State, tx: Option<&mut Tx>, id: u64, name: String) {
     }
     super::close_details(st);
     st.go(crate::model::Screen::Browse);
+    st.browse_view.w4.creator.back = false;
     super::set_filters(st, tx, move |f| {
         f.creator = Some(Pick { id, name });
         f.favorites = false;
@@ -193,9 +196,11 @@ fn day(ts: i64) -> String {
 fn picture(s: &State, u: &Ui, url: Option<&String>, name: &str, size: f32) -> El {
     match url.and_then(|url| s.thumbnails.get(url)) {
         Some(pixels) => el()
+            .key("creator-picture")
             .size(size, size)
             .radius(size / 2.0)
             .pixels_fit(pixels, SurfaceFit::Fill)
+            .transition(crate::motion::image_in())
             .a11y_hidden(),
         None => el()
             .size(size, size)
@@ -235,7 +240,7 @@ fn count_label(count: u64, one: &str, many: &str, more: bool) -> String {
 
 /// The page's Back link, to the grid as it was before the creator was opened.
 fn back_link(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("browse-creator-back")
         .h(28.0)
         .pl(6.0)
@@ -243,7 +248,7 @@ fn back_link(u: &Ui) -> El {
         .ml(-6.0)
         .gap(6.0)
         .center_y()
-        .radius(crate::ui::r(6.0))
+        .radius(crate::ui::r_block())
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -251,6 +256,7 @@ fn back_link(u: &Ui) -> El {
         .label(tr("Back to Browse").to_string())
         .cursor(rune::Cursor::Pointer)
         .on_press_tx(|st: &mut State, tx: &mut Tx| {
+            st.browse_view.w4.creator.back = true;
             super::set_filters(st, Some(tx), |f| f.creator = None);
         })
         .child(rune::icon(&crate::icons::ARROW_LEFT, 14.0).color(u.muted).a11y_hidden())
@@ -309,7 +315,7 @@ pub fn header(s: &State, u: &Ui) -> Option<El> {
                             .min_w(0.0)
                             .gap(4.0)
                             .child(name_text(u, &pick.name))
-                            .child(text(tr("Reading the creator's page")).font(SMALL).color(u.muted)),
+                            .child(row().key("browse-creator-facts-wait").h(16.0).center_y().child(u.skeleton(160.0, 10.0))),
                     )
                     .child(actions),
             ));

@@ -155,6 +155,25 @@ pub(crate) fn grid_page(s: &State, u: &Ui) -> El {
         Some(head) => col().w_full().gap(16.0).child(head).child(body),
         None => body,
     };
+    // One keyed body per tab, so a tab press fades the new one in (`page_enter`). A creator's
+    // page drills in from the right and its Back link drills the grid back from the left.
+    let body = match f.creator.as_ref().filter(|_| !collecting) {
+        Some(pick) => col()
+            .key(format!("browse-body-page-creator-{}", pick.id))
+            .w_full()
+            .transition(crate::motion::drill(1))
+            .child(body),
+        None if s.browse_view.w4.creator.back => col()
+            .key(format!("browse-body-page-{}", s.browse_view.tab.id()))
+            .w_full()
+            .transition(crate::motion::drill(-1))
+            .child(body),
+        None => col()
+            .key(format!("browse-body-{}", s.browse_view.tab.id()))
+            .w_full()
+            .transition(crate::motion::page_enter())
+            .child(body),
+    };
 
     let detail = if collecting {
         s.browse_view
@@ -218,7 +237,7 @@ pub(crate) fn creator_rail(s: &State, u: &Ui) -> Option<El> {
             name: hit.name.clone(),
         };
         strip = strip.child(
-            row()
+            crate::motion::sinks(row())
                 .key(format!("browse-creator-{}", hit.id))
                 .h(36.0)
                 .pl(4.0)
@@ -294,19 +313,20 @@ pub(crate) fn pagination(s: &State, u: &Ui) -> Option<El> {
         .center()
         .pt(8.0)
         .child(
-            u.icon_button(&icons::CHEVRON_LEFT, "Previous page")
-                .key("browse-page-prev")
-                .disabled(current == 1)
-                .opacity(if current == 1 { 0.4 } else { 1.0 })
-                .cursor(rune::Cursor::Pointer)
-                .on_press(move |st: &mut State| {
-                    crate::data::start_browse_fetch(st, current.saturating_sub(1).max(1));
-                }),
+            u.off(
+                u.icon_button(&icons::CHEVRON_LEFT, "Previous page")
+                    .key("browse-page-prev")
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(move |st: &mut State| {
+                        crate::data::start_browse_fetch(st, current.saturating_sub(1).max(1));
+                    }),
+                current == 1,
+            ),
         );
     for number in first..=last {
         let on = number == current;
         bar = bar.child(
-            row()
+            crate::motion::sinks(row())
                 .key(format!("browse-page-{number}"))
                 .h(32.0)
                 .w(36.0)
@@ -332,14 +352,15 @@ pub(crate) fn pagination(s: &State, u: &Ui) -> Option<El> {
         );
     }
     bar = bar.child(
-        u.icon_button(&icons::CHEVRON_RIGHT, "Next page")
-            .key("browse-page-next")
-            .disabled(current >= count)
-            .opacity(if current >= count { 0.4 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
-            .on_press(move |st: &mut State| {
-                crate::data::start_browse_fetch(st, (current + 1).min(count));
-            }),
+        u.off(
+            u.icon_button(&icons::CHEVRON_RIGHT, "Next page")
+                .key("browse-page-next")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(move |st: &mut State| {
+                    crate::data::start_browse_fetch(st, (current + 1).min(count));
+                }),
+            current >= count,
+        ),
     );
     Some(bar.child(
         text(crate::screens::settings::i18n::fill(super::tree::tr("Page {} of {}"), &[&current.to_string(), &count.to_string()]))
