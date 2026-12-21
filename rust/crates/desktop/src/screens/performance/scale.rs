@@ -1,4 +1,5 @@
-//! The looks to frames scale: a stepped slider over the config tiers, lighter on the left.
+//! The looks to frames scale: the shared stepped slider over the config tiers, lighter on the
+//! left, with each stop's name under its mark.
 //!
 //! The first stop is "All", then one stop per tier that has configs. The thumb always sits on
 //! a real stop, so it never suggests a filter that is not on. Dragging moves it live (from
@@ -9,22 +10,22 @@
 use deadlock_core::performance::Tier;
 use rune::{Drag, El, Key, KeyEvent, Phase, Tx, col, el, row, text};
 
+use crate::ui::parts::SLIDER_H;
+
 use crate::app::State;
 use crate::ui::{BODY_MED, LABEL, SMALL, SMALL_NUM, Ui, switch_green};
 
 use super::{fill, tr};
 
-/// The whole control's height; the track line is centred at `LINE_Y`.
+/// The whole control's height; the track line is centred at `LINE_Y` (the shared slider's
+/// middle) and the stop names start at `LABEL_Y`.
 const H: f32 = 48.0;
-const LINE_Y: f32 = 14.0;
-const TRACK_H: f32 = 4.0;
-const STOP: f32 = 8.0;
-const THUMB_W: f32 = 12.0;
-const THUMB_H: f32 = 20.0;
+const LINE_Y: f32 = SLIDER_H / 2.0;
 const LABEL_Y: f32 = 28.0;
-/// The track's width bounds; it takes what the row leaves between them.
-const TRACK_MIN: f32 = 300.0;
-const TRACK_MAX: f32 = 440.0;
+/// The slider's width, its knob's width (`Ui::slider`) and the box a stop's name centres in.
+const TRACK_W: f32 = 360.0;
+const KNOB_W: f32 = 12.0;
+const LABEL_W: f32 = 88.0;
 
 /// The stop nearest to a point `x` on a track `width` wide with `n` evenly spaced stops.
 fn nearest(x: f32, width: f32, n: usize) -> usize {
@@ -44,39 +45,8 @@ pub fn tiers(rows: &[super::RowSummary]) -> Vec<(Tier, usize)> {
         .collect()
 }
 
-/// A stop's track cell: half the line to each side and the stop in the middle. Cells share the
-/// track equally, so stops sit evenly whatever width the track gets.
-fn stop_cell(u: &Ui, i: usize, n: usize, lit_left: bool, lit_right: bool, on: bool, filled: bool) -> El {
-    let half = |show: bool, lit: bool| {
-        el().w(0.0)
-            .grow(1.0)
-            .h(TRACK_H)
-            .fill(if lit { u.muted } else { u.over.alpha(0.12) })
-            .opacity(if show { 1.0 } else { 0.0 })
-    };
-    let stop = el()
-        .size(STOP, STOP)
-        .radius(1.0)
-        .fill(if on {
-            switch_green()
-        } else if filled {
-            u.muted
-        } else {
-            u.raised
-        })
-        .border(1.0, if on { switch_green() } else { u.hair_strong });
-    row()
-        .w(0.0)
-        .grow(1.0)
-        .h(THUMB_H)
-        .center_y()
-        .child(half(i > 0, lit_left))
-        .child(row().w(STOP).h(THUMB_H).center().child(stop))
-        .child(half(i + 1 < n, lit_right))
-}
-
-/// `on` is the tier of the applied config, its stop green like the toggles. `note` is the
-/// readout's second line.
+/// `on` is the tier of the applied config, its name marked green like the toggles. `note` is
+/// the readout's second line.
 pub fn view(s: &State, u: &Ui, rows: &[super::RowSummary], on: Option<Tier>, note: String) -> El {
     let tiers = tiers(rows);
     let total = rows.len();
@@ -85,27 +55,26 @@ pub fn view(s: &State, u: &Ui, rows: &[super::RowSummary], on: Option<Tier>, not
         std::iter::once((None, total)).chain(tiers.iter().map(|(t, n)| (Some(*t), *n))).collect();
     let n = stops.len();
     let index = |t: Option<Tier>| stops.iter().position(|(x, _)| *x == t).unwrap_or(0);
-    // What the thumb shows: the stop being dragged to, else the filter.
+    // What the knob shows: the stop being dragged to, else the filter.
     let shown = s.performance.drag_tier.unwrap_or(s.performance.tier);
     let picked = index(shown);
 
-    let mut cells = row().w_full().h(THUMB_H).a11y_hidden();
-    let mut labels = row().w_full().h(16.0).a11y_hidden();
+    // Each stop's name, centred under its mark in the shared stepped slider.
+    let last = n.saturating_sub(1).max(1) as f32;
+    let mut labels = el().w(TRACK_W).h(16.0).a11y_hidden();
     for (i, (tier, _)) in stops.iter().enumerate() {
-        let lit_left = i > 0 && i <= picked;
-        let lit_right = i < picked;
-        cells = cells.child(stop_cell(u, i, n, lit_left, lit_right, false, i < picked));
         let applied = tier.is_some() && on == *tier;
         let label = match tier {
             Some(tier) => tr(tier.label()),
             None => tr("All"),
         };
+        let x = (TRACK_W - KNOB_W) * i as f32 / last + KNOB_W / 2.0;
         labels = labels.child(
             // The applied config's tier carries a small green mark beside its name, like "On" in
-            // the list, so it never reads as a second thumb on the track.
+            // the list, so it never reads as a second knob on the track.
             row()
-                .w(0.0)
-                .grow(1.0)
+                .absolute(x - LABEL_W / 2.0, 0.0)
+                .w(LABEL_W)
                 .h(16.0)
                 .gap(4.0)
                 .center()
@@ -118,50 +87,17 @@ pub fn view(s: &State, u: &Ui, rows: &[super::RowSummary], on: Option<Tier>, not
                 ),
         );
     }
-    // The thumb, drawn as an overlay row of the same cells so it lands on its stop without
-    // knowing the track's width.
-    let mut overlay = row().absolute(0.0, LINE_Y - THUMB_H / 2.0).w_full().h(THUMB_H).a11y_hidden();
-    for i in 0..n {
-        let mut c = row().w(0.0).grow(1.0).h(THUMB_H).center();
-        if i == picked {
-            // The thumb is a new element in its new cell: matched, it flies there from the old
-            // one on `fast` after a key step or a release (drags land at once).
-            c = c.child(crate::motion::follows(
-                el().size(THUMB_W, THUMB_H).radius(2.0).fill(u.prose).border(1.0, u.bg),
-                "perf-scale-thumb",
-            ));
-        }
-        overlay = overlay.child(c);
-    }
-    let cell_col = col()
-        .w_full()
-        .child(el().h(LINE_Y - THUMB_H / 2.0))
-        .child(cells)
-        .child(el().h(LABEL_Y - LINE_Y - THUMB_H / 2.0))
-        .child(labels)
-        .child(overlay);
 
     let order: Vec<Option<Tier>> = stops.iter().map(|(t, _)| *t).collect();
     let drag_order = order.clone();
     let key_order = order;
-    let track = row()
-        .key("perf-scale")
-        .w(0.0)
-        .grow(1.0)
-        .min_w(TRACK_MIN)
-        .max_w(TRACK_MAX)
-        .h(H)
-        .focusable(true)
-        .role("slider")
-        .label(tr("Looks to frames").to_string())
+    let slider = u
+        .slider_stepped("perf-scale", tr("Looks to frames"), n, picked, TRACK_W)
         .a11y_value(match stops[picked].0 {
             Some(tier) => tr(tier.label()).to_string(),
             None => tr("All tiers").to_string(),
         })
-        .cursor(rune::Cursor::Pointer)
-        .child(cell_col)
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {
-            // Cells of equal width: the cell under the pointer is the nearest stop.
             let n = drag_order.len();
             if n == 0 {
                 return;
@@ -170,8 +106,8 @@ pub fn view(s: &State, u: &Ui, rows: &[super::RowSummary], on: Option<Tier>, not
                 st.performance.drag_tier = None;
                 return;
             }
-            let cell = d.w.max(1.0) / n as f32;
-            let i = nearest(d.x - cell / 2.0, d.w - cell, n);
+            // The knob's centre runs from half a knob in to half a knob short of the end.
+            let i = nearest(d.x - KNOB_W / 2.0, d.w - KNOB_W, n);
             match d.phase {
                 Phase::Up => {
                     st.performance.tier = drag_order[i];
@@ -194,6 +130,7 @@ pub fn view(s: &State, u: &Ui, rows: &[super::RowSummary], on: Option<Tier>, not
             st.performance.tier = key_order[next];
             true
         });
+    let track = col().w(TRACK_W).h(H).gap(LABEL_Y - SLIDER_H).child(slider).child(labels);
 
     // Ends sit on the track line.
     let end = |label: &str, w: f32, right: bool| {

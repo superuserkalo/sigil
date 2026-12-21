@@ -28,7 +28,7 @@ use crate::model::Screen;
 use crate::screens::settings::i18n::fill;
 use crate::screens::subpage;
 use crate::ui::{
-    ActionKind, BODY, BODY_MED, DISPLAY, H1, H2, LABEL, MONO, PAGE_TOP, PAGE_X, SMALL, SMALL_NUM, Ui,
+    ActionKind, BODY, BODY_MED, DISPLAY, H1, H2, LABEL, MONO, PAGE_TOP, PAGE_X, SMALL, SMALL_NUM, Tone, Ui,
 };
 
 mod de;
@@ -294,6 +294,7 @@ pub fn ensure_catalog(st: &mut State) {
 /// the disk cache on the next visit (`ensure_catalog`). Kept while a load or a GitHub check runs,
 /// whose result would bring them back anyway.
 pub fn release(st: &mut State) {
+    DEPTH.with(|cell| cell.set(None));
     // Demo and headless configs are not on disk to read again.
     if simulated(st) || st.performance.load_job.is_running() || st.performance.fetch_job.is_running() {
         return;
@@ -741,13 +742,13 @@ fn start_keep_video(st: &mut State) {
         if let Some(Ok(status)) = &mut st.performance.status {
             status.video = None;
         }
-        st.performance.message = Some((tr("Kept. Sigil will not change these values back.").into(), false));
+        st.performance.message = Some((tr("Kept.").into(), false));
         return;
     }
     let wake = st.wake.clone();
     st.performance.write_job.start(wake, || {
         video::keep_install(&data_dir())
-            .map(|_| tr("Kept. Sigil will not change these values back.").to_string())
+            .map(|_| tr("Kept.").to_string())
             .map_err(|error| error.to_string())
     });
 }
@@ -845,33 +846,63 @@ pub fn poll(st: &mut State) -> bool {
     changed
 }
 
+thread_local! {
+    /// The depth of the subpage the view last drew (the list 0, a config's page or CompLock 1,
+    /// the editor over a config 2) and the way it last moved. `release` forgets it, so a page
+    /// entered from the sidebar fades in rather than drilling. UI thread only.
+    static DEPTH: std::cell::Cell<Option<(u8, i8)>> = const { std::cell::Cell::new(None) };
+}
+
+/// Which way the page moved to `depth`: 1 drills in from the right, -1 back from the left, 0
+/// is an entry (a fade).
+fn moved_to(depth: u8) -> i8 {
+    DEPTH.with(|cell| {
+        let dir = match cell.get() {
+            Some((was, _)) if was < depth => 1,
+            Some((was, _)) if was > depth => -1,
+            Some((_, dir)) => dir,
+            None => 0,
+        };
+        cell.set(Some((depth, dir)));
+        dir
+    })
+}
+
 pub fn view(s: &State, u: &Ui) -> El {
     if s.performance.benchmark.open {
-        return scroll("perf-bench", benchmark::view(s, u));
+        return scroll("perf-bench", 1, benchmark::view(s, u));
     }
     if let Some(compare) = &s.performance.compare
         && let Some(b) = &compare.b
     {
-        return scroll("perf-compare", compare::view(s, u, compare, b));
+        return scroll("perf-compare", 1, compare::view(s, u, compare, b));
     }
     if s.performance.hosted.is_some() {
-        return scroll("perf-hosted", hosted::view(s, u));
+        return scroll("perf-hosted", 1, hosted::view(s, u));
     }
     if s.performance.complock.open {
-        return scroll("perf-complock", complock::view(s, u));
+        return scroll("perf-complock", 1, complock::view(s, u));
     }
     if s.performance.editor.is_some() {
-        return scroll("perf-editor", editor::view(s, u));
+        let depth = if s.performance.open.is_some() { 2 } else { 1 };
+        return scroll("perf-editor", depth, editor::view(s, u));
     }
     if let Some(id) = s.performance.open.clone()
         && let Some(config) = config(s, &id)
     {
-        return scroll("perf-detail", detail::page(s, u, config));
+        return scroll("perf-detail", 1, detail::page(s, u, config));
     }
-    scroll("perf-list", list_page(s, u))
+    scroll("perf-list", 0, list_page(s, u))
 }
 
-fn scroll(key: &str, page: El) -> El {
+/// A subpage in its own scroll, drilling in from the right when it opens over its parent and
+/// from the left when Back returns to it (`motion::drill`); entered from the sidebar, it fades.
+fn scroll(key: &str, depth: u8, page: El) -> El {
+    let body = col().w_full();
+    let body = match moved_to(depth) {
+        0 => body.key(format!("{key}-body")).transition(crate::motion::page_enter()),
+        dir => body.key(format!("{key}-page-body")).transition(crate::motion::drill(dir)),
+    };
     crate::ui::Ui::new().scroll_area(col()
         .key(format!("{key}-scroll"))
         .w_full()
@@ -880,7 +911,7 @@ fn scroll(key: &str, page: El) -> El {
         .scroll(ScrollSpec {
             stick_bottom: false,
         })
-        .child(page))
+        .child(body.child(page)))
 }
 
 fn page(key: &str) -> El {
@@ -897,15 +928,15 @@ fn page(key: &str) -> El {
 
 fn list_page(s: &State, u: &Ui) -> El {
     let fetching = s.performance.fetch == Fetch::Running;
-    let refresh = u
-        .icon_button(&icons::REFRESH_CW, tr("Check GitHub for new versions"))
-        .key("perf-refresh")
-        .opacity(if fetching { 0.4 } else { 1.0 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(|st: &mut State| {
-            start_fetch(st);
-            start_read(st);
-        });
+    let refresh = u.off(
+        u.icon_block(&icons::REFRESH_CW, tr("Check GitHub for new versions"))
+            .key("perf-refresh")
+            .on_press(|st: &mut State| {
+                start_fetch(st);
+                start_read(st);
+            }),
+        fetching,
+    );
     let mut actions = row().gap(8.0).center_y();
     if s.game_detected && s.game_root.is_some() {
         actions = actions.child(
@@ -933,7 +964,7 @@ fn list_page(s: &State, u: &Ui) -> El {
         return page.child(u.empty_state(
             "",
             tr("Deadlock was not found"),
-            tr("Performance configs are written into the game's gameinfo.gi. Set the game folder in Settings."),
+            tr("Set the game folder in Settings."),
             Some(
                 u.action(tr("Open Settings"), ActionKind::Secondary)
                     .cursor(rune::Cursor::Pointer)
@@ -968,7 +999,7 @@ fn list_page(s: &State, u: &Ui) -> El {
     page.child(toolbar(s, u, &rows))
         .child(groups(s, u, &rows))
         .child(
-            text(tr("GitHub configs come from OptimizationLock and OptiLock, shared by their authors under GPL-3.0. GameBanana configs stay on their pages."))
+            text(tr("Sources: OptimizationLock, OptiLock (GPL-3.0), GameBanana"))
                 .font(SMALL)
                 .color(u.muted)
                 .wrap(),
@@ -984,7 +1015,7 @@ fn first_run(s: &State, u: &Ui) -> El {
             &if error.contains("rate limit") {
                 error.clone()
             } else {
-                tr("Sigil downloads the configs from their authors once, then works offline. Check your connection and try again.").to_string()
+                tr("Could not download the configs.").to_string()
             },
             Some(
                 u.action(tr("Try again"), ActionKind::Secondary)
@@ -996,7 +1027,7 @@ fn first_run(s: &State, u: &Ui) -> El {
         _ => u.empty_state(
             "",
             tr("Getting configs from GitHub"),
-            tr("This happens once. After that the page works offline."),
+            "",
             None,
         ),
     }
@@ -1010,27 +1041,27 @@ fn current(s: &State, u: &Ui) -> El {
     let mut trade = String::new();
     // CompLock is on: its own page holds the actions.
     let mut complock_on = false;
-    let (title, detail, dot): (String, String, Color) = match &s.performance.status {
+    let (title, detail, tone): (String, String, Tone) = match &s.performance.status {
         None if !s.performance.loaded => (
             tr("Reading gameinfo.gi").into(),
             String::new(),
-            Color::WHITE.alpha(0.22),
+            Tone::Quiet,
         ),
         None => (
             tr("Stock settings").into(),
             String::new(),
-            Color::WHITE.alpha(0.22),
+            Tone::Quiet,
         ),
         Some(Err(error)) => (
             tr("gameinfo.gi could not be read").into(),
             error.clone(),
-            u.rose,
+            Tone::Bad,
         ),
         Some(Ok(status)) => match &status.applied {
             Applied::Foreign => (
                 tr("Grimoire has a config on").into(),
                 tr("Turn it off in Grimoire before picking one here.").into(),
-                u.amber,
+                Tone::Warn,
             ),
             Applied::None if status.reset.is_some() => {
                 let Some(record) = status.reset.clone() else { unreachable!("checked by the guard") };
@@ -1058,22 +1089,14 @@ fn current(s: &State, u: &Ui) -> El {
                 );
                 (
                     fill(tr("{} is no longer in gameinfo.gi"), &[&record.name]),
-                    tr("A game update or Steam's file check put Valve's file back. The game runs stock until you apply again.").into(),
-                    u.amber,
+                    tr("Reset by a game update. Apply again.").into(),
+                    Tone::Warn,
                 )
             }
             Applied::None => (
                 tr("Stock settings").into(),
-                if s.performance
-                    .catalog
-                    .as_ref()
-                    .is_some_and(|c| !c.is_empty())
-                {
-                    tr("The game runs as Valve ships it. Pick a config below to raise your frame rate.").into()
-                } else {
-                    tr("The game runs as Valve ships it.").into()
-                },
-                Color::WHITE.alpha(0.22),
+                String::new(),
+                Tone::Quiet,
             ),
             Applied::Config { id, .. } => {
                 let found = config(s, id);
@@ -1151,64 +1174,29 @@ fn current(s: &State, u: &Ui) -> El {
                 (
                     fill(tr("{} is on"), &[&name]),
                     dots(&parts),
-                    crate::ui::switch_green(),
+                    Tone::Ok,
                 )
             }
         },
     };
-    // Stock reads as an empty square; on, foreign and errors fill it with their colour.
-    let stock = dot == Color::WHITE.alpha(0.22);
-    let mark = el()
-        .size(8.0, 8.0)
-        .radius(1.0)
-        .fill(if stock { Color::TRANSPARENT } else { dot })
-        .border(1.0, if stock { u.muted } else { dot })
-        .a11y_hidden();
-    let has_trade = !trade.is_empty();
-    let mut text_col = col()
-        .grow(1.0)
-        .min_w(0.0)
-        .gap(2.0)
-        .child(
-            row()
-                .h(20.0)
-                .gap(10.0)
-                .center_y()
-                .child(mark)
-                .child(text(title).font(BODY_MED).color(u.ink).truncate()),
-        );
-    if has_trade {
-        text_col = text_col.child(
-            row().h(18.0).pl(18.0).child(text(trade).font(BODY).color(u.prose).truncate()),
-        );
-    }
-    text_col = text_col.child(
-        row()
-            .h(16.0)
-            .pl(18.0)
-            .child(text(detail).font(SMALL).color(u.muted).truncate()),
-    );
+    // One line under the title: what the config does for the player, then the facts.
+    let line = dots(&[trade, detail]);
     // The action slot keeps its width when empty or busy, so the text never reflows.
     let mut slot = row().min_w(216.0).h(32.0).gap(8.0).center_y().justify_end();
     if busy {
-        slot = slot.child(text(tr("Writing")).font(SMALL).color(u.muted));
+        slot = slot.child(
+            row()
+                .gap(8.0)
+                .center_y()
+                .child(u.busy())
+                .child(text(tr("Writing")).font(SMALL).color(u.muted)),
+        );
     } else {
         for action in actions {
             slot = slot.child(action);
         }
     }
-    let bar = row()
-        .key("perf-current")
-        .w_full()
-        .h(if has_trade { 76.0 } else { 56.0 })
-        .px(12.0)
-        .gap(12.0)
-        .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.raised)
-        .border(1.0, u.hair)
-        .child(text_col)
-        .child(slot);
+    let bar = u.notice(tone, &title, Some(&line), Some(slot)).key("perf-current");
     let mut out = col().w_full().gap(8.0).child(bar);
     if let Some(record) = stray_video(s) {
         let name = catalog::config(&record.config)
@@ -1369,7 +1357,6 @@ fn groups(s: &State, u: &Ui, rows: &[RowSummary]) -> El {
                                 .child(text(tr(tier.label())).font(BODY_MED).color(u.ink))
                                 .child(text(count.to_string()).font(SMALL_NUM).color(u.muted)),
                         )
-                        .child(text(tr(tier.blurb())).font(SMALL).color(u.muted).truncate()),
                 )
                 .child(list),
         );
@@ -1397,10 +1384,10 @@ fn config_row(s: &State, u: &Ui, config: &RowSummary, is_on: bool) -> El {
         .center_y()
         .child(text(config.name.clone()).font(BODY_MED).color(u.ink).truncate());
     if config.id == catalog::DEFAULT_ID {
-        name = name.child(chip(u, tr("Recommended")));
+        name = name.child(u.tag(tr("Recommended")));
     }
     if config.testing {
-        name = name.child(chip(u, tr("Testing")));
+        name = name.child(u.tag(tr("Testing")));
     }
     let meta = dots(&[
         config.author.clone(),
@@ -1452,12 +1439,13 @@ fn config_row(s: &State, u: &Ui, config: &RowSummary, is_on: bool) -> El {
             .cursor(rune::Cursor::Pointer)
             .on_press(move |st: &mut State| open_row(st, &open_id, false))
     } else {
-        u.action_m(tr("Apply"), ActionKind::Secondary)
-            .key(format!("perf-row-apply-{id}"))
-            .disabled(busy || config.settings.is_none())
-            .opacity(if busy || config.settings.is_none() { 0.45 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
-            .on_press(move |st: &mut State| ask_apply(st, &apply_id))
+        u.off(
+            u.action_m(tr("Apply"), ActionKind::Secondary)
+                .key(format!("perf-row-apply-{id}"))
+                .cursor(rune::Cursor::Pointer)
+                .on_press(move |st: &mut State| ask_apply(st, &apply_id)),
+            busy || config.settings.is_none(),
+        )
     };
     let compare_id = id.clone();
     let compare = u
@@ -1512,17 +1500,6 @@ fn ask_apply(st: &mut State, id: &str) {
         return;
     }
     st.performance.dialog = Some(Dialog::Apply(id.to_string()));
-}
-
-/// A small squared tag beside a name: "Recommended", "Testing".
-fn chip(u: &Ui, label: &str) -> El {
-    row()
-        .h(20.0)
-        .px(6.0)
-        .center()
-        .radius(2.0)
-        .fill(u.over.alpha(0.08))
-        .child(text(label.to_string()).font(crate::ui::MICRO).color(u.muted))
 }
 
 /// A `2026-11-07` config date in the chosen date format.
@@ -1647,7 +1624,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 tr("Write video settings?").to_string(),
                 vec![
                     fill(
-                        tr("Sets {} graphics settings in your video.txt. Resolution, window mode, V-Sync and frame cap stay yours."),
+                        tr("Sets {} graphics settings in video.txt."),
                         &[&set.settings.len().to_string()],
                     ),
                     tr("A backup is kept, and Restore puts your values back.").into(),
@@ -1662,7 +1639,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Dialog::KeepVideo => (
             tr("Keep these video settings?").to_string(),
             vec![
-                tr("Leaves video.txt as it is and stops Sigil from changing these values back. Restore and Turn off will no longer revert them.").into(),
+                tr("Keeps these values. Restore will skip them.").into(),
             ],
             u.action(tr("Keep"), ActionKind::Primary)
                 .key("perf-confirm-keep")
@@ -1672,7 +1649,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Dialog::RestoreVideo => (
             tr("Restore your video settings?").to_string(),
             vec![
-                tr("Puts back every video setting Sigil changed, unless you changed it in game since.").into(),
+                tr("Restores the video settings Sigil changed.").into(),
             ],
             u.action(tr("Restore"), ActionKind::Primary)
                 .key("perf-confirm-restore")

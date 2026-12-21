@@ -221,7 +221,7 @@ pub fn view(s: &State, u: &Ui, compare: &Compare, b: &Side) -> El {
     let (a_game, a_video) = changes(s, &a_side);
     let (b_game, b_video) = changes(s, b);
     let back = row().w_full().h(32.0).center_y().child(
-        u.pressable(
+        u.pressable_block(
             row()
                 .key("perf-compare-back")
                 .h(28.0)

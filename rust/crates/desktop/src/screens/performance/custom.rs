@@ -155,7 +155,7 @@ fn start_as_written(st: &mut State, id: String) {
     let wake = st.wake.clone();
     st.performance.write_job.start(wake, move || {
         performance::as_written::apply_to_install(&root, &data_dir(), &config).map_err(|e| e.to_string())?;
-        Ok(fill(tr("{} is on, as its author wrote it. It takes effect the next time you start the game."), &[config.name()]))
+        Ok(fill(tr("{} is on. Restart the game."), &[config.name()]))
     });
 }
 
@@ -213,7 +213,7 @@ pub fn poll(st: &mut State) -> bool {
             Ok((_, was_applied)) => {
                 if was_applied {
                     st.performance.message = Some((
-                        tr("Preset deleted. Its settings stay in gameinfo.gi until you turn them off; Sigil will not apply it again.").to_string(),
+                        tr("Preset deleted. Turn off to remove its settings.").to_string(),
                         false,
                     ));
                 }
@@ -298,14 +298,7 @@ pub fn detail_section(s: &State, u: &Ui, config: &Config) -> Option<El> {
                 .w_full()
                 .gap(12.0)
                 .center_y()
-                .child(
-                    text(tr("Apply as written uses the author's own ConVars values, in their order. Only plain values are taken and the rest of your file stays; your switches and edits do not apply then."))
-                        .font(SMALL)
-                        .color(u.muted)
-                        .wrap()
-                        .grow(1.0)
-                        .min_w(0.0),
-                )
+                .child(spacer())
                 .child(
                     u.action(tr("Apply as written"), ActionKind::Secondary)
                         .key("perf-as-written")
@@ -322,7 +315,7 @@ pub fn detail_section(s: &State, u: &Ui, config: &Config) -> Option<El> {
         let preset = s.performance.custom.store.as_ref().and_then(|store| store.get(config.id()));
         let line = match preset {
             Some(preset) => fill(
-                tr("Added from {} at commit {}. A custom preset sets plain values only: no engine edits or commands."),
+                tr("Added from {} at {}."),
                 &[&preset.repo, &preset.commit.chars().take(7).collect::<String>()],
             ),
             None => tr("A custom preset sets plain values only: no engine edits or commands.").to_string(),
@@ -437,7 +430,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             .gap(8.0)
             .child(text(fill(tr("Apply {} as written?"), &[config.name()])).font(H1).color(u.ink))
             .child(
-                text(tr("Merges the author's ConVars values into your gameinfo.gi. Only plain values are taken; your search paths and everything else stay. A stock copy is kept beside it, and Turn off puts it back."))
+                text(tr("Writes the ConVars into gameinfo.gi."))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),
@@ -462,7 +455,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         .gap(10.0)
         .child(text(tr("Add a preset from GitHub")).font(H1).color(u.ink))
         .child(
-            text(tr("Type a public repository. Sigil reads it at its newest commit and keeps a copy, so the preset never changes under you. Only plain values are used."))
+            text(tr("Public GitHub repository"))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -473,13 +466,14 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 .gap(8.0)
                 .center_y()
                 .child(el().grow(1.0).min_w(0.0).child(field(u, &add.repo, "perf-custom-repo", "owner/repository", repo_field)))
-                .child(
-                    u.action(if looking { tr("Looking up") } else { tr("Look up") }, ActionKind::Secondary)
+                .child(if looking {
+                    u.busy_action(tr("Looking up"), ActionKind::Secondary).key("perf-custom-lookup")
+                } else {
+                    u.action(tr("Look up"), ActionKind::Secondary)
                         .key("perf-custom-lookup")
-                        .opacity(if looking { 0.5 } else { 1.0 })
                         .cursor(rune::Cursor::Pointer)
-                        .on_press(start_inspect),
-                ),
+                        .on_press(start_inspect)
+                }),
         );
     if let Some(found) = &add.found {
         body = body
@@ -502,12 +496,17 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     if let Some(error) = &add.error {
         body = body.child(text(tr(error).to_string()).font(SMALL).color(u.rose).wrap());
     }
-    let confirm = u
-        .action(if importing { tr("Adding") } else { tr("Add") }, ActionKind::Primary)
-        .key("perf-custom-import")
-        .opacity(if add.found.is_some() && !importing { 1.0 } else { 0.4 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(start_import);
+    let confirm = if importing {
+        u.busy_action(tr("Adding"), ActionKind::Primary).key("perf-custom-import")
+    } else {
+        u.off(
+            u.action(tr("Add"), ActionKind::Primary)
+                .key("perf-custom-import")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(start_import),
+            add.found.is_none(),
+        )
+    };
     Some(shell(u, "perf-custom-dialog", body, confirm, close_add))
 }
 

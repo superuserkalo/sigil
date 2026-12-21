@@ -529,11 +529,7 @@ fn library_tile(u: &Ui, row: &LibraryCrosshair, on: bool) -> El {
     let id = row.id.clone();
     let menu_id = row.id.clone();
     let meta = meta(row);
-    col()
-        .key(format!("crosshair-community-{}", row.id))
-        .w(TILE_W)
-        .gap(4.0)
-        .items_center()
+    u.pressable_block(col().key(format!("crosshair-community-{}", row.id)).w(TILE_W).gap(4.0).items_center().radius(crate::ui::r_block()))
         .focusable(true)
         .role("button")
         .label(format!("Load {}, {meta}", row.name))
@@ -579,7 +575,7 @@ fn ghost_tile(u: &Ui, index: usize) -> El {
         .items_center()
         .a11y_hidden()
         .child(el().size(TILE, TILE).radius(crate::ui::r(4.0)).fill(oklab_dark()).border(1.0, u.hair))
-        .child(el().w(56.0).h(8.0).radius(crate::ui::r(2.0)).fill(u.hair))
+        .child(u.skeleton(56.0, 8.0))
 }
 
 /// The Load more tile at the end of the strip.
@@ -591,7 +587,7 @@ fn more_tile(u: &Ui, busy: bool, failed: bool) -> El {
     } else {
         tr("Load more")
     };
-    let mut tile = col()
+    let mut tile = crate::motion::sinks(col())
         .key("crosshair-community-more")
         .w(TILE_W)
         .gap(6.0)
@@ -605,11 +601,13 @@ fn more_tile(u: &Ui, busy: bool, failed: bool) -> El {
                 .border(1.0, u.hair)
                 .hover(Color::WHITE.alpha(0.05))
                 .center()
-                .child(
+                .child(if busy {
+                    u.busy()
+                } else {
                     icon(if failed { &icons::REFRESH_CW } else { &icons::CHEVRON_RIGHT }, 16.0)
                         .color(u.muted)
-                        .a11y_hidden(),
-                ),
+                        .a11y_hidden()
+                }),
         )
         .child(text(label.to_string()).font(SMALL).color(u.muted).a11y_hidden());
     if !busy {
@@ -738,7 +736,7 @@ pub fn report_dialog(st: &State, u: &Ui) -> Option<El> {
                     .child(text(tr("Report this crosshair?")).font(crate::ui::H1).color(u.ink))
                     .child(
                         text(super::fill(
-                            tr("{} is hidden from your list at once. Crosshairs that several players report are taken down for review."),
+                            tr("Hides {} from your list."),
                             &[name],
                         ))
                         .font(BODY)
@@ -783,7 +781,7 @@ pub fn publish_dialog(st: &State, u: &Ui, name: &TextEdit, error: Option<&str>) 
         .w_full()
         .gap(8.0)
         .child(
-            text(tr("Everyone using Sigil will see this crosshair and its name. You can remove it from the library later."))
+            text(tr("Public: the crosshair and its name."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -816,13 +814,17 @@ pub fn publish_dialog(st: &State, u: &Ui, name: &TextEdit, error: Option<&str>) 
     if let Some(error) = error {
         body = body.child(crate::notify::feedback::error_line(u, "crosshair-publish-error", error));
     }
-    let confirm = u
-        .action(if busy { tr("Publishing") } else { tr("Publish") }, ActionKind::Primary)
-        .key("crosshair-publish-confirm")
-        .disabled(!ready)
-        .opacity(if ready { 1.0 } else { 0.45 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(submit_publish);
+    let confirm = if busy {
+        u.busy_action(tr("Publishing"), ActionKind::Primary).key("crosshair-publish-confirm")
+    } else {
+        u.off(
+            u.action(tr("Publish"), ActionKind::Primary)
+                .key("crosshair-publish-confirm")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(submit_publish),
+            !ready,
+        )
+    };
     super::preset_shell(
         u,
         "crosshair-publish-dialog",
@@ -842,29 +844,37 @@ pub fn publish_control(st: &State, u: &Ui) -> El {
         && published(st, &id).is_some()
     {
         let busy = st.crosshair.community.remove.is_running();
+        if busy {
+            return u
+                .busy_action(tr("Removing"), ActionKind::Ghost)
+                .h(24.0)
+                .pl(6.0)
+                .pr(8.0)
+                .key("crosshair-preset-unpublish");
+        }
         return u
-            .icon_action(&icons::X, if busy { tr("Removing") } else { tr("Remove from library") }, ActionKind::Ghost)
+            .icon_action(&icons::X, tr("Remove from library"), ActionKind::Ghost)
             .h(24.0)
             .pl(6.0)
             .pr(8.0)
             .key("crosshair-preset-unpublish")
-            .disabled(busy)
             .cursor(rune::Cursor::Pointer)
             .on_press(move |st: &mut State| remove(st, &id));
     }
     let off = saved.is_none();
     let id = saved.unwrap_or_default();
-    u.icon_button(&icons::UPLOAD, tr("Publish to the library"))
-        .key("crosshair-preset-publish")
-        .size(24.0, 24.0)
-        .disabled(off)
-        .opacity(if off { 0.45 } else { 1.0 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(move |st: &mut State| {
-            if !id.is_empty() {
-                open_publish(st, &id)
-            }
-        })
+    u.off(
+        u.icon_button(&icons::UPLOAD, tr("Publish to the library"))
+            .key("crosshair-preset-publish")
+            .size(24.0, 24.0)
+            .cursor(rune::Cursor::Pointer)
+            .on_press(move |st: &mut State| {
+                if !id.is_empty() {
+                    open_publish(st, &id)
+                }
+            }),
+        off,
+    )
 }
 
 /// The small globe on a saved preset's art that is in the library.

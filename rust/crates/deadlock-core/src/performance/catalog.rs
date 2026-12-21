@@ -368,7 +368,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         file: "gameinfo.gi",
         videos: &[],
         testing: false,
-        note: "A competitive config. Its archive also holds mods, which Sigil leaves alone.",
+        note: "Competitive config",
         gamebanana: Some(HostedRef {
             mod_id: 671812,
             file_id: None,
@@ -385,7 +385,7 @@ pub const CONFIGS: &[ConfigDef] = &[
         file: "gameinfo.gi",
         videos: &[],
         testing: false,
-        note: "Piggy's config, reposted on GameBanana. A second file has a minimum-spec config.",
+        note: "Piggy's config on GameBanana",
         gamebanana: Some(HostedRef {
             mod_id: 650519,
             file_id: Some(1670703),

@@ -60,7 +60,7 @@ fn sources(st: &State) -> Vec<Source> {
 /// Import from game: the first file that holds a crosshair wins. Read only.
 pub fn import(st: &mut State) {
     if st.game_root.is_none() {
-        st.crosshair.log = Some(tr("No Deadlock install found, so there is no in-game crosshair to import.").to_string());
+        st.crosshair.log = Some(tr("Game not found").to_string());
         st.crosshair.tone = Tone::Warn;
         return;
     }
@@ -154,7 +154,7 @@ pub fn pages_note(s: &State, u: &Ui) -> Option<El> {
             .py(6.0)
             .center_y()
             .child(
-                text(tr("autoexec.cfg still sets the crosshair Sigil wrote, so the game resets your in-game crosshair at every start."))
+                text(tr("autoexec.cfg still sets Sigil's crosshair."))
                     .font(SMALL)
                     .color(u.muted)
                     .wrap()

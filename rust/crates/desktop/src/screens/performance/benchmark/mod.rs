@@ -344,7 +344,7 @@ pub fn blockers(s: &State) -> Vec<String> {
     let running = s.launch.monitor.running();
     out.extend(session::blockers(root, &data_dir(), running).into_iter().map(|b| tr(b).to_string()));
     if deadlock_core::deploy::launch_blocker(root, false).is_some() {
-        out.push(tr("gameinfo.gi needs a fix before the game can start. Open Launch and fix it first.").to_string());
+        out.push(tr("Fix gameinfo.gi first.").to_string());
     }
     out
 }
@@ -359,7 +359,7 @@ pub fn changes(spec: &RunSpec, steam: bool) -> Vec<String> {
         out.push(tr("Adds one exec line to autoexec.cfg (Steam's program was not found).").to_string());
     }
     if let Display::Fixed { width, height } = spec.display {
-        out.push(fill(tr("Starts the game in a {} window and puts your video settings back after each pass."), &[&format!("{width} x {height}")]));
+        out.push(fill(tr("Runs in a {} window."), &[&format!("{width} x {height}")]));
     }
     match &spec.test {
         Test::ModsVsVanilla => out.push(tr("Sets your mods aside for the vanilla passes.").to_string()),
@@ -367,7 +367,6 @@ pub fn changes(spec: &RunSpec, steam: bool) -> Vec<String> {
         Test::CostSearch { .. } => out.push(tr("Switches groups of mods off, one group a pass.").to_string()),
         _ => {}
     }
-    out.push(tr("Puts all of it back after every pass, and on the next start if anything stops it.").to_string());
     out
 }
 
@@ -557,7 +556,7 @@ fn run_all(ctx: Ctx, shared: Arc<Mutex<Shared>>, stop: Arc<AtomicBool>, wake: Op
         if let Err(error) = session::prepare_pass(&ctx.root, &ctx.data, &prep) {
             let _ = session::restore(&ctx.data, false);
             failed(error.to_string(), &mut record);
-            break Outcome::Failed(tr("A pass could not be set up. Nothing is left changed.").to_string());
+            break Outcome::Failed(tr("Could not set up a pass.").to_string());
         }
         // The launch checks every Sigil launch makes: the Mod and Write lines, mods past 99.
         let _ = deadlock_core::deploy::ensure_launch_search_paths(&ctx.root);
@@ -970,7 +969,6 @@ mod tests {
         let spec = spec(&s).unwrap();
         let lines = changes(&spec, true);
         assert!(lines.iter().any(|l| l.contains("aside")));
-        assert!(lines.last().unwrap().contains("back"));
         assert!(changes(&spec, false).iter().any(|l| l.contains("autoexec")));
         assert!(minutes(&spec) >= 7);
     }

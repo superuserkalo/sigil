@@ -143,7 +143,7 @@ pub fn view(s: &State, u: &Ui) -> El {
         return page("perf-editor-page")
             .child(
                 row().w_full().h(32.0).center_y().child(
-                    row()
+                    crate::motion::sinks(row())
                         .key("perf-editor-back")
                         .h(28.0)
                         .gap(6.0)
@@ -236,7 +236,7 @@ pub fn view(s: &State, u: &Ui) -> El {
                 .h(32.0)
                 .center_y()
                 .child(
-                    row()
+                    crate::motion::sinks(row())
                         .key("perf-editor-back")
                         .h(28.0)
                         .pl(6.0)
@@ -304,12 +304,7 @@ pub fn view(s: &State, u: &Ui) -> El {
                 .truncate(),
         ),
         // With nothing to report, the line says what the page is for.
-        None => row().w_full().h(20.0).center_y().child(
-            text(tr("These are the values the config writes. Change one and apply; turning the config off puts the game's own values back."))
-                .font(SMALL)
-                .color(u.muted)
-                .truncate(),
-        ),
+        None => row().w_full().h(20.0),
     };
     let mut out = page("perf-editor-page").gap(16.0).child(head.child(message));
 
@@ -581,7 +576,8 @@ fn entry_row(u: &Ui, config: &Config, entry: Entry) -> El {
 }
 
 fn small_button(u: &Ui, glyph: &'static rune::Icon, label: &str) -> El {
-    el().size(28.0, 28.0)
+    crate::motion::sinks(el())
+        .size(28.0, 28.0)
         .center()
         .radius(crate::ui::r(6.0))
         .hover(u.hover)
@@ -821,7 +817,7 @@ fn review_paste(st: &mut State) {
     let read = exchange::parse(&field.text);
     if read.is_empty() {
         *error = Some(
-            tr("No settings were found. Each line should hold a name and a value, like r_shadows 0.")
+            tr("No settings found. Use lines like r_shadows 0.")
                 .into(),
         );
         return;
@@ -1020,7 +1016,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Dialog::Import { error, .. } => (
             tr("Import settings").to_string(),
             vec![
-                tr("Paste ConVars or a ConVars block, or choose a file. Sigil reads the names and values it knows.").to_string(),
+                tr("Paste ConVars or choose a file.").to_string(),
                 error.clone().unwrap_or_default(),
             ],
             vec![

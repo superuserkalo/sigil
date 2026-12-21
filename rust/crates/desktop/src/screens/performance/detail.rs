@@ -14,7 +14,7 @@ const BIG_NUM: rune::TextStyle =
 
 fn back(u: &Ui) -> El {
     row().w_full().h(32.0).center_y().child(
-        row()
+        crate::motion::sinks(row())
             .key("perf-back")
             .h(28.0)
             .pl(6.0)
@@ -80,7 +80,7 @@ pub(super) fn page(s: &State, u: &Ui, config: &Config) -> El {
     };
     let blocked = busy || foreign || applied_now;
     let apply_id = id.clone();
-    let mut apply = row()
+    let mut apply = crate::motion::sinks(row())
         .key("perf-detail-apply")
         .w(132.0)
         .h(32.0)
@@ -324,7 +324,7 @@ fn engine(u: &Ui, config: &Config, options: &Options) -> El {
             u,
             tr("Engine section edits"),
             "",
-            tr("Edits outside ConVars. If matchmaking warns about unverified game files, turn these off."),
+            tr("Turn off if matchmaking reports unverified files."),
             None,
         ))
         .child(
@@ -354,13 +354,8 @@ fn edit(st: &mut State, id: &str, change: impl FnOnce(&mut Options)) {
 
 fn group_line(group: Group) -> &'static str {
     match group {
-        Group::Visibility => {
-            tr("Glows, outlines, health bars and tracers the author changed. On by default, as the author ships them.")
-        }
-        Group::Camera => {
-            tr("Field of view and camera angles the author changed. On by default, as the author ships them.")
-        }
-        Group::Devtools => tr("Hideout testing tools and debug drawing. Off unless you turn them on."),
+        Group::Visibility | Group::Camera => "",
+        Group::Devtools => tr("Hideout testing tools and debug drawing."),
     }
 }
 
@@ -562,7 +557,7 @@ fn video_section(s: &State, u: &Ui, config: &Config, options: &Options) -> El {
             .gap(12.0)
             .center_y()
             .child(
-                text(tr("Set these in game under Settings > Video, or let Sigil write them."))
+                text(tr("Set in game under Settings > Video, or write them here."))
                     .font(SMALL)
                     .color(u.muted)
                     .grow(1.0),
@@ -577,7 +572,7 @@ fn video_section(s: &State, u: &Ui, config: &Config, options: &Options) -> El {
                         }
                     }),
             ),
-        (None, None) => text(tr("Set these in game under Settings > Video. Sigil can write them once the game has created its video.txt: start Deadlock once."))
+        (None, None) => text(tr("Start Deadlock once to create video.txt."))
             .font(SMALL)
             .color(u.muted)
             .wrap(),
@@ -588,7 +583,7 @@ fn video_section(s: &State, u: &Ui, config: &Config, options: &Options) -> El {
         .child(section_head(
             u,
             tr("Recommended in-game settings"),
-            tr("The author tuned the config for these graphics settings. Your resolution, window mode, V-Sync and frame cap are not part of it."),
+            "",
             Some(trailing),
         ))
         .child(grid)

@@ -235,7 +235,7 @@ pub fn view(s: &State, u: &Ui) -> El {
         .unwrap_or("");
 
     let back = row().w_full().h(32.0).center_y().child(
-        row()
+        crate::motion::sinks(row())
             .key("perf-hosted-back")
             .h(28.0)
             .pl(6.0)
@@ -388,7 +388,7 @@ fn files(s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
                 .h(44.0)
                 .gap(8.0)
                 .center_y()
-                .child(icon(&icons::LOADER, 14.0).color(u.muted).a11y_hidden())
+                .child(u.busy())
                 .child(
                     text(tr("Reading the mod page from GameBanana"))
                         .font(BODY)
@@ -471,30 +471,31 @@ fn files(s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
                 ),
         );
     }
-    let mut primary = u.action(
-        if preparing {
-            tr("Downloading")
-        } else {
-            tr("Download and review")
-        },
-        ActionKind::Primary,
-    )
-    .key("perf-hosted-download")
-    .disabled(preparing || chosen.is_none())
-    .opacity(if preparing || chosen.is_none() { 0.45 } else { 1.0 })
-    .cursor(rune::Cursor::Pointer)
-    .on_press(start_prepare);
+    let mut primary = if preparing {
+        u.busy_action(tr("Downloading"), ActionKind::Primary).key("perf-hosted-download")
+    } else {
+        u.off(
+            u.action(tr("Download and review"), ActionKind::Primary)
+                .key("perf-hosted-download")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(start_prepare),
+            chosen.is_none(),
+        )
+    };
     // "Newer file" only when the page has a later upload than the file Sigil holds.
     let newer = held.is_some_and(|have| {
         page.newer_than(have, def.and_then(|def| def.gamebanana).and_then(|hosted| hosted.file_id))
             .is_some()
     });
     if cached && !newer {
-        primary = u.action(tr("Download again"), ActionKind::Secondary)
-            .key("perf-hosted-download")
-            .disabled(preparing)
-            .cursor(rune::Cursor::Pointer)
-            .on_press(start_prepare);
+        primary = if preparing {
+            u.busy_action(tr("Downloading"), ActionKind::Secondary).key("perf-hosted-download")
+        } else {
+            u.action(tr("Download again"), ActionKind::Secondary)
+                .key("perf-hosted-download")
+                .cursor(rune::Cursor::Pointer)
+                .on_press(start_prepare)
+        };
     }
     col()
         .w_full()
@@ -516,11 +517,11 @@ fn files(s: &State, u: &Ui, hosted: &Hosted, cached: bool) -> El {
                 )
                 .child(
                     text(if newer {
-                        tr("The author uploaded a newer file than the one Sigil has. Download and review it, then apply it again.")
+                        tr("Newer file available.")
                     } else if cached {
-                        tr("Sigil has the newest file on this page. Download again only to pick another file.")
+                        tr("Up to date.")
                     } else {
-                        tr("Some mod pages list several archives. Sigil reads the one you pick and shows the gameinfo files inside before anything is saved.")
+                        tr("Pick a file.")
                     })
                     .font(SMALL)
                     .color(u.muted)

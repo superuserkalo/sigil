@@ -439,30 +439,22 @@ pub fn view(s: &State, u: &Ui) -> El {
     let compact = crate::ui::fit() != crate::ui::Fit::Full;
     let labelled = |glyph: &'static rune::Icon, label: &str, key: &str| {
         if compact {
-            u.icon_button(glyph, label)
-                .key(key.to_string())
-                .fill(u.over.alpha(0.035))
-                .border(1.0, u.hair_strong)
+            u.icon_block(glyph, label).key(key.to_string())
         } else {
             u.icon_action(glyph, label, ActionKind::Secondary).key(key.to_string())
         }
     };
     let actions = vec![
-        u.icon_button(
+        u.icon_block(
             if pinned { &icons::PIN_OFF } else { &icons::PIN },
             tr(if pinned { "Unpin the window" } else { "Keep the window above other windows" }),
         )
         .key("crosshair-pin")
-        // Bordered like the labelled actions beside it, so the row is one control style.
-        .fill(if pinned { u.selected } else { u.over.alpha(0.035) })
-        .border(1.0, u.hair_strong)
         .checked(pinned)
         .cursor(rune::Cursor::Pointer)
         .on_press(toggle_pin),
-        u.icon_button(&icons::ROTATE_CCW, tr("Reset"))
+        u.icon_block(&icons::ROTATE_CCW, tr("Reset"))
             .key("crosshair-reset")
-            .fill(u.over.alpha(0.035))
-            .border(1.0, u.hair_strong)
             .cursor(rune::Cursor::Pointer)
             .on_press(|st: &mut State| {
                 st.crosshair.settings = deadlock_core::crosshair::Crosshair::default();
@@ -483,13 +475,14 @@ pub fn view(s: &State, u: &Ui) -> El {
             // Nothing to apply while the editor matches what the game has.
             let same = v.applied.as_ref() == Some(&v.settings);
             // The page's one primary action: it writes the crosshair to the game.
-            u.action(tr("Apply"), ActionKind::Primary)
-                .key("crosshair-apply")
-                .disabled(same)
-                .opacity(if same { 0.45 } else { 1.0 })
-                .help(if same { tr("The game already has this crosshair") } else { tr("Apply") })
-                .cursor(rune::Cursor::Pointer)
-                .on_press(|st: &mut State| st.crosshair.pending = true)
+            u.off(
+                u.action(tr("Apply"), ActionKind::Primary)
+                    .key("crosshair-apply")
+                    .help(if same { tr("The game already has this crosshair") } else { tr("Apply") })
+                    .cursor(rune::Cursor::Pointer)
+                    .on_press(|st: &mut State| st.crosshair.pending = true),
+                same,
+            )
         },
     ];
 
@@ -581,7 +574,7 @@ fn friendly(message: &str) -> String {
     {
         "The game has not saved a crosshair yet, so the defaults are shown.".to_string()
     } else if message.contains("No Deadlock install") && message.contains("machine_convars") {
-        "No Deadlock install found, so there is no in-game crosshair to import.".to_string()
+        tr("Game not found").to_string()
     } else {
         message.to_string()
     }
@@ -622,6 +615,7 @@ fn stage(s: &State, u: &Ui) -> El {
                 .absolute(-w / 2.0, -h / 2.0)
                 .size(w, h)
                 .pixels(pixels)
+                .transition(crate::motion::image_in())
                 .a11y_hidden(),
         );
     }
@@ -804,7 +798,7 @@ fn scene_bar(s: &State, u: &Ui) -> El {
             (Some(art), Scene::Sandbox) => Some(&art.sandbox_thumb),
             _ => None,
         };
-        let mut chip = el()
+        let mut chip = crate::motion::sinks(el())
             .key(format!("crosshair-scene-pick-{scene:?}"))
             .size(44.0, 28.0)
             .radius(crate::ui::r(4.0))
@@ -822,6 +816,7 @@ fn scene_bar(s: &State, u: &Ui) -> El {
             Some(pixels) => chip.child(
                 el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
                     .pixels_fit(pixels, rune::SurfaceFit::Fill)
+                    .transition(crate::motion::image_in())
                     .a11y_hidden(),
             ),
             None => chip.center().child(
@@ -859,7 +854,7 @@ fn view_bar(s: &State, u: &Ui) -> El {
     let at_max = v.zoom + 1 >= ZOOM_STEPS.len();
 
     let step = |glyph: &'static rune::Icon, label: &str, off: bool, delta: i32| {
-        let mut b = el()
+        let mut b = crate::motion::sinks(el())
             .key(format!("crosshair-zoom-{label}"))
             .size(28.0, 28.0)
             .center()
@@ -896,7 +891,8 @@ fn view_bar(s: &State, u: &Ui) -> El {
         .child(el().w(1.0).h(20.0).mx(4.0).fill(Color::WHITE.alpha(0.10)))
         .child(step(&icons::MINUS, "Zoom out", at_min, -1))
         .child(
-            el().key("crosshair-zoom-reset")
+            crate::motion::sinks(el())
+                .key("crosshair-zoom-reset")
                 .w(44.0)
                 .h(28.0)
                 .center()
@@ -1016,14 +1012,14 @@ fn game_section(s: &State, u: &Ui) -> El {
     } else if on {
         match &s.crosshair.w4_plan {
             Some(Ok((changed, files))) => fill(
-                tr("On: {} of {} hero settings files take the crosshair. Apply writes it again; turning it off restores your previous settings."),
+                tr("On · {} of {} heroes"),
                 &[&changed.to_string(), &files.to_string()],
             ),
             Some(Err(error)) => error.clone(),
-            None => tr("On: the crosshair is the game's default, hero overrides stay. Turning it off restores your previous settings.").to_string(),
+            None => tr("On · the game's default").to_string(),
         }
     } else {
-        tr("Applies the crosshair as the game's default and keeps hero overrides. Turning it off restores your previous settings. Close Deadlock first.").to_string()
+        tr("Sets the game's default crosshair. Close Deadlock first.").to_string()
     };
     rows()
         .child(
@@ -1383,7 +1379,8 @@ fn swatches(u: &Ui, crosshair: &deadlock_core::crosshair::Crosshair) -> El {
         let selected = crosshair.color_r == r && crosshair.color_g == g && crosshair.color_b == b;
         // The ring sits outside the swatch so a selected colour keeps its full size.
         row_el = row_el.child(
-            el().key(format!("swatch-{name}"))
+            crate::motion::sinks(el())
+                .key(format!("swatch-{name}"))
                 .size(24.0, 24.0)
                 .radius(crate::ui::r(4.0))
                 .border(1.0, if selected { u.ink } else { Color::TRANSPARENT })
@@ -1732,12 +1729,7 @@ fn presets_section(s: &State, u: &Ui) -> El {
     let rename_id = saved.clone().unwrap_or_default();
     let delete_id = rename_id.clone();
     let small = |glyph: &'static rune::Icon, label: &str, key: &str| {
-        u.icon_button(glyph, label)
-            .key(key.to_string())
-            .size(24.0, 24.0)
-            .disabled(off)
-            .opacity(if off { 0.45 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
+        u.off(u.icon_button(glyph, label).key(key.to_string()).size(24.0, 24.0).cursor(rune::Cursor::Pointer), off)
     };
     let trailing = row()
         .gap(4.0)
@@ -1862,7 +1854,7 @@ fn tile_with(u: &Ui, key: String, name: &str, c: &Crosshair, on: bool, mark: Opt
     let art = tile_art(u, c, on).children(mark);
     // The tile is wider than its art so names like "Cross and dot" fit on one line.
     // The whole tile, art and name, answers the pointer, as a card does.
-    u.pressable(col().key(key).w(TILE_W).gap(6.0).items_center().radius(crate::ui::r(4.0)))
+    u.pressable_block(col().key(key).w(TILE_W).gap(6.0).items_center().radius(crate::ui::r(4.0)))
         .focusable(true)
         .role("button")
         .label(format!("Load the {name} preset"))
@@ -2171,7 +2163,7 @@ fn delete_dialog(u: &Ui, name: &str, published: bool) -> El {
                     .wrap(),
             )
             .children(published.then(|| {
-                text(tr("It stays in the community library. Use Remove from library first to take it down."))
+                text(tr("Still in the community library."))
                     .font(BODY)
                     .color(u.muted)
                     .wrap()
@@ -2332,7 +2324,7 @@ fn remove_dialog(u: &Ui) -> El {
                 .gap(6.0)
                 .child(text(tr("Remove the crosshair from autoexec?")).font(H1).color(u.ink))
                 .child(
-                    text(tr("Takes Sigil's crosshair out of autoexec.cfg. Every other line stays, and the file is backed up first."))
+                    text(tr("Removes Sigil's crosshair from autoexec.cfg."))
                         .font(BODY)
                         .color(u.muted)
                         .wrap(),

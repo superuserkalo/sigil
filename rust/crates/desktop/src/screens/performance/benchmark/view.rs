@@ -89,22 +89,24 @@ pub fn view(s: &State, u: &Ui) -> El {
     out = out.child(u.page_head(
         "",
         tr("Benchmark"),
-        tr("Plays the same replay section as fast as your PC can, and measures every frame. Compare mods, configs and drivers the same way every time."),
+        "",
         None,
     ));
     out = out.child(tabs(s, u));
     if let Some((words, error)) = &page.message {
         out = out.child(line(words.clone(), if *error { u.rose } else { u.muted }));
     }
-    match page.tab {
-        Tab::Setup => out.child(setup(s, u)),
-        Tab::History => out.child(history(s, u)),
-    }
+    // One keyed body per tab, so a tab press fades the new one in.
+    let (key, body) = match page.tab {
+        Tab::Setup => ("bench-body-setup", setup(s, u)),
+        Tab::History => ("bench-body-history", history(s, u)),
+    };
+    out.child(col().key(key).w_full().transition(crate::motion::page_enter()).child(body))
 }
 
 fn back(u: &Ui) -> El {
     row().w_full().h(32.0).mb(-16.0).center_y().child(
-        row()
+        crate::motion::sinks(row())
             .key("bench-back")
             .h(28.0)
             .pl(6.0)
@@ -219,7 +221,7 @@ fn replays(s: &State, u: &Ui) -> El {
                 .radius(crate::ui::r(4.0))
                 .border(1.0, u.hair)
                 .child(text(tr("No replays yet")).font(BODY_MED).color(u.ink))
-                .child(line(tr("Watch any match in Deadlock once and its replay lands in the game's replays folder, where Sigil finds it. Or choose a .dem file."), u.muted)),
+                .child(line(tr("Watch a match once, or choose a .dem file."), u.muted)),
         );
     }
     let build = super::current_build(s);
@@ -265,7 +267,7 @@ fn replays(s: &State, u: &Ui) -> El {
         list = list.child(r);
     }
     c = c.child(list);
-    c.child(line(tr("Replays play only on the game build they were recorded on. After a patch, watch a new match and history starts a new line."), u.muted))
+    c
 }
 
 fn tests(s: &State, u: &Ui) -> El {
@@ -447,7 +449,7 @@ fn summary(s: &State, u: &Ui) -> El {
         })
         .unwrap_or_default();
     let mut foot = row().w_full().gap(12.0).center_y().child(text(machine).font(SMALL).color(u.muted).grow(1.0).min_w(0.0).truncate());
-    foot = foot.child(if ready { run.on_press(super::start) } else { run.opacity(0.4) });
+    foot = foot.child(if ready { run.on_press(super::start) } else { u.off(run, true) });
     c.child(u.divider()).child(foot)
 }
 
@@ -472,7 +474,7 @@ fn running_view(s: &State, u: &Ui, shared: &Shared) -> El {
     let mut step = row()
         .gap(10.0)
         .center_y()
-        .child(icon(&icons::LOADER, 14.0).color(u.accent).a11y_hidden())
+        .child(u.busy())
         .child(text(tr(shared.step.label())).font(BODY_MED).color(u.ink));
     if let Some(secs) = pass_secs {
         step = step.child(text(clock(secs)).font(TNUM).color(u.muted));
@@ -555,7 +557,7 @@ fn running_view(s: &State, u: &Ui, shared: &Shared) -> El {
             .w_full()
             .gap(12.0)
             .center_y()
-            .child(line(tr("Stop closes Deadlock and puts the cfg, your mods and autoexec.cfg back. Passes done so far are kept."), u.muted).grow(1.0).min_w(0.0))
+            .child(line(tr("Stop closes Deadlock. Finished passes are kept."), u.muted).grow(1.0).min_w(0.0))
             .child(
                 u.icon_action(&icons::SQUARE_STOP, tr("Stop"), ActionKind::Secondary)
                     .key("bench-stop")
@@ -621,7 +623,7 @@ fn result_view(s: &State, u: &Ui, run: &RunRecord) -> El {
                 card("bench-failed", u)
                     .child(row().gap(8.0).center_y().child(icon(&icons::CIRCLE_X, 16.0).color(u.rose).a11y_hidden()).child(text(tr("The run did not measure")).font(H2).color(u.ink)))
                     .child(line(why.clone(), u.muted))
-                    .child(line(tr("Nothing is left changed. The cfg, your mods and autoexec.cfg are as they were."), u.muted)),
+                    .child(line(tr("Stopped."), u.muted)),
             )
             .child(passes_table(s, u, run));
         }
@@ -832,7 +834,7 @@ fn cost(s: &State, u: &Ui, run: &RunRecord) -> El {
         Some(CostEnd::NothingMeasurable) => col()
             .gap(4.0)
             .child(text(tr("No mod stands out")).font(H1).color(u.ink))
-            .child(line(tr("No group of mods cost more than the noise. Your mods are light, or their cost is spread evenly."), u.muted)),
+            .child(line(tr("No mod costs more than the noise."), u.muted)),
         None => col().child(text(tr("The search did not finish")).font(H1).color(u.ink)),
     });
     let mut table = col().w_full();
@@ -872,7 +874,7 @@ fn graph_card(s: &State, u: &Ui, run: &RunRecord) -> El {
     c = c.child(head);
     if frames.is_empty() {
         let why = match run.source() {
-            Some(deadlock_core::benchmark::session::FrameSource::SummaryOnly) => tr("The game wrote only its summary line for this run, so there is no frame graph. Average FPS and percentiles come from that line."),
+            Some(deadlock_core::benchmark::session::FrameSource::SummaryOnly) => tr("No frame graph for this run."),
             _ => tr("No frames were stored for this run."),
         };
         return c.child(line(why, u.muted));
@@ -883,7 +885,7 @@ fn graph_card(s: &State, u: &Ui, run: &RunRecord) -> El {
         .collect();
     c = c.child(graph(u, &series));
     let note = match run.source() {
-        Some(src) => fill(tr("Each point is about {} seconds. Spikes are the slowest frame in that slice. Source: {}."), &[&format!("{:.1}", run.spec.length.seconds().unwrap_or(90) as f64 / 300.0), &super::lower(tr(src.label()))]),
+        Some(src) => fill(tr("{} s per point · {}"), &[&format!("{:.1}", run.spec.length.seconds().unwrap_or(90) as f64 / 300.0), &super::lower(tr(src.label()))]),
         None => String::new(),
     };
     c.child(line(note, u.muted))
@@ -937,7 +939,7 @@ fn passes_table(s: &State, u: &Ui, run: &RunRecord) -> El {
     let mut rows = col().w_full();
     for p in &run.passes {
         let sm = p.summary.clone().unwrap_or_default();
-        let label = if p.warmup { tr("Warm-up").to_string() } else { variant_label(s, run, &p.variant) };
+        let label = if p.warmup { tr("Warm-up, not counted").to_string() } else { variant_label(s, run, &p.variant) };
         let mut r = row()
             .key(format!("bench-pass-{}", p.index))
             .w_full()
@@ -974,7 +976,7 @@ fn passes_table(s: &State, u: &Ui, run: &RunRecord) -> El {
         .child(spacer())
         .child(el().w(100.0));
     t = t.child(col().w_full().child(head).child(rows));
-    t.child(line(tr("The warm-up pass fills the shader cache and is left out of the result."), u.muted))
+    t
 }
 
 fn ran_on(u: &Ui, run: &RunRecord) -> El {
@@ -1020,7 +1022,7 @@ fn history(s: &State, u: &Ui) -> El {
     if let Some(compare) = compare_panel(u, page) {
         c = c.child(compare);
     } else {
-        c = c.child(line(tr("Tick two runs to compare them: before and after a driver, a config, a profile or a mod."), u.muted));
+        c = c.child(line(tr("Tick two runs to compare."), u.muted));
     }
     let mut series: BTreeMap<String, Vec<&RunRecord>> = BTreeMap::new();
     for run in &page.runs {
@@ -1074,10 +1076,10 @@ fn compare_panel(u: &Ui, page: &Page) -> Option<El> {
     }
     let mut changed = col().w_full().gap(4.0).child(text(tr("What changed")).font(BODY_MED).color(u.ink));
     if same_settings && a.settings.performance_config != b.settings.performance_config {
-        changed = changed.child(line(tr("Both runs read the same settings in gameinfo.gi and video.txt, so they do not compare configs."), u.amber));
+        changed = changed.child(line(tr("Same settings in both runs."), u.amber));
     }
     if diffs.is_empty() {
-        changed = changed.child(line(tr("Same build, driver, settings and mods. The gap is the game or the PC on the day."), u.muted));
+        changed = changed.child(line(tr("Same setup."), u.muted));
     }
     for (k, va, vb) in diffs {
         changed = changed.child(
@@ -1091,7 +1093,7 @@ fn compare_panel(u: &Ui, page: &Page) -> Option<El> {
         );
     }
     if a.series_key() != b.series_key() {
-        changed = changed.child(line(tr("These runs played different replays or builds, so the numbers are not like for like."), u.amber));
+        changed = changed.child(line(tr("Different replay or build."), u.amber));
     }
     Some(
         col()
@@ -1149,18 +1151,13 @@ fn series_group(s: &State, u: &Ui, key: &str, runs: &[&RunRecord]) -> El {
             .fill(if picked { u.selected } else { Color::TRANSPARENT })
             .hover(u.hover)
             .child(
-                el().size(28.0, 28.0)
-                    .center()
-                    .radius(crate::ui::r(4.0))
-                    .hover(u.hover)
-                    .press(u.press_fill())
+                u.pressable_block(el().size(28.0, 28.0).center().radius(crate::ui::r_block()))
                     .focusable(true)
                     .role("checkbox")
                     .checked(picked)
                     .label(tr("Compare this run"))
-                    .cursor(rune::Cursor::Pointer)
                     .on_press(move |st: &mut State| super::toggle_pick(st, pick_id.clone()))
-                    .child(icon(if picked { &icons::SQUARE_CHECK } else { &icons::SQUARE }, 16.0).color(if picked { u.ink } else { u.muted }).a11y_hidden()),
+                    .child(u.checkbox(picked)),
             )
             .child(
                 row()

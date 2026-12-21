@@ -18,7 +18,7 @@ use crate::app::State;
 use crate::icons;
 use crate::jobs::Job;
 use crate::screens::settings::i18n::fill;
-use crate::ui::{ActionKind, BODY, BODY_MED, H1, H2, LABEL, SMALL, Ui};
+use crate::ui::{ActionKind, BODY, BODY_MED, H1, LABEL, SMALL, SMALL_NUM, Tone, Ui};
 
 use super::{data_dir, open_url, page, simulated, tr};
 
@@ -371,7 +371,7 @@ pub fn card(s: &State, u: &Ui) -> El {
         .gap(8.0)
         .center_y()
         .child(text(core::NAME).font(BODY_MED).color(u.ink))
-        .child(super::chip(u, tr("Pack")));
+        .child(u.tag(tr("Pack")));
     if on {
         name = name.child(
             row()
@@ -390,13 +390,12 @@ pub fn card(s: &State, u: &Ui) -> El {
                 ),
         );
     }
-    let line = match state {
-        Some(state) => fill(
-            tr("{} mods and the gameinfo.gi settings, version {}."),
-            &[&state.paks.len().to_string(), &state.version],
-        ),
-        None => tr("Engine settings plus optional mods: HUD++, Particle Pruning, Sound cap and more. Pick the parts you want.").to_string(),
-    };
+    let mut line = vec![fill(tr("By {}"), &[core::AUTHORS])];
+    if let Some(state) = state {
+        line.push(fill(tr("{} mods"), &[&state.paks.len().to_string()]));
+        line.push(fill(tr("Version {}"), &[&state.version]));
+    }
+    let line = super::dots(&line);
     let action = u
         .action_m(
             if update {
@@ -411,7 +410,7 @@ pub fn card(s: &State, u: &Ui) -> El {
         .key("perf-complock-open")
         .cursor(rune::Cursor::Pointer)
         .on_press(open);
-    u.pressable(
+    u.pressable_card(
         row()
             .key("perf-complock-card")
             .w_full()
@@ -434,8 +433,7 @@ pub fn card(s: &State, u: &Ui) -> El {
             .min_w(0.0)
             .gap(2.0)
             .child(name)
-            .child(text(fill(tr("By {}. Files come from deadlockconfig.com."), &[core::AUTHORS])).font(SMALL).color(u.muted).truncate())
-            .child(text(line).font(BODY).color(u.prose).truncate()),
+            .child(text(line).font(SMALL).color(u.muted).truncate()),
     )
     .child(action)
 }
@@ -444,7 +442,7 @@ pub fn card(s: &State, u: &Ui) -> El {
 
 fn back(u: &Ui) -> El {
     row().w_full().h(32.0).center_y().child(
-        row()
+        crate::motion::sinks(row())
             .key("perf-complock-back")
             .h(28.0)
             .pl(6.0)
@@ -475,15 +473,15 @@ fn link(u: &Ui, key: &str, label: &str, url: &'static str) -> El {
 pub fn view(s: &State, u: &Ui) -> El {
     let page = &s.performance.complock;
     let checking = page.fetch_job.is_running();
-    let refresh = u
-        .icon_button(&icons::REFRESH_CW, tr("Check deadlockconfig.com for a new version"))
-        .key("perf-complock-refresh")
-        .opacity(if checking { 0.4 } else { 1.0 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(|st: &mut State| {
-            start_fetch(st);
-            start_read(st);
-        });
+    let refresh = u.off(
+        u.icon_block(&icons::REFRESH_CW, tr("Check deadlockconfig.com for a new version"))
+            .key("perf-complock-refresh")
+            .on_press(|st: &mut State| {
+                start_fetch(st);
+                start_read(st);
+            }),
+        checking,
+    );
     let actions = row()
         .gap(8.0)
         .center_y()
@@ -514,7 +512,7 @@ pub fn view(s: &State, u: &Ui) -> El {
             None => u.empty_state(
                 "",
                 tr("Getting CompLock's list"),
-                tr("Sigil asks deadlockconfig.com for the parts. The files download only when you apply."),
+                "",
                 None,
             ),
         });
@@ -543,7 +541,7 @@ fn page_head(u: &Ui, actions: El) -> El {
                             .gap(4.0)
                             .child(text(core::NAME).font(H1).color(u.ink))
                             .child(
-                                text(fill(tr("A performance and competitive pack by {}."), &[core::AUTHORS]))
+                                text(fill(tr("By {}"), &[core::AUTHORS]))
                                     .font(BODY)
                                     .color(u.muted)
                                     .truncate(),
@@ -560,13 +558,7 @@ fn status(s: &State, u: &Ui) -> El {
     let disk = page.disk.as_ref();
     let mut lines: Vec<(String, bool)> = Vec::new();
     let (title, dot) = match page.state() {
-        None => {
-            lines.push((
-                tr("Pick the parts below, then Apply. Sigil downloads them from deadlockconfig.com only then.").to_string(),
-                false,
-            ));
-            (tr("Not set up").to_string(), None)
-        }
+        None => (tr("Not set up").to_string(), None),
         Some(state) => {
             let mut numbers: Vec<u16> =
                 disk.map(|d| d.placed.iter().filter_map(|(_, slot)| *slot).collect()).unwrap_or_default();
@@ -595,7 +587,7 @@ fn status(s: &State, u: &Ui) -> El {
                 lines.push((
                     match other {
                         Some(name) => fill(tr("{} replaced CompLock's gameinfo.gi settings. Apply puts CompLock's back."), &[name]),
-                        None => tr("CompLock's gameinfo.gi settings are not in the file. A game update may have reset it; Apply puts them back.").to_string(),
+                        None => tr("Reset by a game update. Apply again.").to_string(),
                     },
                     true,
                 ));
@@ -603,12 +595,12 @@ fn status(s: &State, u: &Ui) -> El {
             if page.update() {
                 lines.push((fill(tr("CompLock has a new version: {}."), &[&page.changes.join(", ")]), true));
             }
-            (tr("CompLock is on").to_string(), Some(if page.update() { u.amber } else { crate::ui::switch_green() }))
+            (tr("CompLock is on").to_string(), Some(page.update()))
         }
     };
-    if page.fetch_job.is_running() {
-        lines.push((tr("Checking deadlockconfig.com for a new version.").to_string(), false));
-    } else if let Some(error) = &page.fetch_error {
+    if let Some(error) = &page.fetch_error
+        && !page.fetch_job.is_running()
+    {
         let shown = page.manifest().map(|m| m.version()).unwrap_or_default();
         lines.push((
             if shown.is_empty() {
@@ -619,61 +611,69 @@ fn status(s: &State, u: &Ui) -> El {
             true,
         ));
     }
-    if page.write_job.is_running() {
-        lines.push((tr("Downloading and checking CompLock's files, then writing them.").to_string(), false));
-    }
     if let Some((line, error)) = &page.message {
         lines.push((line.clone(), *error));
     }
-    let mark = match dot {
-        Some(color) => el().size(8.0, 8.0).radius(1.0).fill(color).a11y_hidden(),
-        None => el().size(8.0, 8.0).radius(1.0).border(1.0, u.muted).a11y_hidden(),
+    let tone = match dot {
+        None => Tone::Quiet,
+        Some(true) => Tone::Warn,
+        Some(false) => Tone::Ok,
     };
-    let mut text_col = col().grow(1.0).min_w(0.0).gap(2.0).child(
-        row().h(20.0).gap(10.0).center_y().child(mark).child(text(title).font(BODY_MED).color(u.ink)),
-    );
-    for (line, warn) in lines {
-        text_col = text_col.child(
-            row()
-                .pl(18.0)
-                .child(text(line).font(SMALL).color(if warn { u.amber } else { u.muted }).wrap().grow(1.0).min_w(0.0)),
-        );
-    }
-    row()
+    // While a check or a write runs, the busy mark and what runs sit where an action would.
+    let running = if page.write_job.is_running() {
+        Some(tr("Applying"))
+    } else if page.fetch_job.is_running() {
+        Some(tr("Checking"))
+    } else {
+        None
+    };
+    let slot = running.map(|label| {
+        row()
+            .gap(8.0)
+            .center_y()
+            .child(u.busy())
+            .child(text(label).font(SMALL).color(u.muted))
+    });
+    // The facts are the notice's line; warnings follow under it.
+    let facts = match lines.first() {
+        Some((line, false)) => Some(line.clone()),
+        _ => None,
+    };
+    let mut out = col()
         .key("perf-complock-status")
         .w_full()
-        .min_h(56.0)
-        .px(12.0)
-        .py(10.0)
-        .gap(12.0)
-        .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.raised)
-        .border(1.0, u.hair)
-        .child(text_col)
+        .gap(6.0)
+        .child(u.notice(tone, &title, facts.as_deref(), slot));
+    for (line, warn) in lines.into_iter().skip(usize::from(facts.is_some())) {
+        out = out.child(
+            text(line)
+                .font(SMALL)
+                .color(if warn { u.amber } else { u.muted })
+                .wrap()
+                .w_full()
+                .min_w(0.0),
+        );
+    }
+    out
 }
 
 /// The parts, CompLock's base parts first, then its options by group.
 fn parts(s: &State, u: &Ui, manifest: &Manifest, pick: &Selection) -> El {
     let mut out = col().w_full().gap(16.0);
-    let mut groups: Vec<(String, String, Vec<&Part>)> =
-        vec![(tr("Core").to_string(), tr("HUD++ and CompLock's engine settings.").to_string(), Vec::new())];
+    let mut groups: Vec<(String, Vec<&Part>)> = vec![(tr("Core").to_string(), Vec::new())];
     for part in &manifest.parts {
         if part.base {
-            groups[0].2.push(part);
+            groups[0].1.push(part);
             continue;
         }
         let id = part.group.clone().unwrap_or_default();
-        let (title, blurb) = manifest
-            .group(&id)
-            .map(|g| (g.title.clone(), g.text.clone()))
-            .unwrap_or_else(|| (tr("More").to_string(), String::new()));
+        let title = manifest.group(&id).map(|g| g.title.clone()).unwrap_or_else(|| tr("More").to_string());
         match groups.iter_mut().find(|g| g.0 == title) {
-            Some(group) => group.2.push(part),
-            None => groups.push((title, blurb, vec![part])),
+            Some(group) => group.1.push(part),
+            None => groups.push((title, vec![part])),
         }
     }
-    for (title, blurb, list) in groups {
+    for (title, list) in groups {
         if list.is_empty() {
             continue;
         }
@@ -691,8 +691,7 @@ fn parts(s: &State, u: &Ui, manifest: &Manifest, pick: &Selection) -> El {
                         .gap(12.0)
                         .center_y()
                         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-                        .child(text(title).font(BODY_MED).color(u.ink))
-                        .child(text(blurb).font(SMALL).color(u.muted).truncate()),
+                        .child(text(title).font(BODY_MED).color(u.ink)),
                 )
                 .child(rows),
         );
@@ -721,13 +720,7 @@ fn part_row(s: &State, u: &Ui, manifest: &Manifest, part: &Part, pick: &Selectio
         words = words.child(text(part.text.clone()).font(BODY).color(u.prose).wrap().max_lines(2));
     }
     if !fps.is_empty() {
-        let vs = fps.vs.clone().map(|vs| format!(" {vs}")).unwrap_or_default();
-        words = words.child(
-            text(fill(tr("{}{}, measured by CompLock"), &[&fps.line(), &vs]))
-                .font(SMALL)
-                .color(u.muted)
-                .truncate(),
-        );
+        words = words.child(text(fps_line(fps)).font(SMALL_NUM).color(u.muted).truncate());
     }
     if let Some(warn) = &part.warn {
         words = words.child(text(warn.clone()).font(SMALL).color(u.amber).wrap());
@@ -758,22 +751,23 @@ fn part_row(s: &State, u: &Ui, manifest: &Manifest, part: &Part, pick: &Selectio
                 about.push(c.text.clone());
             }
             if !c.fps.is_empty() && c.fps != part.fps {
-                about.push(fill(tr("{}: {}, measured by CompLock."), &[&c.title, &c.fps.line()]));
+                about.push(format!("{}: {}", c.title, fps_line(&c.fps)));
             }
             if !about.is_empty() {
-                words = words.child(text(about.join(" ")).font(SMALL).color(u.muted).wrap());
+                words = words.child(text(about.join(" · ")).font(SMALL).color(u.muted).wrap());
             }
         }
     }
     if on && let Some(fov) = &part.fov {
         words = words.child(fov_row(u, fov, pick));
     }
-    let toggle = u
-        .toggle(on)
-        .key(format!("perf-complock-toggle-{}", part.id))
-        .label(part.title.clone())
-        .disabled(busy)
-        .on_press(move |st: &mut State| toggle(st, &id));
+    let toggle = u.off(
+        u.toggle(on)
+            .key(format!("perf-complock-toggle-{}", part.id))
+            .label(part.title.clone())
+            .on_press(move |st: &mut State| toggle(st, &id)),
+        busy,
+    );
     let mut updated = col().w(88.0).gap(2.0).items_end();
     if let Some(date) = &part.updated {
         updated = updated.child(text(super::short_date(date)).font(SMALL).color(u.muted));
@@ -788,6 +782,18 @@ fn part_row(s: &State, u: &Ui, manifest: &Manifest, part: &Part, pick: &Selectio
         .child(col().pt(2.0).child(toggle))
         .child(words)
         .child(updated)
+}
+
+/// CompLock's own numbers for a part: `+7.9% avg · +8.1% 1% low`.
+fn fps_line(fps: &core::Fps) -> String {
+    let mut parts = Vec::new();
+    if let Some(avg) = &fps.avg {
+        parts.push(fill(tr("{} avg"), &[avg]));
+    }
+    if let Some(low) = &fps.low {
+        parts.push(fill(tr("{} 1% low"), &[low]));
+    }
+    parts.join(" · ")
 }
 
 fn fov_label(value: &str) -> String {
@@ -809,23 +815,21 @@ fn fov_row(u: &Ui, fov: &Fov, pick: &Selection) -> El {
         .pt(6.0)
         .center_y()
         .child(text(tr("Field of view")).font(SMALL).color(u.muted))
-        .child(
+        .child(u.off(
             u.icon_button(&icons::MINUS, tr("Narrower"))
                 .key("perf-complock-fov-less")
                 .size(crate::ui::CONTROL_M, crate::ui::CONTROL_M)
-                .disabled(at == 0)
-                .opacity(if at == 0 { 0.4 } else { 1.0 })
                 .on_press(|st: &mut State| step_fov(st, -1)),
-        )
+            at == 0,
+        ))
         .child(row().w(112.0).center().child(text(fov_label(&value)).font(BODY_MED).color(u.ink)))
-        .child(
+        .child(u.off(
             u.icon_button(&icons::PLUS, tr("Wider"))
                 .key("perf-complock-fov-more")
                 .size(crate::ui::CONTROL_M, crate::ui::CONTROL_M)
-                .disabled(at + 1 >= values.len())
-                .opacity(if at + 1 >= values.len() { 0.4 } else { 1.0 })
                 .on_press(|st: &mut State| step_fov(st, 1)),
-        );
+            at + 1 >= values.len(),
+        ));
     if value == fov.default {
         line = line.child(text(tr("CompLock's pick")).font(SMALL).color(u.muted));
     }
@@ -845,13 +849,13 @@ fn apply_bar(s: &State, u: &Ui, manifest: &Manifest, pick: &Selection) -> El {
         Some(_) => (tr("Applied"), false),
     };
     let enabled = enabled && !busy && !pick.is_empty();
-    let apply = u
-        .action(label, ActionKind::Primary)
-        .key("perf-complock-apply")
-        .disabled(!enabled)
-        .opacity(if enabled { 1.0 } else { 0.45 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(|st: &mut State| ask(st, Ask::Apply));
+    let apply = u.off(
+        u.action(label, ActionKind::Primary)
+            .key("perf-complock-apply")
+            .cursor(rune::Cursor::Pointer)
+            .on_press(|st: &mut State| ask(st, Ask::Apply)),
+        !enabled,
+    );
     let mut actions = row().gap(8.0).center_y().child(spacer());
     actions = actions.child(
         u.action(tr("CompLock's defaults"), ActionKind::Ghost)
@@ -860,34 +864,44 @@ fn apply_bar(s: &State, u: &Ui, manifest: &Manifest, pick: &Selection) -> El {
             .on_press(reset_pick),
     );
     if state.is_some() {
-        actions = actions.child(
+        actions = actions.child(u.off(
             u.icon_action(&icons::POWER, tr("Turn off"), ActionKind::Secondary)
                 .key("perf-complock-off")
-                .disabled(page.busy())
                 .cursor(rune::Cursor::Pointer)
                 .on_press(|st: &mut State| ask(st, Ask::TurnOff)),
-        );
+            page.busy(),
+        ));
     }
     actions = actions.child(apply);
     let mods = plan.paks.len();
+    // The totals: the mod count rolls as parts are switched (`Ui::count`), the rest lands.
     let summary = if pick.is_empty() {
-        tr("Turn on at least one part, or use Turn off.").to_string()
-    } else {
-        fill(
-            tr("{} mods, {} download from deadlockconfig.com, and {}."),
-            &[
-                &mods.to_string(),
-                &megabytes(plan.download_size()),
-                if plan.writes_gameinfo() { tr("gameinfo.gi settings") } else { tr("no gameinfo.gi change") },
-            ],
+        row().grow(1.0).min_w(0.0).child(
+            text(tr("Turn on at least one part, or use Turn off."))
+                .font(SMALL)
+                .color(u.muted)
+                .truncate(),
         )
+    } else {
+        let mut rest = vec![String::new(), megabytes(plan.download_size())];
+        if plan.writes_gameinfo() {
+            rest.push("gameinfo.gi".to_string());
+        }
+        row()
+            .grow(1.0)
+            .min_w(0.0)
+            .gap(4.0)
+            .center_y()
+            // Sized to its digits, so the count starts on the page's left edge.
+            .child(u.count("perf-complock-mods", mods, SMALL_NUM, u.muted, 8.0 * mods.to_string().len() as f32))
+            .child(text(format!("{}{}", tr("mods"), rest.join(" · "))).font(SMALL_NUM).color(u.muted).truncate())
     };
     row()
         .key("perf-complock-bar")
         .w_full()
         .gap(12.0)
         .center_y()
-        .child(text(summary).font(SMALL).color(u.muted).grow(1.0).min_w(0.0).wrap())
+        .child(summary)
         .child(actions)
 }
 
@@ -901,16 +915,7 @@ fn credits(u: &Ui) -> El {
         .key("perf-complock-credits")
         .w_full()
         .gap(8.0)
-        .child(text(tr("About CompLock")).font(H2).color(u.ink))
-        .child(
-            text(fill(
-                tr("CompLock is made by {}. Sigil downloads its files from deadlockconfig.com when you apply or update, checks each one against CompLock's signed list, and never bundles or hosts them. The FPS numbers are CompLock's own measurements, not Sigil's."),
-                &[core::AUTHORS],
-            ))
-            .font(BODY)
-            .color(u.prose)
-            .wrap(),
-        )
+        .child(text(tr("FPS numbers measured by CompLock.")).font(SMALL).color(u.muted))
         .child(
             row()
                 .gap(8.0)
@@ -932,27 +937,24 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             let manifest = page.manifest()?;
             let pick = page.selection()?;
             let plan = core::plan(manifest, &pick);
-            let mut lines = vec![fill(
-                tr("Downloads {} from deadlockconfig.com, checks every file against CompLock's signed list, and installs {} mods into free addon slots. Your own mods stay where they are."),
-                &[&megabytes(plan.download_size()), &plan.paks.len().to_string()],
-            )];
-            if plan.writes_gameinfo() {
-                let replaces = match super::applied(s) {
-                    Some(Applied::Config { id, .. }) if id != core::ID => {
-                        deadlock_core::performance::catalog::config(id).map(|d| fill(tr(" Replaces {}."), &[d.name]))
-                    }
-                    _ => None,
-                };
-                lines.push(format!(
-                    "{}{}",
-                    tr("Writes CompLock's gameinfo.gi settings. Turn off puts the stock values back."),
-                    replaces.unwrap_or_default()
-                ));
+            let mut lines = vec![if plan.writes_gameinfo() {
+                fill(
+                    tr("Installs {} mods ({}) and writes gameinfo.gi. Restart the game."),
+                    &[&plan.paks.len().to_string(), &megabytes(plan.download_size())],
+                )
+            } else {
+                fill(
+                    tr("Installs {} mods ({}). Restart the game."),
+                    &[&plan.paks.len().to_string(), &megabytes(plan.download_size())],
+                )
+            }];
+            if plan.writes_gameinfo()
+                && let Some(Applied::Config { id, .. }) = super::applied(s)
+                && id != core::ID
+                && let Some(def) = deadlock_core::performance::catalog::config(id)
+            {
+                lines.push(fill(tr("Replaces {}."), &[def.name]));
             }
-            if pick.on.iter().filter_map(|id| manifest.part(id)).any(|p| p.warn.is_some()) {
-                lines.push(tr("Some parts you picked carry a warning from CompLock; read them on the page.").to_string());
-            }
-            lines.push(tr("Takes effect the next time you start the game.").to_string());
             (
                 if page.state().is_some() { tr("Apply CompLock changes?") } else { tr("Apply CompLock?") }.to_string(),
                 lines,
@@ -964,10 +966,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         }
         Ask::TurnOff => (
             tr("Turn off CompLock?").to_string(),
-            vec![
-                tr("Moves every CompLock mod Sigil installed to the trash and puts the stock gameinfo.gi values back.").to_string(),
-                tr("Your other mods and settings stay.").to_string(),
-            ],
+            vec![tr("Removes CompLock's mods and settings.").to_string()],
             u.action(tr("Turn off"), ActionKind::Primary)
                 .key("perf-complock-confirm-off")
                 .cursor(rune::Cursor::Pointer)
