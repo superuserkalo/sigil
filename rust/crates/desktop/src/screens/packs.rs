@@ -728,6 +728,8 @@ fn pack_row(u: &Ui, saved: &SavedPack) -> El {
     let name = saved.pack.name.clone();
     row()
         .key(format!("packs-row-{slug}"))
+        // A pack the player saves fades in; a deleted one is gone the same frame (`row_in`).
+        .transition(crate::motion::row_in())
         .w_full()
         .h(48.0)
         .gap(8.0)

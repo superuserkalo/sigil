@@ -92,6 +92,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Update {}", "{} aktualisieren"),
     ("{} mods picked", "{} Mods ausgewählt"),
     ("{} picked", "{} ausgewählt"),
+    ("picked", "ausgewählt"),
     ("{} and {} more", "{} und {} weitere"),
     ("{} copied to its own folder", "{} in den eigenen Ordner kopiert"),
     ("{} could not be downloaded", "{} konnten nicht geladen werden"),

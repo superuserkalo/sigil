@@ -639,6 +639,9 @@ fn finish_apply(st: &mut State, name: String, applied: core::ProfileApplyResult)
 // Page
 // ---------------------------------------------------------------------------
 
+/// The empty state's top on a page with no status row: its own 48 plus the row and its gap.
+const EMPTY_TOP: f32 = 48.0 + 8.0 + 24.0;
+
 pub fn view(s: &State, u: &Ui) -> El {
     let v = &s.profiles;
     let compact = crate::ui::fit() != crate::ui::Fit::Full;
@@ -695,7 +698,7 @@ pub fn view(s: &State, u: &Ui) -> El {
         ));
 
     let body = if let Some(error) = &v.error {
-        u.empty_state("", tr("Profiles could not be read"), error, None)
+        u.empty_state("", tr("Profiles could not be read"), error, None).pt(EMPTY_TOP)
     } else if !v.loaded {
         loading(u)
     } else if v.rows.is_empty() {
@@ -710,7 +713,9 @@ pub fn view(s: &State, u: &Ui) -> El {
                     .on_press(open_create),
             ),
         )
-        .pt(0.0)
+        // The title at the height every page's empty state has: under the toolbar line and a
+        // status row's place (C16).
+        .pt(EMPTY_TOP)
     } else {
         let mut list = col().w_full();
         for profile in &v.rows {
@@ -749,10 +754,14 @@ pub fn view(s: &State, u: &Ui) -> El {
                     .key("snapshots-clear-selection")
                     .cursor(rune::Cursor::Pointer)
                     .on_press(|st: &mut State| st.profiles.snapshot_selected.clear()),
-                text(crate::screens::settings::i18n::fill(tr("{} picked"), &[&ids.len().to_string()]))
-                    .font(BODY_MED)
-                    .color(u.ink)
-                    .min_w(96.0),
+                // The count rolls as snapshots are picked (`Ui::count`), in a fixed box.
+                row()
+                    .min_w(96.0)
+                    .gap(4.0)
+                    .center_y()
+                    .label(crate::screens::settings::i18n::fill(tr("{} picked"), &[&ids.len().to_string()]))
+                    .child(u.count("snapshots-picked-count", ids.len(), crate::ui::BODY_NUM, u.ink, 24.0).a11y_hidden())
+                    .child(text(tr("picked")).font(BODY_MED).color(u.ink).a11y_hidden()),
             ],
             vec![
                 u.action_m(tr("Delete"), ActionKind::Danger)
@@ -876,6 +885,7 @@ fn snapshot_row(u: &Ui, snapshot: &SnapshotRow, selected: bool) -> El {
     };
     row()
         .key(format!("snapshot-{}", snapshot.id))
+        .transition(crate::motion::row_in())
         .w_full()
         .h(48.0)
         .gap(10.0)
@@ -1049,9 +1059,12 @@ fn profile_row(u: &Ui, profile: &Row, active: bool, open: bool) -> El {
             })
         });
 
+    // A profile the player saves fades in; a deleted one is gone the same frame (`row_in`).
     let mut group = col()
+        .key(format!("profile-row-{}", profile.slug))
         .w_full()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
+        .transition(crate::motion::row_in())
         .child(head);
     if open {
         group = group.child(details(u, profile));
