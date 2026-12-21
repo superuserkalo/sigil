@@ -391,6 +391,8 @@ impl State {
         }
         self.screen = screen;
         self.status.clear();
+        // A page switch: every banner due now mounts with the new page.
+        crate::shell_banners::mount_due(self);
         crate::shell_w4::mark_seen(self, screen);
         crate::shell_tips::on_page(self, screen);
         match screen {
@@ -1294,14 +1296,22 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         .children((!titlebar_shown(s, insets) && insets.leading > 0.0).then(|| {
             el().key("page-lights-strip").w_full().h(LIGHTS_H - crate::ui::PAGE_TOP).window_drag()
         }));
-    if let Some(banner) = crate::shell_w4::update_banner(s, &u) {
+    // A banner that became due while this page was showing waits for the next page or the
+    // window's focus (a status bar chip until then), so the page never drops under the reader.
+    use crate::shell_banners::{GAMEINFO, RESTORE, UPDATE, allows};
+    if allows(s, UPDATE)
+        && let Some(banner) = crate::shell_w4::update_banner(s, &u)
+    {
         main = main.child(banner);
     }
-    if let Some(banner) = crate::banner::view(s, &u) {
+    if allows(s, GAMEINFO)
+        && let Some(banner) = crate::banner::view(s, &u)
+    {
         main = main.child(banner);
     }
     // Mods a vanilla launch set aside could not be put back: Installed says so until they are.
     if s.screen == Screen::Installed
+        && allows(s, RESTORE)
         && let Some(banner) = screens::launch_restore::banner(s, &u)
     {
         main = main.child(banner);
@@ -1333,6 +1343,8 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         // Back in front: a game update or Steam's file check may have reset gameinfo.gi.
         .on_window_focus(|st: &mut State, focused: bool, _tx: &mut Tx| {
             if focused {
+                // Back in front: banners that became due meanwhile mount now.
+                crate::shell_banners::mount_due(st);
                 crate::banner::recheck(st);
                 // A game update may have put Valve's gameinfo.gi back: the config goes back on.
                 screens::performance::start_reapply(st);
@@ -1600,14 +1612,21 @@ fn sidebar(s: &State, u: &Ui, insets: rune::ChromeInsets) -> El {
     let glass = kind.map(|k| u.glass(k.tinted()));
     let on_glass = glass.map(|g| u.on_glass(&g));
     let u = on_glass.as_ref().unwrap_or(u);
-    let mut nav = col().key("nav").w_full().px(8.0).gap(2.0);
-    for screen in sidebar_pages(&s.prefs) {
+    let mut list = col().key("nav-list").w_full().gap(NAV_GAP);
+    let pages = sidebar_pages(&s.prefs);
+    // The selection is one block behind the rows that slides to a new pick (`select_thumb`),
+    // first so every label paints over it, in both widths.
+    if let Some(top) = nav_top(s, &pages) {
+        list = list.child(u.select_thumb("nav-thumb", top, crate::ui::CONTROL_L));
+    }
+    for &screen in &pages {
         // The Agent sits apart from the pages.
         if screen == Screen::Agent {
-            nav = nav.child(el().h(12.0));
+            list = list.child(el().h(NAV_AGENT_GAP));
         }
-        nav = nav.child(nav_item(s, u, screen));
+        list = list.child(nav_item(s, u, screen));
     }
+    let nav = col().key("nav").w_full().px(8.0).child(list);
     let collapsed = s.shell.w4.collapsed;
 
     // macOS: the traffic lights take the first row, so the lockup gets its own row under them.
@@ -1755,8 +1774,35 @@ fn sidebar(s: &State, u: &Ui, insets: rune::ChromeInsets) -> El {
         )
 }
 
+/// The gap between sidebar rows, and the room above the Agent.
+const NAV_GAP: f32 = 2.0;
+const NAV_AGENT_GAP: f32 = 12.0;
+
+/// How far down the nav list the selected page's row sits, for the sidebar's thumb. None when
+/// the page has no row (Downloads opened from the status bar, a page turned off).
+fn nav_top(s: &State, pages: &[Screen]) -> Option<f32> {
+    let mut y = 0.0;
+    for &screen in pages {
+        if screen == Screen::Agent {
+            y += NAV_AGENT_GAP + NAV_GAP;
+        }
+        let on = if screen == Screen::Agent { under_agent(s.screen) } else { s.screen == screen };
+        if on {
+            return Some(y);
+        }
+        y += crate::ui::CONTROL_L + NAV_GAP;
+    }
+    None
+}
+
+/// A sidebar row. The pages' rows have no fill of their own when selected: the nav thumb
+/// slides under them. The foot's rows (Feedback, Settings) are not in that list and keep a
+/// `selected` fill. Icon and label colours ease to and from selected; the row lands at once.
 fn nav_row(u: &Ui, key: String, on: bool) -> El {
-    // The fill, icon and label ease to and from selected; the row's place lands at once.
+    nav_row_filled(u, key, on, false)
+}
+
+fn nav_row_filled(u: &Ui, key: String, on: bool, fill: bool) -> El {
     crate::motion::colors(row())
         .key(key)
         .w_full()
@@ -1764,10 +1810,10 @@ fn nav_row(u: &Ui, key: String, on: bool) -> El {
         .px(10.0)
         .gap(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(if on { u.block() } else { Color::TRANSPARENT })
-        .hover(if on { Color::TRANSPARENT } else { u.hover })
-        .press(Color::WHITE.alpha(0.06))
+        .radius(crate::ui::r_block())
+        .fill(if on && fill { u.selected } else { Color::TRANSPARENT })
+        .hover(u.hover)
+        .press(u.press_fill())
         .focusable(true)
 }
 
@@ -1825,12 +1871,15 @@ fn nav_item(s: &State, u: &Ui, screen: Screen) -> El {
     if crate::shell_w4::is_new(s, screen) {
         slot = slot.child(crate::shell_w4::new_pill(u));
     }
-    if let Some((label, warn)) = nav_count(s, screen) {
-        slot = slot.child(
-            text(label)
-                .font(SMALL_NUM)
-                .color(if warn { u.amber } else { u.muted }),
-        );
+    if let Some((count, warn)) = nav_count(s, screen) {
+        // Rolls when a press of the player's changes it; lands when a scan does.
+        slot = slot.child(u.count(
+            &format!("nav-count-{}", screen.key()),
+            count,
+            SMALL_NUM,
+            if warn { u.amber } else { u.muted },
+            28.0,
+        ));
     }
     r = r.child(slot);
     if let Some(joke) = crate::shell_tips::meme(s, screen) {
@@ -1842,39 +1891,37 @@ fn nav_item(s: &State, u: &Ui, screen: Screen) -> El {
 
 /// A live count. `None` means the scan has not run, so nothing is shown rather than a number
 /// the shell does not have.
-fn nav_count(s: &State, screen: Screen) -> Option<(String, bool)> {
+fn nav_count(s: &State, screen: Screen) -> Option<(usize, bool)> {
     // Downloads: queued or running, from the status bar's once-a-second count.
     if screen == Screen::Downloads {
         let queued = s.bar.counts.queued();
-        return (queued > 0).then(|| (queued.to_string(), false));
+        return (queued > 0).then_some((queued, false));
     }
     if !s.addons.scanned || s.addons.error.is_some() {
         return None;
     }
     match screen {
-        Screen::Installed if !s.addons.addons.is_empty() => {
-            Some((s.addons.addons.len().to_string(), false))
-        }
+        Screen::Installed if !s.addons.addons.is_empty() => Some((s.addons.addons.len(), false)),
         Screen::Conflicts => {
             let count = screens::conflicts::badge_count(s);
-            (count > 0).then(|| (count.to_string(), true))
+            (count > 0).then_some((count, true))
         }
         _ => None,
     }
 }
 
 fn launch_modded(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("launch-modded")
         .w_full()
         .h(crate::ui::CONTROL_L)
         .px(10.0)
         .gap(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .fill(u.accent)
         .hover(Color::WHITE.alpha(0.10))
-        .press(Color::BLACK.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(tr("Launch modded"))
@@ -1901,27 +1948,28 @@ pub fn launch_lock(s: &State, button: El) -> El {
     let why = screens::launch_progress::busy_line(s).or_else(|| {
         screens::launch::game_up(s).then(|| format!("{}. {}", tr("Deadlock is already running"), tr("Close the game first, then launch again.")))
     });
+    let u = Ui::new();
     match why {
-        Some(why) => button.disabled(true).opacity(0.45).cursor(rune::Cursor::Default).help(why),
-        None => button,
+        Some(why) => u.off(button, true).help(why),
+        None => u.off(button, false),
     }
 }
 
 /// The modded launch while Deadlock runs: Stop Deadlock, behind the confirm the Game page had
 /// (`launch::Dialog::StopGame`, which closes the game on a worker).
 fn stop_deadlock(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("launch-stop")
         .w_full()
         .h(crate::ui::CONTROL_L)
         .px(10.0)
         .gap(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .fill(u.rose.alpha(0.12))
         .border(1.0, u.rose.alpha(0.32))
         .hover(u.rose.alpha(0.08))
-        .press(Color::BLACK.alpha(0.08))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(tr("Stop Deadlock"))
@@ -1934,12 +1982,12 @@ fn stop_deadlock(u: &Ui) -> El {
 
 /// Stop Deadlock with its icon only, for the collapsed sidebar.
 fn compact_stop(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("launch-stop")
         .w_full()
         .h(crate::ui::CONTROL_L)
         .center()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .fill(u.rose.alpha(0.12))
         .border(1.0, u.rose.alpha(0.32))
         .hover(u.rose.alpha(0.08))
@@ -1994,16 +2042,16 @@ fn launch_from_sidebar(st: &mut State, vanilla: bool) {
 }
 
 fn launch_vanilla(u: &Ui) -> El {
-    row()
+    crate::motion::sinks(row())
         .key("launch-vanilla")
         .w_full()
         .h(crate::ui::CONTROL_L)
         .px(10.0)
         .gap(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .hover(u.hover)
-        .press(Color::WHITE.alpha(0.06))
+        .press(u.press_fill())
         .focusable(true)
         .role("button")
         .label(tr("Launch vanilla"))
@@ -2018,12 +2066,12 @@ fn launch_vanilla(u: &Ui) -> El {
 fn compact_launch(s: &State, u: &Ui, vanilla: bool) -> El {
     let vanilla = if s.prefs.single_launch { s.settings.launch_vanilla_pick } else { vanilla };
     let label = tr(if vanilla { "Launch vanilla" } else { "Launch modded" });
-    row()
+    crate::motion::sinks(row())
         .key(if vanilla { "launch-vanilla" } else { "launch-modded" })
         .w_full()
         .h(crate::ui::CONTROL_L)
         .center()
-        .radius(crate::ui::r(8.0))
+        .radius(crate::ui::r_block())
         .fill(if vanilla { Color::TRANSPARENT } else { u.accent })
         .hover(if vanilla { u.hover } else { Color::WHITE.alpha(0.10) })
         .press(u.press_fill())
@@ -2044,7 +2092,7 @@ fn compact_launch(s: &State, u: &Ui, vanilla: bool) -> El {
 fn feedback_item(s: &State, u: &Ui) -> El {
     let on = s.notices.feedback.open;
     if s.shell.w4.collapsed {
-        return nav_row(u, "nav-feedback".to_string(), on)
+        return nav_row_filled(u, "nav-feedback".to_string(), on, true)
             .role("button")
             .label(tr("Send feedback"))
             .help(tr("Send feedback"))
@@ -2059,7 +2107,7 @@ fn feedback_item(s: &State, u: &Ui) -> El {
                     .a11y_hidden(),
             );
     }
-    nav_row(u, "nav-feedback".to_string(), on)
+    nav_row_filled(u, "nav-feedback".to_string(), on, true)
         .role("button")
         .label(tr("Send feedback"))
         .cursor(rune::Cursor::Pointer)
@@ -2080,7 +2128,7 @@ fn feedback_item(s: &State, u: &Ui) -> El {
 fn settings_item(s: &State, u: &Ui) -> El {
     let on = s.settings.open;
     if s.shell.w4.collapsed {
-        return nav_row(u, "nav-settings".to_string(), on)
+        return nav_row_filled(u, "nav-settings".to_string(), on, true)
             .role("tab")
             .label(tr("Settings"))
             .help(tr("Settings"))
@@ -2099,7 +2147,7 @@ fn settings_item(s: &State, u: &Ui) -> El {
                 crate::updater::sidebar_badge(s, u).map(|badge| badge.pin(None, Some(6.0), Some(10.0), None)),
             );
     }
-    nav_row(u, "nav-settings".to_string(), on)
+    nav_row_filled(u, "nav-settings".to_string(), on, true)
         .role("tab")
         .label(tr("Settings"))
         .checked(on)
@@ -2148,7 +2196,7 @@ fn titlebar(s: &State, u: &Ui, insets: rune::ChromeInsets) -> El {
                 .h(crate::ui::CONTROL_S)
                 .px(8.0)
                 .center_y()
-                .radius(crate::ui::r(4.0))
+                .radius(crate::ui::r_block())
                 .fill(u.over.alpha(0.07))
                 .child(text("Demo data").font(MICRO).color(u.muted)),
         );
@@ -2398,6 +2446,8 @@ fn preload_thumbnails(s: &mut State) {
 
 pub fn poll(s: &mut State, t: f64, _tx: &mut Tx) -> bool {
     s.frame_guard.poll(_tx);
+    // Before anything here can make a banner due: a page entered without `go` takes its set.
+    crate::shell_banners::sync(s);
     let mut changed = crate::signin::poll(s);
     changed |= screens::performance::poll(s);
     changed |= screens::servers::poll(s, t, _tx);
@@ -3496,33 +3546,6 @@ pub fn scenes() -> &'static [(&'static str, fn(&mut State))] {
         ("local-patches", scene_local_patches),
         ("local-release", scene_local_release),
     ]
-}
-
-/// Shared by screens: a small uppercase filter chip.
-pub fn filter_chip(u: &Ui, label: &str, on: bool) -> El {
-    crate::motion::colors(row())
-        .h(crate::ui::CONTROL_M)
-        .px(10.0)
-        .center()
-        .radius(crate::ui::r(4.0))
-        .fill(if on {
-            u.accent.alpha(0.16)
-        } else {
-            Color::WHITE.alpha(0.03)
-        })
-        .border(1.0, if on { u.accent.alpha(0.36) } else { u.hair })
-        .hover(Color::WHITE.alpha(0.05))
-        .press(Color::WHITE.alpha(0.07))
-        .focusable(true)
-        .role("button")
-        .label(label)
-        .checked(on)
-        .child(
-            text(label)
-                .font(LABEL)
-                .color(if on { u.accent } else { u.muted })
-                .a11y_hidden(),
-        )
 }
 
 fn servers_scene_base(s: &mut State) {

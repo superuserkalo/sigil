@@ -7,6 +7,9 @@ use rune::{Color, El, Family, Icon, TextStyle, col, el, icon, oklch, row, rule, 
 
 use crate::model::{Compat, ToneKey};
 
+pub mod parts;
+#[cfg(test)]
+mod parts_tests;
 pub mod personalize;
 pub mod segmented;
 
@@ -137,6 +140,15 @@ pub const CONTROL_S: f32 = 24.0;
 pub const CONTROL_M: f32 = 28.0;
 pub const CONTROL_L: f32 = 32.0;
 
+/// The named spacing (`spec.md` 4.3): use these from shared components.
+pub const CONTROL_GAP: f32 = 8.0;
+pub const GROUP_GAP: f32 = 16.0;
+pub const SECTION_ABOVE: f32 = 24.0;
+pub const SECTION_BELOW: f32 = 8.0;
+pub const COMPACT_ROW_H: f32 = 32.0;
+pub const SETTING_ROW_H: f32 = 44.0;
+pub const OPTION_ROW_H: f32 = 48.0;
+
 /// The keyboard focus outline: 2 points, 1 point clear of the control.
 pub const FOCUS_W: f32 = 2.0;
 pub const FOCUS_GAP: f32 = 1.0;
@@ -166,6 +178,17 @@ pub struct Ui {
     pub glow_cool: Color,
     pub glow_warm: Color,
     pub field: Color,
+    /// A recess, darker than the surface it sits in: the switch track, segmented and slider
+    /// tracks, progress tracks, fields, picture placeholders, skeletons, tags. It never moves.
+    /// `well` and `field` are the same colour.
+    pub slot: Color,
+    /// A solid piece, lighter than the page: what is pressed and what slides. Secondary
+    /// buttons, select boxes, thumbs, knobs, filter chips that are on. Text on it is `ink` or
+    /// `prose` only (`faint` does not clear AA on it).
+    pub block: Color,
+    /// The 1 point light on a block's top edge (`Ui::block_lit`). Transparent on a light
+    /// theme, where a block carries a `hair_strong` border instead.
+    pub block_edge: Color,
     pub hover: Color,
     pub selected: Color,
     /// The colour quiet overlays are mixed from: white on a dark theme, black on a light one.
@@ -419,6 +442,22 @@ pub fn r(points: f32) -> f32 {
     }
 }
 
+/// A block's corner: what is pressed and what slides (buttons, thumbs, knobs, chips, tags).
+/// 2 points under Block, the house default; 6 under Soft.
+pub fn r_block() -> f32 {
+    r(6.0)
+}
+
+/// A slot's corner: tracks, fields, search, notices. 4 under Block; 8 under Soft.
+pub fn r_slot() -> f32 {
+    r(8.0)
+}
+
+/// A surface's corner: cards, dialogs, menus, panels, popovers. 4 under Block; 12 under Soft.
+pub fn r_surface() -> f32 {
+    r(12.0)
+}
+
 /// A switch that is on, in every theme and preset. Never the accent.
 pub fn switch_green() -> Color {
     oklch(0.56, 0.15, 150.0)
@@ -429,7 +468,7 @@ pub fn switch_knob() -> Color {
     oklch(0.93, 0.0, 0.0)
 }
 
-/// PROTOTYPE (app-feel): `c` with its OKLab lightness moved by `dl`.
+/// `c` with its OKLab lightness moved by `dl` (clamped to 0 to 1), chroma and hue kept.
 pub fn shade(c: Color, dl: f32) -> Color {
     let [l, a, b, alpha] = c.to_oklab();
     let chroma = (a * a + b * b).sqrt();
@@ -550,7 +589,7 @@ impl Palette {
             background: u.bg.alpha(1.0),
             surface: u.sidebar.alpha(1.0),
             card: u.raised.alpha(1.0),
-            field: u.well.alpha(1.0),
+            field: u.slot.alpha(1.0),
             line: flatten(u.hair, u.bg.alpha(1.0)),
             text: u.ink.alpha(1.0),
             muted: u.muted.alpha(1.0),
@@ -590,7 +629,7 @@ impl Palette {
         u.rose = self.danger;
         u.over = over;
         u.light = light;
-        u
+        u.surfaces(Some(self.field))
     }
 
     /// Text and background pairs that fall under WCAG AA, as (foreground token, background
@@ -887,7 +926,7 @@ impl Ui {
         u.prose = oklch(0.88, chroma.min(0.012), hue);
         u.muted = oklch(0.72, (chroma * 1.5).clamp(0.008, 0.03), hue);
         u.faint = oklch(0.65, (chroma * 1.5).clamp(0.008, 0.03), hue);
-        u
+        u.surfaces(None)
     }
 
     /// The house look: neutral graphite in small tonal steps (well, sidebar, page, raised),
@@ -904,7 +943,7 @@ impl Ui {
         u.hover = Color::WHITE.alpha(0.05);
         u.selected = Color::WHITE.alpha(0.09);
         u.shadow = Color::BLACK.alpha(0.40);
-        u
+        u.surfaces(None)
     }
 
     /// Warm paper neutrals after Grimoire's light theme (MIT), with darker state colours so
@@ -935,12 +974,16 @@ impl Ui {
             glow_cool: Color::TRANSPARENT,
             glow_warm: Color::TRANSPARENT,
             field: oklch(0.955, 0.006, 85.0),
+            slot: oklch(0.955, 0.006, 85.0),
+            block: oklch(0.995, 0.002, 85.0),
+            block_edge: Color::TRANSPARENT,
             hover: black.alpha(0.045),
             selected: black.alpha(0.07),
             over: black,
             scrim: black.alpha(0.32),
             light: true,
         }
+        .surfaces(None)
     }
 
     pub(crate) fn dark() -> Ui {
@@ -968,12 +1011,42 @@ impl Ui {
             glow_cool: Color::TRANSPARENT,
             glow_warm: Color::TRANSPARENT,
             field: oklch(0.192, 0.003, 286.0),
+            slot: oklch(0.192, 0.003, 286.0),
+            block: oklch(0.247, 0.002, 286.0),
+            block_edge: Color::WHITE.alpha(0.07),
             hover: Color::WHITE.alpha(0.045),
             selected: Color::WHITE.alpha(0.075),
             over: Color::WHITE,
             scrim: Color::BLACK.alpha(0.6),
             light: false,
         }
+        .surfaces(None)
+    }
+
+    /// Derives `slot`, `block` and `block_edge` from the page colour, and points `well` and
+    /// `field` at the slot. Dark themes: the slot 0.04 under the page in OKLab lightness (never
+    /// under 0: Black's slot is its page, and a slot then carries a `hair` line, see
+    /// `slot_line`), the block 0.075 over it with a 7 percent white top edge. Light: the slot
+    /// 0.035 under the page and the block the raised colour, its edge a border instead.
+    /// `field` is a custom palette's own Field colour: it is the slot when it is darker than
+    /// the page, so Personalize keeps it; a lighter one would turn the recess into a bump.
+    fn surfaces(mut self, field: Option<Color>) -> Ui {
+        let page = self.bg.alpha(1.0);
+        let derived = shade(page, if self.light { -0.035 } else { -0.04 });
+        self.slot = match field {
+            Some(f) if f.luminance() < page.luminance() => f.alpha(1.0),
+            _ => derived,
+        };
+        self.well = self.slot;
+        self.field = self.slot;
+        if self.light {
+            self.block = self.raised.alpha(1.0);
+            self.block_edge = Color::TRANSPARENT;
+        } else {
+            self.block = shade(page, 0.075);
+            self.block_edge = Color::WHITE.alpha(0.07);
+        }
+        self
     }
 
     /// The sidebar's look over a system backdrop (Settings > Appearance > Transparent sidebar).
@@ -1015,7 +1088,8 @@ impl Ui {
     }
 
     /// `section` with a count after the title (`SMALL_NUM` faint, no parentheses) and an
-    /// optional trailing control (a 24 point ghost button) on the right.
+    /// optional trailing control (a 24 point ghost button) on the right. Sentence case, always:
+    /// no uppercase head anywhere.
     pub fn section_head(&self, title: &str, count: Option<usize>, trailing: Option<El>) -> El {
         // Full width only with a trailing control: a bare header also sits inside other rows.
         let mut line = row()
@@ -1038,9 +1112,20 @@ impl Ui {
         line
     }
 
+    /// `section_head` full width with a hairline under it and 8 points of room above the line:
+    /// the head of a Settings section.
+    pub fn section_rule(&self, title: &str, count: Option<usize>, trailing: Option<El>) -> El {
+        let head = self.section_head(title, count, trailing);
+        col()
+            .w_full()
+            .pb(8.0)
+            .border_sides([0.0, 0.0, 1.0, 0.0], self.hair)
+            .child(head)
+    }
+
     /// A group of rows separated by hairlines. Not a card: no fill, a 1 point border.
     pub fn panel(&self) -> El {
-        col().radius(r(10.0)).border(1.0, self.hair)
+        col().radius(r_surface()).border(1.0, self.hair)
     }
 
     /// Ambient glow is gone; the slot stays so screens keep their structure.
@@ -1056,7 +1141,7 @@ impl Ui {
     }
 
     pub fn glass_core(&self) -> El {
-        col().radius(r(10.0)).border(1.0, self.hair)
+        col().radius(r_surface()).border(1.0, self.hair)
     }
 
     /// A dialog: an opaque raised surface with one soft shadow. Floating layers are the only
@@ -1064,7 +1149,7 @@ impl Ui {
     pub fn dialog_shell(&self) -> El {
         col()
             .fill(self.raised)
-            .radius(r(14.0))
+            .radius(r_surface())
             .border(1.0, self.hair_strong)
             .shadow(
                 24.0,
@@ -1078,7 +1163,8 @@ impl Ui {
     }
 
     /// A full-window modal layer: a flat scrim and the dialog centred over the shell. The scrim
-    /// fades; the dialog rises 8 points as it fades in and fades out in place. The layer itself
+    /// fades; the dialog grows from 97 percent and rises 8 points as it fades in
+    /// (`motion::lift`) and fades out in place. The layer itself
     /// has no entrance, so each part plays its own, and fades out whole.
     pub fn modal_layer(&self, key: &str, inner: El) -> El {
         let scrim = el()
@@ -1106,9 +1192,15 @@ impl Ui {
             )
     }
 
-    /// An inset field for a path, hash or prompt.
+    /// An inset field for a path, hash or prompt: a slot.
     pub fn well_field(&self) -> El {
-        col().fill(self.well).radius(r(8.0)).border(1.0, self.hair)
+        self.as_slot(col())
+    }
+
+    /// A text field: `input` (from `rune::text_input`, so the page owns its `TextEdit`) in a
+    /// slot `height` high (28 or 32), no line at rest; focus draws the 2 point ring.
+    pub fn field(&self, input: El, height: f32) -> El {
+        self.as_slot(row().h(height).px(10.0).gap(8.0).center_y()).child(input.grow(1.0).min_w(0.0))
     }
 
     /// A button. The glyph argument is ignored: buttons are text, or an icon via `icon_button`.
@@ -1161,27 +1253,14 @@ impl Ui {
         self.status_chip(c.label(), c.tone())
     }
 
-    /// A 32 point button. Primary is ember and appears once per view; secondary is a hairline
-    /// button; ghost is text that lights on hover.
+    /// A 32 point button. Primary is ember and appears once per view; Secondary is a block (the
+    /// block fill, its top edge light, block corners); Danger is a block with `rose` text; Ghost
+    /// is text that lights on hover. Every kind sinks while pressed (`motion::sinks`).
     pub fn action(&self, label: &str, kind: ActionKind) -> El {
-        let (fill, ink, border) = self.action_colors(kind);
-        crate::motion::sinks(row())
-            .h(CONTROL_L)
+        let ink = self.action_ink(kind);
+        self.button_shell(kind)
             .px(12.0)
             .gap(6.0)
-            .center()
-            .radius(r(8.0))
-            .fill(fill)
-            .border(1.0, border)
-            .border_sides([if kind == ActionKind::Secondary { 1.0 } else { 0.0 }, 0.0, 0.0, 0.0], self.block_edge())
-            .hover(if kind == ActionKind::Primary {
-                Color::WHITE.alpha(0.10)
-            } else {
-                self.hover
-            })
-            .press(self.press_fill())
-            .focusable(true)
-            .role("button")
             .label(label)
             .child(
                 text(label.to_string())
@@ -1204,25 +1283,11 @@ impl Ui {
 
     /// A button with a leading icon.
     pub fn icon_action(&self, glyph: &'static Icon, label: &str, kind: ActionKind) -> El {
-        let (fill, ink, border) = self.action_colors(kind);
-        crate::motion::sinks(row())
-            .h(CONTROL_L)
+        let ink = self.action_ink(kind);
+        self.button_shell(kind)
             .pl(10.0)
             .pr(12.0)
             .gap(8.0)
-            .center()
-            .radius(r(8.0))
-            .fill(fill)
-            .border(1.0, border)
-            .border_sides([if kind == ActionKind::Secondary { 1.0 } else { 0.0 }, 0.0, 0.0, 0.0], self.block_edge())
-            .hover(if kind == ActionKind::Primary {
-                Color::WHITE.alpha(0.10)
-            } else {
-                self.hover
-            })
-            .press(self.press_fill())
-            .focusable(true)
-            .role("button")
             .label(label)
             .child(icon(glyph, 16.0).color(ink).a11y_hidden())
             .child(
@@ -1233,12 +1298,15 @@ impl Ui {
             )
     }
 
-    /// A square 32 point icon button, labelled for assistive tech and with its label as the
-    /// tooltip (every icon-only control has one; a caller may replace it with `.help`).
+    /// A square 32 point icon button with no fill of its own, for quiet places: rows, dialog
+    /// headers, popovers. Labelled for assistive tech and with its label as the tooltip (every
+    /// icon-only control has one; a caller may replace it with `.help`). A page toolbar uses
+    /// `icon_block`.
     pub fn icon_button(&self, glyph: &'static Icon, label: &str) -> El {
-        crate::motion::sinks(el()).size(CONTROL_L, CONTROL_L)
+        crate::motion::sinks(el())
+            .size(CONTROL_L, CONTROL_L)
             .center()
-            .radius(r(8.0))
+            .radius(r_block())
             .hover(self.hover)
             .press(self.press_fill())
             .focusable(true)
@@ -1248,12 +1316,45 @@ impl Ui {
             .child(icon(glyph, 16.0).color(self.muted).a11y_hidden())
     }
 
-    fn action_colors(&self, kind: ActionKind) -> (Color, Color, Color) {
+    /// A square 32 point icon button that is a block, for page toolbars (28 with
+    /// `.size(CONTROL_M, CONTROL_M)`). Labelled, with its label as the tooltip.
+    pub fn icon_block(&self, glyph: &'static Icon, label: &str) -> El {
+        self.button_shell(ActionKind::Secondary)
+            .size(CONTROL_L, CONTROL_L)
+            .label(label)
+            .help(label)
+            .child(icon(glyph, 16.0).color(self.prose).a11y_hidden())
+    }
+
+    /// The shape every button shares: 32 high, centred content, block corners, the kind's
+    /// fill, hover and press, and the sink. Secondary and Danger are lit blocks.
+    fn button_shell(&self, kind: ActionKind) -> El {
+        let fill = match kind {
+            ActionKind::Primary => self.accent,
+            ActionKind::Secondary | ActionKind::Danger => self.block,
+            ActionKind::Ghost => Color::TRANSPARENT,
+        };
+        let e = crate::motion::sinks(row())
+            .h(CONTROL_L)
+            .center()
+            .radius(r_block())
+            .fill(fill)
+            .hover(if kind == ActionKind::Primary { Color::WHITE.alpha(0.10) } else { self.hover })
+            .press(self.press_fill())
+            .focusable(true)
+            .role("button");
         match kind {
-            ActionKind::Primary => (self.accent, self.accent_ink, Color::TRANSPARENT),
-            ActionKind::Secondary => (self.block(), self.ink, Color::TRANSPARENT),
-            ActionKind::Ghost => (Color::TRANSPARENT, self.muted, Color::TRANSPARENT),
-            ActionKind::Danger => (self.rose.alpha(0.08), self.rose, self.rose.alpha(0.30)),
+            ActionKind::Secondary | ActionKind::Danger => self.block_lit(e),
+            _ => e,
+        }
+    }
+
+    fn action_ink(&self, kind: ActionKind) -> Color {
+        match kind {
+            ActionKind::Primary => self.accent_ink,
+            ActionKind::Secondary => self.ink,
+            ActionKind::Ghost => self.muted,
+            ActionKind::Danger => self.rose,
         }
     }
 
@@ -1264,21 +1365,6 @@ impl Ui {
         self.pressable(self.toggle_mark(on).radius(r(4.0))).role("switch").checked(on).focusable(true)
     }
 
-    /// PROTOTYPE (app-feel): a recess, darker than the page. It holds blocks and never moves.
-    pub fn slot(&self) -> Color {
-        shade(self.bg, if self.light { -0.035 } else { -0.04 })
-    }
-
-    /// PROTOTYPE (app-feel): a solid piece, lighter than the page. What is pressed and slides.
-    pub fn block(&self) -> Color {
-        if self.light { shade(self.bg, 0.012) } else { shade(self.bg, 0.075) }
-    }
-
-    /// PROTOTYPE (app-feel): the 1 point light on a block's top edge.
-    pub fn block_edge(&self) -> Color {
-        self.over.alpha(if self.light { 0.0 } else { 0.07 })
-    }
-
     /// The overlay a held press draws: one step over `hover`, the same on every page.
     pub fn press_fill(&self) -> Color {
         self.over.alpha(0.08)
@@ -1287,9 +1373,10 @@ impl Ui {
     /// The one pointer answer for anything pressable that is not built by a helper here (a row,
     /// a card, a tile): `hover` lights at once and fades out on `motion::hover_out`, `press_fill`
     /// shows while the press is held, and the hand cursor. Paint only: none of it commits, so it
-    /// never rebuilds the view. The caller adds role, label, focus and the press itself.
+    /// never rebuilds the view. The caller adds role, label, focus and the press itself. A full
+    /// width row does not sink; a block or tile takes `pressable_block`, a card `pressable_card`.
     pub fn pressable(&self, e: El) -> El {
-        crate::motion::sinks(e).hover(self.hover).press(self.press_fill()).cursor(rune::Cursor::Pointer)
+        e.hover(self.hover).press(self.press_fill()).cursor(rune::Cursor::Pointer)
     }
 
     /// The switch's look with no input of its own, so a press on it reaches the row around it.
@@ -1298,8 +1385,8 @@ impl Ui {
         const TRACK: (f32, f32) = (24.0, 16.0);
         const KNOB: f32 = 12.0;
         const INSET: f32 = 2.0;
-        // The knob slides and the track's fill eases on `fast` (90 ms, no overshoot). Both boxes
-        // are fixed, so only the knob's place inside the track moves.
+        // The knob slides on `slide` (160 ms, a small overshoot) and the track's fill eases on
+        // `fast`. Both boxes are fixed, so only the knob's place inside the track moves.
         let motion = crate::motion::fast();
         el().key("toggle-mark").size(32.0, 24.0).center().child(
             el().key("toggle-track")
@@ -1416,7 +1503,7 @@ impl Ui {
             .fill(self.raised.mix(self.over, 0.06).alpha(1.0))
             .ink(self.ink)
             .ring(1.0, self.hair_strong)
-            .radius(r(8.0))
+            .radius(r_surface())
             .padding(inset_x(8.0), 4.0)
             .font(LABEL)
             .max_width(Some(240.0))
@@ -1499,8 +1586,9 @@ impl Ui {
             .pr(10.0)
             .gap(8.0)
             .center_y()
-            .radius(r(8.0))
-            .fill(self.slot())
+            .radius(r_slot())
+            .fill(self.slot)
+            .border(if self.slot_line().is_some() { 1.0 } else { 0.0 }, self.hair)
             .child(
                 icon(&crate::icons::SEARCH, 14.0)
                     .color(self.faint)
@@ -1544,7 +1632,7 @@ impl Ui {
             .px(8.0)
             .gap(6.0)
             .center_y()
-            .radius(r(4.0))
+            .radius(r_block())
             .fill(self.over.alpha(0.06))
             .label(label)
             .child(icon(glyph, 12.0).color(match tone {
@@ -1596,7 +1684,7 @@ impl Ui {
             .px(12.0)
             .gap(8.0)
             .center_y()
-            .radius(r(8.0))
+            .radius(r_surface())
             .fill(self.raised)
             .border(1.0, self.hair_strong)
             .shadow(4.0, 12.0, Color::BLACK.alpha(if self.light { 0.12 } else { 0.35 }))
@@ -1654,7 +1742,7 @@ impl Ui {
         row()
             .key(key.to_string())
             .w_full()
-            .h(48.0)
+            .h(OPTION_ROW_H)
             .px(12.0)
             .gap(12.0)
             .center_y()
@@ -1674,9 +1762,11 @@ impl Ui {
             .child(icon(&crate::icons::CHEVRON_RIGHT, 12.0).color(self.muted).a11y_hidden())
     }
 
-    /// The settings row: title (`BODY_MED` ink) and a description (`SMALL` muted, at most two
-    /// lines, 400 wide) on the left, the control on the right. 56 high with one line, 72 with
-    /// two: the copy sets the height, never the state. One bottom hairline.
+    /// The settings row: the title (`BODY_MED` ink) on the left, the control on the right, 44
+    /// high, one bottom hairline. A description is optional and one line (`SMALL` muted, cut
+    /// with the whole line in a tooltip): only where the title cannot say what leaves the PC or
+    /// what gets deleted. A row that is itself a switch takes `role("switch")` and a
+    /// `toggle_mark`.
     pub fn setting_row(&self, key: &str, title: &str, description: &str, control: El) -> El {
         let mut words = col()
             .grow(1.0)
@@ -1689,13 +1779,14 @@ impl Ui {
                     .font(SMALL)
                     .color(self.muted)
                     .max_w(400.0)
-                    .max_lines(2),
+                    .truncate()
+                    .help_when_truncated(description.to_string()),
             );
         }
         row()
             .key(key.to_string())
             .w_full()
-            .min_h(56.0)
+            .min_h(SETTING_ROW_H)
             .py(8.0)
             .gap(16.0)
             .center_y()
@@ -1717,8 +1808,8 @@ impl Ui {
         line
     }
 
-    /// A row whose control sits full width under the title and description (swatches, tiles,
-    /// multi-line fields, a path with its actions).
+    /// A row whose control sits full width under the title and its optional one line
+    /// description (swatches, tiles, multi-line fields, a path with its actions).
     pub fn stacked_row(&self, key: &str, title: &str, description: &str, control: El) -> El {
         let mut c = col()
             .key(key.to_string())
@@ -1734,25 +1825,25 @@ impl Ui {
                     .font(SMALL)
                     .color(self.muted)
                     .max_w(400.0)
-                    .max_lines(2),
+                    .truncate()
+                    .help_when_truncated(description.to_string()),
             );
         }
         c.child(row().w_full().mt(6.0).child(control))
     }
 
-    /// A select's closed box: 28 high, `well` fill, 1 point line, the value truncating and a
-    /// 12 point chevron. The page adds the press that opens its menu. Default width 200.
+    /// A select's closed box: 28 high, a block (you press it) with its top edge light, the value
+    /// truncating and a 12 point chevron. It sinks while pressed. The page adds the press that
+    /// opens its menu. Default width 200.
     pub fn select_box(&self, value: &str, width: f32) -> El {
-        row()
+        self.as_block(crate::motion::sinks(row()))
             .w(width)
             .h(CONTROL_M)
             .pl(10.0)
             .pr(8.0)
             .gap(8.0)
             .center_y()
-            .radius(r(4.0))
-            .fill(self.slot())
-            .hover(self.over.alpha(0.07))
+            .hover(self.hover)
             .press(self.press_fill())
             .focusable(true)
             .role("button")
@@ -1778,7 +1869,7 @@ impl Ui {
             .role("menu")
             .w(width)
             .padding(4.0)
-            .radius(r(8.0))
+            .radius(r_surface())
             .fill(self.raised.mix(self.over, 0.04).alpha(1.0))
             .border(1.0, self.hair_strong)
             .shadow(4.0, 12.0, Color::BLACK.alpha(if self.light { 0.12 } else { 0.35 }))
@@ -1796,7 +1887,7 @@ impl Ui {
             .px(8.0)
             .gap(8.0)
             .center_y()
-            .radius(r(4.0))
+            .radius(r_block())
             .hover(self.hover)
             .press(self.press_fill())
             .focusable(true)
@@ -1923,7 +2014,7 @@ mod look_tests {
             [
                 u.bg, u.sidebar, u.raised, u.well, u.hair, u.hair_strong, u.ink, u.prose, u.muted,
                 u.faint, u.accent, u.accent_ink, u.teal, u.rose, u.amber, u.violet, u.shadow,
-                u.field, u.hover, u.selected, u.over, u.scrim,
+                u.field, u.hover, u.selected, u.over, u.scrim, u.slot, u.block, u.block_edge,
             ]
         };
         fields(a) == fields(b) && a.light == b.light
@@ -1949,11 +2040,53 @@ mod look_tests {
         for u in &looks {
             assert!(contrast(switch_knob(), switch_green()) >= 3.0);
             assert!(contrast(switch_knob(), u.switch_off()) >= 3.0);
-            for layer in [u.bg, u.sidebar, u.raised, u.well] {
+            for layer in [u.bg, u.sidebar, u.raised, u.well, u.slot] {
                 let layer = layer.alpha(1.0);
                 assert!(contrast(switch_green(), layer) >= 3.0, "green on {}", hex6(layer));
             }
         }
+    }
+
+    /// Slot and block (`spec.md` 4.2): the slot is a recess and the block a piece in every
+    /// theme and preset; any text tier reads on a theme's slot, `ink` and `prose` on every
+    /// block; `well` and `field` are the slot. Graphite's sit on the site's values.
+    #[test]
+    fn slots_sink_blocks_stand_and_both_read() {
+        let mut looks: Vec<(String, Ui)> = Theme::ALL.into_iter().map(|t| (format!("{t:?}"), Ui::themed(t, None))).collect();
+        looks.extend(PRESETS.iter().map(|p| (p.id.to_string(), p.palette().to_ui())));
+        for (name, u) in &looks {
+            let (slot, block, page) = (u.slot.alpha(1.0), u.block.alpha(1.0), u.bg.alpha(1.0));
+            assert!(slot.luminance() <= page.luminance(), "{name}: the slot {} is lighter than the page", hex6(slot));
+            assert!(block.luminance() >= page.luminance(), "{name}: the block {} is darker than the page", hex6(block));
+            assert_eq!(u.well, u.slot, "{name}: well");
+            assert_eq!(u.field, u.slot, "{name}: field");
+            for ink in [u.ink, u.prose] {
+                let ratio = contrast(ink.alpha(1.0), block);
+                assert!(ratio >= AA_TEXT, "{name}: {} on the block {}: {ratio}", hex6(ink), hex6(block));
+            }
+        }
+        for theme in Theme::ALL {
+            let u = Ui::themed(theme, None);
+            for ink in [u.ink, u.prose, u.muted, u.faint] {
+                let ratio = contrast(ink.alpha(1.0), u.slot.alpha(1.0));
+                assert!(ratio >= AA_TEXT, "{theme:?} {} on the slot: {ratio}", hex6(ink));
+            }
+        }
+        let g = Ui::themed(Theme::Graphite, None);
+        let l = |c: Color| c.to_oklab()[0];
+        assert!((l(g.slot) - 0.185).abs() < 0.002 && (l(g.block) - 0.30).abs() < 0.002);
+        // Black's page is 0, so its slot is too and carries a hairline.
+        assert!(Ui::themed(Theme::Oled, None).slot_line().is_some());
+        assert!(g.slot_line().is_none());
+    }
+
+    #[test]
+    fn named_corners_under_block_and_soft() {
+        let _look = test_globals();
+        set_personal(None, BLOCK_RADIUS);
+        assert_eq!((r_block(), r_slot(), r_surface()), (2.0, 4.0, 4.0));
+        set_personal(None, 1.0);
+        assert_eq!((r_block(), r_slot(), r_surface()), (6.0, 8.0, 12.0));
     }
 
     /// Rune has Inter at 400, 500 and 600 only; any other weight draws in the next heavier face.

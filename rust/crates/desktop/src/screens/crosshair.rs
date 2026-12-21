@@ -1224,43 +1224,10 @@ fn slider_row(u: &Ui, label: &str, c: &deadlock_core::crosshair::Crosshair, fiel
         )
 }
 
-/// A flat slider: a 4 point track, a neutral fill and a white knob. Drag anywhere on it, or
-/// use the arrow keys when it has focus.
+/// The shared slider (`Ui::slider`). Drag anywhere on it, or use the arrow keys when it has
+/// focus.
 fn slider(u: &Ui, label: &str, field: Field, frac: f32, width: f32) -> El {
-    let knob = 12.0;
-    let track_y = 10.0;
-    el().key(format!("slider-{field:?}"))
-        .w(width)
-        .h(24.0)
-        .focusable(true)
-        .role("slider")
-        .label(label.to_string())
-        .cursor(rune::Cursor::Grab)
-        .child(
-            el().absolute(0.0, track_y - 2.0)
-                .w(width)
-                .h(8.0)
-                .radius(2.0)
-                .fill(u.slot())
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute(2.0, track_y)
-                .w((width * frac - 2.0).max(0.0))
-                .motion(crate::motion::fast())
-                .h(4.0)
-                .radius(1.0)
-                .fill(u.muted)
-                .a11y_hidden(),
-        )
-        .child(
-            el().absolute((width - knob) * frac, (24.0 - 16.0) / 2.0)
-                .size(knob, 16.0)
-                .motion(crate::motion::fast())
-                .radius(2.0)
-                .fill(crate::ui::switch_knob())
-                .a11y_hidden(),
-        )
+    u.slider(&format!("slider-{field:?}"), label, frac, width)
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {
             if d.phase == Phase::Up && d.cancelled() {
                 return;

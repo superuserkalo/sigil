@@ -929,7 +929,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Some(Ok(code)) => Some((fill(tr("Sent. Your reference code is {}."), &[code]), u.teal)),
         Some(Err(error)) => Some((fill(tr("Not sent: {}"), &[error]), u.rose)),
         None if s.prefs.offline => Some((
-            tr("Offline mode is on, so Send is off. Copy the details or open a GitHub issue instead.")
+            tr("Offline mode is on.")
                 .to_string(),
             u.muted,
         )),

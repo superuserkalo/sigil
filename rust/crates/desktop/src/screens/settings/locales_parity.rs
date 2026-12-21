@@ -501,7 +501,6 @@ pub const DE: &[(&str, &str)] = &[
     ("The mods folder is not there yet: {}", "Der Mods-Ordner ist noch nicht da: {}"),
     ("This build cannot pin the window yet.", "Diese Version kann das Fenster noch nicht anheften."),
     ("Toggle fullscreen", "Vollbild umschalten"),
-    ("You review the mods before anything is copied.", "Du prüfst die Mods, bevor etwas kopiert wird."),
     ("Zoom {}%", "Zoom {} %"),
     ("Zoom in", "Vergrößern"),
     ("Zoom out", "Verkleinern"),

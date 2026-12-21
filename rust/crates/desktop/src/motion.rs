@@ -13,7 +13,7 @@
 
 use std::cell::Cell;
 
-use rune::{Anim, Curve, Easing, El, Spring, SpringPair, Transition};
+use rune::{Anim, Curve, Easing, El, LoopSpec, Spring, SpringPair, Transition, Vec2};
 
 thread_local! {
     // Thread local, not process wide: the view and every element are built on the UI thread,
@@ -57,19 +57,33 @@ pub fn countdown(seconds: f32) -> Anim {
     if reduced() { Anim::INSTANT } else { Curve::tween(seconds, Easing::LINEAR).into() }
 }
 
-/// 90 ms: fills, colours, the switch knob, a slider settling, a drag dim.
+/// 90 ms: fills, colours, the switch track, a slider settling, a drag dim.
 pub fn fast() -> Spring {
     spring(0.09)
 }
 
-/// PROTOTYPE (app-feel): a block sliding in its slot: 160 ms with a small overshoot.
+/// 160 ms with a small overshoot (bounce 0.18): a block sliding in its slot. The switch knob,
+/// a segmented thumb, a select thumb (the sidebar, Settings' sections), a checkbox's tick.
+/// Measured: visible motion ends by frame 14 and the window rests by frame 31 at 60 Hz.
 pub fn slide() -> Spring {
     if reduced() { Spring::NONE } else { Spring::from_motion(0.16, 0.18) }
 }
 
-/// PROTOTYPE (app-feel): a pressed block sinks to 97 percent and springs back on release.
+/// How far a pressed block sinks, and a card or tile wider than 200 points.
+pub const SINK: f32 = 0.97;
+pub const SINK_CARD: f32 = 0.985;
+
+/// A pressed block (a button, a chip, a select box, a small tile) sinks to 97 percent while
+/// the press is held and springs back on release (Rune's own 250 ms, bounce 0.15). Paint only:
+/// layout and hit testing keep the resting box, nothing commits. Not for full width rows.
 pub fn sinks(e: El) -> El {
-    if reduced() { e } else { e.press_scale(0.97) }
+    if reduced() { e } else { e.press_scale(SINK) }
+}
+
+/// `sinks` for a card or tile wider than 200 points: 98.5 percent, so its edges travel about
+/// as far as a button's.
+pub fn sinks_card(e: El) -> El {
+    if reduced() { e } else { e.press_scale(SINK_CARD) }
 }
 
 /// 140 ms: a sliding selection, a tab underline, toasts closing a gap.
@@ -105,6 +119,12 @@ pub const LIFT: f32 = 8.0;
 pub const SLIDE: f32 = 24.0;
 /// Shelf and spotlight paging travel.
 pub const PAGE: f32 = 32.0;
+/// A drill in page's travel (Performance to CompLock, Locker to a hero, Browse to a creator).
+pub const DRILL: f32 = 12.0;
+/// A menu's size when it starts to grow from its anchor edge.
+const POP_SCALE: f32 = 0.96;
+/// A dialog's size when it starts to grow.
+const LIFT_SCALE: f32 = 0.97;
 
 /// Tooltip fade in and out, seconds.
 pub fn tip_fade() -> (f64, f64) {
@@ -123,20 +143,41 @@ fn travel(x: f32, y: f32, springs: SpringPair) -> Transition {
     .springs(springs)
 }
 
-/// A menu or popover: rises 4 points toward its anchor and fades in, leaves in 80 ms.
-/// `above` for a menu that opens above its anchor (it comes down instead).
+/// A menu or popover opened by a button: grows from 96 percent out of the edge that faces its
+/// anchor while it moves 4 points toward it and fades in, over `enter`; leaves with a fade in
+/// place on `exit_fast`. `above` for a menu that opens above its anchor (it grows up from its
+/// bottom edge instead).
 pub fn pop(above: bool) -> Transition {
-    travel(0.0, if above { -RISE } else { RISE }, SpringPair::new(enter(), exit_fast()))
+    if reduced() {
+        return Transition::none();
+    }
+    let edge = Vec2::new(0.5, if above { 1.0 } else { 0.0 });
+    Transition::asymmetric(
+        Transition::scale_anchor(POP_SCALE, edge).combined(Transition::offset(0.0, if above { -RISE } else { RISE })),
+        Transition::opacity(),
+    )
+    .springs(SpringPair::new(enter(), exit_fast()))
 }
 
-/// A dialog or the selection bar: 8 points up and a fade in, a fade out.
+/// A right click menu: whole the frame it opens (the pointer is already where it appears),
+/// a fade on `exit_fast` when it closes.
+pub fn context_pop() -> Transition {
+    if reduced() {
+        return Transition::none();
+    }
+    Transition::asymmetric(Transition::identity(), Transition::opacity())
+        .springs(SpringPair::new(Spring::NONE, exit_fast()))
+}
+
+/// A dialog, the Settings sheet or the selection bar: grows from 97 percent while it rises 8
+/// points and fades in, with a small overshoot (180 ms, bounce 0.12); fades out in place on
+/// `exit`. Measured: still by frame 14, at rest by 31.
 pub fn lift() -> Transition {
     if reduced() {
         return Transition::none();
     }
-    // PROTOTYPE (app-feel): grows from 97 percent while it rises, with a small overshoot.
     Transition::asymmetric(
-        Transition::scale(0.97).combined(Transition::offset(0.0, LIFT)),
+        Transition::scale(LIFT_SCALE).combined(Transition::offset(0.0, LIFT)),
         Transition::opacity(),
     )
     .springs(SpringPair::new(Spring::from_motion(0.18, 0.12), exit()))
@@ -177,6 +218,45 @@ pub fn flash() -> Transition {
 /// right, -1 from the left) while fading in; the old page fades out in place.
 pub fn paged(dir: i8) -> Transition {
     travel(f32::from(dir.signum()) * PAGE, 0.0, SpringPair::new(enter(), exit()))
+}
+
+/// A page that opens over its parent and has a back link (Performance to CompLock, Locker to a
+/// hero, Browse to a creator): `paged` with 12 points of travel, forward (`dir` 1) from the
+/// right, back (-1) from the left. In page flow, so the body's key must contain `-page-`.
+pub fn drill(dir: i8) -> Transition {
+    travel(f32::from(dir.signum()) * DRILL, 0.0, SpringPair::new(enter(), exit()))
+}
+
+/// A row the player's own press adds to a list: fades in on `base` with no travel. A removed
+/// row is gone the same frame, so no ghost fades over its neighbours, which land at once.
+pub fn row_in() -> Transition {
+    if reduced() {
+        return Transition::none();
+    }
+    Transition::opacity().springs(SpringPair::new(base(), Spring::NONE))
+}
+
+/// A checkbox's tick arriving: grows from 80 percent and fades in on `slide`; gone the same
+/// frame it is unticked.
+pub fn tick_in() -> Transition {
+    if reduced() {
+        return Transition::none();
+    }
+    Transition::asymmetric(Transition::scale(0.8), Transition::identity()).springs(SpringPair::new(slide(), Spring::NONE))
+}
+
+/// The roll of a count that changes in an input commit (`Ui::count`): 90 ms. A count that
+/// changes in a poll lands, as every commit the player did not cause does.
+pub fn rolls() -> Spring {
+    fast()
+}
+
+/// One block of the busy mark (`Ui::busy`): a 0.72 s opacity pulse between 30 and 100 percent,
+/// started `delay` seconds late so the three blocks run in a wave. None under reduced motion,
+/// where the mark stands still. It draws frames while mounted, so it is mounted only while a
+/// job runs.
+pub fn busy(delay: f64) -> Option<LoopSpec> {
+    if reduced() { None } else { Some(LoopSpec::opacity(0.72, delay, 0.3, 1.0)) }
 }
 
 /// A page body after a sidebar press, or a tab body after a tab press: the new one fades in over

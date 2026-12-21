@@ -49,6 +49,7 @@ mod publish;
 mod screens;
 mod shell;
 mod shell_w4;
+mod shell_banners;
 mod shell_tips;
 mod signin;
 mod single_instance;

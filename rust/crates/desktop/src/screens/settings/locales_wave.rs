@@ -148,7 +148,6 @@ pub const DE: &[(&str, &str)] = &[
     ("Preview volume {}", "Vorschau-Lautstärke {}"),
     ("Mute", "Stumm"),
     ("Unmute", "Ton an"),
-    ("Every sound preview in Sigil plays at this level.", "Jede Klangvorschau in Sigil spielt in dieser Lautstärke."),
     ("Sigil {} is out", "Sigil {} ist erschienen"),
     // Wave 3: Browse quick stats
     ("Installed mods", "Installierte Mods"),

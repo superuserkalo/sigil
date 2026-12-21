@@ -4,8 +4,9 @@
 //! selection box are the same everywhere (`segmented_tests` keeps screens from building their
 //! own).
 //!
-//! The selection box is one child of the track, drawn before the parts so the labels always
-//! paint over it, and it slides to a new pick on `motion::base()` by layout alone. It is never
+//! The track is a slot; the selection box is a block, one child of the track, drawn before the
+//! parts so the labels always paint over it, and it slides to a new pick on `motion::slide()`
+//! (a small overshoot) by layout alone. Parts do not sink: the box arriving is the answer. It is never
 //! a matched flight: Rune paints a flight above the whole window, which hid the labels under
 //! the box for the length of the glide. Labels and counts keep their keys whichever part is
 //! picked; only their colour changes.
@@ -200,19 +201,16 @@ impl Segmented {
             .padding(PAD)
             .gap(GAP)
             .center_y()
-            .radius(r(8.0))
-            .fill(u.slot())
+            .radius(super::r_slot())
+            .fill(u.slot)
+            .border(if u.slot_line().is_some() { 1.0 } else { 0.0 }, u.hair)
             .role(role.0)
             .label(name);
         let widths: Vec<f32> = parts.iter().map(|p| part_width(p, size)).collect();
         // The box first, so every label paints over it.
         let thumb = |e: El| {
             crate::motion::slides(
-                e.key(format!("{key}-thumb"))
-                    .radius(r(4.0))
-                    .fill(u.block())
-                    .border_sides([1.0, 0.0, 0.0, 0.0], u.block_edge())
-                    .a11y_hidden(),
+                u.as_block(e.key(format!("{key}-thumb"))).a11y_hidden(),
                 crate::motion::slide(),
             )
         };

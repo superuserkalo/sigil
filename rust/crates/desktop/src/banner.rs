@@ -199,7 +199,8 @@ fn details(st: &mut State) {
 // --- view -----------------------------------------------------------------------------------
 
 /// The strip under the titlebar. None while gameinfo.gi is fine or unknown.
-pub fn view(s: &State, u: &Ui) -> Option<El> {
+/// The banner's line and whether it offers Fix, or None when it does not show.
+fn line(s: &State) -> Option<(&'static str, bool)> {
     let (line, can_fix) = match &s.gameinfo.state {
         Gameinfo::NotListed { .. } => (
             "Mods are off. A game update or a Steam file check reset gameinfo.gi, so the game skips your mods.",
@@ -217,9 +218,16 @@ pub fn view(s: &State, u: &Ui) -> Option<El> {
         Gameinfo::Unknown | Gameinfo::Loads => return None,
     };
     // Hidden with its X until the next launch (Grimoire); a different problem still shows.
-    if crate::shell_w4::gameinfo_hidden(s, line) {
-        return None;
-    }
+    (!crate::shell_w4::gameinfo_hidden(s, line)).then_some((line, can_fix))
+}
+
+/// The banner would show (`shell_banners` may still hold it until the next page).
+pub fn due(s: &State) -> bool {
+    line(s).is_some()
+}
+
+pub fn view(s: &State, u: &Ui) -> Option<El> {
+    let (line, can_fix) = line(s)?;
     let details_label = if s.gameinfo.state == Gameinfo::NoGame { "Choose folder" } else { "Details" };
     let mut bar = row()
         .key("gameinfo-banner")

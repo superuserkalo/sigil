@@ -66,6 +66,8 @@ pub struct Shell {
     pub forward: Vec<Screen>,
     /// The mouse buttons are moving through history, so `State::go` must not record the change.
     pub(crate) navigating: bool,
+    /// Which banners may mount in page flow on this page (`shell_banners`).
+    pub banners: crate::shell_banners::Held,
 }
 
 /// Most pages remembered by the mouse buttons. Older ones drop off the front.
@@ -168,16 +170,11 @@ pub fn drop_veil(u: &Ui) -> El {
                 .h_full()
                 .center()
                 .gap(8.0)
-                .radius(crate::ui::r(12.0))
+                .radius(crate::ui::r_surface())
                 .fill(u.bg.alpha(0.85))
                 .border(1.0, u.accent.alpha(0.6))
                 .child(icon(&icons::DOWNLOAD, 24.0).color(u.ink).a11y_hidden())
-                .child(text(tr("Drop to import")).font(H1).color(u.ink))
-                .child(
-                    text(tr("You review the mods before anything is copied."))
-                        .font(BODY)
-                        .color(u.muted),
-                ),
+                .child(text(tr("Drop to import")).font(H1).color(u.ink)),
         )
 }
 

@@ -1022,19 +1022,13 @@ fn card(toast: &Toast<State>, u: &Ui) -> El {
         }
     }
     body = body.child(
-        el().key(format!("toast-{id}-close"))
+        u.icon_button(&icons::X, tr("Dismiss"))
+            .key(format!("toast-{id}-close"))
             .size(24.0, 24.0)
             .mt(-2.0)
-            .center()
-            .radius(crate::ui::r(6.0))
-            .hover(u.hover)
-            .press(u.press_fill())
-            .focusable(true)
-            .role("button")
-            .label(tr("Dismiss"))
+            .help(tr("Dismiss"))
             .cursor(rune::Cursor::Pointer)
-            .on_press_tx(move |st: &mut State, tx: &mut Tx| dismiss(st, id, tx))
-            .child(rune::icon(&icons::X, 14.0).color(u.faint).a11y_hidden()),
+            .on_press_tx(move |st: &mut State, tx: &mut Tx| dismiss(st, id, tx)),
     );
     if fit.clamped {
         let title = notice.title.clone();
@@ -1128,16 +1122,15 @@ fn title_line<C>(notice: &Notice<C>, lines: usize, full: &str, u: &Ui) -> El {
         )
 }
 
-/// A compact text button for a toast: 24 points tall, ink text, a hover fill. A long label is
-/// cut at [`BUTTON_MAX_W`] with the whole label in its tooltip.
+/// A compact button for a toast: a 24 point block with ink text that sinks while pressed. A
+/// long label is cut at [`BUTTON_MAX_W`] with the whole label in its tooltip.
 fn text_button(u: &Ui, key: &str, label: &str) -> El {
-    row()
+    u.as_block(crate::motion::sinks(row()))
         .key(key.to_string())
         .h(24.0)
         .px(8.0)
         .max_w(BUTTON_MAX_W)
         .center()
-        .radius(crate::ui::r(6.0))
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)

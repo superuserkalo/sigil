@@ -271,13 +271,7 @@ fn volume_popover(s: &State, u: &Ui, level: f32) -> El {
                 )
                 .child(crate::screens::browse::grid::menus::audio_slider(s, u, "statusbar-volume-slider")),
         )
-        .child(
-            text(tr("Every sound preview in Sigil plays at this level."))
-                .font(SMALL)
-                .color(u.faint)
-                .wrap()
-                .w_full(),
-        )
+
 }
 
 fn update(s: &State, u: &Ui) -> Option<El> {
@@ -305,8 +299,14 @@ pub fn view(s: &State, u: &Ui) -> Option<El> {
     // Blocked relay regions show even when the bar is hidden: a forgotten block looks like
     // broken matchmaking, so the mark stays on every page while one is on.
     let regions = crate::screens::servers::regions::status_chip(s, u);
+    // A banner that became due while this page shows waits here until the next page
+    // (`shell_banners`): it shows even when the bar is hidden, as the regions mark does.
+    let waiting = held_banners(s, u);
     if !s.prefs.status_bar {
-        return regions.map(|chip| bar(u).child(chip).child(spacer()));
+        if regions.is_none() && waiting.is_empty() {
+            return None;
+        }
+        return Some(bar(u).children(regions).children(waiting).child(spacer()));
     }
     // The left group gives way first when the window is narrow; its words cut, nothing spills.
     let mut left = row().gap(2.0).center_y().shrink().child(game(s, u));
@@ -323,6 +323,9 @@ pub fn view(s: &State, u: &Ui) -> Option<El> {
         left = left.child(divider(u)).child(downloads);
     }
     let mut right = row().gap(2.0).center_y();
+    for chip in waiting {
+        right = right.child(chip).child(divider(u));
+    }
     // The chips that used to sit in the band over the page: they come and go here, in a bar
     // that is always there, so nothing above moves.
     for chip in chips(s, u) {
@@ -339,6 +342,29 @@ pub fn view(s: &State, u: &Ui) -> Option<El> {
         .child(divider(u))
         .child(shortcuts(u));
     Some(bar(u).child(left).child(spacer()).child(right))
+}
+
+/// The banners `shell_banners` holds back on this page. A press mounts the banner. The update
+/// banner has its own part (`update`), so only the gameinfo.gi and set aside ones get a chip.
+fn held_banners(s: &State, u: &Ui) -> Vec<El> {
+    use crate::shell_banners::{GAMEINFO, RESTORE, held, reveal};
+    let held = held(s);
+    let mut out = Vec::new();
+    if held & GAMEINFO != 0 {
+        let words = tr(if s.gameinfo.state == crate::banner::Gameinfo::NoGame { "Game not found" } else { "Mods are off" }).to_string();
+        out.push(
+            part(u, "statusbar-gameinfo", &icons::TRIANGLE_ALERT, words.clone(), u.amber, words)
+                .on_press(|st: &mut State| reveal(st, GAMEINFO)),
+        );
+    }
+    if held & RESTORE != 0 {
+        let words = tr("Mods set aside").to_string();
+        out.push(
+            part(u, "statusbar-restore", &icons::TRIANGLE_ALERT, words.clone(), u.amber, words)
+                .on_press(|st: &mut State| reveal(st, RESTORE)),
+        );
+    }
+    out
 }
 
 /// Demo data, mods to check after a game update, and an agent approval waiting.

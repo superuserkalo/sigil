@@ -356,6 +356,8 @@ const MOTION_CASES: &[(&str, &[Step], Step, f32)] = &[
     ("browse-view-menu", &[], Step::Press("menu-size-large"), 800.0),
     ("demo-installed", &[], Step::Press("nav-browse"), 800.0),
     ("stats-profile", &[], Step::Press("stats-tab-heroes"), 800.0),
+    // A dialog grows in (`motion::lift`, a small overshoot).
+    ("demo-installed", &[], Step::Press("statusbar-shortcuts"), 800.0),
 ];
 
 /// Picks in strips of uneven parts and the Settings section list: scene, the press, the thumb,
@@ -365,6 +367,8 @@ const SELECTION_CASES: &[(&str, Step, &str, f32)] = &[
     ("demo-installed", Step::Press("installed-show-Enabled"), "installed-show-thumb", 800.0),
     ("servers", Step::Press("servers-tab-maps"), "servers-tabs-thumb", 800.0),
     ("settings-general", Step::Press("settings-tab-appearance"), "settings-nav-thumb", 1400.0),
+    // The sidebar's selection is one block that slides to the pressed page.
+    ("demo-installed", Step::Press("nav-browse"), "nav-thumb", 800.0),
 ];
 
 /// A pick in a segmented control or tab strip: the thumb glides, every part of the strip and
@@ -635,6 +639,8 @@ fn overlays_and_selections_move() {
         ("demo-installed", &[], Step::Press("installed-show-Enabled"), "installed-show-thumb", 800.0),
         ("servers", &[], Step::Press("servers-tab-maps"), "servers-tabs-thumb", 800.0),
         ("settings-general", &[], Step::Press("settings-tab-appearance"), "settings-nav-thumb", 1400.0),
+        ("demo-installed", &[], Step::Press("nav-browse"), "nav-thumb", 800.0),
+        ("demo-installed", &[], Step::Press("statusbar-shortcuts"), "shell-modal-panel", 800.0),
         // A key step on a slider moves its knob on `fast` (a drag lands it under the hand).
         ("crosshair", &[Step::Press("crosshair-groups-1"), Step::Press("slider-DotSize")], Step::Right, "slider-DotSize/#2", 1400.0),
     ];
@@ -671,6 +677,68 @@ fn overlays_and_selections_move() {
         }
     }
     assert!(wrong.is_empty(), "expected motion is missing or long:\n{}", wrong.join("\n"));
+}
+
+/// A pressed block sinks while the press is held (`motion::sinks`): it is drawn at 97 percent
+/// about its centre while everything else stays where it is, and the window rests within 40
+/// frames of the release. Under reduced motion, from the system or Settings, it keeps its size.
+#[test]
+fn pressed_blocks_sink_unless_motion_is_reduced() {
+    let _globals = crate::ui::test_globals();
+    let key = "launch-vanilla";
+    for reduced in [Reduced::No, Reduced::System, Reduced::Setting] {
+        let mut rt = runtime("demo-installed", (1280.0, 800.0));
+        match reduced {
+            Reduced::No => {}
+            Reduced::System => rt.set_system_reduced_motion(true),
+            Reduced::Setting => rt.update(|s, _| s.prefs.reduce_motion = true),
+        }
+        settle(&mut rt);
+        let (x, y) = centre_of(&rt, key).expect("the vanilla launch button");
+        rt.pointer_move(x, y);
+        settle(&mut rt);
+        let others = |rt: &Runtime<State>| -> Vec<(String, [i32; 4])> { rects(rt).into_iter().filter(|(k, _)| k != key).collect() };
+        let width = |rt: &Runtime<State>| rt.elements().into_iter().find(|e| e.key.as_deref() == Some(key)).map_or(0.0, |e| e.rect[2]);
+        let (before, full) = (others(&rt), width(&rt));
+        rt.pointer_down(x, y);
+        let mut least = full;
+        for _ in 0..12 {
+            rt.frame(1.0 / 60.0);
+            assert_eq!(others(&rt), before, "a held press moved something else");
+            least = least.min(width(&rt));
+        }
+        let sank = 1.0 - least / full;
+        match reduced {
+            Reduced::No => assert!(sank > 0.02, "the pressed block did not sink ({sank:.3})"),
+            _ => assert!(sank < 0.001, "reduced motion, the pressed block still sank ({sank:.3})"),
+        }
+        // Leave before letting go, so the press is cancelled and nothing launches.
+        rt.pointer_leave();
+        let rest = (1..=60).find(|_| !rt.frame(1.0 / 60.0)).unwrap_or(60);
+        assert!(rest <= 40, "the released block was still drawing after {rest} frames");
+    }
+}
+
+/// A menu opened by a button grows out of the edge that faces its anchor (`motion::pop`): while
+/// it comes in, its top edge stays within the 4 point rise of where it lands and it is drawn
+/// smaller than its box, so it unfolds from the button rather than from its own centre.
+#[test]
+fn menus_grow_from_their_anchor_edge() {
+    let _globals = crate::ui::test_globals();
+    let mut rt = runtime("demo-installed", (1280.0, 800.0));
+    apply(&mut rt, Step::Press("installed-more-03"), "more");
+    let rect = |rt: &Runtime<State>| rt.elements().into_iter().find(|e| !e.exiting && e.key.as_deref() == Some("installed-menu")).map(|e| e.rect);
+    let mut frames = Vec::new();
+    for _ in 0..30 {
+        rt.frame(1.0 / 60.0);
+        frames.extend(rect(&rt));
+    }
+    let last = *frames.last().expect("the menu opened");
+    let first = frames[0];
+    assert!(first[3] < last[3] - 0.5, "the menu did not grow: {first:?} to {last:?}");
+    for f in &frames {
+        assert!((f[1] - last[1]).abs() <= crate::motion::RISE + 1.0, "the menu's top left its anchor: {f:?} lands {last:?}");
+    }
 }
 
 /// A sidebar press leaves one page mounted: the frame after it, nothing of the old page is

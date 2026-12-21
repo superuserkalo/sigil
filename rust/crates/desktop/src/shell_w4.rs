@@ -85,7 +85,7 @@ pub fn toggle_sidebar(st: &mut State) {
 pub fn collapse_button(s: &State, u: &Ui) -> El {
     let collapsed = s.shell.w4.collapsed;
     let label = tr(if collapsed { "Expand sidebar" } else { "Collapse sidebar" });
-    row()
+    crate::motion::sinks(row())
         .key("sidebar-collapse")
         // A 32 point target in the rail, like the nav icons under it; 28 on the brand row.
         .size(
@@ -93,7 +93,7 @@ pub fn collapse_button(s: &State, u: &Ui) -> El {
             if collapsed { crate::ui::CONTROL_L } else { crate::ui::CONTROL_M },
         )
         .center()
-        .radius(crate::ui::r(6.0))
+        .radius(crate::ui::r_block())
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -132,14 +132,9 @@ pub fn mark_seen(st: &mut State, screen: Screen) {
     });
 }
 
-/// The small "New" pill beside a page's name.
+/// The small "New" tag beside a page's name: a slot, like every tag.
 pub fn new_pill(u: &Ui) -> El {
-    row()
-        .h(16.0)
-        .px(5.0)
-        .center()
-        .radius(crate::ui::r(4.0))
-        .fill(u.over.alpha(0.07))
+    u.as_slot(row().h(16.0).px(5.0).center())
         .child(text(tr("New")).font(MICRO).color(u.muted))
 }
 
@@ -147,6 +142,12 @@ pub fn new_pill(u: &Ui) -> El {
 
 /// Grimoire's banner over every page while a Sigil update is out: Install when it is ready,
 /// View update otherwise, and an X that hides it until the next launch.
+/// The update banner would show: a newer release was found and its X was not pressed.
+pub fn update_due(s: &State) -> bool {
+    !s.shell.w4.update_hidden
+        && matches!(&s.settings.update, Some(Ok(check)) if check.newer && check.latest.is_some())
+}
+
 pub fn update_banner(s: &State, u: &Ui) -> Option<El> {
     if s.shell.w4.update_hidden {
         return None;
@@ -162,9 +163,9 @@ pub fn update_banner(s: &State, u: &Ui) -> Option<El> {
         fill(tr("Sigil update available ({})"), &[&latest.version])
     };
     let body = tr(if ready {
-        "Restart to finish updating. Your mods and settings stay untouched."
+        "Restart to finish updating."
     } else {
-        "A newer version is out. Read what changed and get it from About."
+        "See what changed in About."
     });
     // While Sigil downloads the update, the banner shows how far it is.
     let progress = if ready { None } else { crate::screens::settings::smalls::banner_body(s, u) };

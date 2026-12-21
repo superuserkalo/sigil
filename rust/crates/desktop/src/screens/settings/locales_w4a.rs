@@ -22,7 +22,6 @@ pub const DE: &[(&str, &str)] = &[
     ("What were you doing?", "Was hast du gerade gemacht?"),
     ("Optional: what were you doing when it failed?", "Optional: Was hast du gemacht, als es fehlschlug?"),
     ("Log, last lines:", "Protokoll, letzte Zeilen:"),
-    ("Offline mode is on, so Send is off. Copy the details or open a GitHub issue instead.", "Der Offlinemodus ist an, daher ist Senden aus. Kopiere stattdessen die Details oder öffne ein GitHub-Issue."),
     ("This is everything that goes to Sigil's server, after paths, names, keys and emails are scrubbed. You get a reference code to give to whoever helps you.", "Das ist alles, was an Sigils Server geht, nachdem Pfade, Namen, Schlüssel und E-Mails entfernt wurden. Du bekommst einen Referenzcode für die Person, die dir hilft."),
     // Toasts (issue #4)
     ("Notifications", "Benachrichtigungen"),
