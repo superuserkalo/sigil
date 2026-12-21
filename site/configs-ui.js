@@ -75,7 +75,8 @@
     marks = marks.filter(function (k, i) { return !marks.slice(i + 1).some(function (o) { return Math.abs(frac(o.v) - frac(k.v)) < 0.12; }); });
     var ticks = "";
     if (def.stops) for (var v = def.min; v <= def.max + 1e-9; v += def.step) ticks += '<span class="sl__tick" style="--m:' + frac(v).toFixed(4) + '"></span>';
-    var near = function (f) { return marks.some(function (k) { return Math.abs(frac(k.v) - f) < 0.17; }); };
+    // An end word gives way to a mark whose word would reach it (about 6 px a letter on a 300 px track).
+    var near = function (f) { return marks.some(function (k) { return Math.abs(frac(k.v) - f) < 0.1 + String(k.label).length * 0.011; }); };
     el.innerHTML =
       '<span class="sl__track"></span><span class="sl__fill"></span>' + ticks +
       marks.map(function (k) {

@@ -415,7 +415,7 @@
       var c = configById(state.id);
       return { ok: true, text: "Holds " + (c ? c.name : state.id) + " v" + state.version.replace(/^v/, "") + ". It is replaced.", applied: true };
     }
-    return { ok: true, text: "Read." };
+    return { ok: true, text: "" };
   }
   function patchedGameinfo(c) {
     if (!gameinfoFile || !fileStatus(gameinfoFile).ok) return null;
@@ -867,7 +867,7 @@
       '<span class="file__name">' + h(file ? file.name : label) + "</span>" +
       '<input class="file__input" type="file" id="file-' + kind + '" accept="' + accept + ',text/plain" data-file-input="' + kind + '" tabindex="-1" aria-hidden="true" data-probe-ok="target">' +
       (file ? '<button class="blk" type="button" data-file-remove="' + kind + '">Remove</button>' : '<button class="blk" type="button" data-file-pick="' + kind + '" aria-label="Choose ' + h(label) + '">Choose</button>') + "</div>" +
-      (st ? '<p class="file__status' + (st.ok ? "" : " is-bad") + '" role="status">' + h(st.text) + "</p>" : "") +
+      (st && st.text ? '<p class="file__status' + (st.ok ? "" : " is-bad") + '" role="status">' + h(st.text) + "</p>" : "") +
       (bad ? '<p class="file__status is-bad" role="status">This is not Deadlock\'s video.txt.</p>' : "");
   }
   function renderFiles() {
@@ -997,9 +997,13 @@
       if (seg) { U.check(seg, st); U.place(seg); }
     });
     if (!moving) syncSliders();
-    setNum("lines", giLines(c).length);
+    var nLines = giLines(c).length, nAuto = autoexecLineList().length;
+    setNum("lines", nLines);
     setNum("mods", sum.mods.length);
-    setNum("auto", autoexecLineList().length);
+    setNum("auto", nAuto);
+    [["lines", nLines], ["auto", nAuto]].forEach(function (x) {
+      $$('[data-n="' + x[0] + '"] + small', root).forEach(function (el) { el.textContent = x[1] === 1 ? "line" : "lines"; });
+    });
     $$("[data-mods-row]", root).forEach(function (el) { el.setAttribute("data-zero", sum.mods.length ? "0" : "1"); });
     $$("[data-auto-row]", root).forEach(function (el) { el.setAttribute("data-zero", autoexecLineList().length ? "0" : "1"); });
     $("[data-config-name]", root).textContent = nameOf(baseCfg());
