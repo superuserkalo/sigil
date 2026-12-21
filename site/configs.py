@@ -186,7 +186,7 @@ def _config_list(esc, perf):
 
 
 def _pack_static(esc):
-    """Pack mode's rows as plain HTML: the no-script view and what search engines read."""
+    """The pack's rows as plain HTML: the no-script view and what search engines read."""
     pack_path, cl_path = DATA / "pack.json", DATA / "complock.json"
     if not pack_path.exists():
         return ""

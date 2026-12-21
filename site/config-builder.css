@@ -535,7 +535,7 @@
 /* Touch screens: everything pressable is at least 40 px tall. The "i" keeps its small face; its
    ::before makes the press area 40 by 40. */
 @media (pointer: coarse) {
-  .blk, .blk--sm, .key, .sg__b, .pop .blk, .rowx__hit, .fld, .swatch-hex { min-height: 40px; }
+  .blk, .blk--sm, .key, .sg__b, .sg--sm .sg__b, .pop .blk, .rowx__hit, .fld, .swatch-hex { min-height: 40px; }
   .get__row { min-height: 44px; }
   .swatch { width: 40px; height: 40px; }
   .pop__meta a { min-height: 40px; display: inline-flex; align-items: center; }
