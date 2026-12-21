@@ -1662,7 +1662,7 @@ fn card_view(s: &State, u: &Ui, idx: &index::Index, card: &layout::Group, pitch:
     if let Some(merged) = tools::merged_chip(s, u, slot) {
         bottom = bottom.child(merged);
     }
-    if let Some(twice) = folder_fix::chip(s, u, slot) {
+    if let Some(twice) = folder_fix::twice_mark(s, u, slot) {
         bottom = bottom.child(twice);
     }
     let mut top = row().w_full().items_start().gap(4.0).child(pick_box);

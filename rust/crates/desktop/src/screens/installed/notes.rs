@@ -741,10 +741,8 @@ fn tag_menu_rows(s: &State, u: &Ui) -> Vec<El> {
                 .child(glyph.a11y_hidden());
             if enabled {
                 b = b.hover(u.hover).focusable(true).cursor(rune::Cursor::Pointer);
-            } else {
-                b = b.disabled(true);
             }
-            b
+            u.off(b, !enabled)
         };
         rows.push(
             row()

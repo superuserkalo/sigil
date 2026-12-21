@@ -466,7 +466,7 @@ pub fn author_links(s: &State, u: &Ui, member_id: u64) -> Option<El> {
     for (index, contact) in profile.contacts.iter().enumerate() {
         let label = contact.kind.label();
         let value = contact.value.clone();
-        let chip = row()
+        let chip = crate::motion::sinks(row())
             .key(format!("details-author-link-{index}"))
             .h(26.0)
             .px(10.0)

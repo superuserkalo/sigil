@@ -780,7 +780,7 @@ fn match_head(s: &State, u: &Ui, state: &LiveState, board: Option<&Board>) -> El
         .or_else(|| since(state.current.as_ref().and_then(|c| c.started_at)));
     let mut head = row().w_full().gap(12.0).center_y();
     if let Some(hero) = &hero {
-        head = head.child(chip(s, u, hero, 36.0));
+        head = head.child(hero_face(s, u, hero, 36.0));
     }
     head = head
         .child(
@@ -812,7 +812,7 @@ fn match_head(s: &State, u: &Ui, state: &LiveState, board: Option<&Board>) -> El
     head
 }
 
-fn chip(s: &State, u: &Ui, hero: &str, size: f32) -> El {
+fn hero_face(s: &State, u: &Ui, hero: &str, size: f32) -> El {
     let tile = el().size(size, size).radius(crate::ui::r(4.0)).clip_rounded(crate::ui::r(4.0)).a11y_hidden();
     match s.thumbnails.get(&icon_key(hero)) {
         Some(pixels) => tile.fill(Color::WHITE.alpha(0.04)).child(super::shared::picture_in(pixels, SurfaceFit::Fit)),
@@ -990,7 +990,7 @@ fn team_table(s: &State, u: &Ui, title: &str, players: &[LivePlayer], key: &str)
             .min_w(0.0)
             .gap(10.0)
             .center_y()
-            .child(chip(s, u, &face, 24.0))
+            .child(hero_face(s, u, &face, 24.0))
             .child(
                 col()
                     .min_w(0.0)

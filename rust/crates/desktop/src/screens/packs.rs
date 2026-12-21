@@ -639,7 +639,7 @@ fn error_line(u: &Ui, key: &str, error: &Option<String>) -> Option<El> {
 
 fn field(u: &Ui, edit: &TextEdit, key: &str, label: &str, placeholder: &str, bind: fn(&mut State) -> &mut TextEdit) -> El {
     col().w_full().gap(6.0).child(text(label.to_string()).font(SMALL).color(u.muted)).child(
-        row().w_full().h(32.0).px(10.0).center_y().radius(crate::ui::r(4.0)).fill(u.well).border(1.0, u.hair).child(
+        u.as_slot(row()).w_full().h(32.0).px(10.0).center_y().child(
             rune::text_input(edit, BODY)
                 .key(key.to_string())
                 .label(label.to_string())
@@ -831,9 +831,7 @@ fn create_layer(s: &State, u: &Ui) -> El {
     body.child(footer(vec![
         spacer(),
         button(u, tr("Cancel"), ActionKind::Ghost, "packs-create-cancel").on_press(back),
-        button(u, if updating { tr("Update pack") } else { tr("Make pack") }, ActionKind::Primary, "packs-create-save")
-            .disabled(!(ready && named))
-            .opacity(if ready && named { 1.0 } else { 0.45 })
+        u.off(button(u, if updating { tr("Update pack") } else { tr("Make pack") }, ActionKind::Primary, "packs-create-save"), !(ready && named))
             .on_press(create),
     ]))
 }
@@ -899,7 +897,7 @@ fn paste_layer(s: &State, u: &Ui) -> El {
     let mut body = shell(u, "packs-paste", tr("Paste a pack"), 520.0)
         .child(title(u, tr("Paste a pack"), tr("Paste a pack code or link")))
         .child(
-            row().w_full().min_h(96.0).px(10.0).py(8.0).radius(crate::ui::r(4.0)).fill(u.well).border(1.0, u.hair).child(
+            u.as_slot(row()).w_full().min_h(96.0).px(10.0).py(8.0).child(
                 rune::text_input(&v.paste, MONO)
                     .key("packs-paste-input")
                     .label(tr("Pack code"))
@@ -919,9 +917,7 @@ fn paste_layer(s: &State, u: &Ui) -> El {
         button(u, tr("Open a file"), ActionKind::Ghost, "packs-paste-file").on_press_tx(open_file),
         spacer(),
         button(u, tr("Cancel"), ActionKind::Ghost, "packs-paste-cancel").on_press(back),
-        button(u, tr("Preview"), ActionKind::Primary, "packs-paste-preview")
-            .disabled(empty)
-            .opacity(if empty { 0.45 } else { 1.0 })
+        u.off(button(u, tr("Preview"), ActionKind::Primary, "packs-paste-preview"), empty)
             .on_press(|st: &mut State| {
                 let text = st.packs.paste.text.clone();
                 if let Err(error) = open_text(st, &text) {
@@ -1095,11 +1091,7 @@ fn preview_layer(s: &State, u: &Ui, preview: &Preview) -> El {
     body.child(footer(vec![
         spacer(),
         button(u, tr("Cancel"), ActionKind::Ghost, "packs-preview-cancel").on_press(back),
-        button(u, &label, ActionKind::Primary, "packs-preview-install")
-            .min_w(160.0)
-            .disabled(!can)
-            .opacity(if can { 1.0 } else { 0.45 })
-            .on_press(install),
+        u.off(button(u, &label, ActionKind::Primary, "packs-preview-install").min_w(160.0), !can).on_press(install),
     ]))
 }
 

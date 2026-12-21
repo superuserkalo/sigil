@@ -73,12 +73,11 @@ pub(crate) fn hidden_dialog(s: &State, u: &Ui) -> Option<El> {
                     .center_y()
                     .child(spacer())
                     .child(
-                        u.action("Restore all", ActionKind::Ghost)
-                            .key("hidden-restore-all")
-                            .disabled(mods.is_empty() && authors.is_empty())
-                            .opacity(if mods.is_empty() && authors.is_empty() { 0.45 } else { 1.0 })
-                            .cursor(rune::Cursor::Pointer)
-                            .on_press(|st: &mut State| {
+                        u.off(
+                            u.action("Restore all", ActionKind::Ghost).key("hidden-restore-all").cursor(rune::Cursor::Pointer),
+                            mods.is_empty() && authors.is_empty(),
+                        )
+                        .on_press(|st: &mut State| {
                                 st.browse_view.hidden_mods.clear();
                                 st.browse_view.hidden_authors.clear();
                                 st.browse_view.hidden_meta.clear();
@@ -369,15 +368,12 @@ pub(crate) fn hero_picker_dialog(s: &State, u: &Ui) -> Option<El> {
                     ),
             )
             .child(
-                row()
+                u.as_slot(row())
                     .w_full()
                     .h(32.0)
                     .px(10.0)
                     .gap(8.0)
                     .center_y()
-                    .radius(crate::ui::r(8.0))
-                    .fill(u.field)
-                    .border(1.0, u.hair)
                     .child(icon(&icons::SEARCH, 14.0).color(u.faint).a11y_hidden())
                     .child(
                         rune::text_input(&s.browse_view.hero_query, BODY)

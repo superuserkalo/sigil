@@ -252,7 +252,8 @@ fn row_el(
         let section = BrowseSection::Mods;
         let (id, title, url) = (picture.id, picture.name.clone(), picture.url.clone());
         strip = strip.child(
-            el().key(format!("{scope}-{slug}-pic-{id}"))
+            crate::motion::sinks(el())
+                .key(format!("{scope}-{slug}-pic-{id}"))
                 .w(40.0)
                 .h(40.0)
                 .clip_rounded(crate::ui::r(6.0))
@@ -329,15 +330,12 @@ fn row_el(
                 .gap(8.0)
                 .center_y()
                 .child(
-                    row()
+                    u.as_slot(row())
                         .grow(1.0)
                         .min_w(0.0)
                         .h(32.0)
                         .px(10.0)
                         .center_y()
-                        .radius(crate::ui::r(8.0))
-                        .fill(u.well)
-                        .border(1.0, u.hair_strong)
                         .child(
                             rune::text_input(edit, BODY)
                                 .key(format!("{scope}-{slug}-note-input"))

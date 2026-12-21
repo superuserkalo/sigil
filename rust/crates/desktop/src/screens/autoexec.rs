@@ -560,7 +560,7 @@ pub fn view(s: &State, u: &Ui) -> El {
     }
     if ready && let Some(label) = crate::screens::autoexec_flags::summary(s) {
         status.push(
-            u.state_chip(&icons::TRIANGLE_ALERT, &label, crate::ui::Tone::Warn)
+            crate::motion::sinks(u.state_chip(&icons::TRIANGLE_ALERT, &label, crate::ui::Tone::Warn))
                 .key("autoexec-flags-chip")
                 .hover(u.over.alpha(0.10))
                 .press(u.press_fill())
@@ -628,11 +628,13 @@ pub fn view(s: &State, u: &Ui) -> El {
                     .grow(1.0)
                     .min_h(0.0)
                     .scroll(ScrollSpec { stick_bottom: false })
-                    .child(if v.all_convars {
-                        crate::screens::autoexec_convars::section(s, u)
-                    } else {
-                        premade(s, u)
-                    })),
+                    .child(
+                        col()
+                            .key(if v.all_convars { "autoexec-right-body-convars" } else { "autoexec-right-body-premade" })
+                            .w_full()
+                            .transition(crate::motion::page_enter())
+                            .child(if v.all_convars { crate::screens::autoexec_convars::section(s, u) } else { premade(s, u) }),
+                    )),
             );
         row().key("autoexec-body").w_full().h_full().gap(24.0).child(left).child(right)
     };
@@ -835,11 +837,7 @@ fn popover_layer(s: &State, u: &Ui) -> El {
                         st.autoexec.category_open = false;
                     })
                     .child(text(category.name.clone()).font(BODY).color(if on { u.ink } else { u.prose }).grow(1.0).a11y_hidden())
-                    .child(el().size(12.0, 12.0).child(if on {
-                        icon(&icons::CHECK, 12.0).color(u.ink).a11y_hidden()
-                    } else {
-                        el()
-                    })),
+                    .child(u.menu_tick(on)),
             );
         }
         layer = layer.child(menu);
@@ -1824,16 +1822,13 @@ fn launch_section(s: &State, u: &Ui) -> El {
         );
     }
 
-    let field = row()
+    let field = u.as_slot(row())
         .key("autoexec-launch-field")
         .grow(1.0)
         .min_w(0.0)
         .h(32.0)
         .px(10.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             rune::text_input(&launch.field, MONO)
                 .key("autoexec-launch-input")

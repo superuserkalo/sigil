@@ -348,11 +348,12 @@ pub fn view(s: &State, u: &Ui) -> El {
             .child(text(tr("Changed only")).font(SMALL).color(u.muted)),
     );
 
-    match editor.tab {
-        Tab::Settings => out = out.child(settings_list(s, u, config, &options, edits)),
-        Tab::History => out = out.child(history(s, u, config, edits)),
-    }
-    out
+    // Each tab's body fades in on its own key when the strip switches.
+    let body = match editor.tab {
+        Tab::Settings => settings_list(s, u, config, &options, edits),
+        Tab::History => history(s, u, config, edits),
+    };
+    out.child(col().key(format!("perf-editor-body-{:?}", editor.tab)).w_full().transition(crate::motion::page_enter()).child(body))
 }
 
 fn current_config(st: &State) -> Option<Config> {
@@ -1124,14 +1125,11 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 }
             }))
             .on_submit(|st: &mut State, _| save_value(st));
-        let mut row = row()
+        let mut row = u.as_slot(row())
             .w_full()
             .h(32.0)
             .px(10.0)
             .center_y()
-            .radius(crate::ui::r(8.0))
-            .fill(u.well)
-            .border(1.0, u.hair)
             .child(input);
         if error.is_some() {
             row = row.border(1.0, u.rose);

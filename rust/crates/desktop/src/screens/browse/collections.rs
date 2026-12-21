@@ -543,28 +543,21 @@ pub(crate) fn collection_dialog(s: &State, u: &Ui) -> Option<El> {
                     );
                 if !collection.selected.is_empty() {
                     actions = actions.child(
-                        u.action("Install all", ActionKind::Secondary)
-                            .key("collection-install-all")
-                            .disabled(count == 0)
-                            .opacity(if count == 0 { 0.45 } else { 1.0 })
-                            .cursor(rune::Cursor::Pointer)
+                        u.off(u.action("Install all", ActionKind::Secondary).key("collection-install-all").cursor(rune::Cursor::Pointer), count == 0)
                             .on_press(move |st: &mut State| queue_collection(st, true)),
                     );
                 }
                 actions = actions.child(
-                    u.icon_action(
-                        &icons::DOWNLOAD,
-                        if collection.selected.is_empty() {
-                            "Install all"
-                        } else {
-                            "Install chosen"
-                        },
-                        ActionKind::Primary,
+                    u.off(
+                        u.icon_action(
+                            &icons::DOWNLOAD,
+                            if collection.selected.is_empty() { "Install all" } else { "Install chosen" },
+                            ActionKind::Primary,
+                        )
+                        .key("collection-install")
+                        .cursor(rune::Cursor::Pointer),
+                        count == 0,
                     )
-                    .key("collection-install")
-                    .disabled(count == 0)
-                    .opacity(if count == 0 { 0.45 } else { 1.0 })
-                    .cursor(rune::Cursor::Pointer)
                     .on_press(move |st: &mut State| {
                         queue_collection(st, install_all)
                     }),

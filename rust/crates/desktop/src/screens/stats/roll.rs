@@ -230,21 +230,7 @@ pub fn poll(st: &mut State) -> bool {
 // --- view --------------------------------------------------------------------------------------
 
 fn pill(u: &Ui, key: &str, label: &str, on: bool) -> El {
-    row()
-        .key(key.to_string())
-        .h(28.0)
-        .px(10.0)
-        .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(if on { u.selected } else { Color::TRANSPARENT })
-        .hover(u.hover)
-        .press(u.press_fill())
-        .focusable(true)
-        .role("checkbox")
-        .checked(on)
-        .label(label.to_string())
-        .cursor(rune::Cursor::Pointer)
-        .child(text(label.to_string()).font(SMALL).color(if on { u.ink } else { u.muted }).a11y_hidden())
+    u.filter_chip(label, on).key(key.to_string()).role("checkbox")
 }
 
 
@@ -279,14 +265,11 @@ fn controls(s: &State, u: &Ui) -> El {
     }
     // The code field sits right after the roll actions, so the controls read as one group.
     bar = bar.child(el().w(16.0)).child(
-        row()
+        u.as_slot(row())
             .w(220.0)
             .h(32.0)
             .px(10.0)
             .center_y()
-            .radius(crate::ui::r(4.0))
-            .fill(u.well)
-            .border(1.0, u.hair)
             .child(
                 rune::text_input(&r.code, BODY)
                     .key("stats-roll-code")

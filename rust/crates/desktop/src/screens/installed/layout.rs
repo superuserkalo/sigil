@@ -310,7 +310,7 @@ pub fn picker_dialog(s: &State, u: &Ui) -> Option<El> {
                     Some(order) => b
                         .cursor(rune::Cursor::Pointer)
                         .on_press(move |st: &mut State| super::ask_reorder(st, &group, &order)),
-                    None => b.disabled(true).opacity(0.35),
+                    None => u.off(b, true),
                 };
                 line = line.child(b);
             }

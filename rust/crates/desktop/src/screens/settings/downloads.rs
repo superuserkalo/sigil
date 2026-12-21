@@ -6,14 +6,14 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 use deadlock_core::file_servers::{self, Directory, Probe};
-use rune::{El, FileDialogOptions, Tx, col, icon, row, text};
+use rune::{El, FileDialogOptions, Tx, col, row, text};
 
 use super::i18n::{fill, tr};
 use super::options;
 use super::{button, detail, disabled, path_detail, say, section, segmented, setting_row, toggle_row, trailing};
 use crate::app::State;
 use crate::icons;
-use crate::ui::{ActionKind, BODY_MED, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, BODY_MED, SMALL, Ui};
 
 /// The file server downloads go to: the user's pick, else the fastest tested one when
 /// "Fastest server first" is on, else None (GameBanana decides).
@@ -351,12 +351,6 @@ fn demo_probes() -> Vec<Probe> {
         Probe { name: "filecache4".into(), bytes_per_second: Some(3_400_000.0) },
         Probe { name: "filecache12".into(), bytes_per_second: None },
     ]
-}
-
-/// A small check icon, for rows that mark the current choice.
-#[allow(dead_code)]
-fn check(u: &Ui) -> El {
-    icon(&icons::CHECK, 14.0).color(u.accent).a11y_hidden()
 }
 
 #[cfg(test)]

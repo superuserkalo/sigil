@@ -27,7 +27,7 @@ use crate::model::{
 use crate::publish::PublishJob;
 use crate::screens;
 use crate::ui::{
-    ActionKind, BODY, BODY_MED, LABEL, MICRO, NAV, PAGE_X, SMALL_NUM, TITLEBAR_H, Tone,
+    ActionKind, BODY, BODY_MED, MICRO, NAV, PAGE_X, SMALL_NUM, TITLEBAR_H, Tone,
     Ui,
 };
 

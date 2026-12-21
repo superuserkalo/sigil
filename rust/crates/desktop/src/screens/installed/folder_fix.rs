@@ -184,7 +184,7 @@ pub fn copy_of(s: &State, slot: u16) -> Option<u16> {
 }
 
 /// The card chip of an extra copy, styled like the merged chip.
-pub fn chip(s: &State, u: &Ui, slot: u16) -> Option<El> {
+pub fn twice_mark(s: &State, u: &Ui, slot: u16) -> Option<El> {
     copy_of(s, slot)?;
     Some(
         row()
@@ -440,7 +440,7 @@ fn finding_row(s: &State, u: &Ui, finding: &Finding) -> El {
     tick = if fixable {
         tick.focusable(true).cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| toggle(st, &id)).child(super::check_box(u, on, false))
     } else {
-        tick.disabled(true).opacity(0.35).child(super::check_box(u, false, false))
+        u.off(tick.child(super::check_box(u, false, false)), true)
     };
     let mut out = row()
         .w_full()

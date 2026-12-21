@@ -348,14 +348,11 @@ pub fn detail_section(s: &State, u: &Ui, config: &Config) -> Option<El> {
 }
 
 fn field(u: &Ui, edit: &TextEdit, key: &str, placeholder: &str, pick: fn(&mut State) -> &mut TextEdit) -> El {
-    row()
+    u.as_slot(row())
         .w_full()
         .h(32.0)
         .px(10.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             rune::text_input(edit, BODY)
                 .key(key.to_string())

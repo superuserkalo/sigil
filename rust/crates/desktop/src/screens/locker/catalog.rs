@@ -258,7 +258,7 @@ fn picture(s: &State, u: &Ui, path: &str, w: f32, h: f32) -> El {
 fn tile(s: &State, u: &Ui, tex: &Tex) -> El {
     let w = tile_w();
     let path = tex.path.clone();
-    col()
+    crate::motion::sinks(col())
         .key(format!("locker-art-{}", tex.path))
         .w(w)
         .gap(4.0)

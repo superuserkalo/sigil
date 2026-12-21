@@ -2102,14 +2102,11 @@ fn name_dialog(u: &Ui, renaming: bool, name: &TextEdit, error: Option<&str>) -> 
     let title = if renaming { "Rename preset" } else { "Save preset" };
     let ready = !name.text.trim().is_empty();
     let mut body = col().w_full().gap(8.0).child(
-        row()
+        u.as_slot(row())
             .w_full()
             .h(32.0)
             .px(10.0)
             .center_y()
-            .radius(crate::ui::r(8.0))
-            .fill(u.well)
-            .border(1.0, u.hair)
             .child(
                 rune::text_input(name, BODY)
                     .key("crosshair-preset-name")
@@ -2129,11 +2126,12 @@ fn name_dialog(u: &Ui, renaming: bool, name: &TextEdit, error: Option<&str>) -> 
         body = body.child(crate::notify::feedback::error_line(u, "crosshair-name-error", error));
     }
     let confirm = u
-        .action(if renaming { "Rename" } else { "Save" }, ActionKind::Primary)
-        .key("crosshair-preset-name-save")
-        .disabled(!ready)
-        .opacity(if ready { 1.0 } else { 0.45 })
-        .cursor(rune::Cursor::Pointer)
+        .off(
+            u.action(if renaming { "Rename" } else { "Save" }, ActionKind::Primary)
+                .key("crosshair-preset-name-save")
+                .cursor(rune::Cursor::Pointer),
+            !ready,
+        )
         .on_press(submit_name);
     preset_shell(
         u,
@@ -2185,14 +2183,11 @@ fn import_dialog(s: &State, u: &Ui, input: &TextEdit, error: Option<&str>) -> El
                 .wrap(),
         )
         .child(
-            col()
+            u.as_slot(col())
                 .w_full()
                 .h(96.0)
                 .px(12.0)
                 .py(10.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(input, MONO)
                         .key("crosshair-import-input")
@@ -2215,11 +2210,12 @@ fn import_dialog(s: &State, u: &Ui, input: &TextEdit, error: Option<&str>) -> El
         .cursor(rune::Cursor::Pointer)
         .on_press(import_from_game);
     let confirm = u
-        .action(if busy { "Importing" } else { "Import" }, ActionKind::Primary)
-        .key("crosshair-import-confirm")
-        .disabled(!ready)
-        .opacity(if ready { 1.0 } else { 0.45 })
-        .cursor(rune::Cursor::Pointer)
+        .off(
+            u.action(if busy { "Importing" } else { "Import" }, ActionKind::Primary)
+                .key("crosshair-import-confirm")
+                .cursor(rune::Cursor::Pointer),
+            !ready,
+        )
         .on_press(submit_import);
     preset_shell(
         u,

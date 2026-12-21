@@ -343,15 +343,12 @@ pub fn browse_dialog(s: &State, u: &Ui, url: &str) -> El {
             }
         }
     }
-    let search = row()
+    let search = u.as_slot(row())
         .w_full()
         .h(32.0)
         .px(10.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(rune::icon(&icons::SEARCH, 14.0).color(u.faint).a11y_hidden())
         .child(
             rune::text_input(&x.search, BODY)

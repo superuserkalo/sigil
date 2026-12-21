@@ -224,11 +224,7 @@ pub fn view(s: &State, u: &Ui) -> El {
     // the button (`dialog`), so the toolbar never swaps.
     let few = visible_count <= 1;
     let actions = vec![
-        u.action(tr("Ignore all"), ActionKind::Ghost)
-            .key("conflicts-ignore-all")
-            .disabled(few)
-            .opacity(if few { 0.45 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
+        u.off(u.action(tr("Ignore all"), ActionKind::Ghost).key("conflicts-ignore-all").cursor(rune::Cursor::Pointer), few)
             .on_press(|_st: &mut State| ASK_ALL.store(true, std::sync::atomic::Ordering::Relaxed)),
         u.icon_button(&icons::REFRESH_CW, tr("Rescan"))
             .key("conflicts-rescan")
@@ -774,7 +770,7 @@ fn resolve(s: &State, u: &Ui, path: &str, slots: &[u16], winner: u16, loser: u16
     let off = loser;
     let ignore_path = path.to_string();
     let reason = tr("Close Deadlock first: slot numbers cannot change while it runs.");
-    let dim = |e: El| if blocked { e.disabled(true).opacity(0.45) } else { e };
+    let dim = |e: El| u.off(e, blocked);
     let options = u
         .panel()
         .w_full()

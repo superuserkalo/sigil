@@ -6,14 +6,14 @@
 use std::collections::BTreeMap;
 
 use deadlock_core::game_session::Session;
-use rune::{Color, El, TextEdit, col, el, row, spacer, text};
+use rune::{El, TextEdit, col, el, row, spacer, text};
 
 use super::discord::Activity;
 use super::i18n::{fill, tr};
 use super::options::{self, Lines};
 use super::button;
 use crate::app::State;
-use crate::ui::{ActionKind, BODY, BODY_MED, LABEL, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, BODY, BODY_MED, MONO, SMALL, Ui};
 
 /// Tabs: key, label, built-in top line, built-in bottom line.
 pub const PHASES: [(&str, &str, &str, &str); 9] = [
@@ -318,22 +318,7 @@ fn save(st: &mut State) {
 }
 
 fn chip(u: &Ui, key: String, label: &str, on: bool) -> El {
-    row()
-        .key(key)
-        .h(28.0)
-        .px(10.0)
-        .center()
-        .radius(crate::ui::r(6.0))
-        .fill(if on { u.selected } else { Color::TRANSPARENT })
-        .border(1.0, if on { u.accent } else { u.hair })
-        .hover(if on { u.selected } else { u.hover })
-        .press(u.press_fill())
-        .focusable(true)
-        .role("tab")
-        .checked(on)
-        .label(label.to_string())
-        .cursor(rune::Cursor::Pointer)
-        .child(text(label.to_string()).font(LABEL).color(if on { u.ink } else { u.muted }).a11y_hidden())
+    u.filter_chip(label, on).key(key)
 }
 
 fn line_field(u: &Ui, key: &str, label: &str, edit: &TextEdit, placeholder: &str, which: u8) -> El {
@@ -341,31 +326,21 @@ fn line_field(u: &Ui, key: &str, label: &str, edit: &TextEdit, placeholder: &str
         .w_full()
         .gap(6.0)
         .child(text(tr(label).to_string()).font(BODY_MED).color(u.ink))
-        .child(
-            row()
-                .w_full()
-                .h(32.0)
-                .px(10.0)
-                .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
-                .child(
-                    rune::text_input(edit, MONO)
-                        .key(key.to_string())
-                        .label(tr(label).to_string())
-                        .single_line()
-                        .grow(1.0)
-                        .color(u.ink)
-                        .placeholder(placeholder.to_string(), u.faint)
-                        .caret(u.accent, u.accent.alpha(0.22))
-                        .on_edit(move |st: &mut State| {
-                            let d = draft(st);
-                            d.field = which;
-                            if which == 0 { &mut d.top } else { &mut d.bottom }
-                        }),
-                ),
-        )
+        .child(u.field(
+            rune::text_input(edit, MONO)
+                .key(key.to_string())
+                .label(tr(label).to_string())
+                .single_line()
+                .color(u.ink)
+                .placeholder(placeholder.to_string(), u.faint)
+                .caret(u.accent, u.accent.alpha(0.22))
+                .on_edit(move |st: &mut State| {
+                    let d = draft(st);
+                    d.field = which;
+                    if which == 0 { &mut d.top } else { &mut d.bottom }
+                }),
+            32.0,
+        ))
 }
 
 pub fn dialog(s: &State, u: &Ui) -> El {

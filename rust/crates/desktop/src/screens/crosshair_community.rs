@@ -787,14 +787,11 @@ pub fn publish_dialog(st: &State, u: &Ui, name: &TextEdit, error: Option<&str>) 
                 .wrap(),
         )
         .child(
-            row()
+            u.as_slot(row())
                 .w_full()
                 .h(32.0)
                 .px(10.0)
                 .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(name, BODY)
                         .key("crosshair-publish-name")

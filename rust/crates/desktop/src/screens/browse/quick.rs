@@ -1545,7 +1545,7 @@ pub fn file_button(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: &
     let el = button_el(u, &b, key, id, &file.name, Size::File);
     if busy {
         // Another file of this mod is on its way; one at a time.
-        return el.opacity(0.45).on_press(|_st: &mut State| {});
+        return u.off(el, true).on_press(|_st: &mut State| {});
     }
     el.on_press(move |st: &mut State| {
         st.browse_view.installs.items.remove(&id);

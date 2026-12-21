@@ -115,7 +115,7 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
                 .icon_button(glyph, words)
                 .key(format!("vpk-{}-{}", if up { "up" } else { "down" }, choice.name()));
             b = if end {
-                b.disabled(true).opacity(0.35)
+                u.off(b, true)
             } else {
                 b.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| nudge(&mut st.install.vpks, index, up))
             };
@@ -134,11 +134,7 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
     };
     c = c.child(
         row().w_full().pt(8.0).child(spacer()).child(
-            u.icon_action(&icons::DOWNLOAD, &words, ActionKind::Primary)
-                .key("vpk-install")
-                .disabled(!ready)
-                .opacity(if ready { 1.0 } else { 0.45 })
-                .cursor(rune::Cursor::Pointer)
+            u.off(u.icon_action(&icons::DOWNLOAD, &words, ActionKind::Primary).key("vpk-install").cursor(rune::Cursor::Pointer), !ready)
                 .on_press(start),
         ),
     );

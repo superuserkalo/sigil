@@ -68,7 +68,7 @@ pub fn file_actions(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: 
         .key(format!("file-replace-{}", file.id))
         .label(fill(tr("Replace an installed file with {}"), &[&file.name]));
     replace = if busy {
-        replace.opacity(0.45).on_press(|_st: &mut State| {})
+        u.off(replace, true).on_press(|_st: &mut State| {})
     } else {
         replace.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| press(st, pending.clone()))
     };

@@ -633,12 +633,7 @@ fn field(u: &Ui, label: &str, key: &str, locked: bool, input: El) -> El {
         .min_w(0.0)
         .gap(6.0)
         .child(text(label.to_string()).font(SMALL).color(u.muted))
-        .child(
-            crate::motion::dims(u.field(input, 32.0))
-                .key(key.to_string())
-                .w_full()
-                .opacity(if locked { 0.6 } else { 1.0 }),
-        )
+        .child(u.off(u.field(input, 32.0).key(key.to_string()).w_full(), locked))
 }
 
 macro_rules! input {
@@ -960,7 +955,7 @@ fn console(s: &State, u: &Ui) -> El {
         }
     }
     let running = host.phase == Phase::Running;
-    let command = row()
+    let command = u.as_slot(row())
         .key("host-command")
         .w_full()
         .h(32.0)
@@ -968,10 +963,6 @@ fn console(s: &State, u: &Ui) -> El {
         .pr(2.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
-        .opacity(if running { 1.0 } else { 0.5 })
         .child(text(">").font(MONO).color(u.faint).a11y_hidden())
         .child({
             let input = rune::text_input(&host.command, MONO)
@@ -1004,6 +995,7 @@ fn console(s: &State, u: &Ui) -> El {
                 })
                 .on_press(super::send_command),
         );
+    let command = u.off(command, !running);
     col()
         .w_full()
         .gap(8.0)
@@ -1281,7 +1273,8 @@ fn reach_section(s: &State, u: &Ui) -> El {
 fn network_choice(u: &Ui, key: &str, title: &str, line: &str, on: bool, locked: bool, network: Network) -> El {
     // A card you pick: it sinks a little while pressed, unless the running server locks it.
     let card = if locked { col() } else { crate::motion::sinks_card(col()) };
-    card.key(key.to_string())
+    let card = card
+        .key(key.to_string())
         .grow(1.0)
         .w(0.0)
         .min_w(0.0)
@@ -1290,7 +1283,6 @@ fn network_choice(u: &Ui, key: &str, title: &str, line: &str, on: bool, locked: 
         .radius(crate::ui::r(8.0))
         .fill(if on { u.accent.alpha(0.08) } else { u.well })
         .border(1.0, if on { u.accent.alpha(0.5) } else { u.hair })
-        .opacity(if locked && !on { 0.5 } else { 1.0 })
         .focusable(!locked)
         .role("radio")
         .checked(on)
@@ -1298,7 +1290,9 @@ fn network_choice(u: &Ui, key: &str, title: &str, line: &str, on: bool, locked: 
         .cursor(if locked { rune::Cursor::Default } else { rune::Cursor::Pointer })
         .child(text(tr(title)).font(BODY_MED).color(u.ink).a11y_hidden())
         .child(text(tr(line)).font(SMALL).color(u.muted).wrap().w_full().a11y_hidden())
-        .on_press(move |st: &mut State| super::set_network(st, network))
+        .on_press(move |st: &mut State| super::set_network(st, network));
+    // The picked card stays lit while the running server locks the choice.
+    u.off(card, locked && !on)
 }
 
 /// Relay (the default) or direct, locked while the server runs.

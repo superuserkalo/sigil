@@ -27,12 +27,9 @@ pub(super) fn demo_section(s: &State, u: &Ui) -> El {
                 .gap(8.0)
                 .center_y()
                 .child(
-                    row()
+                    u.as_slot(row())
                         .h(32.0)
                         .px(10.0)
-                        .radius(crate::ui::r(4.0))
-                        .fill(u.well)
-                        .border(1.0, u.hair)
                         .grow(1.0)
                         .min_w(0.0)
                         .center_y()

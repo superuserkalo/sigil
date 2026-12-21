@@ -210,16 +210,13 @@ pub fn page(s: &State, u: &Ui, url: &str) -> El {
         .map(|sync| fill(tr("{} mods"), &[&shown(s, &sync.listings).len().to_string()]))
         .unwrap_or_default();
     let mut bar = row().w_full().gap(8.0).center_y().child(
-        row()
+        u.as_slot(row())
             .grow(1.0)
             .min_w(0.0)
             .h(32.0)
             .px(10.0)
             .gap(8.0)
             .center_y()
-            .radius(crate::ui::r(8.0))
-            .fill(u.well)
-            .border(1.0, u.hair)
             .child(icon(&icons::SEARCH, 14.0).color(u.faint).a11y_hidden())
             .child(
                 rune::text_input(&s.browse_view.sources.search, BODY)

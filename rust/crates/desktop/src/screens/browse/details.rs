@@ -528,7 +528,7 @@ pub(crate) fn about_section(u: &Ui, d: &Details, profile: &ModProfile) -> Option
 
 /// A quiet Show more / Show less control, left aligned under what it opens.
 pub(crate) fn show_toggle(u: &Ui, key: &str, label: &str, open: bool) -> El {
-    row()
+    crate::motion::sinks(row())
         .key(key.to_string())
         .h(28.0)
         .px(8.0)

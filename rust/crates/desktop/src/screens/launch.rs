@@ -357,13 +357,14 @@ fn crash_card(s: &State, u: &Ui, crash: &Crash) -> El {
                     .font(SMALL)
                     .color(u.muted)
             } else {
-                u.action_m(&fill(tr("Turn off {}"), &[&name]), ActionKind::Secondary)
-                    .key("launch-crash-off")
-                    .max_w(200.0)
-                    .disabled(blocked)
-                    .opacity(if blocked { 0.45 } else { 1.0 })
-                    .cursor(rune::Cursor::Pointer)
-                    .on_press(move |st: &mut State| {
+                u.off(
+                    u.action_m(&fill(tr("Turn off {}"), &[&name]), ActionKind::Secondary)
+                        .key("launch-crash-off")
+                        .max_w(200.0)
+                        .cursor(rune::Cursor::Pointer),
+                    blocked,
+                )
+                .on_press(move |st: &mut State| {
                         if !crate::screens::settings::watch::refuse_while_running(st) {
                             crate::data::set_addon_enabled(st, slot, false);
                             dismiss_crash(st, at_secs);
@@ -729,11 +730,7 @@ fn crash_modal(u: &Ui, s: &State, before_launch: bool, page: bool) -> Option<El>
                         }),
                 )
                 .child(
-                    u.icon_action(&icons::PLAY, tr("Turn off & launch"), ActionKind::Primary)
-                        .key("launch-crash-modal-fix-launch")
-                        .disabled(blocked)
-                        .opacity(if blocked { 0.45 } else { 1.0 })
-                        .cursor(rune::Cursor::Pointer)
+                    u.off(u.icon_action(&icons::PLAY, tr("Turn off & launch"), ActionKind::Primary).key("launch-crash-modal-fix-launch").cursor(rune::Cursor::Pointer), blocked)
                         .on_press(move |st: &mut State| {
                             disable_suspect(st, slot, name_launch.clone(), at_secs, true, page);
                         }),
@@ -750,21 +747,13 @@ fn crash_modal(u: &Ui, s: &State, before_launch: bool, page: bool) -> Option<El>
                         }),
                 )
                 .child(
-                    u.action(tr("Turn off mod"), ActionKind::Secondary)
-                        .key("launch-crash-modal-off")
-                        .disabled(blocked)
-                        .opacity(if blocked { 0.45 } else { 1.0 })
-                        .cursor(rune::Cursor::Pointer)
+                    u.off(u.action(tr("Turn off mod"), ActionKind::Secondary).key("launch-crash-modal-off").cursor(rune::Cursor::Pointer), blocked)
                         .on_press(move |st: &mut State| {
                             disable_suspect(st, slot, name_off.clone(), at_secs, false, false);
                         }),
                 )
                 .child(
-                    u.icon_action(&icons::PLAY, tr("Turn off & relaunch"), ActionKind::Primary)
-                        .key("launch-crash-modal-relaunch")
-                        .disabled(blocked)
-                        .opacity(if blocked { 0.45 } else { 1.0 })
-                        .cursor(rune::Cursor::Pointer)
+                    u.off(u.icon_action(&icons::PLAY, tr("Turn off & relaunch"), ActionKind::Primary).key("launch-crash-modal-relaunch").cursor(rune::Cursor::Pointer), blocked)
                         .on_press(move |st: &mut State| {
                             disable_suspect(st, slot, name_launch.clone(), at_secs, true, false);
                         }),

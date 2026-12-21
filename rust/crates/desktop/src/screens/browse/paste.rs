@@ -315,14 +315,11 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 .wrap(),
         )
         .child(
-            row()
+            u.as_slot(row())
                 .w_full()
                 .min_h(96.0)
                 .px(10.0)
                 .py(8.0)
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(&p.text, BODY)
                         .key("paste-input")

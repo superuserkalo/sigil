@@ -196,10 +196,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             detail = format!("{detail}. {}", fill(tr("With {}"), &[&gameinfo.videos.join(", ")]));
         }
         let action = u
-            .action(tr("Review in Performance"), ActionKind::Primary)
-            .key(format!("settings-review-perf-{index}"))
-            .opacity(if busy { 0.5 } else { 1.0 })
-            .cursor(rune::Cursor::Pointer)
+            .off(u.action(tr("Review in Performance"), ActionKind::Primary).key(format!("settings-review-perf-{index}")).cursor(rune::Cursor::Pointer), busy)
             .on_press(move |st: &mut State| to_performance(st, Some(index)));
         body = body.child(block(u, format!("settings-review-gameinfo-{index}"), gameinfo.path.clone(), detail, lines, action));
     }
@@ -209,10 +206,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 video.changes.iter().take(SHOWN).map(|c| change_line(u, &c.key, c.from.as_deref(), &c.to)).collect();
             lines.extend(more(u, video.changes.len()));
             let action = u
-                .action(tr("Review in Performance"), ActionKind::Primary)
-                .key(format!("settings-review-video-{index}"))
-                .opacity(if busy { 0.5 } else { 1.0 })
-                .cursor(rune::Cursor::Pointer)
+                .off(u.action(tr("Review in Performance"), ActionKind::Primary).key(format!("settings-review-video-{index}")).cursor(rune::Cursor::Pointer), busy)
                 .on_press(|st: &mut State| to_performance(st, None));
             let detail = fill(tr("{} graphics settings differ from yours"), &[&video.changes.len().to_string()]);
             body = body.child(block(u, format!("settings-review-video-{index}"), video.path.clone(), detail, lines, action));
@@ -244,10 +238,12 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         let new = review.new_commands().len();
         let names: Vec<&str> = review.configs.iter().map(|c| c.path.as_str()).collect();
         let action = u
-            .action(tr("Add to Autoexec"), if review.gameinfo.is_empty() { ActionKind::Primary } else { ActionKind::Secondary })
-            .key("settings-review-autoexec")
-            .opacity(if new == 0 { 0.5 } else { 1.0 })
-            .cursor(if new == 0 { rune::Cursor::Default } else { rune::Cursor::Pointer })
+            .off(
+                u.action(tr("Add to Autoexec"), if review.gameinfo.is_empty() { ActionKind::Primary } else { ActionKind::Secondary })
+                    .key("settings-review-autoexec")
+                    .cursor(rune::Cursor::Pointer),
+                new == 0,
+            )
             .on_press(move |st: &mut State| {
                 if new > 0 {
                     to_autoexec(st);

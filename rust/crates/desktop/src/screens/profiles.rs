@@ -2135,14 +2135,11 @@ fn name_field(edit: &TextEdit, key: &str, placeholder: &str, u: &Ui, bind: fn(&m
         .gap(6.0)
         .child(text(tr("Name")).font(SMALL).color(u.muted))
         .child(
-            row()
+            u.as_slot(row())
                 .w_full()
                 .h(32.0)
                 .px(10.0)
                 .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.well)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(edit, BODY)
                         .key(key.to_string())
@@ -2557,14 +2554,11 @@ fn import_layer(s: &State, u: &Ui) -> El {
 
 fn import_input(s: &State, u: &Ui) -> El {
     let import = &s.profiles.import;
-    let field = col()
+    let field = u.as_slot(col())
         .w_full()
         .h(96.0)
         .px(12.0)
         .py(10.0)
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             rune::text_input(&import.input, MONO)
                 .key("profile-import-input")
@@ -2946,12 +2940,13 @@ fn enabled_action(
     ready: bool,
     press: impl Fn(&mut State) + 'static,
 ) -> El {
-    u.action(label, kind)
-        .key(format!("profile-dialog-{}", label.to_lowercase().replace(' ', "-")))
-        .disabled(!ready)
-        .opacity(if ready { 1.0 } else { 0.5 })
-        .cursor(rune::Cursor::Pointer)
-        .on_press(move |st: &mut State| {
+    u.off(
+        u.action(label, kind)
+            .key(format!("profile-dialog-{}", label.to_lowercase().replace(' ', "-")))
+            .cursor(rune::Cursor::Pointer),
+        !ready,
+    )
+    .on_press(move |st: &mut State| {
             if ready {
                 press(st);
             }
@@ -3134,8 +3129,7 @@ pub fn switcher(s: &State, u: &Ui, place: SwitcherPlace) -> El {
                         .color(u.faint)
                         .a11y_hidden(),
                 )
-                // The current profile's tick; the others keep its box empty.
-                .child(icon(&icons::CHECK, 14.0).color(if active { u.muted } else { rune::Color::TRANSPARENT }).a11y_hidden()),
+                .child(u.menu_tick(active)),
         );
     }
     items = items

@@ -21,7 +21,7 @@ use crate::app::State;
 use crate::icons;
 use crate::model::Screen;
 use crate::prefs::{self, Channel, DateFormat};
-use crate::ui::{ActionKind, BODY, BODY_MED, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, BODY_MED, MONO, SMALL, Ui};
 
 // --- general ---------------------------------------------------------------------
 
@@ -188,7 +188,7 @@ pub fn single_launch(s: &State, u: &Ui) -> El {
         .h(36.0)
         .gap(4.0)
         .child(crate::app::launch_lock(s,
-            row()
+            crate::motion::sinks(row())
                 .key("launch-single-go")
                 .grow(1.0)
                 .h_full()

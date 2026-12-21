@@ -6,7 +6,7 @@
 //! - Vanilla launches without launch options (DMM's Vanilla Mode).
 //! - Mod update badges on cards and details (DMM, on by default).
 
-use rune::{El, Tx, col, row, text};
+use rune::{El, Tx, col, row};
 
 use super::i18n::{fill, tr};
 use super::options;
@@ -14,7 +14,7 @@ use super::{setting_row, stacked_row, toggle_row};
 use crate::app::State;
 use crate::icons;
 use crate::prefs::Channel;
-use crate::ui::{ActionKind, LABEL, SMALL, Ui};
+use crate::ui::{ActionKind, Ui};
 
 /// Where an older Sigil is downloaded from.
 pub fn releases_url() -> String {
@@ -95,29 +95,15 @@ pub fn known_options(s: &State, u: &Ui) -> El {
         let on = present.iter().any(|p| p == known.option);
         let option = known.option;
         chips = chips.child(
-            row()
+            u.filter_chip(option, on)
                 .key(format!("settings-known-option-{index}"))
-                .h(26.0)
-                .px(10.0)
-                .gap(6.0)
-                .center_y()
-                .radius(crate::ui::r(13.0))
-                .fill(if on { u.accent.alpha(0.14) } else { u.well })
-                .border(1.0, if on { u.accent.alpha(0.5) } else { u.hair })
-                .hover(if on { u.accent.alpha(0.2) } else { u.hover })
-                .press(u.press_fill())
-                .focusable(true)
                 .role("checkbox")
-                .checked(on)
                 .label(fill(tr("{}: {}"), &[option, tr(known.line)]))
                 .help(tr(known.line))
-                .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     let next = toggle_option(&st.settings.launch_options.text, option);
                     st.settings.launch_options = rune::TextEdit::new(next);
-                })
-                .children(on.then(|| rune::icon(&icons::CHECK, 12.0).color(u.accent).a11y_hidden()))
-                .child(text(option).font(LABEL).color(if on { u.ink } else { u.prose })),
+                }),
         );
     }
     stacked_row(

@@ -460,7 +460,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                     .cursor(rune::Cursor::Pointer)
                     .on_press(confirm);
             } else {
-                primary = primary.opacity(0.45).disabled(true);
+                primary = u.off(primary, true);
             }
             buttons = buttons.child(primary);
         }
@@ -545,7 +545,7 @@ fn item_list(s: &State, u: &Ui, d: &Dialog, plan: &ImportPlan) -> El {
             .gap(12.0)
             .center_y()
             .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
-            .child(if skip { u.checkbox(false).opacity(0.45) } else { u.checkbox(on) })
+            .child(if skip { u.off(u.checkbox(false), true) } else { u.checkbox(on) })
             .child(preview(s, u, item.source.thumbnail_url.as_deref(), 64.0, 36.0, 6.0))
             .child(
                 col()

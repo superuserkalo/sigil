@@ -336,14 +336,11 @@ pub(crate) fn install_dialog(s: &State, u: &Ui) -> El {
                     .center_y()
                     .child(text("Slot").font(BODY).color(u.muted).w(120.0))
                     .child(
-                        row()
+                        u.as_slot(row())
                             .w(88.0)
                             .h(32.0)
                             .px(10.0)
                             .center_y()
-                            .radius(crate::ui::r(8.0))
-                            .fill(u.field)
-                            .border(1.0, u.hair)
                             .child(
                                 rune::text_input(&v.slot, BODY)
                                     .key("install-slot")
@@ -520,44 +517,38 @@ pub(crate) fn install_dialog(s: &State, u: &Ui) -> El {
         if let Some(plan) = &v.plan {
             actions = actions
                 .child(
-                    u.action("Download again", ActionKind::Secondary)
-                        .key("install-replan")
-                        .disabled(!plan_ready)
-                        .opacity(if plan_ready { 1.0 } else { 0.45 })
-                        .cursor(rune::Cursor::Pointer)
+                    u.off(u.action("Download again", ActionKind::Secondary).key("install-replan").cursor(rune::Cursor::Pointer), !plan_ready)
                         .on_press(|st: &mut State| {
                             st.install.plan = None;
                             crate::data::start_install_plan(st);
                         }),
                 )
                 .child(
-                    u.icon_action(
-                        &icons::DOWNLOAD,
-                        &if v.busy {
-                            "Installing".to_string()
-                        } else {
-                            format!("Install in slot {:02}", plan.slot)
-                        },
-                        ActionKind::Primary,
+                    u.off(
+                        u.icon_action(
+                            &icons::DOWNLOAD,
+                            &if v.busy {
+                                "Installing".to_string()
+                            } else {
+                                format!("Install in slot {:02}", plan.slot)
+                            },
+                            ActionKind::Primary,
+                        )
+                        .key("install-apply")
+                        .cursor(rune::Cursor::Pointer),
+                        !apply_ready,
                     )
-                    .key("install-apply")
-                    .disabled(!apply_ready)
-                    .opacity(if apply_ready { 1.0 } else { 0.45 })
-                    .cursor(rune::Cursor::Pointer)
                     .on_press(|st: &mut State| crate::data::start_install_apply(st)),
                 );
         } else if v.vpks.len() < 2 {
             // With several files the picker's own Install is the one action.
             actions = actions.child(
-                u.icon_action(
-                    &icons::DOWNLOAD,
-                    if v.busy { "Downloading" } else { "Download" },
-                    ActionKind::Primary,
+                u.off(
+                    u.icon_action(&icons::DOWNLOAD, if v.busy { "Downloading" } else { "Download" }, ActionKind::Primary)
+                        .key("install-plan")
+                        .cursor(rune::Cursor::Pointer),
+                    !plan_ready,
                 )
-                .key("install-plan")
-                .disabled(!plan_ready)
-                .opacity(if plan_ready { 1.0 } else { 0.45 })
-                .cursor(rune::Cursor::Pointer)
                 .on_press(|st: &mut State| crate::data::start_install_plan(st)),
             );
         }

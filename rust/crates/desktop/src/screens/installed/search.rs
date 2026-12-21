@@ -382,32 +382,16 @@ pub fn search_dialog(s: &State, u: &Ui) -> Option<El> {
             let slot = addon.slot;
             let on = flow.picked.contains(&slot);
             list = list.child(
-                row()
-                    .key(format!("search-pick-{slot:02}"))
+                u.check_row(&format!("search-pick-{slot:02}"), &super::display_name(s, addon), on)
                     .w_full()
-                    .h(32.0)
-                    .gap(10.0)
-                    .center_y()
-                    .focusable(true)
-                    .role("checkbox")
-                    .checked(on)
                     .label(format!("Search {}", super::display_name(s, addon)))
-                    .cursor(rune::Cursor::Pointer)
                     .on_press(move |st: &mut State| {
                         if !st.installed.search.picked.remove(&slot) {
                             st.installed.search.picked.insert(slot);
                         }
                     })
-                    .child(super::check_box(u, on, false))
-                    .child(
-                        text(super::display_name(s, addon))
-                            .font(BODY)
-                            .color(if on { u.ink } else { u.prose })
-                            .truncate()
-                            .grow(1.0)
-                            .min_w(0.0),
-                    )
-                    .child(text(deadlock_core::addons::slot_label(slot)).font(MICRO).color(u.faint)),
+                    .child(spacer())
+                    .child(text(deadlock_core::addons::slot_label(slot)).font(MICRO).color(u.faint).a11y_hidden()),
             );
         }
         if enabled.len() > 12 {

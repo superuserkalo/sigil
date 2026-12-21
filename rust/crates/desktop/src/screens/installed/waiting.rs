@@ -587,12 +587,13 @@ fn review_dialog(s: &State, u: &Ui) -> El {
     }
     let busy = w.job.is_running() || s.demo;
     let try_now = u
-        .action(tr("Run now"), ActionKind::Secondary)
-        .key("installed-wait-run")
-        .help(if running { tr("Close Deadlock first.") } else { tr("Run the waiting changes now.") })
-        .cursor(rune::Cursor::Pointer)
-        .disabled(running || busy || w.queue.is_empty())
-        .opacity(if running || busy || w.queue.is_empty() { 0.45 } else { 1.0 })
+        .off(
+            u.action(tr("Run now"), ActionKind::Secondary)
+                .key("installed-wait-run")
+                .help(if running { tr("Close Deadlock first.") } else { tr("Run the waiting changes now.") })
+                .cursor(rune::Cursor::Pointer),
+            running || busy || w.queue.is_empty(),
+        )
         .on_press(|st: &mut State| {
             if !st.demo && !must_wait(st) && !st.installed.waiting.job.is_running() {
                 start_apply(st);

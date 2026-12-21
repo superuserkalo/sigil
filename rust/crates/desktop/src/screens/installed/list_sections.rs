@@ -123,8 +123,8 @@ pub fn row_controls(u: &Ui, id: &str, name: &str, first: bool, last: bool) -> (E
     let down = u.icon_button(&icons::CHEVRON_DOWN, &fill(tr("Move {} down"), &[name])).key(format!("list-down-{id}"));
     let moves = row()
         .gap(2.0)
-        .child(if first { up.disabled(true).opacity(0.35) } else { up.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| move_list(st, &b, -1)) })
-        .child(if last { down.disabled(true).opacity(0.35) } else { down.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| move_list(st, &c, 1)) });
+        .child(if first { u.off(up, true) } else { up.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| move_list(st, &b, -1)) })
+        .child(if last { u.off(down, true) } else { down.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| move_list(st, &c, 1)) });
     (icon_button, moves)
 }
 

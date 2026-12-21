@@ -63,7 +63,7 @@ use crate::jobs::Job;
 use crate::model::{ProviderState, Screen};
 use crate::prefs::{self, ACCENTS, Accent, OnLaunch, Prefs};
 use i18n::{fill, tr};
-use crate::ui::{ActionKind, BODY, BODY_MED, H1, LABEL, MONO, NAV, PAGE_TITLE, SECTION, SMALL, Theme, Ui};
+use crate::ui::{ActionKind, BODY, BODY_MED, H1, LABEL, MONO, NAV, SECTION, SMALL, Theme, Ui};
 
 const LIST_W: f32 = 216.0;
 const WIDEST: f32 = 980.0;
@@ -1130,11 +1130,7 @@ fn select_choice<T: Copy + PartialEq + 'static>(
                             .min_w(0.0)
                             .a11y_hidden(),
                     )
-                    .child(el().size(12.0, 12.0).child(if on {
-                        icon(&icons::CHECK, 12.0).color(u.ink).a11y_hidden()
-                    } else {
-                        el()
-                    })),
+                    .child(u.menu_tick(on)),
             );
         }
         SELECT_MENU.with(|m| *m.borrow_mut() = Some(menu));
@@ -1763,7 +1759,7 @@ fn appearance(s: &State, u: &Ui) -> El {
         );
     }
     let more_open = personalize::more_open(s);
-    let more = row()
+    let more = crate::motion::sinks(row())
         .key("settings-theme-more")
         .h(24.0)
         .px(8.0)

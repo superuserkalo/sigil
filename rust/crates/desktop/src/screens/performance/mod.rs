@@ -857,15 +857,37 @@ thread_local! {
 /// is an entry (a fade).
 fn moved_to(depth: u8) -> i8 {
     DEPTH.with(|cell| {
-        let dir = match cell.get() {
-            Some((was, _)) if was < depth => 1,
-            Some((was, _)) if was > depth => -1,
-            Some((_, dir)) => dir,
-            None => 0,
-        };
+        let dir = way(cell.get(), depth);
         cell.set(Some((depth, dir)));
         dir
     })
+}
+
+/// The rule `moved_to` keeps: deeper drills in, shallower drills back, the same depth keeps the
+/// way it came (so a redraw keeps its body's key and transition), and nothing drawn yet fades.
+fn way(last: Option<(u8, i8)>, depth: u8) -> i8 {
+    match last {
+        Some((was, _)) if was != depth => if was < depth { 1 } else { -1 },
+        Some((_, dir)) => dir,
+        None => 0,
+    }
+}
+
+#[cfg(test)]
+mod way_tests {
+    use super::way;
+
+    #[test]
+    fn subpages_drill_in_and_back_and_a_redraw_keeps_its_way() {
+        assert_eq!(way(None, 0), 0, "entered from the sidebar: a fade");
+        assert_eq!(way(None, 1), 0, "opened straight onto a subpage: a fade");
+        assert_eq!(way(Some((0, 0)), 1), 1, "list to a config: in from the right");
+        assert_eq!(way(Some((1, 1)), 2), 1, "config to its editor: in");
+        assert_eq!(way(Some((2, 1)), 1), -1, "editor back to the config: back from the left");
+        assert_eq!(way(Some((1, -1)), 0), -1, "back to the list");
+        assert_eq!(way(Some((1, 1)), 1), 1, "a redraw keeps the way it came");
+        assert_eq!(way(Some((0, -1)), 0), -1, "a redraw after Back keeps it too");
+    }
 }
 
 pub fn view(s: &State, u: &Ui) -> El {

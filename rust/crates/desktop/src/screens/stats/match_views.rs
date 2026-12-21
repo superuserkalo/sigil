@@ -97,7 +97,7 @@ fn players(s: &State, u: &Ui, board: &MatchScoreboard, picked: Option<u64>) -> E
             let name = player.persona_name.clone().unwrap_or_else(|| id.to_string());
             let hero = player.hero_name.clone().unwrap_or_default();
             line = line.child(
-                row()
+                crate::motion::sinks(row())
                     .key(format!("stats-build-pick-{id}"))
                     .w(0.0)
                     .grow(1.0)

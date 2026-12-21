@@ -500,15 +500,12 @@ pub fn panel(s: &State, u: &Ui) -> Option<El> {
                     .center_y()
                     .child(text(t("Name")).font(SMALL).color(u.muted).w(72.0))
                     .child(
-                        row()
+                        u.as_slot(row())
                             .grow(1.0)
                             .min_w(0.0)
                             .h(32.0)
                             .px(10.0)
                             .center_y()
-                            .radius(crate::ui::r(6.0))
-                            .fill(u.field)
-                            .border(1.0, u.hair)
                             .child(
                                 rune::text_input(&p.name, BODY)
                                     .key("import-parts-name")

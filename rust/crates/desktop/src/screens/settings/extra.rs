@@ -419,7 +419,7 @@ fn editor_dialog(s: &State, u: &Ui) -> El {
                         .min_w(0.0)
                         .truncate(),
                 )
-                .child(if on { rune::icon(&icons::CHECK, 14.0).color(u.accent).a11y_hidden() } else { rune::el() }),
+                .child(u.menu_tick(on)),
         );
     }
     shell(u, "settings-editor-dialog", tr("Text editor"))

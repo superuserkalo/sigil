@@ -741,7 +741,7 @@ pub fn button(u: &Ui, key: &str, title: &str, detail: &str) -> El {
 /// The button without a handler, for a caller that does more on the press.
 pub fn button_look(u: &Ui, key: &str) -> El {
     let label = tr("Send feedback");
-    row()
+    crate::motion::sinks(row())
         .key(key.to_string())
         .h(24.0)
         .px(8.0)
@@ -821,7 +821,7 @@ pub fn error_line(u: &Ui, key: &str, message: &str) -> El {
 // --- dialog view --------------------------------------------------------------
 
 fn toolbar_icon(u: &Ui, key: &str, glyph: &'static rune::Icon, tip: &str, disabled: bool) -> El {
-    let mut item = row()
+    let mut item = crate::motion::sinks(row())
         .key(key.to_string())
         .h(26.0)
         .px(7.0)
@@ -832,8 +832,6 @@ fn toolbar_icon(u: &Ui, key: &str, glyph: &'static rune::Icon, tip: &str, disabl
         .label(tip.to_string())
         .help(tip.to_string())
         .focusable(!disabled)
-        .disabled(disabled)
-        .opacity(if disabled { 0.42 } else { 1.0 })
         .child(rune::icon(glyph, 14.0).color(u.muted).a11y_hidden());
     if !disabled {
         item = item
@@ -841,7 +839,7 @@ fn toolbar_icon(u: &Ui, key: &str, glyph: &'static rune::Icon, tip: &str, disabl
             .press(u.press_fill())
             .cursor(rune::Cursor::Pointer);
     }
-    item
+    u.off(item, disabled)
 }
 
 fn screenshot_strip(f: &Feedback, u: &Ui) -> El {
@@ -877,7 +875,7 @@ fn screenshot_strip(f: &Feedback, u: &Ui) -> El {
                     .color(Color::WHITE.alpha(0.92))
                     .truncate(),
             );
-        let remove = el()
+        let remove = crate::motion::sinks(el())
             .key(format!("feedback-shot-remove-{id}"))
             .pin(Some(4.0), Some(4.0), None, None)
             .size(20.0, 20.0)

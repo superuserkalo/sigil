@@ -95,16 +95,13 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
             let filter = s.browse_view.menu_query.text.trim().to_lowercase();
             if root.children.len() > 10 {
                 items = items.child(
-                    row()
+                    u.as_slot(row())
                         .w_full()
                         .h(32.0)
                         .px(10.0)
                         .mb(4.0)
                         .gap(8.0)
                         .center_y()
-                        .radius(crate::ui::r(6.0))
-                        .fill(u.field)
-                        .border(1.0, u.hair)
                         .child(icon(&icons::SEARCH, 14.0).color(u.faint).a11y_hidden())
                         .child(
                             rune::text_input(&s.browse_view.menu_query, SMALL)
@@ -229,7 +226,7 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
                         set_filters(st, Some(tx), move |f| f.order = Some(order))
                     })
                 } else {
-                    item.opacity(0.5)
+                    usable_row(item, false)
                 });
             }
         }
@@ -412,15 +409,12 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
                 );
             }
             let field = |label: &str, edit: &TextEdit, side: &'static str| {
-                row()
+                u.as_slot(row())
                     .w(148.0)
                     .h(32.0)
                     .px(10.0)
                     .gap(6.0)
                     .center_y()
-                    .radius(crate::ui::r(6.0))
-                    .fill(u.field)
-                    .border(1.0, u.hair)
                     .child(icon(&CLOCK, 12.0).color(u.faint).a11y_hidden())
                     .child(
                         rune::text_input(edit, SMALL)
@@ -802,7 +796,7 @@ pub(crate) fn seg_row(u: &Ui, label: &str, parts: Vec<crate::ui::SegPart>) -> El
 
 /// A row that does not apply here, greyed in place.
 pub(crate) fn usable_row(e: El, on: bool) -> El {
-    crate::motion::dims(if on { e } else { e.disabled(true).opacity(0.4) })
+    crate::ui::Ui::off_look(e, !on)
 }
 
 /// The card's right-click menu, anchored to the card itself so it never leaves the window.
@@ -1064,12 +1058,7 @@ pub(crate) fn menu_item(
     if !detail.is_empty() {
         r = r.child(text(detail.to_string()).font(SMALL).color(u.faint).a11y_hidden());
     }
-    if on {
-        r = r.child(icon(&icons::CHECK, 14.0).color(u.ink).a11y_hidden());
-    } else {
-        r = r.child(el().w(14.0));
-    }
-    r
+    r.child(u.menu_tick(on))
 }
 
 /// Which cards the rows show, in order, for `virtual_rows_version`: the same version tells

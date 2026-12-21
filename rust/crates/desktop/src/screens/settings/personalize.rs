@@ -1593,20 +1593,17 @@ fn glow_tile(u: &Ui, key: String, label: &str, from: &str, to: &str, on: bool) -
 
 fn hex_field(u: &Ui, edit_of: fn(&mut State) -> &mut TextEdit, value: &TextEdit, key: &str, label: &str, placeholder: &str) -> El {
     let typed = model::parse_hex6(&value.text);
-    row()
+    u.as_slot(row())
         .w(120.0)
         .h(32.0)
         .px(10.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(
             el().size(14.0, 14.0)
                 .radius(7.0)
                 .fill(typed.unwrap_or(Color::TRANSPARENT))
-                .border(1.0, u.hair_strong)
+                
                 .a11y_hidden(),
         )
         .child(

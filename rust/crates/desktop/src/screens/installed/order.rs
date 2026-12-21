@@ -452,7 +452,7 @@ fn order_row(s: &State, u: &Ui, dialog: &OrderDialog, index: usize, slot: u16, n
             line = line.child(if can {
                 b.cursor(rune::Cursor::Pointer).on_press_tx(move |st: &mut State, tx: &mut Tx| step(st, step_to, tx))
             } else {
-                b.disabled(true).opacity(0.35)
+                u.off(b, true)
             });
         }
     } else {

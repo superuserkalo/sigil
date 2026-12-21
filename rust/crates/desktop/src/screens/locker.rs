@@ -2316,14 +2316,11 @@ fn name_dialog(u: &Ui, dialog: &NameDialog) -> El {
         .gap(16.0)
         .child(dialog_title(u, title.to_string(), "locker-name-close"))
         .child(
-            row()
+            u.as_slot(row())
                 .w_full()
                 .h(32.0)
                 .px(10.0)
                 .center_y()
-                .radius(crate::ui::r(8.0))
-                .fill(u.field)
-                .border(1.0, u.hair)
                 .child(
                     rune::text_input(&dialog.name, BODY)
                         .key("locker-category-name")
@@ -2707,14 +2704,11 @@ fn recolor_dialog(u: &Ui, panel: &Panel) -> El {
                 .gap(8.0)
                 .child(section("Note", String::new()))
                 .child(
-                    row()
+                    u.as_slot(row())
                         .w_full()
                         .h(32.0)
                         .px(10.0)
                         .center_y()
-                        .radius(crate::ui::r(8.0))
-                        .fill(u.field)
-                        .border(1.0, u.hair)
                         .child(
                             rune::text_input(&panel.note, BODY)
                                 .key("recolor-note")

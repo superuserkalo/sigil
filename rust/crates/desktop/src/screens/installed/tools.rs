@@ -1315,9 +1315,7 @@ pub fn merge_dialog(s: &State, u: &Ui) -> Option<El> {
         }
         MergeStage::Running | MergeStage::Previewing => {
             actions = actions.child(
-                u.action("Merging", ActionKind::Secondary)
-                    .key("merge-running")
-                    .disabled(true),
+                u.busy_action("Merging", ActionKind::Secondary).key("merge-running").disabled(true),
             );
         }
         MergeStage::Picking => {
