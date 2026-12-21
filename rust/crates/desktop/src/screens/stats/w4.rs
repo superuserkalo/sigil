@@ -286,7 +286,7 @@ pub fn party_mode(s: &State, u: &Ui) -> El {
 pub fn hand_party(s: &State, u: &Ui) -> El {
     let w = &s.stats.w4;
     let mut c = col().key("stats-party-hand").w_full().gap(10.0).child(
-        text(tr("Each player offers up to 3 heroes, as in queue. Press a player, then heroes below."))
+        text(tr("Up to 3 heroes each"))
             .font(SMALL)
             .color(u.muted)
             .wrap(),
@@ -321,7 +321,7 @@ pub fn hand_party(s: &State, u: &Ui) -> El {
             let name = name_of(s, *hero);
             let hero = *hero;
             r = r.child(
-                row()
+                crate::motion::sinks(row())
                     .key(format!("stats-party-hand-{member}-{hero}"))
                     .h(28.0)
                     .pl(2.0)
@@ -339,7 +339,7 @@ pub fn hand_party(s: &State, u: &Ui) -> El {
                         toggle_pick(&mut st.stats.w4.picks, member, hero);
                         st.stats.w4.hand_party = Fetched::Idle;
                     })
-                    .child(hero_chip(s, u, hero, &name, 22.0))
+                    .child(hero_icon(s, u, hero, &name, 22.0))
                     .child(text(name).font(SMALL).color(u.prose)),
             );
         }
@@ -409,7 +409,7 @@ pub fn hand_party(s: &State, u: &Ui) -> El {
                         toggle_pick(&mut st.stats.w4.picks, member, hero);
                         st.stats.w4.hand_party = Fetched::Idle;
                     })
-                    .child(hero_chip(s, u, hero, &name, 24.0))
+                    .child(hero_icon(s, u, hero, &name, 24.0))
                     .child(text(name).font(SMALL).color(if on { u.ink } else { u.muted }).a11y_hidden()),
             );
         }
@@ -528,11 +528,11 @@ pub fn meta_section(s: &State, u: &Ui) -> El {
             }
             let note = match (&s.stats.w4.meta_since, patch) {
                 (Some(day), true) => crate::screens::settings::i18n::fill(
-                    tr("Everyone's games since the patch on {}. Items need 500 matches to show."),
+                    tr("Since the patch on {} · 500+ matches"),
                     &[day],
                 ),
-                (None, true) => tr("No patch date was found, so this is the last 30 days. Items need 500 matches to show.").to_string(),
-                _ => tr("Everyone's games in the filter's window, 30 days when none is set. Items need 500 matches to show.").to_string(),
+                (None, true) => tr("Last 30 days · 500+ matches").to_string(),
+                _ => tr("Last 30 days · 500+ matches").to_string(),
             };
             section.child(table).child(text(note).font(SMALL).color(u.muted).wrap())
         }

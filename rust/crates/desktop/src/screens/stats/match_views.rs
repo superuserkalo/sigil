@@ -73,7 +73,7 @@ pub(super) fn build(s: &State, u: &Ui, board: &MatchScoreboard) -> El {
             .h(32.0)
             .gap(12.0)
             .center_y()
-            .child(hero_chip(s, u, player.hero_id, &hero, 24.0))
+            .child(hero_icon(s, u, player.hero_id, &hero, 24.0))
             .child(text(crate::screens::settings::i18n::fill(tr("{} on {}"), &[&player.persona_name.clone().unwrap_or_else(|| player.account_id.to_string()), &hero])).font(crate::ui::H2).color(u.ink))
             .child(text(crate::screens::settings::i18n::fill(tr("{} souls, {} a minute"), &[&thousands(player.net_worth), &thousands(player.souls_per_minute(board.duration_seconds))])).font(TNUM_SMALL).color(u.muted)),
     );
@@ -117,7 +117,7 @@ fn players(s: &State, u: &Ui, board: &MatchScoreboard, picked: Option<u64>) -> E
                     .label(crate::screens::settings::i18n::fill(tr("Show the build of {}"), &[&name]))
                     .cursor(rune::Cursor::Pointer)
                     .on_press(move |st: &mut State| st.stats.build_player = Some(id))
-                    .child(hero_chip(s, u, player.hero_id, &hero, 20.0))
+                    .child(hero_icon(s, u, player.hero_id, &hero, 20.0))
                     .child(text(name).font(if on { BODY_MED } else { BODY }).color(if on { u.ink } else { u.prose }).truncate().min_w(0.0).shrink()),
             );
         }
@@ -267,7 +267,7 @@ pub(super) fn lobby(s: &State, u: &Ui, board: &MatchScoreboard) -> El {
     if !board.banned_hero_ids.is_empty() {
         let mut bans = row().gap(8.0).center_y().child(text(tr("Banned")).font(SMALL).color(u.muted));
         for hero_id in &board.banned_hero_ids {
-            bans = bans.child(hero_chip(s, u, *hero_id, "?", 24.0));
+            bans = bans.child(hero_icon(s, u, *hero_id, "?", 24.0));
         }
         c = c.child(bans);
     }
@@ -336,7 +336,7 @@ fn lobby_row(s: &State, u: &Ui, board: &MatchScoreboard, p: &BoardPlayer) -> El 
         .center_y()
         .border_sides([0.0, 0.0, 1.0, 0.0], u.hair)
         .fill(if mine { u.selected } else { Color::TRANSPARENT })
-        .child(hero_chip(s, u, p.hero_id, &hero, 24.0))
+        .child(hero_icon(s, u, p.hero_id, &hero, 24.0))
         .child(row().grow(1.0).min_w(0.0).center_y().child(player_link(s, u, p.account_id, &name, 20.0, mine)));
     if let Some(met) = met_before(s, p.account_id).filter(|_| !mine) {
         r = r.child(text(met).font(SMALL).color(u.muted));

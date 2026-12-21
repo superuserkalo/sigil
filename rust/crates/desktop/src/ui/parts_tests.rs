@@ -11,10 +11,6 @@
 
 /// (kind, file under `src/`, function) for each copy that predates the shared parts.
 const BEFORE: &[(&str, &str, &str)] = &[
-    // Run F.
-    ("chip", "screens/stats/heroes.rs", "hero_chip"),
-    ("chip", "screens/stats/roll.rs", "hero_chip"),
-    ("chip", "screens/stats/shared.rs", "hero_chip"),
     // Out of scope (agent pages and the 3D viewer): they stay.
     ("busy", "screens/workbench.rs", "tool_line"),
     ("chip", "viewer/controls.rs", "recording_pill"),

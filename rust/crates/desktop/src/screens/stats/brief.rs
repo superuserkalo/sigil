@@ -457,7 +457,7 @@ pub(super) fn overview(s: &State, u: &Ui, snap: &StatsSnapshot, d: &Derived) -> 
     if snap.matches.is_empty() {
         return c.child(
             row().h(32.0).center_y().child(
-                text(tr("No matches stored for this player yet. New matches show up a little while after they end."))
+                text(tr("No matches yet"))
                     .font(BODY)
                     .color(u.prose),
             ),
@@ -666,7 +666,7 @@ fn insights(s: &State, u: &Ui, snap: &StatsSnapshot, d: &Derived) -> El {
         Tone::Focus => u.amber,
         Tone::Neutral => u.muted,
     };
-    let lead_of = |item: &insight::Insight| item.hero_id.map(|hero_id| hero_chip(s, u, hero_id, &item.title, 24.0));
+    let lead_of = |item: &insight::Insight| item.hero_id.map(|hero_id| hero_icon(s, u, hero_id, &item.title, 24.0));
     let mut rows = Vec::new();
     if let Some(changed) = &d.brief.changed {
         rows.push(row_of("stats-changed".into(), "Changed", u.prose, None, changed.title.clone(), changed.detail.clone()));
@@ -769,7 +769,7 @@ fn recent_matches(s: &State, u: &Ui, snap: &StatsSnapshot) -> El {
                 .on_press_tx(move |st: &mut State, tx: &mut rune::Tx| super::nav::open_match(st, tx, id))
                 .child(el().w(3.0).h(40.0).fill(color).a11y_hidden())
                 .child(text(result.to_string()).font(BODY_MED).color(color).w(36.0))
-                .child(hero_chip(s, u, item.hero_id, &name, 24.0))
+                .child(hero_icon(s, u, item.hero_id, &name, 24.0))
                 .child(text(name).font(BODY).color(u.ink).truncate().grow(1.0).min_w(0.0))
                 .child(kda_text(u, item.kills, item.deaths, item.assists).w(84.0))
                 .child(num(thousands(spm(item)), 48.0, u.muted))
@@ -813,7 +813,7 @@ fn top_heroes(s: &State, u: &Ui, snap: &StatsSnapshot) -> El {
                 .label(crate::screens::settings::i18n::fill(tr("Open {}"), &[&name]))
                 .cursor(rune::Cursor::Pointer)
                 .on_press_tx(move |st: &mut State, tx: &mut rune::Tx| super::nav::open_hero(st, tx, hero_id))
-                .child(hero_chip(s, u, hero_id, &name, 24.0))
+                .child(hero_icon(s, u, hero_id, &name, 24.0))
                 .child(text(name).font(BODY_MED).color(u.ink).truncate().grow(1.0).min_w(0.0))
                 .child(num(thousands(hero.matches_played), 40.0, u.muted))
                 .child(num(format!("{:.0}%", hero.win_rate_percent), 40.0, u.prose))

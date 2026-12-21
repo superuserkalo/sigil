@@ -214,7 +214,7 @@ fn name_cell(s: &State, u: &Ui, entry: &LeaderboardEntry, name: String, mine: bo
         1 => holder.child(super::shared::player_link(s, u, ids[0], &name, 20.0, mine)),
         0 => holder.child(text(name).font(if mine { BODY_MED } else { BODY }).color(u.ink).truncate().min_w(0.0)),
         n => holder.gap(8.0).child(
-            row()
+            crate::motion::sinks(row())
                 .key(format!("lb-candidates-{}", entry.rank.unwrap_or(0)))
                 .min_w(0.0)
                 .h(28.0)

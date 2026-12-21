@@ -183,7 +183,7 @@ pub(super) fn result_menu(s: &State, u: &Ui) -> El {
 pub(super) fn matches(s: &State, u: &Ui, snap: &StatsSnapshot, d: &Derived) -> El {
     let mut table = col().key("stats-matches").w_full();
     if snap.matches.is_empty() {
-        return table.child(text(tr("No matches stored for this player yet. New matches show up a little while after they end.")).font(BODY).color(u.muted));
+        return table.child(text(tr("No matches yet")).font(BODY).color(u.muted));
     }
     let rows = kept(s, snap);
     table = table.child(toolbar(s, u, snap, &rows).mb(12.0));
@@ -351,7 +351,7 @@ pub(super) fn match_row(s: &State, u: &Ui, item: &MatchSummary) -> El {
                 .min_w(0.0)
                 .gap(10.0)
                 .center_y()
-                .child(hero_chip(s, u, item.hero_id, &name, 24.0))
+                .child(hero_icon(s, u, item.hero_id, &name, 24.0))
                 .child(text(name).font(BODY).color(u.ink).truncate())
                 // Grimoire's tag: Street Brawl souls and K/D do not compare with normal games.
                 .children(item.is_street_brawl().then(|| {

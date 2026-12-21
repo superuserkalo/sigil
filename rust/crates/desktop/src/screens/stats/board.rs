@@ -92,7 +92,7 @@ fn walk(s: &State) -> Vec<u64> {
 
 pub(super) fn page(s: &State, u: &Ui) -> El {
     let Some((match_id, _)) = s.stats.nav.match_open() else { return col() };
-    let mut page = col().key("stats-match").w_full().gap(12.0).transition(crate::motion::page_enter());
+    let mut page = col().key("stats-match").w_full().gap(12.0);
     page = page.child(top_bar(s, u, match_id)).child(super::match_views::picker(s, u));
     page = match &s.stats.board {
         Fetched::Ready(board) if board.match_id == match_id => page.child(match s.stats.match_view {
@@ -118,7 +118,7 @@ fn top_bar(s: &State, u: &Ui, match_id: u64) -> El {
             Some(id) => b
                 .cursor(rune::Cursor::Pointer)
                 .on_press_tx(move |st: &mut State, tx: &mut Tx| super::nav::open_match(st, tx, id)),
-            None => b.opacity(0.35).disabled(true),
+            None => u.off(b, true),
         }
     };
     let mut meta = Vec::new();
@@ -184,7 +184,7 @@ fn failed(s: &State, u: &Ui, match_id: u64, error: &str) -> El {
     let wait = s.stats.board_steam_at.map(|at| STEAM_WAIT.saturating_sub(at.elapsed())).filter(|left| !left.is_zero());
     let mut button = u.action(tr("Fetch from Steam"), ActionKind::Secondary).key("stats-match-steam");
     button = match wait {
-        Some(_) => button.opacity(0.5).disabled(true),
+        Some(_) => u.off(button, true),
         None => button.cursor(rune::Cursor::Pointer).on_press(move |st: &mut State| start(st, match_id, true)),
     };
     let help = match wait {
@@ -205,8 +205,8 @@ fn failed(s: &State, u: &Ui, match_id: u64, error: &str) -> El {
 
 /// Two teams of six empty rows while the board loads. Nothing moves.
 fn skeleton(u: &Ui) -> El {
-    let bar = |w: f32, h: f32| el().w(w).h(h).radius(crate::ui::r(2.0)).fill(u.hover);
-    let mut c = col().key("stats-match-skeleton").w_full().gap(0.0).child(el().w_full().h(CHART_H + 28.0).radius(crate::ui::r(4.0)).fill(u.hover.alpha(0.5)));
+    let bar = |w: f32, h: f32| u.skeleton(w, h);
+    let mut c = col().key("stats-match-skeleton").w_full().gap(0.0).child(u.skeleton(0.0, CHART_H + 28.0).w_full());
     for team in 0..2 {
         c = c.child(row().w_full().h(32.0).mt(if team == 0 { 16.0 } else { 12.0 }).center_y().child(bar(160.0, 14.0)));
         for i in 0..6 {
@@ -291,7 +291,7 @@ fn subject_line(s: &State, u: &Ui, board: &MatchScoreboard) -> Option<El> {
         .fill(u.raised)
         .border(1.0, u.hair)
         .child(el().w(3.0).h(24.0).fill(color).a11y_hidden())
-        .child(hero_chip(s, u, me.hero_id, &hero, 24.0))
+        .child(hero_icon(s, u, me.hero_id, &hero, 24.0))
         .child(text(crate::screens::settings::i18n::fill(tr("{} as {}"), &[result, &hero])).font(BODY_MED).color(u.ink))
         .child(super::brief::kda_text(u, me.kills, me.deaths, me.assists))
         .child(text(crate::screens::settings::i18n::fill(tr("{} a minute"), &[&thousands(me.souls_per_minute(board.duration_seconds))])).font(TNUM_SMALL).color(u.prose))
@@ -488,7 +488,7 @@ fn player_row(s: &State, u: &Ui, board: &MatchScoreboard, player: &BoardPlayer) 
                 .min_w(0.0)
                 .gap(8.0)
                 .center_y()
-                .child(hero_chip(s, u, player.hero_id, &hero, 20.0))
+                .child(hero_icon(s, u, player.hero_id, &hero, 20.0))
                 .child(text(hero).font(BODY).color(u.prose).truncate().min_w(0.0).shrink())
                 .children(mvp.then(|| {
                     row().h(18.0).px(4.0).center().radius(2.0).fill(u.amber.alpha(0.14)).child(text(tr("MVP")).font(crate::ui::MICRO).color(u.amber))

@@ -113,7 +113,7 @@ pub(super) fn page(s: &State, u: &Ui) -> El {
     let name = hero_label(s, snap, hero_id);
     let hero = snap.heroes.iter().find(|h| h.hero_id == hero_id);
     let on_hero: Vec<&MatchSummary> = snap.matches.iter().filter(|item| item.hero_id == hero_id).collect();
-    let mut page = col().key("stats-hero-page").w_full().gap(16.0).transition(crate::motion::page_enter());
+    let mut page = col().key("stats-hero-page").w_full().gap(16.0);
     page = page.child(
         row()
             .w_full()
@@ -121,7 +121,7 @@ pub(super) fn page(s: &State, u: &Ui) -> El {
             .gap(12.0)
             .center_y()
             .child(back_button(u))
-            .child(hero_chip(s, u, hero_id, &name, 32.0))
+            .child(hero_icon(s, u, hero_id, &name, 32.0))
             .child(text(name.clone()).font(H1).color(u.ink))
             .child(text(crate::screens::settings::i18n::fill(tr("as {}"), &[&snap.profile.persona_name])).font(SMALL).color(u.muted))
             .child(spacer())
@@ -225,7 +225,7 @@ fn matchups(s: &State, u: &Ui, snap: &StatsSnapshot) -> El {
         let rate = m.rate();
         c = c.child(
             data_row(format!("stats-matchup-{}", m.enemy_hero_id), u, 40.0)
-                .child(row().grow(1.0).min_w(0.0).gap(10.0).center_y().child(hero_chip(s, u, m.enemy_hero_id, &name, 24.0)).child(text(name).font(BODY_MED).color(u.ink).truncate()))
+                .child(row().grow(1.0).min_w(0.0).gap(10.0).center_y().child(hero_icon(s, u, m.enemy_hero_id, &name, 24.0)).child(text(name).font(BODY_MED).color(u.ink).truncate()))
                 .child(num(m.matches.to_string(), 64.0, u.prose))
                 .child(num(
                     rate.map(|r| format!("{r:.0}%")).unwrap_or_else(|| "-".to_string()),

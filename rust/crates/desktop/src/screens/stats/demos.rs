@@ -50,12 +50,13 @@ pub(super) fn demo_section(s: &State, u: &Ui) -> El {
                         ),
                 )
                 .child(
-                    u.action(tr("Import"), ActionKind::Secondary)
-                        .key("demo-import")
-                        .disabled(!can_import)
-                        .opacity(if can_import { 1.0 } else { 0.5 })
-                        .cursor(rune::Cursor::Pointer)
-                        .on_press(|st: &mut State| crate::data::import_demo_file(st)),
+                    u.off(
+                        u.action(tr("Import"), ActionKind::Secondary)
+                            .key("demo-import")
+                            .cursor(rune::Cursor::Pointer)
+                            .on_press(|st: &mut State| crate::data::import_demo_file(st)),
+                        !can_import,
+                    ),
                 )
                 .child(
                     u.icon_button(&icons::REFRESH_CW, tr("Reload demos"))
@@ -172,7 +173,7 @@ pub(super) fn review_dialog(s: &State, u: &Ui, review: &ReviewPanel) -> El {
                 .gap(6.0)
                 .child(text(format!("Review match {}", review.match_id)).font(H1).color(u.ink))
                 .child(
-                    text(tr("Generate a review or paste one. Numbers the match does not back up are refused."))
+                    text(tr("Generate or paste a review"))
                         .font(BODY)
                         .color(u.muted)
                         .wrap(),
@@ -228,20 +229,16 @@ pub(super) fn review_dialog(s: &State, u: &Ui, review: &ReviewPanel) -> El {
                             .color(u.muted)
                             .truncate(),
                         )
-                        .child(
-                            u.action(
-                                if s.model_review_job.is_running() {
-                                    tr("Generating")
-                                } else {
-                                    tr("Generate")
-                                },
-                                ActionKind::Secondary,
+                        .child(if s.model_review_job.is_running() {
+                            u.busy_action(tr("Generating"), ActionKind::Secondary)
+                        } else {
+                            u.off(
+                                u.action(tr("Generate"), ActionKind::Secondary)
+                                    .cursor(rune::Cursor::Pointer)
+                                    .on_press(|st: &mut State| crate::data::start_review_generation(st)),
+                                !can_generate,
                             )
-                            .disabled(!can_generate)
-                            .opacity(if can_generate { 1.0 } else { 0.5 })
-                            .cursor(rune::Cursor::Pointer)
-                            .on_press(|st: &mut State| crate::data::start_review_generation(st)),
-                        ),
+                        }),
                 )
                 .child(
                     rune::text_input(&review.body, BODY)

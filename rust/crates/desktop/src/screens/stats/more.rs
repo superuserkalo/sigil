@@ -643,7 +643,7 @@ pub(super) fn party_section(s: &State, u: &Ui) -> El {
     }
     if people.is_empty() {
         return section.child(
-            text(tr("Track a friend's account or show the players you meet; premades and tracked players can join the party here."))
+            text(tr("No players yet"))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -711,7 +711,7 @@ pub(super) fn lineup_table(s: &State, u: &Ui, party: &Fetched<Vec<LineupRating>>
                 let mut heroes = row().gap(6.0).center_y();
                 for hero in &rating.hero_ids {
                     let name = hero_label(s, *hero);
-                    heroes = heroes.child(hero_chip(s, u, *hero, &name, 24.0)).child(text(name).font(SMALL).color(u.prose));
+                    heroes = heroes.child(hero_icon(s, u, *hero, &name, 24.0)).child(text(name).font(SMALL).color(u.prose));
                 }
                 let muted = rating.is_low_sample();
                 let matches = match rating.matches {
@@ -730,7 +730,7 @@ pub(super) fn lineup_table(s: &State, u: &Ui, party: &Fetched<Vec<LineupRating>>
             if let Some(rate) = expected {
                 out = out.child(
                     text(crate::screens::settings::i18n::fill(
-                        tr("Across these lineups the party wins about {}% of its games. Grey rows have few matches behind them."),
+                        tr("Party win rate {}%"),
                         &[&format!("{rate:.1}")],
                     ))
                     .font(SMALL)

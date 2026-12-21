@@ -388,8 +388,8 @@ fn loading_label(kind: PartKind) -> &'static str {
 
 /// Grey rows where a section's rows will be.
 pub fn loading_rows(u: &Ui, kind: PartKind, n: usize) -> El {
-    use rune::{col, el, row};
-    let bar = |w: f32, h: f32| el().w(w).h(h).radius(crate::ui::r(4.0)).fill(u.hover);
+    use rune::{col, row};
+    let bar = |w: f32, h: f32| u.skeleton(w, h);
     let mut c = col()
         .key(format!("stats-loading-{kind:?}").to_lowercase())
         .w_full()

@@ -68,14 +68,14 @@ pub(super) fn board_note(u: &Ui, board: &MatchScoreboard) -> Option<El> {
     }
     if left.is_empty() {
         return Some(
-            text(tr("This match did not count for you. The data does not say why."))
+            text(tr("Not counted"))
                 .font(SMALL)
                 .color(u.muted)
                 .wrap(),
         );
     }
     let mut note = col().w_full().gap(2.0).child(
-        text(tr("This match did not count for you, so it is not a loss. Teammates who left:"))
+        text(tr("Not counted. Teammates who left:"))
             .font(SMALL)
             .color(u.muted)
             .wrap(),

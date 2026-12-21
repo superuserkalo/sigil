@@ -953,6 +953,27 @@ pub fn scene_entry_manual(s: &mut State) {
 
 // --- page ------------------------------------------------------------------
 
+thread_local! {
+    /// The place the view last drew and its depth on the stack. UI thread only.
+    static PLACE: std::cell::RefCell<Option<(String, usize)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Which way the page moved to `place`: 1 drills in (a deeper place), -1 back out, 0 when the
+/// place is the one last drawn or sits at the same depth (a fade).
+fn moved_to(place: &str, depth: usize) -> i8 {
+    PLACE.with(|cell| {
+        let mut cell = cell.borrow_mut();
+        // A first load (from an empty stack) is not a drill.
+        let dir = match cell.as_ref() {
+            Some((was, at)) if was != place && *at > 0 && *at < depth => 1,
+            Some((was, at)) if was != place && depth > 0 && *at > depth => -1,
+            _ => 0,
+        };
+        *cell = Some((place.to_string(), depth));
+        dir
+    })
+}
+
 pub fn view(s: &State, u: &Ui) -> El {
     let v = &s.stats;
     let loading = v.progress.running() || v.nav.loading();
@@ -987,16 +1008,16 @@ pub fn view(s: &State, u: &Ui) -> El {
         actions = actions.child(account_button(s, u, primary.account_id, &primary.name, v.account_open));
     }
     actions = actions.child(
-        u.icon_button(&icons::SPARKLES, tr("Fun run"))
+        u.icon_block(&icons::SPARKLES, tr("Fun run"))
             .key("stats-fun-run")
             .cursor(rune::Cursor::Pointer)
             .on_press_tx(|st: &mut State, tx: &mut Tx| nav::open_fun_run(st, tx)),
     );
     if has_player {
-        actions = actions.child(
-            u.icon_button(&icons::REFRESH_CW, tr("Refresh"))
+        // While a load runs Refresh rests dimmed; the status slot says "Updating".
+        actions = actions.child(u.off(
+            u.icon_block(&icons::REFRESH_CW, tr("Refresh"))
                 .key("stats-refresh")
-                .opacity(if loading || !ready { 0.5 } else { 1.0 })
                 .cursor(rune::Cursor::Pointer)
                 .on_press(|st: &mut State| {
                     if nav::visiting(st) {
@@ -1007,19 +1028,31 @@ pub fn view(s: &State, u: &Ui) -> El {
                         crate::data::start_stats_load(st);
                     }
                 }),
-        );
+            loading || !ready,
+        ));
     }
     // The shared page head, so Stats picks up the app's one title style.
     let head = u.page_head("", tr("Stats"), "", Some(actions));
 
-    let mut page = col().key("stats-page").w_full().px(PAGE_X).pt(PAGE_TOP).pb(48.0).child(head);
+    let page = col().key("stats-page").w_full().px(PAGE_X).pt(PAGE_TOP).pb(48.0).child(head);
+    // Each place on the stack (a player, a match, a hero) has its own body. Opening one drills
+    // in from the right, Back drills out from the left, a place at the same depth fades.
+    let (place, depth) = match (v.nav.match_open(), v.nav.hero_open()) {
+        (Some((id, _)), _) => (format!("match-{id}"), v.nav.stack.len()),
+        (_, Some((account, hero))) => (format!("hero-{account}-{hero}"), v.nav.stack.len()),
+        _ => (format!("player-{}", v.nav.top().map_or(0, |p| p.subject())), v.nav.stack.len()),
+    };
+    let mut place_body = col().key(format!("stats-place-page-{place}")).w_full().transition(match moved_to(&place, depth) {
+        0 => crate::motion::page_enter(),
+        dir => crate::motion::drill(dir),
+    });
     if v.nav.match_open().is_some() {
-        page = page.child(board::page(s, u).mt(12.0));
+        place_body = place_body.child(board::page(s, u).mt(12.0));
     } else if v.nav.hero_open().is_some() {
-        page = page.child(hero_page::page(s, u).mt(12.0));
+        place_body = place_body.child(hero_page::page(s, u).mt(12.0));
     } else {
         if let Some(bar) = shared::context_bar(s, u) {
-            page = page.child(bar.mt(8.0));
+            place_body = place_body.child(bar.mt(8.0));
         }
         // The filter line is hidden, not greyed, on the tabs it does not scope, and keeps its
         // height there so the body starts at the same y on every tab.
@@ -1038,11 +1071,12 @@ pub fn view(s: &State, u: &Ui) -> El {
             },
             _ => entry(s, u),
         };
-        page = page
+        place_body = place_body
             .child(shared::tabs(s, u, tab, has_player || loading).mt(12.0))
             .child(filter.mt(12.0))
             .child(body.mt(16.0));
     }
+    let page = page.child(place_body);
 
     let mut out = col()
         .key("stats-root")
@@ -1151,17 +1185,16 @@ fn items_tab(s: &State, u: &Ui) -> El {
         .child(if everyone { w4::meta_section(s, u) } else { more::items_section(s, u) })
 }
 
+/// The player switch: a block, as the page toolbar's other buttons, that sinks when pressed.
 fn account_button(s: &State, u: &Ui, account_id: u64, name: &str, open: bool) -> El {
-    row()
+    u.as_block(crate::motion::sinks(row()))
         .key("stats-account-button")
         .h(32.0)
         .pl(4.0)
         .pr(8.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(4.0))
-        .border(1.0, u.hair_strong)
-        .fill(if open { u.selected } else { Color::WHITE.alpha(0.035) })
+        .checked(open)
         .hover(u.hover)
         .press(u.press_fill())
         .focusable(true)
@@ -1186,7 +1219,7 @@ fn account_button(s: &State, u: &Ui, account_id: u64, name: &str, open: bool) ->
 
 /// The account input; a width of 0 grows to fill the row.
 fn account_field(s: &State, u: &Ui, width: f32) -> El {
-    let field = row();
+    let field = u.as_slot(row());
     let field = if width > 0.0 {
         field.w(width)
     } else {
@@ -1198,9 +1231,6 @@ fn account_field(s: &State, u: &Ui, width: f32) -> El {
         .pr(10.0)
         .gap(8.0)
         .center_y()
-        .radius(crate::ui::r(8.0))
-        .fill(u.well)
-        .border(1.0, u.hair)
         .child(icon(&icons::USER, 14.0).color(u.muted).a11y_hidden())
         .child(
             rune::text_input(&s.stats.account, BODY)
@@ -1569,7 +1599,7 @@ fn entry(s: &State, u: &Ui) -> El {
 /// The Overview's own boxes, empty, while the first load runs: band 72, tiles 96, the
 /// insight head and rows, the chart, then the two lists. Nothing here animates.
 fn skeleton(u: &Ui) -> El {
-    let bar = |w: f32, h: f32| el().w(w).h(h).radius(crate::ui::r(4.0)).fill(u.hover);
+    let bar = |w: f32, h: f32| u.skeleton(w, h);
     let panel = |h: f32| {
         row()
             .h(h)
@@ -1610,7 +1640,7 @@ fn skeleton(u: &Ui) -> El {
                 .child(col().gap(8.0).child(bar(72.0, 12.0)).child(bar(64.0, 24.0)).child(bar(96.0, 12.0)))
         })))
         .child(col().w_full().mt(16.0).child(row().h(32.0).center_y().child(bar(220.0, 14.0))).child(rows(4, 44.0)))
-        .child(el().w_full().mt(16.0).h(32.0 + 12.0 + brief::CHART_H).radius(crate::ui::r(4.0)).fill(u.hover.alpha(0.5)))
+        .child(u.skeleton(0.0, 32.0 + 12.0 + brief::CHART_H).w_full().mt(16.0))
         .child(row().w_full().mt(16.0).gap(24.0).flex_wrap().child(list()).child(list()))
 }
 

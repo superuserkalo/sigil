@@ -2,40 +2,17 @@
 //! A row opens the hero's page (`hero_page.rs`).
 
 use deadlock_core::stats::{HeroPerformance, StatsSnapshot};
-use rune::{Color, El, Shape, SurfaceFit, canvas, col, el, row, spacer, text};
+use rune::{Color, El, Shape, canvas, col, el, row, spacer, text};
 
 use crate::app::State;
 use crate::ui::{ActionKind, BODY, BODY_MED, SMALL, Ui};
 
 use super::german::tr;
-use super::icon_key;
 use super::shared::*;
 use super::HEROES_SHOWN;
 
 // --- heroes ----------------------------------------------------------------
 
-fn hero_chip(s: &State, u: &Ui, hero_id: u32, name: &str, size: f32) -> El {
-    match s.thumbnails.get(&icon_key(hero_id)) {
-        Some(pixels) => el()
-            .key(format!("stats-chip-{hero_id}-{size}"))
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
-            .fill(Color::WHITE.alpha(0.04))
-            .pixels_fit(pixels, SurfaceFit::Fit)
-            .a11y_hidden(),
-        None => el()
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
-            .fill(Color::WHITE.alpha(0.06))
-            .center()
-            .a11y_hidden()
-            .child(
-                text(name.chars().next().map(String::from).unwrap_or_default())
-                    .font(SMALL)
-                    .color(u.muted),
-            ),
-    }
-}
 
 fn hero_name(hero: &HeroPerformance) -> String {
     hero.hero_name
@@ -166,7 +143,7 @@ pub(super) fn heroes(s: &State, u: &Ui, snap: &StatsSnapshot) -> El {
                         .min_w(0.0)
                         .gap(12.0)
                         .center_y()
-                        .child(hero_chip(s, u, hero_id, &name, 24.0))
+                        .child(hero_icon(s, u, hero_id, &name, 24.0))
                         .child(text(name).font(BODY_MED).color(ink).truncate()),
                 )
                 .child(num(thousands(hero.matches_played), COL_MATCHES, u.prose))

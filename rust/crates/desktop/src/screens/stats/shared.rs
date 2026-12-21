@@ -35,7 +35,7 @@ pub(super) fn tabs(s: &State, u: &Ui, open: super::Tab, enabled: bool) -> El {
         if usable {
             part = part.with(move |e| e.on_press(move |st: &mut State| super::nav::set_tab(st, tab)));
         } else {
-            part = part.with(|e| e.opacity(0.5).disabled(true));
+            part = part.with(|e| crate::ui::Ui::off_look(e, true));
         }
         bar = bar.part(part);
     }
@@ -51,8 +51,9 @@ pub(super) fn player_avatar(s: &State, u: &Ui, account_id: u64, name: &str, size
         Some(pixels) => el()
             .size(size, size)
             .radius(crate::ui::r(4.0))
+            .clip_rounded(crate::ui::r(4.0))
             .fill(Color::WHITE.alpha(0.04))
-            .pixels_fit(pixels, SurfaceFit::Fill)
+            .child(picture_in(pixels, SurfaceFit::Fill))
             .a11y_hidden(),
         None => avatar(u, name, size),
     }
@@ -66,7 +67,7 @@ pub(super) fn rank_badge(s: &State, u: &Ui, badge: u32, size: f32) -> El {
         return el().size(size, size).a11y_hidden();
     };
     if let Some(pixels) = s.thumbnails.get(&key) {
-        return el().size(size, size).pixels_fit(pixels, SurfaceFit::Fit).a11y_hidden();
+        return el().size(size, size).child(picture_in(pixels, SurfaceFit::Fit)).a11y_hidden();
     }
     let initial = s
         .stats
@@ -262,7 +263,7 @@ pub(super) fn item_tile(s: &State, u: &Ui, item_id: u64, name: &str, slot: &str,
         .help(help)
         .label(name.to_string());
     match s.thumbnails.get(&super::pictures::item_key(item_id)) {
-        Some(pixels) => tile.pixels_fit(pixels, SurfaceFit::Fit),
+        Some(pixels) => tile.child(picture_in(pixels, SurfaceFit::Fit)),
         None => {
             let letters: String = name.split_whitespace().filter_map(|word| word.chars().next()).take(2).collect();
             tile.center().child(text(letters).font(crate::ui::MICRO).color(u.muted).a11y_hidden())
@@ -445,26 +446,27 @@ pub(super) fn rect(x0: f32, y0: f32, x1: f32, y1: f32) -> Vec<[f32; 2]> {
     vec![[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
 }
 
-pub(super) fn hero_chip(s: &State, u: &Ui, hero_id: u32, name: &str, size: f32) -> El {
+/// A late picture inside its tile: pinned to the tile's box, fading in on `motion::image_in`
+/// when it arrives, so the tile is the same before and after and nothing moves.
+pub(super) fn picture_in(pixels: &rune::Pixels, fit: SurfaceFit) -> El {
+    el().key("picture")
+        .pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
+        .pixels_fit(pixels, fit)
+        .transition(crate::motion::image_in())
+        .a11y_hidden()
+}
+
+/// A hero's icon in a square tile: the name's initial until the icon is loaded, then the icon
+/// fading in over the same tile.
+pub(super) fn hero_icon(s: &State, u: &Ui, hero_id: u32, name: &str, size: f32) -> El {
+    let tile = el().size(size, size).radius(crate::ui::r(4.0)).clip_rounded(crate::ui::r(4.0)).a11y_hidden();
     match s.thumbnails.get(&icon_key(hero_id)) {
-        Some(pixels) => el()
-            .key(format!("stats-chip-{hero_id}-{size}"))
-            .size(size, size)
-            .radius(crate::ui::r(6.0))
-            .fill(Color::WHITE.alpha(0.04))
-            .pixels_fit(pixels, SurfaceFit::Fit)
-            .a11y_hidden(),
-        None => el()
-            .size(size, size)
-            .radius(crate::ui::r(6.0))
-            .fill(Color::WHITE.alpha(0.06))
-            .center()
-            .a11y_hidden()
-            .child(
-                text(name.chars().next().map(String::from).unwrap_or_default())
-                    .font(SMALL)
-                    .color(u.muted),
-            ),
+        Some(pixels) => tile.fill(Color::WHITE.alpha(0.04)).child(picture_in(pixels, SurfaceFit::Fit)),
+        None => tile.fill(Color::WHITE.alpha(0.06)).center().child(
+            text(name.chars().next().map(String::from).unwrap_or_default())
+                .font(if size >= 40.0 { H1 } else { SMALL })
+                .color(u.muted),
+        ),
     }
 }
 

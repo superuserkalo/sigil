@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 
 use deadlock_core::stats::roll::{self as core, Category, Code, Roll, RollData};
-use rune::{Color, El, Key, KeyEvent, SurfaceFit, TextEdit, Tx, col, el, row, spacer, text};
+use rune::{Color, El, Key, KeyEvent, TextEdit, Tx, col, el, row, spacer, text};
 
 use crate::app::State;
 use crate::jobs::Job;
@@ -247,35 +247,20 @@ fn pill(u: &Ui, key: &str, label: &str, on: bool) -> El {
         .child(text(label.to_string()).font(SMALL).color(if on { u.ink } else { u.muted }).a11y_hidden())
 }
 
-fn hero_chip(s: &State, u: &Ui, hero_id: u32, name: &str, size: f32) -> El {
-    match s.thumbnails.get(&icon_key(hero_id)) {
-        Some(pixels) => el()
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
-            .fill(Color::WHITE.alpha(0.04))
-            .pixels_fit(pixels, SurfaceFit::Fit)
-            .a11y_hidden(),
-        None => el()
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
-            .fill(Color::WHITE.alpha(0.06))
-            .center()
-            .a11y_hidden()
-            .child(text(name.chars().next().map(String::from).unwrap_or_default()).font(H1).color(u.muted)),
-    }
-}
 
 fn controls(s: &State, u: &Ui) -> El {
     let r = &s.stats.roll;
     let busy = r.job.is_running();
     let mut bar = row().key("stats-roll-controls").w_full().gap(8.0).center_y().flex_wrap();
-    bar = bar.child(
-        u.action(if r.roll.is_some() { tr("Reroll") } else { tr("Roll a fun run") }, ActionKind::Secondary)
+    let label = if r.roll.is_some() { tr("Reroll") } else { tr("Roll a fun run") };
+    bar = bar.child(if busy {
+        u.busy_action(label, ActionKind::Secondary).key("stats-roll-go")
+    } else {
+        u.action(label, ActionKind::Secondary)
             .key("stats-roll-go")
-            .opacity(if busy { 0.5 } else { 1.0 })
             .cursor(rune::Cursor::Pointer)
-            .on_press(reroll),
-    );
+            .on_press(reroll)
+    });
     if r.roll.is_some() {
         bar = bar.child(
             row()
@@ -349,7 +334,7 @@ fn header(s: &State, u: &Ui, roll: &Roll, data: &RollData) -> El {
         .w_full()
         .gap(16.0)
         .center_y()
-        .child(hero_chip(s, u, roll.hero_id, &roll.hero_name, 64.0))
+        .child(hero_icon(s, u, roll.hero_id, &roll.hero_name, 64.0))
         .child(
             col()
                 .grow(1.0)

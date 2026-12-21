@@ -91,20 +91,13 @@ fn body(s: &State, u: &Ui, social: &Social) -> El {
     }
     if !social.lanes_known && !social.mates.is_empty() {
         mates_table = mates_table.child(
-            text(tr("Lane data did not come back from the stats service, so only matches together are shown."))
+            text(tr("No lane data"))
                 .font(SMALL)
                 .color(u.muted)
                 .pt(8.0)
                 .wrap(),
         );
     }
-    mates_table = mates_table.child(
-        text(tr("Without: your win rate in the other matches of the loaded history. Shown when that history holds at least half of the shared matches, and both sides have 5 matches."))
-            .font(SMALL)
-            .color(u.muted)
-            .pt(8.0)
-            .wrap(),
-    );
 
     let mut enemies_table = col()
         .key("stats-people-enemies")
@@ -156,7 +149,7 @@ fn squad_cards(s: &State, u: &Ui, social: &Social, history: &[MatchSummary]) -> 
         .child(text(tr("players queued with: Steam friends on the same team")).font(SMALL).color(u.muted));
     if squad.is_empty() {
         return col().key("stats-squad-cards").w_full().gap(4.0).child(head).child(
-            text(tr("No squad found. deadlock-api only knows a squad when the Steam friends list is public."))
+            text(tr("No squad found (needs a public friends list)"))
                 .font(BODY)
                 .color(u.muted),
         );

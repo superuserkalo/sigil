@@ -587,7 +587,7 @@ fn rebuild_after_update(st: &mut State) {
     crate::notify::push(
         st,
         crate::notify::Notice::warning(tr("Deadlock updated: rebuild the live bridge?"))
-            .detail(tr("The bridge was built for the old game version and stays silent until it is rebuilt. Settings > Game > Live match can rebuild it by itself next time."))
+            .detail(tr("Bridge is out of date. Rebuild it."))
             .action(tr("Rebuild"), move |st: &mut State| {
                 st.stats.live.update = Some(Update { build, outdated: true });
                 st.stats.live.auto_rebuild = true;
@@ -684,9 +684,9 @@ pub fn panel(s: &State, u: &Ui) -> Option<El> {
     let mut body = col().w_full().gap(14.0);
     if let Some(off) = log_off(s).filter(|_| game) {
         let why = match off {
-            LogOff::Missing => tr("Live match reads the game's console.log, which Deadlock writes only with -condebug."),
-            LogOff::NoCondebug => tr("Deadlock's launch options in Steam lack -condebug, so the game does not write console.log."),
-            LogOff::Stale => tr("console.log is left from an earlier session: the game has not written it since it started. Deadlock writes it only with -condebug."),
+            LogOff::Missing => tr("Needs -condebug in the launch options."),
+            LogOff::NoCondebug => tr("Needs -condebug in the launch options."),
+            LogOff::Stale => tr("Needs -condebug in the launch options."),
         };
         body = body
             .child(headline(u, tr("Console log is off"), why))
@@ -725,7 +725,7 @@ pub fn panel(s: &State, u: &Ui) -> Option<El> {
     } else if let Some(last) = last {
         body = body.child(finished(s, u, last));
     } else {
-        body = body.child(headline(u, tr("No match running"), tr("You are in the menus or the hideout. The board fills in when you load into a match.")));
+        body = body.child(headline(u, tr("No match running"), ""));
     }
     body = body.children(bridge_notice(s, u));
     if state.recent.len() > 1 {
@@ -757,10 +757,8 @@ fn frame(u: &Ui, body: El) -> El {
 }
 
 fn headline(u: &Ui, title: &str, detail: &str) -> El {
-    col()
-        .gap(2.0)
-        .child(text(title.to_string()).font(BODY_MED).color(u.ink))
-        .child(text(detail.to_string()).font(SMALL).color(u.muted).wrap())
+    let c = col().gap(2.0).child(text(title.to_string()).font(BODY_MED).color(u.ink));
+    if detail.is_empty() { c } else { c.child(text(detail.to_string()).font(SMALL).color(u.muted).wrap()) }
 }
 
 /// Hero, mode, party and the clock: what the console knows, plus the bridge's clock.
@@ -815,19 +813,12 @@ fn match_head(s: &State, u: &Ui, state: &LiveState, board: Option<&Board>) -> El
 }
 
 fn chip(s: &State, u: &Ui, hero: &str, size: f32) -> El {
+    let tile = el().size(size, size).radius(crate::ui::r(4.0)).clip_rounded(crate::ui::r(4.0)).a11y_hidden();
     match s.thumbnails.get(&icon_key(hero)) {
-        Some(pixels) => el()
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
-            .fill(Color::WHITE.alpha(0.04))
-            .pixels_fit(pixels, SurfaceFit::Fit)
-            .a11y_hidden(),
-        None => el()
-            .size(size, size)
-            .radius(crate::ui::r(4.0))
+        Some(pixels) => tile.fill(Color::WHITE.alpha(0.04)).child(super::shared::picture_in(pixels, SurfaceFit::Fit)),
+        None => tile
             .fill(Color::WHITE.alpha(0.06))
             .center()
-            .a11y_hidden()
             .child(text(hero.chars().next().map(String::from).unwrap_or_default()).font(SMALL).color(u.muted)),
     }
 }
@@ -839,7 +830,7 @@ fn no_board(s: &State, u: &Ui, state: &LiveState) -> El {
         return col()
             .gap(8.0)
             .child(
-                text(tr("The console only says that a match runs. The live bridge adds both teams' souls, K/D/A, levels and the clock."))
+                text(tr("Install the live bridge for souls, K/D/A, levels and the clock."))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),
@@ -856,7 +847,7 @@ fn no_board(s: &State, u: &Ui, state: &LiveState) -> El {
     let reason = if state.bridge_heard {
         tr("The bridge went quiet. It reports a few seconds after the top bar appears.")
     } else {
-        tr("No report yet. It starts a few seconds after the top bar appears. If you installed the bridge while Deadlock was open, restart the game.")
+        tr("No report yet. Restart Deadlock if the bridge is new.")
     };
     headline(u, tr("Waiting for the live bridge"), reason)
 }
@@ -1071,7 +1062,7 @@ fn finished(s: &State, u: &Ui, last: &FinishedMatch) -> El {
     let mut out = col().w_full().gap(14.0).child(headline(
         u,
         &fill(tr("Match ended, {} long"), &[&length]),
-        &fill(tr("Ended {} min ago. The full scoreboard opens once deadlock-api has the match, usually a few minutes."), &[&ago]),
+        &fill(tr("Ended {} min ago. Scoreboard pending."), &[&ago]),
     ));
     if let Some(board) = &last.board {
         out = out.child(board_view(s, u, board, true));
@@ -1102,17 +1093,17 @@ fn bridge_notice(s: &State, u: &Ui) -> Option<El> {
             Some((tr("Switch on"), Action::SwitchOn)),
         ),
         BridgeState::Outdated => (
-            tr("The live bridge was built for an older game version. Rebuild it from your current game.").to_string(),
+            tr("Bridge is out of date. Rebuild it.").to_string(),
             Some((tr("Rebuild"), Action::Rebuild)),
         ),
         BridgeState::Incompatible => (
-            tr("This game version changed the top bar in a way the bridge cannot follow yet. Remove it until Sigil is updated, or the top bar may look wrong.").to_string(),
+            tr("The bridge does not support this game version. Remove it.").to_string(),
             Some((tr("Remove"), Action::Remove)),
         ),
         _ => {
             let slot = check.shadowed()?;
             (
-                fill(tr("The mod in slot {} also replaces the top bar and wins over the bridge, so the bridge stays silent."), &[&format!("{slot:02}")]),
+                fill(tr("Slot {} overrides the top bar."), &[&format!("{slot:02}")]),
                 None,
             )
         }
@@ -1123,13 +1114,15 @@ fn bridge_notice(s: &State, u: &Ui) -> Option<El> {
         .center_y()
         .child(text(message).font(SMALL).color(u.amber).wrap().grow(1.0).min_w(0.0));
     if let Some((label, action)) = action {
-        r = r.child(
-            u.action(if busy { tr("Working") } else { label }, ActionKind::Secondary)
+        // While the job runs the button keeps its box and pulses.
+        r = r.child(if busy {
+            u.busy_action(tr("Working"), ActionKind::Secondary).key("stats-live-bridge-action")
+        } else {
+            u.action(label, ActionKind::Secondary)
                 .key("stats-live-bridge-action")
-                .opacity(if busy { 0.5 } else { 1.0 })
                 .cursor(rune::Cursor::Pointer)
-                .on_press(move |st: &mut State| start_action(st, action)),
-        );
+                .on_press(move |st: &mut State| start_action(st, action))
+        });
     }
     Some(r)
 }
@@ -1159,9 +1152,8 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 }
             })
             .child(text(tr("Install the live bridge?")).font(crate::ui::H1).color(u.ink))
-            .child(line(tr("The live bridge is a small HUD mod Sigil builds from your game's own top bar. Every two seconds it prints what the top bar shows (heroes, souls, levels, K/D/A, objective damage and the clock) into the game's console log, and Sigil reads it from there.")))
-            .child(line(tr("It draws nothing in game and sends nothing anywhere. It needs -condebug in the launch options; Sigil adds it if it is missing.")))
-            .child(line(tr("It goes into a free addon slot like any mod and is removed when you turn it off. After a game update Sigil asks to rebuild it. Another mod that replaces the top bar can hide it.")))
+            .child(line(tr("A HUD mod that prints the top bar to the console log.")))
+            .child(line(tr("Needs -condebug.")))
             .child(
                 row()
                     .w_full()
