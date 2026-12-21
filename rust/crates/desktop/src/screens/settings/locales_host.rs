@@ -165,10 +165,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Downloads the server (35 GB) into:", "Lädt den Server (35 GB) herunter nach:"),
     ("Sign in to Steam in the SteamCMD window.", "Melde dich im SteamCMD-Fenster bei Steam an."),
     ("Steam account name", "Steam-Kontoname"),
-    (
-        "The name you sign in with, not your profile name",
-        "Der Name zum Anmelden, nicht dein Profilname",
-    ),
+    ("The name you sign in to Steam with", "Der Name, mit dem du dich bei Steam anmeldest"),
     (
         "Run it again after every Deadlock patch so friends on the new build can join.",
         "Führe es nach jedem Deadlock-Patch erneut aus, damit Freunde mit dem neuen Build beitreten können.",

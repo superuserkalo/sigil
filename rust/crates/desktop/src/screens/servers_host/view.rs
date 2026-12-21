@@ -1632,7 +1632,7 @@ fn files_dialog(s: &State, u: &Ui, update: bool) -> El {
                     .label(tr("Steam account name"))
                     .single_line()
                     .color(u.ink)
-                    .placeholder(tr("The name you sign in with, not your profile name").to_string(), u.faint)
+                    .placeholder(tr("The name you sign in to Steam with").to_string(), u.faint)
                     .caret(u.accent, u.accent.alpha(0.20))
                     .on_edit(|st: &mut State| &mut st.servers.host.steam_user),
                 32.0,

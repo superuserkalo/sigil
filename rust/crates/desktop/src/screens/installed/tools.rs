@@ -1229,14 +1229,6 @@ pub fn merge_dialog(s: &State, u: &Ui) -> Option<El> {
                     &preview.collisions.len().to_string(),
                     if preview.collisions.is_empty() { u.muted } else { u.amber },
                 ));
-                if !preview.collisions.is_empty() {
-                    facts = facts.child(
-                        text("The lowest slot's file is the one that loads.")
-                            .font(SMALL)
-                            .color(u.faint)
-                            .wrap(),
-                    );
-                }
                 for (path, slots) in preview.collisions.iter().take(4) {
                     facts = facts.child(
                         row()

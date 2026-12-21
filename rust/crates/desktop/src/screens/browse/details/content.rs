@@ -116,13 +116,15 @@ pub(crate) fn file_card(s: &State, u: &Ui, d: &Details, file: &ModFile, _only: b
                         .wrap_anywhere()
                         .w_full(),
                 )
-                // Size, the download count as a glyph and a number, and the date: short, so
-                // it fits beside nothing and is never what is cut.
+                // Size, the download count as a glyph and a number, and the date: short, and
+                // in a narrow column (two actions beside it) the date wraps to its own line
+                // rather than running under the buttons.
                 .child(
                     row()
                         .w_full()
-                        .h(16.0)
+                        .min_h(16.0)
                         .gap(4.0)
+                        .flex_wrap()
                         .center_y()
                         .child(text(crate::model::format_size(file.size_bytes)).font(crate::ui::SMALL_NUM).color(u.muted))
                         .child(dot())

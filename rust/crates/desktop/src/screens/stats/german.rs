@@ -141,7 +141,6 @@ pub const DE: &[(&str, &str)] = &[
     ("Signed in on this PC, most recently", "Auf diesem PC angemeldet, zuletzt"),
     ("Squad", "Squad"),
     ("Street Brawl: only", "Street Brawl: nur"),
-    ("Street Brawl: rounds, not a souls race, so no soul lead is drawn.", "Street Brawl: Runden statt Seelenrennen, daher keine Seelenführung."),
     ("Street Brawl: with", "Street Brawl: mit"),
     ("Street Brawl: without", "Street Brawl: ohne"),
     ("These Steam accounts are signed in on this PC. Pick yours.", "Diese Steam-Konten sind auf diesem PC angemeldet. Wähle deins."),

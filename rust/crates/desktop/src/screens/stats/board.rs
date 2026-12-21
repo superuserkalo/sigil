@@ -237,9 +237,8 @@ fn body(s: &State, u: &Ui, board: &MatchScoreboard) -> El {
     if let Some(note) = super::notes::board_note(u, board) {
         c = c.child(note);
     }
-    if brawl {
-        c = c.child(text(tr("Street Brawl: rounds, not a souls race, so no soul lead is drawn.")).font(SMALL).color(u.muted));
-    } else if board.souls.len() >= 2 {
+    // Street Brawl is played in rounds: no soul race to draw.
+    if !brawl && board.souls.len() >= 2 {
         c = c.child(souls(u, board));
     }
     let mut teams = col().w_full().gap(0.0).child(column_labels(u));
