@@ -50,7 +50,7 @@ pub fn stop_failure(result: &Result<deadlock_core::launch::StopReport, String>) 
         Ok(report) => {
             let ids: Vec<String> = report.remaining.iter().map(u32::to_string).collect();
             Some(fill(
-                tr("Deadlock is still running (process {}). Close it from Steam or the Task Manager."),
+                tr("Deadlock is still running ({})."),
                 &[&ids.join(", ")],
             ))
         }
@@ -674,7 +674,7 @@ fn wait(st: &mut State, tx: &mut Tx, progress: &Progress) -> bool {
             crate::notify::push(
                 st,
                 crate::notify::Notice::warning(tr("Deadlock has not started yet"))
-                    .detail(tr("Steam has the launch. It may be updating the game or waiting for you in its window.")),
+                    .detail(tr("Waiting for Steam")),
             );
         }
         return true;
@@ -733,7 +733,8 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
         let mark = if done {
             icon(&icons::CHECK, 16.0).color(u.teal).a11y_hidden()
         } else if active {
-            icon(&icons::LOADER, 16.0).color(u.muted).a11y_hidden()
+            // The running step pulses; a still glyph reads as hung.
+            u.busy()
         } else {
             el().size(6.0, 6.0).radius(3.0).fill(u.faint).a11y_hidden()
         };
@@ -807,7 +808,7 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
         // Closing the game takes the button's place: same line, same height.
         footer
             .key("launch-progress-closing")
-            .child(el().size(16.0, 16.0).center().child(icon(&icons::LOADER, 16.0).color(u.muted).a11y_hidden()))
+            .child(el().size(16.0, 16.0).center().child(u.busy()))
             .child(text(tr("Closing Deadlock")).font(BODY).color(u.ink).grow(1.0).min_w(0.0).truncate())
     } else {
         footer.child(spacer()).child(
@@ -819,14 +820,8 @@ pub fn overlay(s: &State, u: &Ui) -> Option<El> {
     };
     body = body.child(footer);
     let share = progress.at as f32 / progress.steps.len().max(1) as f32;
-    // A 2 point line on the card's bottom edge.
-    let bar = row()
-        .key("launch-progress-bar")
-        .w_full()
-        .h(2.0)
-        .a11y_hidden()
-        .child(el().h_full().grow(share.max(0.02)).fill(u.accent))
-        .child(el().h_full().grow((1.0 - share).max(0.0)).fill(u.hair));
+    // The shared progress bar on the card's bottom edge: it eases to each finished step.
+    let bar = u.progress(share.max(0.02)).key("launch-progress-bar").label(tr("Launching Deadlock"));
     Some(
         u.dialog_shell()
             .key("launch-progress")

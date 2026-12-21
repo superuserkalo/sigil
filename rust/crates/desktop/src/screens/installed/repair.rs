@@ -872,7 +872,7 @@ pub fn block(s: &State, u: &Ui) -> Option<El> {
                     } else if busy {
                         tr("Repairing")
                     } else {
-                        tr("Old game data, sound bindings and cameras. The original file is kept so you can revert.")
+                        tr("Old game data, sound bindings, cameras")
                     })
                     .font(SMALL)
                     .color(u.faint)
@@ -902,7 +902,7 @@ pub fn block(s: &State, u: &Ui) -> Option<El> {
                 .radius(crate::ui::r(8.0))
                 .border(1.0, u.amber.alpha(0.45))
                 .child(
-                    text(tr("Another mod you have on changes animations. The repair keeps its animations where it can, but a hero can still move oddly. Repair anyway?"))
+                    text(tr("Another mod changes animations. Repair anyway?"))
                         .font(SMALL)
                         .color(u.prose)
                         .wrap()

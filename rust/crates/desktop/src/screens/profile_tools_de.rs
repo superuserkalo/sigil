@@ -5,7 +5,7 @@
 pub const DE: &[(&str, &str)] = &[
     // One skin per hero
     ("{} now has two skins on", "{} hat jetzt zwei Skins an"),
-    ("{} is on as well as {}. The lower slot wins where they replace the same files.", "{} ist an, zusammen mit {}. Wo beide dieselben Dateien ersetzen, gewinnt der niedrigere Slot."),
+    ("{} and {} are both on.", "{} und {} sind beide an."),
     ("Keep only the new one", "Nur den neuen behalten"),
     ("Only {} is on for {}", "Nur {} ist für {} an"),
     ("The other skins were not turned off", "Die anderen Skins wurden nicht ausgeschaltet"),
@@ -19,7 +19,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Pack {}", "Paket {}"),
     ("{} mods, slots {} to {}", "{} Mods, Slots {} bis {}"),
     ("{} stays as it is.", "{} bleibt, wie er ist."),
-    ("Every enabled mod goes into a few shared VPKs, neighbouring slots together, so the load order stays the same. The mods stay on disk switched off, and Unmerge in the merge list takes a pack apart.", "Jeder aktive Mod kommt in einige gemeinsame VPKs, benachbarte Slots zusammen, damit die Ladereihenfolge gleich bleibt. Die Mods bleiben ausgeschaltet auf der Festplatte, und Trennen in der Merge-Liste nimmt ein Paket wieder auseinander."),
+    ("Packs enabled mods into shared VPKs. Unmerge undoes it.", "Packt eingeschaltete Mods in gemeinsame VPKs. Aufteilen macht es rückgängig."),
     ("Packing", "Wird gepackt"),
     ("Pack {} mods", "{} Mods packen"),
     ("Packed {} mods into {}.", "{} Mods in {} gepackt."),

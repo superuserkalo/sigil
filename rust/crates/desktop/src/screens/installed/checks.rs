@@ -20,7 +20,7 @@ use rune::{El, col, row, spacer, text};
 use crate::app::State;
 use crate::jobs::Job;
 use crate::screens::settings::i18n::{fill, tr};
-use crate::ui::{ActionKind, BODY, BODY_MED, H1, H2, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, BODY_MED, H1, H2, MONO, SMALL, Ui};
 
 #[derive(Default)]
 pub struct Checks {
@@ -264,7 +264,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 .color(u.ink),
             );
             if a.is_clean() {
-                body = body.child(line(u, tr("Nothing to fix: every slot is known, nothing is doubled, read-only or missing.").to_string()));
+                body = body.child(line(u, tr("Nothing to fix").to_string()));
             }
             for f in &a.folders {
                 let name = f.folder.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -396,7 +396,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                                 .on_press(move |st: &mut State| make_writable(st, paths.clone())),
                         ),
                 );
-                body = body.child(line(u, tr("Sigil cannot switch, move or update these while they are read-only. Make writable clears the flag on these files only.").to_string()));
+                body = body.child(line(u, tr("Read-only files").to_string()));
                 for path in &a.read_only {
                     let p = path.clone();
                     body = body.child(
@@ -438,7 +438,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     body = body.child(heading(u, tr("HUD mods")));
     match &c.hud {
         None if c.hud_job.is_running() => body = body.child(line(u, tr("Comparing HUD layouts with the game's").to_string())),
-        None => body = body.child(line(u, tr("Compares each HUD mod's layouts with the game's, and reads the game's console log for missing panels.").to_string())),
+        None => {}
         Some(Err(error)) => body = body.child(crate::notify::feedback::error_box(u, "checks-hud-error", error)),
         Some(Ok(checks)) => {
             let outdated: Vec<&HudCheck> = checks.iter().filter(|c| c.is_outdated()).collect();
@@ -475,7 +475,6 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             .gap(14.0)
             .modal(true, close)
             .child(text(tr("Analyze the addons folder")).font(H1).color(u.ink))
-            .child(text(tr("What each addon folder holds, and what needs a look. Nothing here changes a file.")).font(BODY).color(u.muted).wrap())
             .child(u.scroll_area(col().w_full().shrink().min_h(0.0).scroll(rune::ScrollSpec { stick_bottom: false }).child(body)))
             .child(
                 row()

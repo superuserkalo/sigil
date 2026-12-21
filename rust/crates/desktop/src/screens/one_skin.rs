@@ -91,7 +91,7 @@ fn ask(st: &mut State, hero: &str, slot: u16, name: &str, others: &[(u16, String
     let new_name = name.to_string();
     let notice = Notice::info(fill(tr("{} now has two skins on"), &[hero]))
         .detail(fill(
-            tr("{} is on as well as {}. The lower slot wins where they replace the same files."),
+            tr("{} and {} are both on."),
             &[name, &names.join(", ")],
         ))
         .action(tr("Keep only the new one"), move |st: &mut State| {
@@ -109,7 +109,7 @@ fn keep_only(st: &mut State, hero: &str, slot: u16, name: &str, off: &[u16]) {
         return;
     }
     let Some(game_root) = st.game_root.clone() else {
-        notify::push(st, Notice::error(tr("No Deadlock install was found")).detail(tr("Nothing was renamed.")));
+        notify::push(st, Notice::error(tr("No Deadlock install was found")));
         return;
     };
     let wanted: BTreeMap<u16, bool> = off.iter().map(|other| (*other, false)).chain([(slot, true)]).collect();

@@ -322,6 +322,17 @@ pub fn open_scan(st: &mut State, slot: u16) {
     });
 }
 
+/// Why a file is listed, in a word where the label and path already say it: a program needs
+/// no line, a network call and an uncompiled script are named, the rest keep the scan's reason.
+fn short_reason(finding: &mod_safety::Finding) -> Option<String> {
+    match finding.risk {
+        mod_safety::Risk::Program => None,
+        mod_safety::Risk::Remote if !finding.call.is_empty() && !finding.call.starts_with('$') => Some(tr("Network call").to_string()),
+        mod_safety::Risk::Script if !finding.path.ends_with(".cfg") => Some(tr("Uncompiled script").to_string()),
+        _ => Some(finding.reason()),
+    }
+}
+
 pub fn scan_dialog(s: &State, u: &Ui) -> Option<El> {
     let ui = s.installed.tools.scan.as_ref()?;
     let name = s
@@ -346,15 +357,14 @@ pub fn scan_dialog(s: &State, u: &Ui) -> Option<El> {
             );
         }
         Some(report) => {
-            body = format!(
-                "{} of {} files are worth a look. This is a warning, not a block.",
-                report.findings.len() + report.more,
-                report.entries
+            body = crate::screens::settings::i18n::fill(
+                tr("{} of {} files to check"),
+                &[&(report.findings.len() + report.more).to_string(), &report.entries.to_string()],
             );
             for finding in report.findings.iter().take(10) {
                 let path = finding.path.clone();
                 // Exactly why the file is listed, for example the API it calls.
-                let line = finding.reason();
+                let line = short_reason(finding);
                 list = list.child(
                     row()
                         .w_full()
@@ -385,7 +395,7 @@ pub fn scan_dialog(s: &State, u: &Ui) -> Option<El> {
                                         .color(u.prose)
                                         .truncate(),
                                 )
-                                .child(text(line).font(SMALL).color(u.faint).truncate()),
+                                .children(line.map(|line| text(line).font(SMALL).color(u.faint).truncate())),
                         ),
                 );
             }

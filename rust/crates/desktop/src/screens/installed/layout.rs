@@ -371,12 +371,6 @@ pub fn picker_dialog(s: &State, u: &Ui) -> Option<El> {
             .gap(16.0)
             .modal(true, close)
             .child(text(name).font(H1).color(u.ink).wrap())
-            .child(
-                text(tr("Turn on any of its files. Each one loads like a mod of its own, and the higher one in this list wins where two change the same file."))
-                    .font(BODY)
-                    .color(u.muted)
-                    .wrap(),
-            )
             .child(list)
             .child(
                 row()

@@ -620,7 +620,7 @@ fn hero_dialog(s: &State, u: &Ui, slot: u16, hero: &str, others: &[u16]) -> El {
     };
     shell(u, "gate-hero", &title)
         .child(
-            text(tr("Two mods for one hero usually replace the same model, and the lower slot wins. Switch to turn the other off, or keep both when they are made to go together."))
+            text(fill(tr("Two mods for {}. The lower slot wins."), &[hero]))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -761,7 +761,7 @@ fn breaks_dialog(s: &State, u: &Ui, slot: u16, dependents: &[u16]) -> El {
     let deps = dependents.to_vec();
     shell(u, "gate-breaks", &title)
         .child(
-            text(tr("Their GameBanana pages list it as a requirement. They may stop working while it is off."))
+            text(if dependents.len() == 1 { tr("1 mod needs it.").to_string() } else { fill(tr("{} mods need it."), &[&dependents.len().to_string()]) })
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -795,7 +795,7 @@ pub fn hidden_badge(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> 
         return None;
     }
     Some(
-        super::mark_box(u, rune::el().key(format!("installed-hidden-{slot:02}")), on_image)
+        super::mark_box(u, crate::motion::sinks(rune::el()).key(format!("installed-hidden-{slot:02}")), on_image)
             .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
             .press(u.press_fill())
             .focusable(true)

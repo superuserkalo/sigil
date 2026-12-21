@@ -179,7 +179,7 @@ pub fn line(s: &State, problem: &OrderProblem) -> String {
 pub fn badge(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> {
     let problem = problem_for(s, slot)?;
     let open = s.installed.menu == Some(Menu::Order(slot));
-    let base = el()
+    let base = crate::motion::sinks(el())
         .key(format!("installed-order-{slot:02}"))
         .focusable(true)
         .role("button")
@@ -219,9 +219,9 @@ pub fn menu_items(s: &State, u: &Ui, slot: u16) -> Vec<El> {
             .child(text(line(s, problem)).font(crate::ui::BODY_MED).color(u.ink).wrap())
             .child(
                 text(if problem.fixable {
-                    tr("Its GameBanana page lists the other mod as a requirement. It has to load first to show.")
+                    fill(tr("Needs {} to load first."), &[&name_of(s, problem.base_slot)])
                 } else {
-                    tr("The base is set to load first, so nothing can go above it. Turn Loads first off on the base, then fix it here.")
+                    fill(tr("Turn off Loads first on {}."), &[&name_of(s, problem.base_slot)])
                 })
                 .font(SMALL)
                 .color(u.faint)

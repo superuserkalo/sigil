@@ -477,7 +477,7 @@ fn conflict_row(
         let label = deadlock_core::addons::slot_label(loser);
         let name = name_of(loser);
         loses = loses.child(
-            row()
+            crate::motion::sinks(row())
                 .key(format!("conflict-{index}-slot-{loser}"))
                 .h(24.0)
                 .px(6.0)
@@ -891,7 +891,7 @@ fn make_win(st: &mut State, winner: u16, loser: u16) {
     }
     crate::screens::settings::product::conflict(st, winner, loser);
     let Some(root) = st.game_root.clone() else {
-        st.status = tr("No Deadlock install was found. Nothing was renamed.").to_string();
+        st.status = tr("No Deadlock install was found.").to_string();
         return;
     };
     let dir = deadlock_core::deploy::addons_dir(&root);

@@ -7,10 +7,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Only the AppImage updates itself. Update this copy the way it was installed, or switch to the AppImage from the release page.", "Nur das AppImage aktualisiert sich selbst. Aktualisiere diese Kopie so, wie sie installiert wurde, oder wechsle zum AppImage von der Release-Seite."),
     // Installs that land on pass the mod safety scan first
     ("{} was installed switched off", "{} wurde ausgeschaltet installiert"),
-    (
-        "It holds files the mod safety check asks about ({}). Review them to turn it on.",
-        "Er enthält Dateien, nach denen die Mod-Sicherheitsprüfung fragt ({}). Sieh sie dir an, um ihn einzuschalten.",
-    ),
+    ("{} files to review", "{} Dateien zu prüfen"),
     // Game watching
     ("A crash dump or crash exit code was found after the last launch.", "Nach dem letzten Start wurde ein Absturzabbild oder ein Absturz-Exitcode gefunden."),
     ("Block changes while the game runs", "Änderungen sperren, solange das Spiel läuft"),
@@ -564,7 +561,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Make {} win", "{} gewinnen lassen"),
     ("Mods move back into the addon folder. A file already there is kept, not overwritten.", "Mods kommen in den Addon-Ordner zurück. Eine dort vorhandene Datei bleibt erhalten und wird nicht überschrieben."),
     ("Mods set aside until you restore", "Mods bleiben beiseite, bis du sie zurücklegst"),
-    ("No Deadlock install was found. Nothing was renamed.", "Keine Deadlock-Installation gefunden. Es wurde nichts umbenannt."),
+    ("No Deadlock install was found.", "Keine Deadlock-Installation gefunden."),
     ("No mods are installed.", "Es sind keine Mods installiert."),
     ("No overlap", "Keine Überschneidung"),
     ("Not compared yet", "Noch nicht verglichen"),

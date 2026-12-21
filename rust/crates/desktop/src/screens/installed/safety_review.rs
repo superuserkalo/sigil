@@ -265,9 +265,8 @@ pub fn chip(s: &State, u: &Ui) -> Option<El> {
     }
     let label = fill(tr("{} to review"), &[&pending.len().to_string()]);
     Some(
-        u.state_chip(&icons::SHIELD, &label, crate::ui::Tone::Warn)
+        crate::motion::sinks(u.state_chip(&icons::SHIELD, &label, crate::ui::Tone::Warn))
             .key("installed-safety-notice")
-            .help(tr("They ship programs, scripts or network calls. Look at each one before it runs."))
             .hover(u.hover)
             .press(u.press_fill())
             .focusable(true)
@@ -276,7 +275,8 @@ pub fn chip(s: &State, u: &Ui) -> Option<El> {
             .on_press(open)
             .pr(2.0)
             .child(
-                el().key("installed-safety-notice-dismiss")
+                crate::motion::sinks(el())
+                    .key("installed-safety-notice-dismiss")
                     .size(20.0, 20.0)
                     .center()
                     .radius(crate::ui::r(4.0))
@@ -329,9 +329,9 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
 
     let mut top = row().w_full().gap(8.0).center_y().child(
         text(if allow_all {
-            tr("Allow script mods is on in Settings, so nothing asks before it turns on. The list still shows what each mod ships.")
+            tr("Allow script mods is on.")
         } else {
-            tr("Sigil asks before turning on a mod that ships a program, a script the game does not run, a script mod or a network call. Allow only mods you trust.")
+            tr("Mods with programs, scripts or network calls")
         })
         .font(SMALL)
         .color(u.muted)
@@ -376,7 +376,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
                 .gap(8.0)
                 .center_y()
                 .child(
-                    text(tr("Allows and turns on every mod below whose only finding is a script mod. Mods with other findings are allowed one at a time."))
+                    text(tr("Allows mods whose only finding is a script."))
                         .font(SMALL)
                         .color(u.muted)
                         .wrap()
@@ -454,15 +454,17 @@ fn row_el(s: &State, u: &Ui, item: &Row, expanded: bool, allow_all: bool) -> El 
         return card;
     }
     let hint = if allowed {
-        tr("You allowed this version. Disallow turns it off and asks again before it turns on.")
+        Some(tr("Allowed"))
     } else if changed {
-        tr("This mod changed since you allowed it. Look at it again before allowing this version.")
+        Some(tr("Changed since you allowed it"))
     } else if item.enabled {
-        tr("This mod is on, and nobody allowed this version. Keep it off, or allow it if you trust where it came from.")
+        Some(tr("On, not reviewed"))
     } else {
-        tr("Allowing this version turns the mod on with these findings.")
+        None
     };
-    card = card.child(text(hint).font(BODY).color(u.prose).wrap().w_full());
+    if let Some(hint) = hint {
+        card = card.child(text(hint).font(BODY).color(u.prose).truncate().w_full());
+    }
     let lines = super::safety_gate::findings(&item.report);
     let mut files = col().w_full().gap(4.0);
     for line in lines.iter().take(10) {

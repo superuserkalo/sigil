@@ -559,20 +559,21 @@ pub fn install(st: &mut State) {
     crate::screens::browse::quick::set_pack_order(st, ids);
     close(st);
     reload(st);
-    let detail = if turn_on {
-        tr("Each mod turns on once it is installed, unless the safety check has a question.").to_string()
-    } else {
-        tr("They land switched off. Turn them on in Installed.").to_string()
-    };
+    let detail = (!turn_on).then(|| tr("They land switched off. Turn them on in Installed.").to_string());
     if count == 0 {
         st.status = fill(tr("Nothing in {} needs installing."), &[&pack.name]);
         return;
     }
     crate::notify::push(
         st,
-        crate::notify::Notice::info(fill(tr("Installing {} mods from {}"), &[&count.to_string(), &pack.name]))
-            .detail(detail)
-            .action(tr("Open Downloads"), |st: &mut State| st.go(Screen::Downloads)),
+        {
+            let notice = crate::notify::Notice::info(fill(tr("Installing {} mods from {}"), &[&count.to_string(), &pack.name]));
+            match detail {
+                Some(detail) => notice.detail(detail),
+                None => notice,
+            }
+        }
+        .action(tr("Open Downloads"), |st: &mut State| st.go(Screen::Downloads)),
     );
 }
 
@@ -809,7 +810,7 @@ fn create_layer(s: &State, u: &Ui) -> El {
                                 .min_w(0.0)
                                 .gap(2.0)
                                 .child(
-                                    text(fill(tr("Not shareable: {} local files are left out. Only mods from GameBanana can go in a pack."), &[&local.len().to_string()]))
+                                    text(fill(tr("{} local files left out"), &[&local.len().to_string()]))
                                         .font(BODY)
                                         .color(u.prose)
                                         .wrap(),
@@ -838,7 +839,7 @@ fn create_layer(s: &State, u: &Ui) -> El {
 // --- share -----------------------------------------------------------------------------
 
 fn share_layer(s: &State, u: &Ui, share: &Share) -> El {
-    let line = fill(tr("{}. Friends paste the code in Sigil (Installed, More, Packs) or open the link."), &[&mods_label(share.pack.mods.len())]);
+    let line = mods_label(share.pack.mods.len());
     let mut body = shell(u, "packs-share", tr("Share pack"), 560.0).child(title(u, &share.pack.name, &line));
     match &share.code {
         Ok(code) => {
@@ -894,7 +895,7 @@ fn share_layer(s: &State, u: &Ui, share: &Share) -> El {
 fn paste_layer(s: &State, u: &Ui) -> El {
     let v = &s.packs;
     let mut body = shell(u, "packs-paste", tr("Paste a pack"), 520.0)
-        .child(title(u, tr("Paste a pack"), tr("Paste the code or link a friend sent. You see every mod before anything installs.")))
+        .child(title(u, tr("Paste a pack"), tr("Paste a pack code or link")))
         .child(
             row().w_full().min_h(96.0).px(10.0).py(8.0).radius(crate::ui::r(4.0)).fill(u.well).border(1.0, u.hair).child(
                 rune::text_input(&v.paste, MONO)
@@ -961,7 +962,7 @@ fn state_words(u: &Ui, state: &RowState, skipped: bool, upgraded: bool) -> (Stri
         RowState::NeedsReview => (
             tr("Needs review").to_string(),
             u.amber,
-            tr("A script mod: the safety check shows what it holds before it can turn on.").to_string(),
+            tr("Script mod").to_string(),
         ),
         RowState::Missing(Missing::Removed) => (tr("Removed from GameBanana").to_string(), u.rose, String::new()),
         RowState::Missing(Missing::NoFiles) => (tr("No file to download").to_string(), u.rose, String::new()),
@@ -1078,12 +1079,6 @@ fn preview_layer(s: &State, u: &Ui, preview: &Preview) -> El {
                 }
             })),
     );
-    body = body.child(
-        text(tr("Every mod goes through the download queue and the same checks as any install, in the pack's load order."))
-            .font(SMALL)
-            .color(u.faint)
-            .wrap(),
-    );
     if let Some(error) = error_line(u, "packs-error", &s.packs.error) {
         body = body.child(error);
     }
@@ -1127,7 +1122,7 @@ fn delete_layer(s: &State, u: &Ui, slug: &str) -> El {
     let key = slug.to_string();
     let name = s.packs.saved.iter().find(|p| p.slug == slug).map(|p| p.pack.name.clone()).unwrap_or_default();
     shell(u, "packs-delete", tr("Delete pack"), 440.0)
-        .child(title(u, &fill(tr("Delete {}?"), &[&name]), tr("Only the saved pack goes. Installed mods stay as they are.")))
+        .child(title(u, &fill(tr("Delete {}?"), &[&name]), tr("Deletes the saved pack.")))
         .child(footer(vec![
             spacer(),
             button(u, tr("Cancel"), ActionKind::Ghost, "packs-delete-cancel").on_press(|st: &mut State| st.packs.dialog = Some(Dialog::List)),

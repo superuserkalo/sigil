@@ -21,7 +21,7 @@ use rune::{El, col, row, spacer, text};
 
 use crate::app::State;
 use crate::screens::settings::i18n::{fill, tr};
-use crate::ui::{ActionKind, BODY, H1, MONO, SMALL, Ui};
+use crate::ui::{ActionKind, H1, MONO, SMALL, Ui};
 
 /// Bumped after Sigil writes the trusted file, so the Review list reads it again at once.
 static TRUSTED_WRITES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -118,7 +118,7 @@ pub fn land_checked(game_root: &std::path::Path, slot: u16, written: &std::path:
 /// the same question Installed's switch asks.
 pub fn landed_off(st: &mut State, slot: u16, name: &str, findings: Vec<String>) {
     let detail = fill(
-        tr("It holds files the mod safety check asks about ({}). Review them to turn it on."),
+        tr("{} files to review"),
         &[&findings.len().to_string()],
     );
     crate::notify::push(
@@ -193,12 +193,6 @@ pub fn dialog(s: &State, u: &Ui, slot: u16, findings: &[String]) -> El {
         .gap(14.0)
         .modal(true, close)
         .child(text(fill(tr("{} ships code"), &[&name])).font(H1).color(u.ink).wrap())
-        .child(
-            text(tr("Each line names a file and why it is listed: a program, a script the game does not run, a script mod, a call that opens a web page or reaches the network, or a file Sigil could not check. Images are never listed, and layouts and styles only for one of these reasons. Turn it on only when you trust where it came from."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap(),
-        )
         .child(list)
         .child(
             row()

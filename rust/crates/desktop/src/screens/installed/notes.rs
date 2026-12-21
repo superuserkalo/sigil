@@ -730,7 +730,7 @@ fn tag_menu_rows(s: &State, u: &Ui) -> Vec<El> {
             if flip {
                 glyph = glyph.rotate(std::f32::consts::PI);
             }
-            let mut b = row()
+            let mut b = crate::motion::sinks(row())
                 .key(glyph_key)
                 .w(24.0)
                 .h(24.0)

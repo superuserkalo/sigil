@@ -27,10 +27,7 @@ const DE: &[(&str, &str)] = &[
     ("Replaced by the suspect above.", "Ersetzt durch den verdächtigen Mod oben."),
     ("Crash report", "Absturzbericht"),
     ("HUD layout", "HUD-Layout"),
-    (
-        "This layout lacks {} panels the current game build has. The mod is behind the game: update it or turn it off.",
-        "Diesem Layout fehlen {} Panels, die die aktuelle Spielversion hat. Der Mod ist hinter dem Spiel zurück: Aktualisiere ihn oder schalte ihn aus.",
-    ),
+    ("Missing {} panels. Update the mod or turn it off.", "Es fehlen {} Panels. Aktualisiere den Mod oder schalte ihn aus."),
     ("This layout has every panel the current game build has.", "Dieses Layout hat alle Panels der aktuellen Spielversion."),
     ("This is the mod's own layout. The game has none to compare with.", "Das ist ein eigenes Layout des Mods. Das Spiel hat keins zum Vergleichen."),
     ("This layout could not be compared with the game's.", "Dieses Layout ließ sich nicht mit dem des Spiels vergleichen."),
@@ -125,7 +122,7 @@ pub fn groups(u: &Ui, evidence: &Evidence, suspect: Option<&Suspect>, comment: O
         let (line, warn) = match hud.status {
             HudStatus::Compared if hud.is_outdated() => (
                 fill(
-                    tr("This layout lacks {} panels the current game build has. The mod is behind the game: update it or turn it off."),
+                    tr("Missing {} panels. Update the mod or turn it off."),
                     &[&hud.missing_panels.len().to_string()],
                 ),
                 true,

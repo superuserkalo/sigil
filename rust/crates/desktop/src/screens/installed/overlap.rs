@@ -97,7 +97,7 @@ pub fn badge(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> {
     }
     let label = summary(s, slot)?;
     let open = s.installed.menu == Some(Menu::Overlap(slot));
-    let base = el()
+    let base = crate::motion::sinks(el())
         .key(format!("installed-overlap-{slot:02}"))
         .focusable(true)
         .role("button")

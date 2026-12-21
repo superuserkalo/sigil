@@ -364,54 +364,54 @@ pub fn words(s: &State, finding: &Finding) -> (String, String) {
             } else {
                 fill(tr("{}: {} parts are missing"), &[&name, &chunks.len().to_string()])
             },
-            tr("The game loads it partly or not at all. Fix moves it to the trash; Reinstall gets a clean copy.").to_string(),
+            tr("The game loads it partly or not at all.").to_string(),
         ),
         Kind::Unreadable { error } => (
             fill(tr("{}: the file cannot be read"), &[&name]),
-            fill(tr("Often a download that stopped halfway ({}). Fix moves it to the trash."), &[error]),
+            fill(tr("Often a download that stopped halfway ({})."), &[error]),
         ),
         Kind::OrphanChunks { files } => (
             fill(tr("{} leftover parts in slot {}"), &[&files.len().to_string(), &label]),
-            tr("No mod uses them, so the game never opens them. Fix moves them to the trash.").to_string(),
+            tr("No mod uses them, so the game never opens them.").to_string(),
         ),
         Kind::Doubled { same: true } => (
             fill(tr("Slot {}: the same mod on and off"), &[&label]),
-            tr("A switched off copy sits beside the one that is on. Fix moves the off copy to the trash.").to_string(),
+            tr("A switched off copy sits beside the one that is on.").to_string(),
         ),
         Kind::Doubled { same: false } => (
             fill(tr("Slot {}: two mods share the slot"), &[&label]),
             if matches!(finding.fix, Fix::Adopt { .. }) {
-                tr("The game reads only the one that is on. Fix moves the other into a free slot, switched off.").to_string()
+                tr("The game reads only the one that is on.").to_string()
             } else {
-                tr("The switched off one shares parts with the other and cannot load. Fix moves it to the trash.").to_string()
+                tr("The switched off one shares parts with the other and cannot load.").to_string()
             },
         ),
         Kind::LibraryGone { name } => (
             fill(tr("{}: its files are gone"), &[name]),
-            tr("They were deleted outside Sigil. Fix removes the mod from your library.").to_string(),
+            tr("They were deleted outside Sigil.").to_string(),
         ),
         Kind::Misplaced { files, subfolder } => (
             fill(tr("{}: the game does not see it"), &[files.first().map(String::as_str).unwrap_or("")]),
             if finding.fix == Fix::None {
                 tr("Some of its parts are missing, so Sigil cannot move it.").to_string()
             } else if *subfolder {
-                tr("The game does not read subfolders. Fix moves it into a free slot, switched off. Leave it if another tool put it there.").to_string()
+                tr("The game does not read subfolders.").to_string()
             } else {
-                tr("The game ignores its name or folder. Fix moves it into a free slot, switched off.").to_string()
+                tr("The game ignores its name or folder.").to_string()
             },
         ),
         Kind::Unmounted { folder } => (
             fill(tr("{} is not loaded"), &[folder]),
-            tr("gameinfo.gi no longer mounts this folder, often after a game update. Fix mounts it again.").to_string(),
+            tr("gameinfo.gi no longer mounts this folder, often after a game update.").to_string(),
         ),
         Kind::StoppedReorder { files } => (
             tr("A reorder stopped halfway").to_string(),
-            fill(tr("{} files still have temporary names. Fix puts them back in their slots."), &[&files.len().to_string()]),
+            fill(tr("{} files still have temporary names."), &[&files.len().to_string()]),
         ),
         Kind::Duplicate { keep } => (
             fill(tr("{} is installed twice"), &[&name]),
             fill(
-                tr("Same files as {} in slot {}. Fix moves this copy to the trash; the other stays."),
+                tr("Same files as {} in slot {}."),
                 &[&slot_name(s, *keep), &deadlock_core::addons::slot_label(*keep)],
             ),
         ),
@@ -492,7 +492,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         Some(Err(error)) => body = body.child(crate::notify::feedback::error_box(u, "repair-error", error)),
         Some(Ok(review)) if review.is_clean() => {
             body = body.child(
-                text(tr("Nothing to fix: every slot is whole, nothing is installed twice, and the game sees every mod."))
+                text(tr("Nothing to fix"))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),
@@ -532,12 +532,6 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             .gap(14.0)
             .modal(true, close)
             .child(text(tr("Repair the mods folder")).font(H1).color(u.ink))
-            .child(
-                text(tr("What is broken or out of place in the addon folders. Tick what to fix: removed files go to Sigil's trash, and Undo puts everything back."))
-                    .font(BODY)
-                    .color(u.muted)
-                    .wrap(),
-            )
             .child(u.scroll_area(col().w_full().shrink().min_h(0.0).scroll(rune::ScrollSpec { stick_bottom: false }).child(body)))
             .child(
                 row()

@@ -340,7 +340,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             .modal(true, close)
             .child(text(title).font(H1).color(u.ink))
             .child(
-                text(tr("Map mods replace a map. They can keep you out of matchmaking or break a match. Turn them off for this launch?"))
+                text(tr("Map mods can block matchmaking. Turn them off for this launch?"))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),

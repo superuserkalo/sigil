@@ -150,7 +150,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             match (&r.addoninfo, &r.modinfo) {
                 (None, None) => {
                     body = body.child(
-                        text(tr("The file carries no imprint. Settings > Tools > Imprint installed mods writes one."))
+                        text(tr("No imprint"))
                             .font(SMALL)
                             .color(u.muted)
                             .wrap(),

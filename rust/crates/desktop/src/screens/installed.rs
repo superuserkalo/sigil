@@ -1865,7 +1865,7 @@ pub(super) fn warning_buttons(s: &State, u: &Ui, addon: &AddonRow, on_image: boo
         let worst = report.worst().unwrap_or(deadlock_core::mod_safety::Risk::Script);
         let slot = addon.slot;
         buttons.push(
-            mark_box(u, el().key(format!("installed-safety-{:02}", addon.slot)), on_image)
+            mark_box(u, crate::motion::sinks(el()).key(format!("installed-safety-{:02}", addon.slot)), on_image)
                 .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
                 .focusable(true)
                 .role("button")
@@ -1898,7 +1898,7 @@ pub(super) fn warning_buttons(s: &State, u: &Ui, addon: &AddonRow, on_image: boo
         })
     {
         buttons.push(
-            mark_box(u, el().key(format!("installed-health-{:02}", addon.slot)), on_image)
+            mark_box(u, crate::motion::sinks(el()).key(format!("installed-health-{:02}", addon.slot)), on_image)
                 .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
                 .press(u.press_fill())
                 .focusable(true)
@@ -5588,7 +5588,7 @@ pub fn reinstall(st: &mut State, slot: u16) {
         crate::notify::push(
             st,
             crate::notify::Notice::warning(tr("This mod cannot be reinstalled"))
-                .detail(tr("Sigil reinstalls mods it knows the GameBanana page of. Link it with Check this mod first.")),
+                .detail(tr("Link it with Check this mod first.")),
         );
         return;
     };
@@ -5828,7 +5828,7 @@ fn poll_changes(st: &mut State) -> bool {
             Err(_) if st.installed.updates.cancel.load(std::sync::atomic::Ordering::Relaxed) => {
                 crate::notify::push(
                     st,
-                    crate::notify::Notice::info(tr("Update cancelled")).detail(tr("Nothing was changed. The mod keeps its current version.")),
+                    crate::notify::Notice::info(tr("Update cancelled")),
                 );
             }
             Err(error) => {

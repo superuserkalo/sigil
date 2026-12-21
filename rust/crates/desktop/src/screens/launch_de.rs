@@ -7,15 +7,13 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 pub const DE: &[(&str, &str)] = &[
+    ("The last launch failed.", "Der letzte Start ist fehlgeschlagen."),
     (
         "The launch stopped: Sigil could not start a background task.",
         "Der Start wurde abgebrochen: Sigil konnte keine Hintergrundaufgabe starten.",
     ),
     ("Deadlock did not close", "Deadlock wurde nicht geschlossen"),
-    (
-        "Deadlock is still running (process {}). Close it from Steam or the Task Manager.",
-        "Deadlock läuft noch (Prozess {}). Schließe es über Steam oder den Task-Manager.",
-    ),
+    ("Deadlock is still running ({}).", "Deadlock läuft noch ({})."),
     ("Deadlock was closed.", "Deadlock wurde geschlossen."),
     ("Stopping Deadlock failed: {}", "Deadlock ließ sich nicht beenden: {}"),
     ("The launch could not be cancelled", "Der Start ließ sich nicht abbrechen"),
@@ -28,10 +26,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Your mods are back", "Deine Mods sind zurück"),
     ("Your mods are still set aside", "Deine Mods liegen noch beiseite"),
     ("Your mods come back when the game closes.", "Deine Mods kommen zurück, sobald das Spiel geschlossen ist."),
-    (
-        "Your mods are still set aside from a vanilla launch. The game starts without them.",
-        "Deine Mods liegen seit einem Vanilla-Start noch beiseite. Das Spiel startet ohne sie.",
-    ),
+    ("Mods are still set aside from a vanilla launch.", "Die Mods liegen noch von einem Vanilla-Start beiseite."),
 ];
 
 

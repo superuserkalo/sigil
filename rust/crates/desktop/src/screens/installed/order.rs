@@ -360,7 +360,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
             })
             .child(text(tr("Load order")).font(H1).color(u.ink))
             .child(
-                text(tr("Mods higher in this list load first. When two mods change the same file, the higher one wins."))
+                text(tr("Higher loads first and wins."))
                     .font(BODY)
                     .color(u.muted)
                     .wrap(),

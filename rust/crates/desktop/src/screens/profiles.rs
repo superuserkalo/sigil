@@ -3009,7 +3009,7 @@ pub fn switcher(s: &State, u: &Ui, place: SwitcherPlace) -> El {
         .unwrap_or_else(|| tr("No profile").to_string());
     let has_profiles = !s.profiles.rows.is_empty();
     let name_color = if active.is_some() { u.prose } else { u.muted };
-    let chip = row()
+    let chip = crate::motion::sinks(row())
         .key("profile-switch")
         .hover(u.hover)
         .press(u.press_fill())

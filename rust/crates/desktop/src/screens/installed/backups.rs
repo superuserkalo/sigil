@@ -82,7 +82,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     let mut rows = col().key("backups-rows").w_full().gap(8.0);
     if d.list.is_empty() {
         rows = rows.child(
-            text(tr("No backups of this mod. Sigil keeps one when an install or update replaces its files."))
+            text(tr("No backups"))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),
@@ -174,12 +174,6 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         .gap(14.0)
         .modal(true, close)
         .child(text(fill(tr("Backups of {}"), &[&d.name])).font(H1).color(u.ink).wrap())
-        .child(
-            text(tr("What an install or update replaced in this slot, newest first. Putting one back moves the current files to the trash."))
-                .font(BODY)
-                .color(u.muted)
-                .wrap(),
-        )
         .child(u.scroll_area(col().w_full().max_h(380.0).scroll(rune::ScrollSpec { stick_bottom: false }).child(rows)));
     if let Some(error) = &d.error {
         body = body.child(crate::notify::feedback::error_box(u, "backups-error", error));

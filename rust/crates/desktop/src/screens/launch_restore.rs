@@ -175,7 +175,7 @@ pub fn running(st: &State) -> bool {
 /// The strip over Installed while the last restore failed. None otherwise.
 pub fn banner(s: &State, u: &Ui) -> Option<El> {
     let why = s.launch.restore.failed.as_ref()?;
-    let line = tr("Your mods are still set aside from a vanilla launch. The game starts without them.");
+    let line = tr("Mods are still set aside from a vanilla launch.");
     Some(
         row()
             .key("restore-banner")

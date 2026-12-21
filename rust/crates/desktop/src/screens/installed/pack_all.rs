@@ -143,7 +143,7 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
         .w_full()
         .gap(12.0)
         .child(
-            text(tr("Every enabled mod goes into a few shared VPKs, neighbouring slots together, so the load order stays the same. The mods stay on disk switched off, and Unmerge in the merge list takes a pack apart."))
+            text(tr("Packs enabled mods into shared VPKs. Unmerge undoes it."))
                 .font(BODY)
                 .color(u.muted)
                 .wrap(),

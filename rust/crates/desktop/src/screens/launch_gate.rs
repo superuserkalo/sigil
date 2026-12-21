@@ -83,15 +83,15 @@ pub fn dialog(s: &State, u: &Ui) -> Option<El> {
     let (title, body) = match pending.blocker {
         LaunchBlocker::WillCrash => (
             tr("Deadlock will not start like this"),
-            tr("gameinfo.gi mounts your mods but is missing the Mod and Write lines the game now needs, so Deadlock would close at start. Sigil can add them (the old file is kept as a backup)."),
+            tr("gameinfo.gi is missing two lines. Fix it?"),
         ),
         LaunchBlocker::ModsWontLoad => (
             tr("Your mods will not load"),
-            tr("gameinfo.gi lost the addons line, usually after a game update or a file check in Steam. Sigil can put it back (the old file is kept as a backup)."),
+            tr("gameinfo.gi lost the addons line. Fix it?"),
         ),
         LaunchBlocker::GameinfoMissing => (
             tr("gameinfo.gi is missing"),
-            tr("Deadlock needs this file to start. Let Steam restore it with Verify integrity of game files, then launch again."),
+            tr("Missing game file. Verify the game files in Steam."),
         ),
     };
     let mut buttons = row().w_full().gap(8.0).child(spacer()).child(

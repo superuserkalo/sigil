@@ -386,11 +386,11 @@ pub fn status_chip(s: &State, u: &Ui) -> Option<El> {
     };
     let failed = w.queue.changes.iter().any(|c| c.error.is_some());
     Some(
-        u.state_chip(
+        crate::motion::sinks(u.state_chip(
             &icons::HISTORY,
             &label,
             if failed { crate::ui::Tone::Warn } else { crate::ui::Tone::Accent },
-        )
+        ))
         .key("installed-waiting")
         .hover(u.hover)
         .press(u.press_fill())
@@ -418,7 +418,7 @@ pub fn mark(s: &State, u: &Ui, slot: u16, on_image: bool) -> Option<El> {
         None => format!("{}. {}", waits_line(change.kind), tr("Click to cancel.")),
     };
     Some(
-        super::mark_box(u, el().key(format!("installed-waiting-{slot:02}")), on_image)
+        super::mark_box(u, crate::motion::sinks(el()).key(format!("installed-waiting-{slot:02}")), on_image)
             .hover(if on_image { Color::BLACK.alpha(0.78) } else { u.hover })
             .press(u.press_fill())
             .focusable(true)
@@ -462,16 +462,16 @@ fn ask_dialog(s: &State, u: &Ui, ask: &Ask) -> El {
     };
     let body = match (ask.kind, ask.after_error) {
         (PendingKind::Delete, false) => {
-            tr("Deadlock is running and has the files open. Sigil moves them to its trash as soon as the game closes.")
+            tr("Deletes when Deadlock closes.")
         }
         (PendingKind::Delete, true) => {
-            tr("Deadlock or another program has the files open. Sigil moves them to its trash as soon as the game closes.")
+            tr("Deletes when Deadlock closes.")
         }
         (PendingKind::TurnOff, false) => {
-            tr("Deadlock is running and has the file open. Sigil turns it off as soon as the game closes.")
+            tr("Turns off when Deadlock closes.")
         }
         (PendingKind::TurnOff, true) => {
-            tr("Deadlock or another program has the file open. Sigil turns it off as soon as the game closes.")
+            tr("Turns off when Deadlock closes.")
         }
     };
     let confirm = match ask.kind {
@@ -608,7 +608,7 @@ fn review_dialog(s: &State, u: &Ui) -> El {
         .modal(true, close)
         .child(text(tr("Waiting for Deadlock to close")).font(H1).color(u.ink).wrap())
         .child(
-            text(tr("These run in this order when the game closes. A mod that changed since you chose it is left alone."))
+            text(tr("Runs when the game closes"))
                 .font(BODY)
                 .color(u.prose)
                 .wrap()
@@ -702,22 +702,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Delete {} mods?", "{} Mods löschen?"),
     ("Turn off {}?", "{} ausschalten?"),
     ("Turn off {} mods?", "{} Mods ausschalten?"),
-    (
-        "Deadlock is running and has the files open. Sigil moves them to its trash as soon as the game closes.",
-        "Deadlock läuft und hat die Dateien geöffnet. Sigil verschiebt sie in seinen Papierkorb, sobald das Spiel geschlossen ist.",
-    ),
-    (
-        "Deadlock or another program has the files open. Sigil moves them to its trash as soon as the game closes.",
-        "Deadlock oder ein anderes Programm hat die Dateien geöffnet. Sigil verschiebt sie in seinen Papierkorb, sobald das Spiel geschlossen ist.",
-    ),
-    (
-        "Deadlock is running and has the file open. Sigil turns it off as soon as the game closes.",
-        "Deadlock läuft und hat die Datei geöffnet. Sigil schaltet den Mod aus, sobald das Spiel geschlossen ist.",
-    ),
-    (
-        "Deadlock or another program has the file open. Sigil turns it off as soon as the game closes.",
-        "Deadlock oder ein anderes Programm hat die Datei geöffnet. Sigil schaltet den Mod aus, sobald das Spiel geschlossen ist.",
-    ),
+    ("Turns off when Deadlock closes.", "Wird ausgeschaltet, sobald Deadlock geschlossen ist."),
     ("Delete when Deadlock closes", "Löschen, wenn Deadlock geschlossen ist"),
     ("Turn off when Deadlock closes", "Ausschalten, wenn Deadlock geschlossen ist"),
     ("and {} more", "und {} weitere"),
@@ -726,10 +711,7 @@ pub const DE: &[(&str, &str)] = &[
     ("Close Deadlock first.", "Schließe zuerst Deadlock."),
     ("Run the waiting changes now.", "Die wartenden Änderungen jetzt ausführen."),
     ("Waiting for Deadlock to close", "Warten auf das Schließen von Deadlock"),
-    (
-        "These run in this order when the game closes. A mod that changed since you chose it is left alone.",
-        "Sie laufen in dieser Reihenfolge, sobald das Spiel geschlossen ist. Ein Mod, der sich seitdem geändert hat, bleibt unberührt.",
-    ),
+    ("Runs when the game closes", "Läuft, sobald das Spiel geschlossen ist"),
     ("Cancel all", "Alle abbrechen"),
     ("Set the game folder in Settings first.", "Lege zuerst den Spielordner in den Einstellungen fest."),
     ("Close Deadlock first", "Schließe zuerst Deadlock"),

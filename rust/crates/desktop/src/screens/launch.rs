@@ -625,7 +625,7 @@ fn crash_modal(u: &Ui, s: &State, before_launch: bool, page: bool) -> Option<El>
             tr("Probably {}, which is already turned off."),
             &[name],
         ),
-        (None, _) => tr("The last launch ended with an error. You can inspect the details or try launching vanilla.").to_string(),
+        (None, _) => tr("The last launch failed.").to_string(),
     };
 
     let abort_line = crash
