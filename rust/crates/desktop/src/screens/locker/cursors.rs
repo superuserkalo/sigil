@@ -13,7 +13,7 @@
 use std::path::{Path, PathBuf};
 
 use deadlock_core::cursors::{self, CursorPacksState};
-use rune::{El, FileDialogOptions, SurfaceFit, Tx, col, el, icon, row, spacer, text};
+use rune::{El, FileDialogOptions, SurfaceFit, Tx, col, el, icon, row, text};
 
 use crate::app::State;
 use crate::icons;
