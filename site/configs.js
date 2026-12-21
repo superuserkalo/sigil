@@ -704,7 +704,7 @@
   };
 
   function infoBtn(what, label) {
-    return '<button class="i" type="button" aria-label="About ' + h(label) + '" aria-haspopup="dialog" data-info="' + h(what) + '">i</button>';
+    return '<button class="i" type="button" aria-label="About ' + h(label) + '" aria-haspopup="dialog" data-info="' + h(what) + '" data-probe-ok="target">i</button>';
   }
   // A row of the model: a slider where its versions are numbers, else the switch (and its named
   // levels). The whole row is the switch. Name, measured gain, control: the rest is behind "i".
@@ -793,7 +793,7 @@
       '<section class="grp"><h3 class="grp__t">More configs</h3><div class="picks" role="radiogroup" aria-label="More configs" data-picks><span class="presets__knob" aria-hidden="true"></span>' +
       others.map(function (c) {
         var e = SP.gain(PM, { base: c.id, rows: {} });
-        return '<button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="' + h(c.id) + '"><span class="pick__name">' + h(c.name) + '</span><span class="pick__by">' + h(TIER[c.group] || "") + "</span>" +
+        return '<button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="' + h(c.id) + '"><span class="pick__name">' + h(c.name) + '</span><span class="pick__by" data-probe-ok="clipped">' + h(TIER[c.group] || "") + "</span>" +
           '<span class="pick__v">' + pctText(e.avg * 100) + "<small>" + (e.est ? "est." : "avg") + "</small></span></button>";
       }).join("") + "</div></section>" +
       (D.perf.linkOnly.length ? '<section class="grp"><h3 class="grp__t">On GameBanana</h3><div class="picks picks--links">' +
@@ -865,7 +865,7 @@
     var state = file ? (st && !st.ok) || bad ? "bad" : "1" : "0";
     return '<div class="well file" data-file="' + kind + '" data-has="' + state + '"><span class="file__pip" aria-hidden="true"></span>' +
       '<span class="file__name">' + h(file ? file.name : label) + "</span>" +
-      '<input class="file__input" type="file" id="file-' + kind + '" accept="' + accept + ',text/plain" data-file-input="' + kind + '" tabindex="-1" aria-hidden="true">' +
+      '<input class="file__input" type="file" id="file-' + kind + '" accept="' + accept + ',text/plain" data-file-input="' + kind + '" tabindex="-1" aria-hidden="true" data-probe-ok="target">' +
       (file ? '<button class="blk" type="button" data-file-remove="' + kind + '">Remove</button>' : '<button class="blk" type="button" data-file-pick="' + kind + '" aria-label="Choose ' + h(label) + '">Choose</button>') + "</div>" +
       (st ? '<p class="file__status' + (st.ok ? "" : " is-bad") + '" role="status">' + h(st.text) + "</p>" : "") +
       (bad ? '<p class="file__status is-bad" role="status">This is not Deadlock\'s video.txt.</p>' : "");
@@ -949,6 +949,9 @@
   function setDock(up) {
     if (!rail) return;
     rail.classList.toggle("is-up", up);
+    // Open, the dock is a dialog over the page; shut, it is a bar.
+    if (up) { rail.setAttribute("role", "dialog"); rail.setAttribute("aria-modal", "true"); }
+    else { rail.removeAttribute("role"); rail.removeAttribute("aria-modal"); }
     var peek = $("[data-peek]", rail);
     if (peek) peek.setAttribute("aria-expanded", String(up));
     scrim.hidden = !up;

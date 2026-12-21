@@ -1,5 +1,5 @@
-// Walks every state of /deadlock-config (each step, open groups, a build from a shared link, the
-// sheet, Server mode) at several widths in headless Chrome and runs two probes in each:
+// Walks every state of /deadlock-config (each step, a popover, a build from a shared link, the
+// dock, links from before the seven steps) at several widths in headless Chrome and runs two probes in each:
 // layout-probe.js, the site's own (overflow, overlap, clipped text, small touch targets, headings),
 // and configs-layout.probe.js, which scrolls the page for things drawn over other things.
 // layout-run.mjs loads a page as it opens; this one presses its way into the states behind that.
@@ -195,40 +195,33 @@ const LINK = Buffer.from(JSON.stringify({
 // The camera unlocked at 120 and the HUD hidden: the field of view picture and the notes on rows.
 const WIDE = Buffer.from(JSON.stringify({ s: { citadel_camera_overrides_enabled: "true", citadel_camera_override_fov: "120", citadel_camera_hero_fov: "80", citadel_hud_visible: "false" } }))
   .toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const GB = Buffer.from(JSON.stringify({ p: { i: "gb-dyson" } })).toString("base64").replace(/=+$/, "");
 const click = (sel) => "document.querySelector('" + sel + "').click()";
-// A pack with community rows on top of another base, CompLock rows changed and a version picked.
-const PACK = Buffer.from(JSON.stringify({ k: { b: "sqooky", r: { shadows: "on", drawdist: "4500", models: "lowest", fov: "110", "cl-cloth": "1", "cl-particles": "reduced" } } }))
+const wait = (ms) => "; await new Promise((r) => setTimeout(r, " + ms + ")); ";
+// A pack with community rows on top of another base, CompLock rows changed, exact slider values.
+const PACK = Buffer.from(JSON.stringify({ k: { b: "sqooky", r: { shadows: "on", drawdist: "=5200", models: "lowest", fov: "=110", "cl-cloth": "1", "cl-particles": "reduced" } } }))
   .toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// A popover opened by a press, as a person opens it (detail 1: not from the keyboard).
+const info = (sel) => "var b = document.querySelector('" + sel + "'); b.scrollIntoView({ block: 'center' })" + wait(150) + "b.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))";
 const STATES = [
-  ["pack", "", ""],
-  ["pack-changed", "#pack~" + PACK, ""],
-  ["pack-details", "#pack", click("#pk-d-base") + "; await new Promise((r) => setTimeout(r, 100)); " + click("#pk-d-cl-soundcap") + "; await new Promise((r) => setTimeout(r, 100)); " + click("#pk-how")],
-  ["pack-sheet", "#pack", "var b = document.querySelector('[data-sheet-open]'); if (b && b.offsetParent) b.click()"],
-  ["config", "#performance", ""],
-  ["config-more", "#performance", click("[data-more] summary")],
-  ["config-gamebanana", "#performance~" + GB, ""],
-  ["tune", "#tune", ""],
-  ["tune-group-and-row", "#tune", click("#area-shadows") + "; await new Promise((r) => setTimeout(r, 150)); " + click("[data-row]")],
-  ["tune-search", "#tune", "var i = document.querySelector('[data-filter]'); i.value = 'fov'; i.dispatchEvent(new Event('input', { bubbles: true }))"],
-  ["tune-compare", "#tune", "var s = document.querySelector('#tune-cmp'); s.selectedIndex = 2; s.dispatchEvent(new Event('change', { bubbles: true }))"],
-  ["tune-gamebanana", "#tune~" + GB, ""],
+  ["config", "", ""],
+  ["config-other", "#config", click("[data-picks] [data-v=optilock-potato]")],
+  ["config-info", "#config", info("[data-presets] .i")],
+  ["performance", "#performance", ""],
+  ["performance-changed", "#performance~" + PACK, ""],
+  ["performance-row-info", "#performance", info("[data-row=drawdist] .i")],
   ["crosshair", "#crosshair", ""],
-  ["crosshair-community", "#crosshair", click("[data-xh-disc=community] summary") + "; " + click("[data-xh-disc=console] summary")],
   ["binds", "#binds", ""],
-  ["binds-added", "#binds", click("#bind-add") + "; " + click("#bind-add")],
+  ["binds-added", "#binds~" + LINK, ""],
   ["settings", "#settings", ""],
-  ["settings-all-open", "#settings", click("#grp-launch") + "; " + click("#grp-Audio") + "; await new Promise((r) => setTimeout(r, 150)); " + click("#set-citadel_camera_overrides_enabled")],
-  ["settings-fov-unlocked", "#settings~" + WIDE, ""],
+  ["settings-unlocked", "#settings~" + WIDE, ""],
   ["hud", "#hud", ""],
   ["hud-hidden", "#hud~" + WIDE, ""],
-  ["hud-all-open", "#hud", "document.querySelectorAll('#p-hud details:not([open]) > summary').forEach((s) => s.click())"],
   ["files", "#files", ""],
-  ["files-from-link", "#files~" + LINK, "document.querySelectorAll('#p-files details > summary').forEach((s) => s.click())"],
-  ["link-review", "#tune~" + LINK, click("#notice-review")],
-  ["sheet", "#crosshair", "var b = document.querySelector('[data-sheet-open]'); if (b && b.offsetParent) b.click()"],
-  ["server", "#server", ""],
-  ["server-docker-rcon", "#server", click("[data-srv=how][value=docker]") + "; await new Promise((r) => setTimeout(r, 150)); " + click("#srv-rcon")]
+  ["files-from-link", "#files~" + LINK, click("[data-notice-review]")],
+  ["files-gi-info", "#files", info("[data-mount=files] .rowx--file")],
+  ["dock", "#performance", "var b = document.querySelector('[data-peek]'); if (b && b.offsetParent) b.click()"],
+  ["old-advanced-link", "#tune~" + LINK, ""],
+  ["old-pack-link", "#pack~" + PACK, ""]
 ];
 
 async function probeAll(base, widths, shots) {

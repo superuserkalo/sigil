@@ -118,7 +118,7 @@
     return '<label class="srv__f" for="' + id + '"><span class="srv__l">' + h(label) + "</span>" + input + "</label>";
   }
   function out(name, what, text, acts) {
-    return '<div class="srv__out"><div class="srv__out-head"><code>' + h(name) + "</code><span>" + what + "</span>" + acts + "</div><pre tabindex=\"0\">" + h(text) + "</pre></div>";
+    return '<div class="srv__out"><div class="srv__out-head">' + (/\./.test(name) ? "<code>" + h(name) + "</code>" : "<b>" + h(name) + "</b>") + "<span>" + what + "</span>" + acts + "</div><pre tabindex=\"0\">" + h(text) + "</pre></div>";
   }
 
   // Inputs keep their focus and caret: only the parts under them are drawn again.

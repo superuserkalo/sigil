@@ -123,7 +123,7 @@
       var cs = getComputedStyle(el);
       var r = el.getBoundingClientRect();
       // A bar, not the backdrop of an open sheet or dialog (that one is meant to cover the page).
-      return cs.position === "fixed" && shown(el, cs) && r.width > innerWidth * 0.6 && r.height < innerHeight * 0.5;
+      return cs.position === "fixed" && shown(el, cs) && r.width > innerWidth * 0.6 && r.height < innerHeight * 0.5 && !el.closest("[aria-modal=true]");
     });
     if (!bars.length) return;
     var controls = root.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]");

@@ -283,7 +283,7 @@ def build_page(page, pages, b):
     faq = _faq(body_md)
 
     steps = "".join(
-        f'<a class="sg__b steps__b" href="#{sid}" role="tab" aria-selected="{"true" if i == 0 else "false"}" '
+        f'<a class="sg__b steps__b" href="#p-{sid}" role="tab" aria-selected="{"true" if i == 0 else "false"}" '
         f'aria-controls="p-{sid}" data-v="{sid}"><span class="steps__n">{i + 1}</span>'
         f'<span class="steps__l">{esc(name)}</span><span class="steps__c" data-step-count="{sid}"></span></a>'
         for i, (sid, name, _) in enumerate(STEPS)
@@ -312,7 +312,7 @@ def build_page(page, pages, b):
   <div class="wrap">
     {_crumbs(esc, page["nav"])}
     <h1 id="page-title" class="display">{esc(page["h1"])}</h1>
-    <div class="steps-bar"><nav class="sg steps" role="tablist" aria-label="Steps" data-steps><span class="sg__knob" aria-hidden="true"></span>{steps}</nav></div>
+    <div class="steps-bar" data-sticky-bar><nav class="sg steps" role="tablist" aria-label="Steps" data-steps><span class="sg__knob" aria-hidden="true"></span>{steps}</nav></div>
     <div class="cb-grid">
       <div class="cb-main">
         <div data-mount="notice"></div>
@@ -332,7 +332,7 @@ def build_page(page, pages, b):
   </div>
 </main>
 <div class="scrim" data-scrim hidden></div>
-<div class="pop" role="dialog" aria-label="Details" tabindex="-1" data-pop></div>
+<div class="pop" role="dialog" aria-label="Details" tabindex="-1" data-pop data-sticky-bar></div>
 """)
     out.append(b["footer"](pages))
     (ROOT / f"{slug}.html").write_text("".join(out))

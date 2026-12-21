@@ -19,10 +19,6 @@ A tool that runs Deadlock's own dedicated server outside Valve's matchmaking, so
 
 It sets up a Deadworks server on your Windows PC, starts and stops it, and shows its console.
 
-### Is the remote console on?
-
-Only when you turn it on. Then it gets a 24 character random password from your browser's own generator.
-
 ## Download Sigil
 
 - [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
