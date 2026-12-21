@@ -243,4 +243,63 @@ check("the showcase manifest takes media for a pack row and for one of its versi
   assert.strictEqual(m.dropped.length, 1);
 });
 
+// ------------------------------------------------------------------ sliders: exact values
+
+check("a slider writes the value itself, not the nearest version", () => {
+  const res = compose({ drawdist: "=5200", fov: "=105", aspect: "=2.07" });
+  const l = lines(res);
+  assert.strictEqual(l.r_farz, "5200");
+  assert.strictEqual(l.citadel_camera_hero_fov, "105");
+  assert.strictEqual(l.r_aspectratio, "2.07");
+  // The other lines of the draw distance row come from the version nearest 5200 (4500, kaizu's).
+  const kaizu = values(byId.kaizu);
+  assert.strictEqual(l.r_mapextents, kaizu.r_mapextents);
+  // Over Valve's listed 90: kept as written.
+  assert.strictEqual(compose({ fov: "=120" }).config.convars.filter((kv) => kv[0] === "citadel_camera_hero_fov")[0][1], "120");
+});
+
+check("an exact value the base already writes changes nothing", () => {
+  assert.deepStrictEqual(plain(compose({ drawdist: "=7000", aspect: "=2.15" }).config.convars), plain(compose({}).config.convars));
+  assert.deepStrictEqual(plain(compose({ aspect: "=2.3" }, "piggy").config.convars), plain(compose({}, "piggy").config.convars));
+});
+
+check("exact values round-trip through the link and refuse what the slider cannot reach", () => {
+  const p = { base: "complock", rows: { drawdist: "=5200", fov: "=99" } };
+  const o = P.encode(m, p);
+  assert.deepStrictEqual(plain(o), { r: { drawdist: "=5200", fov: "=99" } });
+  const back = P.decode(m, JSON.parse(JSON.stringify(o)));
+  assert.deepStrictEqual(plain(back.pack.rows), plain(p.rows));
+  const bad = P.decode(m, { r: { drawdist: "=5250", fov: "=200", aspect: "=1e3", models: "=1", shadows: "=1" } });
+  assert.deepStrictEqual(plain(bad.pack.rows), {});
+  assert.strictEqual(bad.dropped.length, 5);
+  assert.strictEqual(P.exactState(row("aspect"), 2.0700000001), "=2.07");
+  assert.strictEqual(P.exactState(row("drawdist"), 5249), "=5200");
+});
+
+// ------------------------------------------------------------------ the gain for any pack
+
+check("CompLock's own pack is measured; any other pack is estimated", () => {
+  const own = P.gain(m, { base: "complock", rows: {} });
+  const exactGain = P.estimate(m, { base: "complock", rows: {} });
+  assert.strictEqual(own.est, false);
+  assert.ok(Math.abs(own.avg - exactGain.avg) < 1e-12);
+  const other = P.gain(m, { base: "sqooky", rows: {} });
+  assert.strictEqual(other.est, true);
+  assert.ok(other.shared > 0 && other.shared <= other.total);
+  assert.ok(other.avg > 0 && other.avg < P.maxGain(m) + 1e-9);
+  // A community row on CompLock's file makes it an estimate.
+  assert.strictEqual(P.gain(m, { base: "complock", rows: { shadows: "on" } }).est, true);
+});
+
+check("the estimate counts measured CompLock rows and nothing CompLock did not measure", () => {
+  const base = P.gain(m, { base: "piggy", rows: {} });
+  const cloth = P.gain(m, { base: "piggy", rows: { "cl-cloth": "1" } });
+  assert.ok(cloth.avg > base.avg, "cloth simulation off is measured and counts");
+  const shadows = P.gain(m, { base: "piggy", rows: { shadows: "on" } });
+  // Shadows off adds only through the CompLock settings it shares, never by a number of its own.
+  assert.ok(shadows.avg >= base.avg);
+  const fov = P.gain(m, { base: "piggy", rows: { fov: "=110" } });
+  assert.ok(Math.abs(fov.avg - base.avg) < 0.02);
+});
+
 console.log(passed + " passed");

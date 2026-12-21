@@ -170,8 +170,45 @@
     return valid(m, base, row, v) ? v : d;
   }
 
+  // A slider row's exact value: "=N" with N inside the row's range, on its step. Returns N or null.
+  function exact(row, v) {
+    var r = row && row.range;
+    if (!r || typeof v !== "string" || v.charAt(0) !== "=" || !/^=\d+(\.\d+)?$/.test(v)) return null;
+    var n = Number(v.slice(1));
+    if (!isFinite(n) || n < r.min - 1e-9 || n > r.max + 1e-9) return null;
+    var k = (n - r.min) / r.step;
+    return Math.abs(k - Math.round(k)) < 1e-6 ? n : null;
+  }
+  // The state for a value a slider writes: "=N", N rounded to the row's step.
+  function exactState(row, n) {
+    var r = row.range;
+    var v = r.min + Math.round((n - r.min) / r.step) * r.step;
+    var dec = (String(r.step).split(".")[1] || "").length;
+    return "=" + Number(v.toFixed(dec));
+  }
+  // What a slider row writes at N: the lines of the variant (or the base's own lines) whose value
+  // for the range's key is nearest N, with that key set to N.
+  function exactLines(m, base, row, n) {
+    var key = row.range.key;
+    var cands = row.variants.map(function (x) { return x.lines; });
+    var own = baseLines(m, base, row);
+    if (own.length) cands.unshift(own);
+    var best = null, gap = Infinity;
+    cands.forEach(function (lines) {
+      var kv = lines.filter(function (x) { return x[0] === key; })[0];
+      var d = kv ? Math.abs(Number(kv[1]) - n) : Infinity;
+      if (d < gap) { gap = d; best = lines; }
+    });
+    var text = String(n);
+    if (!best) return [[key, text]];
+    var out = best.map(function (kv) { return kv[0] === key ? [key, text] : [kv[0], kv[1]]; });
+    if (!out.some(function (kv) { return kv[0] === key; })) out.push([key, text]);
+    return out;
+  }
+
   function valid(m, base, row, v) {
     if (v === "0") return true;
+    if (exact(row, v) !== null) return true;
     if (row.kind === "complock") return row.choice.length ? row.choice.some(function (c) { return c.id === v; }) : v === "1";
     if (row.kind === "tweak") {
       if (v === "base") return baseLines(m, base, row).length > 0;
@@ -189,6 +226,8 @@
     }
     if (row.kind !== "tweak" || state === "base") return null;
     if (state === "0") return [];
+    var n = exact(row, state);
+    if (n !== null) return exactLines(m, base, row, n);
     var v = row.variants.filter(function (x) { return x.id === state; })[0];
     return v ? v.lines : null;
   }
@@ -243,6 +282,15 @@
       });
       if (u.row.kind === "tweak" && u.lines.length) {
         var v = u.row.variants.filter(function (x) { return x.id === u.state; })[0];
+        if (!v && exact(u.row, u.state) !== null) {
+          // An exact value: the lines came from the variant nearest it, or from the base.
+          var key = u.row.range.key;
+          v = u.row.variants.filter(function (x) {
+            return x.lines.length === u.lines.length && x.lines.every(function (kv) {
+              return kv[0] === key || u.lines.some(function (l) { return l[0] === kv[0] && sameValue(l[1], kv[1]); });
+            });
+          })[0];
+        }
         if (v) addSource(v.source);
       }
       if (u.row.kind === "complock" && m.complock) addSource(sourceOf(m.complock.config));
@@ -364,6 +412,65 @@
     };
   }
 
+  // The gain for any pack. A pack CompLock measured (its gameinfo.gi, HUD++ and only measured
+  // rows) gets CompLock's own figure (estimate above, est: false). Any other pack is estimated from
+  // the same measurements (est: true): the share of CompLock's gameinfo.gi settings the pack also
+  // writes scales the gameinfo.gi gain, and every measured CompLock row that is on (or whose lines
+  // the config already writes) multiplies in as on CompLock's builder. Settings CompLock never
+  // measured add nothing. Returns { avg, low, est, shared, total } or { none } without CompLock.
+  function gain(m, pack) {
+    var cl = m.complock;
+    if (!cl || !cl.bench || !cl.config) return { none: "nodata" };
+    var keys = valuesOf(cl.config).map(function (kv) { return kv[0]; });
+    var exactGain = estimate(m, pack);
+    if (!exactGain.none && !exactGain.left.length) return { avg: exactGain.avg, low: exactGain.low, est: false, shared: keys.length, total: keys.length };
+    var res = compose(m, pack), have = {};
+    valuesOf(res.config).forEach(function (kv) { have[kv[0]] = kv[1]; });
+    var shared = keys.filter(function (k) { return has(have, k); }).length;
+    var share = keys.length ? shared / keys.length : 0;
+    var gi = cl.bench.gameinfo;
+    var base = { avg: 1 + pct(gi.avg) * share, low: 1 + pct(gi.low) * share }, more = { avg: 1, low: 1 }, count = 0;
+    var num = function (b, k) { var e = b["est" + k.charAt(0).toUpperCase() + k.slice(1)]; return 1 + pct(e != null ? e : b[k]); };
+    var zero = { avg: "+0%", low: "+0%" };
+    res.rows.forEach(function (u) {
+      var r = u.row;
+      if (r.kind !== "complock") return;
+      var on = u.state !== "0" || (r.lines.length > 0 && r.lines.every(function (kv) { return has(have, kv[0]) && sameValue(have[kv[0]], kv[1]); }));
+      if (!on || !r.bench) return;
+      var c = r.choice.filter(function (x) { return x.id === u.state; })[0];
+      if (r.cid === "hud") {
+        base.avg *= num(r.bench, "avg");
+        base.low *= num(r.bench, "low");
+        var d = r.choice.filter(function (x) { return x.isDefault; })[0];
+        var pick = c || d;
+        var fa = num((pick && pick.bench) || zero, "avg") / num((d && d.bench) || zero, "avg");
+        var fl = num((pick && pick.bench) || zero, "low") / num((d && d.bench) || zero, "low");
+        more.avg *= fa;
+        more.low *= fl;
+        if (fa !== 1 || fl !== 1) count++;
+        return;
+      }
+      var b = c && c.bench ? c.bench : r.bench, a = num(b, "avg"), lo = num(b, "low");
+      more.avg *= a;
+      more.low *= lo;
+      if (a !== 1 || lo !== 1) count++;
+    });
+    var s = cl.bench.scale;
+    var t = s && s.n > 1 ? Math.min(1, Math.max(0, count - 1) / (s.n - 1)) : 0;
+    var pow = function (k) { return s ? 1 + (s[k] - 1) * t : 1; };
+    return { avg: base.avg * Math.pow(more.avg, pow("avg")) - 1, low: base.low * Math.pow(more.low, pow("low")) - 1, est: true, shared: shared, total: keys.length };
+  }
+
+  // The most a pack on CompLock's gameinfo.gi can reach (every CompLock row on, its last choice):
+  // the full width of the page's meter.
+  function maxGain(m) {
+    if (!m.complock) return 0;
+    var all = {};
+    m.rows.forEach(function (r) { if (r.kind === "complock") all[r.id] = r.choice.length ? r.choice[r.choice.length - 1].id : "1"; });
+    var g = gain(m, { base: m.complock.config.id, rows: all });
+    return g.none ? 0 : g.avg;
+  }
+
   function signed(x) { return (x < 0 ? "−" : "+") + (Math.abs(x) * 100).toFixed(1) + "%"; }
 
   // ------------------------------------------------------------------ the share link
@@ -421,6 +528,7 @@
         label = c ? c.label : "";
         if (r.mod) mods.push({ row: r, label: label });
       } else if (u.state === "base") label = "As " + res.base.name + " has it";
+      else if (exact(r, u.state) !== null) label = u.state.slice(1);
       else {
         var v = r.variants.filter(function (x) { return x.id === u.state; })[0];
         label = v && v.label ? v.label : "";
@@ -440,6 +548,10 @@
     stateOf: stateOf,
     compose: compose,
     estimate: estimate,
+    gain: gain,
+    maxGain: maxGain,
+    exact: exact,
+    exactState: exactState,
     signed: signed,
     pct: pct,
     encode: encode,

@@ -1,5 +1,5 @@
 {
-  "about": "The rows of /deadlock-config's Pack mode, in page order (configs-pack.js reads it). A row is one of: {\"complock\": id}, a row of CompLock's own from complock.json; {\"kind\": \"tweak\"}, community config settings: every key that matches `keys` (first row wins, CompLock's exact keys before any pattern) with values from the configs its variants name. A variant with `lines` writes those lines itself (the field of view values past the configs' 100). Texts are Sigil's own words; Valve's descriptions come from convars.json. No row states a frame rate: numbers come only from CompLock's measurements (complock.json). See docs/runbooks/config-builder-pack.md.",
+  "about": "The rows of /deadlock-config's Pack mode, in page order (configs-pack.js reads it). A row is one of: {\"complock\": id}, a row of CompLock's own from complock.json; {\"kind\": \"tweak\"}, community config settings: every key that matches `keys` (first row wins, CompLock's exact keys before any pattern) with values from the configs its variants name. A variant with `lines` writes those lines itself (the field of view values past the configs' 100). Texts are Sigil's own words; Valve's descriptions come from convars.json. No row states a frame rate: numbers come only from CompLock's measurements (complock.json). A row with `range` is a slider: its state may also be \"=N\", N inside the range, which writes the variant nearest N (or the base's own lines) with the range's key set to N. See docs/runbooks/config-builder-pack.md.",
   "base": {
     "default": "complock",
     "chips": [
@@ -117,7 +117,13 @@
           "label": "4500",
           "from": "kaizu"
         }
-      ]
+      ],
+      "range": {
+        "key": "r_farz",
+        "min": 4000,
+        "max": 12000,
+        "step": 100
+      }
     },
     {
       "id": "models",
@@ -375,7 +381,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "range": {
+        "key": "citadel_camera_hero_fov",
+        "min": 75,
+        "max": 120,
+        "step": 1
+      }
     },
     {
       "id": "aspect",
@@ -400,7 +412,13 @@
           "label": "2.5",
           "from": "sqooky"
         }
-      ]
+      ],
+      "range": {
+        "key": "r_aspectratio",
+        "min": 1.78,
+        "max": 2.5,
+        "step": 0.01
+      }
     }
   ]
 }
