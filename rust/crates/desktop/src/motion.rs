@@ -62,6 +62,16 @@ pub fn fast() -> Spring {
     spring(0.09)
 }
 
+/// PROTOTYPE (app-feel): a block sliding in its slot: 160 ms with a small overshoot.
+pub fn slide() -> Spring {
+    if reduced() { Spring::NONE } else { Spring::from_motion(0.16, 0.18) }
+}
+
+/// PROTOTYPE (app-feel): a pressed block sinks to 97 percent and springs back on release.
+pub fn sinks(e: El) -> El {
+    if reduced() { e } else { e.press_scale(0.97) }
+}
+
 /// 140 ms: a sliding selection, a tab underline, toasts closing a gap.
 pub fn base() -> Spring {
     spring(0.14)
@@ -121,7 +131,15 @@ pub fn pop(above: bool) -> Transition {
 
 /// A dialog or the selection bar: 8 points up and a fade in, a fade out.
 pub fn lift() -> Transition {
-    travel(0.0, LIFT, SpringPair::new(enter(), exit()))
+    if reduced() {
+        return Transition::none();
+    }
+    // PROTOTYPE (app-feel): grows from 97 percent while it rises, with a small overshoot.
+    Transition::asymmetric(
+        Transition::scale(0.97).combined(Transition::offset(0.0, LIFT)),
+        Transition::opacity(),
+    )
+    .springs(SpringPair::new(Spring::from_motion(0.18, 0.12), exit()))
 }
 
 /// A drawer or toast: 24 points in from the right and a fade, a fade out.

@@ -200,9 +200,8 @@ impl Segmented {
             .padding(PAD)
             .gap(GAP)
             .center_y()
-            .radius(r(4.0))
-            .fill(u.well)
-            .border(1.0, u.hair)
+            .radius(r(8.0))
+            .fill(u.slot())
             .role(role.0)
             .label(name);
         let widths: Vec<f32> = parts.iter().map(|p| part_width(p, size)).collect();
@@ -210,11 +209,11 @@ impl Segmented {
         let thumb = |e: El| {
             crate::motion::slides(
                 e.key(format!("{key}-thumb"))
-                    .radius(r(8.0))
-                    .fill(u.over.alpha(0.075))
-                    .border(1.0, u.hair_strong)
+                    .radius(r(4.0))
+                    .fill(u.block())
+                    .border_sides([1.0, 0.0, 0.0, 0.0], u.block_edge())
                     .a11y_hidden(),
-                crate::motion::base(),
+                crate::motion::slide(),
             )
         };
         match width {

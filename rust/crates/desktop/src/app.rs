@@ -1765,8 +1765,8 @@ fn nav_row(u: &Ui, key: String, on: bool) -> El {
         .gap(10.0)
         .center_y()
         .radius(crate::ui::r(8.0))
-        .fill(if on { u.selected } else { Color::TRANSPARENT })
-        .hover(if on { u.selected } else { u.hover })
+        .fill(if on { u.block() } else { Color::TRANSPARENT })
+        .hover(if on { Color::TRANSPARENT } else { u.hover })
         .press(Color::WHITE.alpha(0.06))
         .focusable(true)
 }

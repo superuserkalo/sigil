@@ -1237,29 +1237,28 @@ fn slider(u: &Ui, label: &str, field: Field, frac: f32, width: f32) -> El {
         .label(label.to_string())
         .cursor(rune::Cursor::Grab)
         .child(
-            el().absolute(0.0, track_y)
+            el().absolute(0.0, track_y - 2.0)
                 .w(width)
-                .h(4.0)
+                .h(8.0)
                 .radius(2.0)
-                .fill(Color::WHITE.alpha(0.10))
+                .fill(u.slot())
                 .a11y_hidden(),
         )
         .child(
-            el().absolute(0.0, track_y)
-                .w((width * frac).max(0.0))
+            el().absolute(2.0, track_y)
+                .w((width * frac - 2.0).max(0.0))
                 .motion(crate::motion::fast())
                 .h(4.0)
-                .radius(2.0)
+                .radius(1.0)
                 .fill(u.muted)
                 .a11y_hidden(),
         )
         .child(
-            el().absolute((width - knob) * frac, (24.0 - knob) / 2.0)
-                .size(knob, knob)
+            el().absolute((width - knob) * frac, (24.0 - 16.0) / 2.0)
+                .size(knob, 16.0)
                 .motion(crate::motion::fast())
-                .radius(knob / 2.0)
-                .fill(Color::WHITE)
-                .shadow(1.0, 3.0, Color::BLACK.alpha(0.4))
+                .radius(2.0)
+                .fill(crate::ui::switch_knob())
                 .a11y_hidden(),
         )
         .on_drag(move |st: &mut State, d: &mut Drag, _tx: &mut Tx| {

@@ -429,6 +429,14 @@ pub fn switch_knob() -> Color {
     oklch(0.93, 0.0, 0.0)
 }
 
+/// PROTOTYPE (app-feel): `c` with its OKLab lightness moved by `dl`.
+pub fn shade(c: Color, dl: f32) -> Color {
+    let [l, a, b, alpha] = c.to_oklab();
+    let chroma = (a * a + b * b).sqrt();
+    let hue = b.atan2(a).to_degrees();
+    oklch((l + dl).clamp(0.0, 1.0), chroma, hue).alpha(alpha)
+}
+
 /// A floating layer's shadow colour. Only menus, dialogs, popovers and tooltips cast one.
 pub fn soft(color: Color) -> Color {
     color
@@ -1157,7 +1165,7 @@ impl Ui {
     /// button; ghost is text that lights on hover.
     pub fn action(&self, label: &str, kind: ActionKind) -> El {
         let (fill, ink, border) = self.action_colors(kind);
-        row()
+        crate::motion::sinks(row())
             .h(CONTROL_L)
             .px(12.0)
             .gap(6.0)
@@ -1165,6 +1173,7 @@ impl Ui {
             .radius(r(8.0))
             .fill(fill)
             .border(1.0, border)
+            .border_sides([if kind == ActionKind::Secondary { 1.0 } else { 0.0 }, 0.0, 0.0, 0.0], self.block_edge())
             .hover(if kind == ActionKind::Primary {
                 Color::WHITE.alpha(0.10)
             } else {
@@ -1196,7 +1205,7 @@ impl Ui {
     /// A button with a leading icon.
     pub fn icon_action(&self, glyph: &'static Icon, label: &str, kind: ActionKind) -> El {
         let (fill, ink, border) = self.action_colors(kind);
-        row()
+        crate::motion::sinks(row())
             .h(CONTROL_L)
             .pl(10.0)
             .pr(12.0)
@@ -1205,6 +1214,7 @@ impl Ui {
             .radius(r(8.0))
             .fill(fill)
             .border(1.0, border)
+            .border_sides([if kind == ActionKind::Secondary { 1.0 } else { 0.0 }, 0.0, 0.0, 0.0], self.block_edge())
             .hover(if kind == ActionKind::Primary {
                 Color::WHITE.alpha(0.10)
             } else {
@@ -1226,7 +1236,7 @@ impl Ui {
     /// A square 32 point icon button, labelled for assistive tech and with its label as the
     /// tooltip (every icon-only control has one; a caller may replace it with `.help`).
     pub fn icon_button(&self, glyph: &'static Icon, label: &str) -> El {
-        el().size(CONTROL_L, CONTROL_L)
+        crate::motion::sinks(el()).size(CONTROL_L, CONTROL_L)
             .center()
             .radius(r(8.0))
             .hover(self.hover)
@@ -1241,7 +1251,7 @@ impl Ui {
     fn action_colors(&self, kind: ActionKind) -> (Color, Color, Color) {
         match kind {
             ActionKind::Primary => (self.accent, self.accent_ink, Color::TRANSPARENT),
-            ActionKind::Secondary => (self.over.alpha(0.035), self.ink, self.hair_strong),
+            ActionKind::Secondary => (self.block(), self.ink, Color::TRANSPARENT),
             ActionKind::Ghost => (Color::TRANSPARENT, self.muted, Color::TRANSPARENT),
             ActionKind::Danger => (self.rose.alpha(0.08), self.rose, self.rose.alpha(0.30)),
         }
@@ -1254,6 +1264,21 @@ impl Ui {
         self.pressable(self.toggle_mark(on).radius(r(4.0))).role("switch").checked(on).focusable(true)
     }
 
+    /// PROTOTYPE (app-feel): a recess, darker than the page. It holds blocks and never moves.
+    pub fn slot(&self) -> Color {
+        shade(self.bg, if self.light { -0.035 } else { -0.04 })
+    }
+
+    /// PROTOTYPE (app-feel): a solid piece, lighter than the page. What is pressed and slides.
+    pub fn block(&self) -> Color {
+        if self.light { shade(self.bg, 0.012) } else { shade(self.bg, 0.075) }
+    }
+
+    /// PROTOTYPE (app-feel): the 1 point light on a block's top edge.
+    pub fn block_edge(&self) -> Color {
+        self.over.alpha(if self.light { 0.0 } else { 0.07 })
+    }
+
     /// The overlay a held press draws: one step over `hover`, the same on every page.
     pub fn press_fill(&self) -> Color {
         self.over.alpha(0.08)
@@ -1264,7 +1289,7 @@ impl Ui {
     /// shows while the press is held, and the hand cursor. Paint only: none of it commits, so it
     /// never rebuilds the view. The caller adds role, label, focus and the press itself.
     pub fn pressable(&self, e: El) -> El {
-        e.hover(self.hover).press(self.press_fill()).cursor(rune::Cursor::Pointer)
+        crate::motion::sinks(e).hover(self.hover).press(self.press_fill()).cursor(rune::Cursor::Pointer)
     }
 
     /// The switch's look with no input of its own, so a press on it reaches the row around it.
@@ -1289,7 +1314,7 @@ impl Ui {
                         .absolute(if on { TRACK.0 - KNOB - INSET } else { INSET }, INSET)
                         .radius(2.0)
                         .fill(switch_knob())
-                        .motion(motion)
+                        .motion(crate::motion::slide())
                         .a11y_hidden(),
                 ),
         )
@@ -1475,8 +1500,7 @@ impl Ui {
             .gap(8.0)
             .center_y()
             .radius(r(8.0))
-            .fill(self.well)
-            .border(1.0, self.hair)
+            .fill(self.slot())
             .child(
                 icon(&crate::icons::SEARCH, 14.0)
                     .color(self.faint)
@@ -1727,8 +1751,7 @@ impl Ui {
             .gap(8.0)
             .center_y()
             .radius(r(4.0))
-            .fill(self.well)
-            .border(1.0, self.hair)
+            .fill(self.slot())
             .hover(self.over.alpha(0.07))
             .press(self.press_fill())
             .focusable(true)
