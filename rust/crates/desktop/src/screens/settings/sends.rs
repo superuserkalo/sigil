@@ -112,9 +112,9 @@ const KINDS: [Kind; 9] = [
 ];
 
 /// Everything the opt-in data leaves out.
-const NOT_SENT: &str = "Not sent: your Steam login or name, friends, chat, file names, mod files, keys or tokens. Sigil's server stores no IP address.";
+const NOT_SENT: &str = "Not sent: your Steam login or name, friends, chat, mod files, keys or tokens. Sigil's server stores no IP address.";
 /// [`NOT_SENT`] in a build with the agent.
-const NOT_SENT_AGENT: &str = "Not sent: your Steam login or name, friends, chat, file names, mod files, keys or tokens, or anything from the AI agent. Sigil's server stores no IP address.";
+const NOT_SENT_AGENT: &str = "Not sent: your Steam login or name, friends, chat, mod files, keys or tokens, or anything from the AI agent. Sigil's server stores no IP address.";
 
 pub fn open(st: &mut State) {
     st.settings.telemetry.sends = true;
