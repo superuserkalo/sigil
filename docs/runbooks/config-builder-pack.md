@@ -1,98 +1,116 @@
-# Config builder: Pack mode
+# Config builder
 
-Status: active. Pack is the default mode of sigilmods.app/deadlock-config since 2026-12-19; the
-7-step builder is Advanced. Not deployed yet (worktree branch).
-Updated: 2026-12-19
+Status: active. The seven-step builder from the approved v3 design (2026-12-21) replaced Pack mode
+and Advanced on sigilmods.app/deadlock-config; Server mode moved to /server-hosting. Not deployed
+yet (branch `site/config-builder-v3`). In-game captures are placeholders until the owner's
+screenshots arrive.
+Updated: 2026-12-21
 
-The handoff for whoever picks this up next: what Pack mode is, why it is built this way, how to
-change it, and what is left.
+The handoff for whoever picks this up next: what the builder is, how it is built, how to change it,
+and what is left. The design mock and its notes are in `.scratch/design/config-builder-mock/`
+(local).
 
 ## What it is
 
-One page of rows, as on CompLock's Pack Builder, instead of a 7-step wizard:
+One builder in seven steps, one on screen, Back and Next under it, the stepper over it (sticky
+under the site bar). The result is always there: a rail at desktop widths, a dock under 1100 px
+that slides up.
 
-- **Always in the pack: gameinfo.gi.** The base the rows start from: CompLock (default), Light
-  (Piggy), Balanced (OptiLock FPS), Max FPS (Sqooky), Potato (Deadlock Max FPS) or any other
-  config from a dropdown. The visitor's own file is patched in the browser.
-- **Groups of rows**: Engine and frame rate, Effects and map, Physics and animation, Visibility,
-  HUD and camera. Each row is the app's switch, a name, one line, its catch, versions as chips and
-  where the values come from; "N lines" opens the exact lines.
-- **CompLock rows** (tag "CompLock"): HUD++, Sound stack update cap, Particle Pruning, Low detail
-  map, Brighter lighting, Cloth simulation off, Ragdolls off, Health tick lines off, jcStani's HP
-  Bars, with CompLock's published numbers. Their mods are linked on deadlockconfig.com
-  (`#build`), never copied. Their `gameinfo.gi` lines (cloth, ragdolls, tick lines, damage
-  batching) are written into the visitor's file.
-- **Your pack** (rail, or the bottom sheet under 1000 px): the estimated FPS gain, the files,
-  "Choose your gameinfo.gi", Download pack (.zip), Get the CompLock mods, the Sigil handoff
-  (`data-download="config-handoff"`), Copy share link, Fine-tune.
-- **Advanced** opens the pack as a config ("Your pack", id `sigil-pack`) to change any line, and
-  holds crosshair, binds, settings, HUD and launch options as before. **Server** is unchanged.
+1. **Config**: five cards (CompLock, the default, then Light, Balanced, Max FPS, Potato from
+   `pack.json`'s `base.chips`), every other community config in a list, GameBanana configs as
+   links. Each shows its FPS gain (measured for CompLock, `est.` for the rest) and what it does to
+   distance, models, textures and colour. The "i" holds the source, author, licence and lines.
+2. **Performance**: the pack's rows in World, Lighting, Effects, Heroes and Engine. A row is a name,
+   CompLock's measured gain where one exists, and its control: a switch (on and off), a strip for
+   named levels (Model detail, CompLock's choices) or a slider (Draw distance, Texture size). The
+   row's description, notes, source, licence, lines and its before and after capture are behind
+   its "i".
+3. **Crosshair**: Sigil's and the community crosshairs, every value as a slider, colour swatches,
+   a preview drawn with Sigil's own geometry at 1080p, 1440p or 4K.
+4. **Binds**: one row per action with key caps (press + and then the key or mouse button), and a
+   bind for any player setting.
+5. **Settings**: View (field of view and view stretch, both gameinfo.gi rows, with the live
+   preview), the unlocked camera, Mouse, Frame rate and network, Audio, Launch options.
+6. **HUD**: CompLock's HUD mods (HUD++, HP Bars, tick lines), HUD settings, damage numbers,
+   read-outs, minimap, pings and chat, and the most downloaded HUD mods on GameBanana.
+7. **Files**: what the zip holds and where each file goes, the visitor's own gameinfo.gi (and
+   video.txt, autoexec.cfg) to patch, Get Sigil (`data-download="config-handoff"`), Copy link.
+
+Questions sit collapsed at the bottom, with Credits and licences and one quiet link to
+/server-hosting.
 
 ## Files
 
 | File | Role |
 | --- | --- |
-| `site/data/configs/pack.json` | The rows, groups and base chips. Hand-written. |
-| `site/data/configs/complock.json` | CompLock's config, rows, numbers and MIT licence. Generated. |
-| `scripts/site-complock.py` | Writes complock.json from jcStani/Complock-App at a pinned commit (PIN). |
-| `rust/crates/deadlock-core/tests/site_export.rs` `export_complock` | The same diff and classification as every community config, for CompLock's file. |
-| `site/configs-pack.js` | The model (pure, Node-tested): rows to lines, states, estimate, link, summary. |
-| `site/configs-pack-view.js` | The rows and Your pack. |
-| `site/configs.js` | State, link, files and zip; `syncPack`, `setPackRow`, `setPackBase`. |
-| `site/configs.css` | Section 3 (Pack mode) and the switch. |
-| `site/test/configs-pack.test.cjs` | Mapping, variants, estimate, summary, share links. |
+| `site/content/deadlock-config.md` | Front matter, the Markdown twin's text, the questions and credits. |
+| `site/configs.py` | Writes `/deadlock-config` and `/server-hosting` (steps, panes, the no-script lists). |
+| `site/config-builder.css` | The builder's language: slot, block, switch, slider, strip, "i", dock. |
+| `site/configs-ui.js` | Slider, sliding block, spring numbers, segmented strip (`window.SigilUI`). |
+| `site/configs.js` | State, share link, files and zip, the flow, the result, the popover, Config, Performance, View and Files. |
+| `site/configs-step-crosshair.js`, `configs-binds.js`, `configs-settings.js` | Crosshair, Binds, Settings and HUD (register with `window.SigilBuilder`). |
+| `site/configs-server.js` | The server.cfg and start line on /server-hosting. |
+| `site/configs-pack.js` | The model (pure, Node-tested): rows to lines, states, exact slider values, the gain, link, summary. |
+| `site/data/configs/pack.json` | Rows, groups, base chips and the slider ranges. Hand-written. |
+| `site/data/configs/complock.json` | CompLock's config, rows, numbers and MIT licence. Generated by `scripts/site-complock.py`. |
+| `site/img/config/` | The owner's in-game captures (shot list: `docs/runbooks/config-builder-captures.md`). |
+| `site/test/configs-pack.test.cjs` | Model: variants, exact values, the estimate, share links. |
+| `site/test/configs-flow.test.cjs` | Chrome: the steps, a slider's value in the files, the gain, the zip, old links, the server redirect. |
+| `site/test/configs-layout.run.cjs` | Chrome: every step and popover at each width through the layout probes. |
+
+`site/configs.css` and `controls.js` are no longer loaded by the builder; the hitsound page still
+uses them.
 
 ## Decisions
 
-- **Rows own convars.** A community row owns every convar its `keys` pattern matches (CompLock's
-  exact keys first, then one-key rows, then patterns in page order). A version is "what config X
-  writes for these convars", so every value on the page traces to a config and its licence. Off
-  means none of them is written: the game keeps its own value.
-- **Rows start as the base has them.** Where the base writes a row's convars, the row is on with
-  an "As <base>" chip; a pack nobody touched writes exactly the base (the marker then names the
-  base's own id, so Sigil knows it by name). Any change makes a config of its own, `sigil-pack`,
-  whose credit names every source and licence (for example "MIT and GPL-3.0").
-- **CompLock is a source, not a copy.** Its `gameinfo.gi` and row texts are MIT (Complock-App
-  repository); its mods, pictures and clips are on its site with no licence, so they are linked,
-  never rehosted. Credit on the page, in the marker, in README.txt, and `LICENSE-CompLock.txt` in
-  every zip that holds its lines. Their per-row download is built in the browser from raw deflate
-  parts (`/dl/pack/*.z`), so there is no file URL to link to: the link goes to their builder.
-- **Numbers only from measurements.** Rows show CompLock's published numbers as it prints them on
-  its rows. The estimate is CompLock's own method (pack.js `estimate()` on their site): gameinfo.gi
-  and HUD++ over stock, times every option on, raised towards `est_scale` as more are on, using a
-  row's `est_*` where CompLock has one (as on its benchmarks page). It is shown only on CompLock's
-  base with HUD++ on, because CompLock measured its rows there; community rows that change the
-  file are listed as "Not counted". The default pack gives +48.2% / +44.1%, CompLock's own figure
-  (a test checks it).
-- **Field of view lives in gameinfo.gi** in Pack mode (`citadel_camera_hero_fov` 100 to 120, as
-  OptiLock writes 100), because the guard rejects past-90 values in autoexec.cfg. The chips show
-  the 16:9 width from the same maths as Advanced.
-- **The share link carries choices, never lines**: `#pack~` + `{k: {b: base, r: {row: state}}}`.
-  `SigilPack.decode` takes only bases and states the page offers, so a pack link needs no review
-  banner; Advanced edits still go through `SigilGuard` as before. Old links (`#performance~...`)
-  open Advanced as they did.
-- **The switch is the app's** (`toggle_mark` in `rust/crates/desktop/src/ui.rs`): 24 by 16 track,
-  12 px knob, green on, grey off, 90 ms. It replaced `.ctl-switch` everywhere on the page.
+- **The gameinfo.gi is always a pack**: a base config and rows (`SigilPack.compose`). A pack nobody
+  touched writes the base plus CompLock's rows that are on by default (HUD++, Sound stack update
+  cap, Particle Pruning). Any change makes the config `sigil-pack`, whose credit names every source
+  and licence.
+- **Sliders write the chosen value itself.** A row with `range` in `pack.json` takes the state
+  `=N`: the version (or the base's own lines) nearest N, with the range's key set to N. The link
+  carries `=N`; `SigilPack.decode` takes only values inside the range and on its step. The field
+  of view runs 75 to 120 in gameinfo.gi: the setting counts a 4:3 screen and values over Valve's
+  listed 90 work in game, so nothing clamps them.
+- **Numbers only from CompLock's measurements.** CompLock's own pack shows CompLock's figure
+  (`SigilPack.estimate`, +48.2% / +44.1% by default). Any other pack gets `SigilPack.gain` with
+  `est.`: the share of CompLock's gameinfo.gi settings the pack also writes scales CompLock's
+  gameinfo.gi gain, and every measured CompLock row that is on multiplies in, raised towards
+  CompLock's scale as more are on. Settings nobody measured add nothing. The meter's full width is
+  `SigilPack.maxGain`.
+- **Captures**: a row's "i" shows a before and after slot from `CAPTURE` in `configs.js`, the view
+  preview and the crosshair backdrop use `view-wide`. build.py lists the files in
+  `site/img/config/` on the page (`data-captures`); a slot without its file stays hatched and says
+  "Capture slot". No drawn illustrations.
+- **Share links**: `#<step>~` + base64 JSON. `k` is the pack (`{b, r}`), `x` crosshair, `b` binds,
+  `s` settings, `l` launch options; `p` only for edits a link from before carried. Older links
+  still open: `#pack~` (Config), `#tune` (Performance), `#performance~{p:{i}}` (that config's own
+  file without CompLock's rows, as Advanced wrote it), and a field of view an old link put in
+  autoexec.cfg moves to the gameinfo.gi row. `#server`, `#server~...` and `?mode=server` go to
+  /server-hosting.
+- **Copy**: labels and numbers. No disclaimers or reassurance on the page; questions stay in the
+  collapsed list.
 
 ## Changing it
 
-- New community row: add it to `pack.json` (`keys` pattern, `variants` with `from`), run
-  `node site/test/configs-pack.test.cjs` (it checks every variant's lines against its config and
-  ownership), `python3 site/build.py`, look at it at 1440, 1024 and 390.
-- New CompLock data: bump `PIN` in `scripts/site-complock.py`, run it (needs cargo), review the
-  diff of `complock.json`, rebuild. Check their row ids still match `pack.json`'s `complock` rows.
-- Benchmarks of our own: add `bench: { avg, low }` to a row in `pack.json` and teach
-  `rowsOf`/`numsHtml` to show it with its source. Keep "measured by" visible and never estimate a
-  row nobody measured.
-- Media: `pack:<row>` and `pack:<row>:<version>` entries in `site/data/showcase.json`
-  (`docs/runbooks/showcase-captures.md`).
+- New community row: add it to `pack.json` (`keys`, `variants` with `from`; `range` for a slider)
+  and to `PERF`, `VIEW_ROWS` or `HUD_ROWS` in `configs.js`, then run
+  `node site/test/configs-pack.test.cjs`, `python3 site/build.py`, and the layout runner.
+- New CompLock data: bump `PIN` in `scripts/site-complock.py`, run it, review `complock.json`,
+  rebuild. Check its row ids still match `pack.json`.
+- Captures: put the files in `site/img/config/` with the names in the shot list and rebuild. No
+  code change.
+- Checks: `for t in site/test/configs-*.test.cjs; do node $t; done`,
+  `WIDTHS=1440,1024,390 node site/test/configs-layout.run.cjs`,
+  `node site/test/layout-run.mjs --pages /deadlock-config,/server-hosting --widths 1440,1024,390`.
+  `node site/test/configs-shot.cjs <dir> <width> <#step> [script]` takes a picture of one state.
 
 ## What is left
 
-- No media yet: rows show none until captures exist (our own, or CompLock's with written
-  permission).
+- The captures (`docs/runbooks/config-builder-captures.md`), including Sigil's Host tab for
+  /server-hosting.
 - Sigil the app does not know `complock` or `sigil-pack` by name: it shows the id and turns the pack
-  off cleanly, but cannot re-apply it after a game update. The handoff line says so.
+  off cleanly, but cannot re-apply it after a game update.
 - A pack's video.txt is the base's; rows do not change video.txt.
-- No row of our own has a measurement: the owner's benchmarks would go in `bench`.
-- Not verified in game: the community rows only regroup values the configs already ship.
+- Estimates for configs CompLock did not measure are arithmetic on CompLock's numbers, not
+  measurements; the owner's own benchmarks would replace them.

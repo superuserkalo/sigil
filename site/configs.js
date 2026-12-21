@@ -1383,6 +1383,7 @@
       update();
       return;
     }
+    if (t.closest("[data-reload]")) { location.reload(); return; }
     if ((el = t.closest("[data-copy='share']"))) { copy(shareLink(), el); return; }
     if (t.closest("[data-dl]")) { downloadZip(); return; }
     if ((el = t.closest("[data-suggest]"))) { applySuggestion(Number(el.getAttribute("data-suggest"))); return; }
@@ -1464,7 +1465,7 @@
   }
   function failed() {
     root.classList.add("is-ready", "is-failed");
-    mounts.config.innerHTML = '<div class="well file"><span class="file__name">The config data did not load.</span><button class="blk" type="button" onclick="location.reload()">Reload</button></div>';
+    mounts.config.innerHTML = '<div class="well file"><span class="file__name">The config data did not load.</span><button class="blk" type="button" data-reload>Reload</button></div>';
     say("The config data did not load. Reload the page to try again.");
   }
 

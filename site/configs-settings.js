@@ -295,7 +295,8 @@
       },
       // The base changed: marks for the config's own values follow.
       base: draw,
-      shown: function () { U.placeAll(mountEl); if (cameraEl) U.placeAll(cameraEl); }
+      // Drawn again when it comes on screen: the gameinfo.gi rows may have changed what the config sets.
+      shown: draw
     };
   }
 

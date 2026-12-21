@@ -1,11 +1,11 @@
-"""The config builder page (/deadlock-config) for build.py.
+"""The config builder page (/deadlock-config) and the server page (/server-hosting) for build.py.
 
-build.py hands a page with `kind: tool` to `build_page` here. The tool itself runs in the browser
-(controls.js, configs.js and its step scripts, configs-pack.js and configs-pack-view.js for Pack
-mode, configs-patch.js, configs-crosshair.js, configs.css) and reads site/data/configs/*.json. configs-showcase.js reads the media manifest
-(site/data/showcase.json) and holds the dates and field of view maths; configs-zip.js writes the
-one-zip download. The HTML written here holds every step's title and one line, the list of configs and where each file goes, so the page reads as a guide without script and for search
-and agents. With script the page is a flow: one step on screen, the files last.
+build.py hands a page with `kind: tool` to `build_page` and `kind: server` to `build_server_page`.
+The tools run in the browser (configs-ui.js, configs.js and its step scripts, configs-pack.js,
+configs-patch.js, configs-guard.js, configs-crosshair.js, configs-showcase.js, configs-zip.js,
+configs-server.js, config-builder.css) and read site/data/configs/*.json. The HTML written here
+holds every step's title, the list of configs, the pack's rows and where each file goes, so the
+page reads without script and for search and agents. docs/runbooks/config-builder-pack.md.
 """
 
 import base64

@@ -1,7 +1,7 @@
-// The Pack mode of sigilmods.app/deadlock-config: the pure part. Turns the page's rows
+// The pack of sigilmods.app/deadlock-config: the pure part. Turns the page's rows
 // (site/data/configs/pack.json) and CompLock's rows (complock.json) into one gameinfo.gi config,
 // tells each row's state, estimates the frame rate gain from CompLock's own measurements, and
-// reads and writes the share link's pack. No DOM: configs.js and configs-pack-view.js draw it,
+// reads and writes the share link's pack. No DOM: configs.js draws it,
 // site/test/configs-pack.test.cjs checks it in Node.
 //
 // A pack is a base gameinfo.gi (CompLock's or a community config) and rows. A row owns some

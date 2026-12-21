@@ -1,6 +1,6 @@
 # Showcase captures for the config builder
 
-Status: active. No capture exists yet: every card on sigilmods.app/deadlock-config shows without media until the files below are added.
+Status: superseded on 2026-12-21. The seven-step builder no longer reads `site/data/showcase.json`; its capture slots and shot list are in `docs/runbooks/config-builder-captures.md`.
 Updated: 2026-12-15
 
 The config builder (`/deadlock-config`) can show a picture, and a short silent loop, on a config
