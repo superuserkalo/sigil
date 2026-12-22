@@ -32,6 +32,7 @@ import configs  # noqa: E402  the /deadlock-config builder page
 import console_index  # noqa: E402  the /deadlock-console-commands index
 import crosshair_codes  # noqa: E402  the crosshair gallery on /deadlock-crosshair-codes
 import hitsound  # noqa: E402  the /deadlock-hitsound builder page
+import hpbar  # noqa: E402  the /deadlock-hp-bar builder page
 import patches  # noqa: E402  the /patches Deadlock patch diffs section
 
 # The one place the site's origin is written. Replace the placeholder at deploy and rebuild, or
@@ -348,7 +349,7 @@ def load_pages():
         meta.setdefault("updated", meta["published"])
         pages.append(meta)
     order = ["browse", "installed", "profiles", "launch", "performance", "locker", "crosshair",
-             "autoexec", "stats", "deadlock-config", "server-hosting", "deadlock-hitsound", "deadlock-console-commands", "privacy",
+             "autoexec", "stats", "deadlock-config", "server-hosting", "deadlock-hitsound", "deadlock-hp-bar", "deadlock-console-commands", "privacy",
              "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
              "faq", "contact", "about",
@@ -861,6 +862,8 @@ def build_page(page, pages):
         return configs.build_server_page(page, pages, globals())
     if page["kind"] == "hitsound":
         return hitsound.build_page(page, pages, globals())
+    if page["kind"] == "hpbar":
+        return hpbar.build_page(page, pages, globals())
     if page["kind"] == "cvars":
         return console_index.build_page(page, pages, globals())
     by_slug = {p["slug"]: p for p in pages}

@@ -68,6 +68,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 - [Config builder](https://sigilmods.app/deadlock-config): FPS configs, crosshair, binds and FOV in your browser
 - [Server hosting](https://sigilmods.app/server-hosting): A Deadworks server: server.cfg and start line
 - [Hitsound builder](https://sigilmods.app/deadlock-hitsound): Your own hit, headshot and kill sounds as a mod
+- [HP bar builder](https://sigilmods.app/deadlock-hp-bar): Ally and enemy health bar colours and size as a mod
 - [Console commands](https://sigilmods.app/deadlock-console-commands): Every cvar and command, searchable
 - [Patch diffs](https://sigilmods.app/patches): Every Deadlock update, read from the game files
 

@@ -185,6 +185,13 @@
       "</div>" + (line ? '<p class="cb-note"><code>' + h(line) + "</code></p>" : "") + "</section>";
   }
 
+  // Overhead health bars are a mod the HP bar builder makes.
+  function hpBarHtml() {
+    return '<section class="grp"><h3 class="grp__t">Health bars</h3><div class="rows rows--1"><div class="rowx rowx--plain">' +
+      '<span class="rowx__txt"><span class="rowx__name">HP bar builder</span><span class="rowx__line">Ally and enemy bar colours and size</span></span>' +
+      '<a class="blk blk--sm" href="/deadlock-hp-bar">Open</a></div></div></section>';
+  }
+
   var HUD_MODS = null;
   var allMods = false;
   // HUD layout changes are mods, not settings: the most downloaded ones on GameBanana, as links.
@@ -226,7 +233,7 @@
     function draw() {
       if (!mountEl) return;
       cfgNow = B.configValues();
-      mountEl.innerHTML = groups.map(function (g) { return groupHtml(g[0], g[1]); }).join("") + (extra.launch ? launchHtml() : "") + (extra.mods ? hudModsHtml() : "");
+      mountEl.innerHTML = groups.map(function (g) { return groupHtml(g[0], g[1]); }).join("") + (extra.launch ? launchHtml() : "") + (extra.mods ? hpBarHtml() + hudModsHtml() : "");
       wireSliders(mountEl);
       if (cameraEl) {
         cameraEl.innerHTML = CAMERA.map(rowHtml).join("");

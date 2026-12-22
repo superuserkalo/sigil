@@ -1,0 +1,116 @@
+/* The HP bar builder (/deadlock-hp-bar). Loaded after config-builder.css, whose slots, blocks,
+   rows, sliders, segmented strips, swatches and Download key it reuses. Here: the band at the top
+   (the preview and the download), the controls' layout, and the bars the preview draws. The bar
+   is drawn from the player's numbers in game pixels times --k. */
+
+.hp-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: stretch; margin-bottom: 32px; }
+.hp-view { min-width: 0; }
+.hp-ctl { display: grid; gap: 28px; min-width: 0; }
+.hp-grp__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.hp-side { min-width: 168px; }
+.hp-presets .sg__b { min-height: 40px; }
+.hp .rowx__val { min-width: 56px; }
+
+/* The stage: enemy and ally side by side, each a column of three bars. Press a side to edit it. */
+.hp-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; height: 100%; min-height: 280px; padding: 12px; background-color: var(--slot); border-radius: 4px; }
+.hp-stage--one { grid-template-columns: minmax(0, 1fr); }
+.hp-stage__side {
+  position: relative; display: grid; align-content: center; gap: 4px; min-width: 0; padding: 36px 12px 16px;
+  border-radius: 2px; overflow: hidden; transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.hp .hp-stage__side { text-align: left; }
+.hp-stage__side[aria-pressed="true"] { background: rgb(255 255 255 / 0.035); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.hp-stage__t { position: absolute; left: 12px; top: 10px; font-size: var(--size-small); color: var(--muted); transition: color 160ms ease; }
+.hp-stage__side[aria-pressed="true"] .hp-stage__t { color: var(--ink); }
+.hp-stage__row { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; justify-items: center; min-height: 52px; }
+.hp-stage__pct { justify-self: start; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .hp-stage__side[aria-pressed="false"]:hover { background: rgb(255 255 255 / 0.02); }
+}
+
+/* One bar. Game pixels: --w by --h, a frame --b thick, the fill inset --l and --r. */
+.hpb {
+  --u: calc(var(--k) * 1px);
+  position: relative; flex: none;
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  margin: calc(var(--fs) * var(--u) * 0.2) 0;
+}
+.hpb[data-place="above"] { margin-top: calc((var(--fs) + 6) * var(--u)); }
+.hpb__frame { position: absolute; inset: 0; background: var(--c-frame); }
+.hpb__inner, .hpb__ticks {
+  position: absolute; left: calc(var(--l) * var(--u)); right: calc(var(--r) * var(--u));
+  top: calc((var(--b) + 0.5) * var(--u)); height: calc((var(--h) - 2 * var(--b)) * var(--u));
+}
+.hpb[data-shape="square"] .hpb__inner, .hpb[data-shape="square"] .hpb__ticks { top: calc(var(--b) * var(--u)); }
+.hpb__inner { overflow: hidden; background: var(--c-missing); }
+/* Slanted: the left end leans, as the game's bars do. */
+.hpb[data-shape="slant"] .hpb__frame { clip-path: polygon(calc(var(--h) * var(--u) * 0.5) 0, 100% 0, calc(100% - var(--h) * var(--u) * 0.12) 100%, 0 100%); }
+.hpb[data-shape="slant"] .hpb__inner, .hpb[data-shape="slant"] .hpb__ticks { clip-path: polygon(calc((var(--h) - 2 * var(--b)) * var(--u) * 0.5) 0, 100% 0, calc(100% - (var(--h) - 2 * var(--b)) * var(--u) * 0.12) 100%, 0 100%); }
+.hpb__fill, .hpb__dmg { position: absolute; top: 0; bottom: 0; }
+.hpb__fill { left: 0; width: var(--hp); background-color: var(--c-health); }
+.hpb__dmg { left: var(--hp); width: var(--dmg); background-color: var(--c-damage); }
+.hpb[data-fill="shaded"] .hpb__fill, .hpb[data-fill="shaded"] .hpb__dmg {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0) 48%, rgb(0 0 0 / 0.26));
+}
+.hpb__ticks { pointer-events: none; }
+.hpb__t { position: absolute; bottom: 0; width: max(1px, calc(var(--u) * 1.5)); height: 67%; background: var(--c-ticks); opacity: var(--t-op, 1); transform: translateX(-50%); }
+.hpb__t--l { height: 100%; }
+.hpb[data-crit] .hpb__fill { animation: hpb-crit 400ms ease-in-out infinite alternate; }
+@keyframes hpb-crit { to { filter: brightness(1.45); } }
+
+/* The health number, in the game's place for each choice. */
+.hpb__num {
+  position: absolute; top: 50%; right: calc(2 * var(--u));
+  font-size: calc(var(--fs) * var(--u) * 0.9); line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  color: #ffefd7; text-shadow: 0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.9), 0 0 1px #000; white-space: nowrap; pointer-events: none;
+  transform: translateY(-50%) rotate(-3deg);
+}
+.hpb[data-place="center"] .hpb__num { right: auto; left: 50%; transform: translate(-50%, -50%) rotate(-3deg); }
+.hpb[data-place="left"] .hpb__num { right: auto; left: calc(10 * var(--u)); }
+.hpb[data-place="above"] .hpb__num { top: auto; bottom: calc(100% + 3 * var(--u)); right: auto; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+
+/* The download: the load order, the key, where the file goes. */
+.hp-get { display: grid; align-content: start; gap: 16px; padding: 20px; background: var(--field); border-radius: 4px; min-width: 0; }
+.hp-get .cb-static ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--size-fine); }
+.hp-get__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hp-get__t { font-size: var(--size-fine); font-weight: 600; color: var(--ink); }
+.hp-slot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hp-slot__l { color: var(--muted); font-size: var(--size-fine); }
+.hp-slot__step { display: inline-flex; align-items: center; gap: 4px; }
+.hp-slot__step .blk { min-width: 32px; padding: 0; justify-content: center; font-size: var(--size-body); }
+.hp-slot__in { width: 52px; min-height: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.hp-get__line code { color: var(--prose); }
+.hp-get__meta { font-size: var(--size-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.hp .dlk__t { font-variant-numeric: tabular-nums; }
+
+/* Colour rows: name, swatches, hex. */
+.hp-col .swatches { flex: 0 1 auto; }
+
+/* The band stays in view while the controls scroll, where the screen is tall enough for both. */
+@media (min-width: 1101px) and (min-height: 820px) {
+  .hp-top { position: sticky; top: var(--bar-h); z-index: 20; padding: 12px 0; margin-top: -12px; background: var(--page); box-shadow: 0 1px 0 var(--line); }
+}
+
+@media (max-width: 1100px) {
+  .hp-top { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .hp-col { flex-wrap: wrap; row-gap: 10px; }
+  .hp-col .swatches { order: 3; flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hp-col .swatch { width: auto; height: 40px; }
+  .hp-col .swatch-hex { margin-left: auto; }
+  .hp-grp__head { flex-wrap: wrap; }
+  .hp-stage { min-height: 0; }
+  .hp-presets { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (pointer: coarse) {
+  .hp-slot__step .blk { min-width: 40px; }
+  .hp-slot__in { min-height: 40px; }
+  .hp-get .i { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpb[data-crit] .hpb__fill { animation: none; filter: brightness(1.2); }
+}
