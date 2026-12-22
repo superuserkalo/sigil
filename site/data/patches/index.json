@@ -2,13 +2,39 @@
  "schema": 2,
  "about": "Deadlock game data changes per build, read from the game files. https://sigilmods.app/patches",
  "source": "https://github.com/SteamTracking/GameTracking-Deadlock",
- "updated": "2026-12-20T09:38:56Z",
+ "updated": "2026-12-22T21:57:19Z",
  "checked": {
-  "commit": "25ad7bc303b2e3e4c617a6bb63629e1e8961d40a",
-  "time": "2026-12-20T09:38:56Z",
-  "build": 6916
+  "commit": "67e466e84973bf2c19dd629fb84605a5e1a111ee",
+  "time": "2026-12-22T21:57:19Z",
+  "build": 6938
  },
  "patches": [
+  {
+   "id": "2026-12-22-6938",
+   "build": 6938,
+   "date": "2026-12-22",
+   "time": "2026-12-22T21:57:19Z",
+   "kind": "data",
+   "title": "The Broker Arrives for the Holidays...",
+   "counts": {
+    "changes": 170,
+    "buffs": 34,
+    "nerfs": 9,
+    "added": 81,
+    "removed": 0,
+    "in_notes": 27,
+    "not_in_notes": 0,
+    "unmatched": 131,
+    "heroes": 6,
+    "items": 5,
+    "values": 43,
+    "mechanic": 115,
+    "internal": 12,
+    "folded": 0
+   },
+   "url": "https://sigilmods.app/patches/2026-12-22-6938",
+   "json": "https://sigilmods.app/data/patches/2026-12-22-6938.json"
+  },
   {
    "id": "2026-12-20-6916",
    "build": 6916,

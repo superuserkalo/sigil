@@ -4,7 +4,7 @@
 
 Every console variable and command in Deadlock, read from the game's own files after each update. Search by name or help text, filter by flag, and copy a name with one click.
 
-6,356 entries (4,919 variables, 1,437 commands) in build 6905, read 2026-12-10. The whole list as JSON: https://sigilmods.app/data/cvars.json
+6,367 entries (4,925 variables, 1,442 commands) in build 6938, read 2026-12-22. The whole list as JSON: https://sigilmods.app/data/cvars.json
 
 ## Deadlock gameplay and HUD
 

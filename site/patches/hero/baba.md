@@ -1,8 +1,19 @@
 # Baba changes in every Deadlock patch
 
-> Every Deadlock update that changed Baba, newest first: 13 updates since 6 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 3. Latest: 19 Dec 2026.
+> Every Deadlock update that changed Baba, newest first: 14 updates since 6 Oct 2026, each value old to new from the game files. Buffed in 3, nerfed in 3. Latest: 22 Dec 2026.
 
-13 Deadlock updates changed Baba between 6 October 2026 and 19 December 2026, read from the game files. The latest, build 6915, adjusted Baba.
+14 Deadlock updates changed Baba between 6 October 2026 and 22 December 2026, read from the game files. The latest, build 6938, buffed Baba.
+
+## 22 December 2026, build 6938 (buffed)
+
+Threadsap:
+
+- Ability properties: Max stacks: Tech power from weapon damage convert value: none to yes
+- Ability properties: Tech power gain: Tech power from weapon damage convert value: none to yes
+- New modifier: baba bubbling brew weapon damage buff (weapon damage buff modifier)
+- New modifier: baba bubbling brew weapon damage debuff (weapon damage debuff modifier)
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 19 December 2026, build 6915 (adjusted)
 

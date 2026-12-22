@@ -1,8 +1,18 @@
 # Ivy changes in every Deadlock patch
 
-> Every Deadlock update that changed Ivy, newest first: 74 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 13, nerfed in 21. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Ivy, newest first: 75 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 14, nerfed in 21. Latest: 22 Dec 2026.
 
-74 Deadlock updates changed Ivy between 15 August 2024 and 29 November 2026, read from the game files. The latest, build 6889, buffed Ivy.
+75 Deadlock updates changed Ivy between 15 August 2024 and 22 December 2026, read from the game files. The latest, build 6938, buffed Ivy.
+
+## 22 December 2026, build 6938 (buffed)
+
+Air Drop targeting now ignores obscuring blockers, so it can be placed on targets hidden behind smoke or fog.
+
+Air Drop:
+
+- Targetting los check: none to Bounds_IgnoreObscureBlockers
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 29 November 2026, build 6889 (buffed)
 

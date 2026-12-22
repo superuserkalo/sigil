@@ -2,6 +2,7 @@
 
 > Every Deadlock update since 10 Aug 2024, read from the game files: each hero, ability and item value old to new, the changes Valve's notes do not mention, and each hero's history. Free JSON and feed.
 
+- [22 December 2026, build 6938](https://sigilmods.app/patches/2026-12-22-6938.md): 170 changes, 0 not in the official notes (The Broker Arrives for the Holidays...)
 - [20 December 2026, build 6916](https://sigilmods.app/patches/2026-12-20-6916.md): 4 changes, no notes on Steam
 - [19 December 2026, build 6915](https://sigilmods.app/patches/2026-12-19-6915.md): 40 changes, 0 not in the official notes (Street Brawl Hotfix - 12-19-2026)
 - [10 December 2026, build 6909](https://sigilmods.app/patches/2026-12-10-6909.md): 1 changes, no notes on Steam
@@ -429,7 +430,7 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 
 - [Abrams](https://sigilmods.app/patches/hero/abrams.md): 62 updates
 - [Apollo](https://sigilmods.app/patches/hero/apollo.md): 32 updates
-- [Baba](https://sigilmods.app/patches/hero/baba.md): 13 updates
+- [Baba](https://sigilmods.app/patches/hero/baba.md): 14 updates
 - [Bebop](https://sigilmods.app/patches/hero/bebop.md): 84 updates
 - [Billy](https://sigilmods.app/patches/hero/billy.md): 46 updates
 - [Calico](https://sigilmods.app/patches/hero/calico.md): 58 updates
@@ -442,15 +443,15 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 - [Haze](https://sigilmods.app/patches/hero/haze.md): 73 updates
 - [Holliday](https://sigilmods.app/patches/hero/holliday.md): 62 updates
 - [Infernus](https://sigilmods.app/patches/hero/infernus.md): 73 updates
-- [Ivy](https://sigilmods.app/patches/hero/ivy.md): 74 updates
-- [Kelvin](https://sigilmods.app/patches/hero/kelvin.md): 73 updates
+- [Ivy](https://sigilmods.app/patches/hero/ivy.md): 75 updates
+- [Kelvin](https://sigilmods.app/patches/hero/kelvin.md): 74 updates
 - [Lady Geist](https://sigilmods.app/patches/hero/lady-geist.md): 67 updates
 - [Lash](https://sigilmods.app/patches/hero/lash.md): 62 updates
 - [McGinnis](https://sigilmods.app/patches/hero/mcginnis.md): 78 updates
-- [Mina](https://sigilmods.app/patches/hero/mina.md): 39 updates
+- [Mina](https://sigilmods.app/patches/hero/mina.md): 40 updates
 - [Mirage](https://sigilmods.app/patches/hero/mirage.md): 77 updates
 - [Mo & Krill](https://sigilmods.app/patches/hero/mo-krill.md): 65 updates
-- [Nurse Harrow](https://sigilmods.app/patches/hero/nurse-harrow.md): 5 updates
+- [Nurse Harrow](https://sigilmods.app/patches/hero/nurse-harrow.md): 6 updates
 - [Paige](https://sigilmods.app/patches/hero/paige.md): 51 updates
 - [Paradox](https://sigilmods.app/patches/hero/paradox.md): 76 updates
 - [Pocket](https://sigilmods.app/patches/hero/pocket.md): 67 updates
@@ -461,7 +462,7 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 - [Silver](https://sigilmods.app/patches/hero/silver.md): 32 updates
 - [Sinclair](https://sigilmods.app/patches/hero/sinclair.md): 59 updates
 - [Solomon](https://sigilmods.app/patches/hero/solomon.md): 7 updates
-- [The Doorman](https://sigilmods.app/patches/hero/the-doorman.md): 50 updates
+- [The Doorman](https://sigilmods.app/patches/hero/the-doorman.md): 51 updates
 - [Venator](https://sigilmods.app/patches/hero/venator.md): 30 updates
 - [Victor](https://sigilmods.app/patches/hero/victor.md): 45 updates
 - [Vindicta](https://sigilmods.app/patches/hero/vindicta.md): 73 updates

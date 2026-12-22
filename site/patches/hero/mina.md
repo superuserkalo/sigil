@@ -1,8 +1,18 @@
 # Mina changes in every Deadlock patch
 
-> Every Deadlock update that changed Mina, newest first: 39 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 6, nerfed in 9. Latest: 19 Dec 2026.
+> Every Deadlock update that changed Mina, newest first: 40 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 6, nerfed in 9. Latest: 22 Dec 2026.
 
-39 Deadlock updates changed Mina between 18 August 2025 and 19 December 2026, read from the game files. The latest, build 6915, buffed Mina.
+40 Deadlock updates changed Mina between 18 August 2025 and 22 December 2026, read from the game files. The latest, build 6938, adjusted Mina.
+
+## 22 December 2026, build 6938 (adjusted)
+
+Love Bites only gains a prohibited-symbol display on its proc, with no change to values. Gameplay is effectively unchanged.
+
+Love Bites:
+
+- Damage proc modifier: Show prohibited symbol: none to yes
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 19 December 2026, build 6915 (buffed)
 

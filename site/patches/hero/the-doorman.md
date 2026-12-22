@@ -1,8 +1,18 @@
 # The Doorman changes in every Deadlock patch
 
-> Every Deadlock update that changed The Doorman, newest first: 50 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 7, nerfed in 14. Latest: 19 Dec 2026.
+> Every Deadlock update that changed The Doorman, newest first: 51 updates since 18 Aug 2025, each value old to new from the game files. Buffed in 7, nerfed in 14. Latest: 22 Dec 2026.
 
-50 Deadlock updates changed The Doorman between 18 August 2025 and 19 December 2026, read from the game files. The latest, build 6915, buffed The Doorman.
+51 Deadlock updates changed The Doorman between 18 August 2025 and 22 December 2026, read from the game files. The latest, build 6938, adjusted The Doorman.
+
+## 22 December 2026, build 6938 (adjusted)
+
+Hotel Guest's modifier state mask shows as changed, but the visible text is identical and truncated. Real impact cannot be judged.
+
+Hotel Guest:
+
+- Hotel modifier: Enabled state mask: MODIFIER_STATE_INVALID_TELEPORT_TARGET | MODIFIER_STATE_IGNORE_OUT_OF_PLAY_AREA_CHECK to MODIFIER_STATE_INVALID_TELEPORT_TARGET | MODIFIER_STATE_IGNORE_OUT_OF_PLAY_AREA_CHECK | MODIFIER_STATE_ESCAPABLE_BY_TELEPORT
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 19 December 2026, build 6915 (buffed)
 

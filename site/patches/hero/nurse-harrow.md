@@ -1,8 +1,26 @@
 # Nurse Harrow changes in every Deadlock patch
 
-> Every Deadlock update that changed Nurse Harrow, newest first: 5 updates since 20 Oct 2026, each value old to new from the game files. Buffed in 2, nerfed in 2. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Nurse Harrow, newest first: 6 updates since 20 Oct 2026, each value old to new from the game files. Buffed in 3, nerfed in 2. Latest: 22 Dec 2026.
 
-5 Deadlock updates changed Nurse Harrow between 20 October 2026 and 29 November 2026, read from the game files. The latest, build 6889, buffed Nurse Harrow.
+6 Deadlock updates changed Nurse Harrow between 20 October 2026 and 22 December 2026, read from the game files. The latest, build 6938, buffed Nurse Harrow.
+
+## 22 December 2026, build 6938 (buffed)
+
+Wretched Vapors now ignores obscuring blockers in targeting. Other changes are prohibited-symbol display only.
+
+Healing Needles:
+
+- Proc modifier: Show prohibited symbol: none to yes
+
+Lurking Terrors:
+
+- Immunity modifier: Show prohibited symbol: none to yes
+
+Wretched Vapors:
+
+- Targetting los check: none to Bounds_IgnoreObscureBlockers
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 29 November 2026, build 6889 (buffed)
 

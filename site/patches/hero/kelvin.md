@@ -1,8 +1,26 @@
 # Kelvin changes in every Deadlock patch
 
-> Every Deadlock update that changed Kelvin, newest first: 73 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 12, nerfed in 22. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Kelvin, newest first: 74 updates since 15 Aug 2024, each value old to new from the game files. Buffed in 13, nerfed in 22. Latest: 22 Dec 2026.
 
-73 Deadlock updates changed Kelvin between 15 August 2024 and 29 November 2026, read from the game files. The latest, build 6889, nerfed Kelvin.
+74 Deadlock updates changed Kelvin between 15 August 2024 and 22 December 2026, read from the game files. The latest, build 6938, buffed Kelvin.
+
+## 22 December 2026, build 6938 (buffed)
+
+Arctic Beam:
+
+- Buildup modifier: Enabled state mask: MODIFIER_STATE_SLOWED to MODIFIER_STATE_SLOWED | MODIFIER_STATE_COLD
+
+Frost Grenade:
+
+- Enemy aura modifier: M modifier provided by aura: Enabled state mask: none to MODIFIER_STATE_COLD
+- Ice grenade slow modifier: Enabled state mask: none to MODIFIER_STATE_COLD
+
+Frozen Shelter:
+
+- Ice dome modifier: Enemy aura modifier: M modifier provided by aura: Enabled state mask: MODIFIER_STATE_SLOWED to MODIFIER_STATE_SLOWED | MODIFIER_STATE_COLD
+- Ice dome modifier: Enemy freeze aura modifier: M modifier provided by aura: Enabled state mask: MODIFIER_STATE_COMMAND_RESTRICTED to MODIFIER_STATE_COMMAND_RESTRICTED | MODIFIER_STATE_COLD
+
+Update page: https://sigilmods.app/patches/2026-12-22-6938
 
 ## 29 November 2026, build 6889 (nerfed)
 
