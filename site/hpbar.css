@@ -3,7 +3,7 @@
    (the preview and the download), the controls' layout, and the bars the preview draws. The bar
    is drawn from the player's numbers in game pixels times --k. */
 
-.hp-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: stretch; margin-bottom: 32px; }
+.hp-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: start; margin-bottom: 32px; }
 .hp-view { min-width: 0; }
 .hp-ctl { display: grid; gap: 28px; min-width: 0; }
 .hp-grp__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
@@ -33,9 +33,9 @@
   --u: calc(var(--k) * 1px);
   position: relative; flex: none;
   width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
-  margin: calc(var(--fs) * var(--u) * 0.2) 0;
+  margin: calc(2 * var(--u)) 0 max(calc(2 * var(--u)), calc((var(--fs) + 6 - var(--h)) * var(--u)));
 }
-.hpb[data-place="above"] { margin-top: calc((var(--fs) + 6) * var(--u)); }
+.hpb[data-place="above"] { margin-top: calc((var(--fs) + 6) * var(--u)); margin-bottom: calc(2 * var(--u)); }
 .hpb__frame { position: absolute; inset: 0; background: var(--c-frame); }
 .hpb__inner, .hpb__ticks {
   position: absolute; left: calc(var(--l) * var(--u)); right: calc(var(--r) * var(--u));
@@ -58,16 +58,21 @@
 .hpb[data-crit] .hpb__fill { animation: hpb-crit 400ms ease-in-out infinite alternate; }
 @keyframes hpb-crit { to { filter: brightness(1.45); } }
 
-/* The health number, in the game's place for each choice. */
+/* The health number where the game draws it (SigilHpBar.numberAt): --nx is the text's anchor
+   edge and --ny the top of its box, in game pixels from the bar's top left. The game's label sits
+   above the bar with a heavy dark outline (text-shadow strength 5), so the digits stay whole over
+   the fill and the tick lines. Enemy numbers are washed pink. */
 .hpb__num {
-  position: absolute; top: 50%; right: calc(2 * var(--u));
-  font-size: calc(var(--fs) * var(--u) * 0.9); line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
-  color: #ffefd7; text-shadow: 0 0 calc(3 * var(--u)) rgb(0 0 0 / 0.9), 0 0 1px #000; white-space: nowrap; pointer-events: none;
-  transform: translateY(-50%) rotate(-3deg);
+  position: absolute; z-index: 2; top: calc(var(--ny) * var(--u)); left: calc(var(--nx) * var(--u));
+  font-size: calc(var(--fs) * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: #ffefd7; white-space: nowrap; pointer-events: none;
+  -webkit-text-stroke: calc(4 * var(--u)) #10130d; paint-order: stroke fill;
+  text-shadow: 0 0 calc(3 * var(--u)) rgb(16 19 13 / 0.9);
+  transform: translateX(-100%) rotate(-3deg); transform-origin: 100% 50%;
 }
-.hpb[data-place="center"] .hpb__num { right: auto; left: 50%; transform: translate(-50%, -50%) rotate(-3deg); }
-.hpb[data-place="left"] .hpb__num { right: auto; left: calc(10 * var(--u)); }
-.hpb[data-place="above"] .hpb__num { top: auto; bottom: calc(100% + 3 * var(--u)); right: auto; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.hpb[data-side="enemy"] .hpb__num { color: #ff9687; }
+.hpb__num[data-anchor="left"] { transform: rotate(-3deg); transform-origin: 0 50%; }
+.hpb__num[data-anchor="center"] { transform: translateX(-50%) rotate(-3deg); transform-origin: 50% 50%; }
 
 /* The download: the load order, the key, where the file goes. */
 .hp-get { display: grid; align-content: start; gap: 16px; padding: 20px; background: var(--field); border-radius: 4px; min-width: 0; }

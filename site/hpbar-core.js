@@ -111,6 +111,20 @@
 
   function border(h) { return Math.max(1, Math.min(3, Math.round(h / 6))); }
 
+  // Where the game draws the health number against the bar, in game pixels from the bar's left
+  // end, from unit_status_v2.css: #UnitStatus is 100 px wide (wider with a wider bar), the bar is
+  // centred in it with a 13 px left margin, and the label (4 px padding, margin-top 1 px) is
+  // right aligned 10 px from the panel's right edge unless a position moves it. `anchor` says
+  // which edge of the text `x` is; `top` is the top of the text box.
+  function numberAt(s) {
+    s = normalize(s);
+    var w = s.width, panel = Math.max(100, w + 21), bar = (panel - w - 13) / 2 + 13;
+    if (s.place === "left") return { anchor: "left", x: 17 + 4 - bar, top: 5 };
+    if (s.place === "center") return { anchor: "center", x: (panel - 13) / 2 + 13 - bar, top: 5 };
+    if (s.place === "above") return { anchor: "center", x: (panel - 13) / 2 + 13 - bar, top: -(s.size + 4) };
+    return { anchor: "right", x: panel - 10 - 4 - bar, top: 5 };
+  }
+
   // Rules for heroes only (.player). Every selector names the bar's own panel ids, so it outranks
   // the game's rule for the same part, which names one id.
   function rules(s) {
@@ -162,9 +176,11 @@
       var d = [];
       if (s.number === "always") d.push(["visibility", "visible"], ["opacity", "1"]);
       if (s.size !== STOCK.size) d.push(["font-size", px(s.size)]);
-      if (s.place === "center") d.push(["horizontal-align", "center"], ["margin-left", "0px"], ["margin-right", "0px"]);
-      else if (s.place === "left") d.push(["horizontal-align", "left"], ["margin-left", "10px"], ["margin-right", "0px"]);
-      else if (s.place === "above") d.push(["horizontal-align", "center"], ["margin-left", "0px"], ["margin-right", "0px"], ["margin-top", px(-(s.size + 8))]);
+      // The bar sits 13 px right of the panel's centre line (.player .UnitHealthbarContainer), so
+      // the number's margins carry the same 13 px to centre on the bar or start inside its left end.
+      if (s.place === "center") d.push(["horizontal-align", "center"], ["margin-left", "13px"], ["margin-right", "0px"]);
+      else if (s.place === "left") d.push(["horizontal-align", "left"], ["margin-left", "17px"], ["margin-right", "0px"]);
+      else if (s.place === "above") d.push(["horizontal-align", "center"], ["margin-left", "13px"], ["margin-right", "0px"], ["margin-top", px(-(s.size + 8))]);
       add(label, d);
     }
 
@@ -399,7 +415,7 @@
     STOCK: STOCK, RANGE: RANGE, SIDES: SIDES, PARTS: PARTS, PRESETS: PRESETS,
     LAYOUT_PATH: LAYOUT_PATH, STYLE_PATH: STYLE_PATH, LAYOUT_BUILD: LAYOUT_BUILD,
     normalize: normalize, preset: preset, presetOf: presetOf, hex: hex,
-    border: border, rules: rules, stylesheet: stylesheet, css: css, layout: layout, vcss: vcss, vxml: vxml,
+    border: border, numberAt: numberAt, rules: rules, stylesheet: stylesheet, css: css, layout: layout, vcss: vcss, vxml: vxml,
     buildMod: buildMod, fileName: F.fileName
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

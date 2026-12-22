@@ -186,16 +186,17 @@
     }
     // With the game setting the number shows on a bar you are hitting: the 60% one here.
     var shown = S.number === "always" || (S.number === "game" && hp === 0.6);
+    var at = C.numberAt(S);
     var style = "--k:" + k.toFixed(3) + ";--w:" + S.width + ";--h:" + S.height + ";--b:" + b + ";--l:" + left + ";--r:" + right +
       ";--fs:" + S.size + ";--hp:" + (hp * 100) + "%;--dmg:" + (dmg * 100) + "%" +
       ";--c-health:" + c.health + ";--c-damage:" + c.damage + ";--c-missing:" + c.missing + ";--c-frame:" + c.frame + ";--c-ticks:" + c.ticks +
       // The game draws its own tick colour see-through; a colour of yours is drawn solid.
       ";--t-op:" + (c.ticks === C.STOCK[sd].ticks ? (sd === "enemy" ? 0.6 : 0.8) : 1);
-    return '<div class="hpb" data-shape="' + S.shape + '" data-fill="' + S.fill + '" data-place="' + S.place + '"' +
+    return '<div class="hpb" data-side="' + sd + '" data-shape="' + S.shape + '" data-fill="' + S.fill + '" data-place="' + S.place + '"' +
       (hp < 0.25 && S.flash ? ' data-crit="1"' : "") + ' style="' + style + '">' +
       '<div class="hpb__frame"><div class="hpb__inner"><span class="hpb__dmg"></span><span class="hpb__fill"></span></div>' +
       '<div class="hpb__ticks">' + ticks + "</div></div>" +
-      (shown ? '<span class="hpb__num">' + Math.round(MAX_HP * hp) + "</span>" : "") + "</div>";
+      (shown ? '<span class="hpb__num" data-anchor="' + at.anchor + '" style="--nx:' + at.x + ";--ny:" + at.top + '">' + Math.round(MAX_HP * hp) + "</span>" : "") + "</div>";
   }
 
   function drawPreview() {

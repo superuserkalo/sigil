@@ -116,6 +116,17 @@ check("the layout keeps the game's panel tree and adds one stylesheet", () => {
   })(root);
 });
 
+check("the health number sits where the game's stylesheet puts it", () => {
+  // Stock: right aligned 10 px inside the bar's right end, its box 5 px below the bar's top.
+  assert.deepEqual(plain(B.numberAt({})), { anchor: "right", x: 69, top: 5 });
+  for (const width of [50, 79, 140]) {
+    assert.equal(B.numberAt({ width, place: "center" }).x, width / 2, "centre at width " + width);
+    assert.equal(B.numberAt({ width, place: "above" }).x, width / 2);
+  }
+  assert.equal(B.numberAt({ place: "above", size: 20 }).top, -24);
+  assert.equal(B.numberAt({ width: 140, place: "left" }).x, 4);
+});
+
 check("file names stay in pak01 to pak99", () => {
   assert.equal(B.fileName(3), "pak03_dir.vpk");
   assert.equal(B.fileName(140), "pak99_dir.vpk");

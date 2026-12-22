@@ -29,6 +29,13 @@ Every rule starts with `.player` (heroes only; troopers, guardians and bosses ke
 bars) and names two panel ids, so it outranks the game's rule for the same part (one id). A value
 left at stock writes no rule. The page's Markdown twin lists the controls.
 
+The health number (`#UnitHealthbarValue`, 18 px, 4 px padding, `margin-top: 1px`, right aligned
+10 px from the panel's right edge) overlaps the right end of the bar in the stock game: the panel
+is 100 px wide and the bar 79 px, centred with a 13 px left margin. `numberAt()` in
+`site/hpbar-core.js` works out each position from those numbers and the preview draws the text
+there, over the fill and tick lines with the game's dark outline. Centre and Above carry the 13 px
+margin so the number centres on the bar.
+
 ## How the files are written
 
 `site/hpbar-core.js` writes both files with the VPK, KV3 and resource writers of
