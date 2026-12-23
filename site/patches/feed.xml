@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-23T00:20:28Z</updated>
+  <updated>2026-12-23T04:40:39Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock build 6947, 22 Dec 2026: game file changes, no value changes</title>
+    <link href="https://sigilmods.app/patches/2026-12-22-6947"/>
+    <id>https://sigilmods.app/patches/2026-12-22-6947</id>
+    <published>2026-12-23T04:40:39Z</published>
+    <updated>2026-12-23T04:40:39Z</updated>
+    <summary>Deadlock build 6947 on 22 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
+    <content type="html">&lt;p&gt;Deadlock build 6947 on 22 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Game: Street Brawl: Christmas broker extra buy time none to 40&lt;/li&gt;&lt;li&gt;Items not in the shop: Wearer modifier: Taunted modifier: Enabled state mask MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MO... to MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_MANUAL_RELOAD_DISABLED | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_ST...&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock build 6942, 22 Dec 2026: game file changes, no value changes</title>
     <link href="https://sigilmods.app/patches/2026-12-22-6942"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-07T22:26:39Z</updated>
     <summary>Deadlock build 6762 on 7 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
     <content type="html">&lt;p&gt;Deadlock build 6762 on 7 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock patch notes 6 Oct 2026: Baba changed (build 6759)</title>
-    <link href="https://sigilmods.app/patches/2026-10-06-6759"/>
-    <id>https://sigilmods.app/patches/2026-10-06-6759</id>
-    <published>2026-10-07T00:03:03Z</published>
-    <updated>2026-10-07T00:03:03Z</updated>
-    <summary>Baba: two small, hard-to-read tweaks to a melee grace window and a barrier removal rule. Build 6759, 6 Oct 2026: 3 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.</summary>
-    <content type="html">&lt;p&gt;Baba: two small, hard-to-read tweaks to a melee grace window and a barrier removal rule. Build 6759, 6 Oct 2026: 3 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: Heavy melee end grace time 0.6 to none&lt;/li&gt;&lt;li&gt;Baba, Baba&amp;#x27;s Brew: Barrier modifier: Barrier behavior none to MODIFIER_BARRIER_BEHAVIOR_REMOVE_ON_DESTROY&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

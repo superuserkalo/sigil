@@ -61,14 +61,14 @@ Every Deadlock game build since 10 August 2024 that changed a tracked game data 
 - [Every Deadlock update](https://sigilmods.app/patches.md): the list, newest first, with counts per update
 - [Data as JSON](https://sigilmods.app/data/patches/index.json): every patch (id, build, date, kind, counts, url); one file per patch at https://sigilmods.app/data/patches/<id>.json with every change (entity_name, section_name, label, tier, old, new, unit, direction, notes status, stable id). Free, no key; credit "Sigil (sigilmods.app)".
 - [Atom feed](https://sigilmods.app/patches/feed.xml): the latest 40 updates
-- [Latest update: 22 December 2026, build 6942](https://sigilmods.app/patches/2026-12-22-6942.md)
+- [Latest update: 22 December 2026, build 6947](https://sigilmods.app/patches/2026-12-22-6947.md)
+- [22 December 2026, build 6942](https://sigilmods.app/patches/2026-12-22-6942.md)
 - [22 December 2026, build 6940](https://sigilmods.app/patches/2026-12-22-6940.md)
 - [22 December 2026, build 6938](https://sigilmods.app/patches/2026-12-22-6938.md)
 - [20 December 2026, build 6916](https://sigilmods.app/patches/2026-12-20-6916.md)
 - [19 December 2026, build 6915](https://sigilmods.app/patches/2026-12-19-6915.md)
 - [10 December 2026, build 6909](https://sigilmods.app/patches/2026-12-10-6909.md)
 - [10 December 2026, build 6905](https://sigilmods.app/patches/2026-12-10-6905.md)
-- [1 December 2026, build 6894](https://sigilmods.app/patches/2026-12-01-6894.md)
 - [Undocumented changes](https://sigilmods.app/patches/undocumented.md): changes Valve's Steam notes do not mention, and updates that changed hero or item values with no notes on Steam (an automatic check of wording)
 
 ### Changes by hero

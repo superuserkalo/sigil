@@ -2,6 +2,7 @@
 
 > Every Deadlock update since 10 Aug 2024, read from the game files: each hero, ability and item value old to new, the changes Valve's notes do not mention, and each hero's history. Free JSON and feed.
 
+- [22 December 2026, build 6947](https://sigilmods.app/patches/2026-12-22-6947.md): 3 changes, no notes on Steam
 - [22 December 2026, build 6942](https://sigilmods.app/patches/2026-12-22-6942.md): 1 changes, no notes on Steam
 - [22 December 2026, build 6940](https://sigilmods.app/patches/2026-12-22-6940.md): 3 changes, no notes on Steam
 - [22 December 2026, build 6938](https://sigilmods.app/patches/2026-12-22-6938.md): 170 changes, 0 not in the official notes (The Broker Arrives for the Holidays...)

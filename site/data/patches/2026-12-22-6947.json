@@ -1,0 +1,68 @@
+{
+ "schema": 2,
+ "id": "2026-12-22-6947",
+ "build": 6947,
+ "previous_build": 6942,
+ "date": "2026-12-22",
+ "time": "2026-12-23T04:40:39Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "27bc7cc394660cdb62e512492ed1a192b84bb265",
+  "previous_commit": "e4e5789b1e477ef35f3105e1756b0706704763d3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/e4e5789b1e47...27bc7cc39466"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "ebbe50c93ee434e66ebbfdfa0227a47f166c892ca4d28435ffdd5c794f6eea14",
+  "generated": "2026-12-23T04:41:16Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"game-m-streetbrawl-m-flchristmasbrokerextrabuytime","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_StreetBrawl/m_flChristmasBrokerExtraBuyTime","label":"Street Brawl: Christmas broker extra buy time","raw_label":true,"kind":"changed","layer":"mechanic","new":40,"unit":"","notes":"no_notes","text":"Game: Street Brawl: Christmas broker extra buy time none to 40","ai_label":"Street Brawl Christmas broker extra buy time"},
+ {"id":"items-not-in-the-shop-upgrade-secret-santa-m-flbotgiftdelay","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_secret_santa","section_name":"upgrade_secret_santa","stat":"struct:m_flBotGiftDelay","label":"Bot gift delay","raw_label":true,"kind":"changed","layer":"internal","old":60,"new":20,"unit":"","text":"Items not in the shop: Bot gift delay 60 to 20"},
+ {"id":"items-not-in-the-shop-upgrade-ugly-sweater-m-wearermodifier-m-tauntedmodifier-m-nenabledst","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_ugly_sweater","section_name":"upgrade_ugly_sweater","stat":"struct:m_WearerModifier/m_TauntedModifier/m_nEnabledStateMask","label":"Wearer modifier: Taunted modifier: Enabled state mask","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MO...","new":"MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_MANUAL_RELOAD_DISABLED | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_ST...","unit":"","notes":"no_notes","text":"Items not in the shop: Wearer modifier: Taunted modifier: Enabled state mask MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_STATE_SILENCED | MODIFIER_STATE_MUTED | MO... to MODIFIER_STATE_SHOOTING_FORCED_ON | MODIFIER_STATE_MANUAL_RELOAD_DISABLED | MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_MOVEMENT_INPUT_DISABLED | MODIFIER_ST...","ai_label":"Ugly Sweater taunted effect on wearer: enabled states"}
+ ]
+}
