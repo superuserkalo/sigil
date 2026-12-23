@@ -2,13 +2,39 @@
  "schema": 2,
  "about": "Deadlock game data changes per build, read from the game files. https://sigilmods.app/patches",
  "source": "https://github.com/SteamTracking/GameTracking-Deadlock",
- "updated": "2026-12-23T04:40:39Z",
+ "updated": "2026-12-23T13:11:59Z",
  "checked": {
-  "commit": "27bc7cc394660cdb62e512492ed1a192b84bb265",
-  "time": "2026-12-23T04:40:39Z",
-  "build": 6947
+  "commit": "c4d83d6456c2afed78622e1d3f95751b88bfc385",
+  "time": "2026-12-23T13:11:59Z",
+  "build": 6948
  },
  "patches": [
+  {
+   "id": "2026-12-23-6948",
+   "build": 6948,
+   "date": "2026-12-23",
+   "time": "2026-12-23T13:11:59Z",
+   "kind": "files-only",
+   "title": null,
+   "counts": {
+    "changes": 1,
+    "buffs": 0,
+    "nerfs": 0,
+    "added": 1,
+    "removed": 0,
+    "in_notes": 0,
+    "not_in_notes": 0,
+    "unmatched": 0,
+    "heroes": 0,
+    "items": 0,
+    "values": 0,
+    "mechanic": 1,
+    "internal": 0,
+    "folded": 0
+   },
+   "url": "https://sigilmods.app/patches/2026-12-23-6948",
+   "json": "https://sigilmods.app/data/patches/2026-12-23-6948.json"
+  },
   {
    "id": "2026-12-22-6947",
    "build": 6947,

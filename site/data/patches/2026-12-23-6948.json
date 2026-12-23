@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-12-23-6948",
+ "build": 6948,
+ "previous_build": 6947,
+ "date": "2026-12-23",
+ "time": "2026-12-23T13:11:59Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c4d83d6456c2afed78622e1d3f95751b88bfc385",
+  "previous_commit": "27bc7cc394660cdb62e512492ed1a192b84bb265",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/27bc7cc39466...c4d83d6456c2"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "f9afe482777303597f1ed4538a0357a573afe41e16e8146ae1bbf389c16296cb",
+  "generated": "2026-12-23T13:12:39Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"items-not-in-the-shop-upgrade-ghost-of-christmas-present-m-vecabilitiesexcludedfromimbue-m","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_ghost_of_christmas_present","section_name":"upgrade_ghost_of_christmas_present","stat":"struct:m_vecAbilitiesExcludedFromImbue/[=mirage_sand_phantom]","label":"Abilities excluded from imbue: mirage_sand_phantom","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Abilities excluded from imbue: mirage_sand_phantom","ai_label":"Mirage's Sand Phantom excluded from imbue"}
+ ]
+}
