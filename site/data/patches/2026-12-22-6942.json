@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-12-22-6942",
+ "build": 6942,
+ "previous_build": 6940,
+ "date": "2026-12-22",
+ "time": "2026-12-23T00:20:28Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "e4e5789b1e477ef35f3105e1756b0706704763d3",
+  "previous_commit": "2005c4adc1d488383973e40c4a07795ad7fb563f",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2005c4adc1d4...e4e5789b1e47"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "2b3e6a0b3866fc87b7c143170ae79116fc18cbeaf5966acdb2bd0f759c3b44f0",
+  "generated": "2026-12-23T00:21:00Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"items-not-in-the-shop-upgrade-gift-of-the-magi-m-autointrinsicmodifiers-modifier-gift-of-t","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_gift_of_the_magi","section_name":"upgrade_gift_of_the_magi","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_gift_of_the_magi]/m_GivenModifier/m_nAttributes","label":"Auto intrinsic modifiers: gift of the magi: Given modifier: Attributes","raw_label":true,"kind":"changed","layer":"mechanic","old":"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED","new":"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE","unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: gift of the magi: Given modifier: Attributes MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE","ai_label":"Gift of the Magi granted modifier attribute flags"}
+ ]
+}

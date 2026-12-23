@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-22T23:04:05Z</updated>
+  <updated>2026-12-23T00:20:28Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock build 6942, 22 Dec 2026: game file changes, no value changes</title>
+    <link href="https://sigilmods.app/patches/2026-12-22-6942"/>
+    <id>https://sigilmods.app/patches/2026-12-22-6942</id>
+    <published>2026-12-23T00:20:28Z</published>
+    <updated>2026-12-23T00:20:28Z</updated>
+    <summary>Deadlock build 6942 on 22 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
+    <content type="html">&lt;p&gt;Deadlock build 6942 on 22 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Items not in the shop: Auto intrinsic modifiers: gift of the magi: Given modifier: Attributes MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED to MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock patch notes 22 Dec 2026: game value changes (build 6940)</title>
     <link href="https://sigilmods.app/patches/2026-12-22-6940"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-07T00:03:03Z</updated>
     <summary>Baba: two small, hard-to-read tweaks to a melee grace window and a barrier removal rule. Build 6759, 6 Oct 2026: 3 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.</summary>
     <content type="html">&lt;p&gt;Baba: two small, hard-to-read tweaks to a melee grace window and a barrier removal rule. Build 6759, 6 Oct 2026: 3 changes to 1 hero, old to new from the game files. No patch notes on Steam for this build.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: Heavy melee end grace time 0.6 to none&lt;/li&gt;&lt;li&gt;Baba, Baba&amp;#x27;s Brew: Barrier modifier: Barrier behavior none to MODIFIER_BARRIER_BEHAVIOR_REMOVE_ON_DESTROY&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock patch notes 6 Oct 2026: Baba changed (build 6757)</title>
-    <link href="https://sigilmods.app/patches/2026-10-06-6757"/>
-    <id>https://sigilmods.app/patches/2026-10-06-6757</id>
-    <published>2026-10-06T21:03:12Z</published>
-    <updated>2026-10-06T21:03:12Z</updated>
-    <summary>Baba the pigeon lady joins as a new hero; Nurse Harrow gets level-up tweaks while in development. Build 6757, 6 Oct 2026: 15 changes to 3 heroes and 1 item, old to new from the game files.</summary>
-    <content type="html">&lt;p&gt;Baba the pigeon lady joins as a new hero; Nurse Harrow gets level-up tweaks while in development. Build 6757, 6 Oct 2026: 15 changes to 3 heroes and 1 item, old to new from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: New ability&lt;/li&gt;&lt;li&gt;Baba, Threadsap: New ability&lt;/li&gt;&lt;li&gt;Baba, Baba&amp;#x27;s Brew: New ability&lt;/li&gt;&lt;li&gt;Baba, Feed The Birds: New ability&lt;/li&gt;&lt;li&gt;Baba, Melee: New ability&lt;/li&gt;&lt;li&gt;Baba, Weapon: New ability&lt;/li&gt;&lt;li&gt;Baba: New hero&lt;/li&gt;&lt;li&gt;Nurse Harrow (in development): Standard level up upgrades: Modifier value base health from level 30 to 31&lt;/li&gt;&lt;li&gt;Nurse Harrow (in development): Standard level up upgrades: Modifier value base melee damage from level 1.2 to 1.58&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>
