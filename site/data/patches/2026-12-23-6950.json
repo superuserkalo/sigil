@@ -56,6 +56,6 @@
   "count": 1
  },
  "changes": [
- {"id":"items-not-in-the-shop-upgrade-no-peeking-m-autointrinsicmodifiers-modifier-no-peeking-hide","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_no_peeking","section_name":"upgrade_no_peeking","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_no_peeking_hider]/m_flTunnelEntranceDistance","label":"Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance","raw_label":true,"kind":"changed","layer":"mechanic","new":315,"unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance none to 315","ai_label":"No-peeking hider modifier: tunnel entrance distance"}
+ {"id":"items-not-in-the-shop-upgrade-no-peeking-m-autointrinsicmodifiers-modifier-no-peeking-hide","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_no_peeking","section_name":"upgrade_no_peeking","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_no_peeking_hider]/m_flTunnelEntranceDistance","label":"Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance","ai_label":"No-peeking hider modifier: tunnel entrance distance","raw_label":true,"kind":"changed","layer":"mechanic","new":315,"unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance none to 315"}
  ]
 }
