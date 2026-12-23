@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-23T14:42:52Z</updated>
+  <updated>2026-12-23T15:16:00Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock build 6950, 23 Dec 2026: game file changes, no value changes</title>
+    <link href="https://sigilmods.app/patches/2026-12-23-6950"/>
+    <id>https://sigilmods.app/patches/2026-12-23-6950</id>
+    <published>2026-12-23T15:16:00Z</published>
+    <updated>2026-12-23T15:16:00Z</updated>
+    <summary>Deadlock build 6950 on 23 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
+    <content type="html">&lt;p&gt;Deadlock build 6950 on 23 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Items not in the shop: Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance none to 315&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock build 6949, 23 Dec 2026: game file changes, no value changes</title>
     <link href="https://sigilmods.app/patches/2026-12-23-6949"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-09T22:59:17Z</updated>
     <summary>Deadlock build 6773 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
     <content type="html">&lt;p&gt;Deadlock build 6773 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock patch notes 9 Oct 2026: Solomon and Baba changed (build 6769)</title>
-    <link href="https://sigilmods.app/patches/2026-10-09-6769"/>
-    <id>https://sigilmods.app/patches/2026-10-09-6769</id>
-    <published>2026-10-09T21:02:16Z</published>
-    <updated>2026-10-09T21:02:16Z</updated>
-    <summary>Solomon, a new chess-themed hero, joins the roster with no stat values shown yet. Build 6769, 9 Oct 2026: 17 changes to 3 heroes, old to new from the game files.</summary>
-    <content type="html">&lt;p&gt;Solomon, a new chess-themed hero, joins the roster with no stat values shown yet. Build 6769, 9 Oct 2026: 17 changes to 3 heroes, old to new from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: New block: meleelifestealsf (ability properties: melee lifesteal: m subclass scale function)&lt;/li&gt;&lt;li&gt;Solomon, Rook Battery: New ability&lt;/li&gt;&lt;li&gt;Solomon, Kingside Knight: New ability&lt;/li&gt;&lt;li&gt;Solomon, Develop Queen: New ability&lt;/li&gt;&lt;li&gt;Solomon, Setup Bishop: New ability&lt;/li&gt;&lt;li&gt;Solomon, Melee: New ability&lt;/li&gt;&lt;li&gt;Solomon, Weapon: New ability&lt;/li&gt;&lt;li&gt;Solomon: New hero&lt;/li&gt;&lt;li&gt;Chesspiece bishop (NPC): New entry&lt;/li&gt;&lt;li&gt;Chesspiece queen (NPC): New entry&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

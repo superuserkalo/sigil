@@ -1,0 +1,61 @@
+{
+ "schema": 2,
+ "id": "2026-12-23-6950",
+ "build": 6950,
+ "previous_build": 6949,
+ "date": "2026-12-23",
+ "time": "2026-12-23T15:16:00Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "03a825eb5ac38751e6a3d45fc8d0f2313a48b724",
+  "previous_commit": "32a3b4edd2482a3d9362e11f5cc2ea36e3e945ac",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/32a3b4edd248...03a825eb5ac3"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 1,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 1,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "d9ef3adf1185dd1a677365ca0044aa89abe87ad9cb451674a24ab2394160d848",
+  "generated": "2026-12-23T15:16:41Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"items-not-in-the-shop-upgrade-no-peeking-m-autointrinsicmodifiers-modifier-no-peeking-hide","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_no_peeking","section_name":"upgrade_no_peeking","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_no_peeking_hider]/m_flTunnelEntranceDistance","label":"Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance","raw_label":true,"kind":"changed","layer":"mechanic","new":315,"unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: no peeking hider: Tunnel entrance distance none to 315","ai_label":"No-peeking hider modifier: tunnel entrance distance"}
+ ]
+}
