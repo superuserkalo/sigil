@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-23T13:11:59Z</updated>
+  <updated>2026-12-23T14:42:52Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock build 6949, 23 Dec 2026: game file changes, no value changes</title>
+    <link href="https://sigilmods.app/patches/2026-12-23-6949"/>
+    <id>https://sigilmods.app/patches/2026-12-23-6949</id>
+    <published>2026-12-23T14:42:52Z</published>
+    <updated>2026-12-23T14:42:52Z</updated>
+    <summary>Deadlock build 6949 on 23 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
+    <content type="html">&lt;p&gt;Deadlock build 6949 on 23 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Items not in the shop: Behaviour flag: require prediction off to on&lt;/li&gt;&lt;li&gt;Items not in the shop: Class citadel_item to upgrade_hand_warmers&lt;/li&gt;&lt;li&gt;Other abilities: Interrupted by: command restricted off to on&lt;/li&gt;&lt;li&gt;Other abilities: Interrupted by: is asleep on to off&lt;/li&gt;&lt;li&gt;Other abilities: Interrupted by: stunned on to off&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock build 6948, 23 Dec 2026: game file changes, no value changes</title>
     <link href="https://sigilmods.app/patches/2026-12-23-6948"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-09T21:02:16Z</updated>
     <summary>Solomon, a new chess-themed hero, joins the roster with no stat values shown yet. Build 6769, 9 Oct 2026: 17 changes to 3 heroes, old to new from the game files.</summary>
     <content type="html">&lt;p&gt;Solomon, a new chess-themed hero, joins the roster with no stat values shown yet. Build 6769, 9 Oct 2026: 17 changes to 3 heroes, old to new from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: New block: meleelifestealsf (ability properties: melee lifesteal: m subclass scale function)&lt;/li&gt;&lt;li&gt;Solomon, Rook Battery: New ability&lt;/li&gt;&lt;li&gt;Solomon, Kingside Knight: New ability&lt;/li&gt;&lt;li&gt;Solomon, Develop Queen: New ability&lt;/li&gt;&lt;li&gt;Solomon, Setup Bishop: New ability&lt;/li&gt;&lt;li&gt;Solomon, Melee: New ability&lt;/li&gt;&lt;li&gt;Solomon, Weapon: New ability&lt;/li&gt;&lt;li&gt;Solomon: New hero&lt;/li&gt;&lt;li&gt;Chesspiece bishop (NPC): New entry&lt;/li&gt;&lt;li&gt;Chesspiece queen (NPC): New entry&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;li&gt;Other abilities: New ability&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock build 6766, 8 Oct 2026: game file changes, no value changes</title>
-    <link href="https://sigilmods.app/patches/2026-10-08-6766"/>
-    <id>https://sigilmods.app/patches/2026-10-08-6766</id>
-    <published>2026-10-08T23:06:08Z</published>
-    <updated>2026-10-08T23:06:08Z</updated>
-    <summary>Deadlock build 6766 on 8 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
-    <content type="html">&lt;p&gt;Deadlock build 6766 on 8 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Baba, Granny Long Legs: Weapon offset crouch none to 25, -20, 60&lt;/li&gt;&lt;li&gt;Baba, Granny Long Legs: Weapon offset stand none to 25, -20, 140&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

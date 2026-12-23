@@ -56,6 +56,6 @@
   "count": 1
  },
  "changes": [
- {"id":"items-not-in-the-shop-upgrade-ghost-of-christmas-present-m-vecabilitiesexcludedfromimbue-m","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_ghost_of_christmas_present","section_name":"upgrade_ghost_of_christmas_present","stat":"struct:m_vecAbilitiesExcludedFromImbue/[=mirage_sand_phantom]","label":"Abilities excluded from imbue: mirage_sand_phantom","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Abilities excluded from imbue: mirage_sand_phantom","ai_label":"Mirage's Sand Phantom excluded from imbue"}
+ {"id":"items-not-in-the-shop-upgrade-ghost-of-christmas-present-m-vecabilitiesexcludedfromimbue-m","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_ghost_of_christmas_present","section_name":"upgrade_ghost_of_christmas_present","stat":"struct:m_vecAbilitiesExcludedFromImbue/[=mirage_sand_phantom]","label":"Abilities excluded from imbue: mirage_sand_phantom","ai_label":"Mirage's Sand Phantom excluded from imbue","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Abilities excluded from imbue: mirage_sand_phantom"}
  ]
 }
