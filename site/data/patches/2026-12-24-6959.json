@@ -1,0 +1,69 @@
+{
+ "schema": 2,
+ "id": "2026-12-24-6959",
+ "build": 6959,
+ "previous_build": 6957,
+ "date": "2026-12-24",
+ "time": "2026-12-24T23:08:45Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "c9f8e79ab9e770aaca097c28146d2289971d5a0e",
+  "previous_commit": "7ab0159c04b45703ca4f3e4c94042fe85cd821e9",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/7ab0159c04b4...c9f8e79ab9e7"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {
+  "citadel_ability_tier2boss_stomp": {
+   "name": "Stomp",
+   "icon": "/img/abilities/citadel_ability_tier2boss_stomp.webp"
+  }
+ },
+ "counts": {
+  "changes": 4,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 1,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 1,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3751ddfbd8da9327b431e6e4095911178a6416aa4621ef8f2f8bbc94ead8d934",
+  "generated": "2026-12-24T23:09:23Z",
+  "count": 1
+ },
+ "changes": [
+ {"id":"items-not-in-the-shop-upgrade-peppermint-m-autointrinsicmodifiers-modifier-peppermint-proc","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_peppermint","section_name":"upgrade_peppermint","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_peppermint_proc]/m_vecProcDamageTypes/[=CITADEL_DAMAGETYPE_PURE]","label":"Auto intrinsic modifiers: peppermint proc: Proc damage types: CITADEL_DAMAGETYPE_PURE","raw_label":true,"kind":"added","layer":"mechanic","unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: peppermint proc: Proc damage types: CITADEL_DAMAGETYPE_PURE","ai_label":"Peppermint proc damage type"},
+ {"id":"items-not-in-the-shop-upgrade-stocking-stuffer-m-autointrinsicmodifiers-modifier-stocking","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_stocking_stuffer","section_name":"upgrade_stocking_stuffer","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_stocking_stuffer]/m_sLocalizationName","label":"Auto intrinsic modifiers: stocking stuffer: Localization name","raw_label":true,"kind":"changed","layer":"internal","new":"modifier_stocking_stuffer","unit":"","text":"Items not in the shop: Auto intrinsic modifiers: stocking stuffer: Localization name none to modifier_stocking_stuffer"},
+ {"id":"other-abilities-stomp-m-bitsinterruptingstates-modifier-state-is-asleep","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_stomp","section_name":"Stomp","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_IS_ASLEEP","label":"Interrupted by: is asleep","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Interrupted by: is asleep off to on"},
+ {"id":"other-abilities-stomp-m-bitsinterruptingstates-modifier-state-stunned","group":"general","entity":"other_abilities","entity_name":"Other abilities","section":"citadel_ability_tier2boss_stomp","section_name":"Stomp","stat":"flag:m_bitsInterruptingStates:MODIFIER_STATE_STUNNED","label":"Interrupted by: stunned","kind":"changed","layer":"mechanic","old":"off","new":"on","unit":"","technical":true,"notes":"no_notes","text":"Other abilities: Interrupted by: stunned off to on"}
+ ]
+}
