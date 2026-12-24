@@ -1,8 +1,16 @@
 # Rem changes in every Deadlock patch
 
-> Every Deadlock update that changed Rem, newest first: 37 updates since 22 Jan 2026, each value old to new from the game files. Buffed in 10, nerfed in 2. Latest: 29 Nov 2026.
+> Every Deadlock update that changed Rem, newest first: 38 updates since 22 Jan 2026, each value old to new from the game files. Buffed in 10, nerfed in 2. Latest: 24 Dec 2026.
 
-37 Deadlock updates changed Rem between 22 January 2026 and 29 November 2026, read from the game files. The latest, build 6889, buffed Rem.
+38 Deadlock updates changed Rem between 22 January 2026 and 24 December 2026, read from the game files. The latest, build 6956, adjusted Rem.
+
+## 24 December 2026, build 6956 (adjusted)
+
+Tag Along:
+
+- Projectile infos: Primary: Behaviors: none to PBF_TouchAllEntitiesEachTick
+
+Update page: https://sigilmods.app/patches/2026-12-24-6956
 
 ## 29 November 2026, build 6889 (buffed)
 

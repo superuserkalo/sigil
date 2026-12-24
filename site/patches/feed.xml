@@ -5,8 +5,17 @@
   <link href="https://sigilmods.app/patches"/>
   <link rel="self" href="https://sigilmods.app/patches/feed.xml"/>
   <id>https://sigilmods.app/patches</id>
-  <updated>2026-12-24T01:08:51Z</updated>
+  <updated>2026-12-24T08:51:30Z</updated>
   <author><name>Sigil</name><uri>https://sigilmods.app/</uri></author>
+  <entry>
+    <title>Deadlock build 6956, 24 Dec 2026: game file changes, no value changes</title>
+    <link href="https://sigilmods.app/patches/2026-12-24-6956"/>
+    <id>https://sigilmods.app/patches/2026-12-24-6956</id>
+    <published>2026-12-24T08:51:30Z</published>
+    <updated>2026-12-24T08:51:30Z</updated>
+    <summary>Deadlock build 6956 on 24 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
+    <content type="html">&lt;p&gt;Deadlock build 6956 on 24 December 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Rem, Tag Along: Projectile infos: Primary: Behaviors  to PBF_TouchAllEntitiesEachTick&lt;/li&gt;&lt;li&gt;Items not in the shop: Auto intrinsic modifiers: peppermint proc: Invalidating damage flags none to &lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Deadlock build 6953, 23 Dec 2026: game file changes, no value changes</title>
     <link href="https://sigilmods.app/patches/2026-12-23-6953"/>
@@ -357,14 +366,5 @@
     <updated>2026-10-09T23:29:37Z</updated>
     <summary>Deadlock build 6774 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
     <content type="html">&lt;p&gt;Deadlock build 6774 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Deadlock build 6769, 9 Oct 2026: game file changes, no value changes</title>
-    <link href="https://sigilmods.app/patches/2026-10-09-6769-2"/>
-    <id>https://sigilmods.app/patches/2026-10-09-6769-2</id>
-    <published>2026-10-09T23:09:38Z</published>
-    <updated>2026-10-09T23:09:38Z</updated>
-    <summary>Deadlock build 6769 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.</summary>
-    <content type="html">&lt;p&gt;Deadlock build 6769 on 9 October 2026 changed game data files but no hero, ability or item values. The changed files and entries, read from the game files.&lt;/p&gt;&lt;ul&gt;&lt;/ul&gt;</content>
   </entry>
 </feed>

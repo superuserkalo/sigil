@@ -1,0 +1,83 @@
+{
+ "schema": 2,
+ "id": "2026-12-24-6956",
+ "build": 6956,
+ "previous_build": 6954,
+ "date": "2026-12-24",
+ "time": "2026-12-24T08:51:30Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "89dea6fb2270e5a37d8ad91a1d5e4245f812ce2b",
+  "previous_commit": "10736c70dcc96feca6cd9ce873c9a6a30090e6f3",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/10736c70dcc9...89dea6fb2270"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [
+   "hero_familiar"
+  ],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "abilities.vdata",
+   "about": "Abilities, weapons and shop items",
+   "status": "changed"
+  },
+  {
+   "file": "localization (English)",
+   "about": "Names and descriptions shown in the game",
+   "status": "changed"
+  }
+ ],
+ "entities": {
+  "hero_familiar": {
+   "name": "Rem",
+   "group": "heroes",
+   "slug": "rem",
+   "icon": "/img/heroes/rem.webp"
+  }
+ },
+ "abilities": {
+  "ability_familiar_attach": {
+   "name": "Tag Along",
+   "hero": "hero_familiar",
+   "slot": 2,
+   "icon": "/img/abilities/ability_familiar_attach.webp"
+  }
+ },
+ "counts": {
+  "changes": 2,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 1,
+  "items": 0,
+  "values": 0,
+  "mechanic": 2,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "3b305165aaa4e95821fd6e1d47661eb71221351400d5abcde02961acc307a8fa",
+  "generated": "2026-12-24T08:52:21Z",
+  "count": 2
+ },
+ "changes": [
+ {"id":"rem-tag-along-m-mapprojectileinfos-primary-m-nbehaviors","group":"heroes","entity":"hero_familiar","entity_name":"Rem","section":"ability_familiar_attach","section_name":"Tag Along","stat":"struct:m_mapProjectileInfos/primary/m_nBehaviors","label":"Projectile infos: Primary: Behaviors","raw_label":true,"kind":"changed","layer":"mechanic","old":"","new":"PBF_TouchAllEntitiesEachTick","unit":"","notes":"no_notes","text":"Rem, Tag Along: Projectile infos: Primary: Behaviors  to PBF_TouchAllEntitiesEachTick","ai_label":"Rem's Tag Along projectile touch behavior"},
+ {"id":"items-not-in-the-shop-upgrade-peppermint-m-autointrinsicmodifiers-modifier-peppermint-proc","group":"general","entity":"items_not_in_shop","entity_name":"Items not in the shop","section":"upgrade_peppermint","section_name":"upgrade_peppermint","stat":"struct:m_AutoIntrinsicModifiers/[=modifier_peppermint_proc]/m_nInvalidatingDamageFlags","label":"Auto intrinsic modifiers: peppermint proc: Invalidating damage flags","raw_label":true,"kind":"changed","layer":"mechanic","new":"","unit":"","notes":"no_notes","text":"Items not in the shop: Auto intrinsic modifiers: peppermint proc: Invalidating damage flags none to ","ai_label":"Peppermint proc: damage types that cancel its effect"}
+ ]
+}

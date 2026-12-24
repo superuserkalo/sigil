@@ -2,6 +2,7 @@
 
 > Every Deadlock update since 10 Aug 2024, read from the game files: each hero, ability and item value old to new, the changes Valve's notes do not mention, and each hero's history. Free JSON and feed.
 
+- [24 December 2026, build 6956](https://sigilmods.app/patches/2026-12-24-6956.md): 2 changes, no notes on Steam
 - [23 December 2026, build 6953](https://sigilmods.app/patches/2026-12-23-6953.md): 3 changes, no notes on Steam
 - [23 December 2026, build 6950](https://sigilmods.app/patches/2026-12-23-6950.md): 1 changes, no notes on Steam
 - [23 December 2026, build 6949](https://sigilmods.app/patches/2026-12-23-6949.md): 5 changes, no notes on Steam
@@ -463,7 +464,7 @@ Values are read from Valve's game files as published in GameTracking-Deadlock (h
 - [Paradox](https://sigilmods.app/patches/hero/paradox.md): 76 updates
 - [Pocket](https://sigilmods.app/patches/hero/pocket.md): 67 updates
 - [Rat King](https://sigilmods.app/patches/hero/rat-king.md): 8 updates
-- [Rem](https://sigilmods.app/patches/hero/rem.md): 37 updates
+- [Rem](https://sigilmods.app/patches/hero/rem.md): 38 updates
 - [Seven](https://sigilmods.app/patches/hero/seven.md): 69 updates
 - [Shiv](https://sigilmods.app/patches/hero/shiv.md): 82 updates
 - [Silver](https://sigilmods.app/patches/hero/silver.md): 32 updates
