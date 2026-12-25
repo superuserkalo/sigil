@@ -4,7 +4,7 @@
 
 157 Deadlock updates changed hero or item values with no patch notes from Valve on Steam, and 4 changes were missing from an update's notes. Both lists come from comparing the game files with Valve's Steam posts.
 
-Undocumented here means only that Valve's published notes on Steam do not mention it. Players also call these hidden, stealth or shadow changes. It says nothing about why: 91 of the 157 updates below changed five values or fewer, 366 of the 422 builds tracked here have no post on Steam at all, and notes may be on the official forum (https://forums.playdeadlock.com/forums/changelog.10/), which this page does not read.
+Undocumented here means only that Valve's published notes on Steam do not mention it. Players also call these hidden, stealth or shadow changes. It says nothing about why: 91 of the 157 updates below changed five values or fewer, 367 of the 423 builds tracked here have no post on Steam at all, and notes may be on the official forum (https://forums.playdeadlock.com/forums/changelog.10/), which this page does not read.
 
 ## Changes not in an update's notes
 

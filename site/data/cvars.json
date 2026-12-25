@@ -1,4 +1,4 @@
-{"schema":1,"note":"Deadlock's console variables and commands as the game's own data lists them (DumpSource2 via SteamTracking/GameTracking-Deadlock). Names, defaults, flags and help text are Valve's.","build":6960,"updated":"2026-12-25","fields":["name","kind","default","min","max","flags","help","added","changed","was"],"flags":["archive","cheat","client_can_execute","clientcmd_can_execute","clientdll","commandline_enforced","defensive","demo","developmentonly","dontrecord","enum_value","execute_immediately","execute_per_tick","gamedll","gameinfo_cannot_override","hidden","linked_concommand","menubar_item","notify","per_user","protected","reference","release","replicated","server_can_execute","server_cannot_query","snapshot_ignored","userinfo","vconsole_fuzzy_matching","vconsole_no_change_notify","vconsole_set_focus"],"history":{"command":{"sha":"67e466e84973bf2c19dd629fb84605a5e1a111ee","build":6938,"date":"2026-12-22T21:57:19Z"},"var":{"sha":"3545d6e48768fcefd23b2c54d0134c19e579ad8f","build":6960,"date":"2026-12-25T05:01:10Z"}},"items":[
+{"schema":1,"note":"Deadlock's console variables and commands as the game's own data lists them (DumpSource2 via SteamTracking/GameTracking-Deadlock). Names, defaults, flags and help text are Valve's.","build":6965,"updated":"2026-12-25","fields":["name","kind","default","min","max","flags","help","added","changed","was"],"flags":["archive","cheat","client_can_execute","clientcmd_can_execute","clientdll","commandline_enforced","defensive","demo","developmentonly","dontrecord","enum_value","execute_immediately","execute_per_tick","gamedll","gameinfo_cannot_override","hidden","linked_concommand","menubar_item","notify","per_user","protected","reference","release","replicated","server_can_execute","server_cannot_query","snapshot_ignored","userinfo","vconsole_fuzzy_matching","vconsole_no_change_notify","vconsole_set_focus"],"history":{"command":{"sha":"67e466e84973bf2c19dd629fb84605a5e1a111ee","build":6938,"date":"2026-12-22T21:57:19Z"},"var":{"sha":"7710b45d095368535a94595755d14ae212893aba","build":6965,"date":"2026-12-25T21:13:24Z"}},"items":[
 ["_fov","v","0",null,null,336,"Automates fov command to server.",null,null,null],
 ["_record","c",null,null,null,4194818,"Record a demo incrementally.",null,null,null],
 ["account_stats_dump","c",null,null,null,274,"Dumps out the currently cached account stat information",null,null,null],
@@ -765,7 +765,8 @@
 ["citadel_chat_fade_time_extension","v","7",null,null,336,null,null,null,null],
 ["citadel_chat_typing_indicator_fade_time","v","5",null,null,336,null,6711,null,null],
 ["citadel_check_walk_on_skyclip","v","true",null,null,8396818,null,6757,null,null],
-["citadel_christmas_broker_enabled","v","true",null,null,8396818,"Is the Christmas broker enabled?",6905,6938,"false"],
+["citadel_christmas_broker_closed_announcement_seen","v","false",null,null,524305,"Tracks if a player has seen the announcement that the Christmas Broker has been shut down",6965,null,null],
+["citadel_christmas_broker_enabled","v","false",null,null,8396818,"Is the Christmas broker enabled?",6905,6965,"true"],
 ["citadel_christmas_broker_offer","c",null,null,null,4202498,"[tier] Roll a Christmas Broker offer for your hero and open the broker menu. Tier is 1-4, random stocked tier if omitted.",6938,null,null],
 ["citadel_christmas_broker_show_unfinished_items","v","false",null,null,17,"Show unfinished items in the Christmas Broker shop view",6938,null,null],
 ["citadel_christmas_broker_test_announce","c",null,null,null,4202498,"<1-4> Play one of the four Christmas Broker arrival announcements without changing his stock. 1 = he opens shop with Tier 1, 2-4 = new supply of Tier 2-4.",6938,null,null],
@@ -1709,7 +1710,7 @@
 ["citadel_private_lobby_allow_no_players","v","true",null,null,272,"Allow for a private lobby to not have players to help test with spectating",null,null,null],
 ["citadel_private_lobby_bot_difficulty","v","0",null,null,4194321,null,null,null,null],
 ["citadel_private_lobby_cheats_enabled","v","false",null,null,4194321,null,null,null,null],
-["citadel_private_lobby_christmas_broker_enabled","v","true",null,null,4194321,null,6905,null,null],
+["citadel_private_lobby_christmas_broker_enabled","v","false",null,null,4194321,null,6905,6965,"true"],
 ["citadel_private_lobby_duplicate_heroes_enabled","v","false",null,null,4194321,null,null,null,null],
 ["citadel_private_lobby_is_publicly_visible","v","false",null,null,4194321,null,null,null,null],
 ["citadel_private_lobby_randomize_lanes","v","false",null,null,4194321,null,null,null,null],

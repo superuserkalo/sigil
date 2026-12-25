@@ -1,0 +1,63 @@
+{
+ "schema": 2,
+ "id": "2026-12-25-6965",
+ "build": 6965,
+ "previous_build": 6962,
+ "date": "2026-12-25",
+ "time": "2026-12-25T21:13:24Z",
+ "source": {
+  "repository": "https://github.com/SteamTracking/GameTracking-Deadlock",
+  "commit": "7710b45d095368535a94595755d14ae212893aba",
+  "previous_commit": "2959fb085a7431e0648547368564fa8ca0f21403",
+  "compare": "https://github.com/SteamTracking/GameTracking-Deadlock/compare/2959fb085a74...7710b45d0953"
+ },
+ "kind": "files-only",
+ "official_notes": null,
+ "notes": null,
+ "notes_checked": true,
+ "summary": {
+  "buffed": [],
+  "nerfed": [],
+  "adjusted": [],
+  "added": [],
+  "removed": []
+ },
+ "global": [],
+ "files": [
+  {
+   "file": "generic_data.vdata",
+   "about": "Game-wide rules: item prices, corrupted item downsides, objectives, souls",
+   "status": "changed"
+  }
+ ],
+ "entities": {},
+ "abilities": {},
+ "counts": {
+  "changes": 3,
+  "buffs": 0,
+  "nerfs": 0,
+  "added": 0,
+  "removed": 0,
+  "in_notes": 0,
+  "not_in_notes": 0,
+  "unmatched": 0,
+  "heroes": 0,
+  "items": 0,
+  "values": 0,
+  "mechanic": 3,
+  "internal": 0,
+  "folded": 0
+ },
+ "ai_labels": {
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt_version": 1,
+  "input_hash": "c0f775eb677903d940b43121c90ef9b6441992b449b49c007148f7f5234eb273",
+  "generated": "2026-12-25T21:13:57Z",
+  "count": 3
+ },
+ "changes": [
+ {"id":"game-m-flchristmasbrokerclosedannouncementduration","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flChristmasBrokerClosedAnnouncementDuration","label":"Christmas broker closed announcement duration","raw_label":true,"kind":"changed","layer":"mechanic","new":8,"unit":"","notes":"no_notes","text":"Game: Christmas broker closed announcement duration none to 8"},
+ {"id":"game-m-strchristmasbrokerclosedannouncementenddate","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_strChristmasBrokerClosedAnnouncementEndDate","label":"Christmas broker closed announcement end date","raw_label":true,"kind":"changed","layer":"mechanic","new":"2026-12-29","unit":"","notes":"no_notes","text":"Game: Christmas broker closed announcement end date none to 2026-12-29"},
+ {"id":"game-m-flchristmasbrokerclosedannouncementminutes","group":"general","entity":"game","entity_name":"Game","section":"game","section_name":"Economy and objectives","stat":"struct:m_flChristmasBrokerClosedAnnouncementMinutes","label":"Christmas broker closed announcement minutes","raw_label":true,"kind":"changed","layer":"mechanic","new":1,"unit":"","notes":"no_notes","text":"Game: Christmas broker closed announcement minutes none to 1"}
+ ]
+}
