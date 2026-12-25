@@ -1558,6 +1558,24 @@ pub fn addons_switched(state: &mut State, results: &[addons::AddonToggleResult])
     start_addon_scan(state);
 }
 
+/// After a refused switch: the folder may have changed outside Sigil since it was read, and a row
+/// left as it was would fail the same way on every press. Reads the folder again. True when the
+/// slot is already in the state asked for: its row is set at once, and there is no error to show.
+pub fn switch_refused(state: &mut State, game_root: &Path, slot: u16, enable: bool) -> bool {
+    let addons_dir = deadlock_core::deploy::addons_dir(game_root);
+    let on = addons::slot_name(slot, "_dir.vpk");
+    let off = format!("{on}{}", addons::DISABLED_SUFFIX);
+    let folder = addons::slot_folder(&addons_dir, slot);
+    let (from, to) = if enable { (off, on) } else { (on, off) };
+    let already = folder.join(&to).is_file() && !folder.join(&from).exists();
+    if already {
+        addons_switched(state, &[addons::AddonToggleResult { slot, from, to }]);
+    } else {
+        start_addon_scan(state);
+    }
+    already
+}
+
 /// The synchronous form for a headless scene, before `setup` has a waker.
 pub fn scan_addons_now(state: &mut State) {
     let read = read_addons(state.game_root.as_deref());
@@ -4622,7 +4640,9 @@ fn toggle_addon(state: &mut State, slot: u16, enable: bool, offer_undo: bool) {
             addons_switched(state, std::slice::from_ref(&result));
         }
         Err(error) => {
-            state.status = error.to_string();
+            if !switch_refused(state, &game_root, slot, enable) {
+                state.status = error.to_string();
+            }
         }
     }
 }

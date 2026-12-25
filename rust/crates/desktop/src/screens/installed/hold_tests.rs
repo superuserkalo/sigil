@@ -36,6 +36,10 @@ fn runtime(name: &str, list: bool) -> (Runtime<State>, std::path::PathBuf) {
     let mut s = crate::data::init_state();
     crate::bench_scenes::installed_stress_of(&mut s, 12);
     s.demo = false;
+    // The page's poll looks up requirements and missing previews on GameBanana: a test never does.
+    s.prefs.offline = true;
+    let ids: Vec<u64> = s.installed.library.mods.iter().filter_map(|m| m.gamebanana_id).collect();
+    s.installed.preview_tried.extend(ids);
     s.game_root = Some(root.clone());
     crate::data::scan_addons_now(&mut s);
     if list {
@@ -144,6 +148,37 @@ fn holds_place(list: bool) {
     press(&mut rt, "installed-show-All");
     settle(&mut rt);
     assert_ne!(cards(&rt, prefix), before, "back on All, the mod switched off is in Disabled");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// SGL-ZLDZ-92HW: another program renamed or removed slot files while Sigil showed the old rows.
+#[test]
+fn a_switch_on_a_stale_row_follows_the_folder() {
+    let _globals = crate::ui::test_globals();
+    let (mut rt, root) = runtime("stale", false);
+    let addons = deadlock_core::deploy::addons_dir(&root);
+    std::fs::rename(addons.join("pak01_dir.vpk"), addons.join("pak01_dir.vpk.disabled")).expect("rename");
+    assert_eq!(enabled(&rt, 1), Some(true), "the row is stale");
+    rt.state.status.clear();
+
+    // Already off on disk: the row follows, with no error.
+    rt.update(|s, _| super::toggle_one(s, 1, false));
+    assert_eq!(enabled(&rt, 1), Some(false), "the row shows what the folder holds");
+    assert_eq!(rt.state.status, "", "what the player asked for is no error");
+    land(&mut rt);
+    assert_eq!(enabled(&rt, 1), Some(false));
+    // The next press works.
+    rt.update(|s, _| super::toggle_one(s, 1, true));
+    assert!(addons.join("pak01_dir.vpk").is_file());
+    land(&mut rt);
+
+    // The file is gone: the error shows, and the row goes with the read it starts.
+    std::fs::remove_file(addons.join("pak02_dir.vpk")).expect("remove");
+    assert_eq!(enabled(&rt, 2), Some(true), "the row is stale");
+    rt.update(|s, _| super::toggle_one(s, 2, false));
+    assert!(rt.state.status.contains("not installed"), "{}", rt.state.status);
+    land(&mut rt);
+    assert_eq!(enabled(&rt, 2), None, "a row whose file is gone does not stay");
     let _ = std::fs::remove_dir_all(&root);
 }
 

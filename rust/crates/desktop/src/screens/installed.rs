@@ -4907,7 +4907,12 @@ pub(super) fn toggle_one(st: &mut State, slot: u16, enable: bool) {
             st.status = error.to_string();
             waiting::offer(st, deadlock_core::pending::PendingKind::TurnOff, vec![slot], true);
         }
-        Err(error) => st.status = error.to_string(),
+        // Another program switched, moved or removed the file since Sigil read the folder.
+        Err(error) => {
+            if !crate::data::switch_refused(st, &game_root, slot, enable) {
+                st.status = error.to_string();
+            }
+        }
     }
 }
 
