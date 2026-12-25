@@ -112,7 +112,9 @@
   var mode = saved.on && saved.heroes.length ? "mine" : "all";
   var toc = {};
   each(doc.querySelectorAll(".pd-toc li[data-t]"), function (li) { toc[li.getAttribute("data-t")] = li; });
-  var total = doc.querySelectorAll(".pd-r").length;
+  // A change is a row, a cell of a row (one tier of a stat) or a name in a row's list.
+  var CH = ".pd-ent [data-n]";
+  var total = doc.querySelectorAll(CH).length;
   var forced = false;
   var dirty = false;
   var cache = null;
@@ -122,10 +124,27 @@
     var rows = cache.get(ent);
     if (rows) return rows;
     var name = ent.querySelector("h3").textContent.toLowerCase();
-    rows = all(".pd-r", ent).map(function (r) {
-      var sec = r.parentNode.querySelector(".pd-sec th");
-      return { el: r, body: r.parentNode, n: r.getAttribute("data-n"),
-        text: name + " " + (sec ? sec.textContent.toLowerCase() : "") + " " + r.cells[0].textContent.toLowerCase() };
+    rows = [];
+    each(ent.querySelectorAll(".pd-t:not(.pd-t--k) > tbody"), function (body) {
+      var sec = "", block = "";
+      each(body.rows, function (r) {
+        if (r.classList.contains("pd-sec")) sec = r.textContent;
+        else if (r.classList.contains("pd-gh")) block = r.textContent;
+        if (!r.classList.contains("pd-r")) return;
+        if (!r.classList.contains("pd-r--in")) block = "";
+        var names = all(".pd-names li", r);
+        var label = r.querySelector(names.length ? ".pd-l" : "th").textContent;
+        var text = [name, sec, block, label].join(" ").toLowerCase();
+        rows.push({ el: r, body: body, names: names, text: text,
+          // Each change on the row: its status and, in a list of names, its own words.
+          chs: (r.hasAttribute("data-n") ? [r] : all("[data-n]", r)).map(function (c) {
+            var mark = c.querySelector(".pd-m__t");
+            var own = text;
+            if (names.length) own += " " + (c.textContent + " " + c.title).toLowerCase();
+            if (mark) own += " " + mark.textContent.toLowerCase() + mark.textContent.replace(/^T/, "tier ");
+            return { el: c, n: c.getAttribute("data-n"), text: own };
+          }) });
+      });
     });
     cache.set(ent, rows);
     return rows;
@@ -161,23 +180,40 @@
         var ok = mode !== "mine" || isMine;
         var eShown = 0;
         if (ok && !filtering) {
-          eShown = ent.querySelectorAll(".pd-r").length;
-          if (dirty) each(ent.querySelectorAll(".pd-r, .pd-kids, tbody, .pd-int"), function (x) { x.hidden = false; });
+          eShown = ent.querySelectorAll("[data-n]").length;
+          if (dirty) each(ent.querySelectorAll("tr, tbody, .pd-names li, .pd-int"), function (x) { x.hidden = false; });
         } else if (ok) {
           var bodies = new Map();
           rowsOf(ent).forEach(function (r) {
-            var hit = mode !== "not_in_notes" || r.n === "not_in_notes";
-            for (var i = 0; hit && i < terms.length; i++) if (r.text.indexOf(terms[i]) === -1) hit = false;
+            var hit = 0;
+            r.chs.forEach(function (c) {
+              var ok = (mode !== "not_in_notes" || c.n === "not_in_notes") &&
+                terms.every(function (t) { return c.text.indexOf(t) !== -1; });
+              if (r.names.length) c.el.hidden = !ok;
+              if (ok) hit++;
+            });
             r.el.hidden = !hit;
             // The values a row stands for go with it.
             var kids = r.el.nextElementSibling;
             if (kids && kids.classList.contains("pd-kids")) kids.hidden = !hit;
-            bodies.set(r.body, (bodies.get(r.body) || 0) + (hit ? 1 : 0));
-            if (hit) eShown++;
+            bodies.set(r.body, (bodies.get(r.body) || 0) + hit);
+            eShown += hit;
           });
-          bodies.forEach(function (n, body) { body.hidden = n === 0; });
+          bodies.forEach(function (n, body) {
+            body.hidden = n === 0;
+            // A block's name and a header of tiers stay only with a row of theirs.
+            each(body.querySelectorAll(".pd-gh, .pd-mh"), function (h) {
+              var cls = h.classList.contains("pd-gh") ? "pd-r--in" : "pd-r--m";
+              var used = false;
+              for (var x = h.nextElementSibling; x && !x.classList.contains("pd-gh"); x = x.nextElementSibling) {
+                if (x.classList.contains("pd-r") && !x.classList.contains(cls)) break;
+                if (x.classList.contains(cls) && !x.hidden) used = true;
+              }
+              h.hidden = !used;
+            });
+          });
           each(ent.querySelectorAll(".pd-int"), function (d) {
-            var n = d.querySelectorAll(".pd-r:not([hidden])").length;
+            var n = d.querySelectorAll("tr.pd-r:not([hidden])").length;
             d.hidden = n === 0;
             if (n) d.open = true;
           });

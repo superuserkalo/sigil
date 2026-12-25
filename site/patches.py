@@ -477,39 +477,320 @@ def dir_mark(d):
             f'<span class="vh"> ({"better" if d == "buff" else "worse"})</span>')
 
 
-def value_cells(ch):
-    """Old to new, the new value stronger. An upgrade's bonus keeps its sign, and a bonus that
-    appears or goes away is said in words, so it is never read as the ability's own value."""
+# ---- a run of changes as lines
+#
+# The data has one row per value. On the page, values that differ only by a tier or a number are
+# one line with a cell each, rows of one block share its name as a small heading, and parts whose
+# only change is the same are one line with their names. Every change keeps its own id on the page.
+
+# Values up to these lengths sit in the number columns; longer ones get a line of their own.
+# When both together stay under ONE_LINE they share that line, else each side has its own.
+SHORT_OLD, SHORT_NEW, FREE_NEW, ONE_LINE = 12, 14, 40, 34
+# This many parts (or entries) with the same single change become one line of names.
+SAME_LIMIT = 3
+# A run of cell lines gets one header row when it needs no more columns than this, and no more
+# characters across them; a cell of more characters than CELL_WIDE gets more room.
+HEAD_COLS, HEAD_CHARS, CELL_WIDE = 5, 42, 13
+# Names for internal ids that some update's English text has: build_all fills it.
+NAMES = {}
+_RAW_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)+$")
+_BLOCK = re.compile(r"^((?:New|Removed) (?:modifier|block)): (.+?) \((.+)\)$")
+_TIER_ITEMS = re.compile(r"^(.+), tier (\d+)(?: items)?$")
+_NUMBER = re.compile(r"(?<![\d.])\b(tier |T|t)?(\d+)\b(?![.%])|(?<=[a-z])(\d+)\b")
+_GENERIC = {"x", "y", "z"}
+
+
+def breakable(text):
+    """Escaped text whose long words may break after "_", "/", "|", "." and ":" and before a
+    capital, and nowhere else."""
+    def word(m):
+        w = m.group(0)
+        if len(w) < 22:
+            return w
+        w = re.sub(r"([_/|:]+|\.(?=[A-Za-z]))(?=.)", "\\1\0", w)
+        return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "\0", w)
+    return esc(re.sub(r"\S+", word, str(text))).replace("\0", "<wbr>")
+
+
+def sentence(text):
+    return text[:1].upper() + text[1:]
+
+
+def part_name(name):
+    """A part's name for reading: an internal id becomes its English name when some update has one,
+    else its words ("upgrade_candy_cane_hook" is "Candy cane hook")."""
+    name = str(name)
+    if not _RAW_ID.match(name):
+        return name
+    if NAMES.get(name):
+        return NAMES[name]
+    short = re.sub(r"^(?:upgrade|citadel_ability|citadel|ability)_(?=[a-z])", "", name)
+    return sentence(short.replace("_", " "))
+
+
+def clean_part(text):
+    """One step of a key path without the file's type prefixes."""
+    if _RAW_ID.match(text):
+        return text
+    text = re.sub(r"^E (?:item slot type |attack type |slot )?(?=[a-z])", "", text)
+    text = re.sub(r"^(?:[Mm]|Modifier value) (?=[a-z])", "", text)
+    if re.match(r"^MODIFIER[ _]VALUE[ _][A-Z_ ]+$", text):
+        text = text[15:].replace("_", " ").lower()
+    return sentence(text)
+
+
+def _words(text):
+    return [w for w in re.split(r"[^a-z0-9]+", str(text).lower()) if w]
+
+
+def label_parts(ch):
+    """A change's label as the steps of its path, without what the page already says: the
+    hero's or ability's own name in a block's name, and a bracket that repeats it."""
+    label = str(ch.get("label", ""))
+    m = _BLOCK.match(label)
+    if m:
+        kind, name, key = m.groups()
+        words = name.split()
+        own = [w for w in _words(ch.get("section")) if w not in ("ability", "citadel", "upgrade", "hero")]
+        hero = _words(short_key(ch.get("entity", "")))
+        for lead in (own, hero, _words(ch.get("section_name"))):
+            if lead and len(words) > len(lead) and [w.lower() for w in words[:len(lead)]] == lead:
+                words = words[len(lead):]
+        said = set(_words(name))
+        steps = key.split(": ")
+        if all(w in said or w in ("m", "modifier", "modifiers", "block") for w in _words(steps[-1])):
+            steps = steps[:-1]
+        return [kind] + [clean_part(x) for x in steps] + [sentence(" ".join(words))]
+    if is_counted(ch):
+        return [label]
+    return [clean_part(x) if x else x for x in label.split(": ")]
+
+
+def label_html(parts):
+    """The last step is the stat; the steps before it are quieter."""
+    parts = list(parts)
+    if len(parts) > 1 and parts[-1].lower() == "value":
+        parts.pop()
+    while len(parts) > 1 and (parts[-1].lower() in _GENERIC or parts[-1].isdigit()):
+        parts[-2:] = [f"{parts[-2]}: {parts[-1].lower()}"]
+    if len(parts) < 2:
+        return breakable(parts[0] if parts else "")
+    if len(parts) == 2:
+        return f'<span class="pd-path">{breakable(parts[0])}:</span> {breakable(parts[1])}'
+    path = ' <span aria-hidden="true">›</span> '.join(breakable(x) for x in parts[:-1])
+    return f'<span class="pd-path">{path} <span aria-hidden="true">›</span></span> {breakable(parts[-1])}'
+
+
+def is_short(ch):
+    return len(shown_value(ch, ch.get("old"))) <= SHORT_OLD and len(shown_value(ch, ch.get("new"))) <= SHORT_NEW
+
+
+def can_cell(ch):
+    return row_op(ch) == "changed" and not is_counted(ch) and not ch.get("children") and is_short(ch)
+
+
+def number_keys(ch, parts):
+    """Every way to read a label as "the same stat at number N": [((steps without it), name, N)]."""
+    if ch.get("tier"):
+        return [(("tier",) + tuple(parts), parts, "T", int(ch["tier"]))]
+    m = _TIER_ITEMS.match(parts[-1])
+    if m:
+        rest = parts[:-1] + [m.group(1)]
+        return [(("tier",) + tuple(rest), rest, "T", int(m.group(2)))]
+    out = []
+    for i, step in enumerate(parts):
+        for m in _NUMBER.finditer(step):
+            lead = "T" if m.group(1) else "#"
+            name = re.sub(r"\s+", " ", step[:m.start()] + step[m.end():]).strip(" ,")
+            if not name:
+                continue
+            rest = parts[:i] + [sentence(name)] + parts[i + 1:]
+            key = (lead, i, m.start()) + tuple(parts[:i] + [step[:m.start()] + "\0" + step[m.end():]] + parts[i + 1:])
+            out.append((key, rest, lead, int(m.group(2) or m.group(3))))
+    return out
+
+
+def as_lines(rows, ctx=""):
+    """Rows of one part as lines: {"ch", "parts"} for one change, {"cells": [(mark, change)],
+    "parts"} for a stat at several tiers or numbers."""
+    keys, members = [], {}
+    for ch in rows:
+        parts = label_parts(ch)
+        found = [(k + (ch.get("unit") or "",), rest, lead, n) for k, rest, lead, n in number_keys(ch, parts)] if can_cell(ch) else []
+        keys.append((ch, parts, found))
+        for k, _, _, n in found:
+            members.setdefault(k, set()).add(n)
+    lines, made = [], {}
+    for ch, parts, found in keys:
+        best = max(found, key=lambda t: len(members[t[0]]), default=None)
+        if best:
+            k, rest, lead, n = best
+            line = made.get(k)
+            if line is None or any(n == have for have, _ in line["at"]):
+                line = {"parts": rest, "lead": lead, "at": [], "ctx": ctx, "tier": ch.get("tier")}
+                lines.append(line)
+                made[k] = line
+            line["at"].append((n, ch))
+            line.setdefault("own", parts)
+        else:
+            lines.append({"ch": ch, "parts": parts, "ctx": ctx, "tier": ch.get("tier")})
+    return lines
+
+
+def settle(lines):
+    """Lines with one cell go back to plain rows, unless they share a part with a stat that has
+    several tiers: then all of its tiers line up in the same columns."""
+    tiers = any(len(x["at"]) > 1 and x["lead"] == "T" for x in lines if "at" in x)
+    out = []
+    for x in lines:
+        if "at" in x and len(x["at"]) == 1 and not (tiers and x["lead"] == "T"):
+            x = {"ch": x["at"][0][1], "parts": x["own"], "ctx": x["ctx"], "tier": x["tier"]}
+        elif "at" in x:
+            x["at"].sort(key=lambda t: t[0])
+        out.append(x)
+    return out
+
+
+def headed(lines):
+    """[(heading, [lines])]: lines on their own first, then the blocks that two or more share,
+    under the path they have in common, then the upgrades."""
+    plain, blocks, ups = [], OrderedDict(), []
+    for x in lines:
+        if x["tier"]:
+            ups.append(x)
+        elif len(x["parts"]) > 1:
+            blocks.setdefault(x["parts"][0], []).append(x)
+        else:
+            plain.append(x)
+    out = []
+    for first, xs in blocks.items():
+        if len(xs) < 2:
+            plain += xs
+            continue
+        n = 1
+        while all(len(x["parts"]) > n + 1 and x["parts"][n] == xs[0]["parts"][n] for x in xs):
+            n += 1
+        out.append((xs[0]["parts"][:n], [dict(x, parts=x["parts"][n:]) for x in xs]))
+    order = {id(x): i for i, x in enumerate(lines)}
+    plain.sort(key=lambda x: order[id(x)])
+    return ([(None, plain)] if plain else []) + out + ([(None, ups)] if ups else [])
+
+
+def same_key(ch):
+    """What must be equal for two parts' only changes to be said once, or None."""
+    if ch.get("children") or ch.get("tier"):
+        return None
+    return json.dumps([ch.get(k) for k in ("label", "kind", "old", "new", "unit", "direction", "count")]
+                      + [status(ch) == "not_in_notes"])
+
+
+def parts_of(rows):
+    """sections(), made shorter: [{"name", "lines", "rows"}] and, for parts whose only change is
+    the same, {"names": [(name, change)]}. Parts named "Downside: ..." become one, "Downside"."""
+    secs = [(name, srows) for name, srows in sections(rows)]
+    same = {}
+    for name, srows in secs:
+        if name and len(srows) == 1 and srows[0]["group"] == "general":
+            k = same_key(srows[0])
+            if k:
+                same.setdefault(k, []).append((name, srows[0]))
+    lead = {}
+    for name, srows in secs:
+        if ": " in name:
+            lead.setdefault(name.split(": ")[0], []).append(name)
+    out, done, listed = [], {}, set()
+    for name, srows in secs:
+        k = same_key(srows[0]) if len(srows) == 1 and name else None
+        if k and len(same.get(k, [])) >= SAME_LIMIT:
+            if k not in listed:
+                listed.add(k)
+                out.append({"name": "", "names": same[k], "rows": [ch for _, ch in same[k]]})
+            continue
+        first = name.split(": ")[0]
+        if len(lead.get(first, [])) >= SAME_LIMIT:
+            if first not in done:
+                done[first] = {"name": first, "lines": [], "rows": []}
+                out.append(done[first])
+            done[first]["lines"] += as_lines(srows, name[len(first) + 2:])
+            done[first]["rows"] += srows
+        else:
+            out.append({"name": name, "lines": as_lines(srows), "rows": srows})
+    for x in out:
+        if "lines" in x:
+            x["lines"] = settle(x["lines"])
+    for x in done.values():
+        x["lines"].sort(key=lambda line: "at" in line)  # one run of cells, under one header
+    # The lists first: they say the most in the least room.
+    return sorted(out, key=lambda x: "names" not in x)
+
+
+# ---- lines as HTML
+
+def value_line(ch):
+    """A long old or new value on its own line under the stat; each side wraps under its own start."""
+    old, new = shown_value(ch, ch.get("old")), shown_value(ch, ch.get("new"))
+    o = breakable(old) or "none"
+    n = f"<b>{breakable(new)}</b>" if new else '<span class="pd-none">removed</span>'
+    two = " pd-v--2" if len(old) > SHORT_OLD and len(old) + len(new or "removed") > ONE_LINE else ""
+    return (f'<span class="pd-v{two}"><span class="pd-v__o">{o}</span>'
+            f'<span class="pd-v__a"><span class="vh"> to </span></span><span class="pd-v__n">{n}{dir_mark(ch.get("direction"))}</span></span>')
+
+
+def is_long(ch, free):
+    return (len(shown_value(ch, ch.get("old"))) > SHORT_OLD
+            or len(shown_value(ch, ch.get("new"))) > (FREE_NEW if free else SHORT_NEW))
+
+
+def change_cells(label, ch, span=3, free=True):
+    """The stat and its values: old to new in two columns, the new value stronger, or on a line of
+    their own (over `span` columns) when they are long. `free`: nothing is beside the values, so
+    they may run on. An upgrade's bonus keeps its sign, and a bonus that appears or goes away is
+    said in words, so it is never read as the ability's own value."""
+    if is_long(ch, free):
+        return f'<th scope="row" colspan="{span}"><span class="pd-l">{label}</span>{value_line(ch)}</th>'
     old, new = ch.get("old"), ch.get("new")
     mark = dir_mark(ch.get("direction"))
+    o, n = shown_value(ch, old), shown_value(ch, new)
     if is_bonus(ch) and (old is None or new is None):
         if new is None:
-            return (f'<td class="pd-word" colspan="2"><span class="pd-none">bonus removed, was</span> '
-                    f'{esc(shown_value(ch, old))}{mark}</td>')
-        return (f'<td class="pd-word" colspan="2"><span class="pd-none">new bonus</span> '
-                f'<b>{esc(shown_value(ch, new))}</b>{mark}</td>')
-    o = esc(shown_value(ch, old)) or '<span class="pd-none">none</span>'
-    n = esc(shown_value(ch, new)) or '<span class="pd-none">removed</span>'
-    # A long value (a file path, a list of flags) may wrap; numbers never do.
-    lo = " pd-long" if len(shown_value(ch, old) or "") > 24 else ""
-    ln = " pd-long" if len(shown_value(ch, new) or "") > 24 else ""
-    return f'<td class="pd-old{lo}">{o}</td><td class="pd-new{ln}"><b>{n}</b>{mark}</td>'
+            return (f'<th scope="row">{label}</th><td class="pd-word" colspan="2"><span class="pd-none">bonus removed, was</span> '
+                    f'{esc(o)}{mark}</td>')
+        return (f'<th scope="row">{label}</th><td class="pd-word" colspan="2"><span class="pd-none">new bonus</span> '
+                f'<b>{esc(n)}</b>{mark}</td>')
+    o = esc(o) or '<span class="pd-none">none</span>'
+    long = " pd-long" if len(n) > SHORT_NEW else ""
+    n = f"<b>{breakable(n)}</b>" if n else '<b><span class="pd-none">removed</span></b>'
+    return f'<th scope="row">{label}</th><td class="pd-old">{o}</td><td class="pd-new{long}">{n}{mark}</td>'
 
 
-def quote_cell(p, ch, ent_name, seen):
-    """Valve's line for the change, the exception mark, or nothing. A line is printed once per
-    hero or item: the rows it also covers stay empty."""
-    if status(ch) == "not_in_notes":
-        return f'<td class="pd-q"><span class="pd-flag" title="{esc(NOT_IN_NOTES)}">Not in notes</span></td>'
+def quote_text(p, ch, ent_name, seen):
+    """Valve's line for the change, or "". A line is printed once per hero or item: the rows it
+    also covers stay empty."""
     line = note_text(p, ch).strip()
-    if not line or ch.get("note_ref") not in (None, "", False) or line in seen:
-        return '<td class="pd-q"></td>'
+    if status(ch) == "not_in_notes" or not line or ch.get("note_ref") not in (None, "", False) or line in seen:
+        return ""
     seen.add(line)
     lead = ent_name.lower() + ":"
     if line.lower().startswith(lead):
-        line = line[len(lead):].strip()
-        line = line[:1].upper() + line[1:]
-    return f'<td class="pd-q">{esc(line)}</td>'
+        line = sentence(line[len(lead):].strip())
+    return esc(line)
+
+
+def flag_html(marks=()):
+    """The exception mark; on a line of cells, with the cells it is about."""
+    at = f' {", ".join(marks)}' if marks else ""
+    return f'<span class="pd-flag" title="{esc(NOT_IN_NOTES)}">Not in notes{at}</span>'
+
+
+def line_note(p, x, ent_name, seen):
+    """What the notes say about a line: Valve's own words, the exception mark, or ""."""
+    if "ch" in x:
+        return flag_html() if status(x["ch"]) == "not_in_notes" else quote_text(p, x["ch"], ent_name, seen)
+    bits = [q for q in (quote_text(p, ch, ent_name, seen) for _, ch in x["at"]) if q]
+    miss = [cell_mark(x, n) for n, ch in x["at"] if status(ch) == "not_in_notes"]
+    if miss:
+        bits.insert(0, flag_html(miss if len(miss) < len(x["at"]) else ()))
+    return "<br>".join(bits)
 
 
 def tier_html(ch):
@@ -526,57 +807,224 @@ def kids_html(ch, span):
         return ""
     rows = []
     for k in kids:
+        label = breakable(k.get("label") or k.get("stat") or "")
         if k.get("old") is None and k.get("new") is None:
-            cells = '<td colspan="2"></td>'
+            body = f'<th scope="row" colspan="3">{label}</th>'
         else:
-            cells = value_cells(dict(k, direction=None))
-        rows.append(f'<tr class="pd-k"><th scope="row">{esc(k.get("label") or k.get("stat") or "")}</th>{cells}</tr>')
+            body = change_cells(label, dict(k, direction=None))
+        rows.append(f'<tr class="pd-k">{body}</tr>')
     return (f'<tr class="pd-kids"><td colspan="{span}"><details class="pd-sub fold">'
             f'<summary><span>{count(len(kids), "value")}</span></summary>'
-            f'<table class="pd-t pd-t--k"><colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup>'
+            f'<table class="pd-t pd-t--k"><colgroup><col class="pd-c-l"><col class="pd-c-old"><col></colgroup>'
             f'<tbody>{"".join(rows)}</tbody></table></details></td></tr>')
 
 
-def row_html(p, ch, has_notes, ent_name, seen):
-    tier = tier_html(ch)
-    op = row_op(ch)
-    q = quote_cell(p, ch, ent_name, seen) if has_notes else ""
-    label = esc(ch.get("label", ""))
-    if is_counted(ch):
-        body = f'<th scope="row" colspan="3">{tier}{label}</th>'
-    elif op != "changed":
-        sign = "+" if op == "added" else "−"
-        body = (f'<th scope="row" colspan="3">{tier}<span class="pd-kind pd-kind--{op}" aria-hidden="true">{sign}</span> '
-                f'{label}</th>')
+def op_mark(op):
+    sign = "+" if op == "added" else "−"
+    return f'<span class="pd-kind pd-kind--{op}" aria-hidden="true">{sign}</span> '
+
+
+def row_html(x, note, has_q, inside=False):
+    """One change on one line."""
+    ch, op = x["ch"], row_op(x["ch"])
+    label = f'{tier_html(ch)}<span>{ctx_label(x)}</span>' if ch.get("tier") else ctx_label(x)
+    # A label or a long value may use the notes column when there is no note in it.
+    wide = is_counted(ch) or op != "changed" or is_long(ch, not has_q)
+    q = f'<td class="pd-q">{note}</td>' if has_q and (note or not wide) else ""
+    span = 4 if has_q and not q else 3
+    if is_counted(ch) or op != "changed":
+        body = f'<th scope="row" colspan="{span}">{op_mark(op) if op != "changed" else ""}{label}</th>'
     else:
-        body = f'<th scope="row">{tier}{label}</th>{value_cells(ch)}'
-    return (f'<tr class="pd-r{" pd-r--up" if ch.get("tier") else ""}" id="{esc(ch["id"])}" data-n="{esc(status(ch))}">{body}{q}</tr>'
-            + kids_html(ch, 4 if has_notes else 3))
+        body = change_cells(label, ch, span, not has_q)
+    cls = "pd-r" + (" pd-r--up" if ch.get("tier") else "") + (" pd-r--in" if inside else "")
+    return (f'<tr class="{cls}" id="{esc(ch["id"])}" data-n="{esc(status(ch))}">{body}{q}</tr>'
+            + kids_html(ch, 4 if has_q else 3))
+
+
+def ctx_label(x):
+    """A line's label, with the name of the part it was in when its own words do not say it."""
+    label = label_html(x["parts"])
+    ctx = x.get("ctx")
+    if ctx and not set(_words(ctx)) - {"tech"} <= set(_words(" ".join(x["parts"]))):
+        label += f' <span class="pd-path">({esc(ctx)})</span>'
+    return label
+
+
+def cell_mark(x, n):
+    return f"T{n}" if x["lead"] == "T" else f"#{n}"
+
+
+def label_unit(x):
+    """A unit of more than one character is said with the stat, not in each of its cells."""
+    unit = x["at"][0][1].get("unit") or ""
+    return unit if len(unit) > 1 else ""
+
+
+def cell_values(x, ch):
+    """(old, new) as a cell shows them: the unit once, "" for a new value that is gone."""
+    old, new = shown_value(ch, ch.get("old")), shown_value(ch, ch.get("new"))
+    unit = ch.get("unit") or ""
+    if unit and old.endswith(unit) and (new.endswith(unit) or label_unit(x)):
+        old = old[:-len(unit)]
+    if label_unit(x) and new.endswith(unit):
+        new = new[:-len(unit)]
+    return old or "none", new
+
+
+def cell_chars(x):
+    return max(len(o) + len(n or "removed") for o, n in (cell_values(x, ch) for _, ch in x["at"]))
+
+
+def cell_html(x, n, ch):
+    """One tier (or number) of a stat: its mark, old to new."""
+    old, new = cell_values(x, ch)
+    gone = "none" if is_bonus(ch) else "removed"
+    return (f'<span class="pd-m__c" id="{esc(ch["id"])}" data-n="{esc(status(ch))}">'
+            f'<span class="pd-m__t">{cell_mark(x, n)} </span><span class="pd-m__o">{esc(old)}</span>'
+            f'<span class="pd-m__a"><span class="vh"> to </span></span>'
+            + (f"<b>{esc(new)}</b>" if new else f'<span class="pd-none">{gone}</span>')
+            + f'{dir_mark(ch.get("direction"))}</span>')
+
+
+def cells_html(x, note, cols, span, inside=False):
+    """A stat at several tiers on one line. `cols`: the columns of the run it is in (its header
+    names them), or None when the cells name themselves."""
+    at = dict(x["at"])
+    cells = "".join(cell_html(x, n, at[n]) if n in at else '<span class="pd-m__c pd-m__c--no">&nbsp;</span>'
+                    for n in (cols or list(at)))
+    size = (f" pd-m--{len(cols)}" if cols else "") + (" pd-m-wide" if cell_chars(x) > CELL_WIDE else "")
+    unit = f' <span class="pd-path">({esc(label_unit(x))})</span>' if label_unit(x) else ""
+    q = f'<span class="pd-m__q">{note}</span>' if note else ""
+    return (f'<tr class="pd-r pd-r--m{" pd-r--in" if inside else ""}"><th scope="row">{ctx_label(x)}{unit}</th>'
+            f'<td colspan="{span}"><span class="pd-m{size}">{cells}</span>{q}</td></tr>')
+
+
+def lines_html(lines, notes, has_q, inside=False):
+    """Lines in order; consecutive lines of cells share one header row when their columns fit."""
+    out, i, span = [], 0, 3 if has_q else 2
+    while i < len(lines):
+        x = lines[i]
+        if "ch" in x:
+            out.append(row_html(x, notes[id(x)], has_q, inside))
+            i += 1
+            continue
+        run = [x]
+        while i + len(run) < len(lines) and lines[i + len(run)].get("lead") == x["lead"]:
+            run.append(lines[i + len(run)])
+        cols = sorted({n for r in run for n, _ in r["at"]})
+        if len(run) < 2 or len(cols) > HEAD_COLS or len(cols) * max(map(cell_chars, run)) > HEAD_CHARS:
+            cols = None
+        if cols:
+            head = "".join(f"<span>{cell_mark(x, n)}</span>" for n in cols)
+            out.append(f'<tr class="pd-mh pd-mh--{len(cols)}" aria-hidden="true"><td></td><td colspan="{span}"><span class="pd-m pd-m--{len(cols)}">{head}</span></td></tr>')
+        out += [cells_html(r, notes[id(r)], cols, span, inside) for r in run]
+        i += len(run)
+    return "".join(out)
+
+
+def names_html(names, note, has_q):
+    """Parts whose only change is the same: the change once, then their names."""
+    ch, op = names[0][1], row_op(names[0][1])
+    x = {"ch": ch, "parts": label_parts(ch)}
+    shown = [part_name(n) for n, _ in names]
+    lis = []
+    for (raw, c), name in zip(names, shown):
+        if shown.count(name) > 1 and _RAW_ID.match(raw):
+            name = raw
+        title = f' title="{esc(raw)}"' if name != raw else ""
+        text = breakable(name)
+        if c.get("_anchor"):
+            text = f'<span id="{esc(c["_anchor"])}">{text}</span>'
+        lis.append(f'<li id="{esc(c["id"])}" data-n="{esc(status(c))}"{title}>{text}</li>')
+    label = label_html(x["parts"])
+    if op != "changed" or is_counted(ch):
+        label = f'<span class="pd-l">{op_mark(op) if op != "changed" else ""}{label} <span class="pd-count">×{len(names)}</span></span>'
+    else:
+        label = f'<span class="pd-l">{label} <span class="pd-count">×{len(names)}</span></span>{value_line(ch)}'
+    q = f'<td class="pd-q">{note}</td>' if has_q and note else ""
+    return (f'<tr class="pd-r pd-r--l"><th scope="row" colspan="{3 if q or not has_q else 4}">{label}'
+            f'<ul class="pd-names">{"".join(lis)}</ul></th>{q}</tr>')
 
 
 def table_html(b, p, e, rows, has_notes, caption):
-    head = ('<th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th>'
-            + ('<th scope="col">Official notes</th>' if has_notes else ""))
-    span = 4 if has_notes else 3
     seen = e.setdefault("_seen", set())
-    parts = sections(rows)
-    metas = [sec_meta(b, p, srows) for _, srows in parts]
+    parts = parts_of(rows)
+    notes = {}
+    for part in parts:
+        part["blocks"] = headed(part["lines"]) if "lines" in part else []
+        if has_notes:
+            for _, lines in part["blocks"]:
+                for x in lines:
+                    notes[id(x)] = line_note(p, x, e["name"], seen)
+            if "names" in part:
+                texts = [line_note(p, {"ch": ch}, e["name"], seen) for _, ch in part["names"]]
+                part["note"] = "<br>".join(OrderedDict.fromkeys(t for t in texts if t))
+        else:
+            notes.update((id(x), "") for _, lines in part["blocks"] for x in lines)
+    # The notes column takes its width only when a row has something in it.
+    has_q = any(notes.get(id(x)) for part in parts for _, lines in part["blocks"] for x in lines if "ch" in x)
+    has_q = has_q or any(part.get("note") for part in parts)
+    cells = any("at" in x for part in parts for _, lines in part["blocks"] for x in lines)
+    head = ('<th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th>'
+            + ('<th scope="col">Official notes</th>' if has_q else ""))
+    span = 4 if has_q else 3
     bodies = []
-    for (sname, srows), (src, slot) in zip(parts, metas):
-        # Base values first, then the upgrades in tier order (sections() sorts them that way).
-        out = [row_html(p, ch, has_notes, e["name"], seen) for ch in srows]
+    for part in parts:
+        src, slot = sec_meta(b, p, part["rows"])
+        out = [names_html(part["names"], part.get("note", ""), has_q)] if "names" in part else []
+        for path, lines in part["blocks"]:
+            if path:
+                out.append(f'<tr class="pd-gh"><th scope="rowgroup" colspan="{span}">{label_html(path)}</th></tr>')
+            out.append(lines_html(lines, notes, has_q, bool(path)))
         sec = ""
-        if sname:
+        if part["name"]:
             tile = ""
             if src:
                 tile = (f'<img class="pd-tile" src="{esc(src)}" width="28" height="28" alt="" loading="lazy" decoding="async">')
             slot_html = f'<span class="pd-slot">Ability {slot}</span>' if slot else ""
-            sec = (f'<tr class="pd-sec"><th scope="colgroup" colspan="{span}"><span class="pd-sec__in">{tile}'
-                   f'<span class="pd-sec__n">{esc(sname)}</span>{slot_html}</span></th></tr>')
+            name = part_name(part["name"])
+            title = f' title="{esc(part["name"])}"' if name != part["name"] else ""
+            own = part["rows"][0].get("_anchor")
+            at = f' id="{esc(own)}"' if own else ""
+            sec = (f'<tr class="pd-sec"{at}><th scope="colgroup" colspan="{span}"><span class="pd-sec__in">{tile}'
+                   f'<span class="pd-sec__n"{title}>{breakable(name)}</span>{slot_html}</span></th></tr>')
         bodies.append(f"<tbody>{sec}{''.join(out)}</tbody>")
-    cols = ('<col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new">' + ('<col>' if has_notes else ""))
-    return (f'<table class="pd-t{" pd-t--q" if has_notes else ""}"><caption class="vh">{esc(caption)}</caption>'
+    cols = '<col class="pd-c-l"><col class="pd-c-old">' + ('<col class="pd-c-new"><col>' if has_q else "<col>")
+    return (f'<table class="pd-t{" pd-t--q" if has_q else ""}{" pd-t--m" if cells else ""}"><caption class="vh">{esc(caption)}</caption>'
             f'<colgroup>{cols}</colgroup><thead class="vh"><tr>{head}</tr></thead>{"".join(bodies)}</table>')
+
+
+# Entries of the game's own files are named "Thing (kind)". Small ones share one section, named
+# after the kind, where each is a part.
+KINDS = {"map object": "Map objects", "NPC": "NPCs", "modifier": "Modifiers", "in development": "Heroes in development"}
+SMALL_ENTRY = 2
+
+
+def fold_entries(ents):
+    """General's entries, with the small ones of a kind as one entry when there are several. Their
+    names and ids stay, on the parts of that entry."""
+    def kind(e):
+        m = re.match(rf"^(.*) \(({"|".join(KINDS)})\)$", e["name"])
+        small = e["count"] <= SMALL_ENTRY and not e["folded"] and not (e["rows"] and e["internal"])
+        return m.groups() if m and small else None
+    kinds = [kind(e) for e in ents]
+    n = [k[1] for k in kinds if k]
+    made, out = {}, []
+    for e, k in zip(ents, kinds):
+        if not k or n.count(k[1]) < SAME_LIMIT:
+            out.append(e)
+            continue
+        name = KINDS[k[1]]
+        big = made.get(name)
+        if big is None:
+            big = made[name] = dict(e, key="pd-" + anchor(name), id="pd-" + anchor(name), name=name,
+                                    rows=[], internal=[], buffs=0, nerfs=0, count=0, icon="")
+            out.append(big)
+        for x in ("count", "buffs", "nerfs"):
+            big[x] += e[x]
+        for x in ("rows", "internal"):
+            big[x] += [dict(ch, section=e["key"], section_name=k[0], _anchor=e["id"]) for ch in e[x]]
+    return out
 
 
 VERDICTS = {"buff": ("buff", "▲", "buff"), "nerf": ("nerf", "▼", "nerf"), "mixed": ("mixed", "◆", "mixed")}
@@ -895,7 +1343,8 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
             continue
         gname = GROUP_NAMES.get(gkey, gkey.title())
         n = sum(e["count"] for e in ents)
-        parts = "".join(entity_html(b, p, e, has_notes, is_open) for e in ents)
+        shown = fold_entries(ents) if gkey == "general" else ents
+        parts = "".join(entity_html(b, p, e, has_notes, is_open) for e in shown)
         if gkey == "general":
             # Unreleased heroes, neutral camps and other game objects are named "Thing (kind)".
             # On a large update there are dozens; they sit behind one closed row so the update's
@@ -903,13 +1352,14 @@ def build_patch(b, p, patches, i, heroes, pages_header, pages_footer):
             tail = [e for e in ents if e["name"].rstrip().endswith(")")]
             if len(tail) > TAIL_LIMIT:
                 core = [e for e in ents if e not in tail]
+                rest = fold_entries(tail)
                 tn = sum(e["count"] for e in tail)
                 parts = ("".join(entity_html(b, p, e, has_notes, is_open) for e in core)
                          + f'<details class="pd-tail fold"><summary class="pd-ent__h"><h3>Other game data</h3>'
                          f'<span class="pd-count">{count(len(tail), "entry", "entries")}, {count(tn, "change")}</span>'
                          f'<span class="qa__mark" aria-hidden="true"></span></summary>'
                          f'<div class="pd-tail__b">'
-                         + "".join(entity_html(b, p, e, has_notes, False) for e in tail) + "</div></details>")
+                         + "".join(entity_html(b, p, e, has_notes, False) for e in rest) + "</div></details>")
         noun = {"heroes": ("hero", "heroes"), "items": ("item", "items")}.get(gkey)
         tail = f'<span class="pd-count">{count(len(ents), *noun)}</span>' if noun else ""
         body.append(f'<section class="pd-group" id="pd-g-{gkey}" data-g="{gkey}" aria-labelledby="pd-g-{gkey}-h">'
@@ -1578,13 +2028,12 @@ def undoc_row_html(p, ch):
     who = esc(ch.get("entity_name") or "")
     part = str(ch.get("section_name") or "")
     part = "" if part in ("", "Base stats") or ch.get("group") == "items" else f"{esc(part)}: "
-    if is_counted(ch) or row_op(ch) != "changed":
-        cells = '<td colspan="2"></td>'
-    else:
-        cells = value_cells(ch)
     # One span holds the line, so the name, the ability and the tier mark keep their spaces.
-    return (f'<tr class="pd-r"><th scope="row"><span><a class="pd-u__a" href="/patches/{esc(p["id"])}#{esc(ch["id"])}">'
-            f'{who}</a> <span class="pd-none">{part}</span>{tier_html(ch)}{esc(ch.get("label", ""))}</span></th>{cells}</tr>')
+    label = (f'<span><a class="pd-u__a" href="/patches/{esc(p["id"])}#{esc(ch["id"])}">'
+             f'{who}</a> <span class="pd-none">{part}</span>{tier_html(ch)}{breakable(ch.get("label", ""))}</span>')
+    if is_counted(ch) or row_op(ch) != "changed":
+        return f'<tr class="pd-r"><th scope="row" colspan="3">{label}</th></tr>'
+    return f'<tr class="pd-r">{change_cells(label, ch)}</tr>'
 
 
 def build_undocumented(b, patches, pages_header, pages_footer):
@@ -1606,7 +2055,7 @@ def build_undocumented(b, patches, pages_header, pages_footer):
             f'<span class="pd-count">{count(len(chs), "change")} not in notes</span></div>'
             f'<div class="pd-ent__b"><p class="pd-why">Official notes: {post}</p>'
             f'<table class="pd-t"><caption class="vh">Build {p["build"]}: changes not in the official notes</caption>'
-            f'<colgroup><col class="pd-c-l"><col class="pd-c-old"><col class="pd-c-new"></colgroup>'
+            f'<colgroup><col class="pd-c-l"><col class="pd-c-old"><col></colgroup>'
             f'<thead class="vh"><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>'
             f'<tbody>{"".join(undoc_row_html(p, ch) for ch in chs)}</tbody></table></div></section>')
 
@@ -1805,6 +2254,14 @@ def build_all(b, pages):
     HERO_SLUGS.clear()
     HERO_SLUGS.update({h["key"]: h["slug"] for h in hindex})
     HERO_LIST[:] = hindex
+    NAMES.clear()
+    for p in patches:  # newest first: the newest name wins
+        for table in ("entities", "abilities"):
+            for key, m in (p.get(table) or {}).items():
+                name = m.get("name") if isinstance(m, dict) else None
+                # A weapon's id is named after its hero; the text calls every one "Weapon".
+                if name and name != key and "weapon" not in key and not _RAW_ID.match(name):
+                    NAMES.setdefault(key, name)
     keep = set()
     for i, p in enumerate(patches):
         page, md = build_patch(b, p, patches, i, heroes, hdr, ftr)

@@ -129,6 +129,29 @@ Both say how much was folded; nothing is dropped without a row. Properties in
   longer changes Charge Delay (was +14s)" or "... T1 upgrade now changes Cooldown by -8s". For
   any other upgrade type it says "T2 upgrade value" and claims no more.
 
+### Rows on the page (`site/patches.py`)
+
+The JSON keeps one row per value; the page groups them (`parts_of`, `as_lines`, `headed`). The
+Markdown twins keep one line per value with the label as stored.
+
+- Values of one stat that differ only by a tier or a number in the label ("tier 2 items", an
+  upgrade's `tier`, "armor 3") are one line with a cell each. A run of such lines gets one header
+  row (T1 to T4) when the columns fit; otherwise, and on phones, each cell names itself. A unit of
+  more than one character is said with the stat.
+- Parts named "Downside: x" (three or more with the same lead) are one part, "Downside".
+- Rows that share the first steps of their key path sit under it as a small heading. Labels lose
+  the file's type prefixes, the hero's or ability's own name in a block's name, and a bracket that
+  repeats it (`label_parts`).
+- In General, three or more parts whose only change is the same are that change once and a list of
+  names. Entries of a kind (map objects, NPCs, modifiers, heroes in development) with one or two
+  changes share one section (`fold_entries`). Internal ids show the English name when some update
+  has one, else their words; the id stays in `title`.
+- Long values (`SHORT_OLD`, `SHORT_NEW`) go on their own line and break only where `breakable`
+  marks it.
+- Every change keeps its `id` and `data-n` on its row, cell or name, and every folded entry keeps
+  its own id, so old links land; `patches.js` counts and filters by `data-n`.
+  `patches_render_test.py` checks that every change of every published patch is on its page.
+
 ### Patch JSON (schema 2)
 
 Existing fields stay. Added:

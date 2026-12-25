@@ -232,7 +232,7 @@
    filter row, and for a single change the open hero's name. */
 .pd-group { margin-top: 48px; scroll-margin-top: var(--pd-tools); }
 .pd-key + .pd-group { margin-top: 32px; }
-.pd-group[hidden], .pd-ent[hidden], .pd-r[hidden], .pd-t tbody[hidden], .pd-glob[hidden], .pd-more[hidden], .pd-int[hidden] { display: none; }
+.pd-group[hidden], .pd-ent[hidden], .pd-r[hidden], .pd-gh[hidden], .pd-mh[hidden], .pd-names li[hidden], .pd-t tbody[hidden], .pd-glob[hidden], .pd-more[hidden], .pd-int[hidden] { display: none; }
 .pd-group__h {
   display: flex;
   align-items: baseline;
@@ -286,7 +286,7 @@
 .pd-ent__h .qa__mark { margin-left: 4px; }
 .pd-ent[data-g="items"] > .pd-ent__h { min-height: 44px; padding: 4px 0; }
 .pd-ent[data-g="items"] > .pd-ent__h h3 { font-size: var(--size-body); }
-.pd-ent__b { padding: 0 0 16px; }
+.pd-ent__b { padding: 0 0 24px; }
 .pd-verdict { white-space: nowrap; color: var(--prose); }
 .pd-verdict span[aria-hidden] { font-size: 0.75em; margin-right: 2px; }
 .pd-v-buff { color: var(--pd-buff); }
@@ -310,17 +310,18 @@
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-/* The stat, then its values right beside it, so a line reads across without a gap. */
-.pd-c-l { width: 44%; }
-.pd-t--q .pd-c-l { width: 31%; }
+/* The stat, then its values right beside it, so a line reads across without a gap. A table with
+   tiers side by side gives them more of the width. */
+.pd-c-l { width: 38%; }
+.pd-t--m .pd-c-l { width: 31%; }
 .pd-c-old { width: 96px; }
 .pd-c-new { width: 150px; }
 .pd-t td, .pd-t tbody th { padding: 6px 0; vertical-align: baseline; text-align: left; font-weight: 400; }
 .pd-t tbody th { color: var(--prose); padding-right: 16px; }
-.pd-sec th {
-  padding: 18px 0 6px !important;
-  color: var(--ink) !important;
-  font-weight: 600 !important;
+.pd-ent .pd-t .pd-sec th {
+  padding: 16px 0 6px;
+  color: var(--ink);
+  font-weight: 600;
 }
 /* An ability's head: its icon in a plain bordered tile, its name, its slot. Without an icon the
    name starts at the same edge as the rows under it. */
@@ -336,17 +337,65 @@
   object-fit: contain;
 }
 .pd-slot { font-size: var(--size-small); font-weight: 400; color: var(--muted); white-space: nowrap; }
-.pd-t tbody + tbody .pd-sec th { border-top: 1px solid var(--line); }
-.pd-t tbody:first-of-type .pd-sec th { padding-top: 4px !important; }
-.pd-r { scroll-margin-top: calc(var(--pd-tools) + 40px); }
-.pd-r:target { background: rgb(255 255 255 / 0.07); box-shadow: inset 2px 0 0 var(--ink); }
+/* The rule between two parts has the same room on both sides, so each head reads with its rows. */
+.pd-t tbody:not(:last-child)::after { content: ""; display: block; height: 10px; }
+.pd-t tbody + tbody > tr:first-child > * { border-top: 1px solid var(--line); }
+.pd-t tbody + tbody > .pd-r:first-child > * { padding-top: 14px; }
+.pd-ent .pd-t tbody:first-of-type .pd-sec th { padding-top: 4px; }
+/* Rows of one block of the game's files: its name once, small, and the rows set in under it. */
+.pd-t .pd-gh th { padding: 12px 0 4px; font-size: var(--size-small); color: var(--muted); }
+.pd-t .pd-sec + .pd-gh th { padding-top: 2px; }
+.pd-gh .pd-path { color: inherit; }
+.pd-t .pd-r--in > th { padding-left: 14px; }
+.pd-path { color: var(--muted); }
+.pd-r, .pd-sec, .pd-m__c, .pd-names li, .pd-names span { scroll-margin-top: calc(var(--pd-tools) + 40px); }
+.pd-r:target, .pd-m__c:target, .pd-names li:target, .pd-names li:has(> :target) { background: rgb(255 255 255 / 0.07); box-shadow: inset 2px 0 0 var(--ink); }
 .pd-r:target th { padding-left: 10px; }
+.pd-m__c:target, .pd-names li:target, .pd-names li:has(> :target) { box-shadow: -8px 0 0 rgb(255 255 255 / 0.07), -10px 0 0 var(--ink); }
 @media (hover: hover) {
   .pd-r:hover { background: var(--pd-row); }
 }
 .pd-t td.pd-old { text-align: right; color: var(--muted); white-space: nowrap; }
 .pd-t td.pd-new { white-space: nowrap; }
-.pd-new::before { content: "\2192"; color: var(--muted); margin: 0 10px; }
+/* The arrow hangs before the value, so a value that wraps stays under its own start. */
+.pd-t td.pd-new { position: relative; padding-left: 35px; }
+.pd-new::before, .pd-v__a::before, .pd-m__a::before { content: "\2192"; color: var(--muted); }
+.pd-new::before { position: absolute; left: 10px; }
+/* A long value: on its own line under the stat, each side under its own start. */
+.pd-l { display: block; }
+.pd-l .pd-count { margin-left: 6px; }
+.pd-v { display: grid; grid-template-columns: auto 15px minmax(0, 1fr); gap: 0 10px; margin-top: 2px; color: var(--muted); }
+.pd-v--2 { grid-template-columns: 15px minmax(0, 1fr); }
+.pd-v--2 > .pd-v__o { grid-column: 2; }
+.pd-v b { color: var(--ink); font-weight: 600; }
+/* One stat at several tiers: a cell each, in the columns the header row names. Without a header
+   every cell starts with its own mark. */
+.pd-t .pd-mh td { padding: 4px 0 2px; font-size: var(--size-small); color: var(--muted); }
+.pd-m { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 4px 12px; }
+.pd-m-wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.pd-m--1 { grid-template-columns: minmax(0, 1fr); }
+.pd-m--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pd-m--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pd-m--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pd-m--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pd-m__c { white-space: nowrap; color: var(--muted); }
+.pd-m__c b { color: var(--ink); font-weight: 600; }
+.pd-m__t { display: inline-block; min-width: 22px; margin-right: 4px; font-size: var(--size-small); }
+/* Under a header the mark is only read out. */
+.pd-m[class*="pd-m--"] > .pd-m__c > .pd-m__t { position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pd-m__a { margin: 0 6px; }
+.pd-m__q { display: block; margin-top: 4px; font-size: var(--size-small); line-height: 1.45; color: var(--muted); }
+@media (max-width: 1100px) {
+  .pd-t--m .pd-c-l { width: 26%; }
+  .pd-m { column-gap: 8px; }
+  .pd-mh--5 { display: none; }
+  .pd-m.pd-m--5 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .pd-m.pd-m--5 > .pd-m__c--no { display: none; }
+  .pd-m.pd-m--5[class] > .pd-m__c > .pd-m__t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+/* Parts whose only change is the same: the change, then their names in columns. */
+.pd-names { list-style: none; margin: 8px 0 4px; padding: 0; columns: 3; column-gap: 24px; color: var(--muted); }
+.pd-names li { break-inside: avoid; padding: 2px 0 2px 1em; text-indent: -1em; }
 .pd-new b { color: var(--ink); font-weight: 600; }
 .pd-new .pd-none { font-weight: 400; }
 .pd-dir { display: inline-block; margin-left: 6px; font-size: 0.7em; vertical-align: 0.1em; }
@@ -355,6 +404,7 @@
 .pd-tier {
   --p1: var(--ink); --p2: rgb(255 255 255 / 0.22); --p3: rgb(255 255 255 / 0.22);
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   width: 58px;
@@ -377,7 +427,7 @@
 .pd-tier[data-t="2"] { --p2: var(--ink); }
 .pd-tier[data-t="3"], .pd-tier[data-t="4"], .pd-tier[data-t="5"] { --p2: var(--ink); --p3: var(--ink); }
 .pd-t tbody th:has(> .pd-tier) { display: flex; align-items: baseline; }
-.pd-t td.pd-word { white-space: normal; padding-left: 28px; }
+.pd-t td.pd-word { white-space: normal; padding-left: 35px; }
 .pd-word b { color: var(--ink); font-weight: 600; }
 .pd-kind { display: inline-block; width: 1em; font-weight: 600; }
 .pd-kind--added { color: var(--pd-buff); }
@@ -403,7 +453,7 @@
 .pd-int[open] > summary::before, .pd-sub[open] > summary::before { transform: rotate(45deg); }
 .pd-int > summary > span, .pd-sub > summary > span { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .pd-int > summary > span { color: var(--prose); }
-.pd-int .pd-t tbody th, .pd-int .pd-t td, .pd-t--k tbody th, .pd-t--k td { color: var(--muted); overflow-wrap: anywhere; }
+.pd-int .pd-t tbody th, .pd-int .pd-t td, .pd-t--k tbody th, .pd-t--k td { color: var(--muted); }
 .pd-t--k { font-size: var(--size-small); margin: 0 0 6px 14px; width: calc(100% - 14px); }
 .pd-t--k .pd-new b { color: var(--prose); font-weight: 400; }
 
@@ -535,13 +585,24 @@
   /* A change reads as two or three short lines: the stat, old to new, then Valve's line. */
   .pd-t, .pd-t tbody { display: block; width: 100%; }
   .pd-t colgroup { display: none; }
+  .pd-t tr.pd-gh, .pd-t tr.pd-gh > th { display: block; }
+  .pd-t tr.pd-mh { display: none; }
+  .pd-m[class*="pd-m--"] { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .pd-m.pd-m-wide[class] { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .pd-m__c--no { display: none; }
+  .pd-m[class*="pd-m--"] > .pd-m__c > .pd-m__t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .pd-t tr.pd-r--m > td { grid-column: 1 / -1; padding-top: 2px; }
+  .pd-names { columns: 2; column-gap: 16px; }
   .pd-t tr.pd-r { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; padding: 7px 0; }
   .pd-t tr.pd-r > * { padding: 0; }
   .pd-t tr.pd-r > th { grid-column: 1 / -1; padding-right: 0; }
   .pd-t td.pd-old { text-align: left; }
   .pd-t td.pd-q { grid-column: 1 / -1; padding: 2px 0 0; }
   .pd-t td.pd-q:empty { display: none; }
-  .pd-t td.pd-word { grid-column: 1 / -1; padding-left: 60px; }
+  .pd-t tr.pd-r > td.pd-new { padding-left: 35px; }
+  .pd-t tr.pd-r--in > * { padding-left: 14px; }
+  .pd-t tr.pd-r--in > td.pd-new { padding-left: 35px; }
+  .pd-t tr.pd-r > td.pd-word { grid-column: 1 / -1; padding-left: 60px; }
   .pd-t tr.pd-r--up > td.pd-old { padding-left: 60px; }
   .pd-kids, .pd-kids > td { display: block; }
   .pd-t--k { width: calc(100% - 14px); }
@@ -580,12 +641,10 @@
   .pd-more__src a { display: inline-block; padding: 12px 0; }
 }
 
-/* Long engine values (file paths) wrap instead of widening the row. */
-.pd-t th, .pd-t td, .pd-t td b, .pd-kid { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
-@media (max-width: 640px) {
-  .pd-t td.pd-old, .pd-t td.pd-new { white-space: normal; }
-}
-.pd-t td.pd-long { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+/* Long names break where the page marked it (after "_", "/", "|", before a capital); anywhere else
+   only when one piece is wider than its line. */
+.pd-t th, .pd-t td, .pd-v > *, .pd-names li { overflow-wrap: break-word; min-width: 0; }
+.pd-t td.pd-long { white-space: normal; }
 .pd-files li { break-inside: avoid; overflow-wrap: anywhere; }
 .pd-files code { overflow-wrap: anywhere; word-break: break-word; }
 
