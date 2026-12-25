@@ -41,11 +41,12 @@
           how: c.how || "",
           by: c.by,
           mod: !!c.mod,
+          pak: c.pak || null,
           bench: c.avg || c.low ? { avg: c.avg, low: c.low, estAvg: c.estAvg, estLow: c.estLow } : null,
           lines: c.gameinfo || [],
           choiceLabel: c.choiceLabel || "",
           choice: (c.choice || []).map(function (x) {
-            return { id: x.id, label: x.title, text: x.text, lines: x.gameinfo || [], bench: x.avg || x.low ? { avg: x.avg, low: x.low } : null, isDefault: x.default };
+            return { id: x.id, label: x.title, text: x.text, lines: x.gameinfo || [], pak: x.pak || null, bench: x.avg || x.low ? { avg: x.avg, low: x.low } : null, isDefault: x.default };
           }),
           // CompLock's own defaults: HUD++ is always in its pack.
           on: c.id === "hud" ? true : !!c.on,
@@ -514,7 +515,7 @@
 
   // ------------------------------------------------------------------ the summary
 
-  // What the pack holds, for "Your pack": { on: [{ row, state, label }], mods: [row], lines,
+  // What the pack holds, for "Your pack": { on: [{ row, state, label }], mods: [{ row, label, pak }], lines,
   // settings }. `label` is the variant's or choice's name, "" for a plain row.
   function summary(m, pack) {
     var res = compose(m, pack);
@@ -526,7 +527,8 @@
       if (r.kind === "complock") {
         var c = r.choice.filter(function (x) { return x.id === u.state; })[0];
         label = c ? c.label : "";
-        if (r.mod) mods.push({ row: r, label: label });
+        // pak: { file, size }, CompLock's name for the download and its size.
+        if (r.mod) mods.push({ row: r, label: label, pak: (c && c.pak) || r.pak });
       } else if (u.state === "base") label = "As " + res.base.name + " has it";
       else if (exact(r, u.state) !== null) label = u.state.slice(1);
       else {

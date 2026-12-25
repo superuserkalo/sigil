@@ -313,7 +313,7 @@ check("the size shown is the zip's size", () => {
 });
 
 check("a file name with a path in it is refused", () => {
-  ["../x", "a/b", "c:\\x", ""].forEach((name) => assert.throws(() => Z.zip([{ name, data: "x" }], when)));
+  ["../x", "a/../b", "/a", "a//b", "c:\\x", ""].forEach((name) => assert.throws(() => Z.zip([{ name, data: "x" }], when)));
 });
 
 check("Python's zipfile reads it (skipped without python3)", () => {

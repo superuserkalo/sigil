@@ -1,5 +1,5 @@
 {
- "about": "CompLock for /deadlock-config's Pack mode, from jcStanii/Complock-App (MIT) by scripts/site-complock.py. The mods are linked on deadlockconfig.com, never copied.",
+ "about": "CompLock for /deadlock-config's Pack mode, from jcStanii/Complock-App (MIT) by scripts/site-complock.py. The mods are downloaded from deadlockconfig.com by the zip's setup, never copied here.",
  "source": {
   "repo": "jcStanii/Complock-App",
   "commit": "7e02cbc21446ecb44ba08a62a11ca078e2111dd3",
@@ -568,6 +568,10 @@
    "vs": "over the stock HUD",
    "on": false,
    "mod": true,
+   "pak": {
+    "file": "hud.vpk",
+    "size": 854956
+   },
    "gameinfo": [],
    "updated": "2026-12-10",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-12-10-hud",
@@ -580,6 +584,10 @@
      "avg": null,
      "low": null,
      "default": false,
+     "pak": {
+      "file": "hud_vanilla.vpk",
+      "size": 855094
+     },
      "gameinfo": []
     },
     {
@@ -589,6 +597,7 @@
      "avg": "+1.8%",
      "low": "+3.0%",
      "default": true,
+     "pak": null,
      "gameinfo": [
       [
        "citadel_damage_text_batching_window_individual",
@@ -603,6 +612,10 @@
      "avg": "+2.8%",
      "low": "+5.4%",
      "default": false,
+     "pak": {
+      "file": "hud_nodamage.vpk",
+      "size": 855288
+     },
      "gameinfo": [
       [
        "citadel_damage_text_batching_window_individual",
@@ -627,6 +640,10 @@
    "vs": "",
    "on": true,
    "mod": true,
+   "pak": {
+    "file": "soundcap.vpk",
+    "size": 7611
+   },
    "gameinfo": [],
    "updated": "2026-11-08",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-08-soundcap"
@@ -646,6 +663,7 @@
    "vs": "",
    "on": true,
    "mod": true,
+   "pak": null,
    "gameinfo": [],
    "updated": "2026-11-23",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-23-particles",
@@ -658,6 +676,10 @@
      "avg": "+7.7%",
      "low": "+5.1%",
      "default": true,
+     "pak": {
+      "file": "particlepruning_stocktracers.vpk",
+      "size": 2818436
+     },
      "gameinfo": []
     },
     {
@@ -667,6 +689,10 @@
      "avg": "+9.3%",
      "low": "+6.3%",
      "default": false,
+     "pak": {
+      "file": "particlepruning.vpk",
+      "size": 3526214
+     },
      "gameinfo": []
     }
    ]
@@ -686,6 +712,10 @@
    "vs": "",
    "on": false,
    "mod": true,
+   "pak": {
+    "file": "lowdetailmap.vpk",
+    "size": 13456428
+   },
    "gameinfo": [],
    "updated": "2026-12-11",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-12-11-lowdetailmap"
@@ -705,6 +735,10 @@
    "vs": "",
    "on": false,
    "mod": true,
+   "pak": {
+    "file": "brighterlighting.vpk",
+    "size": 32867
+   },
    "gameinfo": [],
    "updated": "2026-11-04",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-04-brighterlighting"
@@ -724,6 +758,10 @@
    "vs": "",
    "on": false,
    "mod": true,
+   "pak": {
+    "file": "nocloth_dir.vpk",
+    "size": 108857509
+   },
    "gameinfo": [
     [
      "cloth_update",
@@ -748,6 +786,7 @@
    "vs": "",
    "on": false,
    "mod": false,
+   "pak": null,
    "gameinfo": [
     [
      "cl_disable_ragdolls",
@@ -772,6 +811,10 @@
    "vs": "",
    "on": false,
    "mod": true,
+   "pak": {
+    "file": "hpbars.vpk",
+    "size": 6878
+   },
    "gameinfo": [],
    "updated": "2026-11-26",
    "changelog": "https://deadlockconfig.com/docs/changelog/#cl-2026-11-26-hpbars"
@@ -791,6 +834,7 @@
    "vs": "",
    "on": false,
    "mod": false,
+   "pak": null,
    "gameinfo": [
     [
      "citadel_unit_status_breakpoint_line_small_amt",

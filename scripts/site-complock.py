@@ -8,8 +8,8 @@ included, in jcStani's Complock-App repository under the MIT licence
   config  CompLock's gameinfo.gi as a config the page patches with (the same diff and
           classification as every community config: deadlock-core's export_complock test)
   rows    CompLock's own rows: title, line, catch, numbers, versions and gameinfo.gi lines.
-          The mods themselves (the .vpk files) are never copied: the page links to
-          deadlockconfig.com for them.
+          The mods themselves (the .vpk files) are never copied: the zip's setup downloads them
+          from deadlockconfig.com by the name kept here.
   bench   where CompLock's numbers come from, and its scale for the pack estimate
 
 Images, clips and the mods' files are left out on purpose: they are on CompLock's site, not
@@ -73,7 +73,12 @@ def lines(d):
     return [[k, str(v)] for k, v in (d or {}).items()]
 
 
-def row(o, group):
+def pak(files, name):
+    """The mod's name in CompLock's list and the bytes to download: what the zip's setup fetches."""
+    return {"file": name, "size": sum(p["csize"] for p in files[name]["parts"])} if name else None
+
+
+def row(o, group, files):
     out = {
         "id": o["id"],
         "group": group,
@@ -90,6 +95,7 @@ def row(o, group):
         "on": bool(o.get("on")),
         # A pak to download from deadlockconfig.com, or none (a gameinfo.gi line only).
         "mod": bool(o.get("pak") or o.get("choice") and any(c.get("pak") for c in o["choice"])),
+        "pak": pak(files, o.get("pak")),
         "gameinfo": lines(o.get("gameinfo")),
         "updated": (o.get("updated") or {}).get("date", ""),
         "changelog": SITE + (o.get("updated") or {}).get("href", "") if (o.get("updated") or {}).get("href") else "",
@@ -103,6 +109,7 @@ def row(o, group):
             "avg": pct(c.get("avg")),
             "low": pct(c.get("low")),
             "default": bool(c.get("default")),
+            "pak": pak(files, c.get("pak") or (o.get("variants") or {}).get(c.get("flag"))),
             "gameinfo": lines(c.get("gameinfo")),
         } for c in o["choice"]]
     return out
@@ -141,10 +148,11 @@ def main():
     })
     hud = next(b for b in data["base"] if b["id"] == "hud")
     groups = {g["id"]: g for g in data["group"]}
-    rows = [row(hud, "hud")] + [row(o, o["group"]) for o in data["option"]]
+    files = data["files"]
+    rows = [row(hud, "hud", files)] + [row(o, o["group"], files) for o in data["option"]]
     out = {
         "about": "CompLock for /deadlock-config's Pack mode, from " + REPO + " (MIT) by scripts/site-complock.py. "
-                 "The mods are linked on deadlockconfig.com, never copied.",
+                 "The mods are downloaded from deadlockconfig.com by the zip's setup, never copied here.",
         "source": {
             "repo": REPO,
             "commit": sha,

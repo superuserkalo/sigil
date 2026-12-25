@@ -110,7 +110,11 @@ async function check(name, fn) {
         if (f && fs.statSync(path.join(dir, f)).size > 0) zip = fs.readFileSync(path.join(dir, f), "latin1");
       }
       assert.ok(zip, "no zip arrived");
-      ["gameinfo.gi", "gameinfo.gi.original", "autoexec.cfg", "launch-options.txt", "README.txt", "LICENSE-CompLock.txt"].forEach((n) => assert.ok(zip.includes(n), n + " missing"));
+      ["Install.bat", "Uninstall.bat", "install.sh", "setup/setup.ps1", "setup/setup.py", "setup/build.json", "game/citadel/gameinfo.gi",
+        "game/citadel/cfg/autoexec.cfg", "README.txt", "setup/LICENSE-CompLock.txt"].forEach((n) => assert.ok(zip.includes(n), n + " missing"));
+      ["hud.vpk", "soundcap.vpk", "particlepruning_stocktracers.vpk"].forEach((n) => assert.ok(zip.includes(n), "the build lacks CompLock's " + n));
+      assert.ok(/Game citadel\/addons/.test(zip), "the addons folder is not mounted");
+      assert.ok(!zip.includes("Paste into a ConVars section"), "a list of lines to paste went in");
       assert.ok(/r_farz\s+"?5200/.test(zip), "the patched gameinfo.gi lacks the slider's value");
       assert.ok(zip.includes("fps_max 240"), "autoexec.cfg lacks fps_max");
       assert.ok(zip.includes("-novid"), "launch options missing");

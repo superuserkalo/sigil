@@ -404,7 +404,7 @@
 
   // ---------------------------------------------------------------- the files and the zip
 
-  function fmtBytes(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB"; }
+  function fmtBytes(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB"; }
   function videoSet(c) { return c.video[Math.min(S.perf.video, c.video.length - 1)]; }
 
   function fileStatus(f) {
@@ -417,109 +417,144 @@
     }
     return { ok: true, text: "" };
   }
-  function patchedGameinfo(c) {
-    if (!gameinfoFile || !fileStatus(gameinfoFile).ok) return null;
-    try { return P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text; } catch (_) { return null; }
+  // Valve's current gameinfo.gi, read from the public game file tracker when a file is made:
+  // { text, sha }. The site keeps no copy of it.
+  var STOCK_URLS = ["https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/master/game/citadel/gameinfo.gi",
+    "https://cdn.jsdelivr.net/gh/SteamTracking/GameTracking-Deadlock@master/game/citadel/gameinfo.gi"];
+  var stockGet = null;
+  function fetchBytes(url) {
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 10000);
+    return fetch(url, { signal: stop.signal }).then(function (r) {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.arrayBuffer();
+    }).finally(function () { clearTimeout(timer); });
+  }
+  function stockGameinfo() {
+    if (stockGet) return stockGet;
+    var from = function (i) {
+      return fetchBytes(STOCK_URLS[i]).then(function (buf) {
+        var text = new TextDecoder().decode(buf);
+        if (buf.byteLength > 1024 * 1024 || !P.looksLikeGameinfo(text)) throw new Error("Not a gameinfo.gi");
+        if (!window.crypto || !crypto.subtle) return { text: text, sha: "" };
+        return crypto.subtle.digest("SHA-256", buf).then(function (d) {
+          return { text: text, sha: Array.prototype.map.call(new Uint8Array(d), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") };
+        });
+      }).catch(function (err) { if (i + 1 < STOCK_URLS.length) return from(i + 1); throw err; });
+    };
+    stockGet = from(0).catch(function (err) {
+      if (window.console) console.error(err);
+      stockGet = null;
+      throw new Error("Deadlock's gameinfo.gi did not load. Try again, or choose yours under Files.");
+    });
+    return stockGet;
+  }
+  // The whole gameinfo.gi of the build, on the visitor's own file or Valve's current one, with the
+  // addons folder mounted: { text, sha }, sha for Valve's.
+  function builtGameinfo(c) {
+    var own = gameinfoFile && fileStatus(gameinfoFile).ok;
+    return (own ? Promise.resolve({ text: gameinfoFile.text, sha: "" }) : stockGameinfo()).then(function (base) {
+      return { text: P.mountAddons(P.applyText(base.text, c, gameinfoOptions(c)).text), sha: base.sha };
+    });
   }
   function patchedVideo(c) {
     if (!videoFile || !c.video.length || !P.looksLikeVideo(videoFile.text)) return null;
     try { return P.applyVideo(videoFile.text, videoSet(c).settings).text; } catch (_) { return null; }
   }
-  function exportText(c) {
-    var eff = giLines(c);
-    var lines = ["// Sigil performance settings",
-      "// " + (c.pack ? c.name + ", values from " + c.credit : c.name + " by " + c.author + (c.version ? ", version " + c.version : "")),
-      "// " + c.source.license + ", from " + c.link,
-      "// " + eff.length + " settings. Paste into a ConVars section.", ""];
-    eff.forEach(function (kv) { lines.push(kv[0] + ' "' + kv[1] + '"'); });
-    lines.push("");
-    return lines.join("\n");
+  // The scripts that put the build into the game, kept in site/setup/.
+  var SETUP = [["Install.bat", "Install.bat"], ["Uninstall.bat", "Uninstall.bat"], ["install.sh", "install.sh"],
+    ["setup.ps1", "setup/setup.ps1"], ["setup.py", "setup/setup.py"]];
+  var setupGet = null;
+  function setupFiles() {
+    if (!setupGet) {
+      setupGet = Promise.all(SETUP.map(function (f) {
+        return fetchBytes("/setup/" + f[0]).then(function (buf) {
+          var text = new TextDecoder().decode(buf).replace(/\r\n/g, "\n");
+          return { name: f[1], data: /\.(bat|ps1)$/.test(f[0]) ? text.replace(/\n/g, "\r\n") : text, run: /\.sh$/.test(f[0]) };
+        });
+      })).catch(function () { setupGet = null; throw new Error("The download did not load. Try again."); });
+    }
+    return setupGet;
   }
 
-  var WHERE = {
-    "gameinfo.gi": "steamapps/common/Deadlock/game/citadel/. gameinfo.gi.original is your file as it was. A game update or Steam's file check puts Valve's copy back: apply it again after an update.",
-    "gameinfo-settings.txt": "the lines to paste into the ConVars section of steamapps/common/Deadlock/game/citadel/gameinfo.gi. Or choose your own gameinfo.gi on the page and get it back patched.",
-    "video.txt": "Steam/userdata/<your id>/1422450/local/cfg/, or game/citadel/cfg/ when that one does not exist. video.txt.original is your file as it was.",
-    "video-settings.txt": "the values to set in Steam/userdata/<your id>/1422450/local/cfg/video.txt.",
-    "autoexec.cfg": "steamapps/common/Deadlock/game/citadel/cfg/. The game reads it when it starts.",
-    "launch-options.txt": "paste the line into Steam, Deadlock, Properties, Launch Options.",
-    "LICENSE-CompLock.txt": "CompLock's MIT licence. Its gameinfo.gi lines in this build are under it."
-  };
-  function packReadme() {
-    var c = currentConfig();
-    var out = [];
-    if (!c || !PM) return out;
-    var res = packRes || syncPack();
-    var sources = usingPack() ? res.sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
-    out.push("", "Where the gameinfo.gi values come from");
-    sources.forEach(function (s) { out.push("- " + s.name + " by " + s.author + " (" + s.license + "): " + s.link); });
-    var mods = SP.summary(PM, S.pack).mods;
-    if (mods.length && D.complock) {
-      out.push("", "CompLock's mods in your pack. Get them from CompLock's Pack Builder: " + D.complock.source.builder);
-      mods.forEach(function (x) { out.push("- " + x.row.title + (x.label ? " (" + x.label + ")" : "")); });
-      out.push("CompLock is by jcStani and HoppCX. Support them: " + D.complock.source.kofi);
-    }
-    return out;
-  }
+  function packMods() { return SP.summary(PM, S.pack).mods.filter(function (m) { return m.pak; }); }
+  function modTitle(m) { return m.row.title + (m.label ? " (" + m.label + ")" : ""); }
+  function modBytes(mods) { return mods.reduce(function (n, m) { return n + m.pak.size; }, 0); }
   function usesComplock() {
     var c = currentConfig();
     if (!c || !D.complock) return false;
     if (c.id === D.complock.config.id) return true;
     return usingPack() && packRes.sources.some(function (x) { return x.id === D.complock.config.id; });
   }
-  function readme(names) {
+  function readme(c, mods, launch) {
     var link = shareLink("config");
-    var out = ["Deadlock config built at " + SITE];
-    if (link.length <= 1500) out.push("Edit this build: " + link);
-    out.push("", "Where the files go");
-    names.forEach(function (n) { if (WHERE[n]) out.push("- " + n + ": " + WHERE[n]); });
-    out = out.concat(packReadme());
-    out.push("", usingPack()
-      ? "Sigil turns this pack off again with one press, and applies the community configs for you: https://sigilmods.app"
-      : "Sigil applies all of this for you and puts it back after game updates: https://sigilmods.app", "");
-    return out.join("\n");
+    var sources = usingPack() ? (packRes || syncPack()).sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
+    var out = ["Deadlock config from " + SITE, "",
+      "Windows: close Deadlock, extract this zip, double-click Install.bat",
+      "Linux:   close Deadlock, extract this zip, run ./install.sh", "",
+      "It installs",
+      "- gameinfo.gi: " + plural(giLines(c).length, "setting")];
+    if (c.video.length) out.push("- video.txt: " + plural(videoSet(c).settings.length, "setting"));
+    if (hasAutoexec()) out.push("- autoexec.cfg: " + plural(autoexecLineList().length, "line"));
+    mods.forEach(function (m) { out.push("- " + modTitle(m)); });
+    if (launch) out.push("", "Launch options (Steam, Deadlock, Properties)", launch);
+    out.push("", "Uninstall.bat, or ./install.sh --uninstall, takes it out again.");
+    if (link.length <= 1500) out.push("", "After a Deadlock update, download it again:", link);
+    out.push("", "By hand: copy the game folder into steamapps/common/Deadlock." + (mods.length ? " Install.bat is what adds the mods." : ""));
+    out.push("", "Sources");
+    sources.forEach(function (s) { out.push("- " + s.name + " by " + s.author + " (" + s.license + "): " + s.link); });
+    if (mods.length) out.push("- Mods by " + D.complock.source.authors + ": " + D.complock.source.site);
+    out.push("");
+    return out.join("\r\n");
   }
-  // Every file of the build: { files: [{ name, data }], patched }. Without the visitor's own
-  // gameinfo.gi or video.txt, the lines to add go in instead of a patched copy.
+  // The zip: the files at their place in the game, the scripts that install them, and what the
+  // scripts need to know (setup/build.json). The mods are CompLock's: the scripts download them
+  // from its own site on the player's PC.
   function bundle() {
     var c = currentConfig();
-    var files = [];
-    var patched = null;
-    if (c) {
-      patched = patchedGameinfo(c);
-      if (patched) files.push({ name: "gameinfo.gi", data: patched }, { name: "gameinfo.gi.original", data: gameinfoFile.text });
-      else files.push({ name: "gameinfo-settings.txt", data: exportText(c) });
-      if (c.video.length) {
-        var v = patchedVideo(c);
-        if (v) files.push({ name: "video.txt", data: v }, { name: "video.txt.original", data: videoFile.text });
-        else files.push({ name: "video-settings.txt", data: videoSet(c).settings.map(function (kv) { return kv[0] + " " + kv[1]; }).join("\n") + "\n" });
-      }
-    }
-    if (hasAutoexec()) files.push({ name: "autoexec.cfg", data: autoexecText() });
-    var launch = launchText();
-    if (launch) files.push({ name: "launch-options.txt", data: launch + "\n" });
-    if (c && usesComplock() && D.complock.source.licenseText) files.push({ name: "LICENSE-CompLock.txt", data: D.complock.source.licenseText });
-    if (files.length) files.push({ name: "README.txt", data: readme(files.map(function (f) { return f.name; })) });
-    return { files: files, patched: !!patched, config: c };
+    return Promise.all([builtGameinfo(c), setupFiles()]).then(function (got) {
+      var mods = packMods(), launch = launchText();
+      var files = got[1].concat([{ name: "game/citadel/gameinfo.gi", data: got[0].text }]);
+      if (hasAutoexec()) files.push({ name: "game/citadel/cfg/autoexec.cfg", data: autoexecText() });
+      var video = c.video.length ? patchedVideo(c) : null;
+      if (video) files.push({ name: "video.txt", data: video });
+      files.push({ name: "setup/build.json", data: JSON.stringify({
+        link: shareLink("config"),
+        stock: got[0].sha,
+        lines: giLines(c).length,
+        mods: mods.map(function (m) { return { title: modTitle(m), pak: m.pak.file }; }),
+        video: c.video.length ? videoSet(c).settings.map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
+        wholeAutoexec: !!autoexecFile,
+        launch: launch
+      }, null, 1) + "\n" });
+      if (usesComplock() && D.complock.source.licenseText) files.push({ name: "setup/LICENSE-CompLock.txt", data: D.complock.source.licenseText });
+      files.push({ name: "README.txt", data: readme(c, mods, launch) });
+      return { files: files, config: c };
+    });
   }
 
   var dlTimer = 0;
   function downloadZip() {
-    var b = bundle();
-    if (!b.files.length || !Z) { say("Nothing to download yet."); return; }
     var btns = $$("[data-dl]", root);
-    if (btns[0] && btns[0].getAttribute("data-s") === "busy") return;
+    if (!Z || !PM || (btns[0] && btns[0].getAttribute("data-s") === "busy")) return;
     var show = function (s, text) { btns.forEach(function (x) { x.setAttribute("data-s", s); $(".dlk__t", x).textContent = text; }); };
     clearTimeout(dlTimer);
     show("busy", "Packing");
-    // The zip is made at once; the bar only lets the press be seen.
-    download("deadlock-config-" + (b.config ? b.config.id : "build") + ".zip", Z.zip(b.files), "application/zip");
-    say("Zip with " + plural(b.files.length, "file") + " made.");
-    dlTimer = setTimeout(function () {
+    // Long enough for the press to be seen.
+    var seen = new Promise(function (go) { setTimeout(go, U.reduce.matches ? 60 : 800); });
+    Promise.all([bundle(), seen]).then(function (got) {
+      var b = got[0];
+      download("deadlock-config-" + b.config.id + ".zip", Z.zip(b.files), "application/zip");
+      say("Downloaded. Extract the zip and run " + setupName() + ".");
       show("done", "Downloaded");
       dlTimer = setTimeout(function () { show("", "Download"); }, 2200);
-    }, U.reduce.matches ? 60 : 800);
+    }).catch(function (err) {
+      if (window.console) console.error(err);
+      say(err.message);
+      show("bad", "Try again");
+    });
   }
+  function setupName() { return sigilDownload().os === "linux" ? "install.sh" : "Install.bat"; }
 
   // The app download the page already resolved for this system (site.js swaps it on Linux),
   // counted by site.js with position "config-handoff".
@@ -880,8 +915,8 @@
       '<button class="rowx rowx--file" type="button" data-info="file:gi"><code>gameinfo.gi</code><span class="rowx__to">Deadlock/game/citadel</span><span class="rowx__val"><span data-n="lines">0</span><small>lines</small></span></button>' +
       (c && c.video.length ? '<button class="rowx rowx--file" type="button" data-info="file:video"><code>video.txt</code><span class="rowx__to">Steam/userdata/&lt;id&gt;/1422450/local/cfg</span><span class="rowx__val">' + videoSet(c).settings.length + "<small>settings</small></span></button>" : "") +
       '<button class="rowx rowx--file" type="button" data-info="file:auto" data-zero="' + (auto.length ? 0 : 1) + '"><code>autoexec.cfg</code><span class="rowx__to">Deadlock/game/citadel/cfg</span><span class="rowx__val"><span data-n="auto">0</span><small>lines</small></span></button>' +
-      (launch ? '<button class="rowx rowx--file" type="button" data-info="file:launch"><span class="rowx__name">Launch options</span><span class="rowx__to">' + h(launch) + '</span><span class="rowx__val">' + launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length + "<small>options</small></span></button>" : "") +
-      '<a class="rowx rowx--file" href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener" data-mods-row data-zero="' + (sum.mods.length ? 0 : 1) + '"><span class="rowx__name">CompLock mods</span><span class="rowx__to">deadlockconfig.com</span><span class="rowx__val"><span data-n="mods">0</span>' + ARROW_OUT + "</span></a>" +
+      (launch ? '<button class="rowx rowx--file" type="button" data-info="file:launch"><span class="rowx__name">Launch options</span><span class="rowx__to">' + h(launch) + '</span><span class="rowx__val">' + plural(launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length, "option").replace(" ", "<small> ") + "</small></span></button>" : "") +
+      '<button class="rowx rowx--file" type="button" data-info="file:mods" data-mods-row data-zero="' + (sum.mods.length ? 0 : 1) + '"><span class="rowx__name">Mods</span><span class="rowx__to">Deadlock/game/citadel/addons</span><span class="rowx__val"><span data-n="mods">0</span><small data-mods-size></small></span></button>' +
       "</div>" +
       fileWell("gi", gameinfoFile, "Your gameinfo.gi", ".gi") +
       (c && c.video.length ? fileWell("video", videoFile, "Your video.txt", ".txt") : "") +
@@ -934,9 +969,10 @@
         '<div class="get">' +
           '<button class="get__row get__row--link" type="button" data-info="file:gi"><span>gameinfo.gi</span><span class="get__v"><span data-n="lines">0</span><small>lines</small></span></button>' +
           '<button class="get__row get__row--link" type="button" data-info="file:auto" data-auto-row><span>autoexec.cfg</span><span class="get__v"><span data-n="auto">0</span><small>lines</small></span></button>' +
-          '<a class="get__row get__row--link" href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener" data-mods-row><span>CompLock mods</span><span class="get__v"><span data-n="mods">0</span>' + ARROW_OUT + "</span></a>" +
+          '<button class="get__row get__row--link" type="button" data-info="file:mods" data-mods-row><span>Mods</span><span class="get__v"><span data-n="mods">0</span><small data-mods-size></small></span></button>' +
         "</div>" +
         '<div class="well well--rail">' + dl + "</div>" +
+        '<p class="get__how">Extract, then run <b>' + h(setupName()) + "</b></p>" +
       "</div>";
     res.hidden = false;
     nums.avg = $$('[data-n="avg"]', res).map(function (el) { return new U.Num(el, pctText); });
@@ -1004,6 +1040,7 @@
     [["lines", nLines], ["auto", nAuto]].forEach(function (x) {
       $$('[data-n="' + x[0] + '"] + small', root).forEach(function (el) { el.textContent = x[1] === 1 ? "line" : "lines"; });
     });
+    $$("[data-mods-size]", root).forEach(function (el) { el.textContent = fmtBytes(modBytes(packMods())); });
     $$("[data-mods-row]", root).forEach(function (el) { el.setAttribute("data-zero", sum.mods.length ? "0" : "1"); });
     $$("[data-auto-row]", root).forEach(function (el) { el.setAttribute("data-zero", autoexecLineList().length ? "0" : "1"); });
     $("[data-config-name]", root).textContent = nameOf(baseCfg());
@@ -1129,7 +1166,7 @@
         var acts = gameinfoFile && fileStatus(gameinfoFile).ok
           ? '<button class="blk" type="button" data-get="gi">Patched file</button><button class="blk" type="button" data-get="gi-orig">Your original</button>' +
             (fileStatus(gameinfoFile).applied ? '<button class="blk" type="button" data-get="gi-stock">Without any config</button>' : "")
-          : '<button class="blk" type="button" data-get="txt">Download as text</button>';
+          : '<button class="blk" type="button" data-get="gi">Download</button>';
         return '<h3 class="pop__t">gameinfo.gi</h3>' + lb.pre +
           res.sources.map(function (s) { return '<div class="pop__meta">' + sourceLine(s) + "</div>"; }).join("") +
           '<div class="pop__meta">' + acts + "</div>";
@@ -1140,6 +1177,10 @@
           (c.video.length > 1 ? U.seg(c.video.map(function (v, i) { return [String(i), v.label]; }), { cls: "sg--sm", label: "Version", value: String(Math.min(S.perf.video, c.video.length - 1)), attrs: " data-video" }) : "") +
           linesBlock(set.settings, true).pre +
           '<div class="pop__meta">' + (videoFile && P.looksLikeVideo(videoFile.text) ? '<button class="blk" type="button" data-get="video">Patched file</button><button class="blk" type="button" data-get="video-orig">Your original</button>' : "<span>Set these in your video.txt, or choose it under Files.</span>") + "</div>";
+      }
+      if (id === "mods") {
+        return '<h3 class="pop__t">Mods</h3><pre class="pop__lines" tabindex="0">' + packMods().map(function (m) { return h(modTitle(m)) + "  " + fmtBytes(m.pak.size); }).join("\n") + "</pre>" +
+          '<div class="pop__meta"><a href="' + h(D.complock.source.site) + '" target="_blank" rel="noopener">CompLock</a><span>' + h(D.complock.source.authors) + "</span></div>";
       }
       if (id === "auto") {
         return '<h3 class="pop__t">autoexec.cfg</h3>' + linesBlock(autoexecLineList(), true).pre +
@@ -1173,8 +1214,7 @@
     if (r.kind === "complock") {
       var ch = r.choice.filter(function (x) { return x.id === shown; })[0];
       lines = r.lines.concat(ch ? ch.lines : []);
-      srcHtml = "<span>CompLock</span><span>" + h(r.by || D.complock.source.authors) + "</span><span>" + h(D.complock.source.license) + "</span>" +
-        (r.mod ? '<a href="' + h(D.complock.source.builder) + '" target="_blank" rel="noopener">Mod on deadlockconfig.com</a>' : "");
+      srcHtml = '<a href="' + h(D.complock.source.site) + '" target="_blank" rel="noopener">CompLock</a><span>' + h(r.by || D.complock.source.authors) + "</span>";
     } else {
       var v = r.variants.filter(function (x) { return x.id === shown; })[0];
       var n = SP.exact(r, shown);
@@ -1235,10 +1275,9 @@
   function popAction(what, btn) {
     var c = currentConfig();
     try {
-      if (what === "gi") download("gameinfo.gi", P.applyText(gameinfoFile.text, c, gameinfoOptions(c)).text);
+      if (what === "gi") builtGameinfo(c).then(function (gi) { download("gameinfo.gi", gi.text); }).catch(function (err) { say(err.message); });
       else if (what === "gi-orig") download("gameinfo.gi.original", gameinfoFile.text);
       else if (what === "gi-stock") download("gameinfo.gi", P.removeText(gameinfoFile.text));
-      else if (what === "txt") download(c.id + "-settings.txt", exportText(c));
       else if (what === "video") download("video.txt", P.applyVideo(videoFile.text, videoSet(c).settings).text);
       else if (what === "video-orig") download("video.txt.original", videoFile.text);
       else if (what === "auto") download("autoexec.cfg", autoexecText());

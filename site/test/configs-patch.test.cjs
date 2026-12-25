@@ -90,6 +90,20 @@ for (const v of vectors.video || []) {
   });
 }
 
+check("the addons folder and the lines a modded game needs are mounted, as deploy.rs writes them", () => {
+  const bare = "GameInfo\n{\n\tFileSystem\n\t{\n\t\tSearchPaths\n\t\t{\n\t\t\t// Game citadel\n\t\t\tGame\t\tcitadel\n\t\t\tGame\t\tcore\n\t\t}\n\t}\n}\n";
+  const want = bare.replace("\t\t\tGame\t\tcitadel\n", "\t\t\tGame citadel/addons\n\t\t\tGame_UILanguage\t\tcitadel_*LANGUAGE*\n\t\t\tGame_LowViolence\t\tcitadel_lv\n\t\t\tGame\t\tcitadel\n")
+    .replace("core\n\t\t}", "core\n\t\t\tMod\t\tcitadel\n\t\t\tWrite\t\tcitadel\n\t\t\tMod\t\tcore\n\t\t\tWrite\t\tcore\n\t\t}");
+  same(patch.mountAddons(bare), want, "bare");
+  same(patch.mountAddons(want), want, "a second time");
+  const crlf = (t) => t.split("\n").join("\r\n");
+  same(patch.mountAddons(crlf(bare)), crlf(want), "CRLF");
+  assert.throws(() => patch.mountAddons("GameInfo {}"));
+  // Turning the config off leaves only the mounts.
+  const perf = JSON.parse(fs.readFileSync(path.join(repo, "site/data/configs/perf.json"), "utf8")).configs[0];
+  same(patch.removeText(patch.mountAddons(patch.applyText(stock, perf, {}).text)), patch.mountAddons(stock), "removed");
+});
+
 const perfPath = path.join(repo, "site/data/configs/perf.json");
 if (fs.existsSync(perfPath)) {
   const perf = JSON.parse(fs.readFileSync(perfPath, "utf8"));

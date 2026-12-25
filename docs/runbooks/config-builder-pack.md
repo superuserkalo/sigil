@@ -1,10 +1,10 @@
 # Config builder
 
 Status: active. The seven-step builder from the approved v3 design (2026-12-21) replaced Pack mode
-and Advanced on sigilmods.app/deadlock-config; Server mode moved to /server-hosting. Not deployed
-yet (branch `site/config-builder-v3`). In-game captures are placeholders until the owner's
+and Advanced on sigilmods.app/deadlock-config; Server mode moved to /server-hosting. Live.
+Since 2026-12-25 the download is a zip that installs itself, mods included (`site/setup/`). In-game captures are placeholders until the owner's
 screenshots arrive.
-Updated: 2026-12-21
+Updated: 2026-12-25
 
 The handoff for whoever picks this up next: what the builder is, how it is built, how to change it,
 and what is left. The design mock and its notes are in `.scratch/design/config-builder-mock/`
@@ -33,8 +33,8 @@ that slides up.
    preview), the unlocked camera, Mouse, Frame rate and network, Audio, Launch options.
 6. **HUD**: CompLock's HUD mods (HUD++, HP Bars, tick lines), HUD settings, damage numbers,
    read-outs, minimap, pings and chat, and the most downloaded HUD mods on GameBanana.
-7. **Files**: what the zip holds and where each file goes, the visitor's own gameinfo.gi (and
-   video.txt, autoexec.cfg) to patch, Get Sigil (`data-download="config-handoff"`), Copy link.
+7. **Files**: what the zip installs and where, the visitor's own gameinfo.gi (and video.txt,
+   autoexec.cfg) to build on instead of the stock one, Get Sigil (`data-download="config-handoff"`), Copy link.
 
 Questions sit collapsed at the bottom, with Credits and licences and one quiet link to
 /server-hosting.
@@ -60,6 +60,29 @@ Questions sit collapsed at the bottom, with Credits and licences and one quiet l
 
 `site/configs.css` and `controls.js` are no longer loaded by the builder; the hitsound page still
 uses them.
+
+## The zip
+
+| In the zip | What it is |
+| --- | --- |
+| `Install.bat`, `Uninstall.bat` | Start `setup/setup.ps1` (Windows PowerShell 5.1 and later). |
+| `install.sh` | Starts `setup/setup.py` (Linux). `--uninstall` takes it out, `--game <folder>` names the game. |
+| `game/citadel/gameinfo.gi` | A whole file: Valve's current one with the build's lines (`SigilPatch.applyText`) and the addons folder mounted (`SigilPatch.mountAddons`, a port of `deploy.rs`). The page reads Valve's file from SteamTracking/GameTracking-Deadlock on GitHub (jsDelivr second) when Download is pressed; the site keeps no copy. A visitor's own file replaces it. |
+| `game/citadel/cfg/autoexec.cfg` | Crosshair, binds and settings, when there are any. |
+| `setup/build.json` | The mods to fetch (CompLock's file names, `pak` in `complock.json`), video.txt values, launch options, the build's link and the SHA-256 of Valve's file it was made from. |
+
+What the scripts do, in this order: find Deadlock through Steam's library list; stop when it is
+running, or when Valve's gameinfo.gi is no longer the one the zip was made from; read CompLock's
+list and download its mods from deadlockconfig.com, inflate them and check size and SHA-256; only
+then write. Mods go to CompLock's own slot number or the next free one and are recorded in
+`addons/sigil-config-mods.json`, so a second run replaces them and Uninstall removes only them.
+The player's gameinfo.gi and video.txt are kept beside the new ones as `.before-config`, other mod
+managers' folders stay mounted, and autoexec.cfg gets a marked block.
+
+CompLock's files are never in the zip, the repository or on the site: they have no licence, so
+they come from its own server to the player's PC (ADR 0020). `setup.ps1` and `setup.py` do the same
+job: change both, then run `python3 -I site/test/setup_test.py`; the `config-setup` workflow runs
+it on Windows and Linux. Not yet run on a real Deadlock install.
 
 ## Decisions
 
@@ -112,5 +135,6 @@ uses them.
 - Sigil the app does not know `complock` or `sigil-pack` by name: it shows the id and turns the pack
   off cleanly, but cannot re-apply it after a game update.
 - A pack's video.txt is the base's; rows do not change video.txt.
+- `Install.bat` is unsigned: Windows may ask before it runs.
 - Estimates for configs CompLock did not measure are arithmetic on CompLock's numbers, not
   measurements; the owner's own benchmarks would replace them.

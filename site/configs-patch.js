@@ -424,7 +424,51 @@
     return /"setting\.[A-Za-z_]/.test(text) && text.indexOf("{") !== -1;
   }
 
+  // The SearchPaths lines a game with mods needs: a port of deadlock_core::deploy's
+  // `repaired_gameinfo_text`. The addons folder and the language mounts go above `Game citadel`,
+  // Mod and Write (the game does not start without them once addons is mounted) before the block
+  // closes. Lines that are there already are left alone.
+  var MOUNTS = [["Game_UILanguage", "citadel_*LANGUAGE*"], ["Game_LowViolence", "citadel_lv"],
+    ["Mod", "citadel"], ["Write", "citadel"], ["Mod", "core"], ["Write", "core"]];
+  function mountAddons(text) {
+    var ending = text.indexOf("\r\n") !== -1 ? "\r\n" : "\n";
+    var lines = text.split("\n");
+    var code = function (l) { return stripComment(l.replace(/\r$/, "")); };
+    var start = -1, end = -1, depth = 0, i;
+    for (i = 0; i < lines.length && start === -1; i++) if (/^searchpaths$/i.test(code(lines[i]).trim())) start = i;
+    for (i = start; start !== -1 && i < lines.length && end === -1; i++) {
+      var c = code(lines[i]);
+      for (var j = 0; j < c.length; j++) {
+        if (c[j] === "{") depth++;
+        else if (c[j] === "}" && --depth === 0) { end = i; break; }
+      }
+    }
+    if (end === -1) throw new Error("This gameinfo.gi has no SearchPaths block.");
+    var present = {};
+    var citadel = -1;
+    for (i = start + 1; i < end; i++) {
+      var w = code(lines[i]).trim().split(/\s+/);
+      if (w.length < 2) continue;
+      var id = (w[0] + " " + w[1].replace(/"/g, "").replace(/\\/g, "/")).toLowerCase();
+      present[id] = true;
+      if (citadel === -1 && w.length === 2 && id === "game citadel") citadel = i;
+    }
+    if (citadel === -1) throw new Error("This gameinfo.gi has no Game citadel line.");
+    var indent = /^\s*/.exec(lines[citadel])[0];
+    var cr = ending === "\r\n" ? "\r" : "";
+    var above = present["game citadel/addons"] ? [] : [indent + "Game citadel/addons" + cr];
+    var closing = [];
+    MOUNTS.forEach(function (m) {
+      if (present[(m[0] + " " + m[1]).toLowerCase()]) return;
+      (m[0].indexOf("Game_") === 0 ? above : closing).push(indent + m[0] + "\t\t" + m[1] + cr);
+    });
+    lines.splice.apply(lines, [end, 0].concat(closing));
+    lines.splice.apply(lines, [citadel, 0].concat(above));
+    return lines.join("\n");
+  }
+
   var api = {
+    mountAddons: mountAddons,
     applyVideo: applyVideo,
     looksLikeVideo: looksLikeVideo,
     applyText: applyText,

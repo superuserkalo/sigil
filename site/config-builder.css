@@ -358,6 +358,8 @@
 .get__row--link[data-zero="1"] .arrow { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .get__row--link:hover { color: var(--ink); } a.get__row--link:hover .arrow { transform: translate(2px, -2px); } }
 [data-step="files"] .res .get { display: none; }
+.get__how { margin: 10px 0 0; color: var(--muted); font-size: var(--size-fine); text-align: center; }
+.get__how b { color: var(--prose); font-weight: 500; }
 
 /* The Download key: the one near-white block on the page. */
 .dlk {

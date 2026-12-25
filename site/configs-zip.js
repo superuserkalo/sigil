@@ -32,12 +32,13 @@
     };
   }
 
-  // files: [{ name, data }] with data a string or Uint8Array. Returns the zip's bytes.
+  // files: [{ name, data, run }] with data a string or Uint8Array, run for a script Linux may start. Returns the zip's bytes.
   function zip(files, when) {
     var stamp = dos(when || new Date());
     var parts = [], central = [], offset = 0;
     files.forEach(function (f) {
-      if (!/^[^\\/:*?"<>|\u0000-\u001f]{1,120}$/.test(f.name) || f.name === "." || f.name === "..") throw new Error("Bad file name in the zip: " + f.name);
+      // A plain name, or folders of them with "/" between.
+      if (f.name.length > 120 || f.name.split("/").some(function (n) { return !/^[^\\:*?"<>|\u0000-\u001f]+$/.test(n) || n === "." || n === ".."; })) throw new Error("Bad file name in the zip: " + f.name);
       var name = utf8(f.name);
       var data = typeof f.data === "string" ? utf8(f.data) : f.data;
       var crc = crc32(data);
@@ -55,7 +56,7 @@
       local.setUint16(28, 0, true);
       var cen = new DataView(new ArrayBuffer(46));
       cen.setUint32(0, 0x02014b50, true);
-      cen.setUint16(4, 20, true);            // made by
+      cen.setUint16(4, f.run ? 0x0314 : 20, true); // made by (Unix for a file with its run bit)
       cen.setUint16(6, 20, true);
       cen.setUint16(8, 0x0800, true);
       cen.setUint16(10, 0, true);
@@ -65,6 +66,7 @@
       cen.setUint32(20, data.length, true);
       cen.setUint32(24, data.length, true);
       cen.setUint16(28, name.length, true);
+      if (f.run) cen.setUint32(38, (0x81ed << 16) >>> 0, true); // -rwxr-xr-x
       cen.setUint32(42, offset, true);       // the rest (extra, comment, disk, attributes) is 0
       parts.push(new Uint8Array(local.buffer), name, data);
       central.push(new Uint8Array(cen.buffer), name);
