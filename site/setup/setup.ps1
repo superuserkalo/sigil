@@ -1,5 +1,6 @@
 # Installs a config built on sigilmods.app/deadlock-config into Deadlock, or takes it out again.
 # Install.bat and Uninstall.bat beside this folder run it. build.json holds what the config is.
+# PowerShell names ignore case: $Game and $game are one variable.
 #
 # The mods (CompLock's) are downloaded from deadlockconfig.com, their own site, and checked against
 # the SHA-256 in its list before anything is written. Windows PowerShell 5.1 and later.
@@ -16,7 +17,7 @@ $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $utf8 = New-Object Text.UTF8Encoding $false
-$MODS = "sigil-config-mods.json"
+$MODS_FILE = "sigil-config-mods.json"
 $SAVED = ".before-config"
 $BEGIN = "// sigil config begin"
 $END = "// sigil config end"
@@ -28,7 +29,11 @@ function Write-Text($path, $text) {
     if (Test-Path -LiteralPath $path) { (Get-Item -LiteralPath $path).IsReadOnly = $false }
     Move-Item -LiteralPath $tmp -Destination $path -Force
 }
-function Get-Sha($path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-Sha($path) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $in = [IO.File]::OpenRead($path)
+    try { return [BitConverter]::ToString($sha.ComputeHash($in)).Replace("-", "").ToLowerInvariant() } finally { $in.Dispose(); $sha.Dispose() }
+}
 function Step($name, $what) { Write-Host ("  {0,-34} {1}" -f $name, $what) }
 
 function Find-Steam {
@@ -108,7 +113,7 @@ function Get-Mod($list, $key, $dir) {
 
 # Takes out the mods an earlier run put in. A file changed since stays.
 function Remove-Mods($addons) {
-    $record = Join-Path $addons $MODS
+    $record = Join-Path $addons $MODS_FILE
     if (-not (Test-Path -LiteralPath $record)) { return 0 }
     $gone = 0
     foreach ($mod in @((Read-Text $record | ConvertFrom-Json).mods)) {
@@ -183,7 +188,8 @@ function Install-Config($citadel, $steamDir) {
         if ($build.stock) {
             $now = Join-Path $dir "stock.gi"
             $same = $true
-            try { Get-Url $Stock $now; $same = (Get-Sha $now) -eq $build.stock } catch { }
+            try { Get-Url $Stock $now } catch { $now = "" }   # offline or gone: go on
+            if ($now) { $same = (Get-Sha $now) -eq $build.stock }
             if (-not $same) { throw "Deadlock was updated after this config was made. Download it again:`n$($build.link)" }
         }
         $mods = @()
@@ -211,7 +217,7 @@ function Install-Config($citadel, $steamDir) {
                 $name = "pak{0:d2}{1}" -f $slot, $f.suffix
                 $record += @{ file = $name; sha256 = $f.sha }
                 # Written before the file, so a run that stops half way can still be taken out.
-                Write-Text (Join-Path $addons $MODS) (@{ mods = $record } | ConvertTo-Json -Depth 4)
+                Write-Text (Join-Path $addons $MODS_FILE) (@{ mods = $record } | ConvertTo-Json -Depth 4)
                 Move-Item -LiteralPath $f.path -Destination (Join-Path $addons $name)
             }
             Step $mod.title ("addons\pak{0:d2}_dir.vpk" -f $slot)
