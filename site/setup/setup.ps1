@@ -1,0 +1,301 @@
+# Installs a config built on sigilmods.app/deadlock-config into Deadlock, or takes it out again.
+# Install.bat and Uninstall.bat beside this folder run it. build.json holds what the config is.
+#
+# The mods (CompLock's) are downloaded from deadlockconfig.com, their own site, and checked against
+# the SHA-256 in its list before anything is written. Windows PowerShell 5.1 and later.
+param(
+    [switch]$Uninstall,
+    [string]$Game = "",                                   # the Deadlock folder, when Steam does not know it
+    [string]$Source = "https://deadlockconfig.com",       # tests use a local server
+    [string]$Stock = "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/master/game/citadel/gameinfo.gi",
+    [string]$Steam = "",
+    [switch]$NoPause
+)
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$utf8 = New-Object Text.UTF8Encoding $false
+$MODS = "sigil-config-mods.json"
+$SAVED = ".before-config"
+$BEGIN = "// sigil config begin"
+$END = "// sigil config end"
+
+function Read-Text($path) { [IO.File]::ReadAllText($path) }
+function Write-Text($path, $text) {
+    $tmp = "$path.new"
+    [IO.File]::WriteAllText($tmp, $text, $utf8)
+    if (Test-Path -LiteralPath $path) { (Get-Item -LiteralPath $path).IsReadOnly = $false }
+    Move-Item -LiteralPath $tmp -Destination $path -Force
+}
+function Get-Sha($path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Step($name, $what) { Write-Host ("  {0,-34} {1}" -f $name, $what) }
+
+function Find-Steam {
+    if ($Steam) { return $Steam }
+    foreach ($key in @(@("HKCU:\Software\Valve\Steam", "SteamPath"), @("HKLM:\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"), @("HKLM:\SOFTWARE\Valve\Steam", "InstallPath"))) {
+        $item = Get-ItemProperty -Path $key[0] -Name $key[1] -ErrorAction SilentlyContinue
+        if ($item) {
+            $path = ([string]$item.($key[1])).Replace("/", "\")
+            if (Test-Path -LiteralPath $path) { return $path }
+        }
+    }
+    return ""
+}
+function Test-Game($path) { $path -and (Test-Path -LiteralPath (Join-Path $path "game\citadel")) }
+function Find-Game($steamDir) {
+    if ($Game) {
+        if (Test-Game $Game) { return $Game }
+        throw "No Deadlock in $Game"
+    }
+    $libraries = @()
+    if ($steamDir) {
+        $libraries += $steamDir
+        $vdf = Join-Path $steamDir "steamapps\libraryfolders.vdf"
+        if (Test-Path -LiteralPath $vdf) {
+            foreach ($m in [regex]::Matches((Read-Text $vdf), '"path"\s+"([^"]+)"')) { $libraries += $m.Groups[1].Value.Replace("\\", "\") }
+        }
+    }
+    foreach ($library in $libraries) {
+        $path = Join-Path $library "steamapps\common\Deadlock"
+        if (Test-Game $path) { return $path }
+    }
+    $typed = (Read-Host "Deadlock was not found. Paste the path of its folder").Trim().Trim('"')
+    if (Test-Game $typed) { return $typed }
+    throw "No Deadlock in $typed"
+}
+
+# ---------------------------------------------------------------- the mods
+
+function Get-Url($url, $path) {
+    $client = New-Object Net.WebClient
+    $client.Headers.Add("User-Agent", "sigilmods-config-setup")
+    try { $client.DownloadFile($url, $path) } finally { $client.Dispose() }
+}
+# One mod's files, downloaded, joined, inflated and checked. Returns @(@{ suffix; path; sha }).
+function Get-Mod($list, $key, $dir) {
+    $prop = $list.files.PSObject.Properties[$key]
+    if (-not $prop) { throw "CompLock no longer has $key. Build the config again on sigilmods.app/deadlock-config" }
+    $out = @()
+    foreach ($part in @($prop.Value.parts)) {
+        if ($part.name -notmatch '^pak\d\d(_(dir|\d{3})\.vpk)$') { throw "CompLock's list names a file this setup does not know: $($part.name)" }
+        $suffix = $Matches[1]
+        $packed = Join-Path $dir ([Guid]::NewGuid().ToString("N"))
+        $joined = [IO.File]::Create($packed)
+        try {
+            foreach ($url in @($part.url)) {
+                if ($url -notmatch '^/dl/pack/[A-Za-z0-9._-]+$') { throw "CompLock's list has an address this setup does not know: $url" }
+                $piece = "$packed.piece"
+                Get-Url ($Source + $url) $piece
+                $in = [IO.File]::OpenRead($piece)
+                try { $in.CopyTo($joined) } finally { $in.Dispose() }
+                Remove-Item -LiteralPath $piece
+            }
+        } finally { $joined.Dispose() }
+        $vpk = "$packed.vpk"
+        $in = [IO.File]::OpenRead($packed)
+        $file = [IO.File]::Create($vpk)
+        try {
+            $inflate = New-Object IO.Compression.DeflateStream($in, [IO.Compression.CompressionMode]::Decompress)
+            $inflate.CopyTo($file)
+        } finally { $file.Dispose(); $in.Dispose() }
+        Remove-Item -LiteralPath $packed
+        if ((Get-Item -LiteralPath $vpk).Length -ne [long]$part.size -or (Get-Sha $vpk) -ne $part.sha256) { throw "$($prop.Value.title) did not download correctly. Run this again." }
+        $out += @{ suffix = $suffix; path = $vpk; sha = $part.sha256 }
+    }
+    return ,$out
+}
+
+# Takes out the mods an earlier run put in. A file changed since stays.
+function Remove-Mods($addons) {
+    $record = Join-Path $addons $MODS
+    if (-not (Test-Path -LiteralPath $record)) { return 0 }
+    $gone = 0
+    foreach ($mod in @((Read-Text $record | ConvertFrom-Json).mods)) {
+        if ($mod.file -notmatch '^pak\d\d_(dir|\d{3})\.vpk$') { continue }
+        foreach ($name in @($mod.file, "$($mod.file).disabled")) {
+            $path = Join-Path $addons $name
+            if ((Test-Path -LiteralPath $path) -and (Get-Sha $path) -eq $mod.sha256) { Remove-Item -LiteralPath $path -Force; $gone++ }
+        }
+    }
+    Remove-Item -LiteralPath $record -Force
+    return $gone
+}
+
+# ---------------------------------------------------------------- the text files
+
+# Folders other mod managers mounted in the player's gameinfo.gi go into the new one.
+function Add-Mounts($text, $old) {
+    $pattern = '(?im)^[ \t]*Game[ \t]+"?(citadel[/\\][^\s"]+)"?'
+    $have = @([regex]::Matches($text, $pattern) | ForEach-Object { $_.Groups[1].Value.Replace("\", "/").ToLowerInvariant() })
+    $extra = @([regex]::Matches($old, $pattern) | ForEach-Object { $_.Groups[1].Value } | Where-Object { $have -notcontains $_.Replace("\", "/").ToLowerInvariant() } | Select-Object -Unique)
+    if (-not $extra.Count) { return $text }
+    $at = [regex]::Match($text, '(?im)^([ \t]*)Game[ \t]+citadel/addons[ \t]*(\r?\n)')
+    if (-not $at.Success) { return $text }
+    $lines = ($extra | ForEach-Object { $at.Groups[1].Value + "Game`t`t" + $_ + $at.Groups[2].Value }) -join ""
+    return $text.Insert($at.Index + $at.Length, $lines)
+}
+function Remove-Block($text) {
+    $a = $text.IndexOf($BEGIN)
+    if ($a -lt 0) { return $text }
+    $b = $text.IndexOf($END, $a)
+    if ($b -lt 0) { return $text }
+    return $text.Remove($a, $b + $END.Length - $a).TrimEnd("`r", "`n", " ")
+}
+function Save-Before($path) {
+    if (Test-Path -LiteralPath $path) { Copy-Item -LiteralPath $path -Destination ($path + $SAVED) -Force }
+}
+function Test-Ours($path) { (Test-Path -LiteralPath $path) -and (Read-Text $path).Contains("sigil-perf") }
+
+function Find-Video($steamDir, $citadel) {
+    $found = @()
+    if ($steamDir) { $found = @(Get-ChildItem -Path (Join-Path $steamDir "userdata\*\1422450\local\cfg\video.txt") -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending) }
+    if ($found.Count) { return $found[0].FullName }
+    $path = Join-Path $citadel "cfg\video.txt"
+    if (Test-Path -LiteralPath $path) { return $path }
+    return ""
+}
+function Set-Video($text, $settings) {
+    foreach ($pair in $settings) {
+        $key = [string]$pair[0]; $value = [string]$pair[1]
+        if ($key -notmatch '^[A-Za-z0-9_.]+$' -or $value -notmatch '^[A-Za-z0-9_.-]*$') { continue }
+        $pattern = '("setting\.' + [regex]::Escape($key) + '"\s+")[^"]*"'
+        if ([regex]::IsMatch($text, $pattern)) { $text = [regex]::Replace($text, $pattern, { param($m) $m.Groups[1].Value + $value + '"' }.GetNewClosure()) }
+        else {
+            $close = $text.LastIndexOf("}")
+            if ($close -ge 0) { $text = $text.Insert($close, "`t`"setting.$key`"`t`t`"$value`"`r`n") }
+        }
+    }
+    return $text
+}
+
+# ---------------------------------------------------------------- the two jobs
+
+function Install-Config($citadel, $steamDir) {
+    $build = Read-Text (Join-Path $here "build.json") | ConvertFrom-Json
+    $new = Join-Path $here "..\game\citadel"
+    $addons = Join-Path $citadel "addons"
+    $gi = Join-Path $citadel "gameinfo.gi"
+    $dir = Join-Path ([IO.Path]::GetTempPath()) ("sigil-config-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $dir | Out-Null
+    try {
+        # Everything is downloaded and checked first: a failure here leaves the game as it was.
+        if ($build.stock) {
+            $now = Join-Path $dir "stock.gi"
+            $same = $true
+            try { Get-Url $Stock $now; $same = (Get-Sha $now) -eq $build.stock } catch { }
+            if (-not $same) { throw "Deadlock was updated after this config was made. Download it again:`n$($build.link)" }
+        }
+        $mods = @()
+        if (@($build.mods).Count) {
+            $file = Join-Path $dir "list.json"
+            Get-Url "$Source/docs/pack/pack-data.json" $file
+            $list = Read-Text $file | ConvertFrom-Json
+            foreach ($mod in @($build.mods)) {
+                Write-Host ("  {0,-34} downloading" -f $mod.title)
+                $mods += @{ title = $mod.title; num = [int]$list.files.PSObject.Properties[$mod.pak].Value.num; files = (Get-Mod $list $mod.pak $dir) }
+            }
+        }
+        Write-Host ""
+
+        New-Item -ItemType Directory -Path $addons -Force | Out-Null
+        Remove-Mods $addons | Out-Null
+        $used = @(Get-ChildItem -LiteralPath $addons | ForEach-Object { if ($_.Name -match '^pak(\d\d)_') { [int]$Matches[1] } })
+        $record = @()
+        foreach ($mod in @($mods | Sort-Object { $_.num })) {
+            $slot = [Math]::Max(1, $mod.num)
+            while ($used -contains $slot) { $slot++ }
+            if ($slot -gt 99) { throw "No free mod slot is left in $addons" }
+            $used += $slot
+            foreach ($f in $mod.files) {
+                $name = "pak{0:d2}{1}" -f $slot, $f.suffix
+                $record += @{ file = $name; sha256 = $f.sha }
+                # Written before the file, so a run that stops half way can still be taken out.
+                Write-Text (Join-Path $addons $MODS) (@{ mods = $record } | ConvertTo-Json -Depth 4)
+                Move-Item -LiteralPath $f.path -Destination (Join-Path $addons $name)
+            }
+            Step $mod.title ("addons\pak{0:d2}_dir.vpk" -f $slot)
+        }
+
+        $text = Read-Text (Join-Path $new "gameinfo.gi")
+        if (Test-Path -LiteralPath $gi) {
+            $text = Add-Mounts $text (Read-Text $gi)
+            if (-not (Test-Ours $gi)) { Save-Before $gi }
+        }
+        Write-Text $gi $text
+        Step "gameinfo.gi" "$($build.lines) settings"
+
+        $auto = Join-Path $new "cfg\autoexec.cfg"
+        if (Test-Path -LiteralPath $auto) {
+            $to = Join-Path $citadel "cfg\autoexec.cfg"
+            New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force | Out-Null
+            $ours = "$BEGIN`r`n" + (Read-Text $auto).Trim() + "`r`n$END`r`n"
+            $old = ""
+            if (Test-Path -LiteralPath $to) {
+                $had = Read-Text $to
+                if (-not $had.Contains($BEGIN)) { Save-Before $to }
+                if (-not $build.wholeAutoexec) { $old = Remove-Block $had }
+            }
+            if ($old.Trim()) { $ours = $old.TrimEnd() + "`r`n`r`n" + $ours }
+            Write-Text $to $ours
+            Step "autoexec.cfg" "written"
+        }
+
+        if (@($build.video).Count) {
+            $video = Find-Video $steamDir $citadel
+            if ($video) {
+                if (-not (Test-Path -LiteralPath ($video + $SAVED))) { Save-Before $video }
+                Write-Text $video (Set-Video (Read-Text $video) $build.video)
+                Step "video.txt" "$(@($build.video).Count) settings"
+            } else { Step "video.txt" "not found: start Deadlock once, then run this again" }
+        }
+        if ($build.launch) {
+            try { Set-Clipboard -Value $build.launch; $where = "copied. Paste in Steam > Deadlock > Properties" } catch { $where = $build.launch }
+            Step "Launch options" $where
+        }
+    } finally { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue }
+    Write-Host "`nInstalled. Start Deadlock."
+}
+
+function Uninstall-Config($citadel, $steamDir) {
+    $addons = Join-Path $citadel "addons"
+    Step "Mods" "$(Remove-Mods $addons) removed"
+    $gi = Join-Path $citadel "gameinfo.gi"
+    if (Test-Ours $gi) {
+        if (Test-Path -LiteralPath ($gi + $SAVED)) { Write-Text $gi (Read-Text ($gi + $SAVED)); Step "gameinfo.gi" "put back" }
+        else { Step "gameinfo.gi" "Steam > Deadlock > Properties > Installed Files > Verify puts it back" }
+    } else { Step "gameinfo.gi" "has no config in it" }
+    Remove-Item -LiteralPath ($gi + $SAVED) -Force -ErrorAction SilentlyContinue
+    $auto = Join-Path $citadel "cfg\autoexec.cfg"
+    if ((Test-Path -LiteralPath $auto) -and (Read-Text $auto).Contains($BEGIN)) {
+        $rest = Remove-Block (Read-Text $auto)
+        if ($rest.Trim()) { Write-Text $auto ($rest + "`r`n") }
+        elseif (Test-Path -LiteralPath ($auto + $SAVED)) { Write-Text $auto (Read-Text ($auto + $SAVED)) }
+        else { Remove-Item -LiteralPath $auto -Force }
+        Remove-Item -LiteralPath ($auto + $SAVED) -Force -ErrorAction SilentlyContinue
+        Step "autoexec.cfg" "put back"
+    }
+    $video = Find-Video $steamDir $citadel
+    if ($video -and (Test-Path -LiteralPath ($video + $SAVED))) {
+        Write-Text $video (Read-Text ($video + $SAVED))
+        Remove-Item -LiteralPath ($video + $SAVED) -Force
+        Step "video.txt" "put back"
+    }
+    Write-Host "`nRemoved."
+}
+
+$code = 0
+try {
+    Write-Host "`nDeadlock config, sigilmods.app`n"
+    if (Get-Process -Name "deadlock", "project8" -ErrorAction SilentlyContinue) { throw "Deadlock is running. Close it, then run this again." }
+    $steamDir = Find-Steam
+    $root = Find-Game $steamDir
+    Write-Host "  $root`n"
+    $citadel = Join-Path $root "game\citadel"
+    if ($Uninstall) { Uninstall-Config $citadel $steamDir } else { Install-Config $citadel $steamDir }
+} catch {
+    Write-Host "`n$($_.Exception.Message)" -ForegroundColor Red
+    $code = 1
+}
+if (-not $NoPause) { Read-Host "`nPress Enter to close" | Out-Null }
+exit $code

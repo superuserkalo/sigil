@@ -1,0 +1,34 @@
+# The scripts in the config builder's zip (site/setup/) on the systems they run on: Windows
+# PowerShell 5.1 and Python on Linux, against a made-up Deadlock folder and a local server.
+name: config-setup
+on:
+  push:
+    paths: ["site/setup/**", "site/test/setup_test.py", ".github/workflows/config-setup.yml"]
+  pull_request:
+    paths: ["site/setup/**", "site/test/setup_test.py", ".github/workflows/config-setup.yml"]
+permissions:
+  contents: read
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            site/setup
+            site/test
+      - run: python -I site/test/setup_test.py
+      - name: The .bat files start the script
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mkdir zip\setup
+          copy site\setup\*.bat zip\
+          copy site\setup\setup.ps1 zip\setup\
+          mkdir "Dead lock\game\citadel"
+          call zip\Uninstall.bat -NoPause -Game "Dead lock"
