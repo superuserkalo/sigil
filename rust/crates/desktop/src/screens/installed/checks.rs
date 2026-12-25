@@ -12,7 +12,8 @@
 //!   launch, `missing_before_launch` warns once when an enabled mod lacks files. Clearing a
 //!   read-only flag is a game write Sigil does not make yet: the list says where they are.
 
-use std::path::PathBuf;
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
 
 use deadlock_core::addon_checks::{self, AddonsAnalysis, HudCheck, MissingFile};
 use rune::{El, col, row, spacer, text};
@@ -39,6 +40,29 @@ fn library() -> Vec<(u16, String)> {
         .unwrap_or_default()
 }
 
+/// The slots whose files a vanilla launch set aside. They are in Sigil's stash, not missing. Read
+/// it before the folder: a restore removes the record only once every file is back.
+fn set_aside(data: &Path) -> BTreeSet<u16> {
+    deadlock_core::launch::stash_status(data)
+        .map(|stash| {
+            stash
+                .files
+                .iter()
+                .filter_map(|file| deadlock_core::load_order::slot_of(&file.from.file_name()?.to_string_lossy()))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// The missing files before a launch, without the mods a vanilla launch set aside: the launch
+/// puts those back as its first step, while this read runs beside it.
+fn missing_now(dir: &Path, library: &[(u16, String)], data: &Path) -> Option<Vec<MissingFile>> {
+    let aside = set_aside(data);
+    let mut missing = addon_checks::missing_files(dir, library).ok()?;
+    missing.retain(|m| !aside.contains(&m.slot()));
+    Some(missing)
+}
+
 /// Open the dialog and read the folder on a worker.
 pub fn open(st: &mut State) {
     st.installed.menu = None;
@@ -54,7 +78,10 @@ fn start(st: &mut State) {
     st.installed.checks.analysis = None;
     st.installed.checks.confirm_remove = false;
     st.installed.checks.job.start(st.wake.clone(), move || {
-        addon_checks::analyze_addons(&dir, &library()).map_err(|e| e.to_string())
+        let aside = set_aside(&crate::data::data_dir());
+        let mut analysis = addon_checks::analyze_addons(&dir, &library()).map_err(|e| e.to_string())?;
+        analysis.missing.retain(|m| !aside.contains(&m.slot()));
+        Ok(analysis)
     });
 }
 
@@ -99,7 +126,7 @@ pub fn missing_before_launch(st: &mut State) {
     let dir = super::addons_folder(st);
     let wake = st.wake.clone();
     st.launch.precheck.start(wake, move || {
-        let missing = addon_checks::missing_files(&dir, &library()).ok();
+        let missing = missing_now(&dir, &library(), &crate::data::data_dir());
         Ok(Box::new(move |st: &mut State| {
             if let Some(missing) = missing {
                 warn_missing(st, &missing);
@@ -545,4 +572,36 @@ pub fn stage_scene(st: &mut State) {
         detail: None,
         console: Vec::new(),
     }]));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// SGL-RWR6-482X: a modded launch with a vanilla stash still pending named every stashed mod
+    /// as missing.
+    #[test]
+    fn mods_a_vanilla_launch_set_aside_are_not_missing() {
+        let root = std::env::temp_dir().join(format!("sigil-checks-aside-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let game = root.join("Deadlock");
+        let addons = deadlock_core::deploy::addons_dir(&game);
+        let data = root.join("data");
+        std::fs::create_dir_all(&addons).unwrap();
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(game.join("game/citadel/gameinfo.gi"), "\"GameInfo\" {}\n").unwrap();
+        std::fs::write(addons.join("pak01_dir.vpk"), b"one").unwrap();
+        std::fs::write(addons.join("pak02_dir.vpk.disabled"), b"two").unwrap();
+        let library = vec![(1, "On".to_string()), (2, "Off".to_string()), (3, "Deleted".to_string())];
+        let deleted = vec![MissingFile::SlotGone { slot: 3, name: "Deleted".to_string() }];
+        assert_eq!(missing_now(&addons, &library, &data), Some(deleted.clone()));
+
+        deadlock_core::launch::stash_vanilla(&game, &data, true).unwrap();
+        assert!(!addons.join("pak01_dir.vpk").exists(), "set aside");
+        assert_eq!(missing_now(&addons, &library, &data), Some(deleted.clone()), "only the deleted mod is missing");
+
+        deadlock_core::launch::restore_vanilla(&data, true).unwrap();
+        assert_eq!(missing_now(&addons, &library, &data), Some(deleted));
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }
