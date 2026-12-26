@@ -233,11 +233,21 @@
       "check": true
     },
     {
+      "src": "/complock/.*",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "Content-Disposition": "attachment",
+        "Content-Type": "application/octet-stream",
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
       "src": "/complock/list",
       "dest": "https://deadlockconfig.com/docs/pack/pack-data.json"
     },
     {
-      "src": "/complock/dl/([A-Za-z0-9._-]+)",
+      "src": "/complock/dl/([A-Za-z0-9._-]+\\.z)",
       "dest": "https://deadlockconfig.com/dl/pack/$1"
     },
     {
