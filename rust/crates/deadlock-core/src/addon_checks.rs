@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): hud_compatibility.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Checks on the addon folders that Deadlock Mod Manager runs and Sigil lacked: missing files
 //! before a launch, read-only files, a summary of what the folders hold ("analyze addons"),
 //! and the HUD layout check.
@@ -12,7 +15,7 @@
 //! - Analyze addons: per addon folder, the mods on and off, chunk files, chunks with no
 //!   directory file, files the game ignores (wrong names, subfolders), temporary files a stopped
 //!   reorder left, and slots the library does not know (candidates for identify).
-//! - HUD check, after DMM's `hud_compatibility.rs` (behaviour only): for every Panorama layout
+//! - HUD check, adapted from DMM's `hud_compatibility.rs`: for every Panorama layout
 //!   (`panorama/layout/*.vxml_c`) an enabled mod wins, compare the panel ids in the mod's layout
 //!   with the game's own layout. A panel the game added since the mod was made is missing from
 //!   the mod's copy, which is how a HUD mod breaks after an update. The layouts are decompiled to

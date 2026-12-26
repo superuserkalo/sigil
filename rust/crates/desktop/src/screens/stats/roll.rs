@@ -1,8 +1,11 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): apps/www/src/lib/randomizer/challenges.ts.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Fun run: a random hero, lane, twelve item build, ability order and three house rules,
 //! from one seed (`deadlock_core::stats::roll`). The code (`DLR-...`) brings the same roll
 //! back on any Sigil, and Copy build puts a plain text version on the clipboard for a chat.
 //!
-//! Behaviour after Deadlock Mod Manager's hero build randomizer (GPL-3.0, behaviour only);
+//! After Deadlock Mod Manager's hero build randomizer by Skeptic-systems (GPL-3.0);
 //! Grimoire has none. The asset lists come from `api.deadlock-api.com` on the first Roll and
 //! are cached for a week; nothing about the player is sent.
 
@@ -55,7 +58,8 @@ impl Default for RollView {
     }
 }
 
-/// The house rule a roll drew, in the player's language. Sigil's own list.
+/// The house rule a roll drew, in the player's language. Reworded from Deadlock
+/// Mod Manager's list.
 fn rule_text(index: usize) -> &'static str {
     match index {
         0 => tr("Buy the build in the order shown. No swaps."),

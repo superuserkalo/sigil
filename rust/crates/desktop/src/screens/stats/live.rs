@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Live match: the match being played right now, at the top of Stats.
 //!
 //! Two lanes, both local:

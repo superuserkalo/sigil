@@ -556,7 +556,7 @@ def footer(pages):
     help_links = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") in ("Guides", "Help")]
     compare = [("/" + p["slug"], p["nav"]) for p in pages if p.get("group") == "Compare"]
     project = [(GITHUB, "Source on GitHub"), (RELEASES, "Release notes"), (PLAYER_GUIDE, "Player guide"),
-               (PRIVACY_NOTES, "Privacy notes"), (LICENCE, "MIT licence"), (ISSUES, "Report a bug")]
+               (PRIVACY_NOTES, "Privacy notes"), (LICENCE, "GPL-3.0 licence"), (ISSUES, "Report a bug")]
     return f"""<footer class="foot">
   <div class="wrap">
     <div class="foot__rows">
@@ -1004,7 +1004,7 @@ def build_meta(pages, home_md, page_mds):
         "",
         "Every page below has a Markdown twin at the same address with .md added. The downloads are "
         "a Windows installer and a Linux AppImage from GitHub releases; the app "
-        "is MIT licensed.",
+        "is licensed under GPL-3.0.",
         "",
         "## Pages",
         "",
@@ -1046,7 +1046,7 @@ def build_meta(pages, home_md, page_mds):
         f"- [Release notes]({RELEASES}): Every release with its changes",
         f"- [Player guide]({PLAYER_GUIDE}): The full player guide for every page of the app",
         f"- [Privacy notes]({PRIVACY_NOTES}): Every host Sigil contacts and every field it can send",
-        f"- [Licence]({LICENCE}): MIT",
+        f"- [Licence]({LICENCE}): GPL-3.0",
         "", "## Optional", "",
         f"- [Whole site as one Markdown file]({SITE}/llms-full.txt): Every page above in one file",
         "",

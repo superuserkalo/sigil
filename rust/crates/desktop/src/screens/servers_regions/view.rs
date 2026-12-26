@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The Regions tab's page and its two confirm dialogs. Reads `RegionsState` and the options;
 //! every press calls an action in `super`.
 

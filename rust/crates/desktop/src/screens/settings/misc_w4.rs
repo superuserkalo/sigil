@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Settings rows from parity wave 4 that need no new backend:
 //!
 //! - Release channel notes and the way back to an earlier version (DMM's notes and guide link,

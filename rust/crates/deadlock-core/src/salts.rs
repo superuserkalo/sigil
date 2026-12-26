@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): ingest_tool/utils.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Match data sharing: find Deadlock match salts Steam has already downloaded and send them to
 //! deadlock-api's public ingest endpoint, so the community API can serve those matches.
 //!

@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! German for the strings the parity wave added (hero and requirement questions, drag to
 //! reorder, downloads speed and the indicator, the launch progress overlay, stale command flags,
 //! Replace and the multi-file picker). Kept apart from the other tables so edits

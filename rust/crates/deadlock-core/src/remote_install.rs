@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): deep_link.rs and commands/remote_install.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! GameBanana Remote Install: queue a mod on GameBanana from a phone, pick it up here.
 //!
 //! GameBanana keeps a queue per member. A player pops a mod into it from any device, from the
@@ -6,7 +9,7 @@
 //! anything: the module parses a pair link, reads the queue and returns plain data.
 //!
 //! The protocol was recorded from Deadlock Mod Manager 2.2, the manager GameBanana has enrolled
-//! (behaviour only, no code taken):
+//! (link checks and test data are adapted from it):
 //!
 //! 1. Pair. GameBanana's Pair button opens `deadlock-mod-manager:registerKey,<member id>,<token>`
 //!    (also with a trailing slash after the token, and with the double slash a scheme usually

@@ -75,7 +75,7 @@ Every doc starts with a status line. Values: `active` (maintained, describes the
 | `design/dmm-unreleased-2026-11-21.md` | historical | Unreleased Deadlock Mod Manager work, snapshot. |
 | `design/grimoire-unreleased-2026-11-21.md` | historical | Unreleased Grimoire work, snapshot. |
 | `design/mod-manager-shell.md` | historical | The 2026-11-16 sidebar draft. |
-| `decisions/README.md` | active | Index of ADRs 0001 to 0020 with their status. |
+| `decisions/README.md` | active | Index of ADRs 0001 to 0021 with their status. |
 
 Removed on 2026-11-25, with their remaining facts folded into the docs that own them:
 `design/locker-3d.md` (superseded by `design/3d-viewer.md`), `design/settings-social.md` (gallery

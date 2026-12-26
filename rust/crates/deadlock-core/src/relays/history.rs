@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): server-picker.ts.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Where the player's recent matches were played, per relay location: the "Where I play" preset
 //! and the match count beside each location on the Regions tab.
 //!
@@ -6,8 +9,7 @@
 //! Player and match stats is allowed (Settings > Privacy); the Regions page asks, this module
 //! counts. The datacenter codes there are not Valve's relay ids: a partner-hosted site reads
 //! `<site>-<host>` (`fra-dpkt`, `hel-hetz`), a numbered building `fra2`. [`location_of`] maps a
-//! code onto the catalog. Studied from Deadlock Mod Manager's Server Picker (GPL-3.0, behaviour
-//! only); the code and words here are Sigil's.
+//! code onto the catalog. Adapted from Deadlock Mod Manager's Server Picker (GPL-3.0).
 
 use std::collections::{BTreeMap, BTreeSet};
 

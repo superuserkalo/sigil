@@ -28,6 +28,7 @@ supersede one with a new record instead of rewriting it.
 | `0018-typesafe-catalog-tags.md` | accepted | Local catalog search index built by the Worker |
 | `0019-community-crosshairs.md` | accepted | Community crosshair library on the Worker |
 | `0020-complock-from-deadlockconfig.md` | accepted | CompLock from deadlockconfig.com, its signed list, fetched on the player's press |
+| `0021-gpl-and-dmm-credit.md` | accepted | GPL-3.0 from 0.2.1, and credit for the parts adapted from Deadlock Mod Manager |
 
 Use this template:
 

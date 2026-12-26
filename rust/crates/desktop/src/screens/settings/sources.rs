@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Settings > Mods > Sources: community mod catalogs beside GameBanana. A source is a
 //! `dmm-source` 1.0 descriptor at an https address (the format Deadlock Mod Manager
 //! documents), so sources made for that app work in Sigil. Adding one shows its name and

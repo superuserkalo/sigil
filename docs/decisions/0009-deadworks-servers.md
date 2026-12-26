@@ -30,9 +30,10 @@ the UI bootstrap, `Game citadel/deadworks_mods` plus `addonroot citadel/deadwork
 
 ## Decision
 
-Sigil ships a Servers screen that follows the public Deadworks spec, implemented from the spec in
-`deadlock_core::servers`. Grimoire's page layout and ping readout are ported; nothing is taken from
-Deadlock Mod Manager's code or strings.
+Sigil ships a Servers screen that follows the public Deadworks spec, implemented in
+`deadlock_core::servers`. Grimoire's page layout and ping readout are ported. Reading the content list,
+downloads and the bootstrap file are adapted from Deadlock Mod Manager (corrected 2026-12-26, see
+`THIRD_PARTY_NOTICES.md`).
 
 The list:
 

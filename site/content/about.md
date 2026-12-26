@@ -9,7 +9,7 @@ group: Help
 kind: about
 related: contact, privacy, faq
 published: 2026-12-11
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 Sigil is a free, open-source mod manager for Deadlock, made by one independent developer who publishes as superuserkalo on GitHub. It is a fan project and is not affiliated with Valve.
 
@@ -21,7 +21,7 @@ Sigil is a free, open-source mod manager for Deadlock, made by one independent d
 
 ## Free, with nothing attached
 
-- Free to download and use, with the source on [GitHub](https://github.com/superuserkalo/sigil) under the [MIT licence](https://github.com/superuserkalo/sigil/blob/main/LICENSE).
+- Free to download and use, with the source on [GitHub](https://github.com/superuserkalo/sigil) under the [GPL-3.0 licence](https://github.com/superuserkalo/sigil/blob/main/LICENSE).
 - No ads and no account.
 - No third-party analytics in the app. Usage events, crash reports, match data sharing and product data are each off until you agree. [Privacy](/privacy) lists what can be sent and where.
 - This website sets no cookies and counts page views with Vercel Web Analytics, which keeps no visitor id.
@@ -44,7 +44,8 @@ One independent developer, who publishes as [superuserkalo](https://github.com/s
 - **deadlock-api**, for player stats and crosshair share codes, when you turn them on.
 - **GameTracking-Deadlock**, the public history of the game's files.
 - **vpkmerge**, linked for repairs after game updates (MIT).
-- **Grimoire** and **Deadlock Mod Manager**, two other Deadlock mod managers whose behaviour Sigil studied. Grimoire's MIT code is credited where Sigil ports from it; no Deadlock Mod Manager code is used. [Deadlock mod managers compared](/deadlock-mod-managers) sets them side by side.
+- **Deadlock Mod Manager**, by Stormix, Skeptic and contributors. Parts of Sigil are adapted from [its code](https://github.com/deadlock-mod-manager/deadlock-mod-manager) (GPL-3.0).
+- **Grimoire**. Sigil ports some of [its code](https://github.com/Slush97/grimoire) and its hero art (MIT).
 
 The full list, with every licence, is in [THIRD_PARTY_NOTICES.md](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md).
 

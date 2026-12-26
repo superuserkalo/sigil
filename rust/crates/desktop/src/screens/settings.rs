@@ -3034,7 +3034,7 @@ fn about(s: &State, u: &Ui) -> El {
                 .gap(6.0)
                 .child(text(format!("Sigil {VERSION}")).font(H1).color(u.ink))
                 .child(
-                    text(tr("A Deadlock mod manager. Free software under the MIT license."))
+                    text(tr("A Deadlock mod manager. Free software under the GPL-3.0 license."))
                         .font(BODY)
                         .color(u.muted)
                         .wrap(),

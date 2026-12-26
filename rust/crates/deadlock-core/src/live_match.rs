@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): live_match/mod.rs and live_bridge/protocol.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The match being played right now, read from `game/citadel/console.log` (the game writes it
 //! with `-condebug`), and the live board the Sigil live bridge prints into the same log.
 //!
@@ -10,8 +13,8 @@
 //! 10/28 12:09:40 [PanoramaScript] [SIGIL-LIVE-ROSTER] {"v":1,"teams":[[{"name":"..","id":".."}],[..]]}
 //! ```
 //!
-//! Deadlock Mod Manager (GPL-3.0) has the same live tab. The log lines this reacts to are the
-//! game's; the wire format, the fold and the tests here are Sigil's own.
+//! Deadlock Mod Manager (GPL-3.0) has the same live tab, and parts of this module and its test
+//! data are adapted from it. The log lines this reacts to are the game's.
 //!
 //! Nothing here touches the network or the game folder. [`LiveTail`] reads only new bytes on
 //! each poll.

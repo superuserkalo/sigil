@@ -10,7 +10,7 @@ kind: compare
 mentions: Sigil https://sigilmods.app/; Deadlock Mod Manager https://deadlockmods.app/; Grimoire https://grimoiremods.com/; Shiv https://baxter-society.github.io/shiv/; Frogtech Mod Loader https://mods.frogtech.dev/mod-loader
 related: sigil-vs-deadlock-mod-manager, sigil-vs-grimoire, how-to-install-deadlock-mods
 published: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 Five free, open-source mod managers for Deadlock, side by side. All of them install GameBanana mods and keep a load order; they differ in platforms, extras and how big their community is.
 
@@ -21,7 +21,7 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | | Sigil | Deadlock Mod Manager | Grimoire | Shiv | Frogtech Mod Loader |
 | --- | --- | --- | --- | --- | --- |
 | Platforms | Windows, Linux | Windows, Linux (macOS in nightly builds only) | Windows, Linux; macOS on Apple Silicon, experimental | Linux, Windows; macOS experimental | Windows 10 and 11 |
-| Price and licence | Free, MIT | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
+| Price and licence | Free, GPL-3.0 | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
 | Open source | Yes | Yes | Yes | Yes | Yes |
 | Built with | Rust | Tauri with Chromium | Electron | Rust | Go with WebView2 |
 | Browse GameBanana in the app | Yes | Yes | Yes | Yes | Yes |
@@ -95,7 +95,7 @@ Grimoire and Shiv offer experimental Apple Silicon builds, and Deadlock Mod Mana
 
 ### Are they all free?
 
-Yes. All five are open source: Sigil, Grimoire and Frogtech Mod Loader under MIT, Deadlock Mod Manager and Shiv under GPL-3.0.
+Yes. All five are open source: Sigil, Deadlock Mod Manager and Shiv under GPL-3.0, Grimoire and Frogtech Mod Loader under MIT.
 
 ### Can I switch from another manager to Sigil?
 

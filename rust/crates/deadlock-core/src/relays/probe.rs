@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): packages/deadlock-server-picker/src/probe.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Latency to each relay location, measured with the system `ping` (ICMP echo), on a press.
 //!
 //! Bounded: eight workers at once, at most two addresses tried per location and three echoes to

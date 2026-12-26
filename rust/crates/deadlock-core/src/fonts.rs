@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): font_manager.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Custom fonts a mod ships, and the one game file they need.
 //!
 //! Deadlock draws its UI with Panorama, which only sees a font once its family name is listed in

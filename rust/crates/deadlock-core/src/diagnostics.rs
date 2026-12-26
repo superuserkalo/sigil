@@ -1,4 +1,7 @@
-//! Settings > Diagnostics: Deadlock Mod Manager's list of network checks (2.3, behaviour only),
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): network-diagnostics.ts.
+// See THIRD_PARTY_NOTICES.md.
+
+//! Settings > Diagnostics: Deadlock Mod Manager's list of network checks (2.3, adapted),
 //! as pure functions plus one runner, and the local catalog's status and wipe.
 //!
 //! DMM checks, top to bottom: the network adapter, the internet, DNS, each service it talks to,

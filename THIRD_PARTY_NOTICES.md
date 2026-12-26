@@ -1,11 +1,60 @@
 # Third party notices
 
 Status: active. Update when a dependency or bundled binary changes.
-Updated: 2026-11-16
+Updated: 2026-12-26
 
-This project is MIT licensed. The following projects are used, forked or bundled. Their licenses and
+Sigil is licensed under GPL-3.0 (see [LICENSE](LICENSE)); versions up to 0.2.0 were published under
+MIT. The following projects are used, forked or bundled. Their licenses and
 attributions are preserved with the code or binary. If a tool is not listed here, it is not cleared
 for redistribution.
+
+## Deadlock Mod Manager
+
+- Source: https://github.com/deadlock-mod-manager/deadlock-mod-manager
+- License: GPL-3.0 (the same text as [LICENSE](LICENSE))
+- Authors of the parts below: Anas Mazouni (Stormix), Skeptic (Skeptic-systems), DISCO (DISCOCX), Noah
+  Johansen (Okaza03), Gabe D. (GabrielDieterly), Manuel (raimannma), Sean Manzano (r3xsean), Sirsyorrz,
+  Hikazey and the other Deadlock Mod Manager contributors.
+- Revision: `41afe0e706726f7c5882fb589f996b84362114fa` (2026-11-15), and the branches
+  `feat/hero-build-randomizer` (`fc430f81a307a798c6c4282e96009394a54cfa75`) and
+  `feat/vpk-fingerprinting` (`b401c55e762e5e18dfa76797f07616541625539a`).
+- Its match detection builds on [Deadlock Rich Presence](https://github.com/Jelloge/Deadlock-Rich-Presence)
+  by Jelloge (GPL-3.0), so `game_session.rs` does too.
+- Use: parts of Sigil are adapted from it. Sigil 0.1.x and 0.2.0 already contained these parts and
+  did not say so. Credit added 2026-12-26.
+
+Paths are under `rust/crates/deadlock-core/src` for Sigil and `apps/desktop/src-tauri/src` for
+Deadlock Mod Manager unless they say otherwise. The changes were made between 2026-11-17 and
+2026-11-21.
+
+| In Sigil | From | What Sigil changed |
+| --- | --- | --- |
+| `divine_skins.rs` (0.1.x and 0.2.0 only, removed 2026-12-26) | `install_sources.rs` | Also read page addresses and found the current release |
+| `servers.rs` (rules replies, content entries, downloads, unpacking, installing content, the bootstrap file) | `commands/deadworks_rules.rs`, `deadworks_fetch.rs`, `deadworks_content.rs`, `deadworks_bootstrap.rs` | Challenge replies, blocking downloads, a size cap while unpacking, its own record of what it installed |
+| `stats/roll.rs`, `rust/crates/desktop/src/screens/stats/roll.rs` (Fun run) | `apps/www/src/lib/randomizer/`, `apps/www/src/lib/deadlock-assets.ts` (hero build randomizer branch) | Translated from TypeScript to Rust, rules reworded, share codes added |
+| `relays.rs`, `relays/history.rs`, `relays/probe.rs` (relay list checks, where matches were played, ping bands) | `packages/deadlock-server-picker/src/`, `apps/desktop/src/lib/server-picker.ts` | Rust, documentation addresses refused, its own firewall plan |
+| `game_session.rs` (console rules, exit codes, test data) | `packages/deadlock-discord-presence/src-rs/`, `game_session/` | Condensed into one reader |
+| `fonts.rs` (editing `fonts.conf`) | `mod_manager/font_manager.rs` | A block per slot, family names read from the font, backups |
+| `salts.rs` (finding match links, test data) | `ingest_tool/utils.rs`, `ingest_tool/scan_cache.rs` | Stricter parser |
+| `remote_install.rs` (pair links, test data) | `deep_link.rs`, `commands/remote_install.rs` | Its own queue reader and error text |
+| `live_bridge.js` | `live_bridge/dmm_live_bridge.js` | Its own line format, tags and timing |
+| `live_bridge.rs` | `live_bridge/mod.rs` | Builds with vpkmerge, checks and rebuilds an installed bridge |
+| `live_match.rs` | `live_match/mod.rs`, `live_bridge/protocol.rs` | Its own line format, soul history; test data kept |
+| `stats/party.rs` | `apps/desktop/src/lib/stats/party.ts` | Translated from TypeScript to Rust |
+| `addon_checks.rs` (HUD check) | `mod_manager/localization_overlay/hud_compatibility.rs` | Reads layouts with vpkmerge |
+| `game_plans.rs` (crosshair in the hero settings, test data) | `mod_manager/crosshair_settings.rs`, `mod_manager/hero_settings.rs` | Plans the change, the app applies it |
+| `performance/catalog.rs` (the seven GameBanana configs) | `packages/perf-catalog/curated/community.ts` | Its own descriptions and fields |
+| `performance/classify.rs` (a description) | `packages/perf-catalog/curated/gameplay.ts` | One sentence; the list is ported from Grimoire |
+| `import/parts.rs` (what a file holds) | `hero_detector.rs` | More kinds of file, cover art, grouping |
+| `impact/crash_cause.rs` (resource names, test data) | `game_session/attribution.rs` | More file types, reads crash dumps |
+| `diagnostics.rs`, `rust/crates/desktop/src/screens/settings/diag_w4.rs` and its German table | `apps/desktop/src/lib/network-diagnostics.ts`, `apps/desktop/src/locales/en.json` | Rust, fewer services, some reworded help |
+| `dmm_stamp.rs` (field descriptions) | `packages/vpkmanager/src/fingerprint.rs` (vpk fingerprinting branch) | Reads the stamp only |
+| `forge_bridge.rs` (size limit, answer time) | `forge_bridge.rs` | The rest is ported from Grimoire |
+| In `rust/crates/desktop/src`: `prefs.rs`, `screens/stats/live.rs`, `screens/stats/w4.rs`, `screens/settings/misc_w4.rs`, `screens/settings/sources.rs`, `screens/servers_regions/view.rs` and their German tables | `apps/desktop/src/locales/en.json` | Some descriptions and labels, partly reworded |
+| `rust/crates/desktop/src/screens/stats/notes.rs` | `apps/desktop/src/components/stats/match/match-scoring-note.tsx`, `en.json` | Rust, partly reworded |
+| `rust/crates/desktop/src/screens/settings/logs_w4.rs` (log selection) | `logs/log_manager.rs`, `apps/desktop/src/components/settings/logging-settings.tsx` | Sends nothing by itself |
+| Test data in `relays/tests.rs`, `mod_sources.rs` and `rust/crates/desktop/src/deeplink.rs` | `packages/deadlock-server-picker/src/probe.rs`, `examples/mod-source/`, `deep_link.rs` | Sample links and replies |
+| `docs/privacy.md` (introduction) | `apps/docs/content/docs/using-mod-manager/privacy.mdx` | The service list is Sigil's own |
 
 ## Desktop shell
 
@@ -212,6 +261,11 @@ for redistribution.
 > separate form or as a part of other software is permitted, provided that full text of this
 > paragraph, starting from "UnRAR source code" words, is included in license, or in documentation
 > if license is not available, and in source code comments of resulting package.
+
+Additional permission under GNU GPL version 3 section 7: if you modify Sigil, or any covered work,
+by linking or combining it with UnRAR (or a modified version of it), the copyright holders of
+Sigil's own code grant you additional permission to convey the resulting work. This covers Sigil's
+own code only.
 
 **sevenz-rust2**
 - Source: https://github.com/hasenbanck/sevenz-rust2

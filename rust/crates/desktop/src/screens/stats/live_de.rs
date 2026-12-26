@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! German for the live match panel (`live.rs`). `german::tr` reads it with the page's table.
 
 pub const DE: &[(&str, &str)] = &[

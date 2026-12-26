@@ -1,9 +1,12 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): apps/www/src/lib/randomizer.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Fun runs: a random hero, lane, item build and ability order from one seed.
 //!
-//! Behaviour follows Deadlock Mod Manager's hero build randomizer (GPL-3.0, behaviour only):
+//! Adapted from Deadlock Mod Manager's hero build randomizer by Skeptic-systems (GPL-3.0):
 //! the same three asset lists from `api.deadlock-api.com`, the same budget and slot rules,
-//! a seeded generator so a short code reproduces a roll. The tier shapes, the rule list and
-//! the share code are Sigil's own.
+//! a seeded generator so a short code reproduces a roll, and most of the tier shapes. The share
+//! code is Sigil's own.
 //!
 //! Data:
 //!
@@ -52,7 +55,7 @@ pub const AP_COSTS: [u32; 3] = [1, 2, 5];
 /// The prefix of a share code.
 pub const CODE_PREFIX: &str = "DLR-";
 
-/// Four tier steps per category, early item first. Sigil's set: every shape climbs, none
+/// Four tier steps per category, early item first, most of them Deadlock Mod Manager's: every shape climbs, none
 /// skips straight to tier 4 without a tier 2, and three of them end on a tier 4 item.
 const SHAPES: [[u32; 4]; 8] = [
     [1, 2, 3, 4],

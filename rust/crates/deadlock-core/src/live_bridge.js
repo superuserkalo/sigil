@@ -1,3 +1,5 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): dmm_live_bridge.js.
+// See THIRD_PARTY_NOTICES.md.
 "use strict";
 
 // Sigil live bridge.

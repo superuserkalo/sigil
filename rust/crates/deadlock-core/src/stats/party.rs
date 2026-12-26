@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): stats/party.ts.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Which lineup a party should queue, from the heroes each player actually
 //! picks.
 //!

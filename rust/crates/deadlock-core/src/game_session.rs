@@ -1,10 +1,13 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): packages/deadlock-discord-presence and game_session.
+// See THIRD_PARTY_NOTICES.md.
+
 //! What Sigil learns about a game session from files the game and Steam write: the phase and
 //! hero from `game/citadel/console.log` (written when the game runs with `-condebug`), crash
 //! dumps that appeared during a session, the exit code Steam logs, and the `gameinfo.gi`
 //! search path Sigil adds and can take out again when the game closes.
 //!
-//! The console rules follow Deadlock Mod Manager's presence watcher (GPL-3.0) in behaviour
-//! only: the log lines it reacts to are the game's, and this parser is written from scratch.
+//! The console rules are adapted from Deadlock Mod Manager's presence watcher (GPL-3.0), whose
+//! event mapping comes from Jelloge's Deadlock Rich Presence (GPL-3.0).
 //!
 //! GAME WRITE: [`remove_addons_path`] edits `gameinfo.gi` (with a stamped backup first).
 

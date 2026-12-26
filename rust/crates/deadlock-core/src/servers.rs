@@ -1,3 +1,7 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): deadworks_rules.rs, deadworks_fetch.rs,
+// deadworks_content.rs and deadworks_bootstrap.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Deadworks community servers: the list, A2S queries, server content and joining.
 //!
 //! Follows the public Deadworks content discovery spec

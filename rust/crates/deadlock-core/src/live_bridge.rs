@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): live_bridge/mod.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The Sigil live bridge: an opt-in HUD mod that prints the in-game top bar (both teams'
 //! heroes, souls, levels, K/D/A, objective damage and the match clock) into the console log,
 //! where [`crate::live_match`] reads it.
@@ -11,8 +14,8 @@
 //!   container. The container is one of the game's own scripts with its `DATA` block (the script
 //!   text) swapped, so no Valve compiler is needed and nothing from the game is shipped.
 //!
-//! Deadlock Mod Manager (GPL-3.0) has a live bridge built the same way; this is written from its
-//! behaviour, not its code. The compiled resource handling is morphic's (vpkmerge, MIT).
+//! Deadlock Mod Manager (GPL-3.0) has a live bridge built the same way, and parts of this module and
+//! of the script are adapted from it. The compiled resource handling is morphic's (vpkmerge, MIT).
 //!
 //! Building writes only to a folder the caller picks. GAME WRITE: [`rebuild_installed`] replaces
 //! the installed bridge's VPK and refuses without `approve`; the install itself goes through the

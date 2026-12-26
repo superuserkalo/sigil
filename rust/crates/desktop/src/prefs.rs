@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Sigil's own settings: one JSON object in `<data>/settings.json`, written atomically.
 //!
 //! Every field reads on its own with a fallback, so a value from an older or newer build, or a

@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): perf-catalog/curated/gameplay.ts.
+// See THIRD_PARTY_NOTICES.md.
+
 //! What Sigil does with each key an upstream config sets.
 //!
 //! Ported from Grimoire's pin manifest (`scripts/performance-presets.json`, MIT):

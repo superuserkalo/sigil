@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): network-diagnostics.ts and en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Settings additions over `deadlock_core::diagnostics` (wave 4):
 //!
 //! - Network > Troubleshooting: DMM's checklist (network, internet, DNS, each service, the saved

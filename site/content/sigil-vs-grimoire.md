@@ -1,19 +1,19 @@
 ---
 slug: sigil-vs-grimoire
 title: Sigil vs Grimoire: which Deadlock mod manager to use
-description: Sigil and Grimoire compared: two free MIT Deadlock mod managers. What both do, where they differ, and who should pick which, from platforms to skins and gameinfo.gi.
+description: Sigil and Grimoire compared: two free, open source Deadlock mod managers. What both do, where they differ, and who should pick which, from platforms to skins and gameinfo.gi.
 h1: Sigil vs Grimoire
 nav: Sigil vs Grimoire
-line: Two MIT managers: skins and Mac, or light and Linux
+line: Two free managers: skins and Mac, or light and Linux
 group: Compare
 kind: compare
 parent: deadlock-mod-managers
 mentions: Sigil https://sigilmods.app/; Grimoire https://grimoiremods.com/
 related: deadlock-mod-managers, sigil-vs-deadlock-mod-manager, locker
 published: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
-Grimoire is a mature Deadlock mod manager with strong skin tools and a Mac build. Sigil is a newer, lighter app for Windows and Linux. Both are free and MIT licensed.
+Grimoire is a mature Deadlock mod manager with strong skin tools and a Mac build. Sigil is a newer, lighter app for Windows and Linux. Both are free and open source: Sigil under GPL-3.0, Grimoire under MIT.
 
 Written by Sigil's developer. Sigil studied Grimoire and credits its MIT code where it ports from it (see [About](/about)). Facts about Grimoire come from its own site, docs and GitHub, linked under [Sources](#sources), checked on 2026-12-19. All five managers are on [Deadlock mod managers compared](/deadlock-mod-managers).
 

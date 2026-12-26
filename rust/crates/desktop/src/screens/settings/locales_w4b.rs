@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! German for the strings parity wave 4 (UI B) added: Browse, Downloads, Settings, the shell,
 //! Stats and Crosshair. Kept apart from the other tables so the two UI agents never edit the
 //! same file; `i18n` reads it next to the others.

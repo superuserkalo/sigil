@@ -33,6 +33,7 @@ work, and some of it is read or studied rather than copied.
 | Rune | MIT | Native GPU UI framework, vendored at a pinned revision |
 | TinyAgent | MIT | Agent runtime, vendored at a pinned revision |
 | vpkmerge-core | MIT | Linked for compatibility repairs at a pinned revision (ADR 0013) |
+| Deadlock Mod Manager | GPL-3.0 | Parts adapted into Sigil, listed file by file in `THIRD_PARTY_NOTICES.md` (ADR 0021) |
 | Rust crates | permissive | see `Cargo.lock` and `THIRD_PARTY_NOTICES.md` |
 
 ## Reference only, no code compiled
@@ -44,12 +45,16 @@ work, and some of it is read or studied rather than copied.
 | DeadlockTools | MIT | AnimGraph 2 references for compiled hero models |
 | DeadPacker | MIT | Compile, pack, copy and launch loop ideas |
 | ValveResourceFormat / VPKEdit | MIT | Optional external tools, resolved from settings, never downloaded |
-| Deadlock Mod Manager | GPL-3.0 | Behaviour studied for feature parity only. Its code is never copied into Sigil, which is MIT |
 | CSDK 12 | none stated | Local Windows compiler, never bundled or redistributed |
 
 Rewritten in Rust from the reference: the Grimoire crosshair convar names and
 geometry rules, the hero art naming rules, and the fx OAuth protocol values.
 Those are data and protocol facts, not copied source files.
+
+Correction, 2026-12-26: until this date this page said no Deadlock Mod Manager code was copied into
+Sigil. That was wrong. Agents that built features between 2026-11-17 and 2026-11-21 had its source
+open and adapted parts of it, and the review did not catch it. Its developer pointed it out in
+[issue 18](https://github.com/superuserkalo/sigil/issues/18).
 
 ## Assets and data
 

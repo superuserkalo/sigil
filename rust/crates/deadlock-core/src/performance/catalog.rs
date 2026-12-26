@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): perf-catalog/curated/community.ts.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Where each config comes from. Only identity lives here: the repository, the
 //! folder, who made it and how heavy it is. The settings themselves are fetched
 //! from the author's repository at runtime (see `fetch`).

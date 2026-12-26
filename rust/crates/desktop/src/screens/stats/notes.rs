@@ -1,5 +1,8 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): match-scoring-note.tsx and en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Abandoned and unscored matches, after Deadlock Mod Manager's match details (GPL-3.0,
-//! behaviour only): a match row says when the game recorded the player as leaving, and an open
+//! adapted): a match row says when the game recorded the player as leaving, and an open
 //! scoreboard says who left and why a match did not count.
 //!
 //! The history row's `abandoned_time_s` and the metadata's per player `abandon_match_time_s`

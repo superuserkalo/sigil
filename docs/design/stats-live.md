@@ -7,7 +7,8 @@ in `docs/design/feature-parity.md`.
 
 Deadlock Mod Manager has a Live tab: both teams as the in-game top bar shows them, read from the
 game's console log, which a small HUD mod (its "live bridge") writes into. Grimoire has nothing
-like it. Sigil builds the same two lanes, from DMM's behaviour (GPL-3.0, no code or text taken).
+like it. Sigil builds the same two lanes, after DMM's, and parts of the code are adapted from it (GPL-3.0, credited in
+`THIRD_PARTY_NOTICES.md`; corrected 2026-12-26).
 
 ## The two lanes
 

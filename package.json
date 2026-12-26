@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Sigil, a native Rust mod manager and workbench for Deadlock",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@10.14.0",
   "engines": {

@@ -1,6 +1,9 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): game_session/attribution.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The exact file a crash was loading, and the mod that supplies it.
 //!
-//! Behaviour after Deadlock Mod Manager's crash resource attribution (GPL-3.0, behaviour only)
+//! After Deadlock Mod Manager's crash resource attribution (GPL-3.0, adapted in part)
 //! and Grimoire's crash evidence (MIT): the game's own words name a resource; the mod that wins
 //! that path at load time is the suspect. Three sources are read, strongest first:
 //!

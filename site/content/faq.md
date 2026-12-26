@@ -8,13 +8,13 @@ line: Cost, safety, updates, data and more
 group: Help
 kind: faq
 related: privacy, deadlock-mods-not-working-after-update, how-to-install-deadlock-mods
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 # About Sigil
 
 ## Is Sigil free? {front}
 
-Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
+Yes. Sigil is free and open source under the GPL-3.0 licence, and the code is on GitHub.
 
 ## Is it safe? Can mods get me banned? {front}
 

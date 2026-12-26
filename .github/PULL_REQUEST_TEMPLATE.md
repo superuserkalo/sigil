@@ -16,5 +16,5 @@
 - [ ] `cargo fmt` is clean
 - [ ] Behaviour changes have a test, and the affected doc is updated
 - [ ] New UI strings have their German entry
-- [ ] No em dashes, no game files, VPKs or secrets, no code copied from GPL projects
+- [ ] No em dashes, no game files, VPKs or secrets, no code or text from another project without credit in `THIRD_PARTY_NOTICES.md`
 - [ ] Nothing new leaves the player's PC without an opt-in that is off by default

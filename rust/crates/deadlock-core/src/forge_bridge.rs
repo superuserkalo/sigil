@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): forge_bridge.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The DeadlockForge local install bridge.
 //!
 //! DeadlockForge (deadlockforge.net) builds VPKs in the browser, so there is no download URL to

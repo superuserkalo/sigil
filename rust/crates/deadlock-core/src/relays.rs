@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): packages/deadlock-server-picker.
+// See THIRD_PARTY_NOTICES.md.
+
 //! The relay region picker (Servers > Regions): Valve's relay locations for Deadlock, how far each
 //! one is, and Windows Firewall rules that keep Deadlock away from the ones the player ticks.
 //!
@@ -13,8 +16,8 @@
 //!
 //! Network: one anonymous GET to [`CATALOG_URL`] on `api.steampowered.com` (already on the
 //! allowlist for the patch feed), cached for a day; ICMP echo to the relay addresses it lists
-//! when the player presses Measure ping. Studied from Deadlock Mod Manager's Server Picker
-//! (GPL-3.0, behaviour only); the code and words here are Sigil's.
+//! when the player presses Measure ping. Reading and checking the catalog is adapted from
+//! Deadlock Mod Manager's Server Picker (GPL-3.0).
 
 pub mod firewall;
 pub mod history;

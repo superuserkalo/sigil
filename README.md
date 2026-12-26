@@ -127,14 +127,15 @@ docs/                      user guide, privacy notes, decisions, research and ru
 - [Docs index](docs/README.md): decisions, Deadlock modding facts, runbooks
 - [Contributing](CONTRIBUTING.md), [Code of conduct](CODE_OF_CONDUCT.md),
   [Security policy](SECURITY.md)
-- [Licence (MIT)](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
+- [Licence (GPL-3.0)](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 
 Coding agents working in this repository start at [AGENTS.md](AGENTS.md).
 
 ## Licence
 
-MIT. Sigil builds on Rune, TinyAgent, Grimoire's art and other open-source projects; their
-licences and notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+GPL-3.0. Parts of Sigil are adapted from
+[Deadlock Mod Manager](https://github.com/deadlock-mod-manager/deadlock-mod-manager), and it builds on
+Rune, TinyAgent, Grimoire's code and art and other open-source projects; their licences and notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Sigil is a fan project and is not affiliated with or endorsed by Valve. Deadlock is a trademark of
 Valve Corporation. Mods come from GameBanana and belong to their creators.

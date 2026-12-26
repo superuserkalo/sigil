@@ -85,14 +85,16 @@ template asks for exactly that. Stage explicit paths and keep unrelated refactor
   heartbeat.
 - Anything that sends player data without an explicit opt-in that is off by default, or a network
   host that is not on the documented allowlist in [docs/privacy.md](docs/privacy.md).
-- Code copied from GPL projects. Sigil is MIT. In particular, never copy code from Deadlock Mod
-  Manager: it is GPL-3.0. Studying how it behaves is fine; its code is not.
+- Code, text or test data taken from another project without saying so. Name the source in the file
+  and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) in the same change, and only take what its
+  licence allows in a GPL-3.0 project. New features are written from behaviour, not from Deadlock Mod
+  Manager's source.
 - Game files, VPKs, mods, CSDK binaries, API keys or other secrets in the repository.
 - Agent tools that write to the game install. Installs, `gameinfo.gi` edits and launches are app
   actions the player triggers.
 
 ## Licence
 
-By contributing you agree that your contribution is licensed under the MIT licence in
+By contributing you agree that your contribution is licensed under GPL-3.0, in
 [LICENSE](LICENSE). Third-party material keeps its own licence and attribution; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

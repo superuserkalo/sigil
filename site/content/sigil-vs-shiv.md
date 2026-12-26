@@ -11,7 +11,7 @@ parent: deadlock-mod-managers
 mentions: Sigil https://sigilmods.app/; Shiv https://baxter-society.github.io/shiv/
 related: deadlock-mod-managers, sigil-vs-frogtech-mod-loader, stats
 published: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 Shiv and Sigil are both native Rust apps that started in November 2026, and both stay light. Shiv leans toward Linux and the command line; Sigil adds a hero locker, match stats and server regions.
 
@@ -31,7 +31,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | | Sigil | Shiv |
 | --- | --- | --- |
 | Platforms | Windows, Linux | Linux, Windows; macOS experimental |
-| Licence | MIT | GPL-3.0 |
+| Licence | GPL-3.0 | GPL-3.0 |
 | Linux packages | AppImage | AppImage, Flatpak, Nix flake |
 | Command line | Yes (`Sigil cli`) | Yes, a full CLI |
 | Skins per hero (locker) | Yes | No |
@@ -74,7 +74,7 @@ No. They are separate projects by different people. Both are written in Rust and
 
 ### Is Shiv free?
 
-Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under MIT.
+Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under GPL-3.0 too.
 
 ### Which uses less memory?
 

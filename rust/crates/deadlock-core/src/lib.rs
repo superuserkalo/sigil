@@ -18,7 +18,6 @@ pub mod cursors_create;
 pub mod demo;
 pub mod diagnostics;
 pub mod discovery;
-pub mod divine_skins;
 pub mod dmm_stamp;
 pub mod duplicates;
 pub mod download_queue;

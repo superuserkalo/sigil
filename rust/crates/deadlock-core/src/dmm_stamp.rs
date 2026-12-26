@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): packages/vpkmanager/src/fingerprint.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Deadlock Mod Manager's identity stamp, read only.
 //!
 //! DMM's VPK fingerprinting work (branch `feat/vpk-fingerprinting`, unreleased) writes a small
@@ -5,8 +8,7 @@
 //! matched to its mod after a rename or a move. The engine ignores the entry. Sigil keeps its
 //! own sidecar model (`identify.rs`, the install journal) and never writes this stamp; it only
 //! reads it so a mod imported from DMM, or a renamed DMM file found in the addons folder, is
-//! still tied to its GameBanana page. Behaviour only: the format below is described from the
-//! branch, no DMM code is used.
+//! still tied to its GameBanana page. The format and the notes on its fields are from the branch.
 //!
 //! The document: `{version, id, modId, originalName, issuedAt, contentHash}`. `modId` is
 //! DMM's remote id, the GameBanana submission id for GameBanana mods.

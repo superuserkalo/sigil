@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): logging-settings.tsx and log_manager.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Settings > Logs and support additions from parity wave 4:
 //!
 //! - Log source (DMM): Sigil's log, the game's crash dumps, or both, for Copy and Ask Sigil.

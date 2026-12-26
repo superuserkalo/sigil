@@ -95,7 +95,7 @@ pub fn dispatch() -> Option<std::process::ExitCode> {
     }
     if first == NOTICES {
         attach_console();
-        println!("{THIRD_PARTY_NOTICES}");
+        println!("{THIRD_PARTY_NOTICES}\n{LICENSE}");
         return Some(std::process::ExitCode::SUCCESS);
     }
     None
@@ -115,10 +115,12 @@ fn run_agent_host() -> std::process::ExitCode {
     std::process::ExitCode::from(2)
 }
 
-/// `Sigil notices` prints the licences of the projects Sigil includes. The text is built into
-/// the executable so every copy carries it; the installer also writes it beside the program.
+/// `Sigil notices` prints the licences of the projects Sigil includes, then Sigil's own (GPL-3.0).
+/// The text is built into the executable so every copy carries it; the installer also writes both
+/// beside the program.
 const NOTICES: &str = "notices";
 const THIRD_PARTY_NOTICES: &str = include_str!("../../../../THIRD_PARTY_NOTICES.md");
+const LICENSE: &str = include_str!("../../../../LICENSE");
 
 /// Windows: Sigil.exe is a GUI-subsystem program, so a terminal that runs `Sigil.exe cli doctor`
 /// gives it no console. Attach to the parent's console so the output shows. A parent that piped

@@ -1,6 +1,9 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): hero_detector.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! What local mod files say about themselves before they are imported: the Add mods dialog.
 //!
-//! - Deadlock Mod Manager (behaviour only, GPL): adding custom mods reads the dropped VPKs to
+//! - Deadlock Mod Manager (GPL-3.0, adapted in part): adding custom mods reads the dropped VPKs to
 //!   suggest a category, says what each file holds, finds a map's console name and shows a
 //!   cover; several loose VPKs become one custom mod whose parts switch in Manage files, and
 //!   unrelated files can still be added as separate mods.

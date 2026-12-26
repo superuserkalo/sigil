@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): crosshair_settings.rs and hero_settings.rs.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Plans for three game-folder writes the owner's app actions perform. Everything here reads and
 //! plans; the only files it writes are in app-data folders the caller gives. The apply steps are
 //! listed on each plan.

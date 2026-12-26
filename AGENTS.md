@@ -123,6 +123,11 @@ These are product constraints, not preferences.
   `docs/decisions/0020-complock-from-deadlockconfig.md`).
 - Preserve MIT attribution for Rune, TinyAgent, Grimoire and every bundled community tool. See
   `THIRD_PARTY_NOTICES.md`. CSDK 12 has no license and is never redistributed.
+- Sigil is GPL-3.0 because parts of it are adapted from Deadlock Mod Manager
+  (`docs/decisions/0021-gpl-and-dmm-credit.md`). New work never takes code, text or test data from it:
+  whoever writes the code gets a written description of the behaviour and does not open `vendor/dmm`
+  or any other DMM source. Before a commit that follows a DMM feature, the coordinator compares the
+  new code with DMM's. "No code taken" is written only after that comparison.
 - No em dashes in code, UI strings, comments or docs. Use a colon, period or parentheses.
 
 ## Agent runtime

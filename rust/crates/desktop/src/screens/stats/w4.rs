@@ -1,3 +1,6 @@
+// Adapted in part from Deadlock Mod Manager (GPL-3.0): en.json.
+// See THIRD_PARTY_NOTICES.md.
+
 //! Stats additions from parity wave 4 (UI B) over `deadlock_core::stats` (C1):
 //!
 //! - The ranked and date filter now scopes the overview and Heroes too (DMM scopes hero and

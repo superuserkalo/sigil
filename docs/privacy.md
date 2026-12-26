@@ -3,7 +3,10 @@
 Status: active. Describes the behavior of the code in this repository at 0.1.42. The telemetry
 Worker in `services/telemetry/` is deployed. The desktop app has the Settings > Privacy switches and
 sends only what they allow.
-Updated: 2026-12-21
+Updated: 2026-12-26
+
+The introduction is adapted from Deadlock Mod Manager's privacy page (GPL-3.0, see
+`THIRD_PARTY_NOTICES.md`).
 
 This page lists every service Sigil contacts, what each one receives, and how to turn it off.
 Sigil's own receiving end is a Cloudflare Worker in this repository, so the code that handles each
@@ -28,7 +31,6 @@ below and is not repeated in each one. Sigil itself stores no IP address and no 
 | [GitHub](#github) | Update checks, performance config files, contributor list | On |
 | [CompLock](#complock) | Nothing from you: CompLock's pack list and the mod files you pick | Only when you open or apply CompLock |
 | [Deadworks](#deadworks) | Server list and registry requests, server pings | Only when you use Servers |
-| [Divine Skins](#divine-skins) | Public one-click manifests | Not called today |
 | [Mod sources you add](#mod-sources-you-add) | The catalog request for that source | Only sources you add |
 | [Discord](#discord) | Your current screen and activity, through the Discord app on your PC | On |
 | [DeadlockForge](#deadlockforge) | Nothing outbound; a listener on your own PC | Off |
@@ -581,15 +583,6 @@ server you host. You, as the host, see the IP address of every player who joins 
 it in the server console) and of anyone who connects to the download port; Sigil's file server
 does not record it. A joiner's Sigil downloads from the same address it connects to, so joining a
 Sigil-hosted server reveals nothing to a third party.
-
-## Divine Skins
-
-`api.divineskins.gg`, `lol-mods.divine-cdn.com`, `lol-assets.divine-cdn.com` and
-`images.divine-cdn.com` are for Divine Skins installs. The core module exists but nothing in the app
-calls it yet, so Sigil makes none of these requests today. When it does, a pasted Divine Skins or
-Deadlock Mod Manager link reads the public one-click manifest (and the release list when the link
-names no release), then downloads the archive the manifest names. Anonymous, no account, no user
-data.
 
 ## Mod sources you add
 
