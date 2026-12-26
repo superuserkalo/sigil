@@ -212,6 +212,7 @@
 .rowx__hit:active { transform: scale(0.992); }
 .cb button.rowx.rowx__hit { margin: 0; }
 .rowx__txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.rowx__mod { flex: none; }
 .rowx__name { color: var(--muted); line-height: 1.3; transition: color 160ms ease; }
 .rowx__line { color: var(--muted); font-size: var(--size-small); line-height: 1.35; }
 .rowx__line code { color: inherit; }
@@ -323,7 +324,7 @@
 .cb-warn { color: oklch(0.82 0.09 80); }
 
 /* ------------------------------------------------------------------ the result */
-.res { position: sticky; top: calc(var(--bar-h) + 20px); background: var(--field); border-radius: 4px; padding: 20px; display: grid; grid-auto-rows: max-content; gap: 16px; max-height: calc(100dvh - var(--bar-h) - 40px); overflow: hidden auto; scrollbar-width: thin; scrollbar-color: oklch(0.4 0 0) transparent; }
+.res { position: sticky; top: calc(var(--bar-h) + 84px); background: var(--field); border-radius: 4px; padding: 20px; display: grid; grid-auto-rows: max-content; gap: 16px; max-height: calc(100dvh - var(--bar-h) - 104px); overflow: hidden auto; scrollbar-width: thin; scrollbar-color: oklch(0.4 0 0) transparent; }
 .res__head, .res__body { display: grid; gap: 16px; min-width: 0; }
 .res__peek, .well--dock { display: none; }
 .fps { display: grid; gap: 6px; min-width: 0; }
@@ -358,8 +359,11 @@
 .get__row--link[data-zero="1"] .arrow { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .get__row--link:hover { color: var(--ink); } a.get__row--link:hover .arrow { transform: translate(2px, -2px); } }
 [data-step="files"] .res .get { display: none; }
-.get__how { margin: 10px 0 0; color: var(--muted); font-size: var(--size-fine); text-align: center; }
-.get__how b { color: var(--prose); font-weight: 500; }
+.get__how { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 8px; color: var(--prose); font-size: var(--size-fine); }
+.get__how li { counter-increment: how; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
+.get__how li::before { content: counter(how); color: var(--muted); font-variant-numeric: tabular-nums; }
+.get__how small { display: block; margin-top: 2px; color: var(--muted); font-size: inherit; }
+.get__how b { color: var(--ink); font-weight: 500; }
 
 /* The Download key: the one near-white block on the page. */
 .dlk {

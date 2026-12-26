@@ -129,7 +129,7 @@
       "id": "models",
       "group": "effects",
       "kind": "tweak",
-      "title": "Model detail",
+      "title": "Less model detail",
       "text": "Switches models to their simpler versions sooner, and skips small ones.",
       "keys": "^sc_screen_size_lod_scale_override$|^r_size_cull_threshold$|^sc_.*lod",
       "variants": [
@@ -179,7 +179,7 @@
       "id": "particles",
       "group": "effects",
       "kind": "tweak",
-      "title": "Particle detail",
+      "title": "Less particle detail",
       "text": "How many particles are drawn and in what detail, splashes, metal sparks and light from particles. The configs cut them.",
       "keys": "particle|^fx_|splash|half_res_noisy|impacts",
       "variants": [
@@ -193,7 +193,7 @@
       "id": "lighting",
       "group": "effects",
       "kind": "tweak",
-      "title": "Lighting detail",
+      "title": "Less lighting detail",
       "text": "Ambient occlusion, area lights, the sun's light and other lighting settings. The configs turn most of them off.",
       "keys": "^(?!r_hair)(?:.*(?:^|_)(?:light|lights|lighting|lightmap|lightmaps)(?:_|$)|.*arealights|.*sunlight|.*rendersun|.*ssao|.*aoproxy|.*ambient|.*cubemap|.*indirect|.*distancefield)",
       "variants": [
@@ -236,7 +236,7 @@
       "id": "world",
       "group": "effects",
       "kind": "tweak",
-      "title": "Grass, wind and ropes",
+      "title": "Grass, wind and ropes off",
       "text": "Grass, clutter, wind, ropes and hair. The configs turn them off or down.",
       "keys": "grass|clutter|wind|rope|hair",
       "variants": [
@@ -259,7 +259,7 @@
       "id": "animation",
       "group": "physics",
       "kind": "tweak",
-      "title": "Animation detail",
+      "title": "Less animation detail",
       "text": "Foot placement, facial flex and body morphs. The configs turn them off.",
       "keys": "^ik_|footlock|boneflex|morph|cloth_sim",
       "variants": [
@@ -273,7 +273,7 @@
       "id": "gore",
       "group": "physics",
       "kind": "tweak",
-      "title": "Blood, gibs and debris",
+      "title": "Less blood and debris",
       "text": "Blood, gibs and the pieces things break into. The configs turn them off or down.",
       "keys": "violence|gib|break_max|props_break|blood",
       "variants": [
@@ -304,7 +304,7 @@
       "id": "glow",
       "group": "visibility",
       "kind": "tweak",
-      "title": "Glow and outlines",
+      "title": "Changed glow and outlines",
       "text": "Glow and outlines on bosses, troopers, health bars and enemy heroes.",
       "keys": "glow|outline",
       "variants": [

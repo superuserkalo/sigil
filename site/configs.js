@@ -492,7 +492,7 @@
     var out = ["Deadlock config from " + SITE, "",
       "Windows: close Deadlock, extract this zip, double-click Install.bat",
       "Linux:   close Deadlock, extract this zip, run ./install.sh", "",
-      "It installs",
+      mods.length ? "It downloads " + plural(mods.length, "mod") + " (" + fmtBytes(modBytes(mods)) + ") from deadlockconfig.com and installs" : "It installs",
       "- gameinfo.gi: " + plural(giLines(c).length, "setting")];
     if (c.video.length) out.push("- video.txt: " + plural(videoSet(c).settings.length, "setting"));
     if (hasAutoexec()) out.push("- autoexec.cfg: " + plural(autoexecLineList().length, "line"));
@@ -553,6 +553,10 @@
       say(err.message);
       show("bad", "Try again");
     });
+  }
+  // What the installer puts into the game, under Download.
+  function addsText(mods, lines) {
+    return "Adds " + (mods ? plural(mods, "mod") + " and " : "") + plural(lines, "setting");
   }
   function setupName() { return sigilDownload().os === "linux" ? "install.sh" : "Install.bat"; }
 
@@ -746,7 +750,8 @@
   function rowHtml(id, stack) {
     var r = row(id);
     if (!r) return "";
-    var txt = '<span class="rowx__txt"><span class="rowx__name">' + h(r.title) + "</span></span>";
+    var txt = '<span class="rowx__txt"><span class="rowx__name">' + h(r.title) + "</span></span>" +
+      (r.mod ? '<span class="tag rowx__mod">Mod</span>' : "");
     var info = infoBtn("row:" + id, r.title);
     if (SLIDERS[id]) {
       return '<div class="rowx rowx--wide rowx--sl' + (stack ? " rowx--stack" : "") + '" data-row="' + id + '">' + txt +
@@ -972,7 +977,7 @@
           '<button class="get__row get__row--link" type="button" data-info="file:mods" data-mods-row><span>Mods</span><span class="get__v"><span data-n="mods">0</span><small data-mods-size></small></span></button>' +
         "</div>" +
         '<div class="well well--rail">' + dl + "</div>" +
-        '<p class="get__how">Extract, then run <b>' + h(setupName()) + "</b></p>" +
+        '<ol class="get__how"><li><span>Extract the zip</span></li><li><span>Run <b>' + h(setupName()) + '</b><small data-adds></small></span></li></ol>' +
       "</div>";
     res.hidden = false;
     nums.avg = $$('[data-n="avg"]', res).map(function (el) { return new U.Num(el, pctText); });
@@ -1040,6 +1045,7 @@
     [["lines", nLines], ["auto", nAuto]].forEach(function (x) {
       $$('[data-n="' + x[0] + '"] + small', root).forEach(function (el) { el.textContent = x[1] === 1 ? "line" : "lines"; });
     });
+    $$("[data-adds]", root).forEach(function (el) { el.textContent = addsText(sum.mods.length, nLines + nAuto); });
     $$("[data-mods-size]", root).forEach(function (el) { el.textContent = fmtBytes(modBytes(packMods())); });
     $$("[data-mods-row]", root).forEach(function (el) { el.setAttribute("data-zero", sum.mods.length ? "0" : "1"); });
     $$("[data-auto-row]", root).forEach(function (el) { el.setAttribute("data-zero", autoexecLineList().length ? "0" : "1"); });
