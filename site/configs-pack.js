@@ -244,7 +244,8 @@
 
   // The config the pack writes. When every row is as the base has it, the base itself (so Sigil
   // and the page know it by name); otherwise a config of its own ("sigil-pack") that names every
-  // source it took lines from. Returns { config, pristine, rows: [{ row, state, lines }], sources }.
+  // source it took lines from. pack.skip(key), when given, says which of the base's settings the
+  // pack leaves out. Returns { config, pristine, rows: [{ row, state, lines }], sources }.
   function compose(m, pack) {
     var base = m.configs[pack.base] || m.configs[m.base.default];
     var states = {};
@@ -256,7 +257,8 @@
       if (lines && changes(r, lines, baseLines(m, base, r))) replaced[r.id] = lines;
     });
     var used = m.rows.map(function (r) { return { row: r, state: states[r.id], lines: has(replaced, r.id) ? replaced[r.id] : null }; });
-    var pristine = Object.keys(replaced).length === 0;
+    var skip = pack.skip || function () { return false; };
+    var pristine = Object.keys(replaced).length === 0 && !valuesOf(base).some(function (kv) { return skip(kv[0]); });
     if (pristine) return { config: base, base: base, pristine: true, rows: used, sources: [sourceOf(base)] };
 
     // The base's lines, without those of the rows that replace them, then each row's lines.
@@ -264,7 +266,7 @@
     var seen = {};
     valuesOf(base).forEach(function (kv) {
       var owner = m.owners[kv[0]];
-      if (owner && has(replaced, owner)) return;
+      if ((owner && has(replaced, owner)) || skip(kv[0])) return;
       seen[kv[0]] = 1;
       convars.push(kv);
     });
@@ -424,7 +426,7 @@
     if (!cl || !cl.bench || !cl.config) return { none: "nodata" };
     var keys = valuesOf(cl.config).map(function (kv) { return kv[0]; });
     var exactGain = estimate(m, pack);
-    if (!exactGain.none && !exactGain.left.length) return { avg: exactGain.avg, low: exactGain.low, est: false, shared: keys.length, total: keys.length };
+    if (!pack.skip && !exactGain.none && !exactGain.left.length) return { avg: exactGain.avg, low: exactGain.low, est: false, shared: keys.length, total: keys.length };
     var res = compose(m, pack), have = {};
     valuesOf(res.config).forEach(function (kv) { have[kv[0]] = kv[1]; });
     var shared = keys.filter(function (k) { return has(have, k); }).length;

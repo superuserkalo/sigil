@@ -292,6 +292,7 @@
         }
       },
       renderCamera: extra.camera ? function (el) { if (cameraEl !== el) { cameraEl = el; wire(el); } draw(); } : null,
+      keys: all,
       count: function () {
         return all.filter(function (k) { return has(k); }).length + (extra.launch ? Object.keys(B.S.launch).length : 0);
       },

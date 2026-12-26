@@ -130,7 +130,9 @@
     xh: X ? X.normalize(X.DEFAULTS) : null,
     binds: [],
     set: {},
-    launch: {}
+    launch: {},
+    // The parts the visitor keeps as they are in their game: { step: true }. Nothing of them is written.
+    keep: {}
   };
   var last = {};   // row -> the state it had before it was switched off
 
@@ -147,7 +149,7 @@
   function syncPack() {
     if (!PM) return null;
     if (!S.pack.base || !PM.configs[S.pack.base]) S.pack.base = PM.base.default;
-    var res = SP.compose(PM, S.pack);
+    var res = SP.compose(PM, packNow());
     if (!res.pristine) {
       var values = {};
       res.config.convars.forEach(function (kv) { values[kv[0]] = kv[1]; });
@@ -172,6 +174,8 @@
     var o = {};
     var p = S.perf;
     var k = PM ? SP.encode(PM, S.pack) : {};
+    var kept = PARTS.filter(function (x) { return S.keep[x]; });
+    if (kept.length) k.o = kept;
     if (Object.keys(k).length) o.k = k;
     if (Object.keys(p.edits).length || p.off.length || p.on.length || !p.engine || p.video) {
       o.p = { i: p.id };
@@ -239,11 +243,13 @@
     if (!pendingLink || !D.perf || !PM) return;
     var o = pendingLink;
     pendingLink = null;
+    S.keep = {};
     var dropped = [];
     var named = o.p && typeof o.p.i === "string" ? o.p.i : "";
     if (o.k) {
       var dk = SP.decode(PM, o.k);
       S.pack = dk.pack;
+      if (Array.isArray(o.k.o)) o.k.o.forEach(function (x) { if (PARTS.indexOf(x) !== -1) S.keep[x] = true; });
       dropped = dropped.concat(dk.dropped);
     } else if (named && named !== SP.PACK_ID && PM.configs[named]) {
       // A link from before the pack (Advanced): that config's own file, without CompLock's rows,
@@ -372,11 +378,15 @@
   var videoFile = null;
 
   function xhChanged() {
-    if (!X) return false;
+    if (!X || S.keep.crosshair) return false;
     return X.FIELDS.some(function (f) { return S.xh[f[0]] !== X.DEFAULTS[f[0]]; });
   }
   // Settings and binds, checked again as they are written (SigilGuard.autoexecLines).
-  function ourLines() { return G.autoexecLines(D.convars, D.commands, S.set, S.binds); }
+  function ourLines() {
+    var set = {};
+    Object.keys(S.set).forEach(function (k) { if (!S.keep[hudKeys().indexOf(k) !== -1 ? "hud" : "settings"]) set[k] = S.set[k]; });
+    return G.autoexecLines(D.convars, D.commands, set, S.keep.binds ? [] : S.binds);
+  }
   function creditLines() {
     var link = shareLink("config");
     var out = ["// Built at " + SITE];
@@ -400,7 +410,7 @@
     return text;
   }
   function autoexecLineList() { return ourLines().concat(xhChanged() ? X.commands(S.xh) : []); }
-  function launchText() { return G.launchLine(S.launch); }
+  function launchText() { return S.keep.settings ? "" : G.launchLine(S.launch); }
 
   // ---------------------------------------------------------------- the files and the zip
 
@@ -462,12 +472,14 @@
     try { return P.applyVideo(videoFile.text, videoSet(c).settings).text; } catch (_) { return null; }
   }
   // The scripts that put the build into the game, kept in site/setup/.
-  var SETUP = [["Install.bat", "Install.bat"], ["Uninstall.bat", "Uninstall.bat"], ["install.sh", "install.sh"],
-    ["setup.ps1", "setup/setup.ps1"], ["setup.py", "setup/setup.py"]];
+  function setupList() {
+    return sigilDownload().os === "linux" ? [["install.sh", "install.sh"], ["setup.py", "setup/setup.py"]]
+      : [["Install.bat", "Install.bat"], ["Uninstall.bat", "Uninstall.bat"], ["setup.ps1", "setup/setup.ps1"]];
+  }
   var setupGet = null;
   function setupFiles() {
     if (!setupGet) {
-      setupGet = Promise.all(SETUP.map(function (f) {
+      setupGet = Promise.all(setupList().map(function (f) {
         return fetchBytes("/setup/" + f[0]).then(function (buf) {
           var text = new TextDecoder().decode(buf).replace(/\r\n/g, "\n");
           return { name: f[1], data: /\.(bat|ps1)$/.test(f[0]) ? text.replace(/\n/g, "\r\n") : text, run: /\.sh$/.test(f[0]) };
@@ -477,7 +489,7 @@
     return setupGet;
   }
 
-  function packMods() { return SP.summary(PM, S.pack).mods.filter(function (m) { return m.pak; }); }
+  function packMods() { return SP.summary(PM, packNow()).mods.filter(function (m) { return m.pak; }); }
   function modTitle(m) { return m.row.title + (m.label ? " (" + m.label + ")" : ""); }
   function modBytes(mods) { return mods.reduce(function (n, m) { return n + m.pak.size; }, 0); }
   function usesComplock() {
@@ -489,18 +501,20 @@
   function readme(c, mods, launch) {
     var link = shareLink("config");
     var sources = usingPack() ? (packRes || syncPack()).sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
+    var linux = sigilDownload().os === "linux";
     var out = ["Deadlock config from " + SITE, "",
-      "Windows: close Deadlock, extract this zip, double-click Install.bat",
-      "Linux:   close Deadlock, extract this zip, run ./install.sh", "",
+      "Close Deadlock, extract this zip, " + (linux ? "run ./install.sh" : "double-click Install.bat"), "",
       mods.length ? "It downloads " + plural(mods.length, "mod") + " (" + fmtBytes(modBytes(mods)) + ") from deadlockconfig.com and installs" : "It installs",
-      "- gameinfo.gi: " + plural(giLines(c).length, "setting")];
-    if (c.video.length) out.push("- video.txt: " + plural(videoSet(c).settings.length, "setting"));
+    ];
+    if (giLines(c).length) out.push("- gameinfo.gi: " + plural(giLines(c).length, "setting"));
+    if (!S.keep.performance && c.video.length) out.push("- video.txt: " + plural(videoSet(c).settings.length, "setting"));
     if (hasAutoexec()) out.push("- autoexec.cfg: " + plural(autoexecLineList().length, "line"));
     mods.forEach(function (m) { out.push("- " + modTitle(m)); });
+    var yours = PARTS.filter(function (x) { return !partCount(x); });
+    if (yours.length) out.push("", "It leaves your " + listOf(yours.map(function (x) { return PART_NAMES[x]; })) + " as " + (yours.length === 1 && !/s$/.test(PART_NAMES[yours[0]]) ? "it is" : "they are"));
     if (launch) out.push("", "Launch options (Steam, Deadlock, Properties)", launch);
-    out.push("", "Uninstall.bat, or ./install.sh --uninstall, takes it out again.");
+    out.push("", (linux ? "./install.sh --uninstall" : "Uninstall.bat") + " takes it out again.");
     if (link.length <= 1500) out.push("", "After a Deadlock update, download it again:", link);
-    out.push("", "By hand: copy the game folder into steamapps/common/Deadlock." + (mods.length ? " Install.bat is what adds the mods." : ""));
     out.push("", "Sources");
     sources.forEach(function (s) { out.push("- " + s.name + " by " + s.author + " (" + s.license + "): " + s.link); });
     if (mods.length) out.push("- Mods by " + D.complock.source.authors + ": " + D.complock.source.site);
@@ -512,18 +526,23 @@
   // from its own site on the player's PC.
   function bundle() {
     var c = currentConfig();
-    return Promise.all([builtGameinfo(c), setupFiles()]).then(function (got) {
+    // Performance kept: the installer adds the other lines to the player's own gameinfo.gi.
+    var own = !!S.keep.performance;
+    return Promise.all([own ? null : builtGameinfo(c), setupFiles()]).then(function (got) {
       var mods = packMods(), launch = launchText();
-      var files = got[1].concat([{ name: "game/citadel/gameinfo.gi", data: got[0].text }]);
-      if (hasAutoexec()) files.push({ name: "game/citadel/cfg/autoexec.cfg", data: autoexecText() });
-      var video = c.video.length ? patchedVideo(c) : null;
-      if (video) files.push({ name: "video.txt", data: video });
+      var files = got[1].slice();
+      if (!own) files.push({ name: "setup/files/gameinfo.gi", data: got[0].text });
+      if (hasAutoexec()) files.push({ name: "setup/files/autoexec.cfg", data: autoexecText() });
+      var video = !own && c.video.length ? patchedVideo(c) : null;
+      if (video) files.push({ name: "setup/files/video.txt", data: video });
       files.push({ name: "setup/build.json", data: JSON.stringify({
         link: shareLink("config"),
-        stock: got[0].sha,
+        stock: own ? "" : got[0].sha,
+        own: own,
+        set: own ? giLines(c).map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
         lines: giLines(c).length,
         mods: mods.map(function (m) { return { title: modTitle(m), pak: m.pak.file }; }),
-        video: c.video.length ? videoSet(c).settings.map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
+        video: !own && c.video.length ? videoSet(c).settings.map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
         wholeAutoexec: !!autoexecFile,
         launch: launch
       }, null, 1) + "\n" });
@@ -605,9 +624,44 @@
     var c = CARDS.filter(function (x) { return x.id === cfg.id; })[0];
     return c ? c.label : cfg.name;
   }
+  // The parts of a pack, each of which the visitor can keep as it is in their game.
+  var PARTS = ["performance", "crosshair", "binds", "settings", "hud"];
+  var PART_NAMES = { performance: "gameinfo.gi", crosshair: "crosshair", binds: "binds", settings: "settings", hud: "HUD" };
+  function listOf(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function partOfRow(id) { return STEP_ROWS.settings.indexOf(id) !== -1 ? "settings" : STEP_ROWS.hud.indexOf(id) !== -1 ? "hud" : "performance"; }
+  function hudKeys() { return (modules.hud && modules.hud.keys) || []; }
+  // The part a gameinfo.gi setting belongs to: its row's, the camera's or the HUD step's, else performance.
+  function partOfKey(key) {
+    var owner = PM.owners[key];
+    if (owner) return partOfRow(owner);
+    if (baseCfg().optIns.some(function (o) { return o.key === key && o.group === "camera"; })) return "settings";
+    return hudKeys().indexOf(key) !== -1 ? "hud" : "performance";
+  }
+  // The pack as it is written: the visitor's rows without the parts they keep.
+  function packNow() {
+    if (!PARTS.some(function (x) { return S.keep[x]; })) return S.pack;
+    var rows = Object.assign({}, S.pack.rows);
+    PM.rows.forEach(function (r) { if (S.keep[partOfRow(r.id)]) rows[r.id] = "0"; });
+    return { base: S.pack.base, rows: rows, skip: function (key) { return !!S.keep[partOfKey(key)]; } };
+  }
+  // How much of a part the pack holds; 0 where the visitor's own stays.
+  function partCount(x) { return stepCounts()[x] || 0; }
+  function setPart(x, on) {
+    if (on) delete S.keep[x]; else S.keep[x] = true;
+    syncPack();
+    changed();
+  }
+  // A change inside a part that was kept puts the part back, with its rows as they were shown: off.
+  function take(x) {
+    if (!S.keep[x]) return;
+    delete S.keep[x];
+    if (x !== "performance") (STEP_ROWS[x] || []).forEach(function (id) {
+      if (defOf(row(id)) === "0") delete S.pack.rows[id]; else S.pack.rows[id] = "0";
+    });
+  }
   function baseCfg() { return PM.configs[S.pack.base]; }
   function row(id) { return SP.rowById(PM, id); }
-  function stateOf(r) { return SP.stateOf(PM, S.pack, r); }
+  function stateOf(r) { return S.keep[partOfRow(r.id)] ? "0" : SP.stateOf(PM, S.pack, r); }
   function defOf(r) { return SP.defaultState(PM, baseCfg(), r); }
 
   // The visitor switched a row, picked a level or moved its slider. Edits a link made on the
@@ -615,6 +669,7 @@
   function setRow(id, state) {
     var r = row(id);
     if (!r) return;
+    take(partOfRow(id));
     if (state !== "0" && SP.exact(r, state) === null) last[id] = state;
     if (state === defOf(r)) delete S.pack.rows[id];
     else S.pack.rows[id] = String(state);
@@ -626,7 +681,8 @@
   }
   // A new base: the community rows start again from it, CompLock's rows stay.
   function setBase(id) {
-    if (!PM || !PM.configs[id] || S.pack.base === id) return;
+    if (!PM || !PM.configs[id] || (S.pack.base === id && !S.keep.performance)) return;
+    delete S.keep.performance;
     var keep = {};
     Object.keys(S.pack.rows).forEach(function (k) {
       var r = row(k);
@@ -785,6 +841,7 @@
         val.textContent = def.fmt(v);
         var st = def.state(v);
         if (st === stateOf(r)) return;
+        take(partOfRow(id));
         // While the knob moves only the numbers follow; the row's controls are not rebuilt.
         if (st === defOf(r)) delete S.pack.rows[id]; else S.pack.rows[id] = st;
         syncPack();
@@ -913,18 +970,18 @@
   function renderFiles() {
     if (!mounts.files || !PM) return;
     var c = currentConfig();
-    var sum = SP.summary(PM, S.pack);
+    var sum = SP.summary(PM, packNow()), own = !!S.keep.performance;
     var auto = autoexecLineList();
     var launch = launchText();
     var out = '<div class="rows rows--1">' +
       '<button class="rowx rowx--file" type="button" data-info="file:gi"><code>gameinfo.gi</code><span class="rowx__to">Deadlock/game/citadel</span><span class="rowx__val"><span data-n="lines">0</span><small>lines</small></span></button>' +
-      (c && c.video.length ? '<button class="rowx rowx--file" type="button" data-info="file:video"><code>video.txt</code><span class="rowx__to">Steam/userdata/&lt;id&gt;/1422450/local/cfg</span><span class="rowx__val">' + videoSet(c).settings.length + "<small>settings</small></span></button>" : "") +
+      (c && !own && c.video.length ? '<button class="rowx rowx--file" type="button" data-info="file:video"><code>video.txt</code><span class="rowx__to">Steam/userdata/&lt;id&gt;/1422450/local/cfg</span><span class="rowx__val">' + videoSet(c).settings.length + "<small>settings</small></span></button>" : "") +
       '<button class="rowx rowx--file" type="button" data-info="file:auto" data-zero="' + (auto.length ? 0 : 1) + '"><code>autoexec.cfg</code><span class="rowx__to">Deadlock/game/citadel/cfg</span><span class="rowx__val"><span data-n="auto">0</span><small>lines</small></span></button>' +
       (launch ? '<button class="rowx rowx--file" type="button" data-info="file:launch"><span class="rowx__name">Launch options</span><span class="rowx__to">' + h(launch) + '</span><span class="rowx__val">' + plural(launch.split(" ").filter(function (w) { return /^[-+]/.test(w); }).length, "option").replace(" ", "<small> ") + "</small></span></button>" : "") +
       '<button class="rowx rowx--file" type="button" data-info="file:mods" data-mods-row data-zero="' + (sum.mods.length ? 0 : 1) + '"><span class="rowx__name">Mods</span><span class="rowx__to">Deadlock/game/citadel/addons</span><span class="rowx__val"><span data-n="mods">0</span><small data-mods-size></small></span></button>' +
       "</div>" +
-      fileWell("gi", gameinfoFile, "Your gameinfo.gi", ".gi") +
-      (c && c.video.length ? fileWell("video", videoFile, "Your video.txt", ".txt") : "") +
+      (own ? "" : fileWell("gi", gameinfoFile, "Your gameinfo.gi", ".gi")) +
+      (c && !own && c.video.length ? fileWell("video", videoFile, "Your video.txt", ".txt") : "") +
       (hasAutoexec() ? fileWell("auto", autoexecFile, "Your autoexec.cfg", ".cfg") : "");
     var d = sigilDownload();
     out += '<div class="pane__more"><a class="blk" href="' + h(d.href) + '" data-download="config-handoff" data-os="' + h(d.os) + '" aria-label="Download Sigil for ' + h(d.name) + " (" + h(d.kind) + ')">Get Sigil</a>' +
@@ -971,11 +1028,10 @@
       "</div>" +
       '<div class="res__body">' +
         '<div class="meter" aria-hidden="true"><span class="meter__fill" data-meter></span></div>' +
-        '<div class="get">' +
-          '<button class="get__row get__row--link" type="button" data-info="file:gi"><span>gameinfo.gi</span><span class="get__v"><span data-n="lines">0</span><small>lines</small></span></button>' +
-          '<button class="get__row get__row--link" type="button" data-info="file:auto" data-auto-row><span>autoexec.cfg</span><span class="get__v"><span data-n="auto">0</span><small>lines</small></span></button>' +
-          '<button class="get__row get__row--link" type="button" data-info="file:mods" data-mods-row><span>Mods</span><span class="get__v"><span data-n="mods">0</span><small data-mods-size></small></span></button>' +
-        "</div>" +
+        '<div class="get" role="group" aria-label="In the pack">' + PARTS.map(function (x) {
+          var label = STEPS.filter(function (s) { return s.id === x; })[0].label;
+          return '<button class="get__row part" type="button" role="switch" aria-checked="false" data-part="' + x + '"><span class="part__name">' + h(label) + '</span><span class="part__v" data-part-v></span><span class="sw" aria-hidden="true"></span></button>';
+        }).join("") + "</div>" +
         '<div class="well well--rail">' + dl + "</div>" +
         '<ol class="get__how"><li><span>Extract the zip</span></li><li><span>Run <b>' + h(setupName()) + '</b><small data-adds></small></span></li></ol>' +
       "</div>";
@@ -1009,7 +1065,7 @@
     Object.keys(STEP_ROWS).forEach(function (step) {
       out[step] = STEP_ROWS[step].filter(function (id) { var r = row(id); return r && stateOf(r) !== "0"; }).length;
     });
-    ["crosshair", "binds", "settings", "hud"].forEach(function (step) { out[step] = (out[step] || 0) + setCount(step); });
+    ["crosshair", "binds", "settings", "hud"].forEach(function (step) { out[step] = S.keep[step] ? 0 : (out[step] || 0) + setCount(step); });
     return out;
   }
   function drawSteps() {
@@ -1026,7 +1082,14 @@
   function update(moving) {
     if (!PM) return;
     var c = currentConfig();
-    var est = SP.gain(PM, S.pack), sum = SP.summary(PM, S.pack);
+    var now = packNow(), est = SP.gain(PM, now), sum = SP.summary(PM, now), counts = stepCounts();
+    PARTS.forEach(function (x) {
+      var el = $('[data-part="' + x + '"]', root), n = counts[x];
+      el.setAttribute("aria-checked", String(!!n));
+      $("[data-part-v]", el).textContent = n || "Yours";
+      var pane = $('[data-pane="' + x + '"]', root);
+      if (pane) pane.setAttribute("data-keep", S.keep[x] ? "1" : "0");
+    });
     $$(".rowx[data-row]", root).forEach(function (el) {
       var r = row(el.getAttribute("data-row")), st = stateOf(r), on = st !== "0";
       el.setAttribute("data-on", on ? "1" : "0");
@@ -1049,7 +1112,8 @@
     $$("[data-mods-size]", root).forEach(function (el) { el.textContent = fmtBytes(modBytes(packMods())); });
     $$("[data-mods-row]", root).forEach(function (el) { el.setAttribute("data-zero", sum.mods.length ? "0" : "1"); });
     $$("[data-auto-row]", root).forEach(function (el) { el.setAttribute("data-zero", autoexecLineList().length ? "0" : "1"); });
-    $("[data-config-name]", root).textContent = nameOf(baseCfg());
+    $("[data-config-name]", root).textContent = S.keep.performance ? "Your config" : nameOf(baseCfg());
+    $$("[data-dl]", root).forEach(function (b) { b.disabled = !(nLines + nAuto + sum.mods.length) && !launchText(); });
     if (!est.none) {
       setNum("avg", est.avg * 100);
       setNum("low", est.low * 100);
@@ -1081,6 +1145,7 @@
   }
 
   function resetStep(step) {
+    delete S.keep[step];
     (STEP_ROWS[step] || []).forEach(function (id) { delete S.pack.rows[id]; delete last[id]; });
     if (modules[step] && modules[step].reset) modules[step].reset();
     syncPack();
@@ -1158,7 +1223,7 @@
     var at = what.indexOf(":"), kind = at === -1 ? what : what.slice(0, at), id = at === -1 ? "" : what.slice(at + 1);
     var c = currentConfig();
     if (kind === "fps") {
-      var e = SP.gain(PM, S.pack);
+      var e = SP.gain(PM, packNow());
       return '<h3 class="pop__t">FPS gain</h3>' +
         '<p class="pop__p">' + (e.est
           ? "From CompLock's benchmarks, counted for the " + e.shared + " of its " + e.total + " settings this pack writes and for its measured rows that are on."
@@ -1377,7 +1442,10 @@
     copy: copy,
     download: download,
     plural: plural,
-    changed: function () { changed(); },
+    changed: function () {
+      if (S.keep[S.tab]) { take(S.tab); syncPack(); }
+      changed();
+    },
     configValues: configValues,
     configName: function () { return PM ? nameOf(baseCfg()) : ""; },
     launchText: launchText,
@@ -1416,6 +1484,16 @@
     if ((el = t.closest(".steps__b"))) { ev.preventDefault(); goStep(el.getAttribute("data-v"), { push: true, animate: !byKey }); return; }
     if (t.closest("[data-back]")) { goStep(STEP_IDS[Math.max(0, STEP_IDS.indexOf(S.tab) - 1)], { push: true, scroll: true, animate: true, focus: byKey }); return; }
     if (t.closest("[data-next]")) { goStep(STEP_IDS[Math.min(STEP_IDS.length - 1, STEP_IDS.indexOf(S.tab) + 1)], { push: true, scroll: true, animate: true, focus: byKey }); return; }
+    if ((el = t.closest("[data-part]"))) {
+      var part = el.getAttribute("data-part");
+      if (partCount(part)) setPart(part, false);
+      else {
+        if (S.keep[part]) setPart(part, true);
+        // Nothing picked in it yet: its step is where that happens.
+        if (!partCount(part)) goStep(part, { scroll: true, push: true });
+      }
+      return;
+    }
     if ((el = t.closest("[data-reset]"))) { resetStep(el.getAttribute("data-reset")); return; }
     if ((el = t.closest("[data-presets] > .preset, [data-picks] > .pick"))) { setBase(el.getAttribute("data-v")); return; }
     if ((el = t.closest("[data-levels] > .sg__b"))) { setRow(el.closest(".rowx").getAttribute("data-row"), el.getAttribute("data-v")); return; }

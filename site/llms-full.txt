@@ -669,7 +669,8 @@ A free Deadlock config generator in your browser: start from CompLock or a commu
 1. Config: CompLock's `gameinfo.gi` or a community config, with its measured or estimated FPS gain.
 2. Performance: draw distance, model detail, textures, shadows, effects and CompLock's own rows.
 3. Crosshair, Binds, Settings and HUD: your crosshair, keys, field of view, mouse, audio, launch options and HUD settings.
-4. Files: one zip. Extract it and run `Install.bat` (Windows) or `install.sh` (Linux).
+4. Pick the parts: Performance, Crosshair, Binds, Settings and HUD each have a switch. Off keeps what you have in the game.
+5. Files: one zip. Extract it and run `Install.bat` (Windows) or `install.sh` (Linux).
 
 ## What the zip installs
 

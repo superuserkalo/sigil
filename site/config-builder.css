@@ -358,7 +358,12 @@
 .get__row[data-zero="1"] .get__v { color: var(--muted); }
 .get__row--link[data-zero="1"] .arrow { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .get__row--link:hover { color: var(--ink); } a.get__row--link:hover .arrow { transform: translate(2px, -2px); } }
-[data-step="files"] .res .get { display: none; }
+.part { cursor: pointer; }
+.part__name { flex: 1; text-align: left; transition: color 160ms ease; }
+.part__v { color: var(--muted); font-variant-numeric: tabular-nums; }
+.part[aria-checked="true"] .part__name { color: var(--ink); }
+.part[aria-checked="false"] .part__name { color: var(--muted); }
+.pane[data-keep="1"] .pane__body { opacity: 0.5; }
 .get__how { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 8px; color: var(--prose); font-size: var(--size-fine); }
 .get__how li { counter-increment: how; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
 .get__how li::before { content: counter(how); color: var(--muted); font-variant-numeric: tabular-nums; }

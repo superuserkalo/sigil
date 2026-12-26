@@ -66,9 +66,9 @@ uses them.
 | In the zip | What it is |
 | --- | --- |
 | `Install.bat`, `Uninstall.bat` | Start `setup/setup.ps1` (Windows PowerShell 5.1 and later). |
-| `install.sh` | Starts `setup/setup.py` (Linux). `--uninstall` takes it out, `--game <folder>` names the game. |
-| `game/citadel/gameinfo.gi` | A whole file: Valve's current one with the build's lines (`SigilPatch.applyText`) and the addons folder mounted (`SigilPatch.mountAddons`, a port of `deploy.rs`). The page reads Valve's file from SteamTracking/GameTracking-Deadlock on GitHub (jsDelivr second) when Download is pressed; the site keeps no copy. A visitor's own file replaces it. |
-| `game/citadel/cfg/autoexec.cfg` | Crosshair, binds and settings, when there are any. |
+| `install.sh` | Starts `setup/setup.py` (Linux). `--uninstall` takes it out, `--game <folder>` names the game. The zip holds the Windows files or the Linux ones, by the visitor's system. |
+| `setup/files/gameinfo.gi` | A whole file: Valve's current one with the build's lines (`SigilPatch.applyText`) and the addons folder mounted (`SigilPatch.mountAddons`, a port of `deploy.rs`). The page reads Valve's file from SteamTracking/GameTracking-Deadlock on GitHub (jsDelivr second) when Download is pressed; the site keeps no copy. A visitor's own file replaces it. |
+| `setup/files/autoexec.cfg` | Crosshair, binds and settings, when there are any. |
 | `setup/build.json` | The mods to fetch (CompLock's file names, `pak` in `complock.json`), video.txt values, launch options, the build's link and the SHA-256 of Valve's file it was made from. |
 
 What the scripts do, in this order: find Deadlock through Steam's library list; stop when it is
@@ -76,6 +76,11 @@ running, or when Valve's gameinfo.gi is no longer the one the zip was made from;
 list and download its mods from deadlockconfig.com, inflate them and check size and SHA-256; only
 then write. Mods go to CompLock's own slot number or the next free one and are recorded in
 `addons/sigil-config-mods.json`, so a second run replaces them and Uninstall removes only them.
+Performance, Crosshair, Binds, Settings and HUD each have a switch under the gain (`S.keep`, `k.o` in
+the link). Off, nothing of that part is written. With Performance off there is no gameinfo.gi in the
+zip: `build.json` has `own` and `set`, and the scripts add those lines to the player's own file, each
+marked `// sigil-own` with the value it had, and take them out again on Uninstall.
+
 The player's gameinfo.gi and video.txt are kept beside the new ones as `.before-config`, other mod
 managers' folders stay mounted, and autoexec.cfg gets a marked block.
 

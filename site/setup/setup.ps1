@@ -140,6 +140,58 @@ function Add-Mounts($text, $old) {
     $lines = ($extra | ForEach-Object { $at.Groups[1].Value + "Game`t`t" + $_ + $at.Groups[2].Value }) -join ""
     return $text.Insert($at.Index + $at.Length, $lines)
 }
+# The player keeps their own gameinfo.gi: only the settings they picked go into it, each marked, with
+# the value it had, so they can be taken out again.
+$OWN = "// sigil-own"
+# Where the ConVars section's settings start and end, or nothing.
+function Find-Convars($text) {
+    $head = [regex]::Match($text, '(?im)^[ \t]*"?ConVars"?[ \t]*(?://.*)?\r?\n\s*\{[^\n]*\n')
+    if (-not $head.Success) { return $null }
+    $depth = 1
+    $at = $head.Index + $head.Length
+    foreach ($line in [regex]::Matches($text.Substring($at), '[^\n]*\n|[^\n]+$')) {
+        $bare = [regex]::Replace($line.Value, '"[^"]*"|//.*', "")
+        $depth += ($bare.Split("{").Count - 1) - ($bare.Split("}").Count - 1)
+        if ($depth -le 0) { return @(($head.Index + $head.Length), $at) }
+        $at += $line.Length
+    }
+    return $null
+}
+function Remove-Own($text) {
+    $out = New-Object Text.StringBuilder
+    foreach ($m in [regex]::Matches($text, '[^\n]*\n|[^\n]+$')) {
+        $line = $m.Value
+        if ($line.Contains($OWN)) {
+            $was = [regex]::Match($line, [regex]::Escape($OWN) + ' was (.*?)(\r?\n?)$')
+            if (-not $was.Success) { continue }
+            $line = $was.Groups[1].Value + $was.Groups[2].Value
+        }
+        [void]$out.Append($line)
+    }
+    return $out.ToString()
+}
+function Add-Own($text, $settings, $mount) {
+    $eol = "`n"
+    if ($text.Contains("`r`n")) { $eol = "`r`n" }
+    if ($mount -and -not [regex]::IsMatch($text, '(?im)^[ \t]*Game[ \t]+"?citadel[/\\]addons"?[ \t]*(?://.*)?\r?$')) {
+        $line = [regex]::Match($text, '(?im)^([ \t]*)Game[ \t]+"?citadel"?[ \t]*(?://.*)?\r?$')
+        if (-not $line.Success) { throw "gameinfo.gi has no line for the game's own files. Verify the game files in Steam, then run this again." }
+        $text = $text.Insert($line.Index, $line.Groups[1].Value + "Game citadel/addons $OWN$eol")
+    }
+    foreach ($pair in @($settings)) {
+        $key = [string]$pair[0]; $value = [string]$pair[1]
+        if ($key -notmatch '^[A-Za-z0-9_.]+$' -or $value -notmatch '^[A-Za-z0-9_. -]*$') { continue }
+        $at = Find-Convars $text
+        if (-not $at) { throw "gameinfo.gi has no ConVars section. Verify the game files in Steam, then run this again." }
+        $pattern = New-Object regex ('(?im)^([ \t]*)"?' + [regex]::Escape($key) + '"?[ \t]+"?[^"\s{]*"?[ \t]*(?://[^\r\n]*)?(?=\r?$)')
+        $have = $pattern.Match($text, $at[0], $at[1] - $at[0])
+        if ($have.Success) {
+            $new = $have.Groups[1].Value + "`"$key`" `"$value`" $OWN was " + $have.Value.TrimEnd()
+            $text = $text.Remove($have.Index, $have.Length).Insert($have.Index, $new)
+        } else { $text = $text.Insert($at[0], "`t`t`"$key`" `"$value`" $OWN$eol") }
+    }
+    return $text
+}
 function Remove-Block($text) {
     $a = $text.IndexOf($BEGIN)
     if ($a -lt 0) { return $text }
@@ -178,7 +230,7 @@ function Set-Video($text, $settings) {
 
 function Install-Config($citadel, $steamDir) {
     $build = Read-Text (Join-Path $here "build.json") | ConvertFrom-Json
-    $new = Join-Path $here "..\game\citadel"
+    $new = Join-Path $here "files"
     $addons = Join-Path $citadel "addons"
     $gi = Join-Path $citadel "gameinfo.gi"
     $dir = Join-Path ([IO.Path]::GetTempPath()) ("sigil-config-" + [Guid]::NewGuid().ToString("N"))
@@ -223,15 +275,24 @@ function Install-Config($citadel, $steamDir) {
             Step $mod.title ("addons\pak{0:d2}_dir.vpk" -f $slot)
         }
 
-        $text = Read-Text (Join-Path $new "gameinfo.gi")
-        if (Test-Path -LiteralPath $gi) {
-            $text = Add-Mounts $text (Read-Text $gi)
-            if (-not (Test-Ours $gi)) { Save-Before $gi }
+        if ($build.own) {
+            $settings = @($build.set)
+            if ($settings.Count -or @($build.mods).Count) {
+                Write-Text $gi (Add-Own (Remove-Own (Read-Text $gi)) $settings ([bool]@($build.mods).Count))
+                Step "gameinfo.gi" "yours, $($settings.Count) settings added"
+            }
+        } else {
+            $text = Read-Text (Join-Path $new "gameinfo.gi")
+            if (Test-Path -LiteralPath $gi) {
+                $before = Remove-Own (Read-Text $gi)
+                $text = Add-Mounts $text $before
+                if (-not (Test-Ours $gi)) { Write-Text ($gi + $SAVED) $before }
+            }
+            Write-Text $gi $text
+            Step "gameinfo.gi" "$($build.lines) settings"
         }
-        Write-Text $gi $text
-        Step "gameinfo.gi" "$($build.lines) settings"
 
-        $auto = Join-Path $new "cfg\autoexec.cfg"
+        $auto = Join-Path $new "autoexec.cfg"
         if (Test-Path -LiteralPath $auto) {
             $to = Join-Path $citadel "cfg\autoexec.cfg"
             New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force | Out-Null
@@ -270,6 +331,9 @@ function Uninstall-Config($citadel, $steamDir) {
     if (Test-Ours $gi) {
         if (Test-Path -LiteralPath ($gi + $SAVED)) { Write-Text $gi (Read-Text ($gi + $SAVED)); Step "gameinfo.gi" "put back" }
         else { Step "gameinfo.gi" "Steam > Deadlock > Properties > Installed Files > Verify puts it back" }
+    } elseif ((Test-Path -LiteralPath $gi) -and (Read-Text $gi).Contains($OWN)) {
+        Write-Text $gi (Remove-Own (Read-Text $gi))
+        Step "gameinfo.gi" "put back"
     } else { Step "gameinfo.gi" "has no config in it" }
     Remove-Item -LiteralPath ($gi + $SAVED) -Force -ErrorAction SilentlyContinue
     $auto = Join-Path $citadel "cfg\autoexec.cfg"

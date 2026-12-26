@@ -73,8 +73,8 @@ class World:
                       "mods": [{"title": "Cloth simulation off", "pak": "nocloth_dir.vpk"}, {"title": "HUD++", "pak": "hud.vpk"}],
                       "video": [["shaderquality", "0"], ["r_low_latency", "2"]], "wholeAutoexec": False, "launch": ""}
         shutil.copytree(SETUP, self.zip / "setup")
-        put(self.zip / "game/citadel/gameinfo.gi", BUILT)
-        put(self.zip / "game/citadel/cfg/autoexec.cfg", "fps_max 240\n")
+        put(self.zip / "setup/files/gameinfo.gi", BUILT)
+        put(self.zip / "setup/files/autoexec.cfg", "fps_max 240\n")
         handler = functools.partial(Quiet, directory=str(self.www))
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -151,6 +151,41 @@ def test_no_mods_needs_no_list(w):
     shutil.rmtree(w.www / "docs")
     assert w.run() == 0, w.out
     assert get(w.gi) == BUILT
+
+
+MINE = ('"GameInfo"\n{\n\tFileSystem\n\t{\n\t\tSearchPaths\n\t\t{\n\t\t\tGame\t\t\t\tcitadel\n\t\t}\n\t}\n'
+        '\tConVars\n\t{\n\t\t"rate"\n\t\t{\n\t\t\t"min" "98304"\n\t\t}\n\t\t"r_farz" "3000" // mine\n\t\t"citadel_camera_hero_fov"\t"95"\n\t}\n'
+        '\tOther\n\t{\n\t\t"r_aspectratio" "1"\n\t}\n}\n')
+
+
+def test_the_players_own_gameinfo_stays(w):
+    for eol in ("\n", "\r\n"):
+        mine = MINE.replace("\n", eol)
+        put(w.gi, mine)
+        w.build.update(own=True, stock="", video=[], set=[["citadel_camera_hero_fov", "110"], ["r_aspectratio", "2.15"]])
+        shutil.rmtree(w.zip / "setup/files", ignore_errors=True)
+        for _ in range(2):  # a second run replaces the first
+            assert w.run() == 0, w.out
+            text = get(w.gi)
+            assert '"r_farz" "3000" // mine' in text and '"min" "98304"' in text, text
+            assert text.count("Game citadel/addons") == 1 and text.index("citadel/addons") < text.index("Game\t\t\t\tcitadel"), text
+            assert text.count('"citadel_camera_hero_fov" "110"') == 1 and text.count('"r_aspectratio" "2.15"') == 1, text
+            assert text.index('"r_aspectratio" "2.15"') < text.index("Other") and '"r_aspectratio" "1"' in text, text
+            assert (w.addons / "pak01_dir.vpk").read_bytes() == w.hud
+            assert not w.auto.exists(), "an autoexec.cfg nobody asked for"
+        assert w.run(uninstall=True) == 0, w.out
+        assert w.gi.read_bytes().decode() == mine, get(w.gi)
+
+
+def test_a_full_config_over_kept_settings(w):
+    put(w.gi, MINE)
+    w.build.update(own=True, stock="", set=[["citadel_camera_hero_fov", "110"]])
+    assert w.run() == 0, w.out
+    w.build.update(own=False, set=[])
+    assert w.run() == 0, w.out
+    assert get(w.gi) == BUILT
+    assert w.run(uninstall=True) == 0, w.out
+    assert get(w.gi) == MINE, get(w.gi)
 
 
 def test_a_bad_download_changes_nothing(w):

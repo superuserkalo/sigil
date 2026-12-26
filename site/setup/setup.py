@@ -170,6 +170,59 @@ def add_mounts(text, old):
     return text[:at.end()] + "".join(f"{at[1]}Game\t\t{m}{at[2]}" for m in extra) + text[at.end():]
 
 
+# The player keeps their own gameinfo.gi: only the settings they picked go into it, each marked, with
+# the value it had, so they can be taken out again.
+OWN = "// sigil-own"
+
+
+def convars_at(text):
+    """Where the ConVars section's settings start and end, or None."""
+    head = re.search(r'^[ \t]*"?ConVars"?[ \t]*(?://.*)?\r?\n\s*\{[^\n]*\n', text, re.I | re.M)
+    if not head:
+        return None
+    depth, at = 1, head.end()
+    for line in text[head.end():].splitlines(keepends=True):
+        bare = re.sub(r'"[^"]*"|//.*', "", line)
+        depth += bare.count("{") - bare.count("}")
+        if depth <= 0:
+            return head.end(), at
+        at += len(line)
+    return None
+
+
+def drop_own(text):
+    out = []
+    for line in text.splitlines(keepends=True):
+        if OWN in line:
+            was = re.search(re.escape(OWN) + r" was (.*?)\r?\n?$", line)
+            if not was:
+                continue
+            line = was[1] + ("\r\n" if line.endswith("\r\n") else "\n")
+        out.append(line)
+    return "".join(out)
+
+
+def add_own(text, settings, mount):
+    eol = "\r\n" if "\r\n" in text else "\n"
+    if mount and not re.search(r"^[ \t]*Game[ \t]+\"?citadel[/\\]addons\"?[ \t]*(?://.*)?\r?$", text, re.I | re.M):
+        game = re.search(r"^([ \t]*)Game[ \t]+\"?citadel\"?[ \t]*(?://.*)?\r?$", text, re.I | re.M)
+        if not game:
+            raise Stop("gameinfo.gi has no line for the game's own files. Verify the game files in Steam, then run this again.")
+        text = text[:game.start()] + f"{game[1]}Game citadel/addons {OWN}{eol}" + text[game.start():]
+    for key, value in settings:
+        if not re.fullmatch(r"[A-Za-z0-9_.]+", key) or not re.fullmatch(r"[A-Za-z0-9_. -]*", value):
+            continue
+        at = convars_at(text)
+        if not at:
+            raise Stop("gameinfo.gi has no ConVars section. Verify the game files in Steam, then run this again.")
+        have = re.compile(r'^([ \t]*)"?' + re.escape(key) + r'"?[ \t]+"?[^"\s{]*"?[ \t]*(?://.*)?$', re.I | re.M).search(text.replace("\r", " "), *at)
+        if have:
+            text = text[:have.start()] + f'{have[1]}"{key}" "{value}" {OWN} was {have[0].rstrip()}' + ("\r" if eol == "\r\n" else "") + text[have.end():]
+        else:
+            text = text[:at[0]] + f'\t\t"{key}" "{value}" {OWN}{eol}' + text[at[0]:]
+    return text
+
+
 def remove_block(text):
     a = text.find(BEGIN)
     b = text.find(END, a) if a != -1 else -1
@@ -205,7 +258,7 @@ def set_video(text, settings):
 
 def install(citadel, steams, args):
     build = json.loads(read(HERE / "build.json"))
-    new = HERE.parent / "game" / "citadel"
+    new = HERE / "files"
     addons, gi = citadel / "addons", citadel / "gameinfo.gi"
     with tempfile.TemporaryDirectory(prefix="sigil-config-") as tmp:
         tmp = Path(tmp)
@@ -247,18 +300,24 @@ def install(citadel, steams, args):
                 shutil.move(str(path), addons / name)
             step(title, f"addons/pak{slot:02d}_dir.vpk")
 
-        text = read(new / "gameinfo.gi")
-        if gi.is_file():
-            text = add_mounts(text, read(gi))
-            if not is_ours(gi):
-                save_before(gi)
-        write(gi, text)
-        step("gameinfo.gi", f"{build['lines']} settings")
+        if build.get("own"):
+            if build["set"] or build["mods"]:
+                write(gi, add_own(drop_own(read(gi)), build["set"], bool(build["mods"])))
+                step("gameinfo.gi", f"yours, {len(build['set'])} settings added")
+        else:
+            text = read(new / "gameinfo.gi")
+            if gi.is_file():
+                had = drop_own(read(gi))
+                text = add_mounts(text, had)
+                if not is_ours(gi):
+                    write(saved(gi), had)
+            write(gi, text)
+            step("gameinfo.gi", f"{build['lines']} settings")
 
-        if (new / "cfg" / "autoexec.cfg").is_file():
+        if (new / "autoexec.cfg").is_file():
             to = citadel / "cfg" / "autoexec.cfg"
             to.parent.mkdir(parents=True, exist_ok=True)
-            ours = BEGIN + "\n" + read(new / "cfg" / "autoexec.cfg").strip() + "\n" + END + "\n"
+            ours = BEGIN + "\n" + read(new / "autoexec.cfg").strip() + "\n" + END + "\n"
             old = ""
             if to.is_file():
                 had = read(to)
@@ -292,6 +351,9 @@ def uninstall(citadel, steams):
             step("gameinfo.gi", "put back")
         else:
             step("gameinfo.gi", "Steam > Deadlock > Properties > Installed Files > Verify puts it back")
+    elif gi.is_file() and OWN in read(gi):
+        write(gi, drop_own(read(gi)))
+        step("gameinfo.gi", "put back")
     else:
         step("gameinfo.gi", "has no config in it")
     if saved(gi).is_file():
