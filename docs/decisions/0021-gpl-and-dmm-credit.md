@@ -20,7 +20,7 @@ parts, so no single one of them can allow another licence for all of it.
   that carry adapted code or text say so at the top.
 - UnRAR, which opens `.rar` mods, has a licence term the GPL does not allow. Sigil's own code carries an
   additional permission for it (GPL section 7). Deadlock Mod Manager links the same library; its
-  authors have not been asked for the same permission yet.
+  authors were told that Sigil keeps it (issue 18, 2026-12-26).
 - New features are written from a description of the behaviour, by someone who has not opened Deadlock
   Mod Manager's source, and are compared with it before they are committed.
 

@@ -39,7 +39,7 @@ Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own 
 | Crosshair, autoexec, stats | Yes | Not confirmed |
 | Mod sources | GameBanana, plus sources you add | GameBanana, Frogtech's mods, modder repositories |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.1.57, 2026-12-18 | 0.11.0, 2026-11-19 |
+| Latest release | 0.2.1, 2026-12-26 | 0.11.0, 2026-11-19 |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
 

@@ -28,7 +28,7 @@ Written by Sigil's developer. Facts about DMM come from its own site, docs and G
 | Languages | English | 18 |
 | Extras | Crosshair community library, config diffs | Skin editor, plugins and themes |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.1.57, 2026-12-18 | 2.3.0, 2026-11-01 (nightly 2026-12-18) |
+| Latest release | 0.2.1, 2026-12-26 | 2.3.0, 2026-11-01 (nightly 2026-12-18) |
 | Community | New, 0 GitHub stars | 688 GitHub stars, 2.7M+ downloads (its site) |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.

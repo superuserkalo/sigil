@@ -28,7 +28,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | gameinfo.gi after an update | Detects the reset, fixes it in one press | Not confirmed |
 | Languages | English | 8 |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | About 70 MB |
-| Latest release | 0.1.57, 2026-12-18 | 0.32.2, 2026-12-15 |
+| Latest release | 0.2.1, 2026-12-26 | 0.32.2, 2026-12-15 |
 | Community | 0 GitHub stars | 12 GitHub stars |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.

@@ -27,7 +27,7 @@ Written by Sigil's developer. Sigil studied Grimoire and credits its MIT code wh
 | Windows installer | Not code signed yet | Signed |
 | Docs | Player guide on GitHub | Docs site |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.1.57, 2026-12-18 | 1.36.0, 2026-12-14 |
+| Latest release | 0.2.1, 2026-12-26 | 1.36.0, 2026-12-14 |
 | Community | New, 0 GitHub stars | 126 GitHub stars, 340k+ downloads (its site) |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.

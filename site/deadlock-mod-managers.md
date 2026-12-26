@@ -27,7 +27,7 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | Config or performance presets | Yes | Yes, experimental | Yes | Yes | Installs config mods |
 | Match stats | Yes | Yes | Yes, experimental | No | Not confirmed |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us | Not measured by us | About 70 MB | Not measured by us |
-| Latest release | 0.1.57, 2026-12-18 | 2.3.0, 2026-11-01 | 1.36.0, 2026-12-14 | 0.32.2, 2026-12-15 | 0.11.0, 2026-11-19 |
+| Latest release | 0.2.1, 2026-12-26 | 2.3.0, 2026-11-01 | 1.36.0, 2026-12-14 | 0.32.2, 2026-12-15 | 0.11.0, 2026-11-19 |
 | GitHub stars | 0 | 688 | 126 | 12 | 0 |
 
 - Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
