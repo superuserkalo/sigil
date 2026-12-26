@@ -2,8 +2,8 @@
 # Install.bat and Uninstall.bat beside this folder run it. build.json holds what the config is.
 # PowerShell names ignore case: $Game and $game are one variable.
 #
-# The mods (CompLock's) are downloaded from deadlockconfig.com, their own site, and checked against
-# the SHA-256 in its list before anything is written. Windows PowerShell 5.1 and later.
+# The mods (CompLock's) are in the zip's mods folder; one that is not is downloaded from
+# deadlockconfig.com, their own site. Each is checked by SHA-256 before anything is written. Windows PowerShell 5.1 and later.
 param(
     [switch]$Uninstall,
     [string]$Game = "",                                   # the Deadlock folder, when Steam does not know it
@@ -107,6 +107,20 @@ function Get-Mod($list, $key, $dir) {
         Remove-Item -LiteralPath $packed
         if ((Get-Item -LiteralPath $vpk).Length -ne [long]$part.size -or (Get-Sha $vpk) -ne $part.sha256) { throw "$($prop.Value.title) did not download correctly. Run this again." }
         $out += @{ suffix = $suffix; path = $vpk; sha = $part.sha256 }
+    }
+    return ,$out
+}
+
+# One mod's files out of the zip, checked. Returns the same as Get-Mod.
+function Copy-Mod($mod, $dir) {
+    $out = @()
+    foreach ($f in @($mod.files)) {
+        if ($f.file -notmatch '^mods/[^/\\]+\.vpk$' -or $f.suffix -notmatch '^_(dir|\d{3})\.vpk$') { throw "This zip names a file this setup does not know: $($f.file)" }
+        $path = Join-Path (Split-Path -Parent $here) $f.file.Replace("/", "\")
+        if (-not (Test-Path -LiteralPath $path) -or (Get-Item -LiteralPath $path).Length -ne [long]$f.size -or (Get-Sha $path) -ne $f.sha256) { throw "$($f.file) is missing or damaged. Extract the whole zip again." }
+        $copy = Join-Path $dir ([Guid]::NewGuid().ToString("N"))
+        Copy-Item -LiteralPath $path -Destination $copy
+        $out += @{ suffix = $f.suffix; path = $copy; sha = $f.sha256 }
     }
     return ,$out
 }
@@ -245,11 +259,15 @@ function Install-Config($citadel, $steamDir) {
             if (-not $same) { throw "Deadlock was updated after this config was made. Download it again:`n$($build.link)" }
         }
         $mods = @()
-        if (@($build.mods).Count) {
+        foreach ($mod in @($build.mods)) {
+            if ($mod.files) { $mods += @{ title = $mod.title; num = [int]$mod.num; files = (Copy-Mod $mod $dir) } }
+        }
+        $missing = @(@($build.mods) | Where-Object { $_ -and -not $_.files })
+        if ($missing.Count) {
             $file = Join-Path $dir "list.json"
             Get-Url "$Source/docs/pack/pack-data.json" $file
             $list = Read-Text $file | ConvertFrom-Json
-            foreach ($mod in @($build.mods)) {
+            foreach ($mod in $missing) {
                 Write-Host ("  {0,-34} downloading" -f $mod.title)
                 $mods += @{ title = $mod.title; num = [int]$list.files.PSObject.Properties[$mod.pak].Value.num; files = (Get-Mod $list $mod.pak $dir) }
             }

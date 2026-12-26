@@ -41,9 +41,12 @@ deadlockconfig.com was not on Sigil's network allowlist.
 - The page credits jcStani and HoppCX, links deadlockconfig.com, its changelog and benchmarks, and
   its Ko-fi, and shows only the FPS numbers CompLock publishes, marked "measured by CompLock".
 
-- The website's config builder (2026-12-25) follows the same rule: its zip holds scripts that the
-  player runs, and those download the chosen mods from deadlockconfig.com, checked against its list
-  by SHA-256. No CompLock mod file is in the zip, on sigilmods.app or in this repository. The
+- The website's config builder puts the chosen mods into its zip (owner's decision, 2026-12-26: a zip
+  without them did not hold what the page offers). sigilmods.app passes them through from
+  deadlockconfig.com when Download is pressed and stores no copy; the page checks them against
+  CompLock's list by SHA-256 and credits jcStani and HoppCX. If CompLock
+  objects, remove the two `/complock` routes from `site/vercel.json`: the zip's scripts then download
+  the mods from deadlockconfig.com themselves, as they did from 2026-12-25. The
   scripts do not check the list's Ed25519 signature (Windows PowerShell 5.1 has no Ed25519); they
   rely on HTTPS.
 

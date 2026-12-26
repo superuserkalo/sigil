@@ -64,7 +64,7 @@
   }
 
   function download(name, text, type) {
-    var blob = new Blob([text], { type: type || "application/octet-stream" });
+    var blob = new Blob([].concat(text), { type: type || "application/octet-stream" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
@@ -498,13 +498,13 @@
     if (c.id === D.complock.config.id) return true;
     return usingPack() && packRes.sources.some(function (x) { return x.id === D.complock.config.id; });
   }
-  function readme(c, mods, launch) {
+  function readme(c, mods, launch, held) {
     var link = shareLink("config");
     var sources = usingPack() ? (packRes || syncPack()).sources : [{ name: c.name, author: c.author, license: c.source.license, link: c.link }];
     var linux = sigilDownload().os === "linux";
     var out = ["Deadlock config from " + SITE, "",
       "Close Deadlock, extract this zip, " + (linux ? "run ./install.sh" : "double-click Install.bat"), "",
-      mods.length ? "It downloads " + plural(mods.length, "mod") + " (" + fmtBytes(modBytes(mods)) + ") from deadlockconfig.com and installs" : "It installs",
+      mods.length && !held ? "It downloads " + plural(mods.length, "mod") + " (" + fmtBytes(modBytes(mods)) + ") from deadlockconfig.com and installs" : "It installs",
     ];
     if (giLines(c).length) out.push("- gameinfo.gi: " + plural(giLines(c).length, "setting"));
     if (!S.keep.performance && c.video.length) out.push("- video.txt: " + plural(videoSet(c).settings.length, "setting"));
@@ -521,16 +521,81 @@
     out.push("");
     return out.join("\r\n");
   }
-  // The zip: the files at their place in the game, the scripts that install them, and what the
-  // scripts need to know (setup/build.json). The mods are CompLock's: the scripts download them
-  // from its own site on the player's PC.
-  function bundle() {
-    var c = currentConfig();
+  // CompLock's mods for the zip, read from its own site through this one (/complock in vercel.json)
+  // when Download is pressed. Each is checked against CompLock's list. onBytes(n) hears every n
+  // bytes. Resolves to [{ num, files: [{ name, suffix, size, sha256, data, crc }] }], in the
+  // order of `mods`.
+  var modGet = {};   // address -> the promise of its file, so a second download reads nothing twice
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function readAll(stream, onChunk) {
+    var reader = stream.getReader(), chunks = [], n = 0;
+    var next = function () {
+      return reader.read().then(function (r) {
+        if (r.done) {
+          var out = new Uint8Array(n), at = 0;
+          chunks.forEach(function (x) { out.set(x, at); at += x.length; });
+          return out;
+        }
+        chunks.push(r.value);
+        n += r.value.length;
+        if (onChunk) onChunk(r.value);
+        return next();
+      });
+    };
+    return next();
+  }
+  function fetchPart(part, title, onBytes) {
+    var urls = [].concat(part.url), suffix = /^pak\d\d(_(?:dir|\d{3})\.vpk)$/.exec(part.name);
+    if (!suffix || !urls.every(function (u) { return /^\/dl\/pack\/[A-Za-z0-9._-]+$/.test(u); })) return Promise.reject(new Error("CompLock's list has a file this page does not know: " + title));
+    var key = urls.join(" ");
+    if (modGet[key]) return modGet[key];
+    modGet[key] = Promise.all(urls.map(function (u) {
+      return fetch("/complock/dl/" + u.split("/").pop(), { credentials: "omit" }).then(function (r) {
+        if (!r.ok) throw new Error(u + " " + r.status);
+        return readAll(r.body, function (x) { onBytes(x.length); });
+      });
+    })).then(function (got) {
+      var crc = 0, data = new Uint8Array(got.reduce(function (n, x) { return n + x.length; }, 0)), at = 0;
+      got.forEach(function (x) { data.set(x, at); at += x.length; });
+      return readAll(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")), function (x) { crc = Z.crc32(x, crc); }).then(function (raw) {
+        return crypto.subtle.digest("SHA-256", raw).then(function (d) {
+          if (raw.length !== part.size || hex(d) !== part.sha256) throw new Error(title + " did not download correctly.");
+          return { suffix: suffix[1], size: part.size, sha256: part.sha256, data: data, crc: crc };
+        });
+      });
+    }).catch(function (err) { delete modGet[key]; throw err; });
+    return modGet[key];
+  }
+  function fetchMods(mods, onBytes) {
+    if (!mods.length) return Promise.resolve([]);
+    return fetch("/complock/list", { credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error("CompLock's list " + r.status);
+      return r.json();
+    }).then(function (list) {
+      return Promise.all(mods.map(function (m) {
+        var f = list.files[m.pak.file], title = modTitle(m);
+        if (!f) throw new Error("CompLock no longer has " + title);
+        return Promise.all(f.parts.map(function (part) { return fetchPart(part, title, onBytes); })).then(function (parts) {
+          return { num: f.num, files: parts.map(function (x) {
+            return Object.assign({ name: "mods/" + title.replace(/[\\/:*?"<>|]/g, "") + (parts.length > 1 ? x.suffix : ".vpk") }, x);
+          }) };
+        });
+      }));
+    });
+  }
+  // The zip: the mods, the files for the game, the scripts that install them and what the scripts
+  // need to know (setup/build.json). Where the mods do not load here, the scripts fetch them.
+  function bundle(onBytes) {
+    var c = currentConfig(), picked = packMods();
+    var gets = fetchMods(picked, onBytes || function () {}).catch(function (err) { if (window.console) console.warn(err); return null; });
     // Performance kept: the installer adds the other lines to the player's own gameinfo.gi.
     var own = !!S.keep.performance;
-    return Promise.all([own ? null : builtGameinfo(c), setupFiles()]).then(function (got) {
-      var mods = packMods(), launch = launchText();
+    return Promise.all([own ? null : builtGameinfo(c), setupFiles(), gets]).then(function (got) {
+      var mods = picked, launch = launchText(), held = got[2];
       var files = got[1].slice();
+      (held || []).forEach(function (m) {
+        m.files.forEach(function (f) { files.push({ name: f.name, data: f.data, packed: { size: f.size, crc: f.crc } }); });
+      });
       if (!own) files.push({ name: "setup/files/gameinfo.gi", data: got[0].text });
       if (hasAutoexec()) files.push({ name: "setup/files/autoexec.cfg", data: autoexecText() });
       var video = !own && c.video.length ? patchedVideo(c) : null;
@@ -541,13 +606,20 @@
         own: own,
         set: own ? giLines(c).map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
         lines: giLines(c).length,
-        mods: mods.map(function (m) { return { title: modTitle(m), pak: m.pak.file }; }),
+        mods: mods.map(function (m, i) {
+          var o = { title: modTitle(m), pak: m.pak.file };
+          if (held) {
+            o.num = held[i].num;
+            o.files = held[i].files.map(function (f) { return { file: f.name, suffix: f.suffix, size: f.size, sha256: f.sha256 }; });
+          }
+          return o;
+        }),
         video: !own && c.video.length ? videoSet(c).settings.map(function (kv) { return [kv[0], String(kv[1])]; }) : [],
         wholeAutoexec: !!autoexecFile,
         launch: launch
       }, null, 1) + "\n" });
       if (usesComplock() && D.complock.source.licenseText) files.push({ name: "setup/LICENSE-CompLock.txt", data: D.complock.source.licenseText });
-      files.push({ name: "README.txt", data: readme(c, mods, launch) });
+      files.push({ name: "README.txt", data: readme(c, mods, launch, !!held) });
       return { files: files, config: c };
     });
   }
@@ -555,15 +627,25 @@
   var dlTimer = 0;
   function downloadZip() {
     var btns = $$("[data-dl]", root);
-    if (!Z || !PM || (btns[0] && btns[0].getAttribute("data-s") === "busy")) return;
+    if (!Z || !PM || (btns[0] && /busy|load/.test(btns[0].getAttribute("data-s")))) return;
     var show = function (s, text) { btns.forEach(function (x) { x.setAttribute("data-s", s); $(".dlk__t", x).textContent = text; }); };
     clearTimeout(dlTimer);
     show("busy", "Packing");
+    // The mods can be 100 MB: the key counts them in.
+    var all = modBytes(packMods()), have = 0, drawn = 0;
+    var onBytes = function (n) {
+      have += n;
+      var now = Date.now();
+      if (all < 1048576 || now - drawn < 120) return;
+      drawn = now;
+      btns.forEach(function (x) { x.style.setProperty("--p", Math.min(1, have / all).toFixed(3)); });
+      show("load", Math.min(have, all) >= 1048576 ? Math.round(Math.min(have, all) / 1048576) + " of " + fmtBytes(all) : "Packing");
+    };
     // Long enough for the press to be seen.
     var seen = new Promise(function (go) { setTimeout(go, U.reduce.matches ? 60 : 800); });
-    Promise.all([bundle(), seen]).then(function (got) {
+    Promise.all([bundle(onBytes), seen]).then(function (got) {
       var b = got[0];
-      download("deadlock-config-" + b.config.id + ".zip", Z.zip(b.files), "application/zip");
+      download("deadlock-config-" + b.config.id + ".zip", Z.pieces(b.files), "application/zip");
       say("Downloaded. Extract the zip and run " + setupName() + ".");
       show("done", "Downloaded");
       dlTimer = setTimeout(function () { show("", "Download"); }, 2200);

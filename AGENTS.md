@@ -118,8 +118,9 @@ These are product constraints, not preferences.
   carries the image URL and nothing else about the player (`deadlock_core::stats::art`).
   CompLock (2026-12-19, owner approved for this feature only): `deadlockconfig.com`, CompLock's
   own signed pack list and its mod files, only when the player opens CompLock in Performance,
-  checks it again or applies or updates it; nothing about the player is sent and Sigil never
-  bundles or rehosts the files (`deadlock_core::complock`,
+  checks it again or applies or updates it; nothing about the player is sent and the app never
+  bundles or rehosts the files; the website's config builder passes the mods through into its zip
+  since 2026-12-26 (`deadlock_core::complock`,
   `docs/decisions/0020-complock-from-deadlockconfig.md`).
 - Preserve MIT attribution for Rune, TinyAgent, Grimoire and every bundled community tool. See
   `THIRD_PARTY_NOTICES.md`. CSDK 12 has no license and is never redistributed.

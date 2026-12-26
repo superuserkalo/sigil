@@ -15,6 +15,8 @@
 
 const { spawn } = require("child_process");
 const fs = require("fs");
+const crypto = require("crypto");
+const zlib = require("zlib");
 const http = require("http");
 const os = require("os");
 const path = require("path");
@@ -30,11 +32,37 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   ".png": "image/png", ".jpg": "image/jpeg", ".woff": "font/woff", ".woff2": "font/woff2", ".ico": "image/x-icon",
   ".md": "text/markdown", ".webp": "image/webp", ".webm": "video/webm", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml" };
 
-// A static server for site/: /name serves name.html, as the deployed site does.
+// Stands in for CompLock's site behind /complock (vercel.json): its list with small made-up mods.
+const packed = {};
+function complock(name) {
+  if (!packed.list) {
+    packed.list = { files: {} };
+    const rows = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "configs", "complock.json"), "utf8")).rows;
+    const files = JSON.stringify(rows).match(/[\w-]+\.vpk/g).filter((f, i, all) => all.indexOf(f) === i);
+    files.forEach((file, i) => {
+      const data = Buffer.from((file + " made up for the tests\n").repeat(400));
+      const z = zlib.deflateRawSync(data), half = z.length >> 1, two = i % 2 === 1;
+      const urls = two ? [file + ".0.z", file + ".1.z"] : [file + ".z"];
+      urls.forEach((u, k) => { packed[u] = two ? (k ? z.subarray(half) : z.subarray(0, half)) : z; });
+      packed.list.files[file] = { num: i + 1, title: file, parts: [{ name: "pak0" + (i % 9 + 1) + "_dir.vpk", size: data.length,
+        sha256: crypto.createHash("sha256").update(data).digest("hex"), url: two ? urls.map((u) => "/dl/pack/" + u) : "/dl/pack/" + urls[0] }] };
+    });
+  }
+  return name === "list" ? Buffer.from(JSON.stringify(packed.list)) : packed[name.replace(/^dl\//, "")];
+}
+
+// A static server for site/: /name serves name.html, as the deployed site does. `complock: false`
+// on the result makes CompLock's site unreachable.
 function serve(dir) {
   return new Promise((ok) => {
     const server = http.createServer((req, res) => {
       let p = decodeURIComponent(req.url.split("?")[0]);
+      if (p.startsWith("/complock/")) {
+        const data = out.complock ? complock(p.slice(10)) : null;
+        res.writeHead(data ? 200 : 502, { "Content-Type": "application/octet-stream" });
+        res.end(data || "");
+        return;
+      }
       if (p === "/") p = "/index.html";
       let file = path.join(dir, p);
       if (!file.startsWith(dir)) { res.writeHead(403); res.end(); return; }
@@ -45,7 +73,8 @@ function serve(dir) {
         res.end(data);
       });
     });
-    server.listen(0, "127.0.0.1", () => ok({ url: "http://127.0.0.1:" + server.address().port, close: () => server.close() }));
+    const out = { complock: true, close: () => server.close() };
+    server.listen(0, "127.0.0.1", () => { out.url = "http://127.0.0.1:" + server.address().port; ok(out); });
   });
 }
 

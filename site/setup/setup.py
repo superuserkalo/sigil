@@ -2,8 +2,9 @@
 """Installs a config built on sigilmods.app/deadlock-config into Deadlock on Linux, or takes it out
 again (--uninstall). The same job as setup.ps1, step for step; build.json holds what the config is.
 
-The mods (CompLock's) are downloaded from deadlockconfig.com, their own site, and checked against
-the SHA-256 in its list before anything is written. Python 3.8 and later, no packages.
+The mods (CompLock's) are in the zip's mods folder; one that is not is downloaded from
+deadlockconfig.com, their own site. Each is checked by SHA-256 before anything is written.
+Python 3.8 and later, no packages.
 """
 import argparse
 import hashlib
@@ -134,6 +135,20 @@ def get_mod(files, key, source, tmp):
         if vpk.stat().st_size != part["size"] or sha(vpk) != part["sha256"]:
             raise Stop(files[key]["title"] + " did not download correctly. Run this again.")
         out.append((name.group(1), vpk, part["sha256"]))
+    return out
+
+
+def packed_mod(mod, tmp):
+    """One mod's files out of the zip, checked: [(suffix, path, sha256)]."""
+    out = []
+    for i, f in enumerate(mod["files"]):
+        if not re.fullmatch(r"mods/[^/\\]+\.vpk", f["file"]) or not re.fullmatch(r"_(dir|\d{3})\.vpk", f["suffix"]):
+            raise Stop("This zip names a file this setup does not know: " + f["file"])
+        path, copy = HERE.parent / f["file"], tmp / f"{mod['num']}.{i}.vpk"
+        if not path.is_file() or path.stat().st_size != f["size"] or sha(path) != f["sha256"]:
+            raise Stop(f"{f['file']} is missing or damaged. Extract the whole zip again.")
+        shutil.copyfile(path, copy)
+        out.append((f["suffix"], copy, f["sha256"]))
     return out
 
 
@@ -272,10 +287,14 @@ def install(citadel, steams, args):
             if not same:
                 raise Stop("Deadlock was updated after this config was made. Download it again:\n" + build["link"])
         mods = []
-        if build["mods"]:
+        for mod in build["mods"]:
+            if mod.get("files"):
+                mods.append((int(mod["num"]), mod["title"], packed_mod(mod, tmp)))
+        missing = [mod for mod in build["mods"] if not mod.get("files")]
+        if missing:
             fetch(args.source + "/docs/pack/pack-data.json", tmp / "list.json")
             files = json.loads(read(tmp / "list.json"))["files"]
-            for mod in build["mods"]:
+            for mod in missing:
                 step(mod["title"], "downloading")
                 parts = get_mod(files, mod["pak"], args.source, tmp)
                 mods.append((int(files[mod["pak"]]["num"]), mod["title"], parts))

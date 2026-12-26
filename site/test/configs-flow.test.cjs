@@ -10,6 +10,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const assert = require("assert");
+const { execFileSync } = require("child_process");
 const { launch, serve } = require("./configs-layout.run.cjs");
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -55,10 +56,14 @@ async function check(name, fn) {
       const f = fs.readdirSync(dir).filter((n) => n.endsWith(".zip"))[0];
       if (f && fs.statSync(path.join(dir, f)).size > 0) zip = fs.readFileSync(path.join(dir, f), "latin1");
     }
-    fs.rmSync(dir, { recursive: true, force: true });
     assert.ok(zip, "no zip arrived");
+    // Every file unpacks to what its checksum says.
+    const at = path.join(dir, fs.readdirSync(dir).filter((n) => n.endsWith(".zip"))[0]);
+    names = JSON.parse(execFileSync("python3", ["-I", "-c", "import json,sys,zipfile\nz=zipfile.ZipFile(sys.argv[1])\nassert z.testzip() is None\nprint(json.dumps(z.namelist()))", at], { encoding: "utf8" }));
+    fs.rmSync(dir, { recursive: true, force: true });
     return zip;
   };
+  let names = [];
   const step = () => ev("return document.querySelector('.cb').getAttribute('data-step')");
   const fps = () => ev("return { avg: document.querySelector('.res [data-n=avg]').textContent, est: document.querySelector('[data-fps]').getAttribute('data-est') }");
 
@@ -123,12 +128,22 @@ async function check(name, fn) {
       ["Install.bat", "Uninstall.bat", "setup/setup.ps1", "setup/build.json", "setup/files/gameinfo.gi",
         "setup/files/autoexec.cfg", "README.txt", "setup/LICENSE-CompLock.txt"].forEach((n) => assert.ok(zip.includes(n), n + " missing"));
       ["hud.vpk", "soundcap.vpk", "particlepruning_stocktracers.vpk"].forEach((n) => assert.ok(zip.includes(n), "the build lacks CompLock's " + n));
+      assert.deepStrictEqual(names.filter((n) => n.startsWith("mods/")).sort(), ["mods/HUD++ (Cumulative damage).vpk", "mods/Particle Pruning (Stock tracers and hit effects).vpk", "mods/Sound stack update cap.vpk"]);
+      assert.ok(!zip.includes("It downloads"), "the readme says the mods are not in the zip");
       assert.ok(/Game citadel\/addons/.test(zip), "the addons folder is not mounted");
       assert.ok(!zip.includes("Paste into a ConVars section"), "a list of lines to paste went in");
       assert.ok(/r_farz\s+"?5200/.test(zip), "the patched gameinfo.gi lacks the slider's value");
       assert.ok(zip.includes("fps_max 240"), "autoexec.cfg lacks fps_max");
       assert.ok(zip.includes("-novid"), "launch options missing");
       assert.ok(/sigil/i.test(zip), "Sigil's markers missing");
+    });
+
+    await check("without CompLock's site the zip still comes, and its installer fetches the mods", async () => {
+      server.complock = false;
+      await open("");
+      const zip = await zipOf();
+      server.complock = true;
+      assert.ok(!names.some((n) => n.startsWith("mods/")) && zip.includes("hud.vpk") && zip.includes("It downloads 3 mods"));
     });
 
     await check("each part can stay as the player has it", async () => {

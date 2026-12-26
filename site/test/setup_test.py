@@ -153,6 +153,26 @@ def test_no_mods_needs_no_list(w):
     assert get(w.gi) == BUILT
 
 
+def test_the_mods_in_the_zip(w):
+    put(w.zip / "mods/HUD++ (Cumulative damage).vpk", w.hud)
+    put(w.zip / "mods/Cloth's off.vpk", w.cloth)
+    pack = lambda data, name: [{"file": name, "suffix": "_dir.vpk", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}]
+    w.build["mods"] = [{"title": "Cloth", "pak": "nocloth_dir.vpk", "num": 7, "files": pack(w.cloth, "mods/Cloth's off.vpk")},
+                       {"title": "HUD++", "pak": "hud.vpk", "num": 1, "files": pack(w.hud, "mods/HUD++ (Cumulative damage).vpk")}]
+    shutil.rmtree(w.www / "docs")  # nothing to download
+    put(w.addons / "pak01_dir.vpk", b"the player's own mod")
+    for _ in range(2):
+        assert w.run() == 0, w.out
+        assert (w.addons / "pak01_dir.vpk").read_bytes() == b"the player's own mod"
+        assert (w.addons / "pak02_dir.vpk").read_bytes() == w.hud and (w.addons / "pak07_dir.vpk").read_bytes() == w.cloth
+        assert (w.zip / "mods/HUD++ (Cumulative damage).vpk").is_file(), "the zip's own file was moved"
+    assert w.run(uninstall=True) == 0, w.out
+    before = w.tree()
+    put(w.zip / "mods/Cloth's off.vpk", w.cloth[:-1])
+    assert w.run() == 1 and "Extract the whole zip again" in w.out, w.out
+    assert w.tree() == before
+
+
 MINE = ('"GameInfo"\n{\n\tFileSystem\n\t{\n\t\tSearchPaths\n\t\t{\n\t\t\tGame\t\t\t\tcitadel\n\t\t}\n\t}\n'
         '\tConVars\n\t{\n\t\t"rate"\n\t\t{\n\t\t\t"min" "98304"\n\t\t}\n\t\t"r_farz" "3000" // mine\n\t\t"citadel_camera_hero_fov"\t"95"\n\t}\n'
         '\tOther\n\t{\n\t\t"r_aspectratio" "1"\n\t}\n}\n')

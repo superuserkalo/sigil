@@ -24,7 +24,7 @@ A free Deadlock config generator in your browser: start from CompLock or a commu
 ## What the zip installs
 
 - `gameinfo.gi` in `steamapps/common/Deadlock/game/citadel/`: Deadlock's current file with your settings in it.
-- CompLock's mods in `game/citadel/addons/`: HUD++, Particle Pruning, Sound stack update cap, Low detail map, Brighter lighting, Cloth simulation off and HP Bars, whichever you turned on. They are downloaded from deadlockconfig.com and go into free mod slots.
+- CompLock's mods in `game/citadel/addons/`: HUD++, Particle Pruning, Sound stack update cap, Low detail map, Brighter lighting, Cloth simulation off and HP Bars, whichever you turned on. They are in the zip's `mods` folder and go into free mod slots.
 - `autoexec.cfg` in `game/citadel/cfg/`: your crosshair, binds and settings, added to what you have.
 - `video.txt`: the config's video settings, set in your own file.
 - Launch options: copied, to paste in Steam, Deadlock, Properties.

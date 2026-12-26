@@ -233,6 +233,14 @@
       "check": true
     },
     {
+      "src": "/complock/list",
+      "dest": "https://deadlockconfig.com/docs/pack/pack-data.json"
+    },
+    {
+      "src": "/complock/dl/([A-Za-z0-9._-]+)",
+      "dest": "https://deadlockconfig.com/dl/pack/$1"
+    },
+    {
       "handle": "filesystem"
     },
     {

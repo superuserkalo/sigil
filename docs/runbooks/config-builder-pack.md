@@ -69,12 +69,13 @@ uses them.
 | `install.sh` | Starts `setup/setup.py` (Linux). `--uninstall` takes it out, `--game <folder>` names the game. The zip holds the Windows files or the Linux ones, by the visitor's system. |
 | `setup/files/gameinfo.gi` | A whole file: Valve's current one with the build's lines (`SigilPatch.applyText`) and the addons folder mounted (`SigilPatch.mountAddons`, a port of `deploy.rs`). The page reads Valve's file from SteamTracking/GameTracking-Deadlock on GitHub (jsDelivr second) when Download is pressed; the site keeps no copy. A visitor's own file replaces it. |
 | `setup/files/autoexec.cfg` | Crosshair, binds and settings, when there are any. |
-| `setup/build.json` | The mods to fetch (CompLock's file names, `pak` in `complock.json`), video.txt values, launch options, the build's link and the SHA-256 of Valve's file it was made from. |
+| `mods/*.vpk` | CompLock's mods, by name. The page reads them from deadlockconfig.com through `/complock` (two routes in `site/vercel.json`) when Download is pressed, checks them against CompLock's list and puts its raw-DEFLATE files into the zip as they are. |
+| `setup/build.json` | The mods (CompLock's file names, `pak` in `complock.json`, and each file's slot, size and SHA-256), video.txt values, launch options, the build's link and the SHA-256 of Valve's file it was made from. |
 
 What the scripts do, in this order: find Deadlock through Steam's library list; stop when it is
 running, or when Valve's gameinfo.gi is no longer the one the zip was made from; read CompLock's
-list and download its mods from deadlockconfig.com, inflate them and check size and SHA-256; only
-then write. Mods go to CompLock's own slot number or the next free one and are recorded in
+list and download any mod that is not in the zip (deadlockconfig.com did not answer the page); check
+every mod's size and SHA-256; only then write. Mods go to CompLock's own slot number or the next free one and are recorded in
 `addons/sigil-config-mods.json`, so a second run replaces them and Uninstall removes only them.
 Performance, Crosshair, Binds, Settings and HUD each have a switch under the gain (`S.keep`, `k.o` in
 the link). Off, nothing of that part is written. With Performance off there is no gameinfo.gi in the
@@ -84,8 +85,8 @@ marked `// sigil-own` with the value it had, and take them out again on Uninstal
 The player's gameinfo.gi and video.txt are kept beside the new ones as `.before-config`, other mod
 managers' folders stay mounted, and autoexec.cfg gets a marked block.
 
-CompLock's files are never in the zip, the repository or on the site: they have no licence, so
-they come from its own server to the player's PC (ADR 0020). `setup.ps1` and `setup.py` do the same
+CompLock's files are not in the repository and the site stores no copy: they pass through it into the
+zip (ADR 0020, owner's decision of 2026-12-26). `setup.ps1` and `setup.py` do the same
 job: change both, then run `python3 -I site/test/setup_test.py`; the `config-setup` workflow runs
 it on Windows and Linux. Not yet run on a real Deadlock install.
 
