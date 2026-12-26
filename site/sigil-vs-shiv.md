@@ -20,7 +20,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | | Sigil | Shiv |
 | --- | --- | --- |
 | Platforms | Windows, Linux | Linux, Windows; macOS experimental |
-| Licence | MIT | GPL-3.0 |
+| Licence | GPL-3.0 | GPL-3.0 |
 | Linux packages | AppImage | AppImage, Flatpak, Nix flake |
 | Command line | Yes (`Sigil cli`) | Yes, a full CLI |
 | Skins per hero (locker) | Yes | No |
@@ -63,7 +63,7 @@ No. They are separate projects by different people. Both are written in Rust and
 
 ### Is Shiv free?
 
-Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under MIT.
+Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under GPL-3.0 too.
 
 ### Which uses less memory?
 

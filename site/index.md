@@ -89,7 +89,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 - [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
 - [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager): The largest community and Sigil, side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [Sigil vs Shiv](https://sigilmods.app/sigil-vs-shiv): Two native Rust managers, different extras
 - [Sigil vs Frogtech](https://sigilmods.app/sigil-vs-frogtech-mod-loader): Hands-off on Windows, or more control on Windows and Linux
 
@@ -115,7 +115,7 @@ Nothing about you leaves your PC without your yes. No account, and no third-part
 
 ### Is Sigil free?
 
-Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
+Yes. Sigil is free and open source under the GPL-3.0 licence, and the code is on GitHub.
 
 ### Is it safe? Can mods get me banned?
 

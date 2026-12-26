@@ -94,7 +94,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 
 - [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
 - [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager): The largest community and Sigil, side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [Sigil vs Shiv](https://sigilmods.app/sigil-vs-shiv): Two native Rust managers, different extras
 - [Sigil vs Frogtech](https://sigilmods.app/sigil-vs-frogtech-mod-loader): Hands-off on Windows, or more control on Windows and Linux
 
@@ -120,7 +120,7 @@ Nothing about you leaves your PC without your yes. No account, and no third-part
 
 ### Is Sigil free?
 
-Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
+Yes. Sigil is free and open source under the GPL-3.0 licence, and the code is on GitHub.
 
 ### Is it safe? Can mods get me banned?
 
@@ -1785,7 +1785,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 ### Is Sigil free?
 
-Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
+Yes. Sigil is free and open source under the GPL-3.0 licence, and the code is on GitHub.
 
 ### Is it safe? Can mods get me banned?
 
@@ -1917,7 +1917,7 @@ Sigil is a free, open-source mod manager for Deadlock, made by one independent d
 
 ## Free, with nothing attached
 
-- Free to download and use, with the source on [GitHub](https://github.com/superuserkalo/sigil) under the [MIT licence](https://github.com/superuserkalo/sigil/blob/main/LICENSE).
+- Free to download and use, with the source on [GitHub](https://github.com/superuserkalo/sigil) under the [GPL-3.0 licence](https://github.com/superuserkalo/sigil/blob/main/LICENSE).
 - No ads and no account.
 - No third-party analytics in the app. Usage events, crash reports, match data sharing and product data are each off until you agree. [Privacy](https://sigilmods.app/privacy) lists what can be sent and where.
 - This website sets no cookies and counts page views with Vercel Web Analytics, which keeps no visitor id.
@@ -1940,7 +1940,8 @@ One independent developer, who publishes as [superuserkalo](https://github.com/s
 - **deadlock-api**, for player stats and crosshair share codes, when you turn them on.
 - **GameTracking-Deadlock**, the public history of the game's files.
 - **vpkmerge**, linked for repairs after game updates (MIT).
-- **Grimoire** and **Deadlock Mod Manager**, two other Deadlock mod managers whose behaviour Sigil studied. Grimoire's MIT code is credited where Sigil ports from it; no Deadlock Mod Manager code is used. [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers) sets them side by side.
+- **Deadlock Mod Manager**, by Stormix, Skeptic and contributors. Parts of Sigil are adapted from [its code](https://github.com/deadlock-mod-manager/deadlock-mod-manager) (GPL-3.0).
+- **Grimoire**. Sigil ports some of [its code](https://github.com/Slush97/grimoire) and its hero art (MIT).
 
 The full list, with every licence, is in [THIRD_PARTY_NOTICES.md](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md).
 
@@ -1979,7 +1980,7 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | | Sigil | Deadlock Mod Manager | Grimoire | Shiv | Frogtech Mod Loader |
 | --- | --- | --- | --- | --- | --- |
 | Platforms | Windows, Linux | Windows, Linux (macOS in nightly builds only) | Windows, Linux; macOS on Apple Silicon, experimental | Linux, Windows; macOS experimental | Windows 10 and 11 |
-| Price and licence | Free, MIT | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
+| Price and licence | Free, GPL-3.0 | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
 | Open source | Yes | Yes | Yes | Yes | Yes |
 | Built with | Rust | Tauri with Chromium | Electron | Rust | Go with WebView2 |
 | Browse GameBanana in the app | Yes | Yes | Yes | Yes | Yes |
@@ -2053,7 +2054,7 @@ Grimoire and Shiv offer experimental Apple Silicon builds, and Deadlock Mod Mana
 
 ### Are they all free?
 
-Yes. All five are open source: Sigil, Grimoire and Frogtech Mod Loader under MIT, Deadlock Mod Manager and Shiv under GPL-3.0.
+Yes. All five are open source: Sigil, Deadlock Mod Manager and Shiv under GPL-3.0, Grimoire and Frogtech Mod Loader under MIT.
 
 ### Can I switch from another manager to Sigil?
 
@@ -2073,7 +2074,7 @@ A free, open-source mod manager for Deadlock.
 ## Related pages
 
 - [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager): The largest community and Sigil, side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 
 ---
@@ -2103,7 +2104,7 @@ Written by Sigil's developer. Facts about DMM come from its own site, docs and G
 | | Sigil | Deadlock Mod Manager |
 | --- | --- | --- |
 | Platforms | Windows, Linux | Windows, Linux; macOS in nightly builds only |
-| Licence | MIT | GPL-3.0 |
+| Licence | GPL-3.0 | GPL-3.0 |
 | Built with | Rust | Tauri with Chromium |
 | 1-Click button on GameBanana | Not yet | Yes, plus install from your phone |
 | gameinfo.gi after an update | Detects the reset, fixes it in one press | Sets it at each modded or vanilla launch |
@@ -2144,7 +2145,7 @@ Checked on 2026-12-19: Deadlock Mod Manager's [website](https://deadlockmods.app
 
 ### Is Sigil a fork of Deadlock Mod Manager?
 
-No. Sigil is a separate app written in Rust. It uses no Deadlock Mod Manager code.
+No. Sigil is a separate app written in Rust. Parts of it are adapted from Deadlock Mod Manager under GPL-3.0, and [each one is listed](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md#deadlock-mod-manager).
 
 ### Does Deadlock Mod Manager work on a Mac?
 
@@ -2164,7 +2165,7 @@ A free, open-source mod manager for Deadlock.
 ## Related pages
 
 - [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [Installed mods](https://sigilmods.app/installed): On and off, load order and overlaps
 
 ---
@@ -2174,9 +2175,9 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 # Sigil vs Grimoire
 
-> Sigil and Grimoire compared: two free MIT Deadlock mod managers. What both do, where they differ, and who should pick which, from platforms to skins and gameinfo.gi.
+> Sigil and Grimoire compared: two free, open source Deadlock mod managers. What both do, where they differ, and who should pick which, from platforms to skins and gameinfo.gi.
 
-Grimoire is a mature Deadlock mod manager with strong skin tools and a Mac build. Sigil is a newer, lighter app for Windows and Linux. Both are free and MIT licensed.
+Grimoire is a mature Deadlock mod manager with strong skin tools and a Mac build. Sigil is a newer, lighter app for Windows and Linux. Both are free and open source: Sigil under GPL-3.0, Grimoire under MIT.
 
 Written by Sigil's developer. Sigil studied Grimoire and credits its MIT code where it ports from it (see [About](https://sigilmods.app/about)). Facts about Grimoire come from its own site, docs and GitHub, linked under [Sources](#sources), checked on 2026-12-19. All five managers are on [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers).
 
@@ -2284,7 +2285,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | | Sigil | Shiv |
 | --- | --- | --- |
 | Platforms | Windows, Linux | Linux, Windows; macOS experimental |
-| Licence | MIT | GPL-3.0 |
+| Licence | GPL-3.0 | GPL-3.0 |
 | Linux packages | AppImage | AppImage, Flatpak, Nix flake |
 | Command line | Yes (`Sigil cli`) | Yes, a full CLI |
 | Skins per hero (locker) | Yes | No |
@@ -2327,7 +2328,7 @@ No. They are separate projects by different people. Both are written in Rust and
 
 ### Is Shiv free?
 
-Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under MIT.
+Shiv is open source under GPL-3.0 and its downloads on GitHub cost nothing. Sigil is free under GPL-3.0 too.
 
 ### Which uses less memory?
 
@@ -2355,7 +2356,7 @@ Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark
 
 > Sigil and Frogtech Mod Loader compared: what both do, where they differ (automatic updates, platforms, profiles, locker), and who should pick which.
 
-Frogtech Mod Loader is a small Windows app that keeps mods working without you: it turns them back on after a game update and updates them by itself. Sigil gives you more to see and control, and runs on Linux too. Both are free and MIT licensed.
+Frogtech Mod Loader is a small Windows app that keeps mods working without you: it turns them back on after a game update and updates them by itself. Sigil gives you more to see and control, and runs on Linux too. Both are free and open source.
 
 Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own site and GitHub, linked under [Sources](#sources), checked on 2026-12-19. All five managers are on [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers).
 
@@ -2365,7 +2366,7 @@ Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own 
 - Change the load order to decide which mod wins.
 - Notice when a game update resets gameinfo.gi and turn mods back on.
 - Update themselves.
-- Both are free and open source under MIT.
+- Both are free and open source: Sigil under GPL-3.0, Frogtech Mod Loader under MIT.
 
 ## Where they differ
 

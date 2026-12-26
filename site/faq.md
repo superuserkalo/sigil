@@ -6,7 +6,7 @@
 
 ### Is Sigil free?
 
-Yes. Sigil is free and open source under the MIT licence, and the code is on GitHub.
+Yes. Sigil is free and open source under the GPL-3.0 licence, and the code is on GitHub.
 
 ### Is it safe? Can mods get me banned?
 

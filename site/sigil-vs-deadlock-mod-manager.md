@@ -20,7 +20,7 @@ Written by Sigil's developer. Facts about DMM come from its own site, docs and G
 | | Sigil | Deadlock Mod Manager |
 | --- | --- | --- |
 | Platforms | Windows, Linux | Windows, Linux; macOS in nightly builds only |
-| Licence | MIT | GPL-3.0 |
+| Licence | GPL-3.0 | GPL-3.0 |
 | Built with | Rust | Tauri with Chromium |
 | 1-Click button on GameBanana | Not yet | Yes, plus install from your phone |
 | gameinfo.gi after an update | Detects the reset, fixes it in one press | Sets it at each modded or vanilla launch |
@@ -61,7 +61,7 @@ Checked on 2026-12-19: Deadlock Mod Manager's [website](https://deadlockmods.app
 
 ### Is Sigil a fork of Deadlock Mod Manager?
 
-No. Sigil is a separate app written in Rust. It uses no Deadlock Mod Manager code.
+No. Sigil is a separate app written in Rust. Parts of it are adapted from Deadlock Mod Manager under GPL-3.0, and [each one is listed](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md#deadlock-mod-manager).
 
 ### Does Deadlock Mod Manager work on a Mac?
 
@@ -81,7 +81,7 @@ A free, open-source mod manager for Deadlock.
 ## Related pages
 
 - [Mod managers compared](https://sigilmods.app/deadlock-mod-managers): Sigil, DMM, Grimoire, Shiv and Frogtech side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [Installed mods](https://sigilmods.app/installed): On and off, load order and overlaps
 
 ---

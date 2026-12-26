@@ -2,7 +2,7 @@
 
 > Sigil and Frogtech Mod Loader compared: what both do, where they differ (automatic updates, platforms, profiles, locker), and who should pick which.
 
-Frogtech Mod Loader is a small Windows app that keeps mods working without you: it turns them back on after a game update and updates them by itself. Sigil gives you more to see and control, and runs on Linux too. Both are free and MIT licensed.
+Frogtech Mod Loader is a small Windows app that keeps mods working without you: it turns them back on after a game update and updates them by itself. Sigil gives you more to see and control, and runs on Linux too. Both are free and open source.
 
 Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own site and GitHub, linked under [Sources](#sources), checked on 2026-12-19. All five managers are on [Deadlock mod managers compared](https://sigilmods.app/deadlock-mod-managers).
 
@@ -12,7 +12,7 @@ Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own 
 - Change the load order to decide which mod wins.
 - Notice when a game update resets gameinfo.gi and turn mods back on.
 - Update themselves.
-- Both are free and open source under MIT.
+- Both are free and open source: Sigil under GPL-3.0, Frogtech Mod Loader under MIT.
 
 ## Where they differ
 

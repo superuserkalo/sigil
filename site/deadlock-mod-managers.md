@@ -11,7 +11,7 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | | Sigil | Deadlock Mod Manager | Grimoire | Shiv | Frogtech Mod Loader |
 | --- | --- | --- | --- | --- | --- |
 | Platforms | Windows, Linux | Windows, Linux (macOS in nightly builds only) | Windows, Linux; macOS on Apple Silicon, experimental | Linux, Windows; macOS experimental | Windows 10 and 11 |
-| Price and licence | Free, MIT | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
+| Price and licence | Free, GPL-3.0 | Free, GPL-3.0 | Free, MIT | GPL-3.0, free download on GitHub | Free, MIT |
 | Open source | Yes | Yes | Yes | Yes | Yes |
 | Built with | Rust | Tauri with Chromium | Electron | Rust | Go with WebView2 |
 | Browse GameBanana in the app | Yes | Yes | Yes | Yes | Yes |
@@ -85,7 +85,7 @@ Grimoire and Shiv offer experimental Apple Silicon builds, and Deadlock Mod Mana
 
 ### Are they all free?
 
-Yes. All five are open source: Sigil, Grimoire and Frogtech Mod Loader under MIT, Deadlock Mod Manager and Shiv under GPL-3.0.
+Yes. All five are open source: Sigil, Deadlock Mod Manager and Shiv under GPL-3.0, Grimoire and Frogtech Mod Loader under MIT.
 
 ### Can I switch from another manager to Sigil?
 
@@ -105,7 +105,7 @@ A free, open-source mod manager for Deadlock.
 ## Related pages
 
 - [Sigil vs DMM](https://sigilmods.app/sigil-vs-deadlock-mod-manager): The largest community and Sigil, side by side
-- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two MIT managers: skins and Mac, or light and Linux
+- [Sigil vs Grimoire](https://sigilmods.app/sigil-vs-grimoire): Two free managers: skins and Mac, or light and Linux
 - [How to install Deadlock mods](https://sigilmods.app/how-to-install-deadlock-mods): The addons folder, VPK names and gameinfo.gi
 
 ---
