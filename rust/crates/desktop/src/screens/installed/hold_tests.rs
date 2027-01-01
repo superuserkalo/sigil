@@ -151,6 +151,28 @@ fn holds_place(list: bool) {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// Turning every mod off moves every card under Disabled at once, also after a single switch held
+/// one in place: the page showed the old groups until a heading was closed and opened.
+#[test]
+fn turning_all_off_regroups_at_once() {
+    let _globals = crate::ui::test_globals();
+    let (mut rt, root) = runtime("bulk", false);
+    press(&mut rt, "toggle-02");
+    land(&mut rt);
+    assert!(super::hold::active(&rt.state).is_some(), "one switch holds its card");
+    rt.update(|s, _| super::apply_bulk(s, false));
+    assert!(rt.state.addons.addons.iter().all(|a| !a.enabled), "the switches follow the press");
+    assert!(super::hold::active(&rt.state).is_none(), "no card keeps its old group");
+    settle(&mut rt);
+    let off = cards(&rt, "addon-");
+    land(&mut rt);
+    assert_eq!(cards(&rt, "addon-"), off, "the folder read that follows changes nothing");
+    rt.update(|s, _| super::apply_bulk(s, true));
+    assert!(super::hold::active(&rt.state).is_none() && rt.state.addons.addons.iter().all(|a| a.enabled));
+    land(&mut rt);
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 /// SGL-ZLDZ-92HW: another program renamed or removed slot files while Sigil showed the old rows.
 #[test]
 fn a_switch_on_a_stale_row_follows_the_folder() {

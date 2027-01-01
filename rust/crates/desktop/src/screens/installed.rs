@@ -1152,8 +1152,9 @@ fn apply_bulk(st: &mut State, enable: bool) {
         .into_iter()
         .map(|addon| (addon.slot, display_name(st, addon)))
         .collect();
-    let slots: Vec<u16> = targets.iter().map(|(slot, _)| *slot).collect();
-    hold::hold(st, &slots);
+    // Every card moves to its new group now. Only a single switch holds its place: after a bulk
+    // one the held cards all sat under the wrong heading until the group was opened again.
+    hold::release(st);
     switch_slots(st, targets, enable);
     st.installed.selected.clear();
 }

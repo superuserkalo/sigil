@@ -141,7 +141,7 @@ profile. Custom mod sources can be added in Settings > Mods > Sources.
 Installed is the list of every mod in your addons folder. Switch a mod on or off from its card.
 A mod you switch stays where it is, in its group, until you change the view (filter, sort, search,
 layout) or leave the page, so the card under the pointer never jumps; the section counts update at
-once.
+once. Turning several or all mods on or off moves them to their new group at once.
 Search by name, author or slot. Filter by on or off, by source, hero, category or tag. Sort by load
 order, name, hero, install date or size. Cards, small cards and a list view are available, and the
 list can be grouped into sections per mod list.

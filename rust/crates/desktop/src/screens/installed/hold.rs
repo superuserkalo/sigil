@@ -2,7 +2,8 @@
 //! in (Enabled or Disabled), until they leave the page or change what the page shows (Show,
 //! source, sort, search, the Filters, the layout, a group header). The switch, the dim look and
 //! the counts follow the press at once; only the card's place waits, so an accidental toggle
-//! can be pressed back where it was and nothing reflows under the pointer.
+//! can be pressed back where it was and nothing reflows under the pointer. Turning several on or
+//! off at once holds nothing: the groups are the result the player asked for ([`release`]).
 
 use std::collections::BTreeMap;
 
@@ -70,6 +71,11 @@ pub fn hold(st: &mut State, slots: &[u16]) {
     }
 }
 
+/// Let every held slot go, so the page groups by the switches as they are.
+pub fn release(st: &mut State) {
+    st.installed.held = Held::default();
+}
+
 /// The held groups when they still apply to what the page shows.
 pub fn active(s: &State) -> Option<&BTreeMap<u16, bool>> {
     let held = &s.installed.held;
@@ -85,6 +91,6 @@ pub fn group_of(held: Option<&BTreeMap<u16, bool>>, addon: &AddonRow) -> bool {
 /// from a held set that no longer applies, so this commits nothing.
 pub fn poll(st: &mut State) {
     if !st.installed.held.groups.is_empty() && active(st).is_none() {
-        st.installed.held = Held::default();
+        release(st);
     }
 }
