@@ -646,6 +646,7 @@
     Promise.all([bundle(onBytes), seen]).then(function (got) {
       var b = got[0];
       download("deadlock-config-" + b.config.id + ".zip", Z.pieces(b.files), "application/zip");
+      if (window.SigilCount) window.SigilCount(sigilDownload().os, "config-pack");
       say("Downloaded. Extract the zip and run " + setupName() + ".");
       show("done", "Downloaded");
       dlTimer = setTimeout(function () { show("", "Download"); }, 2200);

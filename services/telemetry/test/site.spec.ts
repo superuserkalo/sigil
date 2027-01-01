@@ -65,6 +65,7 @@ describe("site download counter", () => {
       position: "config-handoff",
       page: "/deadlock-config",
     });
+    expect(parseClick({ os: "linux", position: "config-pack", page: "/deadlock-config" })?.position).toBe("config-pack");
   });
 
   it("only takes a POST", async () => {

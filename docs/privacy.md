@@ -313,7 +313,7 @@ Offline mode and the proxy in Settings apply to every library request.
 
 Not part of the app. When a visitor presses a Download button on sigilmods.app, the page tells the
 same Worker (`POST /v1/site/download`), which adds one to a counter keyed by UTC day, system
-(Windows or Linux), which button, the page and the two-letter country Cloudflare attaches to the
+(Windows or Linux), which button (a config pack from the builder counts as its own), the page and the two-letter country Cloudflare attaches to the
 request. No cookie, visitor id, address, user agent or time finer than the day is stored
 (`services/telemetry/migrations/0009_site_downloads.sql`). The site's page views are counted by
 Vercel Web Analytics, which sets no cookie. Added 2026-12-07 at the owner's request, in place of

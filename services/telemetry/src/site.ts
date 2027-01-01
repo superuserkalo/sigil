@@ -35,8 +35,11 @@ const SLUGS: readonly string[] = [
   "profiles",
   "stats",
 ];
-/** Where a Download button can sit: the header, the hero, the bottom panel, the config builder handoff, or a page's own panel. */
-const POSITIONS: ReadonlySet<string> = new Set(["nav", "hero", "footer", "config-handoff", ...SLUGS]);
+/**
+ * Where a Download button can sit: the header, the hero, the bottom panel, the config builder
+ * handoff, or a page's own panel. `config-pack` is a config zip from the builder, not Sigil.
+ */
+const POSITIONS: ReadonlySet<string> = new Set(["nav", "hero", "footer", "config-handoff", "config-pack", ...SLUGS]);
 const PAGES: ReadonlySet<string> = new Set(["/", ...SLUGS.map((slug) => `/${slug}`)]);
 const COUNTRY = /^[A-Z]{2}$/;
 

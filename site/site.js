@@ -7,17 +7,21 @@
   // page and the day. No cookie, no visitor id. sendBeacon does not hold up the download, and a
   // failure is ignored.
   var COUNTER = "https://sigil-telemetry.gantchevkaloyan.workers.dev/v1/site/download";
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest("a[data-download]");
-    if (!link) return;
+  function count(system, position) {
     try {
       var body = JSON.stringify({
-        os: link.getAttribute("data-os") || "windows",
-        position: link.getAttribute("data-download"),
+        os: system || "windows",
+        position: position,
         page: location.pathname.replace(/\.html$/, "").replace(/\/$/, "").replace(/^\/patches\/.+$/, "/patches") || "/"
       });
       if (navigator.sendBeacon) navigator.sendBeacon(COUNTER, body);
     } catch (_) { /* counting must never block the download */ }
+  }
+  // The config builder counts its own zip with this (configs.js, position "config-pack").
+  window.SigilCount = count;
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a[data-download]");
+    if (link) count(link.getAttribute("data-os"), link.getAttribute("data-download"));
   });
 
   // Offer the visitor's own system first. The HTML defaults to Windows. Phones, Macs (Deadlock
