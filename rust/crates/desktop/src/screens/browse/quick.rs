@@ -17,6 +17,7 @@
 use std::collections::{BTreeMap, HashMap};
 
 use deadlock_core::download_queue::{Command, State as Row};
+use deadlock_core::file_kind::FileKind;
 use deadlock_core::install::InstallJournalEntry;
 
 use super::*;
@@ -127,9 +128,12 @@ pub struct Installs {
     owned_sig: Option<(bool, usize, usize, u64)>,
     /// The details' file menu beside its Install button, for this mod.
     pub files_menu: Option<u64>,
-    /// A one-press Install that first asks GameBanana how many files the mod has: the mod id
-    /// and its name, then the count of current files.
-    ask_job: Job<(u64, String, usize)>,
+    /// A one-press Install that first asks GameBanana which files the mod has.
+    ask_job: Job<Asked>,
+    /// What each GameBanana file holds, by file id (`deadlock_core::file_kind`): known before a
+    /// download, so the file lists offer what Sigil can install first.
+    pub kinds: HashMap<u64, FileKind>,
+    kinds_job: Job<Vec<(u64, FileKind)>>,
     /// The mod whose details open with the file menu, once they have loaded.
     pub choose: Option<u64>,
     /// The review of a gameinfo.gi, .cfg or video.txt that came inside a mod.
@@ -433,9 +437,86 @@ pub fn press_file(st: &mut State, id: u64, name: &str, target: String, file: u64
     start(st, id, name, target, Some(file), Vec::new());
 }
 
+/// What a one-press Install learned about the mod before it starts.
+struct Asked {
+    id: u64,
+    name: String,
+    /// How many current files the mod has.
+    count: usize,
+    kinds: Vec<(u64, FileKind)>,
+    /// The one file of several that is a mod: it installs without a question.
+    only: Option<(u64, String)>,
+}
+
 /// The current files of a mod: what the file menu lists and Install picks from.
 fn current_files(profile: &ModProfile) -> usize {
     profile.files.iter().filter(|f| !f.archived && !f.download_url.is_empty()).count()
+}
+
+/// How many files of a mod are looked into, newest first. The rest count as unknown.
+const LOOK_INTO: usize = 16;
+
+/// Read what these files hold, four at a time. Runs on a worker.
+fn read_kinds(files: &[u64]) -> Vec<(u64, FileKind)> {
+    let mut out = Vec::new();
+    for four in files[..files.len().min(LOOK_INTO)].chunks(4) {
+        std::thread::scope(|scope| {
+            let reads: Vec<_> = four
+                .iter()
+                .map(|&id| (id, scope.spawn(move || deadlock_core::file_kind::fetch(id).unwrap_or(FileKind::Unknown))))
+                .collect();
+            out.extend(reads.into_iter().map(|(id, read)| (id, read.join().unwrap_or(FileKind::Unknown))));
+        });
+    }
+    out
+}
+
+/// The mod's current files, newest first.
+fn newest_first(profile: &ModProfile) -> Vec<&ModFile> {
+    let mut files: Vec<&ModFile> = profile.files.iter().filter(|f| !f.archived).collect();
+    files.sort_by_key(|f| std::cmp::Reverse(f.added_ts));
+    files
+}
+
+pub fn kind_of(s: &State, file: &ModFile) -> FileKind {
+    s.browse_view.installs.kinds.get(&file.id).copied().unwrap_or(FileKind::Unknown)
+}
+
+/// What a file row says about a file that is not a mod.
+pub fn kind_words(kind: FileKind) -> Option<&'static str> {
+    match kind {
+        FileKind::Mod | FileKind::Unknown => None,
+        FileKind::Settings => Some(tr("Settings")),
+        FileKind::Cursors => Some(tr("Cursors")),
+        FileKind::Source => Some(tr("Source files")),
+        FileKind::Program => Some(tr("Windows program")),
+        FileKind::Other => Some(tr("No mod files")),
+    }
+}
+
+/// The open details read what their files hold, once each.
+fn poll_kinds(st: &mut State) -> bool {
+    let mut changed = false;
+    if let Some(Ok(kinds)) = st.browse_view.installs.kinds_job.try_take() {
+        st.browse_view.installs.kinds.extend(kinds);
+        changed = true;
+    }
+    if st.demo || rune::is_headless() || st.prefs.offline || st.browse_view.installs.kinds_job.is_running() {
+        return changed;
+    }
+    let Some(profile) = st.browse_view.details.as_ref().and_then(|d| d.profile.as_ref()) else { return changed };
+    let unread: Vec<u64> = newest_first(profile)
+        .into_iter()
+        .take(LOOK_INTO)
+        .map(|f| f.id)
+        .filter(|id| *id > 0 && !st.browse_view.installs.kinds.contains_key(id))
+        .collect();
+    if unread.is_empty() {
+        return changed;
+    }
+    let wake = st.wake.clone();
+    st.browse_view.installs.kinds_job.start(wake, move || Ok(read_kinds(&unread)));
+    changed
 }
 
 /// A one-press Install by mod id. With one file it starts at once; with several the player
@@ -453,17 +534,38 @@ fn install_or_choose(st: &mut State, id: u64, name: &str) {
     st.status = fill(tr("Checking the files of {}."), &[&name]);
     st.browse_view.installs.ask_job.start(wake, move || {
         // A failed read installs the newest file, as before; the queue reports its own errors.
-        let count = gamebanana::fetch_mod_profile(id).map(|p| current_files(&p)).unwrap_or(1);
-        Ok((id, name, count))
+        let Ok(profile) = gamebanana::fetch_mod_profile(id) else {
+            return Ok(Asked { id, name, count: 1, kinds: Vec::new(), only: None });
+        };
+        let count = current_files(&profile);
+        let mut kinds = Vec::new();
+        let mut only = None;
+        if count > 1 {
+            let files = newest_first(&profile);
+            kinds = read_kinds(&files.iter().map(|f| f.id).collect::<Vec<_>>());
+            only = only_mod(&files, &kinds);
+        }
+        Ok(Asked { id, name, count, kinds, only })
     });
 }
 
-/// The file count came back: install, or open the details with the file menu.
+/// The single mod among a page's files, when every other file is known to be something else.
+fn only_mod(files: &[&ModFile], kinds: &[(u64, FileKind)]) -> Option<(u64, String)> {
+    let installs = |f: &&&ModFile| kinds.iter().find(|(id, _)| *id == f.id).is_none_or(|(_, kind)| kind.installs());
+    let mut mods = files.iter().filter(installs);
+    let first = mods.next()?;
+    (mods.next().is_none() && !first.download_url.is_empty()).then(|| (first.id, first.download_url.clone()))
+}
+
+/// The files came back: install, or open the details with the file menu.
 fn take_ask(st: &mut State) -> bool {
-    let Some(Ok((id, name, count))) = st.browse_view.installs.ask_job.try_take() else {
+    let Some(Ok(Asked { id, name, count, kinds, only })) = st.browse_view.installs.ask_job.try_take() else {
         return false;
     };
-    if count > 1 {
+    st.browse_view.installs.kinds.extend(kinds);
+    if let Some((file, target)) = only {
+        start(st, id, &name, target, Some(file), Vec::new());
+    } else if count > 1 {
         st.status = fill(tr("{} has {} files. Pick the one to install."), &[&name, &count.to_string()]);
         super::detail_state::open_submission(st, BrowseSection::Mods, id);
         st.browse_view.installs.choose = Some(id);
@@ -623,6 +725,7 @@ pub fn adopt(st: &mut State, item: &deadlock_core::download_queue::Item) {
 pub fn poll(st: &mut State) -> bool {
     let mut changed = take_result(st);
     changed |= take_ask(st);
+    changed |= poll_kinds(st);
     changed |= settings_review::poll(st);
     changed |= open_chooser(st);
     changed |= super::multi::poll(st);
@@ -1032,6 +1135,11 @@ fn take_result(st: &mut State) -> bool {
             st.install = view;
             crate::data::start_vpk_scan(st);
         }
+        // The file holds a program or sources, and the mod has others: the choice is next, with
+        // this file marked, so a wrong upload never ends the install.
+        Err(error) if error.contains(deadlock_core::install::NOTHING_INSTALLABLE) && offer_others(st, id, &name, unpacked.as_deref()) => {
+            crate::screens::settings::product::install_done(st, Some(id), Some(&error));
+        }
         Err(error) => {
             // Nothing to install but settings files: the review is the way to use them.
             if error.contains(deadlock_core::install::NOTHING_INSTALLABLE)
@@ -1050,6 +1158,45 @@ fn take_result(st: &mut State) -> bool {
             );
         }
     }
+    true
+}
+
+/// A picked file turned out to hold no mod. Mark it and open the mod's file menu when another
+/// file can install. False leaves the failure to be reported as it is.
+fn offer_others(st: &mut State, id: u64, name: &str, unpacked: Option<&std::path::Path>) -> bool {
+    let Some(entry) = st.browse_view.installs.items.get(&id) else { return false };
+    // An update or a pack keeps its own target.
+    if !entry.update.is_empty() || entry.land_on.is_some() {
+        return false;
+    }
+    let held = unpacked.map(deadlock_core::file_kind::of_folder).unwrap_or(FileKind::Program);
+    if matches!(held, FileKind::Settings | FileKind::Cursors) {
+        // They have their own way in.
+        return false;
+    }
+    let details = st.browse_view.details.as_ref().filter(|d| d.id == id);
+    let profile = details.and_then(|d| d.profile.as_ref());
+    let Some(file) = entry.file.or_else(|| profile.and_then(|p| primary_file(st, p)).map(|f| f.id)) else { return false };
+    let others = profile.map(|p| p.files.iter().filter(|f| !f.archived && f.id != file && kind_of(st, f).installs()).count());
+    let file_name = profile.and_then(|p| p.files.iter().find(|f| f.id == file)).map(|f| f.name.clone());
+    if others == Some(0) {
+        return false;
+    }
+    let row = entry.row.clone();
+    st.browse_view.installs.kinds.insert(file, if held.installs() { FileKind::Other } else { held });
+    st.browse_view.installs.items.remove(&id);
+    if let (Some(row), Some(handle)) = (row, &st.launch.downloads.handle) {
+        handle.send(Command::Remove(row));
+    }
+    if others.is_none() {
+        super::detail_state::open_submission(st, BrowseSection::Mods, id);
+    }
+    st.browse_view.installs.choose = Some(id);
+    st.status = fill(tr(if others.is_some() { "Pick another file of {}" } else { "{} was not installed" }), &[name]);
+    let what = kind_words(held).unwrap_or(tr("No mod files"));
+    let detail = file_name.map(|file| format!("{file}: {what}")).unwrap_or_else(|| what.to_string());
+    let notice = crate::notify::Notice::info(st.status.clone()).detail(detail);
+    crate::notify::push(st, notice);
     true
 }
 
@@ -1431,22 +1578,29 @@ pub fn image_bar(s: &State, u: &Ui, id: u64) -> Option<El> {
 
 // --- the details ---------------------------------------------------------------------------
 
-/// The newest file that is not archived: what the main button installs.
-pub fn primary_file(profile: &ModProfile) -> Option<&ModFile> {
-    let mut best: Option<&ModFile> = None;
-    for file in profile.files.iter().filter(|f| !f.archived) {
-        if best.is_none_or(|b| file.added_ts > b.added_ts) {
-            best = Some(file);
-        }
-    }
-    best
+/// What the main button installs: the newest file Sigil can install, as the core picks it for a
+/// mod id, else the newest file that is of any use, else the newest.
+pub fn primary_file<'a>(s: &State, profile: &'a ModProfile) -> Option<&'a ModFile> {
+    let files = newest_first(profile);
+    let first = |fits: fn(FileKind) -> bool| files.iter().copied().find(|f| fits(kind_of(s, f)));
+    first(FileKind::installs).or_else(|| first(FileKind::usable)).or_else(|| files.first().copied())
+}
+
+/// The files of a mod as the lists show them: what can be installed first, page order otherwise.
+pub fn sorted_files<'a>(s: &State, files: &'a [ModFile]) -> Vec<&'a ModFile> {
+    let mut sorted: Vec<&ModFile> = files.iter().collect();
+    sorted.sort_by_key(|f| {
+        let kind = kind_of(s, f);
+        (!kind.installs(), !kind.usable())
+    });
+    sorted
 }
 
 /// What a file installs from: the mod id for the newest file of a mod, the file's link for
 /// any other file and for every sound or WiP file.
-pub fn file_target(d: &Details, profile: &ModProfile, file: &ModFile) -> String {
-    let newest = primary_file(profile).is_some_and(|p| p.id == file.id);
-    if newest && d.section == BrowseSection::Mods {
+pub fn file_target(s: &State, d: &Details, profile: &ModProfile, file: &ModFile) -> String {
+    let newest = primary_file(s, profile).is_some_and(|p| p.id == file.id);
+    if newest && d.section == BrowseSection::Mods && kind_of(s, file).installs() {
         d.id.to_string()
     } else {
         file.download_url.clone()
@@ -1456,16 +1610,34 @@ pub fn file_target(d: &Details, profile: &ModProfile, file: &ModFile) -> String 
 /// The details' main row: one Install button that starts at once, a chevron with the other
 /// files when there are several, and the error of a failed try under it.
 pub fn details_install(s: &State, u: &Ui, d: &Details, profile: &ModProfile) -> Option<El> {
-    let primary = primary_file(profile)?;
+    let primary = primary_file(s, profile)?;
     let id = d.id;
     let b = button(s, id);
+    // Nothing here is a mod: the page has the way to use it.
+    if let Some(words) = kind_words(kind_of(s, primary)).filter(|_| !kind_of(s, primary).usable() && matches!(b, Button::Install | Button::Retry(_))) {
+        let url = profile.profile_url.clone();
+        return Some(
+            col()
+                .key("details-install")
+                .w_full()
+                .gap(6.0)
+                .child(
+                    u.icon_action(&icons::EXTERNAL_LINK, tr("Open on GameBanana"), ActionKind::Secondary)
+                        .key(format!("details-install-{id}"))
+                        .w_full()
+                        .cursor(rune::Cursor::Pointer)
+                        .on_press_tx(move |st: &mut State, tx: &mut rune::Tx| super::detail_state::open_url(st, tx, &url)),
+                )
+                .child(text(words).font(SMALL).color(u.muted)),
+        );
+    }
     // A sound or WiP has no newest-file shortcut by id: its main button installs the newest
     // file's link.
     let by_link = d.section != BrowseSection::Mods;
     let mut main = button_el(u, &b, format!("details-install-{id}"), id, &d.name, Size::Wide);
     if by_link && matches!(b, Button::Install | Button::Retry(_)) {
         let name = d.name.clone();
-        let target = file_target(d, profile, primary);
+        let target = file_target(s, d, profile, primary);
         let file = primary.id;
         main = main.on_press(move |st: &mut State| {
             st.browse_view.installs.items.remove(&id);
@@ -1526,7 +1698,7 @@ pub fn details_install(s: &State, u: &Ui, d: &Details, profile: &ModProfile) -> 
 pub fn file_button(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: &ModFile) -> El {
     let id = d.id;
     let entry = s.browse_view.installs.items.get(&id);
-    let newest = primary_file(profile).is_some_and(|p| p.id == file.id);
+    let newest = primary_file(s, profile).is_some_and(|p| p.id == file.id);
     let mine = entry.is_some_and(|e| e.file == Some(file.id) || (e.file.is_none() && newest));
     let b = if mine { button(s, id) } else { Button::Install };
     let key = format!("file-install-{}", file.id);
@@ -1540,7 +1712,7 @@ pub fn file_button(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: &
     }
     let busy = entry.is_some_and(Entry::busy);
     let name = d.name.clone();
-    let target = file_target(d, profile, file);
+    let target = file_target(s, d, profile, file);
     let file_id = file.id;
     let el = button_el(u, &b, key, id, &file.name, Size::File);
     if busy {
@@ -1553,56 +1725,68 @@ pub fn file_button(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: &
     })
 }
 
-/// The chevron's menu: every current file, newest first, each one installs at once.
+/// The chevron's menu: every current file, newest first, each one installs at once. Files that
+/// are no mod come last, named for what they hold; a program or sources cannot be pressed.
 pub fn files_menu(s: &State, u: &Ui) -> Option<El> {
     let id = s.browse_view.installs.files_menu?;
     let d = s.browse_view.details.as_ref().filter(|d| d.id == id)?;
     let profile = d.profile.as_ref()?;
     let mut files: Vec<&ModFile> = profile.files.iter().collect();
-    files.sort_by_key(|f| std::cmp::Reverse(f.added_ts));
-    let newest = primary_file(profile).map(|f| f.id);
+    files.sort_by_key(|f| {
+        let kind = kind_of(s, f);
+        (!kind.installs(), !kind.usable(), std::cmp::Reverse(f.added_ts))
+    });
+    let newest = primary_file(s, profile).filter(|f| kind_of(s, f).installs()).map(|f| f.id);
     let mut items = col().w_full();
     for file in files {
-        let target = file_target(d, profile, file);
+        let target = file_target(s, d, profile, file);
         let name = d.name.clone();
         let file_id = file.id;
+        // The author's own line tells the files apart better than an archive name.
+        let described = file.description.trim();
+        let lead = if described.is_empty() { file.name.clone() } else { described.to_string() };
         let mut detail = crate::model::format_size(file.size_bytes);
         if file.added_ts > 0 {
             detail = format!("{detail} · {}", crate::prefs::show_local_date(file.added_ts));
         }
-        items = items.child(
-            row()
-                .key(format!("details-file-pick-{file_id}"))
-                .w_full()
-                .min_h(44.0)
-                .px(10.0)
-                .py(6.0)
-                .gap(10.0)
-                .center_y()
-                .radius(crate::ui::r(6.0))
+        let kind = kind_of(s, file);
+        let usable = kind.usable();
+        let mut line = row()
+            .key(format!("details-file-pick-{file_id}"))
+            .w_full()
+            .min_h(44.0)
+            .px(10.0)
+            .py(6.0)
+            .gap(10.0)
+            .center_y()
+            .radius(crate::ui::r(6.0))
+            .role("menuitem");
+        if usable {
+            line = line
                 .hover(u.hover)
                 .press(u.press_fill())
                 .focusable(true)
-                .role("menuitem")
                 .label(fill(tr("Install {}"), &[&file.name]))
                 .cursor(rune::Cursor::Pointer)
                 .on_press(move |st: &mut State| {
                     st.browse_view.installs.items.remove(&id);
                     press_file(st, id, &name, target.clone(), file_id);
-                })
-                .child(icon(&icons::DOWNLOAD, 14.0).color(u.muted).a11y_hidden())
+                });
+        }
+        items = items.child(
+            line.child(icon(if usable { &icons::DOWNLOAD } else { &icons::X }, 14.0).color(if usable { u.muted } else { u.faint }).a11y_hidden())
                 .child(
                     col()
                         .grow(1.0)
                         .min_w(0.0)
                         .gap(2.0)
-                        .child(text(file.name.clone()).font(BODY).color(u.ink).truncate())
+                        .child(text(lead).font(BODY).color(if usable { u.ink } else { u.muted }).truncate())
                         .child(text(detail).font(SMALL).color(u.faint).truncate()),
                 )
-                .child(if Some(file_id) == newest {
-                    text(tr("Newest")).font(SMALL).color(u.muted)
-                } else {
-                    el()
+                .child(match kind_words(kind) {
+                    Some(words) => text(words).font(SMALL).color(u.muted),
+                    None if Some(file_id) == newest => text(tr("Newest")).font(SMALL).color(u.muted),
+                    None => el(),
                 }),
         );
     }
@@ -1610,13 +1794,13 @@ pub fn files_menu(s: &State, u: &Ui) -> Option<El> {
         col()
             .key("details-files-menu")
             .role("menu")
-            .w(320.0)
+            .w(360.0)
             .padding(4.0)
             .fill(u.raised)
             .radius(crate::ui::r(10.0))
             .border(1.0, u.hair_strong)
             .shadow(12.0, 32.0, crate::ui::soft(Color::BLACK.alpha(0.5)))
-            .anchored(format!("details-install-more-{id}"), Side::Bottom, Align::End, 6.0)
+            .anchored(format!("details-install-{id}"), Side::Bottom, Align::End, 6.0)
             .transition(crate::motion::pop(false))
             .modal(true, |st: &mut State| st.browse_view.installs.files_menu = None)
             .on_key(|st: &mut State, ev: &KeyEvent, _| {
@@ -1716,6 +1900,64 @@ mod tests {
         assert_eq!(next_ready(&installs), Some(30));
         installs.items.insert(20, entry(Step::Failed("x".into())));
         assert_eq!(next_ready(&installs), Some(30), "a failed mod does not block the rest");
+    }
+
+    fn page_with_a_program(st: &mut State) -> u64 {
+        let (files, kinds) = super::super::scenes::mixed_files();
+        let card = BrowseCard { id: 727_681, name: "Boost".into(), ..Default::default() };
+        let mut details = Details::from_card(&card);
+        details.loading = false;
+        details.profile = Some(ModProfile { id: card.id, files, ..Default::default() });
+        st.browse_view.details = Some(details);
+        st.browse_view.installs.kinds = kinds.into();
+        card.id
+    }
+
+    #[test]
+    fn the_main_button_installs_the_newest_mod_and_a_program_comes_last() {
+        let mut st = State::default();
+        page_with_a_program(&mut st);
+        let profile = st.browse_view.details.as_ref().unwrap().profile.clone().unwrap();
+        assert_eq!(primary_file(&st, &profile).unwrap().id, 5, "the newest upload is a program");
+        assert_eq!(sorted_files(&st, &profile.files).iter().map(|f| f.id).collect::<Vec<_>>(), [5, 3, 4, 6, 2]);
+        // Before the listings are in, the newest is the answer, as before.
+        st.browse_view.installs.kinds.clear();
+        assert_eq!(primary_file(&st, &profile).unwrap().id, 6);
+    }
+
+    #[test]
+    fn a_lone_mod_among_other_files_installs_without_a_question() {
+        let file = |id: u64| ModFile { id, download_url: format!("https://gamebanana.com/dl/{id}"), ..Default::default() };
+        let (a, b, c) = (file(1), file(2), file(3));
+        let files = [&a, &b, &c];
+        let kinds = [(1, FileKind::Program), (2, FileKind::Mod), (3, FileKind::Settings)];
+        assert_eq!(only_mod(&files, &kinds), Some((2, "https://gamebanana.com/dl/2".to_string())));
+        assert_eq!(only_mod(&files, &[(1, FileKind::Program), (2, FileKind::Mod)]), None, "an unread file could be a mod too");
+    }
+
+    #[test]
+    fn a_file_that_holds_no_mod_leads_to_the_other_files_instead_of_a_dead_end() {
+        let mut st = State::default();
+        let id = page_with_a_program(&mut st);
+        st.browse_view.installs.kinds.clear();
+        let mut entry = Entry::new("Boost", id.to_string(), Some(6), Vec::new(), Step::Installing);
+        entry.started = true;
+        st.browse_view.installs.items.insert(id, entry);
+        st.browse_view.installs.running = Some(id);
+        let error = format!("{} It ships a program or script (Tool.exe).", deadlock_core::install::NOTHING_INSTALLABLE);
+        st.browse_view.installs.job.start(None, move || Ok((id, Err(error))));
+        for _ in 0..2_000 {
+            if take_result(&mut st) {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        assert!(!st.browse_view.installs.items.contains_key(&id), "the button is Install again");
+        assert!(!st.browse_view.installs.kinds[&6].installs(), "the file is marked");
+        assert!(open_chooser(&mut st));
+        assert_eq!(st.browse_view.installs.files_menu, Some(id), "and the other files are open");
+        let profile = st.browse_view.details.as_ref().unwrap().profile.clone().unwrap();
+        assert_eq!(primary_file(&st, &profile).unwrap().id, 5);
     }
 
     #[test]

@@ -46,6 +46,11 @@ pub fn candidates(s: &State, id: u64) -> Vec<u16> {
 /// The buttons a file row shows: Install alone, or Install and Replace for an installed mod, in
 /// the order Settings chose.
 pub fn file_actions(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: &ModFile) -> El {
+    // A program or sources: the row says so where its buttons would be.
+    let kind = quick::kind_of(s, file);
+    if let Some(words) = quick::kind_words(kind).filter(|_| !kind.usable()) {
+        return text(words).font(SMALL).color(u.faint);
+    }
     let install = quick::file_button(s, u, d, profile, file);
     let slots = candidates(s, d.id);
     let busy = s.browse_view.installs.items.get(&d.id).is_some_and(quick::Entry::busy);
@@ -56,7 +61,7 @@ pub fn file_actions(s: &State, u: &Ui, d: &Details, profile: &ModProfile, file: 
     let pending = Pending {
         id: d.id,
         name: d.name.clone(),
-        target: quick::file_target(d, profile, file),
+        target: quick::file_target(s, d, profile, file),
         file_id: file.id,
         file_name: file.name.clone(),
         chosen: slots[0],

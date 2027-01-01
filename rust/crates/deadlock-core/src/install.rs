@@ -27,7 +27,7 @@
 //! and never writes a game file. [`is_cancelled`] tells the app to show "Cancelled" instead of an
 //! error line.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 use std::env;
 use std::fs::{self, File};
 use std::io::{Read, Write};
@@ -1029,22 +1029,23 @@ pub fn parse_mod_profile(body: &str) -> Result<GameBananaFile> {
             ))
         })?;
 
-    let mut best: Option<(i64, &Value)> = None;
-
-    for file in files {
-        let added = file.get("_tsDateAdded").and_then(Value::as_i64).unwrap_or(0);
-        match best {
-            Some((current, _)) if current >= added => {}
-            _ => best = Some((added, file)),
-        }
-    }
-
-    let (_, file) = best.ok_or_else(|| {
+    let newest = newest_first(files).into_iter().next().ok_or_else(|| {
         Error::Network(
             "This GameBanana mod lists no downloadable files. Nothing to install.".to_string(),
         )
     })?;
 
+    file_record(newest, files.len())
+}
+
+/// A mod page's files, newest upload first; a tie keeps the page's order.
+fn newest_first(files: &[Value]) -> Vec<&Value> {
+    let mut sorted: Vec<&Value> = files.iter().collect();
+    sorted.sort_by_key(|file| std::cmp::Reverse(file.get("_tsDateAdded").and_then(Value::as_i64).unwrap_or(0)));
+    sorted
+}
+
+fn file_record(file: &Value, file_count: usize) -> Result<GameBananaFile> {
     let download_url = file
         .get("_sDownloadUrl")
         .and_then(Value::as_str)
@@ -1081,11 +1082,33 @@ pub fn parse_mod_profile(body: &str) -> Result<GameBananaFile> {
             .map(str::trim)
             .filter(|value| !value.is_empty())
             .map(str::to_string),
-        file_count: files.len(),
+        file_count,
     })
 }
 
-/// Read the public mod page for a mod id.
+/// How many files of one mod are looked into for one Sigil can install.
+const FILES_LOOKED_INTO: usize = 8;
+
+/// The newest file of a mod page that Sigil can install. The newest upload can be a Windows
+/// program or a settings file with the mod itself beside it, so with several files the listing of
+/// each is read first, newest down. When no listing helps, the newest file is the answer, and the
+/// install says what it holds.
+fn newest_installable(body: &str, kind_of: impl Fn(u64) -> Result<crate::file_kind::FileKind>) -> Result<GameBananaFile> {
+    let newest = parse_mod_profile(body)?;
+    if newest.file_count < 2 {
+        return Ok(newest);
+    }
+    let value: Value = serde_json::from_str(body).unwrap_or_default();
+    let files = value.get("_aFiles").and_then(Value::as_array).cloned().unwrap_or_default();
+    Ok(newest_first(&files)
+        .into_iter()
+        .take(FILES_LOOKED_INTO)
+        .filter_map(|file| file_record(file, files.len()).ok())
+        .find(|file| kind_of(file.file_id).map_or(true, |kind| kind.installs()))
+        .unwrap_or(newest))
+}
+
+/// Read the public mod page for a mod id and pick its newest file Sigil can install.
 pub fn fetch_gamebanana_file(mod_id: u64) -> Result<GameBananaFile> {
     let url = format!("{GAMEBANANA_PROFILE_URL}/{mod_id}/ProfilePage");
 
@@ -1116,7 +1139,7 @@ pub fn fetch_gamebanana_file(mod_id: u64) -> Result<GameBananaFile> {
         )));
     }
 
-    parse_mod_profile(&body)
+    newest_installable(&body, crate::file_kind::fetch)
 }
 
 // ---------------------------------------------------------------------------
@@ -2712,7 +2735,7 @@ fn refuse_one_click_marker(extracted: &Path, one_click: bool) -> Result<()> {
 }
 
 /// One `pakNN_dir.vpk` an archive ships, for the picker that follows a multi-mod download.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VpkChoice {
     /// Path inside the archive, which is what the plan takes back.
@@ -2720,6 +2743,10 @@ pub struct VpkChoice {
     /// The directory VPK plus its chunk files.
     pub bytes: u64,
     pub chunks: usize,
+    /// Choices with the same number are versions of one mod (they change the same game files), so
+    /// one of them goes in. `None` is a part or an extra of its own ([`mark_versions`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version_of: Option<usize>,
 }
 
 impl VpkChoice {
@@ -2758,6 +2785,7 @@ fn collect_vpk_choices(extracted: &Path, files: &[(String, u64)]) -> Vec<VpkChoi
                 path: if prefix.is_empty() { "./".to_string() } else { prefix },
                 bytes,
                 chunks: 0,
+                version_of: None,
             });
         }
     }
@@ -2773,10 +2801,122 @@ fn collect_vpk_choices(extracted: &Path, files: &[(String, u64)]) -> Vec<VpkChoi
             path: relative.clone(),
             bytes: total,
             chunks: chunks.len(),
+            version_of: None,
         });
     }
-    choices.sort_by(|a, b| a.path.cmp(&b.path));
+    // The author's own numbers first: pak01 beats pak02 in a copy by hand, so it does here.
+    choices.sort_by(|a, b| (pak_number(&a.path), &a.path).cmp(&(pak_number(&b.path), &b.path)));
+    let contents: Vec<Option<HashSet<String>>> = choices.iter().map(|choice| choice_contents(extracted, files, &choice.path)).collect();
+    mark_versions(&mut choices, &contents);
     choices
+}
+
+/// The number in `pakNN_dir.vpk`, or the highest value for any other name.
+fn pak_number(path: &str) -> u16 {
+    vpk_file_name(path)
+        .strip_prefix("pak")
+        .and_then(|rest| rest.split_once('_'))
+        .and_then(|(number, _)| number.parse().ok())
+        .unwrap_or(u16::MAX)
+}
+
+/// The game paths one choice changes, lowercased. `None` when its file list cannot be read.
+fn choice_contents(extracted: &Path, files: &[(String, u64)], choice: &str) -> Option<HashSet<String>> {
+    if choice.ends_with('/') {
+        let prefix = if choice == "./" { "" } else { choice };
+        return Some(
+            files
+                .iter()
+                .filter_map(|(relative, _)| shapes::split_at_game_root(relative))
+                .filter(|(found, game_path)| found == prefix && shapes::is_loose_payload(game_path))
+                .map(|(_, game_path)| game_path.to_ascii_lowercase())
+                .collect(),
+        );
+    }
+    let directory = read_vpk_directory_with(&extracted.join(choice), &ReadVpkOptions { keep_preload: false }).ok()?;
+    Some(directory.by_path.into_keys().collect())
+}
+
+/// Number the choices that are versions of one mod. Two are versions when at least half of all
+/// the files they change are the same files, or when they carry the same `pakNN` name (a copy by
+/// hand could only hold one of them) and share any file. A skin and its voice pack share nothing,
+/// so both stay parts of their own.
+fn mark_versions(choices: &mut [VpkChoice], contents: &[Option<HashSet<String>>]) {
+    let same_mod = |a: usize, b: usize| {
+        let same_name = vpk_file_name(&choices[a].path) == vpk_file_name(&choices[b].path) && pak_number(&choices[a].path) != u16::MAX;
+        let (Some(left), Some(right)) = (&contents[a], &contents[b]) else { return same_name };
+        let shared = left.intersection(right).count();
+        shared > 0 && (same_name || shared * 2 >= left.len() + right.len() - shared)
+    };
+    let mut groups: Vec<Vec<usize>> = Vec::new();
+    for index in 0..choices.len() {
+        let (mut joined, apart): (Vec<_>, Vec<_>) = groups.into_iter().partition(|group: &Vec<usize>| group.iter().any(|&other| same_mod(other, index)));
+        groups = apart;
+        let mut group: Vec<usize> = joined.drain(..).flatten().collect();
+        group.push(index);
+        group.sort_unstable();
+        groups.push(group);
+    }
+    groups.retain(|group| group.len() > 1);
+    groups.sort();
+    for (number, group) in groups.iter().enumerate() {
+        for &index in group {
+            choices[index].version_of = Some(number);
+        }
+    }
+}
+
+/// The choices that start unchecked. Parts of one mod all go in, as before. Where the archive
+/// holds versions, one version goes in (the one its author calls main or default, else the
+/// first) and the extras wait for the player.
+pub fn start_unchecked(choices: &[VpkChoice]) -> std::collections::BTreeSet<String> {
+    if choices.iter().all(|choice| choice.version_of.is_none()) {
+        return Default::default();
+    }
+    let labels = choice_labels(choices);
+    let mut picked: std::collections::BTreeMap<usize, (bool, usize)> = Default::default();
+    for (index, choice) in choices.iter().enumerate() {
+        let Some(group) = choice.version_of else { continue };
+        let label = labels[index].to_ascii_lowercase();
+        let named = ["main", "default", "standard", "normal"]
+            .iter()
+            .any(|word| label.split(|c: char| !c.is_ascii_alphanumeric()).any(|part| part == *word) || label.trim_end_matches(".vpk").ends_with(word));
+        let best = picked.entry(group).or_insert((named, index));
+        if named && !best.0 {
+            *best = (true, index);
+        }
+    }
+    choices
+        .iter()
+        .enumerate()
+        .filter(|(index, _)| !picked.values().any(|(_, kept)| kept == index))
+        .map(|(_, choice)| choice.path.clone())
+        .collect()
+}
+
+/// A short name per choice: the folders every choice sits in are left out, and so is a
+/// `pakNN_dir.vpk` name when its folder already tells it apart.
+pub fn choice_labels(choices: &[VpkChoice]) -> Vec<String> {
+    let parts: Vec<Vec<&str>> = choices.iter().map(|choice| choice.path.split('/').filter(|part| !part.is_empty() && *part != ".").collect()).collect();
+    let shortest = parts.iter().map(Vec::len).min().unwrap_or(0);
+    let mut common = 0;
+    while common + 1 < shortest && parts.iter().all(|path| path[common] == parts[0][common]) {
+        common += 1;
+    }
+    let trimmed: Vec<String> = parts
+        .iter()
+        .map(|path| {
+            let rest = &path[common..];
+            let packed = rest.len() > 1 && pak_number(rest[rest.len() - 1]) != u16::MAX;
+            rest[..rest.len() - usize::from(packed)].join("/")
+        })
+        .collect();
+    (0..choices.len())
+        .map(|index| {
+            let unique = !trimmed[index].is_empty() && trimmed.iter().filter(|label| **label == trimmed[index]).count() == 1;
+            if unique { trimmed[index].clone() } else { choices[index].name().to_string() }
+        })
+        .collect()
 }
 
 /// Download, extract, validate and plan. Writes only inside the workspace.
@@ -5115,6 +5255,20 @@ mod tests {
         assert!(missing.unwrap_err().to_string().contains("_sDownloadUrl"));
 
         assert!(parse_mod_profile("not json").is_err());
+    }
+
+    #[test]
+    fn a_mod_id_installs_the_newest_file_that_is_a_mod() {
+        use crate::file_kind::FileKind;
+        let body = r#"{"_aFiles": [
+            {"_idRow": 1, "_sFile": "fps.zip", "_sDownloadUrl": "https://gamebanana.com/dl/1", "_tsDateAdded": 10},
+            {"_idRow": 3, "_sFile": "tool.zip", "_sDownloadUrl": "https://gamebanana.com/dl/3", "_tsDateAdded": 30},
+            {"_idRow": 2, "_sFile": "settings.zip", "_sDownloadUrl": "https://gamebanana.com/dl/2", "_tsDateAdded": 20}]}"#;
+        let kinds = |id: u64| Ok(match id { 3 => FileKind::Program, 2 => FileKind::Settings, _ => FileKind::Mod });
+        assert_eq!(newest_installable(body, kinds).unwrap().file_id, 1);
+        // No listing, or nothing better: the newest, as before.
+        assert_eq!(newest_installable(body, |_| Err(Error::msg("offline"))).unwrap().file_id, 3);
+        assert_eq!(newest_installable(body, |_| Ok(FileKind::Program)).unwrap().file_id, 3);
     }
 
     #[test]

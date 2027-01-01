@@ -110,7 +110,7 @@ pub struct InstallView {
     pub vpk: Option<String>,
     /// The VPKs the archive holds, read after a plan refused to choose, in install order.
     pub vpks: Vec<VpkChoice>,
-    /// Files of `vpks` the player unchecked. Every file starts checked.
+    /// Files of `vpks` that stay out. Parts start checked; of several versions, one does.
     pub unchecked: std::collections::BTreeSet<String>,
     /// The checked files going in (`multi`).
     pub multi: Job<super::multi::Done>,
@@ -256,9 +256,14 @@ pub(crate) fn install_dialog(s: &State, u: &Ui) -> El {
     };
     let left = col().w(400.0).gap(12.0).child(image);
 
-    // Right: install, artist, details.
-    let mut install = col().w_full().child(label(u, "Install").mb(4.0));
-    if let Some(plan) = &v.plan {
+    // Right: install, artist, details. With several files the files are the whole question.
+    let choosing = v.vpks.len() > 1;
+    let mut install = col().w_full();
+    if !choosing {
+        install = install.child(label(u, "Install").mb(4.0));
+    }
+    if choosing {
+    } else if let Some(plan) = &v.plan {
         install = install
             .child(u.kv("Slot", &format!("{:02}", plan.slot), u.ink))
             .child(u.kv(
@@ -390,13 +395,13 @@ pub(crate) fn install_dialog(s: &State, u: &Ui) -> El {
     {
         install = install.child(needs);
     }
-    // Several files in one archive: every one is checked, the player picks and orders them.
+    // Several files in one archive: the player picks and orders them.
     if let Some(picker) = super::multi::picker(s, u) {
         install = install.child(picker);
     }
     let mut right = col().grow(1.0).min_w(0.0).gap(24.0).child(install);
 
-    if let Some(card) = card {
+    if let Some(card) = card.filter(|_| !choosing) {
         let mut details = col()
             .w_full()
             .child(label(u, "Details").mb(4.0))
@@ -540,8 +545,9 @@ pub(crate) fn install_dialog(s: &State, u: &Ui) -> El {
                     )
                     .on_press(|st: &mut State| crate::data::start_install_apply(st)),
                 );
-        } else if v.vpks.len() < 2 {
-            // With several files the picker's own Install is the one action.
+        } else if choosing {
+            actions = actions.child(super::multi::install_button(s, u));
+        } else {
             actions = actions.child(
                 u.off(
                     u.icon_action(&icons::DOWNLOAD, if v.busy { "Downloading" } else { "Download" }, ActionKind::Primary)

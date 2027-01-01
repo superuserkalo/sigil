@@ -89,7 +89,7 @@ does for each shape.
 | GameBanana MD5 check | no | yes | yes, every queue or install download; a mismatch is fetched from zero once, then a clear error |
 | cached archive reused | no | partial resume | only when size and MD5 match the file record |
 | resume after a restart | partial file | partial file with its ETag | the queue keeps the part file, its `ETag` or `Last-Modified` and an install mark; Resume after restart sends `Range` with `If-Range`, a resumed GameBanana file is held to its MD5 |
-| a mod with several files | newest, picker in the mod view | file choice dialog | one-press Install asks GameBanana first; several files open the details' file menu |
+| a mod with several files | newest, picker in the mod view | file choice dialog | one-press Install asks GameBanana first which files hold a mod (`file_kind`): one mod installs at once, several open the details' file menu with settings, sources and Windows programs last; a file that turns out to hold no mod opens the menu again |
 | archive that will not open | deleted | kept | deleted when downloaded (never a player's own file), so Install again re-downloads |
 
 Rules carried over from the first install pipeline note (2026-11-16, since removed):

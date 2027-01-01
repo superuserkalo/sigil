@@ -609,3 +609,60 @@ fn nested_archives_share_one_size_budget() {
     assert!(!out.exists());
     let _ = fs::remove_dir_all(&root);
 }
+
+/// One archive with four versions of a map and its add-ons, the shape of "FPS Boost Map": every
+/// version carries the same map file under the same pak name.
+#[test]
+fn versions_of_one_mod_start_with_one_checked_and_extras_off() {
+    let root = scratch("shape-versions");
+    let vpk = |name: &str, pak: &str, files: &[(&str, &[u8])]| {
+        let (dir, chunks) = make_vpk(&root.join(name), pak, files);
+        (fs::read(dir).unwrap(), fs::read(&chunks[0]).unwrap())
+    };
+    let quiet = vpk("a", "pak01", &[("maps/dl_midtown.vmap_c", b"a"), ("sounds/a.vsnd_c", b"a")]);
+    let main = vpk("b", "pak01", &[("maps/dl_midtown.vmap_c", b"b"), ("materials/sky.vmat_c", b"b"), ("materials/crate.vmat_c", b"b")]);
+    let sky = vpk("c", "pak04", &[("materials/sky.vmat_c", b"c")]);
+    let effects = vpk("d", "pak02", &[("particles/a.vpcf_c", b"d")]);
+    let archive = root.join("map.zip");
+    fs::write(
+        &archive,
+        zip_of(&[
+            ("Map v2/Module_Sky/pak04_dir.vpk", &sky.0),
+            ("Map v2/Module_Sky/pak04_000.vpk", &sky.1),
+            ("Map v2/Map_A_NoSound/pak01_dir.vpk", &quiet.0),
+            ("Map v2/Map_A_NoSound/pak01_000.vpk", &quiet.1),
+            ("Map v2/Map_Main/pak01_dir.vpk", &main.0),
+            ("Map v2/Map_Main/pak01_000.vpk", &main.1),
+            ("Map v2/Module_Effects/pak02_dir.vpk", &effects.0),
+            ("Map v2/Module_Effects/pak02_000.vpk", &effects.1),
+        ]),
+    )
+    .unwrap();
+    let listed = choices(&root, &archive);
+    assert_eq!(choice_labels(&listed), ["Map_A_NoSound", "Map_Main", "Module_Effects", "Module_Sky"], "the author's pak numbers are the order");
+    assert_eq!(listed.iter().map(|c| c.version_of).collect::<Vec<_>>(), [Some(0), Some(0), None, None]);
+    let off = start_unchecked(&listed);
+    let on: Vec<String> = listed.iter().filter(|c| !off.contains(&c.path)).map(|c| c.path.clone()).collect();
+    assert_eq!(on, ["Map v2/Map_Main/pak01_dir.vpk"], "one version, and it works on its own");
+    let _ = fs::remove_dir_all(&root);
+}
+
+/// Two looks of one skin under their own names, and a skin with its voice pack.
+#[test]
+fn looks_of_one_skin_are_versions_and_parts_are_not() {
+    let root = scratch("shape-looks");
+    let archive = root.join("looks.zip");
+    let look = |tint: &[u8]| self_contained_vpk(&[("vmat_c", "materials/jacket", "a", tint), ("vtex_c", "materials/jacket", "a", tint)]);
+    fs::write(&archive, zip_of(&[("Violent.vpk", &look(b"v")), ("JacketDefault.vpk", &look(b"d")), ("README.txt", b"pick one")])).unwrap();
+    let listed = choices(&root, &archive);
+    assert!(listed.iter().all(|c| c.version_of == Some(0)));
+    assert_eq!(start_unchecked(&listed).into_iter().collect::<Vec<_>>(), ["Violent.vpk"]);
+
+    let parts = root.join("parts.zip");
+    let voice = self_contained_vpk(&[("vsnd_c", "sounds/vo", "hello", b"v")]);
+    fs::write(&parts, zip_of(&[("pak01_dir.vpk", &look(b"d")), ("pak02_dir.vpk", &voice)])).unwrap();
+    let listed = choices(&root, &parts);
+    assert!(listed.iter().all(|c| c.version_of.is_none()));
+    assert!(start_unchecked(&listed).is_empty(), "a skin and its voice pack both go in");
+    let _ = fs::remove_dir_all(&root);
+}

@@ -28,7 +28,7 @@ pub(crate) fn files_section(s: &State, u: &Ui, d: &Details, profile: &ModProfile
     // With one file the Install block above already says it all.
     let only = profile.files.len() == 1;
     if !only {
-        let rows = profile.files.iter().map(|file| file_card(s, u, d, file, only)).collect();
+        let rows = super::super::quick::sorted_files(s, &profile.files).into_iter().map(|file| file_card(s, u, d, file, only)).collect();
         c = c.child(file_list(rows, u));
     }
     if !profile.archived_files.is_empty() {
@@ -96,6 +96,9 @@ pub(crate) fn file_card(s: &State, u: &Ui, d: &Details, file: &ModFile, _only: b
         None => el(),
     };
     let dot = || text("·").font(SMALL).color(u.faint);
+    // Settings and cursors keep their button; the line says what they are.
+    let kind = super::super::quick::kind_of(s, file);
+    let words = super::super::quick::kind_words(kind).filter(|_| kind.usable());
     row()
         .key(format!("file-{}", file.id))
         .w_full()
@@ -126,6 +129,8 @@ pub(crate) fn file_card(s: &State, u: &Ui, d: &Details, file: &ModFile, _only: b
                         .gap(4.0)
                         .flex_wrap()
                         .center_y()
+                        .children(words.map(|words| text(words).font(SMALL).color(u.muted)))
+                        .children(words.map(|_| dot()))
                         .child(text(crate::model::format_size(file.size_bytes)).font(crate::ui::SMALL_NUM).color(u.muted))
                         .child(dot())
                         .child(row().gap(3.0).center_y().label(downloads).child(icon(&icons::DOWNLOAD, 12.0).color(u.faint).a11y_hidden()).child(text(card_count(file.downloads)).font(crate::ui::SMALL_NUM).color(u.muted).a11y_hidden()))

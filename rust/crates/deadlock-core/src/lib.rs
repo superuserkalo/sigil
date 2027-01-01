@@ -24,6 +24,7 @@ pub mod download_queue;
 pub mod error;
 pub mod explorer;
 pub mod extract;
+pub mod file_kind;
 pub mod folder_repair;
 pub mod fonts;
 pub mod forge_bridge;

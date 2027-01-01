@@ -675,11 +675,13 @@ pub fn scene_vpk_picker(s: &mut State) {
                 path: "pak01_dir.vpk".into(),
                 bytes: 42_000_000,
                 chunks: 3,
+                ..Default::default()
             },
             VpkChoice {
                 path: "pak02_dir.vpk".into(),
                 bytes: 12_000_000,
                 chunks: 1,
+                ..Default::default()
             },
         ];
         s.install.log = Some("2 files".into());
@@ -974,10 +976,62 @@ pub fn scene_vpk_unchecked(s: &mut State) {
     s.install.vpks.push(VpkChoice {
         path: "voice/pak01_dir.vpk".into(),
         bytes: 3_400_000,
-        chunks: 0,
+        ..Default::default()
     });
     s.install.vpks.swap(1, 2);
     s.install.unchecked.insert("pak02_dir.vpk".into());
+}
+
+/// The picker on an archive with four versions of a map and five extras, as it opens.
+pub fn scene_vpk_versions(s: &mut State) {
+    scene_vpk_picker(s);
+    let file = |path: &str, bytes: u64, version_of: Option<usize>| VpkChoice { path: format!("Map v2.6/{path}"), bytes, chunks: 0, version_of };
+    s.install.vpks = vec![
+        file("BoostMap_Main/pak01_dir.vpk", 21_400_000, Some(0)),
+        file("BoostMap_NoBlackSky/pak01_dir.vpk", 20_900_000, Some(0)),
+        file("BoostMap_OriginalCrates/pak01_dir.vpk", 21_200_000, Some(0)),
+        file("BoostMap_WithoutSound/pak01_dir.vpk", 18_100_000, Some(0)),
+        file("Module_Effects/pak02_dir.vpk", 1_200_000, None),
+        file("Module_ColoredCrates/pak03_dir.vpk", 640_000, None),
+        file("Module_BlackSky/pak04_dir.vpk", 90_000, None),
+        file("Module_MapTextures/pak05_dir.vpk", 9_800_000, None),
+        file("Module_OptimizedSounds/pak06_dir.vpk", 4_300_000, None),
+    ];
+    s.install.unchecked = deadlock_core::install::start_unchecked(&s.install.vpks);
+    s.install.log = Some("9 files".into());
+}
+
+/// A mod page whose newest upload is a Windows program, with its file menu open.
+pub fn scene_file_kinds(s: &mut State) {
+    scene_file_kinds_page(s);
+    if let Some(d) = s.browse_view.details.as_ref() {
+        s.browse_view.installs.files_menu = Some(d.id);
+    }
+}
+
+/// The same page with the menu closed.
+pub fn scene_file_kinds_page(s: &mut State) {
+    scene_details(s);
+    if let Some(profile) = s.browse_view.details.as_mut().and_then(|d| d.profile.as_mut()) {
+        let (files, kinds) = mixed_files();
+        profile.files = files;
+        s.browse_view.installs.kinds = kinds.into();
+    }
+}
+
+/// Five uploads of one mod, newest first: a Windows program, the mod, its settings, a second mod
+/// and its sources.
+pub(super) fn mixed_files() -> (Vec<ModFile>, [(u64, deadlock_core::file_kind::FileKind); 5]) {
+    use deadlock_core::file_kind::FileKind;
+    let file = |id: u64, name: &str, description: &str, size_bytes: u64, added_ts: i64| ModFile { id, name: name.into(), description: description.into(), size_bytes, downloads: 900 + id, added_ts, download_url: format!("https://gamebanana.com/dl/{id}"), ..Default::default() };
+    let files = vec![
+        file(6, "boost_tool_21.zip", "Installer (recommended): everything in one click", 52_397_788, 1_798_349_463),
+        file(5, "boost_fps.zip", "FPS Boost: simple walls and textures, no snow", 17_674_325, 1_798_349_400),
+        file(4, "boost_config_gameinfo.zip", "My FPS config, install by hand", 10_732, 1_798_349_390),
+        file(3, "boost_menu.zip", "HUD menu in the game settings", 6_941_916, 1_798_349_380),
+        file(2, "boost_source.zip", "", 5_956_844, 1_798_349_370),
+    ];
+    (files, [(6, FileKind::Program), (5, FileKind::Mod), (4, FileKind::Settings), (3, FileKind::Mod), (2, FileKind::Source)])
 }
 
 /// `upstream-hidden`: hidden mods and creators with the date, where a creator was hidden from,

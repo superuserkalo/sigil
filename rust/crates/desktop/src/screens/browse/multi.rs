@@ -1,8 +1,11 @@
 //! The archive picker for an archive that holds several `pakNN_dir.vpk` files (a model and its
 //! voice pack, a HUD in parts), Grimoire's multi-file install (MIT).
 //!
-//! Every file is checked by default; the player unchecks what they do not want and sets the
-//! order with the arrows. The press on Install is the approval: core's `install_vpks` plans and
+//! The parts of one mod are all checked by default; the player unchecks what they do not want and
+//! sets the order with the arrows. An archive that holds versions of one mod (four cuts of the same
+//! map, two looks of one jacket) lists them under Version, one picked, with everything else off
+//! under Extras: installing all of them put copies of the same files on top of each other
+//! (`deadlock_core::install::start_unchecked`). The press on Install is the approval: core's `install_vpks` plans and
 //! writes each checked file in that order, the first into the lowest free slot, so it wins where
 //! two of them change the same file. It stops at the first failure and keeps what went in. Each
 //! installed slot gets a library entry, as a single-file install does, so Installed groups them
@@ -11,10 +14,13 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use rune::{Color, El, col, icon, row, spacer, text};
+use rune::{Color, El, col, row, spacer, text};
 
 use super::*;
 use crate::screens::settings::i18n::{fill, tr};
+
+/// The tallest the file list gets before it scrolls: the dialog then fits the smallest window.
+const LIST_H: f32 = 400.0;
 
 /// What the multi-file worker reports.
 pub struct Done {
@@ -40,27 +46,61 @@ pub fn nudge(vpks: &mut [VpkChoice], index: usize, up: bool) {
     }
 }
 
+/// Press a file: a part or an extra goes on or off; a version takes the place of the other
+/// versions, and a second press leaves them all off (for the extras alone).
+pub fn toggle(vpks: &[VpkChoice], unchecked: &mut BTreeSet<String>, path: &str) {
+    if !unchecked.remove(path) {
+        unchecked.insert(path.to_string());
+        return;
+    }
+    let Some(group) = vpks.iter().find(|c| c.path == path).and_then(|c| c.version_of) else { return };
+    unchecked.extend(vpks.iter().filter(|c| c.version_of == Some(group) && c.path != path).map(|c| c.path.clone()));
+}
+
+/// The round mark of a version row.
+fn version_mark(u: &Ui, on: bool) -> El {
+    let ring = el().w(16.0).h(16.0).radius(8.0).center().border(1.5, if on { u.accent } else { u.hair_strong });
+    if on { ring.child(el().w(8.0).h(8.0).radius(4.0).fill(u.accent)) } else { ring }
+}
+
 /// The picker inside the install dialog. `None` unless the archive holds several files.
 pub fn picker(s: &State, u: &Ui) -> Option<El> {
     let v = &s.install;
     if v.vpks.len() < 2 {
         return None;
     }
-    let busy = v.multi.is_running();
-    let mut c = col().w_full().gap(4.0).child(
-        row()
-            .w_full()
-            .center_y()
-            .mb(4.0)
-            .child(label(u, tr("Files in this archive")))
-            .child(spacer())
-            .child(text(tr("Higher in the list wins")).font(SMALL).color(u.faint)),
-    );
+    // Versions first, then what can go beside them. Without versions the archive is one list.
+    let versions = v.vpks.iter().any(|c| c.version_of.is_some());
+    let mut order: Vec<usize> = (0..v.vpks.len()).collect();
+    order.sort_by_key(|&index| v.vpks[index].version_of.unwrap_or(usize::MAX));
+    let labels = deadlock_core::install::choice_labels(&v.vpks);
+    let heading = |words: &'static str, hint: Option<&'static str>, first: bool| {
+        let r = row().w_full().center_y().mb(4.0).mt(if first { 0.0 } else { 12.0 }).child(label(u, words)).child(spacer());
+        r.children(hint.map(|hint| text(hint).font(SMALL).color(u.faint)))
+    };
+    // A long list scrolls inside the dialog, so its title and Install stay on screen.
+    let mut c = col().key("vpk-list").w_full().gap(4.0).max_h(LIST_H).scroll(ScrollSpec { stick_bottom: false });
+    let mut shown: Option<Option<usize>> = None;
     let count = v.vpks.len();
-    for (index, choice) in v.vpks.iter().enumerate() {
+    for index in order {
+        let choice = &v.vpks[index];
+        if shown != Some(choice.version_of) {
+            let first = shown.is_none();
+            c = c.child(match choice.version_of {
+                Some(_) => heading(tr("Version"), None, first),
+                None if versions => heading(tr("Extras"), None, first),
+                None => heading(tr("Files in this archive"), Some(tr("Higher in the list wins")), first),
+            });
+            shown = Some(choice.version_of);
+        }
         let path = choice.path.clone();
         let on = !v.unchecked.contains(&path);
-        let toggle = path.clone();
+        let version = choice.version_of.is_some();
+        let pressed = path.clone();
+        let mut detail = crate::model::format_size(choice.bytes);
+        if choice.chunks > 0 {
+            detail = format!("{detail} · {}", plural(choice.chunks, "chunk", "chunks"));
+        }
         let mut line = row()
             .key(format!("vpk-choice-{}", choice.name()))
             .w_full()
@@ -80,36 +120,26 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
                     .gap(10.0)
                     .center_y()
                     .focusable(true)
-                    .role("checkbox")
+                    .role(if version { "radio" } else { "checkbox" })
                     .checked(on)
-                    .label(fill(tr("Install {}"), &[choice.name()]))
+                    .label(fill(tr("Install {}"), &[&labels[index]]))
                     .cursor(rune::Cursor::Pointer)
                     .on_press(move |st: &mut State| {
-                        let unchecked = &mut st.install.unchecked;
-                        if !unchecked.remove(&toggle) {
-                            unchecked.insert(toggle.clone());
-                        }
+                        let install = &mut st.install;
+                        toggle(&install.vpks, &mut install.unchecked, &pressed);
                     })
-                    .child(crate::screens::installed::check_box_el(u, on))
-                    .child(icon(&FILE_ARCHIVE, 16.0).color(u.muted).a11y_hidden())
+                    .child(if version { version_mark(u, on) } else { crate::screens::installed::check_box_el(u, on) })
                     .child(
                         col()
                             .grow(1.0)
                             .min_w(0.0)
                             .gap(2.0)
-                            .child(text(choice.path.clone()).font(BODY).color(if on { u.ink } else { u.muted }).truncate())
-                            .child(
-                                text(format!(
-                                    "{} · {}",
-                                    crate::model::format_size(choice.bytes),
-                                    plural(choice.chunks, "chunk", "chunks")
-                                ))
-                                .font(SMALL)
-                                .color(u.muted),
-                            ),
+                            .child(text(labels[index].clone()).font(BODY).color(if on { u.ink } else { u.muted }).truncate())
+                            .child(text(detail).font(SMALL).color(u.muted)),
                     ),
             );
-        for (up, glyph, words) in [(true, &icons::ARROW_UP, tr("Load earlier")), (false, &ARROW_DOWN, tr("Load later"))] {
+        // With versions the author's numbers are the order.
+        for (up, glyph, words) in [(true, &icons::ARROW_UP, tr("Load earlier")), (false, &ARROW_DOWN, tr("Load later"))].into_iter().filter(|_| !versions) {
             let end = if up { index == 0 } else { index + 1 == count };
             let mut b = u
                 .icon_button(glyph, words)
@@ -123,6 +153,13 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
         }
         c = c.child(line);
     }
+    Some(c)
+}
+
+/// The dialog's one action while files are picked.
+pub fn install_button(s: &State, u: &Ui) -> El {
+    let v = &s.install;
+    let busy = v.multi.is_running();
     let picked = chosen(&v.vpks, &v.unchecked).len();
     let ready = picked > 0 && !busy && s.game_detected;
     let words = if busy {
@@ -132,13 +169,7 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
     } else {
         fill(tr("Install {} files"), &[&picked.to_string()])
     };
-    c = c.child(
-        row().w_full().pt(8.0).child(spacer()).child(
-            u.off(u.icon_action(&icons::DOWNLOAD, &words, ActionKind::Primary).key("vpk-install").cursor(rune::Cursor::Pointer), !ready)
-                .on_press(start),
-        ),
-    );
-    Some(c)
+    u.off(u.icon_action(&icons::DOWNLOAD, &words, ActionKind::Primary).key("vpk-install").cursor(rune::Cursor::Pointer), !ready).on_press(start)
 }
 
 /// Install the checked files on a worker. The press is the approval.
@@ -309,7 +340,7 @@ mod tests {
     use super::*;
 
     fn choice(path: &str) -> VpkChoice {
-        VpkChoice { path: path.to_string(), bytes: 1, chunks: 0 }
+        VpkChoice { path: path.to_string(), bytes: 1, ..Default::default() }
     }
 
     #[test]
@@ -318,6 +349,21 @@ mod tests {
         assert_eq!(chosen(&vpks, &BTreeSet::new()).len(), 3);
         let unchecked: BTreeSet<String> = ["b/pak01_dir.vpk".to_string()].into_iter().collect();
         assert_eq!(chosen(&vpks, &unchecked), vec!["a/pak01_dir.vpk".to_string(), "pak02_dir.vpk".to_string()]);
+    }
+
+    #[test]
+    fn a_version_takes_the_place_of_the_other_and_extras_go_on_by_themselves() {
+        let mut vpks = vec![choice("main/pak01_dir.vpk"), choice("lite/pak01_dir.vpk"), choice("sky/pak04_dir.vpk")];
+        vpks[0].version_of = Some(0);
+        vpks[1].version_of = Some(0);
+        let mut off = deadlock_core::install::start_unchecked(&vpks);
+        assert_eq!(chosen(&vpks, &off), vec!["main/pak01_dir.vpk"], "one press installs one working version");
+        toggle(&vpks, &mut off, "lite/pak01_dir.vpk");
+        assert_eq!(chosen(&vpks, &off), vec!["lite/pak01_dir.vpk"]);
+        toggle(&vpks, &mut off, "sky/pak04_dir.vpk");
+        assert_eq!(chosen(&vpks, &off), vec!["lite/pak01_dir.vpk", "sky/pak04_dir.vpk"]);
+        toggle(&vpks, &mut off, "lite/pak01_dir.vpk");
+        assert_eq!(chosen(&vpks, &off), vec!["sky/pak04_dir.vpk"], "the extras alone");
     }
 
     #[test]

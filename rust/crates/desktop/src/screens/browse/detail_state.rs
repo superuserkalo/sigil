@@ -384,8 +384,8 @@ pub fn poll(st: &mut State, tx: &mut Tx) -> bool {
         match result {
             Ok(choices) => {
                 st.install.busy = false;
+                st.install.unchecked = deadlock_core::install::start_unchecked(&choices);
                 st.install.vpks = choices;
-                st.install.unchecked.clear();
                 st.install.log = Some(if st.install.vpks.len() > 1 {
                     crate::screens::settings::i18n::fill(
                         crate::screens::settings::i18n::tr("{} files"),
