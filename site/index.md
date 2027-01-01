@@ -84,6 +84,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
 - [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
+- [Code signing policy](https://sigilmods.app/code-signing): Who approves releases and how downloads are checked
 
 ### Compare
 
@@ -131,7 +132,7 @@ There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and
 
 ### Why does Windows warn me when I run the installer?
 
-The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. The [code signing policy](https://sigilmods.app/code-signing) says how downloads are checked.
 
 ### My mods stopped working after a Deadlock update. What now?
 

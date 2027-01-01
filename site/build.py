@@ -352,7 +352,7 @@ def load_pages():
              "autoexec", "stats", "deadlock-config", "server-hosting", "deadlock-hitsound", "deadlock-hp-bar", "deadlock-console-commands", "privacy",
              "how-to-install-deadlock-mods",
              "deadlock-mods-not-working-after-update", "deadlock-gameinfo-gi", "deadlock-crosshair-codes",
-             "faq", "contact", "about",
+             "faq", "contact", "about", "code-signing",
              "deadlock-mod-managers", "sigil-vs-deadlock-mod-manager", "sigil-vs-grimoire", "sigil-vs-shiv",
              "sigil-vs-frogtech-mod-loader"]
     pages.sort(key=lambda p: order.index(p["slug"]) if p["slug"] in order else 99)

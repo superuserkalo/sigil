@@ -89,6 +89,7 @@ Edit it over a game scene at 1080p, 1440p or 4K, or start from one another playe
 - [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact): Report a bug, ask a question, suggest a change
 - [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
+- [Code signing policy](https://sigilmods.app/code-signing): Who approves releases and how downloads are checked
 
 ### Compare
 
@@ -136,7 +137,7 @@ There are downloads for Windows (an installer for Windows 10 and 11, 64-bit) and
 
 ### Why does Windows warn me when I run the installer?
 
-The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. The [code signing policy](https://sigilmods.app/code-signing) says how downloads are checked.
 
 ### My mods stopped working after a Deadlock update. What now?
 
@@ -1808,7 +1809,7 @@ No. Sigil has no account and no sign-in. Your favourites, profiles and settings 
 
 ### Why does Windows warn me when I run the installer?
 
-The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. The [code signing policy](https://sigilmods.app/code-signing) says how downloads are checked.
 
 ### My mods stopped working after a Deadlock update. What now?
 
@@ -1968,6 +1969,50 @@ A free, open-source mod manager for Deadlock.
 Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
 
 
+# Code signing policy
+
+> The code signing policy of Sigil: who writes, reviews and approves releases, how downloads and updates are checked, and where signed Windows builds stand.
+
+Sigil's Windows installer is not code signed yet. The project is applying to the [SignPath Foundation](https://signpath.org), which signs open-source software.
+
+Once the application is accepted: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+## Roles
+
+The author, the reviewer of outside changes and the approver of each release is [superuserkalo](https://github.com/superuserkalo).
+
+## How downloads are checked today
+
+- Releases are published on [GitHub](https://github.com/superuserkalo/sigil/releases) and nowhere else.
+- Every update is checked against a signed list before Sigil installs it: an Ed25519 signature, the file size and its SHA-256.
+- The source is public under [GPL-3.0](https://github.com/superuserkalo/sigil/blob/main/LICENSE), and the [third-party notices](https://github.com/superuserkalo/sigil/blob/main/THIRD_PARTY_NOTICES.md) list everything built into the app.
+
+## Privacy
+
+The [privacy page](https://sigilmods.app/privacy) lists every host Sigil contacts, what it sends and how to turn it off.
+
+## Uninstalling
+
+Windows Settings, Apps, Installed apps, Sigil, Uninstall. The [questions and answers](https://sigilmods.app/faq) list what stays in the game folder.
+
+## Download Sigil
+
+- [Download Sigil for Windows (installer, .exe)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-Setup.exe)
+- [Download Sigil for Linux (AppImage, x86_64)](https://github.com/superuserkalo/sigil/releases/latest/download/Sigil-linux-x86_64.AppImage)
+
+A free, open-source mod manager for Deadlock.
+
+## Related pages
+
+- [Privacy and safety](https://sigilmods.app/privacy): What it sends, and how it checks mods
+- [Questions and answers](https://sigilmods.app/faq): Cost, safety, updates, data and more
+- [About](https://sigilmods.app/about): Who makes it, the licence, data sources and credits
+
+---
+
+Sigil is a fan project and is not affiliated with Valve. Deadlock is a trademark of Valve Corporation. Mods come from GameBanana and belong to their creators.
+
+
 # Deadlock mod managers compared
 
 > Which Deadlock mod manager should you use? Sigil, Deadlock Mod Manager, Grimoire, Shiv and Frogtech Mod Loader side by side: platforms, licence, features and when each is the better pick.
@@ -1997,7 +2042,7 @@ This page is written by Sigil's developer. Every fact about the other four comes
 | Config or performance presets | Yes | Yes, experimental | Yes | Yes | Installs config mods |
 | Match stats | Yes | Yes | Yes, experimental | No | Not confirmed |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us | Not measured by us | About 70 MB | Not measured by us |
-| Latest release | 0.2.1, 2026-12-26 | 2.3.0, 2026-11-01 | 1.36.0, 2026-12-14 | 0.32.2, 2026-12-15 | 0.11.0, 2026-11-19 |
+| Latest release | 0.2.2, 2027-01-01 | 2.3.0, 2026-11-01 | 1.36.0, 2026-12-14 | 0.32.2, 2026-12-15 | 0.11.0, 2026-11-19 |
 | GitHub stars | 0 | 688 | 126 | 12 | 0 |
 
 - Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
@@ -2113,7 +2158,7 @@ Written by Sigil's developer. Facts about DMM come from its own site, docs and G
 | Languages | English | 18 |
 | Extras | Crosshair community library, config diffs | Skin editor, plugins and themes |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.2.1, 2026-12-26 | 2.3.0, 2026-11-01 (nightly 2026-12-18) |
+| Latest release | 0.2.2, 2027-01-01 | 2.3.0, 2026-11-01 (nightly 2027-01-01) |
 | Community | New, 0 GitHub stars | 688 GitHub stars, 2.7M+ downloads (its site) |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
@@ -2203,7 +2248,7 @@ Written by Sigil's developer. Sigil studied Grimoire and credits its MIT code wh
 | Windows installer | Not code signed yet | Signed |
 | Docs | Player guide on GitHub | Docs site |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.2.1, 2026-12-26 | 1.36.0, 2026-12-14 |
+| Latest release | 0.2.2, 2027-01-01 | 1.36.0, 2026-12-14 |
 | Community | New, 0 GitHub stars | 126 GitHub stars, 340k+ downloads (its site) |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
@@ -2294,7 +2339,7 @@ Written by Sigil's developer. Facts about Shiv come from its own site, docs and 
 | gameinfo.gi after an update | Detects the reset, fixes it in one press | Not confirmed |
 | Languages | English | 8 |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | About 70 MB |
-| Latest release | 0.2.1, 2026-12-26 | 0.32.2, 2026-12-15 |
+| Latest release | 0.2.2, 2027-01-01 | 0.32.2, 2026-12-15 |
 | Community | 0 GitHub stars | 12 GitHub stars |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing, Shiv about 70 MB; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
@@ -2383,7 +2428,7 @@ Written by Sigil's developer. Facts about Frogtech Mod Loader come from its own 
 | Crosshair, autoexec, stats | Yes | Not confirmed |
 | Mod sources | GameBanana, plus sources you add | GameBanana, Frogtech's mods, modder repositories |
 | Memory (our test) | About 30 MB idle, 50 MB browsing | Not measured by us |
-| Latest release | 0.2.1, 2026-12-26 | 0.11.0, 2026-11-19 |
+| Latest release | 0.2.2, 2027-01-01 | 0.11.0, 2026-11-19 |
 
 Memory: Sigil about 30 MB idle and about 50 MB while browsing; measured by us on one Windows 11 PC, Sigil 0.1.57, December 2026; your numbers will differ.
 

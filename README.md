@@ -120,6 +120,11 @@ site/                      the sigilmods.app website
 docs/                      user guide, privacy notes, decisions, research and runbooks
 ```
 
+## Code signing policy
+
+The Windows installer is not code signed yet. Roles, release approval and how downloads are checked:
+[sigilmods.app/code-signing](https://sigilmods.app/code-signing).
+
 ## Documentation
 
 - [User guide](docs/user-guide.md) and the [FAQ](https://sigilmods.app/faq)

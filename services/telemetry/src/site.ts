@@ -20,6 +20,7 @@ const SYSTEMS: ReadonlySet<string> = new Set(["windows", "linux"]);
 const SLUGS: readonly string[] = [
   "autoexec",
   "browse",
+  "code-signing",
   "contact",
   "crosshair",
   "deadlock-config",

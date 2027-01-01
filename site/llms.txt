@@ -44,6 +44,7 @@ Windows is the platform Sigil has been used on most. The Linux build is newer; D
 - [Questions and answers](https://sigilmods.app/faq.md): Cost, safety, updates, data and more
 - [Contact and support](https://sigilmods.app/contact.md): Report a bug, ask a question, suggest a change
 - [About](https://sigilmods.app/about.md): Who makes it, the licence, data sources and credits
+- [Code signing policy](https://sigilmods.app/code-signing.md): Who approves releases and how downloads are checked
 
 ## Compare
 

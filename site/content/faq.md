@@ -36,7 +36,7 @@ No. Sigil has no account and no sign-in. Your favourites, profiles and settings 
 
 ## Why does Windows warn me when I run the installer? {front}
 
-The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway.
+The installer is not code signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. The [code signing policy](/code-signing) says how downloads are checked.
 
 ## My mods stopped working after a Deadlock update. What now? {front}
 
