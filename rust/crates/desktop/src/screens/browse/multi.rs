@@ -21,6 +21,8 @@ use crate::screens::settings::i18n::{fill, tr};
 
 /// The tallest the file list gets before it scrolls: the dialog then fits the smallest window.
 const LIST_H: f32 = 400.0;
+/// How many files fit in it without a scroll bar.
+const FITS: usize = 6;
 
 /// What the multi-file worker reports.
 pub struct Done {
@@ -78,8 +80,7 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
         let r = row().w_full().center_y().mb(4.0).mt(if first { 0.0 } else { 12.0 }).child(label(u, words)).child(spacer());
         r.children(hint.map(|hint| text(hint).font(SMALL).color(u.faint)))
     };
-    // A long list scrolls inside the dialog, so its title and Install stay on screen.
-    let mut c = col().key("vpk-list").w_full().gap(4.0).max_h(LIST_H).scroll(ScrollSpec { stick_bottom: false });
+    let mut c = col().w_full().gap(4.0);
     let mut shown: Option<Option<usize>> = None;
     let count = v.vpks.len();
     for index in order {
@@ -153,7 +154,9 @@ pub fn picker(s: &State, u: &Ui) -> Option<El> {
         }
         c = c.child(line);
     }
-    Some(c)
+    // A long list scrolls inside the dialog, so its title and Install stay on screen.
+    let gutter = if count > FITS { crate::ui::SCROLL_GUTTER } else { 0.0 };
+    Some(u.scroll_area(col().key("vpk-list").w_full().max_h(LIST_H).pr(gutter).scroll(ScrollSpec { stick_bottom: false }).child(c)))
 }
 
 /// The dialog's one action while files are picked.
